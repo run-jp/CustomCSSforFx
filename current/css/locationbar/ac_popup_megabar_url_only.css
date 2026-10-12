@@ -34,6 +34,6 @@
   padding-inline-start: 10px !important;
 }
 
-#urlbar .urlbarView-button-menu {
+#urlbar :is(.urlbarView-button-menu, .urlbarView-button-result-menu) {
   z-index: 1 !important;
 }
