@@ -38,9 +38,12 @@
 }
 
 @-moz-document url(chrome://browser/content/browser.xhtml){
-  #scrollbutton-up~spacer,
-  #scrollbutton-up,
-  #scrollbutton-down {
+  /* Only the tab strip: #scrollbutton-up/-down are inside every arrowscrollbox,
+     so unscoped ids also hid the scroll buttons of long bookmark menus. */
+  :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container)::part(scrollbutton-up),
+  :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container)::part(scrollbutton-down),
+  :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container)::part(overflow-start-indicator),
+  :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container)::part(overflow-end-indicator) {
 	display: none;
   }
   
