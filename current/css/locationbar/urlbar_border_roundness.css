@@ -32,7 +32,7 @@
   border-bottom-right-radius: var(--megabar_border_roundness) !important;
 }
 
-#urlbar[focused="true"][open] :is(#urlbar-input-container,.urlbar-input-container) {
+#urlbar[focused][open] :is(#urlbar-input-container,.urlbar-input-container) {
   border-bottom-left-radius: 0px !important;
   border-bottom-right-radius: 0px !important;
 }
