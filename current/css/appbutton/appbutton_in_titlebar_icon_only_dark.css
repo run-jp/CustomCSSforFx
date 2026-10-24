@@ -6,6 +6,7 @@
 /* dropmarker icon / arrow */
 #main-window:is([tabsintitlebar],[customtitlebar]) #navigator-toolbox #PanelUI-button .toolbarbutton-icon {
   list-style-image: url("../../image/appbutton_dark.svg") !important;
+  --menuitem-icon: url("../../image/appbutton_dark.svg") !important;
 }
 
 

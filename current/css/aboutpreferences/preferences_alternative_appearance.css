@@ -107,18 +107,23 @@
 	/* category icons */
 	#category-search .category-icon {
 	  list-style-image: url("./../../image/prefs_search.png") !important;
+	  --menuitem-icon: url("./../../image/prefs_search.png") !important;
 	}
 	#category-general .category-icon {
 	  list-style-image: url("./../../image/prefs_general.png") !important;
+	  --menuitem-icon: url("./../../image/prefs_general.png") !important;
 	}
 	#category-home .category-icon {
 	  list-style-image: url("./../../image/prefs_home.png") !important;
+	  --menuitem-icon: url("./../../image/prefs_home.png") !important;
 	}
 	#category-privacy .category-icon {
 	  list-style-image: url("./../../image/prefs_privacy.png") !important; 
+	  --menuitem-icon: url("./../../image/prefs_privacy.png") !important;
 	}
 	#category-sync .category-icon {
 	  list-style-image: url("./../../image/prefs_sync.png") !important;
+	  --menuitem-icon: url("./../../image/prefs_sync.png") !important;
 	}
 	#categories .category .category-icon {
 	  height: 32px !important;

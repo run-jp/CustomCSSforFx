@@ -11,6 +11,7 @@
 #main-window[uidensity=touch] #navigator-toolbox #nav-bar #back-button .toolbarbutton-icon,
 #main-window #navigator-toolbox #nav-bar #back-button .toolbarbutton-icon {
   list-style-image: url("./../../image/bf_ie11_b.png") !important;
+  --menuitem-icon: url("./../../image/bf_ie11_b.png") !important;
 }
 
 #main-window:not([uidensity=compact]):not([uidensity=touch]) #navigator-toolbox #nav-bar #forward-button .toolbarbutton-icon,
@@ -18,6 +19,7 @@
 #main-window[uidensity=touch] #navigator-toolbox #nav-bar #forward-button .toolbarbutton-icon,
 #main-window #navigator-toolbox #nav-bar #forward-button .toolbarbutton-icon {
   list-style-image: url("./../../image/bf_ie11_f.png") !important;
+  --menuitem-icon: url("./../../image/bf_ie11_f.png") !important;
 }
 
 #main-window #navigator-toolbox #nav-bar :is(#back-button, #forward-button)[disabled] .toolbarbutton-icon {

@@ -8,6 +8,7 @@
 treechildren::-moz-tree-image(title, container),
 treechildren::-moz-tree-image(title, query, hostContainer) {
  list-style-image: url("./../../image/folder-item.png")!important;
+ --menuitem-icon: url("./../../image/folder-item.png")!important;
 }
 
 treechildren::-moz-tree-image(title, open) {
@@ -23,6 +24,7 @@ treechildren::-moz-tree-image(title, container, livemark) {
 treechildren::-moz-tree-image(container, OrganizerQuery_BookmarksToolbar),
 treechildren::-moz-tree-image(container, queryFolder_toolbar_____) {
  list-style-image: url("./../../image/bookmarksToolbar.png") !important;
+ --menuitem-icon: url("./../../image/bookmarksToolbar.png") !important;
 }
 
 #editBMPanel_folderMenuList:-moz-any([label="Bookmarks Menu"],[label="Lesezeichen-Menü"]) .menulist-icon,
@@ -30,6 +32,7 @@ treechildren::-moz-tree-image(container, queryFolder_toolbar_____) {
 treechildren::-moz-tree-image(container, OrganizerQuery_BookmarksMenu),
 treechildren::-moz-tree-image(container, queryFolder_menu________) {
  list-style-image: url("./../../image/bookmarksMenu.png") !important;
+ --menuitem-icon: url("./../../image/bookmarksMenu.png") !important;
 }
 
 #editBMPanel_folderMenuList:-moz-any([label="Other Bookmarks"],[label="Weitere Lesezeichen"]) .menulist-icon,
@@ -37,6 +40,7 @@ treechildren::-moz-tree-image(container, queryFolder_menu________) {
 treechildren::-moz-tree-image(container, OrganizerQuery_UnfiledBookmarks),
 treechildren::-moz-tree-image(container, queryFolder_unfiled_____) {
  list-style-image: url("./../../image/unsortedBookmarks.png") !important;
+ --menuitem-icon: url("./../../image/unsortedBookmarks.png") !important;
 }
 
 treechildren::-moz-tree-image(title, query),
@@ -65,21 +69,26 @@ treechildren::-moz-tree-image(query, OrganizerQuery_downloads__v) {
 toolbarbutton.bookmark-item[container],
 .bookmark-item[container] .menu-iconic-left :is(.menu-icon,.menu-iconic-icon) {
   list-style-image: url("./../../image/folder-item.png") !important;
+  --menuitem-icon: url("./../../image/folder-item.png") !important;
 }
 
 toolbarbutton.bookmark-item[container][open],
 .bookmark-item[container][open] .menu-iconic-left :is(.menu-icon,.menu-iconic-icon) {
  list-style-image: url("./../../image/folder-item2.png")!important;
+ --menuitem-icon: url("./../../image/folder-item2.png")!important;
 }
 
 .bookmark-item[container][livemark] {
   list-style-image: url("./../../image/livemark-folder.png") !important;
+  --menuitem-icon: url("./../../image/livemark-folder.png") !important;
 }
 .bookmark-item[container][livemark] .bookmark-item {
   list-style-image: url("./../../image/livemark-item.png") !important;
+  --menuitem-icon: url("./../../image/livemark-item.png") !important;
 }
 .bookmark-item[container][livemark] .bookmark-item[visited] {
   list-style-image: url("./../../image/livemark-item2.png") !important;
+  --menuitem-icon: url("./../../image/livemark-item2.png") !important;
 }
 
 .bookmark-item[container][query],
@@ -87,62 +96,74 @@ toolbarbutton.bookmark-item[container][open],
 .bookmark-item[container][query] > .menu-iconic-left > :is(.menu-icon,.menu-iconic-icon),
 .bookmark-item[container][query][open] > .menu-iconic-left > :is(.menu-icon,.menu-iconic-icon) {
   list-style-image: url("./../../image/query.png") !important;
+  --menuitem-icon: url("./../../image/query.png") !important;
 }
 
 treechildren::-moz-tree-image(title, query, tagContainer),
 treechildren::-moz-tree-image(query, OrganizerQuery_tags_______v),
 .bookmark-item[query][tagContainer] {
   list-style-image: url("./../../image/tag.png") !important;
+  --menuitem-icon: url("./../../image/tag.png") !important;
 }
 
 .bookmark-item[query][dayContainer] {
   list-style-image: url("./../../image/calendar.png") !important;
+  --menuitem-icon: url("./../../image/calendar.png") !important;
 }
 
 .bookmark-item[query][hostContainer] {
   list-style-image: url("./../../image/folder-item.png") !important;
+  --menuitem-icon: url("./../../image/folder-item.png") !important;
 }
 
 .bookmark-item[query][hostContainer][open] {
   list-style-image: url("./../../image/folder-item2.png") !important;
+  --menuitem-icon: url("./../../image/folder-item2.png") !important;
 }
 
 /* Bookmarks roots menu-items */
 #subscribeToPageMenuitem:not([disabled]),
 #subscribeToPageMenupopup {
   list-style-image: url("./../../image/feedIcon16.png") !important;
+  --menuitem-icon: url("./../../image/feedIcon16.png") !important;
 }
 
 #bookmarksToolbarFolderMenu > .menu-iconic-left > :is(.menu-icon,.menu-iconic-icon),
 #BMB_bookmarksToolbar > .menu-iconic-left > :is(.menu-icon,.menu-iconic-icon),
 #panelMenu_bookmarksToolbar {
   list-style-image: url("./../../image/bookmarksToolbar.png") !important;
+  --menuitem-icon: url("./../../image/bookmarksToolbar.png") !important;
 }
 
 #menu_unsortedBookmarks > .menu-iconic-left > :is(.menu-icon,.menu-iconic-icon),
 #BMB_unsortedBookmarks > .menu-iconic-left > :is(.menu-icon,.menu-iconic-icon),
 #panelMenu_unsortedBookmarks {
   list-style-image: url("./../../image/unsortedBookmarks.png") !important;
+  --menuitem-icon: url("./../../image/unsortedBookmarks.png") !important;
 }
 
 /* Fx 139+*/
 .bookmark-item {
   &[container] {
     list-style-image: url("./../../image/folder-item.png")!important;
+    --menuitem-icon: url("./../../image/folder-item.png")!important;
   }
   &[hostContainer] {
     list-style-image: url("./../../image/folder-item.png")!important;
+    --menuitem-icon: url("./../../image/folder-item.png")!important;
   }
 }
 
 :is(#bookmarksToolbarFolderMenu,#BMB_bookmarksToolbar,#panelMenu_bookmarksToolbar).bookmark-item {
   &[container] {
     list-style-image: url("./../../image/bookmarksToolbar.png")!important;
+    --menuitem-icon: url("./../../image/bookmarksToolbar.png")!important;
   }
 }
 
 :is(#menu_unsortedBookmarks,#BMB_unsortedBookmarks,#panelMenu_unsortedBookmarks).bookmark-item {
   &[container] {
     list-style-image: url("./../../image/unsortedBookmarks.png")!important;
+    --menuitem-icon: url("./../../image/unsortedBookmarks.png")!important;
   }
 }

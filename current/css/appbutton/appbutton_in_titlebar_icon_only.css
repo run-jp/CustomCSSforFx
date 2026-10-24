@@ -121,6 +121,7 @@
 
 #main-window:is([tabsintitlebar],[customtitlebar]) #PanelUI-button .toolbarbutton-icon {
   list-style-image: url("../../image/appbutton-inv.svg") !important;
+  --menuitem-icon: url("../../image/appbutton-inv.svg") !important;
   background: unset !important;
   box-shadow: unset !important;
 }

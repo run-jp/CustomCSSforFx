@@ -10,6 +10,7 @@
 #sidebar-close .toolbarbutton-icon,
 * > .close-icon{
   list-style-image: url("./../../image/close_w10_d.png") !important;
+  --menuitem-icon: url("./../../image/close_w10_d.png") !important;
 }
 
 #closetab_fmarin_com-BAP:hover,
@@ -19,6 +20,7 @@
 #sidebar-close:hover .toolbarbutton-icon,
 * > .close-icon:hover{
   list-style-image: url("./../../image/close_w10_h.png") !important;
+  --menuitem-icon: url("./../../image/close_w10_h.png") !important;
 }
 
 #closetab_fmarin_com-BAP:hover:active,
@@ -28,6 +30,7 @@
 #sidebar-close:hover:active .toolbarbutton-icon,
 * > .close-icon:hover:active {
   list-style-image: url("./../../image/close_w10_a.png") !important;
+  --menuitem-icon: url("./../../image/close_w10_a.png") !important;
 }
 
 @media (min-resolution: 1.1dppx) {
@@ -38,6 +41,7 @@
   #sidebar-close .toolbarbutton-icon,
   * > .close-icon {
 	list-style-image: url("./../../image/close_w10_2x_d.png") !important;
+	--menuitem-icon: url("./../../image/close_w10_2x_d.png") !important;
   }
   
   #closetab_fmarin_com-BAP:hover,
@@ -47,6 +51,7 @@
   #sidebar-close:hover .toolbarbutton-icon,
   * > .close-icon:hover {
 	list-style-image: url("./../../image/close_w10_2x_h.png") !important;
+	--menuitem-icon: url("./../../image/close_w10_2x_h.png") !important;
   }
   
   #closetab_fmarin_com-BAP:hover:active,
@@ -56,6 +61,7 @@
   #sidebar-close:hover:active .toolbarbutton-icon,
   * > .close-icon:hover:active {
 	list-style-image: url("./../../image/close_w10_2x_a.png") !important;
+	--menuitem-icon: url("./../../image/close_w10_2x_a.png") !important;
   }
 }
 
