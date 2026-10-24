@@ -273,7 +273,7 @@
 	.list > .addon,
 	.list > .addon:hover {
 	  box-shadow: unset !important;
-	  border-bottom: 1px solid var(--in-content-box-border-color) !important;
+	  border-bottom: 1px solid var(--in-content-box-border-color, var(--border-color)) !important;
 	}
 
 	.sidebar-footer-button .text-link {
