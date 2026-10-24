@@ -20,7 +20,7 @@
   margin-inline-start: var(--y_padding_before_label) !important;
 }
 
-:is(popup,menupopup)[type=arrow] menuitem[checked="false"] {
+:is(popup,menupopup)[type=arrow] menuitem:not([checked]) {
   padding-inline-start: var(--y_padding_before_label) !important;
 }
 
@@ -45,7 +45,7 @@
 	  margin-inline-start: var(--y_padding_before_label) !important;
 	}
 
-	:is(popup,menupopup) menuitem[checked="false"] {
+	:is(popup,menupopup) menuitem:not([checked]) {
 	  padding-inline-start: var(--y_padding_before_label) !important;
 	}
 }

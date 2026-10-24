@@ -364,7 +364,7 @@
   content: url("chrome://browser/skin/forget.svg");
 }
 
-#appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"]:not([checked=true]) > image.toolbarbutton-icon {
+#appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"]:not([checked]) > image.toolbarbutton-icon {
   -moz-context-properties: fill;
   fill: currentColor;
   list-style-image: url("chrome://global/content/aboutconfig/toggle.svg");
@@ -537,7 +537,7 @@
   content: url("chrome://mozapps/skin/extensions/extension.svg");
 }
 
-#appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"]:not([checked=true]) > label.toolbarbutton-text,
+#appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"]:not([checked]) > label.toolbarbutton-text,
 #appmenu-developer-tools-view toolbarbutton[key="key_inspector"] > label.toolbarbutton-text,
 #appmenu-developer-tools-view toolbarbutton[key="key_webconsole"] > label.toolbarbutton-text,
 #appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"] + toolbarbutton > label.toolbarbutton-text,
@@ -557,7 +557,7 @@
 	padding-inline-start: 8px !important;
 }
 
-:root[lwtheme]:-moz-lwtheme-brighttext #appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"]:not([checked=true]) > image.toolbarbutton-icon,
+:root[lwtheme]:-moz-lwtheme-brighttext #appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"]:not([checked]) > image.toolbarbutton-icon,
 :root[lwtheme]:-moz-lwtheme-brighttext #appmenu-developer-tools-view toolbarbutton[key="key_inspector"] > image.toolbarbutton-icon,
 :root[lwtheme]:-moz-lwtheme-brighttext #appmenu-developer-tools-view toolbarbutton[key="key_webconsole"] > image.toolbarbutton-icon,
 :root[lwtheme]:-moz-lwtheme-brighttext #appmenu-developer-tools-view toolbarbutton[key="key_jsdebugger"] > image.toolbarbutton-icon,
@@ -575,7 +575,7 @@
 }
 
 @media (-moz-content-prefers-color-scheme: dark) {
-	:root[lwtheme] #appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"]:not([checked=true]) > image.toolbarbutton-icon,
+	:root[lwtheme] #appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"]:not([checked]) > image.toolbarbutton-icon,
 	:root[lwtheme] #appmenu-developer-tools-view toolbarbutton[key="key_inspector"] > image.toolbarbutton-icon,
 	:root[lwtheme] #appmenu-developer-tools-view toolbarbutton[key="key_webconsole"] > image.toolbarbutton-icon,
 	:root[lwtheme] #appmenu-developer-tools-view toolbarbutton[key="key_jsdebugger"] > image.toolbarbutton-icon,

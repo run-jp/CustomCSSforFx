@@ -3,17 +3,17 @@
 /****************************************************************************************/
 
 
-.tabbrowser-tab:not([selected="true"]) .tab-close-button {
+.tabbrowser-tab:not([selected]) .tab-close-button {
   visibility: collapse !important;
 }
 
-#tabbrowser-tabs .tabbrowser-tab:not([pinned])[selected="true"] .tab-close-button {
+#tabbrowser-tabs .tabbrowser-tab:not([pinned])[selected] .tab-close-button {
   visibility: visible !important;
   display: block !important;
 }
 
-:is(#TabsToolbar,#vertical-tabs) #tabbrowser-tabs .tabbrowser-tab:not([pinned]):not([selected="true"]) .tab-close-button,
-:is(#TabsToolbar,#vertical-tabs) #tabbrowser-tabs .tabbrowser-tab[pinned]:not([selected="true"]) .tab-close-button {
+:is(#TabsToolbar,#vertical-tabs) #tabbrowser-tabs .tabbrowser-tab:not([pinned]):not([selected]) .tab-close-button,
+:is(#TabsToolbar,#vertical-tabs) #tabbrowser-tabs .tabbrowser-tab[pinned]:not([selected]) .tab-close-button {
   visibility: collapse !important;
   display: none !important;
 }

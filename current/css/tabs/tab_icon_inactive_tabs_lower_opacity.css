@@ -3,6 +3,6 @@
 /****************************************************************************************/
 
 
-.tabbrowser-tab:not([selected="true"]) .tab-icon-image {
+.tabbrowser-tab:not([selected]) .tab-icon-image {
   opacity: 0.5 !important;
 }

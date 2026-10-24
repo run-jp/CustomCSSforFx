@@ -4,11 +4,11 @@
 
 
 /* hide 'disabled' forward button */
-#forward-button[disabled="true"] {
+#forward-button[disabled] {
   display: none !important;
   transition: display 150ms ease-out !important;
 }
 
-#forward-button:not([disabled="true"]) {
+#forward-button:not([disabled]) {
   transition: display 150ms ease-out !important;
 }

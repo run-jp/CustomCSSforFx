@@ -10,7 +10,7 @@
   background: black !important;
 }
 
-:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #navigator-toolbox #TabsToolbar .tabbrowser-tab .tab-content[selected="true"] {
+:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #navigator-toolbox #TabsToolbar .tabbrowser-tab .tab-content[selected] {
   background-image: linear-gradient(transparent,black,black) !important;
 }
 
@@ -22,7 +22,7 @@
 	  background: black !important;
 	}
 
-	:root[lwtheme]:not([style*='--lwt-header-image']) #navigator-toolbox #TabsToolbar .tabbrowser-tab .tab-content[selected="true"] {
+	:root[lwtheme]:not([style*='--lwt-header-image']) #navigator-toolbox #TabsToolbar .tabbrowser-tab .tab-content[selected] {
 	  background-image: linear-gradient(transparent,black,black) !important;
 	}
 }

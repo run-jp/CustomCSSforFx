@@ -66,8 +66,8 @@
 }
 
 /* override classic toolbar buttons code */
-#main-window:not([customizing]) #nav-bar #back-button:not(#PlacesChevron)[disabled=true] > .toolbarbutton-icon,
-#main-window:not([customizing]) #nav-bar #back-button:not(#PlacesChevron)[disabled=true]:is([open],[checked],:hover:active,:active) > .toolbarbutton-icon {
+#main-window:not([customizing]) #nav-bar #back-button:not(#PlacesChevron)[disabled] > .toolbarbutton-icon,
+#main-window:not([customizing]) #nav-bar #back-button:not(#PlacesChevron)[disabled]:is([open],[checked],:hover:active,:active) > .toolbarbutton-icon {
   background: #efefef !important; /* has to be solid or forward buttons left side will be partly visible */
 }
 
@@ -78,8 +78,8 @@
 	  background-color: #383740 !important;
 	}
 
-	#main-window:not([customizing]) #nav-bar #back-button:not(#PlacesChevron)[disabled=true] > .toolbarbutton-icon,
-	#main-window:not([customizing]) #nav-bar #back-button:not(#PlacesChevron)[disabled=true]:is([open],[checked],:hover:active,:active) > .toolbarbutton-icon {
+	#main-window:not([customizing]) #nav-bar #back-button:not(#PlacesChevron)[disabled] > .toolbarbutton-icon,
+	#main-window:not([customizing]) #nav-bar #back-button:not(#PlacesChevron)[disabled]:is([open],[checked],:hover:active,:active) > .toolbarbutton-icon {
 	  background: #383740 !important; /* has to be solid or forward buttons left side will be partly visible */
 	}
 
