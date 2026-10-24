@@ -39,15 +39,15 @@
 	min-height: unset !important;
   }
   
-  #context-navigation :is(menu, menuitem, menucaption):not([disabled="true"]):hover,
-  :is(#context-back,#context-forward,#context-reload,#context-stop,#context-bookmarkpage):not([disabled="true"]):hover {
+  #context-navigation :is(menu, menuitem, menucaption):not([disabled]):hover,
+  :is(#context-back,#context-forward,#context-reload,#context-stop,#context-bookmarkpage):not([disabled]):hover {
 	background-color:  var(--menuitem-hover-background-color,-moz-menuhover) !important;
   }
 
-  #context-navigation > .menuitem-iconic[_moz-menuactive="true"]:not([disabled="true"]) > .menu-icon,
-  #context-navigation > .menuitem-iconic[_moz-menuactive="true"][disabled="true"] > .menu-icon,
-  #context-navigation > .menuitem-iconic[_moz-menuactive="true"]:not([disabled="true"]) > .menu-iconic-left > .menu-iconic-icon,
-  #context-navigation > .menuitem-iconic[_moz-menuactive="true"][disabled="true"] > .menu-iconic-left > .menu-iconic-icon {
+  #context-navigation > .menuitem-iconic[_moz-menuactive="true"]:not([disabled]) > .menu-icon,
+  #context-navigation > .menuitem-iconic[_moz-menuactive="true"][disabled] > .menu-icon,
+  #context-navigation > .menuitem-iconic[_moz-menuactive="true"]:not([disabled]) > .menu-iconic-left > .menu-iconic-icon,
+  #context-navigation > .menuitem-iconic[_moz-menuactive="true"][disabled] > .menu-iconic-left > .menu-iconic-icon {
 	background-color: unset !important;
   }
 

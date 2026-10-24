@@ -10,15 +10,15 @@
   background: black !important;
 }
 
-:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #navigator-toolbox #TabsToolbar .tabbrowser-tab:not(:hover):not([selected="true"]) .tab-content {
+:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #navigator-toolbox #TabsToolbar .tabbrowser-tab:not(:hover):not([selected]) .tab-content {
   background-image: linear-gradient(#323234,#323234) !important;
 }
 
-:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #navigator-toolbox #TabsToolbar .tabbrowser-tab:hover:not([selected="true"]) .tab-content {
+:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #navigator-toolbox #TabsToolbar .tabbrowser-tab:hover:not([selected]) .tab-content {
   background-image: linear-gradient(#474749,#474749) !important;
 }
 
-:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #navigator-toolbox #TabsToolbar .tabbrowser-tab[selected="true"] .tab-content {
+:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #navigator-toolbox #TabsToolbar .tabbrowser-tab[selected] .tab-content {
   background-image: linear-gradient(transparent,black,black) !important;
 }
 
@@ -30,15 +30,15 @@
 	  background: black !important;
 	}
 
-	:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #navigator-toolbox #TabsToolbar .tabbrowser-tab:not(:hover):not([selected="true"]) .tab-content {
+	:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #navigator-toolbox #TabsToolbar .tabbrowser-tab:not(:hover):not([selected]) .tab-content {
 	  background-image: linear-gradient(#323234,#323234) !important;
 	}
 
-	:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #navigator-toolbox #TabsToolbar .tabbrowser-tab:hover:not([selected="true"]) .tab-content {
+	:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #navigator-toolbox #TabsToolbar .tabbrowser-tab:hover:not([selected]) .tab-content {
 	  background-image: linear-gradient(#474749,#474749) !important;
 	}
 
-	:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #navigator-toolbox #TabsToolbar .tabbrowser-tab[selected="true"] .tab-content {
+	:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #navigator-toolbox #TabsToolbar .tabbrowser-tab[selected] .tab-content {
 	  background-image: linear-gradient(transparent,black,black) !important;
 	}
 }

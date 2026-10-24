@@ -60,7 +60,7 @@
 #tabbrowser-arrowscrollbox::part(scrollbutton-up),
 #tabbrowser-arrowscrollbox::part(scrollbutton-down),
 arrowscrollbox:not([clicktoscroll="true"]) > .scrollbutton-up,
-arrowscrollbox:not([clicktoscroll="true"]) > .scrollbutton-up:not([disabled="true"]):hover {
+arrowscrollbox:not([clicktoscroll="true"]) > .scrollbutton-up:not([disabled]):hover {
   fill: CurrentColor !important;
 }
 
