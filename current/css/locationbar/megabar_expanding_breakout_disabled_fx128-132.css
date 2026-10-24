@@ -10,7 +10,7 @@
   width: calc(100% - 0px) !important;
 }
 
-#urlbar[breakout][breakout-extend] > #urlbar-background {
+#urlbar[breakout][breakout-extend] > :is(#urlbar-background, #urlbar > .urlbar-background) {
   animation-name: unset !important;
 }
 

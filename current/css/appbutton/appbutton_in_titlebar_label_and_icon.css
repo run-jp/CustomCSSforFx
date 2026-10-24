@@ -26,19 +26,19 @@
 }
 
 /* gain space before tabs toolbar */
-#main-window:is([tabsintitlebar],[customtitlebar]) #toolbar-menubar[autohide="true"][inactive="true"] ~ #TabsToolbar{
+#main-window:is([tabsintitlebar],[customtitlebar]) #toolbar-menubar[autohide][inactive="true"] ~ #TabsToolbar{
   padding-inline-start: var(--appbutton_in_titlebar) !important;
 }
 
-#main-window:is([tabsintitlebar],[customtitlebar])[sizemode="maximized"] #toolbar-menubar[autohide="true"][inactive="true"] ~ #TabsToolbar{
+#main-window:is([tabsintitlebar],[customtitlebar])[sizemode="maximized"] #toolbar-menubar[autohide][inactive="true"] ~ #TabsToolbar{
   padding-inline-start: var(--appbutton_in_titlebar) !important;
 }
 
-#main-window[uidensity=compact]:is([tabsintitlebar],[customtitlebar]) #toolbar-menubar[autohide="true"][inactive="true"] ~ #TabsToolbar{
+#main-window[uidensity=compact]:is([tabsintitlebar],[customtitlebar]) #toolbar-menubar[autohide][inactive="true"] ~ #TabsToolbar{
   padding-inline-start: var(--appbutton_in_titlebar) !important;
 }
 
-#main-window[uidensity=compact]:is([tabsintitlebar],[customtitlebar])[sizemode="maximized"] #toolbar-menubar[autohide="true"][inactive="true"] ~ #TabsToolbar{
+#main-window[uidensity=compact]:is([tabsintitlebar],[customtitlebar])[sizemode="maximized"] #toolbar-menubar[autohide][inactive="true"] ~ #TabsToolbar{
   padding-inline-start: var(--appbutton_in_titlebar) !important;
 }
 

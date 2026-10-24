@@ -289,8 +289,8 @@
 	*[subdialog="true"] .contentPane,
 	*[subdialog="true"] .dialog-content-box,
 	*[subdialog="true"] .largeDialogContainer{
-	  background-color: var(--in-content-page-background) !important;
-	  color: var(--in-content-page-color) !important;
+	  background-color: var(--in-content-page-background, var(--background-color-canvas)) !important;
+	  color: var(--in-content-page-color, var(--text-color)) !important;
 	}
 
 }

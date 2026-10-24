@@ -106,7 +106,7 @@
   margin-inline-start: -1px;
 }
 
-:root:is([tabsintitlebar],[customtitlebar]):not([extradragspace]) #toolbar-menubar[autohide=true] + :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab::after,
+:root:is([tabsintitlebar],[customtitlebar]):not([extradragspace]) #toolbar-menubar[autohide] + :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab::after,
 .tabbrowser-tab:hover::after,
 #tabbrowser-tabs:not([movingtab]) > :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) > .tabbrowser-tab[beforehovered]::after,
 #tabbrowser-tabs:not([movingtab]) > :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) .tabbrowser-tab[beforehovered]::after,

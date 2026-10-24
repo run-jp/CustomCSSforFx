@@ -11,10 +11,10 @@
   }
 }
 
-#urlbar[breakout][breakout-extend] #urlbar-background,
-#urlbar:not([focused]) #urlbar-background,
-#urlbar[open] #urlbar-background,
-#urlbar[focused][open] #urlbar-background,
+#urlbar[breakout][breakout-extend] :is(#urlbar-background, #urlbar > .urlbar-background),
+#urlbar:not([focused]) :is(#urlbar-background, #urlbar > .urlbar-background),
+#urlbar[open] :is(#urlbar-background, #urlbar > .urlbar-background),
+#urlbar[focused][open] :is(#urlbar-background, #urlbar > .urlbar-background),
 #searchbar:not(:focus-within) {
   /*box-shadow: inset 0 0 0 1px var(--urlbar_border_color) !important;*/
   border: 1px solid var(--urlbar_border_color) !important;

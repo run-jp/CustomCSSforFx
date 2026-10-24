@@ -103,7 +103,7 @@
 }
 
 /* fix rounded urlbar when connected*/
-#main-window #nav-bar #forward-button:not([disabled]) + #urlbar-container #urlbar-background {
+#main-window #nav-bar #forward-button:not([disabled]) + #urlbar-container :is(#urlbar-background, #urlbar > .urlbar-background) {
   border-top-left-radius: 0px !important;
   border-bottom-left-radius: 0px !important;
 }
@@ -129,7 +129,7 @@
 }
 
 /* fix for Fx 133+ */
-#main-window #nav-bar #forward-button[disabled] + #urlbar-container #urlbar:not([breakout-extend]) #urlbar-background {
+#main-window #nav-bar #forward-button[disabled] + #urlbar-container #urlbar:not([breakout-extend]) :is(#urlbar-background, #urlbar > .urlbar-background) {
   mask-image: linear-gradient(to right, transparent, transparent 4px, currentColor 0px) !important;
   background-color: unset !important;
 }
@@ -139,7 +139,7 @@
   border-bottom-right-radius: 11px !important;
 }
 
-#main-window[uidensity=compact] #nav-bar #forward-button[disabled] + #urlbar-container #urlbar:not([breakout-extend]) #urlbar-background {
+#main-window[uidensity=compact] #nav-bar #forward-button[disabled] + #urlbar-container #urlbar:not([breakout-extend]) :is(#urlbar-background, #urlbar > .urlbar-background) {
   mask-image: linear-gradient(to right, transparent, transparent 5px, currentColor 0px) !important;
   background-color: unset !important;
 }
@@ -149,7 +149,7 @@
   border-bottom-right-radius: 12px !important;
 }
 
-#main-window[uidensity=touch] #nav-bar #forward-button[disabled] + #urlbar-container #urlbar:not([breakout-extend]) #urlbar-background {
+#main-window[uidensity=touch] #nav-bar #forward-button[disabled] + #urlbar-container #urlbar:not([breakout-extend]) :is(#urlbar-background, #urlbar > .urlbar-background) {
   mask-image: linear-gradient(to right, transparent, transparent 5px, currentColor 0px) !important;
   background-color: unset !important;
 }

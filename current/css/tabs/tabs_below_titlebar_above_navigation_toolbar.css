@@ -9,15 +9,15 @@
   margin-top: 3px !important;
 }
 
-#main-window:is([tabsintitlebar],[customtitlebar])[sizemode="maximized"] #toolbar-menubar[autohide="false"] ~ #TabsToolbar,
-#main-window[uidensity=compact]:is([tabsintitlebar],[customtitlebar])[sizemode="maximized"] #toolbar-menubar[autohide="false"] ~ #TabsToolbar,
+#main-window:is([tabsintitlebar],[customtitlebar])[sizemode="maximized"] #toolbar-menubar:not([autohide]) ~ #TabsToolbar,
+#main-window[uidensity=compact]:is([tabsintitlebar],[customtitlebar])[sizemode="maximized"] #toolbar-menubar:not([autohide]) ~ #TabsToolbar,
 #main-window:is([tabsintitlebar],[customtitlebar])[sizemode="maximized"] #toolbar-menubar:not([inactive="true"]) ~ #TabsToolbar,
 #main-window[uidensity=compact]:is([tabsintitlebar],[customtitlebar])[sizemode="maximized"] #toolbar-menubar:not([inactive="true"]) ~ #TabsToolbar{
   margin-top: 3px !important;
 }
 
-#main-window:is([tabsintitlebar],[customtitlebar])[sizemode="normal"] #toolbar-menubar[autohide="true"][inactive="true"] ~ #TabsToolbar,
-#main-window[uidensity=compact]:is([tabsintitlebar],[customtitlebar])[sizemode="normal"] #toolbar-menubar[autohide="true"][inactive="true"] ~ #TabsToolbar{
+#main-window:is([tabsintitlebar],[customtitlebar])[sizemode="normal"] #toolbar-menubar[autohide][inactive="true"] ~ #TabsToolbar,
+#main-window[uidensity=compact]:is([tabsintitlebar],[customtitlebar])[sizemode="normal"] #toolbar-menubar[autohide][inactive="true"] ~ #TabsToolbar{
   padding-inline-start: 2px !important;
   margin-top: 24px !important;
 }
@@ -31,7 +31,7 @@
 }
 
 
-#main-window:is([tabsintitlebar],[customtitlebar])[sizemode="normal"]:not([inDOMFullscreen="true"]) #toolbar-menubar[autohide="true"][inactive="true"] ~ #TabsToolbar .titlebar-buttonbox-container {
+#main-window:is([tabsintitlebar],[customtitlebar])[sizemode="normal"]:not([inDOMFullscreen="true"]) #toolbar-menubar[autohide][inactive="true"] ~ #TabsToolbar .titlebar-buttonbox-container {
   position: fixed !important;
   top: 0 !important;
   right: 0 !important;
