@@ -10,6 +10,11 @@
 
 #sidebar,
 #sidebar-header,
+/* Fx148+ sidebar.revamp: panels draw their own header and lists (Shadow DOM, colors inherit) */
+sidebar-panel-header,
+sidebar-history,
+sidebar-syncedtabs,
+sidebar-customize,
 #bookmarksPanel,
 #bookmarks-view,
 #history-panel,
@@ -83,3 +88,9 @@
 }
 
 /**/
+
+/* Fx148+ sidebar.revamp: the launcher and the panels read these variables */
+:root {
+  --sidebar-background-color: #323234 !important;
+  --sidebar-text-color: #D1D1D1 !important;
+}
