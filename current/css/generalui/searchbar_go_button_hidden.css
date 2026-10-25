@@ -5,6 +5,7 @@
 
 /* remove search go button */
 #searchbar .search-go-button,
-.searchbar-textbox .search-go-button {
+.searchbar-textbox .search-go-button,
+#searchbar-new .urlbar-go-button {
   visibility: hidden !important;
 }
