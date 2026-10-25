@@ -10,7 +10,8 @@
 #urlbar #star-button,
 #urlbar #star-button-animatable-box,
 #urlbar .urlbar-icon,
-#searchbar .search-go-button {
+#searchbar .search-go-button,
+#searchbar-new .urlbar-go-button {
   background: unset !important;
   box-shadow: unset !important;
 }
@@ -60,6 +61,9 @@
 
 /* increase brightness for search bars go button */
 #searchbar .search-go-button:-moz-any(:hover,:hover:active,[open])  {
+  filter: brightness(1.25) !important;
+}
+#searchbar-new .urlbar-go-button:is(:hover,:hover:active,[open]) {
   filter: brightness(1.25) !important;
 }
 

@@ -153,7 +153,7 @@
 }
 
 /* reduce maximum width of location bar and search bar on navigation toolbar */
-#main-window:not([customizing]) #nav-bar:has(#personal-bookmarks) :is(#urlbar-container, #urlbar, #search-container, #searchbar)  {
+#main-window:not([customizing]) #nav-bar:has(#personal-bookmarks) :is(#urlbar-container, #urlbar, #search-container, #searchbar, #searchbar-new)  {
   min-width: 50px !important;
 }
 

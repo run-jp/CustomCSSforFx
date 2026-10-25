@@ -15,7 +15,8 @@
 
 #urlbar :is(#urlbar-background, #urlbar > .urlbar-background),
 #urlbar, :is(#urlbar-input-container,.urlbar-input-container),
-#searchbar, .searchbar-textbox {
+#searchbar, .searchbar-textbox,
+#searchbar-new, #searchbar-new > .urlbar-background {
   border-radius: var(--megabar_border_roundness) !important;
 }
 

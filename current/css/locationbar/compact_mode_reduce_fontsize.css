@@ -4,6 +4,6 @@
 
 
 /* reduce text font size in location/search bar (to what is was on Win7)*/
-#main-window[uidensity="compact"] :is(.searchbar-textbox, #urlbar,#searchbar) {
+#main-window[uidensity="compact"] :is(.searchbar-textbox, #urlbar,#searchbar,#searchbar-new) {
   font-size: 12px !important;
 }
