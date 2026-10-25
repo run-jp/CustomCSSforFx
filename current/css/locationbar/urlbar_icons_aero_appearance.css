@@ -3,7 +3,7 @@
 /****************************************************************************************/
 
 
-#urlbar-container :is(#tracking-protection-icon-container,.identity-box-button,.urlbar-page-action):hover {
+#urlbar-container :is(#tracking-protection-icon-container,#trust-icon-container,.identity-box-button,.urlbar-page-action):hover {
   background: transparent !important;
   background-image:
 	linear-gradient(to right, rgba(255,255,255,0.4) 0px, transparent 0px),
@@ -17,7 +17,7 @@
 }
 
 /* clicked/active state */
-#urlbar-container :is(#tracking-protection-icon-container,.identity-box-button,.urlbar-page-action):is([open],[checked],:hover:active,:active) {
+#urlbar-container :is(#tracking-protection-icon-container,#trust-icon-container,.identity-box-button,.urlbar-page-action):is([open],[checked],:hover:active,:active) {
   background: transparent !important;
   background-image:
 	linear-gradient(to right, rgba(255,255,255,0.4) 0px, transparent 0px),
