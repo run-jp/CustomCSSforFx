@@ -583,8 +583,8 @@
   background-color: var(--tab-selected-bgcolor, var(--toolbar-bgcolor)) !important;
 }
 
-:root[lwtheme]:not([lwtheme-image="true"]) #tabbrowser-tabs:not([movingtab]) > :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) > .tabbrowser-tab > .tab-stack > .tab-background:is([selected],[multiselected]),
-:root[lwtheme]:not([lwtheme-image="true"]) #tabbrowser-tabs:not([movingtab]) > :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) .tabbrowser-tab > .tab-stack > .tab-background:is([selected],[multiselected]) {
+:root[lwtheme]:not([lwtheme-image]) #tabbrowser-tabs:not([movingtab]) > :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) > .tabbrowser-tab > .tab-stack > .tab-background:is([selected],[multiselected]),
+:root[lwtheme]:not([lwtheme-image]) #tabbrowser-tabs:not([movingtab]) > :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) .tabbrowser-tab > .tab-stack > .tab-background:is([selected],[multiselected]) {
   background-image: var(--toolbar-bgimage) !important;
 }
 

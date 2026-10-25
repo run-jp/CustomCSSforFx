@@ -71,7 +71,7 @@
   background-color: Highlight !important;
 }
 
-:root[lwtheme]:not([lwtheme-image="true"]):not([lwtheme-mozlightdark]) .tabbrowser-tab[selected]:not([usercontextid]) .tab-context-line {
+:root[lwtheme]:not([lwtheme-image]):not([lwtheme-mozlightdark]) .tabbrowser-tab[selected]:not([usercontextid]) .tab-context-line {
   background-color: var(--tab-line-color,Highlight) !important;
 }
 
