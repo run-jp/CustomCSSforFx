@@ -4,7 +4,7 @@
 
 ## ブランチ
 
-- `master`:CSS 本体だけ。利用者が使うのはこちら。段ごとのタグ `firefox-141`、`firefox-142`…は master に打つ。タグ名は「その Firefox の版に対応した状態」を表す。
+- `master`:CSS 本体だけ。利用者が使うのはこちら。段ごとのタグ `firefox-<版>-<日付>`(例:`firefox-141-2026-12-03`)は master に打つ。タグ名は「その日に、その Firefox の版に対応させた状態」を表す。日付はタグを打った日(UTC、`YYYY-MM-DD`)。同じ版を直し直したら、新しい日付で別のタグを打つ。
 - `work`(このブランチ):master から分かれたブランチ。CSS 一式に加えて、手順書・ツール・解析メモを持つ。作業はすべてここで行う。
 
 `work` を `master` に丸ごとマージしてはいけません。master に入れるのは CSS の修正コミットだけで、cherry-pick で入れます(手順書 3.7)。
@@ -23,13 +23,13 @@
 
 ## よくある頼まれごと
 
-**「Firefox N+1 に追随させて」**(1 段ぶん。直前のタグが `firefox-N`)
+**「Firefox N+1 に追随させて」**(1 段ぶん。直前のタグが `firefox-N-<日付>`)
 
 1. `docs/agent-procedure.ja.md` を読む。
 2. `tools/fetch-trees.sh .work N N+1`
 3. `tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 notes/pref-ledger.tsv`
 4. 出力を読み、台帳を更新し(3.2)、差分を読み(3.3)、CSS を直す(3.4)。
-5. 確かめて(3.5)、`notes/firefox-N+1.ja.md` を書き(3.6)、コミットを分けて master に cherry-pick し、タグ `firefox-N+1` を打つ(3.7)。
+5. 確かめて(3.5)、`notes/firefox-N+1.ja.md` を書き(3.6)、コミットを分けて master に cherry-pick し、タグ `firefox-N+1-<日付>` を打つ(3.7)。
 6. 結論、パッチの一覧、判断が要るもの、実機で確かめてほしいことを報告する。
 
 複数の版を頼まれたときも、1 段ずつこの順に進める。段を飛ばさない。

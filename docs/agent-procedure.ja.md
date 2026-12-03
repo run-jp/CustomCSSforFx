@@ -31,7 +31,7 @@ CSS の修正は `work` でコミットし、`master` に cherry-pick する(3.7
 
 ## 2. 準備
 
-1. **起点**:次の段 N → N+1 は、`master` の最新のタグ `firefox-N` から始める。台帳は `notes/pref-ledger.tsv` をそのまま引き継ぐ。
+1. **起点**:次の段 N → N+1 は、`master` の最新のタグ `firefox-N-<日付>` から始める(`git tag -l 'firefox-N-*' | sort | tail -1`)。台帳は `notes/pref-ledger.tsv` をそのまま引き継ぐ。
    - 最初の起点は、本家 master の最新(v4.7.5 の後の README 更新のみ、`14e12f0`)に README の非公式 fork 表記を足したもの。Firefox 141 向けの修正は v4.7.5 に入っているので、最初の段は **140 → 141**(v4.7.5 が 141 の変更を拾い切れているかを確かめる段)だった。
 2. **Firefox のソース**:`tools/fetch-trees.sh .work N N+1`。`browser/`・`toolkit/` の UI 系ファイル(css/js/mjs/xhtml/inc/html/xml、テスト除外)と `sparse-checkout.txt` の範囲を、版ごとに `.work/trees/<版>/` に書き出す。1 版約 3,300〜4,900 ファイル(158 で約 4,900)。2 版で十数秒。Nightly の様子を見たいときも、取得するのは正式版のタグ(`FIREFOX_<版>_0_RELEASE`)だけ。Nightly の既定は firefox.js の `#ifdef NIGHTLY_BUILD` 分岐から読む。
 3. **台帳の初期化**(最初の一度だけ。済んでいる):起点の版(140)の CSS で `-moz-pref()` に使われている pref のうち、正式版でまだ無効の UI 切り替えを台帳に載せた(3.2 の末尾)。以後は段ごとに `prefledger.py` の候補から追記する。
@@ -120,7 +120,7 @@ tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 
 ### 3.5 確かめる
 
 1. 直した CCSS で `check-step.sh` を回し直し、直した項目が消えていることを見る。残った項目は、理由をメモに書く。
-2. 構文の確認:`node tools/syntaxcheck.js . firefox-N HEAD`(`firefox-N` は前の段のタグ)。変えたファイルを Chromium で読み込み、ルール数が減っていないことを見る。
+2. 構文の確認:`node tools/syntaxcheck.js . firefox-N-<日付> HEAD`(前の段のタグ)。変えたファイルを Chromium で読み込み、ルール数が減っていないことを見る。
 
 ### 3.6 記録する
 
@@ -147,13 +147,20 @@ tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 
 ```
 git switch master
 git cherry-pick <1 の CSS コミット>...
-git tag firefox-N+1                      # 修正が 0 本の段もタグは打つ
+git tag -a firefox-N+1-$(date -u +%F) -m "Firefox N+1"   # 修正が 0 本の段もタグは打つ
 git switch work
 git merge --no-edit master                # 中身は同じなので衝突しない
 git diff master work -- current legacy    # 空であること
 ```
 
 `work` を `master` に丸ごとマージしない(`docs/`・`tools/`・`notes/` が master に入ってしまう)。push とタグの push は、頼まれたときだけ行う。
+
+### 3.8 タグとリリースの名前
+
+- タグは `firefox-<版>-<日付>`(例:`firefox-141-2026-12-03`)。版は対応させた Firefox のメジャー版、日付はタグを打った日(UTC、`YYYY-MM-DD`)。本家の `v4.x` の番号は続けない。
+- 同じ版を後から直し直したときは、元のタグを動かさず、新しい日付で別のタグを打つ。
+- リリースは GitHub Releases に、このタグで作る。zip はリポジトリに置かず、GitHub が自動で付けるソースの zip を使う。リリース名はタグと同じにし、本文は英語で短く(対応する Firefox の版、主な修正、非公式 fork であることと無保証であること)。
+- リリースの作成と公開は、頼まれたときだけ行う。
 
 ## 4. 機械チェックで今も見えないもの
 
