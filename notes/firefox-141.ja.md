@@ -1,0 +1,59 @@
+# Firefox 140 → 141(やり直し)
+
+2026-10-25 / 手順書 `docs/agent-procedure.ja.md`(第2版)で実施。master への反映とタグは 2026-12-03
+
+## 結論
+
+- **重さ:中。** v4.7.5 は 141 向けの修正を含むが、ピン留めタブの移動に追いついていない箇所が残っていた。
+- **master パッチ 3 本**(タグ `firefox-141-2026-12-03`)
+  1. `#pinned-tabs-container` への追従(4 ファイル 25 か所、ほか 2 ファイル)。本家 Issue #771。
+  2. `tabs_multiple_lines.css` のスクロールボタン非表示をタブ列に限定。本家 Issue #786(v4.7.5 自体の不具合)。
+  3. Windows のタイトルバーボタン(最小化・最大化・閉じる)の色。
+- 141 は Firefox 側で CSS の一斉整形(prettier)が入った段。生の差分は大半が書式の変化なので、新しく作った `cssdiff.py`(書式の違いを除いた比較)で読んだ。
+
+## 台帳
+
+| pref | 正式版 | Nightly | 段階 |
+| --- | --- | --- | --- |
+| `sidebar.revamp` | false | false | off |
+| `sidebar.revamp.round-content-area` | false | true | nightly-on(CCSS に関係する部分なし) |
+| `browser.profiles.enabled` | false | true | nightly-on(CCSS に関係する部分なし) |
+| `browser.privatebrowsing.felt-privacy-v1` | false | false | off |
+| `security.certerrors.felt-privacy-v1` | false | false | off |
+| `browser.theme.native-theme` | false | false | off |
+
+候補として出た `browser.ml.chat.*`(AI チャットのメニュー)と `browser.urlbar.showDebuggingIcons`(開発用)は、CCSS の UI に関係しないので載せない。
+
+## 見つかった変更と対応
+
+| 変更 | 見つけ方 | CCSS への影響 | 対応 |
+| --- | --- | --- | --- |
+| 横置きのピン留めタブが `#tabbrowser-arrowscrollbox` の中から、隣の `#pinned-tabs-container` に移った | マークアップの差分を読んで(3.3)。機械チェックでは出ない | `> #tabbrowser-arrowscrollbox > .tabbrowser-tab` の形のルール(区切り線、選択タブ、テーマ)がピン留めタブに当たらない(#771) | パッチ 1:`:is(#tabbrowser-arrowscrollbox, #pinned-tabs-container)` に書き換え(`tools/pinned_tabs_container.py`) |
+| ピン留めタブの後ろの 12px の隙間が、最初の通常タブの `margin` から `#pinned-tabs-container` の `margin-inline-end` に移った | `uidiff.py`(`[haspinnedtabs]`、`[positionpinnedtabs]` が消えた)+ 差分 | v4.7.5 は 4 ファイルで対応済み。`default_tabs_reduce_spaces.css` だけ未対応で、隙間が戻る | パッチ 1 に追加 |
+| `[positionpinnedtabs]`(ピン留めタブの絶対配置)が廃止 | `uidiff.py` | `tabs_below_navigation_toolbar_alt.css` の高さ指定がピン留めタブに当たらない | パッチ 1:高さの対象に `#pinned-tabs-container` を追加 |
+| Windows のタイトルバーボタンが、画像(`.toolbarbutton-icon`)から Segoe Fluent Icons の文字(`::before`)に | `cssdiff.py` で差分を読んで | `menubar_color.css` の色が効かない。もともと存在しない `#titlebar-min` などの id を使っていて、141 より前から効いていなかった | パッチ 3:ボタン自体(`.titlebar-min` など)に色を付ける |
+| (v4.7.5 の不具合)`tabs_multiple_lines.css` が `#scrollbutton-up/-down` を全体で隠していた | 本家 Issue #786 | ほかの arrowscrollbox のスクロールボタンも消える | パッチ 2:タブ列の 2 つの arrowscrollbox の `::part()` に限定 |
+
+`[haspinnedtabs]:not([positionpinnedtabs])` を使う古いルールは何にも当たらなくなったが、残しても害はない。旧方式のコードが消えた段で片付ける、という原則どおり、今回は消さない。
+
+## 実機で確認してほしいこと
+
+1. ピン留めタブがあるときの区切り線と選択タブの見た目(`classic_squared_tabs*`、`default_tabs_photon*`)
+2. `default_tabs_reduce_spaces.css`:ピン留めタブと通常タブの間に隙間が出ないこと
+3. `tabs_multiple_lines.css`:タブ列以外(ブックマークツールバーのあふれメニューなど)のスクロールボタンが出ること。タブ列のスクロールボタンは隠れたままであること
+4. `menubar_color.css`(Windows、タイトルバーにタブを表示):最小化・最大化・閉じるボタンの色
+
+## 誤検出
+
+- `.searchButton`(`identitybox_replace_search_icon_with_globe.css`):`:not(.searchButton)` の中なので、クラスが無くなっても問題ない。
+- `#pocket-button`、`#save-to-pocket-button`:Pocket の廃止。対象が無くなるだけで無害。
+- `#blocklistsTree`:about:preferences のブロックリストのダイアログが廃止。無害。
+- `.search-container` のレイアウト変化:Firefox View の検索欄の CSS が消えたもので、CCSS の about:preferences 用のルールとは別物。
+
+## 手順への反映
+
+(生データは `notes/raw/firefox-141/`。`check-step.log` は `check-step.sh` の画面出力)
+
+- **書式だけの差分が多すぎて読めない**:141 では CSS 全体が整形し直された。→ `cssdiff.py`(入れ子を展開し、書式を揃えてから比べる)を作り、`check-step.sh` に入れた。
+- **要素の移動は機械チェックで出ない**:ピン留めタブの親が変わったことは、識別子がどれも残るので出ない。マークアップ(`navigator-toolbox.inc.xhtml` など)の差分を読む工程で見つけた。手順書 3.3 のとおり、この工程は省けない。
+- **構文の確認を手順に入れた**:`syntaxcheck.js` で、変えたファイルのルール数が減っていないことを確かめる(8 ファイル、減少なし)。

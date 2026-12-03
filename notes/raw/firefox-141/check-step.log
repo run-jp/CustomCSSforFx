@@ -1,0 +1,24 @@
+wrote redo/raw/fx141: prefdiff jshidden release-checks release-vardiff prefledger prefscope, pref/<name>/
+## ledger prefs (release old->new, Nightly old->new, CSS on/off blocks, UI files)
+  sidebar.revamp                                rel False->False  ngt False->False  css 7/7  files 21->21  => off
+      new sidebar (#sidebar-main launcher, sidebar-panel-header; JS hides #sidebar-header). added fx141
+  sidebar.revamp.round-content-area             rel False->False  ngt True->True  css 1/0  files 1->1  => nightly-on
+      rounded content area next to the revamped sidebar. added fx141
+  browser.profiles.enabled                      rel False->False  ngt True->True  css 0/0  files 1->1  => nightly-on
+      profile manager UI (app menu, about:profiles). added fx141
+  browser.privatebrowsing.felt-privacy-v1       rel False->False  ngt False->False  css 5/0  files 4->4  => off
+      new private browsing UI. added fx141
+  security.certerrors.felt-privacy-v1           rel False->False  ngt False->False  css 1/0  files 2->2  => off
+      new certificate error pages. added fx141
+  browser.theme.native-theme                    rel False->False  ngt False->False  css 3/0  files 3->3  => off
+      native (system) theme styling. added fx141
+## candidates (not in the ledger)
+  browser.ml.chat.menu                          rel None->True  ngt None->True  css 0/0  UI files 1
+  browser.ml.chat.page                          rel None->False  ngt None->False  css 0/1  UI files 4
+  browser.ml.chat.page.footerBadge              rel None->True  ngt None->True  css 0/1  UI files 3
+  browser.ml.chat.page.menuBadge                rel None->True  ngt None->True  css 0/0  UI files 1
+  browser.urlbar.showDebuggingIcons             rel None->None  ngt None->None  css 1/0  UI files 1
+
+real	3m29.274s
+user	2m50.989s
+sys	0m28.719s

@@ -1,0 +1,1374 @@
+=== browser/components/aboutlogins/content/components/input-field/input-field.css  -0 +2
+  .origin-input
+      + overflow: hidden
+      + text-overflow: ellipsis
+=== browser/components/aboutlogins/content/components/login-item.css  -3 +3
+  input[name = "password"]:focus ~ password-warning
+      - display: block
+  input[name=password]:focus ~ password-warning
+      + display: block
+  input[type = "url"]:focus:not(:user-invalid):invalid ~ origin-warning
+      - display: block
+  input[type = "url"]:focus:user-invalid:not(:placeholder-shown) ~ origin-warning
+      - display: block
+  input[type=url]:focus:not(:user-invalid):invalid ~ origin-warning
+      + display: block
+  input[type=url]:focus:user-invalid:not(:placeholder-shown) ~ origin-warning
+      + display: block
+=== browser/components/aboutwelcome/content/aboutwelcome.css  -5 +7
+  .onboardingContainer .tiles-single-select-section.single-select .select-item
+      - border-radius: 12px
+      + border-radius: var(--border-radius-large)
+  .onboardingContainer .tiles-single-select-section.single-select .select-item:has(.selected)
+      - border-radius: 12px
+      + border-radius: var(--border-radius-large)
+  .onboardingContainer .tiles-single-select-section.theme .select-item
+      - border-radius: 12px
+      + border-radius: var(--border-radius-large)
+  .onboardingContainer .tiles-single-select-section.theme .select-item:has(.selected)
+      - border-radius: 12px
+      + border-radius: var(--border-radius-large)
+  .onboardingContainer:has(.addons-picker-container) .screen[pos=split][fullscreen]
+      + height: auto
+  .onboardingContainer:has(.addons-picker-container) .screen[pos=split][fullscreen] .main-content
+      + min-height: 100vh
+  .onboardingContainer:has(.addons-picker-container) .screen[pos=split][fullscreen] .section-secondary
+      + height: auto
+  .welcome-container .onboardingContainer:has(.addons-picker-container)
+      - min-height: 1080px
+=== browser/components/contextualidentity/content/usercontext.css  -3 +0
+  #vertical-pinned-tabs-container .tabbrowser-tab[usercontextid] > .tab-stack > .tab-background > .tab-context-line
+      - height: auto
+      - margin: 3px 0
+      - width: 2px
+=== browser/components/downloads/content/downloads.css  -1 +1
+  .download-state:not([state=6], [state=8], [state=9] ) .downloadBlockedBadge
+      - display: none
+  .download-state:not([state=6], [state=8], [state=9], [state=10] ) .downloadBlockedBadge
+      + display: none
+=== browser/components/firefoxview/firefoxview.css  -13 +8
+  :root
+      - --fxview-background-color-secondary: var(--newtab-background-color-secondary, #ffffff)
+      + --fxview-background-color-secondary: var(--newtab-background-color-secondary, light-dark(#ffffff, #42414d))
+      - --fxview-border-interactive: var(--border-color-interactive)
+      - --fxview-element-background-active: color-mix(in srgb, var(--fxview-background-color) 80%, currentColor)
+      + --fxview-element-background-active: light-dark(color-mix(in srgb, var(--fxview-background-color) 80%, currentColor), color-mix(in srgb, var(--fxview-background-color) 60%, white))
+      - --fxview-element-background-hover: color-mix(in srgb, var(--fxview-background-color) 90%, currentColor)
+      + --fxview-element-background-hover: light-dark(color-mix(in srgb, var(--fxview-background-color) 90%, currentColor), color-mix(in srgb, var(--fxview-background-color) 80%, white))
+      - --fxview-indicator-stroke-color-hover: #deddde
+      + --fxview-indicator-stroke-color-hover: light-dark(#deddde, #5d5c66)
+      - --fxview-primary-action-background: var(--newtab-primary-action-background, #0061e0)
+      + --fxview-primary-action-background: var(--newtab-primary-action-background, light-dark(#0061e0, #00ddff))
+      - --newtab-background-color: #f9f9fb
+      + --newtab-background-color: light-dark(#f9f9fb, #2b2a33)
+  :root[lwt-newtab-brighttext]
+      + color-scheme: dark
+  :root[lwt-newtab]
+      + color-scheme: light
+  [@media (prefers-color-scheme: dark)] :root
+      - --fxview-element-background-active: color-mix(in srgb, var(--fxview-background-color) 60%, white)
+      - --fxview-element-background-hover: color-mix(in srgb, var(--fxview-background-color) 80%, white)
+      - --fxview-indicator-stroke-color-hover: #5d5c66
+      - --newtab-background-color-secondary: #42414d
+      - --newtab-background-color: #2b2a33
+      - --newtab-primary-action-background: #00ddff
+=== browser/components/firefoxview/fxview-search-textbox.css (removed file)  -43 +0
+=== browser/components/genai/chat.css  -0 +20
+  #browser-container
+      + display: flex
+      + flex-direction: column
+      + flex: 1
+      + min-height: 0
+  #header
+      + border-bottom: 1px solid var(--in-content-border-color)
+  #multi-stage-message-root ~ #summarize-btn-container
+      + display: none
+  #summarize-btn-container
+      + border-top: 1px solid var(--in-content-border-color)
+      + padding: var(--space-large)
+      + position: relative
+  #summarize-btn-container .badge
+      + --badge-background-color-new: var(--color-green-40)
+      + background: var(--badge-background-color-new)
+      + border-radius: var(--border-radius-small)
+      + color: var(--button-text-color-primary-hover)
+      + font-size: var(--font-size-small)
+      + left: 10px
+      + padding: var(--space-xxsmall) var(--space-small)
+      + position: absolute
+      + text-align: center
+      + top: 4px
+      + z-index: 1
+=== browser/components/places/content/places.css  -0 +2
+  #searchFilter
+      + flex: 1
+      + margin: var(--space-small)
+=== browser/components/pocket/content/panels/css/main.compiled.css (removed file)  -1271 +0
+=== browser/components/profiles/content/edit-profile-card.css  -0 +8
+  #header-avatar
+      + border: var(--card-border)
+  .avatar-header-content
+      + align-items: center
+      + display: flex
+      + flex-direction: column
+      + gap: var(--space-small)
+  .avatar-header-content .avatar-selector-parent
+      + position: relative
+  .avatar-header-content profile-avatar-selector
+      + inset-inline-start: -140px
+      + position: absolute
+=== browser/components/profiles/content/profile-avatar-selector.css (new file)  -0 +39
+=== browser/components/profiles/content/profile-card.css  -1 +1
+  :host
+      - --profile-card-radius: 12px
+      + --profile-card-radius: var(--border-radius-large)
+=== browser/components/profiles/content/profiles-group-item.css  -6 +6
+  .wrapper ::slotted(*:first-of-type)
+      - border: 1px solid var(--border-color-interactive)
+      - display: block
+      - outline-offset: var(--focus-outline-offset)
+  .wrapper ::slotted(:not(moz-button):first-of-type)
+      + border: 1px solid var(--border-color-interactive)
+      + display: block
+      + outline-offset: var(--focus-outline-offset)
+  .wrapper:focus-within ::slotted(*:first-of-type)
+      - outline: var(--focus-outline)
+  .wrapper:focus-within ::slotted(:not(moz-button):first-of-type)
+      + outline: var(--focus-outline)
+  .wrapper[checked] ::slotted(*:first-of-type)
+      - border-width: 1px
+      - border: var(--focus-outline)
+  .wrapper[checked] ::slotted(:not(moz-button):first-of-type)
+      + border-width: 1px
+      + border: var(--focus-outline)
+=== browser/components/protections/content/protections.css  -1 +1
+  [@media (prefers-color-scheme: dark)] :root
+      + --gear-icon-fill: rgba(249, 249, 250, 0.6)
+      - --gear-icon-fill: rgba(249, 249, 250, 0.60)
+=== browser/components/sidebar/sidebar-history.css  -1 +1
+  fxview-search-textbox
+      - flex: 1
+  moz-input-search
+      + flex: 1
+=== browser/components/sidebar/sidebar-main.css  -10 +14
+  #sidebar-tools-and-extensions-splitter
+      + border-top: var(--tabstrip-inner-border)
+      + display: block
+      + margin-block-end: var(--space-small)
+      + margin-inline: var(--tab-inner-inline-margin)
+      + min-height: 2px
+  #sidebar-tools-and-extensions-splitter:hover
+      + background-color: var(--focus-outline-color)
+      + border-radius: var(--border-radius-medium)
+  .actions-list
+      + flex-shrink: 0
+      - overflow-x: hidden
+      + overflow: hidden
+  .expanded-button
+      - width: 100%
+  .expanded-button::part(button)
+      - font-size: var(--font-size-large)
+      - font-weight: var(--font-weight)
+      - justify-content: flex-start
+      - padding-inline: calc((var(--button-size-icon) - var(--icon-size-default)) / 2 - var(--border-width))
+  .expanded-button::part(moz-button-label)
+      - opacity: 1
+      - overflow: hidden
+      - text-overflow: ellipsis
+      - white-space: nowrap
+  .tools-and-extensions
+      + width: 100%
+  :host(:not([sidebar-ongoing-animations])) :host([expanded]) .tools-and-extensions[orientation=horizontal][overflowing=true]
+      + padding-block: 0
+  :host([expanded]) .tools-and-extensions[orientation=horizontal]
+      + align-content: flex-start
+  :host([sidebar-positionend]) .more-tools-button::part(button)
+      + transform: scaleX(-1)
+  [@media not -moz-pref("sidebar.visibility", "expand-on-hover")] :host([expanded]) #sidebar-tools-and-extensions-splitter
+      + border-color: transparent
+=== browser/components/sidebar/sidebar-tab-row.css  -0 +2
+  :host([selected])
+      + background-color: var(--button-background-color-primary)
+      + color: var(--button-text-color-primary)
+=== browser/components/sidebar/sidebar.css  -6 +3
+  :root:not([lwt-sidebar])
+      + color-scheme: light dark
+  :root[lwt-sidebar=dark]
+      + color-scheme: dark
+  :root[lwt-sidebar=light]
+      + color-scheme: light
+  fxview-search-textbox::part(container)
+      - height: var(--size-item-large)
+      - width: 100%
+  fxview-search-textbox::part(input)
+      - background-color: var(--sidebar-box-background)
+      - border-radius: var(--border-radius-medium)
+      - border: var(--sidebar-box-border)
+      - color: var(--sidebar-box-color)
+=== browser/themes/linux/places/organizer.css  -14 +2
+  #back-button
+      - list-style-image: url("chrome://browser/skin/back.svg")
+  #back-button:-moz-locale-dir(rtl) > .toolbarbutton-icon
+      - transform: scaleX(-1)
+  #forward-button
+      - list-style-image: url("chrome://browser/skin/forward.svg")
+  #forward-button:-moz-locale-dir(rtl) > .toolbarbutton-icon
+      - transform: scaleX(-1)
+  #placesMenu > menu
+      + min-height: var(--button-min-height)
+  #placesMenu > menu::after
+      - -moz-context-properties: fill
+      - content: url("chrome://global/skin/icons/arrow-down-12.svg")
+      - display: flex
+      - fill: currentColor
+      - height: 12px
+      - width: 12px
+  #placesMenu > menu:hover
+      + color: -moz-buttonhovertext
+      - color: ButtonText
+  #placesToolbar > toolbarbutton > .toolbarbutton-icon
+      - -moz-context-properties: fill
+      - fill: currentColor
+  [@media (-moz-menubar-drag)] #placesToolbar
+      - -moz-window-dragging: drag
+=== browser/themes/osx/downloads/downloads.css  -1 +1
+  :root
+      + --downloads-item-font-size-factor: 0.8
+      - --downloads-item-font-size-factor: 0.80
+=== browser/themes/osx/places/organizer.css  -17 +11
+  #back-button
+      - margin-inline-end: 0 !important
+  #back-button > .toolbarbutton-icon
+      - margin-inline: 3px 2px !important
+  #forward-button
+      - margin-inline-start: 0 !important
+  #forward-button > .toolbarbutton-icon
+      - margin-inline: 2px 3px !important
+  #maintenanceButton
+      - list-style-image: url("chrome://global/skin/icons/arrows-updown.svg")
+  #organizeButton
+      - list-style-image: url("chrome://global/skin/icons/settings.svg")
+  #placesToolbar
+      + --toolbar-item-height: 26px
+      + --toolbar-item-margin: 0px 4px
+      + padding: calc(env(-moz-mac-titlebar-height) + 4px) 4px 3px
+      - padding: env(-moz-mac-titlebar-height) 4px 3px
+  #placesToolbar > toolbarbutton
+      - height: 22px
+      - margin: 4px 4px 5px
+      + margin: var(--toolbar-item-margin)
+      + min-height: var(--toolbar-item-height)
+      - padding: 0
+  #placesToolbar > toolbarbutton:-moz-window-inactive[disabled] > .toolbarbutton-icon
+      - opacity: 0.25
+  #placesToolbar > toolbarbutton:-moz-window-inactive[type=menu][disabled] > .toolbarbutton-menu-dropmarker
+      - opacity: 0.25
+  #placesToolbar > toolbarbutton:not(:hover):-moz-window-inactive
+      + opacity: 0.5
+  #placesToolbar > toolbarbutton:not(:hover):-moz-window-inactive > .toolbarbutton-icon
+      - opacity: 0.5
+  #placesToolbar > toolbarbutton:not(:hover):-moz-window-inactive[type=menu] > .toolbarbutton-menu-dropmarker
+      - opacity: 0.5
+  #placesToolbar > toolbarbutton[disabled]
+      + opacity: 0.5
+  #placesToolbar > toolbarbutton[disabled] > .toolbarbutton-icon
+      - opacity: 0.5
+  #placesToolbar > toolbarbutton[disabled]:-moz-window-inactive
+      + opacity: 0.25
+  #placesToolbar > toolbarbutton[type=menu][disabled] > .toolbarbutton-menu-dropmarker
+      - opacity: 0.5
+  #searchFilter
+      + --input-text-border-color: ButtonBorder
+      + --input-text-min-height: var(--toolbar-item-height)
+      + margin: var(--toolbar-item-margin)
+  #viewMenu
+      - list-style-image: url("chrome://browser/skin/sort.svg")
+=== browser/themes/shared/browser-shared.css  -2 +20
+  #menu_newProfile
+      + -moz-context-properties: fill
+      + fill: currentColor
+      + list-style-image: url(chrome://global/skin/icons/plus.svg)
+  #nav-bar[tabs-hidden]
+      - border-top-style: none
+  #navigator-toolbox[tabs-hidden] > #nav-bar
+      + border-top-style: none
+  #sidebar-tools-overflow
+      + margin-inline: var(--space-large)
+      + width: 17.5em
+  #sidebar-tools-overflow #tools-overflow-list
+      + display: flex
+      + flex-direction: column
+      + gap: var(--space-xsmall)
+      + padding: var(--space-xsmall)
+      + width: 100%
+  #sidebar-tools-overflow #tools-overflow-list .expanded-button
+      + width: 100%
+  #sidebar-tools-overflow #tools-overflow-list .expanded-button::part(button)
+      + font-size: var(--font-size-large)
+      + font-weight: var(--font-weight)
+      + justify-content: flex-start
+      + padding-inline: calc((var(--button-size-icon) - var(--icon-size-default)) / 2 - var(--border-width))
+  #sidebar-tools-overflow #tools-overflow-list .expanded-button::part(moz-button-label)
+      + opacity: 1
+      + overflow: hidden
+      + text-overflow: ellipsis
+      + white-space: nowrap
+  :root
+      - --pocket-icon-fill: #ef4056
+=== browser/themes/shared/customizableui/panelUI-shared.css  -33 +25
+  #PanelUI-profiles .panel-header + toolbarseparator
+      + display: none
+  #PanelUI-profiles > toolbarseparator
+      - display: none
+  #half-height-profile
+      + border-block-end: 1px solid var(--border-color-card)
+  .toolbaritem-combined-buttons:is( :not([cui-areatype=toolbar]), [overflowedItem=true] ) > separator
+      - align-items: stretch
+      - appearance: none
+      - background: var(--panel-separator-color)
+      - height: auto
+      - margin: 0.5em 0
+      - transition-duration: 10ms
+      - transition-property: margin
+      - transition-timing-function: ease
+      - width: 1px
+  .toolbaritem-combined-buttons:is( :not([cui-areatype=toolbar]), [overflowedItem=true] ) > toolbarbutton > .toolbarbutton-icon
+      - margin: 0
+      - min-height: 0
+      - min-width: 0
+  .toolbaritem-combined-buttons:is( :not([cui-areatype=toolbar]), [overflowedItem=true] ) > toolbarbutton:not(.toolbarbutton-1)[disabled]
+      - color: inherit
+      - opacity: 0.4
+  .toolbaritem-combined-buttons:is( :not([cui-areatype=toolbar]), [overflowedItem=true] ):hover > separator
+      - margin: 0
+  .toolbaritem-combined-buttons:is(:not([cui-areatype=toolbar]), [overflowedItem=true]) > separator
+      + color: var(--panel-separator-color)
+  .toolbaritem-combined-buttons:is(:not([cui-areatype=toolbar]), [overflowedItem=true]) > toolbarbutton > .toolbarbutton-icon
+      + margin: 0
+      + min-height: 0
+      + min-width: 0
+  .toolbaritem-combined-buttons:is(:not([cui-areatype=toolbar]), [overflowedItem=true]) > toolbarbutton:not(.toolbarbutton-1)[disabled]
+      + color: inherit
+      + opacity: 0.4
+  .toolbaritem-combined-buttons:where(:not(.unified-extensions-item)):is( :not([cui-areatype=toolbar]), [overflowedItem=true] ) > toolbarbutton
+      - border: 0
+      - flex-direction: row
+      - flex: 1
+      - margin: 0
+      - padding-block: var(--arrowpanel-menuitem-padding-block)
+  .toolbaritem-combined-buttons:where(:not(.unified-extensions-item)):is(:not([cui-areatype=toolbar]), [overflowedItem=true]) > toolbarbutton
+      + border: 0
+      + flex-direction: row
+      + flex: 1
+      + margin: 0
+      + padding-block: var(--arrowpanel-menuitem-padding-block)
+  :is( panelview .toolbarbutton-1, toolbarbutton.subviewbutton, .widget-overflow-list .toolbarbutton-1, .toolbaritem-combined-buttons:is( :not([cui-areatype=toolbar]), [overflowedItem=true] ) > toolbarbutton )
+      - background-color: var(--button-background-color-ghost)
+      - color: var(--button-text-color-ghost)
+  :is( panelview .toolbarbutton-1, toolbarbutton.subviewbutton, .widget-overflow-list .toolbarbutton-1, .toolbaritem-combined-buttons:is( :not([cui-areatype=toolbar]), [overflowedItem=true] ) > toolbarbutton ):focus-visible
+      - outline-offset: var(--focus-outline-inset)
+      - outline: var(--focus-outline)
+  :is( panelview .toolbarbutton-1, toolbarbutton.subviewbutton, .widget-overflow-list .toolbarbutton-1, .toolbaritem-combined-buttons:is( :not([cui-areatype=toolbar]), [overflowedItem=true] ) > toolbarbutton ):not([disabled]):hover
+      - background-color: var(--button-background-color-ghost-hover)
+      - color: var(--button-text-color-ghost-hover)
+  :is( panelview .toolbarbutton-1, toolbarbutton.subviewbutton, .widget-overflow-list .toolbarbutton-1, .toolbaritem-combined-buttons:is( :not([cui-areatype=toolbar]), [overflowedItem=true] ) > toolbarbutton ):not([disabled]):hover:active
+      - background-color: var(--button-background-color-ghost-active)
+      - box-shadow: 0 1px 0 hsla(210, 4%, 10%, 0.03) inset
+      - color: var(--button-text-color-ghost-active)
+  :is( panelview .toolbarbutton-1, toolbarbutton.subviewbutton, .widget-overflow-list .toolbarbutton-1, .toolbaritem-combined-buttons:is( :not([cui-areatype=toolbar]), [overflowedItem=true] ) > toolbarbutton )[disabled]
+      - background-color: var(--button-background-color-ghost-disabled)
+      - color: var(--button-text-color-ghost-disabled)
+      - opacity: var(--button-opacity-disabled)
+  :is( panelview .toolbarbutton-1, toolbarbutton.subviewbutton, .widget-overflow-list .toolbarbutton-1, .toolbaritem-combined-buttons:is(:not([cui-areatype=toolbar]), [overflowedItem=true]) > toolbarbutton )
+      + background-color: var(--button-background-color-ghost)
+      + color: var(--button-text-color-ghost)
+  :is( panelview .toolbarbutton-1, toolbarbutton.subviewbutton, .widget-overflow-list .toolbarbutton-1, .toolbaritem-combined-buttons:is(:not([cui-areatype=toolbar]), [overflowedItem=true]) > toolbarbutton ):focus-visible
+      + outline-offset: var(--focus-outline-inset)
+      + outline: var(--focus-outline)
+  :is( panelview .toolbarbutton-1, toolbarbutton.subviewbutton, .widget-overflow-list .toolbarbutton-1, .toolbaritem-combined-buttons:is(:not([cui-areatype=toolbar]), [overflowedItem=true]) > toolbarbutton ):not([disabled]):hover
+      + background-color: var(--button-background-color-ghost-hover)
+      + color: var(--button-text-color-ghost-hover)
+  :is( panelview .toolbarbutton-1, toolbarbutton.subviewbutton, .widget-overflow-list .toolbarbutton-1, .toolbaritem-combined-buttons:is(:not([cui-areatype=toolbar]), [overflowedItem=true]) > toolbarbutton ):not([disabled]):hover:active
+      + background-color: var(--button-background-color-ghost-active)
+      + box-shadow: 0 1px 0 hsla(210, 4%, 10%, 0.03) inset
+      + color: var(--button-text-color-ghost-active)
+  :is( panelview .toolbarbutton-1, toolbarbutton.subviewbutton, .widget-overflow-list .toolbarbutton-1, .toolbaritem-combined-buttons:is(:not([cui-areatype=toolbar]), [overflowedItem=true]) > toolbarbutton )[disabled]
+      + background-color: var(--button-background-color-ghost-disabled)
+      + color: var(--button-text-color-ghost-disabled)
+      + opacity: var(--button-opacity-disabled)
+=== browser/themes/shared/downloads/downloads.inc.css  -0 +4
+  #downloadsPanel-mainView[showing-private-browsing-choice] > .panel-view-body-unscrollable > #downloadsListBox > richlistitem
+      + display: none
+  #downloadsPanel-privateBrowsing
+      + padding-inline-start: var(--space-medium)
+  #downloadsPanel-privateBrowsing > .panel-header
+      + text-align: start
+  #downloadsPanel-privateBrowsing > toolbarseparator
+      + display: none
+=== browser/themes/shared/migration/migration-wizard.css  -2 +2
+  .deemphasized-text:not(a)
+      + color: var(--text-color-deemphasized)
+  h1
+      - font-size: var(--embedded-wizard-header-font-size, 1.30em)
+      + font-size: var(--embedded-wizard-header-font-size, 1.3em)
+  [@media not (prefers-contrast)] .deemphasized-text
+      - color: var(--text-color-deemphasized)
+=== browser/themes/shared/pageInfo.css  -14 +18
+  [@media (-moz-platform: macos)] #viewGroup > radio
+      - -moz-default-appearance: toolbarbutton
+      - appearance: auto
+      + border-radius: 3px
+      - height: 22px
+      - margin: 0
+      + margin: 0 2px
+      - padding: 0 6px
+      + padding: 3px 6px
+  [@media (-moz-platform: macos)] #viewGroup > radio:hover
+      + background-color: var(--button-background-color-hover)
+      + color: var(--button-text-color-hover)
+  [@media (-moz-platform: macos)] #viewGroup > radio:hover:active
+      + background-color: var(--button-background-color-active)
+      + color: var(--button-text-color-active)
+  [@media (-moz-platform: macos)] #viewGroup > radio[selected]
+      + background-color: var(--button-background-color-hover)
+      + color: var(--button-text-color-hover)
+  [@media (-moz-platform: macos)] #viewGroup > toolbarbutton
+      - -moz-default-appearance: toolbarbutton
+      - appearance: auto
+      + border-radius: 3px
+      - height: 22px
+      - margin: 0
+      + margin: 0 2px
+      - padding: 0 6px
+      + padding: 3px 6px
+  [@media (-moz-platform: macos)] #viewGroup > toolbarbutton:hover
+      + background-color: var(--button-background-color-hover)
+      + color: var(--button-text-color-hover)
+  [@media (-moz-platform: macos)] #viewGroup > toolbarbutton:hover:active
+      + background-color: var(--button-background-color-active)
+      + color: var(--button-text-color-active)
+  [@media (-moz-platform: macos)] #viewGroup > toolbarbutton[selected]
+      + background-color: var(--button-background-color-hover)
+      + color: var(--button-text-color-hover)
+  [@media (-moz-platform: macos) @media (-moz-mac-big-sur-theme: 0)] #viewGroup > radio[selected=true]
+      - color: #fff !important
+      - text-shadow: rgba(0, 0, 0, 0.4) 0 1px
+  [@media (-moz-platform: macos) @media (-moz-mac-big-sur-theme: 0)] #viewGroup > toolbarbutton[checked=true]
+      - color: #fff !important
+      - text-shadow: rgba(0, 0, 0, 0.4) 0 1px
+=== browser/themes/shared/places/organizer-shared.css  -0 +18
+  #back-button
+      + list-style-image: url("chrome://browser/skin/back.svg")
+  #back-button:-moz-locale-dir(rtl) > .toolbarbutton-icon
+      + transform: scaleX(-1)
+  #forward-button
+      + list-style-image: url("chrome://browser/skin/forward.svg")
+  #forward-button:-moz-locale-dir(rtl) > .toolbarbutton-icon
+      + transform: scaleX(-1)
+  #maintenanceButton
+      + list-style-image: url("chrome://global/skin/icons/arrows-updown.svg")
+  #organizeButton
+      + list-style-image: url("chrome://global/skin/icons/settings.svg")
+  #placesMenu > menu > .menu-icon
+      + -moz-context-properties: fill
+      + fill: currentColor
+  #placesMenu > menu::after
+      + -moz-context-properties: fill
+      + content: url("chrome://global/skin/icons/arrow-down-12.svg")
+      + display: flex
+      + fill: currentColor
+      + height: 12px
+      + margin-inline-start: 2px
+      + width: 12px
+  #placesToolbar > toolbarbutton > .toolbarbutton-icon
+      + -moz-context-properties: fill
+      + fill: currentColor
+  #viewMenu
+      + list-style-image: url("chrome://browser/skin/sort.svg")
+=== browser/themes/shared/places/sidebar.css  -14 +9
+  #search-box
+      + flex: 1
+  #sidebar-search-container
+      + padding: var(--space-medium)
+  .sidebar-panel:not([lwt-sidebar])
+      + color-scheme: light dark
+  .sidebar-panel[lwt-sidebar-highlight] .sidebar-placesTreechildren::-moz-tree-cell-text(selected, focus)
+      - color: var(--lwt-sidebar-highlight-text-color, var(--lwt-sidebar-text-color, var(--sidebar-text-color)))
+      + color: var(--lwt-sidebar-highlight-text-color, var(--sidebar-text-color))
+  .sidebar-panel[lwt-sidebar-highlight] .sidebar-placesTreechildren::-moz-tree-image(selected, focus)
+      - color: var(--lwt-sidebar-highlight-text-color, var(--lwt-sidebar-text-color, var(--sidebar-text-color)))
+      + color: var(--lwt-sidebar-highlight-text-color, var(--sidebar-text-color))
+  .sidebar-panel[lwt-sidebar-highlight] .sidebar-placesTreechildren::-moz-tree-twisty(selected, focus)
+      - color: var(--lwt-sidebar-highlight-text-color, var(--lwt-sidebar-text-color, var(--sidebar-text-color)))
+      + color: var(--lwt-sidebar-highlight-text-color, var(--sidebar-text-color))
+  .sidebar-panel[lwt-sidebar]
+      - background-color: var(--lwt-sidebar-background-color)
+      - color: var(--lwt-sidebar-text-color)
+  .sidebar-panel[lwt-sidebar] .sidebar-placesTreechildren::-moz-tree-cell-text(selected)
+      - color: var(--lwt-sidebar-text-color)
+      + color: var(--sidebar-text-color)
+  .sidebar-panel[lwt-sidebar] .sidebar-placesTreechildren::-moz-tree-image(selected)
+      - color: var(--lwt-sidebar-text-color)
+      + color: var(--sidebar-text-color)
+  .sidebar-panel[lwt-sidebar] .sidebar-placesTreechildren::-moz-tree-twisty(selected)
+      - color: var(--lwt-sidebar-text-color)
+      + color: var(--sidebar-text-color)
+  [@media (-moz-platform: linux)] #search-box
+      - margin: 0
+  [@media (-moz-platform: linux)] :root[uidensity=touch] #search-box
+      - min-height: 32px
+  [@media (-moz-platform: macos)] #sidebar-search-container
+      - padding: 4px
+  [@media (-moz-platform: windows)] #search-box
+      - margin: 0
+  [@media (-moz-platform: windows)] #sidebar-search-container
+      - padding: 8px
+  [@media (-moz-platform: windows)] :root[uidensity=touch] #search-box
+      - min-height: 32px
+=== browser/themes/shared/preferences/preferences.css  -1 +2
+  #filter
+      + flex: 1
+  .mission-message > a
+      + font-size: var(--font-size-small)
+  .mission-message-link
+      - font-size: var(--font-size-small)
+=== browser/themes/shared/preferences/privacy.css  -1 +0
+  #changeBlockListLink
+      - margin-inline-start: 56px
+=== browser/themes/shared/preferences/search.css  -0 +4
+  #defaultEngine
+      + max-width: var(--search-engine-name-max-width)
+  #defaultEngine menupopup
+      + max-width: var(--search-engine-name-max-width)
+  #defaultPrivateEngine
+      + max-width: var(--search-engine-name-max-width)
+  #defaultPrivateEngine menupopup
+      + max-width: var(--search-engine-name-max-width)
+=== browser/themes/shared/sidebar.css  -0 +7
+  #sidebar-main[sidebar-ongoing-animations] > sidebar-main::part(overflow-button)
+      + display: none
+  [@media not -moz-pref("sidebar.revamp")] #sidebar
+      + background-color: var(--sidebar-background-color)
+      + color: var(--sidebar-text-color)
+  [@media not -moz-pref("sidebar.revamp")] #sidebar-header
+      + background-color: var(--sidebar-background-color)
+      + color: var(--sidebar-text-color)
+  [@media not -moz-pref("sidebar.revamp")] #sidebar-main
+      + background-color: var(--sidebar-background-color)
+      + color: var(--sidebar-text-color)
+=== browser/themes/shared/syncedtabs/sidebar.css  -3 +4
+  .tabsFilter
+      - flex-grow: 1
+      + flex: 1
+      + margin: var(--space-xsmall)
+  :root[lwt-sidebar]
+      - background-color: var(--lwt-sidebar-background-color)
+      + background-color: var(--sidebar-background-color)
+      - color: var(--lwt-sidebar-text-color)
+      + color: var(--sidebar-text-color)
+=== browser/themes/shared/tabbrowser/tabs.css  -47 +45
+  #pinned-tabs-container:empty + #vertical-pinned-tabs-splitter
+      + display: none
+  #pinned-tabs-container[orient=horizontal]
+      + margin-inline-end: 12px
+  #pinned-tabs-container[orient=horizontal]:empty
+      + display: none
+  #pinned-tabs-container[orient=vertical]
+      + min-height: var(--tab-height-with-margin-padding)
+  #pinned-tabs-container[orient=vertical] .tab-background
+      + border-radius: var(--border-radius-medium)
+  #pinned-tabs-container[orient=vertical]::part(items-wrapper)
+      + flex: 0 1 0
+  #pinned-tabs-container[orient=vertical]::part(overflow-end-indicator)
+      + margin-block: -16px 0
+      + transform: scaleY(-1)
+  #pinned-tabs-container[orient=vertical]::part(overflow-start-indicator)
+      + margin-block: 0 -16px
+  #pinned-tabs-container[orient=vertical]::part(scrollbox)
+      + overflow-y: auto
+      + scrollbar-color: var(--vertical-tabs-scrollbar-color)
+      + scrollbar-width: thin
+  #pinned-tabs-container[orient=vertical]::part(scrollbutton-down)
+      + display: none
+  #pinned-tabs-container[orient=vertical]::part(scrollbutton-up)
+      + display: none
+  #pinned-tabs-container[orient=vertical]:empty
+      + display: none
+  #pinned-tabs-container[orient=vertical]:not([scrolledtoend])::part(overflow-end-indicator)
+      + background-image: linear-gradient(to top, transparent 0%, light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.05)))
+      + background-repeat: no-repeat
+      + height: 16px
+      + pointer-events: none
+      + position: relative
+      + z-index: 1
+  #pinned-tabs-container[orient=vertical]:not([scrolledtostart])::part(overflow-start-indicator)
+      + background-image: linear-gradient(to top, transparent 0%, light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.05)))
+      + background-repeat: no-repeat
+      + height: 16px
+      + pointer-events: none
+      + position: relative
+      + z-index: 1
+  #tabbrowser-tabs[expanded] > :root:not([sidebar-expand-on-hover]) #pinned-tabs-container[orient=vertical] .tab-background
+      + margin-inline: var(--tab-pinned-margin-inline-expanded)
+  #tabbrowser-tabs[expanded] > :root:not([sidebar-expand-on-hover]) #pinned-tabs-container[orient=vertical]::part(items-wrapper)
+      + padding-inline: var(--tab-pinned-container-margin-inline-expanded)
+  #tabbrowser-tabs[expanded] > :root:not([sidebar-expand-on-hover]) #vertical-pinned-tabs-container .tab-background
+      - margin-inline: var(--tab-pinned-margin-inline-expanded)
+  #tabbrowser-tabs[expanded] > :root:not([sidebar-expand-on-hover]) #vertical-pinned-tabs-container::part(items-wrapper)
+      - padding-inline: var(--tab-pinned-container-margin-inline-expanded)
+  #tabbrowser-tabs[haspinnedtabs]:not([positionpinnedtabs])[orient=horizontal] > #tabbrowser-arrowscrollbox > .tabbrowser-tab:nth-child(1 of :not([pinned], [hidden]))
+      - margin-inline-start: 12px
+  #tabbrowser-tabs[orient=horizontal][positionpinnedtabs] > #tabbrowser-arrowscrollbox::part(scrollbox)
+      - padding-inline: var(--tab-selected-shadow-size)
+  #tabbrowser-tabs[positionpinnedtabs] > #tabbrowser-arrowscrollbox > .tabbrowser-tab[pinned]
+      - display: block
+      - position: absolute !important
+  #vertical-pinned-tabs-container
+      - min-height: var(--tab-height-with-margin-padding)
+  #vertical-pinned-tabs-container .tab-background
+      - border-radius: var(--border-radius-medium)
+  #vertical-pinned-tabs-container::part(items-wrapper)
+      - flex: 0 1 0
+  #vertical-pinned-tabs-container::part(overflow-end-indicator)
+      - margin-block: -16px 0
+      - transform: scaleY(-1)
+  #vertical-pinned-tabs-container::part(overflow-start-indicator)
+      - margin-block: 0 -16px
+  #vertical-pinned-tabs-container::part(scrollbox)
+      - overflow-y: auto
+      - scrollbar-color: var(--vertical-tabs-scrollbar-color)
+      - scrollbar-width: thin
+  #vertical-pinned-tabs-container::part(scrollbutton-down)
+      - display: none
+  #vertical-pinned-tabs-container::part(scrollbutton-up)
+      - display: none
+  #vertical-pinned-tabs-container:empty
+      - display: none
+  #vertical-pinned-tabs-container:empty + #vertical-pinned-tabs-splitter
+      - display: none
+  #vertical-pinned-tabs-container:not([scrolledtoend])::part(overflow-end-indicator)
+      - background-image: linear-gradient(to top, transparent 0%, light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.05)))
+      - background-repeat: no-repeat
+      - height: 16px
+      - pointer-events: none
+      - position: relative
+      - z-index: 1
+  #vertical-pinned-tabs-container:not([scrolledtostart])::part(overflow-start-indicator)
+      - background-image: linear-gradient(to top, transparent 0%, light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.05)))
+      - background-repeat: no-repeat
+      - height: 16px
+      - pointer-events: none
+      - position: relative
+      - z-index: 1
+  #vertical-tabs[visible]
+      + flex-grow: 1
+  .tabbrowser-tab:not(:hover) > .tab-stack > #pinned-tabs-container[orient=vertical] .tab-background:not([selected], [multiselected])
+      + background-color: color-mix(in srgb, currentColor 7%, transparent)
+  .tabbrowser-tab:not(:hover) > .tab-stack > #vertical-pinned-tabs-container .tab-background:not([selected], [multiselected])
+      - background-color: color-mix(in srgb, currentColor 7%, transparent)
+  :root
+      - --tab-selected-shadow-size: 2px
+  :root:not([sidebar-expand-on-hover]) #pinned-tabs-container[orient=vertical]
+      + --tab-inline-padding: calc((var(--tab-collapsed-background-width) + 2 * var(--tab-pinned-margin-inline-expanded) - var(--icon-size-default)) / 2)
+  :root:not([sidebar-expand-on-hover]) #pinned-tabs-container[orient=vertical] #tabbrowser-tabs
+      + display: grid
+  :root:not([sidebar-expand-on-hover]) #pinned-tabs-container[orient=vertical] .tab-content
+      + justify-content: center
+  :root:not([sidebar-expand-on-hover]) #vertical-pinned-tabs-container
+      - --tab-inline-padding: calc((var(--tab-collapsed-background-width) + 2 * var(--tab-pinned-margin-inline-expanded) - var(--icon-size-default)) / 2)
+  :root:not([sidebar-expand-on-hover]) #vertical-pinned-tabs-container #tabbrowser-tabs
+      - display: grid
+  :root:not([sidebar-expand-on-hover]) #vertical-pinned-tabs-container .tab-content
+      - justify-content: center
+  :root[privatebrowsingmode] :is( toolbarbutton:not(#firefox-view-button), toolbarpaletteitem:not(#wrapper-firefox-view-button) ) ~ #tabbrowser-tabs
+      - border-inline-start: var(--tabstrip-inner-border)
+      - margin-inline-start: 2px
+      - padding-inline-start: calc(var(--tab-overflow-pinned-tabs-width) + 2px)
+  :root[privatebrowsingmode] :is(toolbarbutton:not(#firefox-view-button), toolbarpaletteitem:not(#wrapper-firefox-view-button)) ~ #tabbrowser-tabs
+      + border-inline-start: var(--tabstrip-inner-border)
+      + margin-inline-start: 2px
+      + padding-inline-start: calc(var(--tab-overflow-pinned-tabs-width) + 2px)
+  :root[uidensity=touch] #tabbrowser-tabs[orient=horizontal] .tabbrowser-tab:not([pinned])
+      - min-width: max(var(--tab-min-width-pref, var(--tab-min-width)), 86px)
+  :root[uidensity=touch] #tabbrowser-tabs[orient=horizontal] .tabbrowser-tab[fadein]:not([pinned])
+      + min-width: max(var(--tab-min-width-pref, var(--tab-min-width)), 86px)
+  [@media not -moz-pref("sidebar.visibility", "expand-on-hover")] #tabbrowser-tabs[orient=horizontal] .tab-audio-button:not([pinned]):not([crashed]):is([soundplaying], [muted], [activemedia-blocked])
+      - display: block
+      + display: flex
+  [@media not -moz-pref("sidebar.visibility", "expand-on-hover")] #tabbrowser-tabs[orient=horizontal] .tabbrowser-tab:is([muted], [soundplaying], [activemedia-blocked]):not([pinned])
+      - min-width: max(var(--tab-min-width-pref, var(--tab-min-width)), 100px)
+  [@media not -moz-pref("sidebar.visibility", "expand-on-hover")] #tabbrowser-tabs[orient=horizontal] .tabbrowser-tab:is([muted], [soundplaying], [activemedia-blocked])[fadein]:not([pinned])
+      + min-width: max(var(--tab-min-width-pref, var(--tab-min-width)), 100px)
+  [@media not -moz-pref("sidebar.visibility", "expand-on-hover")] :root:not([sidebar-expand-on-hover]) #pinned-tabs-container[orient=vertical] .tab-label-container
+      + display: none
+  [@media not -moz-pref("sidebar.visibility", "expand-on-hover")] :root:not([sidebar-expand-on-hover]) #pinned-tabs-container[orient=vertical]::part(items-wrapper)
+      + display: grid
+      + grid-auto-rows: var(--tab-height-with-margin-padding)
+      + grid-template-columns: repeat(auto-fit, minmax(var(--tab-pinned-min-width-expanded), auto))
+  [@media not -moz-pref("sidebar.visibility", "expand-on-hover")] :root:not([sidebar-expand-on-hover]) #tabbrowser-tabs[orient=vertical][expanded] .tab-audio-button:not([pinned]):not([crashed]):is([soundplaying], [muted], [activemedia-blocked])
+      - display: block
+      + display: flex
+  [@media not -moz-pref("sidebar.visibility", "expand-on-hover")] :root:not([sidebar-expand-on-hover]) #vertical-pinned-tabs-container .tab-label-container
+      - display: none
+  [@media not -moz-pref("sidebar.visibility", "expand-on-hover")] :root:not([sidebar-expand-on-hover]) #vertical-pinned-tabs-container::part(items-wrapper)
+      - display: grid
+      - grid-auto-rows: var(--tab-height-with-margin-padding)
+      - grid-template-columns: repeat(auto-fit, minmax(var(--tab-pinned-min-width-expanded), auto))
+=== browser/themes/shared/toolbarbutton-icons.css  -19 +13
+  #save-to-pocket-button
+      - fill: var(--toolbarbutton-icon-fill)
+      - list-style-image: url("chrome://global/skin/icons/pocket-outline.svg")
+  #save-to-pocket-button[open=true]
+      - fill: var(--pocket-icon-fill)
+      - list-style-image: url("chrome://global/skin/icons/pocket.svg")
+  #save-to-pocket-button[pocketed=true]
+      - fill: var(--pocket-icon-fill)
+      - list-style-image: url("chrome://global/skin/icons/pocket.svg")
+  [@media -moz-pref("sidebar.revamp")] #sidebar-button:-moz-locale-dir(ltr):not([positionend])
+      - list-style-image: url("chrome://browser/skin/sidebar-collapsed.svg")
+  [@media -moz-pref("sidebar.revamp")] #sidebar-button:-moz-locale-dir(ltr):not([positionend])[expanded]
+      - list-style-image: url("chrome://browser/skin/sidebar-expanded.svg")
+  [@media -moz-pref("sidebar.revamp")] #sidebar-button:-moz-locale-dir(ltr):not([positionend])[expanded]:hover
+      - list-style-image: url("chrome://browser/skin/sidebar-collapsed.svg")
+  [@media -moz-pref("sidebar.revamp")] #sidebar-button:-moz-locale-dir(ltr)[sidebar-positionend]
+      + list-style-image: url("chrome://browser/skin/sidebar-collapsed-right.svg")
+  [@media -moz-pref("sidebar.revamp")] #sidebar-button:-moz-locale-dir(ltr)[sidebar-positionend][expanded]
+      + list-style-image: url("chrome://browser/skin/sidebar-expanded-right.svg")
+  [@media -moz-pref("sidebar.revamp")] #sidebar-button:-moz-locale-dir(ltr)[sidebar-positionend][expanded]:hover
+      + list-style-image: url("chrome://browser/skin/sidebar-collapsed-right.svg")
+  [@media -moz-pref("sidebar.revamp")] #sidebar-button:-moz-locale-dir(rtl):not([sidebar-positionend])
+      + list-style-image: url("chrome://browser/skin/sidebar-collapsed-right.svg")
+  [@media -moz-pref("sidebar.revamp")] #sidebar-button:-moz-locale-dir(rtl):not([sidebar-positionend])[expanded]
+      + list-style-image: url("chrome://browser/skin/sidebar-expanded-right.svg")
+  [@media -moz-pref("sidebar.revamp")] #sidebar-button:-moz-locale-dir(rtl):not([sidebar-positionend])[expanded]:hover
+      + list-style-image: url("chrome://browser/skin/sidebar-collapsed-right.svg")
+  [@media -moz-pref("sidebar.revamp")] #sidebar-button:-moz-locale-dir(rtl)[positionend]
+      - list-style-image: url("chrome://browser/skin/sidebar-collapsed.svg")
+  [@media -moz-pref("sidebar.revamp")] #sidebar-button:-moz-locale-dir(rtl)[positionend][expanded]
+      - list-style-image: url("chrome://browser/skin/sidebar-expanded.svg")
+  [@media -moz-pref("sidebar.revamp")] #sidebar-button:-moz-locale-dir(rtl)[positionend][expanded]:hover
+      - list-style-image: url("chrome://browser/skin/sidebar-collapsed.svg")
+  [@media -moz-pref("sidebar.revamp")] #sidebar-button[expanded]
+      - list-style-image: url("chrome://browser/skin/sidebar-expanded-right.svg")
+      + list-style-image: url("chrome://browser/skin/sidebar-expanded.svg")
+  [@media -moz-pref("sidebar.revamp")] #sidebar-button[expanded]:hover
+      - list-style-image: url("chrome://browser/skin/sidebar-collapsed-right.svg")
+      + list-style-image: url("chrome://browser/skin/sidebar-collapsed.svg")
+  [@media -moz-pref("sidebar.revamp") @media -moz-pref("sidebar.verticalTabs")] #sidebar-button:-moz-locale-dir(ltr):not([positionend]):hover
+      - list-style-image: url("chrome://browser/skin/sidebar-expanded.svg")
+  [@media -moz-pref("sidebar.revamp") @media -moz-pref("sidebar.verticalTabs")] #sidebar-button:-moz-locale-dir(ltr)[sidebar-positionend]:hover
+      + list-style-image: url("chrome://browser/skin/sidebar-expanded-right.svg")
+  [@media -moz-pref("sidebar.revamp") @media -moz-pref("sidebar.verticalTabs")] #sidebar-button:-moz-locale-dir(rtl):not([sidebar-positionend]):hover
+      + list-style-image: url("chrome://browser/skin/sidebar-expanded-right.svg")
+  [@media -moz-pref("sidebar.revamp") @media -moz-pref("sidebar.verticalTabs")] #sidebar-button:-moz-locale-dir(rtl)[positionend]:hover
+      - list-style-image: url("chrome://browser/skin/sidebar-expanded.svg")
+  [@media -moz-pref("sidebar.revamp") @media -moz-pref("sidebar.verticalTabs")] #sidebar-button:hover
+      - list-style-image: url("chrome://browser/skin/sidebar-expanded-right.svg")
+      + list-style-image: url("chrome://browser/skin/sidebar-expanded.svg")
+  [@media not -moz-pref("sidebar.revamp")] #sidebar-button:-moz-locale-dir(ltr):not([positionend])
+      - list-style-image: url("chrome://browser/skin/sidebars.svg")
+  [@media not -moz-pref("sidebar.revamp")] #sidebar-button:-moz-locale-dir(ltr)[sidebar-positionend]
+      + list-style-image: url("chrome://browser/skin/sidebars-right.svg")
+  [@media not -moz-pref("sidebar.revamp")] #sidebar-button:-moz-locale-dir(rtl):not([sidebar-positionend])
+      + list-style-image: url("chrome://browser/skin/sidebars-right.svg")
+  [@media not -moz-pref("sidebar.revamp")] #sidebar-button:-moz-locale-dir(rtl)[positionend]
+      - list-style-image: url("chrome://browser/skin/sidebars.svg")
+=== browser/themes/shared/toolbarbuttons.css  -11 +8
+  #PlacesToolbarItems > toolbarseparator
+      - appearance: none
+  .toolbaritem-combined-buttons > separator
+      + height: 16px
+      + pointer-events: none
+      + width: 0
+  .toolbaritem-combined-buttons > separator::before
+      + border-inline-start: 1px solid currentColor
+      + content: ""
+  .toolbaritem-combined-buttons > separator:has( + toolbarbutton:not([disabled]):hover)
+      + opacity: 0
+  .toolbaritem-combined-buttons > toolbarbutton:not([disabled]):hover + separator
+      + opacity: 0
+  toolbar .toolbaritem-combined-buttons > separator
+      - background-image: linear-gradient(currentColor 0, currentColor 100%)
+      - background-position: center
+      - background-repeat: no-repeat
+      - background-size: 1px 16px
+      + color: light-dark(color-mix(in srgb, currentColor 20%, transparent), color-mix(in srgb, currentColor 30%, transparent))
+      - height: 16px
+      - margin-inline-end: -1px
+      - opacity: 0.2
+      - width: 1px
+  toolbar .toolbaritem-combined-buttons:hover > separator
+      - display: none
+  toolbar[brighttext] .toolbaritem-combined-buttons > separator
+      - opacity: 0.3
+=== browser/themes/shared/urlbar-dynamic-results.css  -1 +1
+  .urlbarView-dynamic-weather-bottom
+      - margin-top: 0.40em
+      + margin-top: 0.4em
+=== browser/themes/shared/urlbar-searchbar.css  -0 +8
+  #searchmode-switcher-chicklet
+      + max-width: 40%
+  #searchmode-switcher-close
+      + flex-shrink: 0
+  #searchmode-switcher-popup
+      + max-width: var(--search-engine-name-max-width)
+  #searchmode-switcher-title
+      + max-width: var(--search-engine-name-max-width)
+      + overflow: hidden
+      + text-overflow: ellipsis
+      + white-space: nowrap
+  #urlbar-search-mode-indicator-close
+      + flex-shrink: 0
+=== browser/themes/shared/urlbarView.css  -1 +21
+  .urlbarView-results:not([wrap]) .urlbarView-tabGroup-narrowWidthMode
+      + display: none
+  .urlbarView-results[wrap] .urlbarView-tabGroup-fullWidthMode
+      + display: none
+  .urlbarView-results[wrap] .urlbarView-tabGroup-narrowWidthMode
+      + display: inline-block
+  .urlbarView-row[has-action]:is([type=switchtab], [type=remotetab], [type=clipboard]) > .urlbarView-row-inner > .urlbarView-no-wrap > .urlbarView-action.urlbarView-tabGroup
+      + background-color: light-dark(var(--tab-group-color), var(--tab-group-color-invert))
+      + color: light-dark(var(--tab-group-color-pale), var(--tab-group-label-text-dark))
+  .urlbarView-userContext-icon
+      - margin-inline-start: 0.35em
+  [@media -moz-pref("browser.urlbar.scotchBonnet.enableOverride")] .urlbarView-row[has-action]:is([type=switchtab], [type=remotetab], [type=clipboard]) > .urlbarView-row-inner > .urlbarView-no-wrap > .urlbarView-action.urlbarView-switchToTab
+      + background-image: url("chrome://browser/content/firefoxview/view-opentabs.svg")
+      + background-position: 4px center
+      + background-repeat: no-repeat
+      + background-size: var(--urlbarView-favicon-width)
+      + padding-inline-start: calc(var(--urlbarView-favicon-width) + 8px)
+  [@media -moz-pref("browser.urlbar.showDebuggingIcons")] .urlbarView-row[type=adaptive-history] > .urlbarView-row-inner > .urlbarView-no-wrap > .urlbarView-type-icon::before
+      + content: "A"
+  [@media -moz-pref("browser.urlbar.showDebuggingIcons")] .urlbarView-row[type=semantic-history] > .urlbarView-row-inner > .urlbarView-no-wrap > .urlbarView-type-icon::before
+      + content: "S"
+  [@media -moz-pref("browser.urlbar.showDebuggingIcons")] .urlbarView-row[type] > .urlbarView-row-inner > .urlbarView-no-wrap > .urlbarView-type-icon::before
+      + align-items: center
+      + background-color: var(--button-background-color)
+      + border-radius: 50%
+      + display: flex
+      + font-size: 10px
+      + height: 12px
+      + justify-content: center
+      + position: absolute
+      + width: 12px
+=== browser/themes/shared/webRTC-indicator.css  -5 +5
+  :root:is([sharingwindow], [sharingtab]):not([sharingscreen]) > body > #display-share > #screen-share-info
+      + display: none
+  :root:not([sharingscreen], [sharingwindow]) > body > #display-share
+      - display: none
+  :root:not([sharingscreen], [sharingwindow]) > body > #display-share + .separator
+      - display: none
+  :root:not([sharingscreen], [sharingwindow], [sharingtab]) > body > #display-share
+      + display: none
+  :root:not([sharingscreen], [sharingwindow], [sharingtab]) > body > #display-share + .separator
+      + display: none
+  :root[sharingtab] > body > #display-share > #window-share-info
+      + display: none
+  :root[sharingwindow]:not([sharingbrowserwindow]) > body > #display-share > #browser-window-share-info
+      - display: none
+  :root[sharingwindow]:not([sharingscreen]) > body > #display-share > #screen-share-info
+      - display: none
+  :root[sharingwindow]:not([sharingtab]) > body > #display-share > #browser-window-share-info
+      + display: none
+  :root[sharingwindow][sharingbrowserwindow] > body > #display-share > #window-share-info
+      - display: none
+=== browser/themes/windows/browser.css  -35 +15
+  .titlebar-button
+      - -moz-context-properties: stroke
+      + color: inherit
+      + font: round(10px, env(hairline)) / 1 "Segoe Fluent Icons", "Segoe MDL2 Assets"
+      - padding: 8px 17px
+      + padding: 8px 18px
+      - stroke: currentColor
+  .titlebar-button > .toolbarbutton-icon
+      + display: none
+      - height: 12px
+      - width: 12px
+  .titlebar-button > .toolbarbutton-icon:-moz-locale-dir(rtl)
+      - transform: scaleX(-1)
+  .titlebar-button::before
+      + content: inherit
+      + display: inline-block
+  .titlebar-button::before:-moz-locale-dir(rtl)
+      + transform: scaleX(-1)
+  .titlebar-close
+      + content: "\e8bb"
+      - list-style-image: url(chrome://browser/skin/window-controls/close.svg)
+  .titlebar-max
+      + content: "\e922"
+      - list-style-image: url(chrome://browser/skin/window-controls/maximize.svg)
+  .titlebar-min
+      + content: "\e921"
+      - list-style-image: url(chrome://browser/skin/window-controls/minimize.svg)
+  .titlebar-restore
+      + content: "\e923"
+      - list-style-image: url(chrome://browser/skin/window-controls/restore.svg)
+  :root[lwtheme-image] .titlebar-button
+      - -moz-context-properties: unset
+  :root[lwtheme-image] .titlebar-close
+      - list-style-image: url(chrome://browser/skin/window-controls/close-themes.svg)
+  :root[lwtheme-image] .titlebar-max
+      - list-style-image: url(chrome://browser/skin/window-controls/maximize-themes.svg)
+  :root[lwtheme-image] .titlebar-min
+      - list-style-image: url(chrome://browser/skin/window-controls/minimize-themes.svg)
+  :root[lwtheme-image] .titlebar-restore
+      - list-style-image: url(chrome://browser/skin/window-controls/restore-themes.svg)
+  [@media (1.20dppx <= resolution <= 1.45dppx)] .titlebar-button > .toolbarbutton-icon
+      - height: 11.5px
+      - width: 11.5px
+  [@media (1.70dppx <= resolution <= 1.95dppx)] .titlebar-button
+      - padding-inline: 14.1px
+  [@media (1.70dppx <= resolution <= 1.95dppx)] .titlebar-button > .toolbarbutton-icon
+      - height: 10.8px
+      - width: 10.8px
+  [@media (2.20dppx <= resolution <= 2.45dppx)] .titlebar-button
+      - padding-inline: 15.3333px
+  [@media (2.20dppx <= resolution <= 2.45dppx)] .titlebar-button > .toolbarbutton-icon
+      - height: 10.8px
+      - width: 10.8px
+  [@media (2.70dppx <= resolution <= 2.95dppx)] .titlebar-button > .toolbarbutton-icon
+      - height: 10.8px
+      - width: 10.8px
+  [@media (prefers-contrast)] .titlebar-button
+      - background-color: -moz-field
+      - stroke: ButtonText
+  [@media (prefers-contrast)] .titlebar-button:hover
+      + color: SelectedItemText
+      - stroke: SelectedItemText
+  [@media (prefers-contrast)] .titlebar-close
+      - list-style-image: url(chrome://browser/skin/window-controls/close-highcontrast.svg)
+  [@media (prefers-contrast)] .titlebar-max
+      - list-style-image: url(chrome://browser/skin/window-controls/maximize-highcontrast.svg)
+  [@media (prefers-contrast)] .titlebar-min
+      - list-style-image: url(chrome://browser/skin/window-controls/minimize-highcontrast.svg)
+  [@media (prefers-contrast)] .titlebar-restore
+      - list-style-image: url(chrome://browser/skin/window-controls/restore-highcontrast.svg)
+  [@media not (prefers-contrast)] .titlebar-button.titlebar-close:hover
+      + background-color: hsl(355, 86%, 49%)
+      + color: white
+  [@media not (prefers-contrast)] .titlebar-button.titlebar-close:hover:active
+      + background-color: hsl(355, 82%, 69%)
+  [@media not (prefers-contrast)] .titlebar-close:hover
+      - background-color: hsl(355, 86%, 49%)
+      - stroke: white
+  [@media not (prefers-contrast)] .titlebar-close:hover:active
+      - background-color: hsl(355, 82%, 69%)
+=== browser/themes/windows/places/organizer.css  -46 +1
+  #back-button
+      - list-style-image: url("chrome://browser/skin/back.svg")
+  #back-button:-moz-locale-dir(rtl) > .toolbarbutton-icon
+      - transform: scaleX(-1)
+  #forward-button
+      - list-style-image: url("chrome://browser/skin/forward.svg")
+  #forward-button:-moz-locale-dir(rtl) > .toolbarbutton-icon
+      - transform: scaleX(-1)
+  #maintenanceButton
+      - list-style-image: url("chrome://global/skin/icons/arrows-updown.svg")
+  #organizeButton
+      - list-style-image: url("chrome://global/skin/icons/settings.svg")
+  #placesMenu > menu
+      + min-height: var(--button-min-height)
+  #placesMenu > menu > .menu-icon
+      - display: flex
+  #placesMenu > menu > .menubar-text
+      - -moz-context-properties: fill
+      - fill: currentColor
+  #placesMenu > menu > image
+      - -moz-context-properties: fill
+      - fill: currentColor
+  #placesMenu > menu::after
+      - -moz-context-properties: fill
+      - content: url("chrome://global/skin/icons/arrow-down-12.svg")
+      - display: flex
+      - fill: currentColor
+      - height: 12px
+      - margin-inline-start: 2px
+      - width: 12px
+  #placesToolbar > toolbarbutton > .toolbarbutton-icon
+      - -moz-context-properties: fill
+      - fill: currentColor
+  #searchFilter
+      - appearance: none
+      - background-color: var(--organizer-toolbar-field-background)
+      - border-radius: 4px
+      - border: 1px solid var(--organizer-toolbar-field-border-color)
+      - color: var(--organizer-color)
+      - margin: 0
+      - min-height: 24px
+      - padding-block: 2px
+  #searchFilter[focused]
+      - background-color: var(--organizer-toolbar-field-background-focused)
+      - border-color: transparent
+      - box-shadow: var(--organizer-toolbar-field-focus-box-shadow)
+      - outline-offset: -2px
+      - outline: 2px solid var(--organizer-toolbar-field-focus-border-color)
+  #viewMenu
+      - list-style-image: url("chrome://browser/skin/sort.svg")
+  :root
+      - --organizer-toolbar-field-background-focused: Field
+      - --organizer-toolbar-field-background: Field
+      - --organizer-toolbar-field-border-color: ThreeDShadow
+      - --organizer-toolbar-field-focus-border-color: var(--organizer-outline-color)
+      - --organizer-toolbar-field-focus-box-shadow: unset
+  [@media not (prefers-contrast)] :root
+      - --organizer-toolbar-field-background-focused: Field
+      - --organizer-toolbar-field-background: rgb(240, 240, 244)
+      - --organizer-toolbar-field-border-color: transparent
+      - --organizer-toolbar-field-focus-border-color: color-mix(in srgb, var(--organizer-outline-color) 50%, transparent)
+      - --organizer-toolbar-field-focus-box-shadow: 0 1px 3px rgba(0, 0, 0, 0.23)
+  [@media not (prefers-contrast) @media (prefers-color-scheme: dark)] :root
+      - --organizer-toolbar-field-background-focused: rgb(66, 65, 77)
+      - --organizer-toolbar-field-background: rgb(28, 27, 34)
+=== toolkit/content/widgets/infobar.css  -1 +1
+  [@media not (prefers-contrast)] :host(.infobar)
+      - background-color: var(--info-bar-background-color)
+      + background-color: var(--info-bar-background-color-configurable, var(--info-bar-background-color))
+=== toolkit/content/widgets/moz-box-common.css  -0 +1
+  .button
+      + font-family: inherit
+=== toolkit/content/widgets/moz-breadcrumb-group/moz-breadcrumb-group.css (new file)  -0 +19
+=== toolkit/content/widgets/moz-breadcrumb-group/moz-breadcrumb.css (new file)  -0 +13
+=== toolkit/content/widgets/moz-button/moz-button.css  -0 +1
+  .button-background[size=small]
+      + padding-block: var(--space-xxsmall)
+=== toolkit/content/widgets/moz-input-common.css  -0 +5
+  [@layer input-common] :host(.text-truncated-ellipsis) .description
+      + white-space: initial
+  [@layer input-common] :host(.text-truncated-ellipsis) .text-container
+      + display: inline-block
+      + overflow: hidden
+      + text-overflow: ellipsis
+      + width: 100%
+=== toolkit/content/widgets/moz-input-text/moz-input-text.css  -1 +6
+  #input
+      + background-color: var(--input-text-background-color)
+      + color: var(--input-text-color)
+  #input::placeholder
+      + text-overflow: ellipsis
+  #input[type=search]
+      + padding-inline-end: var(--space-xxsmall)
+  :host
+      + --input-text-background-color: Field
+      + --input-text-color: FieldText
+      - --input-text-max-width: 17em
+=== toolkit/content/widgets/moz-reorderable-list/moz-reorderable-list.css (new file)  -0 +10
+=== toolkit/content/widgets/moz-select/moz-select.css  -15 +43
+  .select-chevron-icon
+      + height: var(--icon-size-default)
+      + inset-inline-end: var(--space-medium)
+      + pointer-events: none
+      + position: absolute
+      + width: var(--icon-size-default)
+  .select-option-icon
+      + height: var(--icon-size-default)
+      + inset-inline-start: var(--space-large)
+      + opacity: 0
+      + pointer-events: none
+      + position: absolute
+      + transform: scale(0)
+      + transition: opacity 0.3s ease, transform 0.3s ease
+      + width: var(--icon-size-default)
+  .select-wrapper
+      + -moz-context-properties: fill
+      + align-items: center
+      + border: var(--select-border)
+      + color: var(--select-text-color)
+      + display: flex
+      + fill: var(--select-icon-fill)
+      + overflow: hidden
+      + position: relative
+  .select-wrapper:has(select:disabled)
+      + border-color: var(--select-border-color-disabled)
+      + color: var(--select-text-color-disabled)
+      + opacity: var(--select-opacity-disabled)
+  .select-wrapper:has(select:focus-visible)
+      + outline-offset: var(--focus-outline-offset)
+      + outline: var(--focus-outline)
+  .select-wrapper:has(select:hover)
+      + border-color: var(--select-border-color-hover)
+      + color: var(--select-text-color-hover)
+  .select-wrapper:has(select:open)
+      + border-color: var(--select-border-color-hover)
+      + color: var(--select-text-color-hover)
+  .with-icon select
+      + padding-inline-start: calc(var(--space-large) + var(--icon-size-default) + var(--space-small))
+      + transform: translateX(calc(-1 * (var(--icon-size-default) + var(--space-small))))
+      + transition: transform 0.3s ease
+  .with-icon:has(select:not(:open)) .select-option-icon
+      + opacity: 1
+      + transform: scale(1)
+  .with-icon:has(select:not(:open)) select
+      + transform: translateX(0)
+  :host
+      + --select-border-color-disabled: var(--button-border-color-disabled)
+      + --select-opacity-disabled: var(--button-opacity-disabled)
+      + --select-text-color-disabled: var(--button-text-color-disabled)
+  select
+      - -moz-context-properties: fill
+      - background-image: url("chrome://global/skin/icons/arrow-down.svg")
+      - background-position: calc(100% - var(--space-medium))
+      - background-repeat: no-repeat
+      - background-size: var(--icon-size-default)
+      + border: none
+      - border: var(--select-border)
+      + color: inherit
+      - color: var(--select-text-color)
+      - fill: var(--select-icon-fill)
+  select:dir(rtl)
+      - background-position-x: left var(--space-medium)
+  select:focus-visible
+      + outline-offset: unset
+      - outline-offset: var(--focus-outline-offset)
+      + outline: none
+      - outline: var(--focus-outline)
+  select:hover
+      - border-color: var(--select-border-color-hover)
+      - color: var(--select-text-color-hover)
+  select:open
+      - border-color: var(--select-border-color-hover)
+      - color: var(--select-text-color-hover)
+=== toolkit/themes/linux/global/autocomplete.css  -0 +1
+  .autocomplete-richlistbox
+      + border: 0
+=== toolkit/themes/linux/global/richlistbox.css  -0 +1
+  richlistbox
+      + border: 1px solid ThreeDShadow
+=== toolkit/themes/osx/global/autocomplete.css  -0 +1
+  .autocomplete-richlistbox
+      + border: 0
+=== toolkit/themes/osx/global/in-content/common.css  -5 +0
+  xul|search-textbox::part(search-sign)
+      - -moz-context-properties: fill, fill-opacity
+      - fill-opacity: 0.8
+      - fill: currentColor
+      - list-style-image: url(chrome://global/skin/icons/search-textbox.svg)
+      - margin-inline-end: 5px
+=== toolkit/themes/osx/global/richlistbox.css  -0 +1
+  richlistbox
+      + border: 1px solid ThreeDShadow
+=== toolkit/themes/osx/global/toolbar.css  -3 +1
+  toolbarseparator
+      - -moz-default-appearance: separator
+      - appearance: auto
+      - margin: 3px 4px
+      + min-width: 2px
+=== toolkit/themes/osx/mozapps/update/updates.css  -2 +3
+  #update-button-box
+      - -moz-default-appearance: statusbar
+      - appearance: auto
+      + background-color: -moz-sidebar
+      + border-top: 1px solid -moz-sidebarborder
+      + color: -moz-sidebartext
+=== toolkit/themes/shared/aboutReader.css  -3 +6
+  .moz-reader-content .wp-caption-text
+      + font-size: 0.9em
+      + font-style: italic
+      + line-height: 1.48em
+  .moz-reader-content .wp-caption-text .moz-reader-content figcaption
+      - font-size: 0.9em
+      - font-style: italic
+      - line-height: 1.48em
+  .moz-reader-content figcaption
+      + font-size: 0.9em
+      + font-style: italic
+      + line-height: 1.48em
+=== toolkit/themes/shared/design-system/tokens-brand.css  -0 +2
+  [@layer tokens-foundation] :host(.anonymous-content-host)
+      + --font-size-xsmall: 0.733rem
+  [@layer tokens-foundation] :root
+      + --font-size-xsmall: 0.733rem
+=== toolkit/themes/shared/design-system/tokens-platform.css  -0 +2
+  [@layer tokens-foundation] :host(.anonymous-content-host)
+      + --font-size-xsmall: unset
+  [@layer tokens-foundation] :root
+      + --font-size-xsmall: unset
+=== toolkit/themes/shared/design-system/tokens-shared.css  -6 +8
+  [@layer tokens-foundation] :host(.anonymous-content-host)
+      + --border-radius-large: 12px
+      + --color-orange-100: oklch(27% 0.1 50)
+      - --color-orange-100: oklch(27% 0.10 50)
+      + --color-orange-10: oklch(90% 0.1 50)
+      - --color-orange-10: oklch(90% 0.10 50)
+      + --color-orange-70: oklch(48% 0.2 50)
+      - --color-orange-70: oklch(48% 0.20 50)
+  [@layer tokens-foundation] :root
+      + --border-radius-large: 12px
+      + --color-orange-100: oklch(27% 0.1 50)
+      - --color-orange-100: oklch(27% 0.10 50)
+      + --color-orange-10: oklch(90% 0.1 50)
+      - --color-orange-10: oklch(90% 0.10 50)
+      + --color-orange-70: oklch(48% 0.2 50)
+      - --color-orange-70: oklch(48% 0.20 50)
+=== toolkit/themes/shared/global-shared.css  -12 +13
+  :root
+      + --search-engine-name-max-width: 25em
+  :root[lwtheme]
+      - color-scheme: light
+  :root[lwtheme] .browser-toolbox-background
+      + color-scheme: light
+  :root[lwtheme][lwtheme-brighttext]
+      - color-scheme: dark
+  :root[lwtheme][lwtheme-brighttext] .browser-toolbox-background
+      + color-scheme: dark
+  html|input:where(:not([type="radio" i], [type="checkbox" i], [type="range" i]))
+      + appearance: none
+      + background-color: var(--input-bgcolor, Field)
+      + border-radius: var(--border-radius-small)
+      + border: 1px solid var(--input-border-color)
+      + color: var(--input-color, FieldText)
+      + margin: 0
+      + padding: var(--space-small)
+  html|input:where(:not([type="radio" i], [type="checkbox" i], [type="range" i])):where(:focus-visible)
+      + outline-offset: var(--focus-outline-inset)
+      + outline: var(--focus-outline)
+  html|input:where(:not([type="radio" i], [type="checkbox" i], [type="range" i])):where(:user-invalid)
+      + border-color: var(--outline-color-error)
+  html|input:where(:not([type=radio i], [type=checkbox i], [type=range i]))
+      - appearance: none
+      - background-color: var(--input-bgcolor, Field)
+      - border-radius: var(--border-radius-small)
+      - border: 1px solid var(--input-border-color)
+      - color: var(--input-color, FieldText)
+      - margin: 0
+      - padding: var(--space-small)
+  html|input:where(:not([type=radio i], [type=checkbox i], [type=range i])):where(:focus-visible)
+      - outline-offset: var(--focus-outline-inset)
+      - outline: var(--focus-outline)
+  html|input:where(:not([type=radio i], [type=checkbox i], [type=range i])):where(:user-invalid)
+      - border-color: var(--outline-color-error)
+=== toolkit/themes/shared/in-content/common-shared.css  -42 +15
+  :host(.anonymous-content-host)
+      + --dialog-warning-text-color: light-dark(var(--red-60), var(--red-40))
+      - --dialog-warning-text-color: var(--red-60)
+      - --in-content-border-color: #d7d7db
+      + --in-content-border-color: light-dark(#d7d7db, rgba(249, 249, 250, 0.2))
+      + --in-content-border-invalid: light-dark(var(--red-50), rgb(255, 132, 139))
+      - --in-content-border-invalid: var(--red-50)
+      - --in-content-box-info-background: #f0f0f4
+      + --in-content-box-info-background: light-dark(#f0f0f4, rgba(249, 249, 250, 0.15))
+      + --in-content-page-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254))
+      - --in-content-page-color: rgb(21, 20, 26)
+      + --in-content-primary-button-text-color: light-dark(rgb(251, 251, 254), rgb(43, 42, 51))
+      - --in-content-primary-button-text-color: rgb(251, 251, 254)
+      - --in-content-table-background: #f8f8fa
+      + --in-content-table-background: light-dark(#f8f8fa, rgb(35, 34, 43))
+  :root
+      + --dialog-warning-text-color: light-dark(var(--red-60), var(--red-40))
+      - --dialog-warning-text-color: var(--red-60)
+      - --in-content-border-color: #d7d7db
+      + --in-content-border-color: light-dark(#d7d7db, rgba(249, 249, 250, 0.2))
+      + --in-content-border-invalid: light-dark(var(--red-50), rgb(255, 132, 139))
+      - --in-content-border-invalid: var(--red-50)
+      - --in-content-box-info-background: #f0f0f4
+      + --in-content-box-info-background: light-dark(#f0f0f4, rgba(249, 249, 250, 0.15))
+      + --in-content-page-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254))
+      - --in-content-page-color: rgb(21, 20, 26)
+      + --in-content-primary-button-text-color: light-dark(rgb(251, 251, 254), rgb(43, 42, 51))
+      - --in-content-primary-button-text-color: rgb(251, 251, 254)
+      - --in-content-table-background: #f8f8fa
+      + --in-content-table-background: light-dark(#f8f8fa, rgb(35, 34, 43))
+  xul|search-textbox
+      - appearance: none
+      - background-color: var(--background-color-box)
+      - border-radius: 4px
+      - border: 1px solid var(--in-content-box-border-color)
+      - color: inherit
+      - min-height: var(--input-text-min-height)
+      - padding-inline: 8px
+  xul|search-textbox[disabled=true]
+      - opacity: 0.4
+  xul|search-textbox[focused]
+      - border-color: transparent
+      - outline-offset: -1px
+      - outline: var(--in-content-focus-outline)
+  [@media (prefers-color-scheme: dark)] :host(.anonymous-content-host)
+      - --dialog-warning-text-color: var(--red-40)
+      - --in-content-border-color: rgba(249, 249, 250, 0.2)
+      - --in-content-border-invalid: rgb(255, 132, 139)
+      - --in-content-box-info-background: rgba(249, 249, 250, 0.15)
+      - --in-content-page-color: rgb(251, 251, 254)
+      - --in-content-primary-button-text-color: rgb(43, 42, 51)
+      - --in-content-table-background: rgb(35, 34, 43)
+      - scrollbar-color: rgba(249, 249, 250, 0.4) rgba(20, 20, 25, 0.3)
+  [@media (prefers-color-scheme: dark)] :root
+      - --dialog-warning-text-color: var(--red-40)
+      - --in-content-border-color: rgba(249, 249, 250, 0.2)
+      - --in-content-border-invalid: rgb(255, 132, 139)
+      - --in-content-box-info-background: rgba(249, 249, 250, 0.15)
+      - --in-content-page-color: rgb(251, 251, 254)
+      - --in-content-primary-button-text-color: rgb(43, 42, 51)
+      - --in-content-table-background: rgb(35, 34, 43)
+      - scrollbar-color: rgba(249, 249, 250, 0.4) rgba(20, 20, 25, 0.3)
+  [@media (prefers-color-scheme: dark) @media not (forced-colors)] :root[dialogroot]
+      - --in-content-page-background: #42414d
+  [@media (prefers-color-scheme: dark) and (not (forced-colors))] :root[dialogroot]
+      + --in-content-page-background: #42414d
+=== toolkit/themes/shared/media/textrecognition.css  -1 +1
+  .textrecognition
+      + font: normal normal normal 100% / normal sans-serif
+      - font: normal normal normal 100%/normal sans-serif
+=== toolkit/themes/shared/media/videocontrols.css  -1 +1
+  .videocontrols
+      + font: normal normal normal 100% / normal sans-serif !important
+      - font: normal normal normal 100%/normal sans-serif !important
+=== toolkit/themes/shared/menu.css  -1 +6
+  menubar > menu > .menu-icon
+      - display: none
+  menuitem[badge]::after
+      + border-radius: var(--border-radius-small)
+      + border: 1px solid
+      + color: var(--text-color-deemphasized)
+      + content: attr(badge)
+      + margin-inline-start: var(--space-small)
+      + padding: var(--space-xxsmall) var(--space-small)
+=== toolkit/themes/shared/search-textbox.css (removed file)  -50 +0
+=== toolkit/themes/shared/toolbarbutton.css  -5 +3
+  toolbarbutton
+      - background-color: transparent
+  [@media (-moz-platform: linux)] toolbarbutton:where(:hover)
+      - color: -moz-buttonhovertext
+  [@media (-moz-platform: linux)] toolbarbutton:where([checked=true], :hover:active, [open=true])
+      - color: ButtonText
+  [@media (-moz-platform: windows)] toolbarbutton:focus-visible
+      - outline-offset: calc(-1 * var(--default-focusring-width) - 1px)
+      - outline: var(--default-focusring)
+  [@media not (-moz-platform: macos)] toolbarbutton:where(:focus-visible)
+      + outline: auto
+  [@media not (-moz-platform: macos)] toolbarbutton:where(:hover)
+      + color: -moz-buttonhovertext
+  [@media not (-moz-platform: macos)] toolbarbutton:where(:hover:active, [checked=true], [open=true])
+      + color: -moz-buttonactivetext
+=== toolkit/themes/shared/tree/tree.css  -2 +2
+  .tree-columnpicker-button
+      + border-block: 0
+  tree
+      - -moz-default-appearance: listbox
+      - appearance: auto
+      + border: 1px solid ThreeDShadow
+=== toolkit/themes/windows/global/button.css  -3 +7
+  button
+      + border: 1px solid Buttonborder
+      - border: 1px solid ThreeDLightShadow
+      + padding-block: 2px 3px
+      + padding-inline: 5px
+      - padding: 2px 3px
+  button:where(:hover)
+      + border-color: -moz-buttonhoverborder
+  button:where(:hover:active)
+      + border-color: -moz-buttonactiveborder
+  button:where([disabled=true])
+      + background-color: -moz-buttondisabledface
+      - background-color: ButtonFace
+      + border-color: -moz-buttondisabledborder
+=== toolkit/themes/windows/global/toolbar.css  -2 +1
+  toolbarseparator
+      - -moz-default-appearance: separator
+      - appearance: auto
+      + min-width: 2px
+=== toolkit/themes/windows/global/wizard.css  -3 +0
+  .wizard-button[dlgtype=back]
+      - margin-inline-end: 0 !important
+  .wizard-button[dlgtype=finish]
+      - margin-inline-start: 0 !important
+  .wizard-button[dlgtype=next]
+      - margin-inline-start: 0 !important

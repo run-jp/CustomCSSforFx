@@ -1,0 +1,43 @@
+## release default changed
+  browser.contentblocking.customBlockList.preferences.ui.enabled: false -> (none)
+  browser.contextual-services.contextId.rust-component.enabled: false -> true
+  browser.ipProtection.enabled: (none) -> false
+  browser.ml.chat.menu: (none) -> true
+  browser.ml.chat.page: (none) -> false
+  browser.ml.chat.page.footerBadge: (none) -> true
+  browser.ml.chat.page.menuBadge: (none) -> true
+  browser.ml.chat.prompts.1: '{"id":"explain","l10nId":"genai-prompts-explain"}' -> '{"id":"explain","l10nId":"genai-prompts-explain","targeting":"contentType != \'page\'"}'
+  browser.ml.chat.prompts.2: '{"id":"simplify","l10nId":"genai-prompts-simplify","targeting":"channel==\'nightly\'"}' -> (none)
+  browser.ml.chat.prompts.3: '{"id":"quiz","l10nId":"genai-prompts-quiz","targeting":"!provider|regExpMatch(\'gemini\') || region == \'US\'"}' -> '{"id":"quiz","l10nId":"genai-prompts-quiz","targeting":"(!provider|regExpMatch(\'gemini\') || region == \'US\') && contentType != \'page\'"}'
+  browser.ml.chat.prompts.4: '{"id":"proofread", "l10nId":"genai-prompts-proofread"}' -> '{"id":"proofread", "l10nId":"genai-prompts-proofread","targeting":"contentType != \'page\'"}'
+  browser.newtabpage.activity-stream.discoverystream.hideDescriptions.enabled: false -> true
+  browser.newtabpage.activity-stream.discoverystream.sendToPocket.enabled: true -> (none)
+  browser.newtabpage.activity-stream.discoverystream.shortcuts.personalization.locale-config: (none) -> "en-US,en-GB,en-CA"
+  browser.newtabpage.activity-stream.discoverystream.shortcuts.personalization.region-config: (none) -> ""
+  browser.newtabpage.activity-stream.newtabLayouts.variant-a: false -> (none)
+  browser.newtabpage.activity-stream.newtabLayouts.variant-b: true -> (none)
+  browser.newtabpage.activity-stream.unifiedAds.adsFeed.tiles.enabled: false -> (none)
+  browser.screenshots.dir: (none) -> ""
+  browser.screenshots.folderList: (none) -> 1
+  browser.urlbar.amp.featureGate: (none) -> false
+  browser.urlbar.quicksuggest.mlInitDelaySeconds: (none) -> 0
+  browser.urlbar.suggest.amp: (none) -> true
+  browser.urlbar.suggest.wikipedia: (none) -> true
+  browser.urlbar.unitConversion.enabled: false -> true
+  browser.urlbar.wikipedia.featureGate: (none) -> false
+  devtools.aboutdebugging.showReduxActionsInConsole: (none) -> false
+  devtools.responsive.dynamicToolbar.enabled: (none) -> false
+  nimbus.profilesdatastoreservice.read.enabled: (none) -> false
+  services.sync.prefs.sync-seen.browser.newtabpage.activity-stream.section.highlights.includePocket: false -> (none)
+  services.sync.prefs.sync.browser.newtabpage.activity-stream.section.highlights.includePocket: true -> (none)
+  sidebar.notification.badge.aichat: (none) -> false
+## Nightly/early-beta default changed (release unchanged)
+  browser.contentblocking.customBlockList.preferences.ui.enabled: false -> (none)
+  browser.ml.chat.prompts.2: '{"id":"simplify","l10nId":"genai-prompts-simplify","targeting":"channel==\'nightly\'"}' -> (none)
+  browser.newtabpage.activity-stream.discoverystream.sendToPocket.enabled: true -> (none)
+  browser.newtabpage.activity-stream.newtabLayouts.variant-a: false -> (none)
+  browser.newtabpage.activity-stream.newtabLayouts.variant-b: true -> (none)
+  browser.newtabpage.activity-stream.unifiedAds.adsFeed.tiles.enabled: false -> (none)
+  dom.security.credentialmanagement.identity.heavyweight.enabled: true -> (none)
+  services.sync.prefs.sync-seen.browser.newtabpage.activity-stream.section.highlights.includePocket: false -> (none)
+  services.sync.prefs.sync.browser.newtabpage.activity-stream.section.highlights.includePocket: true -> (none)

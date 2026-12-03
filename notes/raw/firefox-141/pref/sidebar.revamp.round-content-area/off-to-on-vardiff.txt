@@ -1,0 +1,27 @@
+--button-icon-fill  [1 CCSS files]
+   - 
+   + transparent
+--in-content-button-background-hover  [1 CCSS files]
+   - rgba(12,12,13,.1)
+   + rgba(12, 12, 13, 0.1)
+--in-content-page-background  [3 CCSS files]
+   - #A4000F
+   + #a4000f
+--in-content-page-color  [1 CCSS files]
+   - rgb(251,251,254)
+   + light-dark(rgb(21, 20, 26), rgb(251, 251, 254))
+--link-color  [1 CCSS files]
+   - #8080FF
+   + #8080ff
+--panel-background  [1 CCSS files]
+   - hsla(0,0%,40%,.85) | rgba(249,249,250,.8) no-repeat center var(--autoscroll-background-image)
+   + hsla(0, 0%, 40%, 0.85) | rgba(249, 249, 250, 0.8) no-repeat center var(--autoscroll-background-image)
+--tab-loading-fill  [2 CCSS files]
+   - #0A84FF
+   + #0a84ff
+--toolbar-bgcolor  [16 CCSS files]
+   - rgba(255,255,255,.4)
+   + light-dark(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.15)) | rgba(255, 255, 255, 0.4)
+--toolbar-field-background-color  [3 CCSS files]
+   - light-dark(rgba(0, 0, 0, .05), rgba(0, 0, 0, .3))
+   + light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3))

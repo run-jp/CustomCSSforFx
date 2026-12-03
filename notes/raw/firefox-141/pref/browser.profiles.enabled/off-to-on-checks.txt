@@ -1,0 +1,24 @@
+## identifiers that vanished entirely (ccss_hits)
+  .searchButton 1 ['css/locationbar/identitybox_replace_search_icon_with_globe.css']
+  [haspinnedtabs 3 ['css/tabs/default_tabs_photon.css', 'css/tabs/default_tabs_photon_alt.css', 'css/tabs/default_tabs_reduce_spaces.css']
+  [positionpinnedtabs 6 ['css/tabs/classic_squared_tabs.css', 'css/tabs/classic_squared_tabs_australized.css', 'css/tabs/default_tabs_photon.css', 'css/tabs/default_tabs_photon_alt.css']
+## #id / .class gone as that kind (word may survive)
+#blocklistsTree 2 ['css/aboutpreferences/preferences_alternative_appearance.css', 'css/aboutpreferences/preferences_alternative_appearance_v2.css']
+#pocket-button 2 ['css/buttons/icons_colorized.css', 'css/toolbars/toolbar_mode_icons_and_text.css']
+#save-to-pocket-button 18 ['css/buttons/icons_custom_icons.css', 'css/buttons/icons_custom_icons_crystal.css', 'css/buttons/icons_custom_icons_firebird.css', 'css/buttons/icons_custom_icons_fx1.css', 'css/buttons/icons_custom_icons_fx12_colorized.css']
+## var() used by CCSS whose definition is gone
+## variables CCSS overrides that Firefox stopped reading
+## [attr="true"] selectors vs toggleAttribute
+checked value-uses 62->61 toggleAttribute 2->2  CCSS files 2
+disabled value-uses 174->171 toggleAttribute 5->5  CCSS files 29
+focused value-uses 6->5 toggleAttribute 2->2  CCSS files 1
+open value-uses 16->14 toggleAttribute 6->6  CCSS files 8
+overflowedItem value-uses 14->13 toggleAttribute 0->0  CCSS files 15
+remote value-uses 17->16 toggleAttribute 0->0  CCSS files 2
+selected value-uses 50->49 toggleAttribute 7->7  CCSS files 5
+## #id/.class newly hidden by Firefox's own CSS (display: none)
+## layout declarations (position/overflow/display/contain/box-sizing) changed for #id/.class CCSS uses
+.search-container 2 ['css/aboutpreferences/preferences_alternative_appearance.css', 'css/aboutpreferences/preferences_alternative_appearance_v2.css']
+   - display: inline-flex
+   - overflow: hidden
+   - position: relative
