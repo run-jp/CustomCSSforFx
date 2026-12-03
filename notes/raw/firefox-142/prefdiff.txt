@@ -1,0 +1,31 @@
+## release default changed
+  browser.link.alternative_click.block_javascript: (none) -> true
+  browser.ml.chat.maxLength: (none) -> 7000
+  browser.newtabpage.activity-stream.discoverystream.placements.contextualBanners: (none) -> ""
+  browser.newtabpage.activity-stream.discoverystream.placements.contextualBanners.counts: (none) -> ""
+  browser.newtabpage.activity-stream.discoverystream.placements.spocs: "newtab_spocs" -> "newtab_stories_1, newtab_stories_2, newtab_stories_3, newtab_stories_4, newtab_stories_5, newtab_stories_6"
+  browser.newtabpage.activity-stream.discoverystream.placements.spocs.counts: "6" -> "1,1,1,1,1,1"
+  browser.newtabpage.activity-stream.discoverystream.spoc-positions: "1,5,7,11,18,20" -> "2,4,8,13,17,20"
+  browser.newtabpage.resource-mapping.log: (none) -> false
+  browser.newtabpage.trainhopAddon.xpiBaseURL: (none) -> "https://archive.mozilla.org/pub/system-addons/newtab/"
+  browser.tabs.groups.smart.searchTopicEnabled: (none) -> true
+  browser.urlbar.deduplication.enabled: false -> true
+  browser.urlbar.merino.ohttpConfigURL: (none) -> ""
+  browser.urlbar.merino.ohttpRelayURL: (none) -> ""
+  devtools.netmonitor.response.ui.limit: 10240 -> (none)
+  extensions.formautofill.creditCards.os-auth.locked.enabled: (none) -> false
+  nimbus.profilesdatastoreservice.sync.enabled: (none) -> false
+  security.allow_eval_in_parent_process: false -> (none)
+  security.allow_eval_with_system_principal: false -> (none)
+  sidebar.installed.extensions: (none) -> ""
+  signon.management.page.os-auth.locked.enabled: (none) -> false
+  termsofuse.acceptedDate: (none) -> "0"
+  termsofuse.acceptedVersion: (none) -> 0
+  termsofuse.bypassNotification: (none) -> true
+  termsofuse.currentVersion: (none) -> 4
+  termsofuse.minimumVersion: (none) -> 4
+## Nightly/early-beta default changed (release unchanged)
+  browser.newtabpage.activity-stream.telemetry.privatePing.enabled: true -> false
+  devtools.netmonitor.response.ui.limit: 10240 -> (none)
+  security.allow_eval_in_parent_process: false -> (none)
+  security.allow_eval_with_system_principal: false -> (none)

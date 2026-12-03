@@ -168,6 +168,7 @@ git diff master work -- current legacy    # 空であること
 - **firefox.js 以外で既定値が決まる pref**:`StaticPrefList.yaml` などは取得していない。`prefscope.py` で、その pref を読むファイルを見る。
 - **Nimbus での段階的な有効化**:一部の利用者だけ、既定と違う状態になる。台帳の pref を nightly-on の段から追えば、多くは前もって対応できる。
 - **見た目の値の変化**:`vardiff.py` は変数の値だけを見る。高さや余白が合っているかは実機でしか分からない。
+- **操作中だけの見た目**:タブのドラッグ中の `[dragtarget]` のように、操作している間だけ付く属性で配置が変わると、静止した画面では分からない(142 の `default_tabs_photon*.css`。ドラッグ中のタブが `position: absolute` になって高さが縮む)。`propdiff.py` でこの種の属性の `position` や `z-index` が変わったら、実機で操作して確かめる項目に入れる。
 - **JS が動的に付ける属性・id**:`attrcheck.py`、`jshiddencheck.py` で拾えるのは決まった書き方だけ。
 - **誤検出**:クラスは Firefox の CSS 側しか見ていないので、マークアップに残っているクラスを「消えた」と出すことがある。
 - **pref ごとに JS が作る要素を変える場合**:`if (nova) { … } else { … }` のように、pref で作る要素そのものが変わると、on 側の比較では「CSS から消えた」とだけ出る。マークアップや JS に名前が残っていても、その pref のときに作られているとは限らない(155 の `.urlbarView-userContext-*`。Nova では作られない)。「消えた」と出たら、作っている JS を開いて分岐を確かめる。

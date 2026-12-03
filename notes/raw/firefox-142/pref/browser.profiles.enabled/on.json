@@ -1,0 +1,1328 @@
+{
+ "ids_removed": {
+  "PanelUI-savetopocket": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "content-blocking-and-isolating-etp-warning-description-2": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "context-remove-all-highlights": [
+   "browser/base/content/browser-context.inc"
+  ],
+  "contextmenu-shim": [
+   "toolkit/components/ml/docs/extensions-api-example/background.js"
+  ],
+  "contextual-manager-view-alert-button": [
+   "toolkit/components/satchel/megalist/content/components/password-card/password-card.mjs"
+  ],
+  "contextual-manager-view-alert-heading": [
+   "toolkit/components/satchel/megalist/content/components/password-card/password-card.mjs"
+  ],
+  "custom-image": [
+   "browser/components/profiles/content/profile-avatar-selector.mjs"
+  ],
+  "edit-profile-page-avatar-header-2": [
+   "browser/components/profiles/content/edit-profile-card.mjs"
+  ],
+  "generate-alt-text": [
+   "toolkit/components/ml/docs/extensions-api-example/background.js"
+  ],
+  "grant": [
+   "toolkit/components/ml/docs/extensions-api-example/settings.html"
+  ],
+  "onboard": [
+   "toolkit/components/ml/docs/extensions-api-example/settings.html"
+  ],
+  "screenshot-button": [
+   "browser/components/screenshots/ScreenshotsUtils.sys.mjs"
+  ],
+  "text-action-remove-all-highlights": [
+   "browser/base/content/browser-context.inc"
+  ],
+  "urlbar-result-action-calculator-result-scientific-notation": [
+   "browser/components/urlbar/UrlbarProviderCalculator.sys.mjs"
+  ]
+ },
+ "ids_added": {
+  "AmazonAdSystem": [
+   "browser/extensions/webcompat/data/shims.js"
+  ],
+  "PanelUI-ipprotection": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "PanelUI-ipprotection-content": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "PanelUI-ipprotection-content-container": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "PanelUI-ipprotection-header": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "PanelUI-ipprotection-header-bar": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "PanelUI-ipprotection-header-container": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "TEST_MULTI_TILES_SURVEY": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "TEST_PROFILE_SPOTLIGHT": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "avatar-selection-container": [
+   "browser/components/profiles/content/profile-avatar-selector.mjs"
+  ],
+  "avatar-selector-add-image": [
+   "browser/components/profiles/content/profile-avatar-selector.mjs"
+  ],
+  "avatar-selector-crop": [
+   "browser/components/profiles/content/profile-avatar-selector.mjs"
+  ],
+  "checkbox-4": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "connection-details": [
+   "browser/components/ipprotection/content/ipprotection-content.mjs"
+  ],
+  "connection-details-and-toggle": [
+   "browser/components/ipprotection/content/ipprotection-content.mjs"
+  ],
+  "connection-icon": [
+   "browser/components/ipprotection/content/ipprotection-content.mjs"
+  ],
+  "connection-time": [
+   "browser/components/ipprotection/content/ipprotection-content.mjs"
+  ],
+  "connection-title": [
+   "browser/components/ipprotection/content/ipprotection-content.mjs"
+  ],
+  "connection-toggle": [
+   "browser/components/ipprotection/content/ipprotection-content.mjs"
+  ],
+  "connection-wrapper": [
+   "browser/components/ipprotection/content/ipprotection-content.mjs"
+  ],
+  "content-blocking-and-isolating-etp-warning-description-3": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "content-blocking-baseline-exceptions": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "content-blocking-convenience-exceptions": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "contentBlockingBaselineExceptionsCustom": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "contentBlockingBaselineExceptionsStrict": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "contentBlockingConvenienceExceptionsCustom": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "contentBlockingConvenienceExceptionsStrict": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "context-remove-highlight": [
+   "browser/base/content/browser-context.inc"
+  ],
+  "context_askChat": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "context_moveTabToSavedGroup": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "context_moveTabToSavedGroupPopupMenu": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "contextual-manager-view-alert-button-2": [
+   "toolkit/components/satchel/megalist/content/components/password-card/password-card.mjs"
+  ],
+  "contextual-manager-view-alert-heading-2": [
+   "toolkit/components/satchel/megalist/content/components/password-card/password-card.mjs"
+  ],
+  "countdown": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "custom": [
+   "browser/components/profiles/content/profile-avatar-selector.mjs"
+  ],
+  "custom-avatar-crop-area": [
+   "browser/components/profiles/content/profile-avatar-selector.mjs"
+  ],
+  "custom-avatar-crop-back-button": [
+   "browser/components/profiles/content/profile-avatar-selector.mjs"
+  ],
+  "custom-avatar-crop-view": [
+   "browser/components/profiles/content/profile-avatar-selector.mjs"
+  ],
+  "custom-avatar-drag-handle": [
+   "browser/components/profiles/content/profile-avatar-selector.mjs"
+  ],
+  "custom-image-input": [
+   "browser/components/profiles/content/profile-avatar-selector.mjs"
+  ],
+  "firefox-relay-and-fxa-popup-notification-first-sentence": [
+   "browser/base/content/popup-notifications.inc.xhtml"
+  ],
+  "highlight-background": [
+   "browser/components/profiles/content/profile-avatar-selector.mjs"
+  ],
+  "icon": [
+   "browser/components/profiles/content/profile-avatar-selector.mjs"
+  ],
+  "ipprotection-content-wrapper": [
+   "browser/components/ipprotection/content/ipprotection-content.mjs"
+  ],
+  "ipprotection-experiment-badge": [
+   "browser/components/ipprotection/content/ipprotection-header.mjs"
+  ],
+  "ipprotection-header-title": [
+   "browser/components/ipprotection/content/ipprotection-header.mjs"
+  ],
+  "ipprotection-header-title-and-badge": [
+   "browser/components/ipprotection/content/ipprotection-header.mjs"
+  ],
+  "ipprotection-header-wrapper": [
+   "browser/components/ipprotection/content/ipprotection-header.mjs"
+  ],
+  "ipprotection-help-button": [
+   "browser/components/ipprotection/content/ipprotection-header.mjs"
+  ],
+  "mdn": [
+   "browser/components/preferences/moreFromMozilla.js"
+  ],
+  "moz-box-button-footer": [
+   "toolkit/content/widgets/moz-box-group/moz-box-group.stories.mjs"
+  ],
+  "moz-box-item-header": [
+   "toolkit/content/widgets/moz-box-group/moz-box-group.stories.mjs"
+  ],
+  "open-tab-groups-separator-lower": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "open-tab-groups-separator-upper": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "panel-list": [
+   "toolkit/content/widgets/moz-button/moz-button.stories.mjs",
+   "toolkit/content/widgets/panel-list/panel-list.stories.mjs"
+  ],
+  "pinned-tabs-container-periphery": [
+   "browser/components/tabbrowser/content/tabs.js"
+  ],
+  "select-example": [
+   "browser/components/preferences/widgets/setting-control/setting-control.stories.mjs"
+  ],
+  "shadowed": [
+   "toolkit/content/widgets/moz-reorderable-list/moz-reorderable-list.stories.mjs"
+  ],
+  "sidebar-context-menu-unpin-extension": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "sidebar-manage-extensions": [
+   "browser/components/sidebar/sidebar-customize.mjs"
+  ],
+  "sign-in-vpn": [
+   "browser/components/ipprotection/content/ipprotection-signedout.mjs"
+  ],
+  "signed-out-vpn-content": [
+   "browser/components/ipprotection/content/ipprotection-signedout.mjs"
+  ],
+  "signed-out-vpn-img": [
+   "browser/components/ipprotection/content/ipprotection-signedout.mjs"
+  ],
+  "signed-out-vpn-message": [
+   "browser/components/ipprotection/content/ipprotection-signedout.mjs"
+  ],
+  "spacer": [
+   "browser/components/profiles/content/profile-avatar-selector.mjs"
+  ],
+  "status-card": [
+   "browser/components/ipprotection/content/ipprotection-content.mjs"
+  ],
+  "tab-context-move-tab-to-group-saved-groups": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "template-trustpanel-popup": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "text-action-remove-highlight": [
+   "browser/base/content/browser-context.inc"
+  ],
+  "trust-icon": [
+   "browser/base/content/navigator-toolbox.inc.xhtml"
+  ],
+  "trust-icon-container": [
+   "browser/base/content/navigator-toolbox.inc.xhtml"
+  ],
+  "trustpanel-blocked": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-blocked-header": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-blocker-description": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-blocker-details-content": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-blocker-details-header": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-blocker-details-list-header": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-blocker-items": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-blocker-section": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-blocker-section-header": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-blocker-see-all": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-blockerDetailsView": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-blockerView": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-clear-cookie-cancel": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-clear-cookie-clear": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-clear-cookies-button": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-clear-cookies-description": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-clear-cookies-subview-button-cancel": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-clear-cookies-subview-button-clear": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-clearcookiesView": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-connection-icon": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-connection-label": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-description": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-detected": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-etp-description": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-etp-label": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-graphic-image": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-graphic-section": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-graphic-section-text": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-header": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-header-row": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-header-section": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-insecure-description": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-insecure-section": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-insecure-section-header": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-popup": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-popup-connection": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-popup-host": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-popup-icon": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-popup-mainView": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-popup-multiView": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-privacy-link": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-siteInformationView": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-siteinfo-icon": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-siteinfo-label": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-siteinformation-morelink": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-toggle": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-toggle-checkbox-container": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-toggle-section": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-tracking-description": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-tracking-header": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "upgrade-vpn-button": [
+   "browser/components/ipprotection/content/ipprotection-content.mjs"
+  ],
+  "upgrade-vpn-content": [
+   "browser/components/ipprotection/content/ipprotection-content.mjs"
+  ],
+  "upgrade-vpn-paragraph": [
+   "browser/components/ipprotection/content/ipprotection-content.mjs"
+  ],
+  "upgrade-vpn-title": [
+   "browser/components/ipprotection/content/ipprotection-content.mjs"
+  ],
+  "urlbar-searchmode-default": [
+   "browser/base/content/navigator-toolbox.inc.xhtml"
+  ],
+  "urlbar-splitbutton-dropmarker": [
+   "browser/components/urlbar/UrlbarView.sys.mjs"
+  ],
+  "viewer-alert": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ]
+ },
+ "cssids_removed": {
+  "custom-image": [
+   "browser/components/profiles/content/profile-avatar-selector.css"
+  ],
+  "themes": [
+   "browser/components/profiles/content/edit-profile-card.css"
+  ]
+ },
+ "cssids_added": {
+  "PanelUI-ipprotection": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "PanelUI-ipprotection-header": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "avatar-selection-container": [
+   "browser/components/profiles/content/profile-avatar-selector.css"
+  ],
+  "avatar-selector": [
+   "browser/components/profiles/content/profile-avatar-selector.css"
+  ],
+  "connection-details-and-toggle": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "connection-icon": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "connection-time": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "connection-title": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "connection-wrapper": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "custom-image-input": [
+   "browser/components/profiles/content/profile-avatar-selector.css"
+  ],
+  "frmLogin_BrowserCheckPopup_flxBrowserCheckHeader": [
+   "browser/extensions/webcompat/injections/css/bug1951055-calcoastcu.org-hide-browser-warning.css"
+  ],
+  "highlight-background": [
+   "browser/components/profiles/content/profile-avatar-selector.css"
+  ],
+  "ipprotection-button": [
+   "browser/themes/shared/toolbarbutton-icons.css"
+  ],
+  "ipprotection-content-wrapper": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "ipprotection-header-title-and-badge": [
+   "browser/components/ipprotection/content/ipprotection-header.css"
+  ],
+  "ipprotection-header-wrapper": [
+   "browser/components/ipprotection/content/ipprotection-header.css"
+  ],
+  "mdn": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "platform-detection-info": [
+   "browser/extensions/webcompat/injections/css/bug1899930-africanews.com-hide-unsupported.css"
+  ],
+  "sign-in-vpn": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "signed-out-vpn-content": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "signed-out-vpn-img": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "spacer": [
+   "browser/components/profiles/content/profile-avatar-selector.css"
+  ],
+  "status-card": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "trust-icon": [
+   "browser/themes/shared/identity-block/identity-block.css"
+  ],
+  "trust-icon-container": [
+   "browser/themes/shared/identity-block/identity-block.css"
+  ],
+  "trustpanel-blocker-items": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "trustpanel-blocker-section": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "trustpanel-blocker-section-header": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "trustpanel-blockerDetailsView": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "trustpanel-blockerView": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "trustpanel-connection-icon": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "trustpanel-graphic-image": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "trustpanel-graphic-section": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "trustpanel-graphic-section-text": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "trustpanel-header-row": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "trustpanel-insecure-section": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "trustpanel-popup": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "trustpanel-popup-host": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "trustpanel-popup-icon": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "trustpanel-popup-mainView": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "trustpanel-siteinfo-icon": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "trustpanel-toggle-checkbox-container": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "trustpanel-toggle-section": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "upgrade-vpn-button": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "upgrade-vpn-content": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "upgrade-vpn-title": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "userAgentMessageDiv": [
+   "browser/extensions/webcompat/injections/css/bug1960294-firstenergycorp.com-hide-unsupported.css"
+  ]
+ },
+ "classes_removed": {
+  "close-btn": [
+   "toolkit/components/ml/docs/extensions-api-example/alt-text-modal.css"
+  ],
+  "custom-avatar-area": [
+   "browser/components/profiles/content/profile-avatar-selector.css"
+  ],
+  "ml-progress": [
+   "toolkit/components/ml/docs/extensions-api-example/alt-text-modal.css"
+  ],
+  "tab-group-suggestion-label": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "urlbarView-button-menu": [
+   "browser/themes/shared/urlbarView.css"
+  ]
+ },
+ "classes_added": {
+  "ad-banner-hover-background": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "avatar-item": [
+   "browser/components/profiles/content/edit-profile-card.css"
+  ],
+  "c-browser": [
+   "browser/extensions/webcompat/injections/css/bug1902405-soffice.11st.co.kr-hide-browser-warning.css"
+  ],
+  "chickletShown": [
+   "browser/themes/shared/identity-block/identity-block.css"
+  ],
+  "cmp-carousel": [
+   "browser/extensions/webcompat/injections/css/bug1966377-nvidia.com-fix-overflowing-layout.css"
+  ],
+  "cmp-carousel__content": [
+   "browser/extensions/webcompat/injections/css/bug1966377-nvidia.com-fix-overflowing-layout.css"
+  ],
+  "col-1-position-10": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-1-position-11": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-1-position-12": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-1-position-13": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-1-position-14": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-1-position-15": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-1-position-16": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-1-position-7": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-1-position-8": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-1-position-9": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-2-position-10": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-2-position-11": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-2-position-12": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-2-position-13": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-2-position-14": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-2-position-15": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-2-position-16": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-2-position-7": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-2-position-8": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-2-position-9": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-3-position-10": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-3-position-11": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-3-position-12": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-3-position-13": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-3-position-14": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-3-position-15": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-3-position-16": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-3-position-7": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-3-position-8": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-3-position-9": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-4-position-10": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-4-position-11": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-4-position-12": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-4-position-13": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-4-position-14": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-4-position-15": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-4-position-16": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-4-position-7": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-4-position-8": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "col-4-position-9": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "content-title-container": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css"
+  ],
+  "custom-avatar-add-image-header": [
+   "browser/components/profiles/content/profile-avatar-selector.css"
+  ],
+  "custom-avatar-crop-area": [
+   "browser/components/profiles/content/profile-avatar-selector.css"
+  ],
+  "custom-avatar-crop-header": [
+   "browser/components/profiles/content/profile-avatar-selector.css"
+  ],
+  "custom-avatar-upload-area": [
+   "browser/components/profiles/content/profile-avatar-selector.css"
+  ],
+  "direction-bottomLeft": [
+   "browser/components/profiles/content/profile-avatar-selector.css"
+  ],
+  "direction-bottomRight": [
+   "browser/components/profiles/content/profile-avatar-selector.css"
+  ],
+  "direction-topLeft": [
+   "browser/components/profiles/content/profile-avatar-selector.css"
+  ],
+  "direction-topRight": [
+   "browser/components/profiles/content/profile-avatar-selector.css"
+  ],
+  "disable-text-selection": [
+   "browser/components/profiles/content/profiles-pages.css"
+  ],
+  "focus-timer": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "getElements": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "handle": [
+   "toolkit/content/widgets/moz-box-item/moz-box-item.css"
+  ],
+  "height-full": [
+   "browser/components/profiles/content/profile-avatar-selector.css"
+  ],
+  "hero-dell-media": [
+   "browser/extensions/webcompat/injections/css/bug1975951-www.dell.com-reveal-product-images.css"
+  ],
+  "i_header": [
+   "browser/extensions/webcompat/injections/css/bug1458885-ipstack.com-fix-line-break-on-button.css"
+  ],
+  "insecure": [
+   "browser/themes/shared/identity-block/identity-block.css"
+  ],
+  "ipchecker": [
+   "browser/extensions/webcompat/injections/css/bug1458885-ipstack.com-fix-line-break-on-button.css"
+  ],
+  "is-enabled": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "kcell": [
+   "browser/extensions/webcompat/injections/css/bug1951055-calcoastcu.org-hide-browser-warning.css"
+  ],
+  "lists": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "media-gallery-mfe": [
+   "browser/extensions/webcompat/injections/css/bug1975951-www.dell.com-reveal-product-images.css"
+  ],
+  "media-wrapper": [
+   "browser/extensions/webcompat/injections/css/bug1969245-www.wills-vegan-store.com-unhide-product-images.css"
+  ],
+  "moz-badge": [
+   "toolkit/content/widgets/moz-badge/moz-badge.css"
+  ],
+  "moz-badge-icon": [
+   "toolkit/content/widgets/moz-badge/moz-badge.css"
+  ],
+  "moz-badge-label": [
+   "toolkit/content/widgets/moz-badge/moz-badge.css"
+  ],
+  "nv-carousel-home": [
+   "browser/extensions/webcompat/injections/css/bug1966377-nvidia.com-fix-overflowing-layout.css"
+  ],
+  "overlaidText": [
+   "toolkit/components/pdfjs/content/web/viewer-geckoview.css",
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "personalized-card-cta-wrapper": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "shortcut-feature-highlight": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "shortcut-feature-highlight-content": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "shortcut-feature-highlight-copy": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "sortable": [
+   "browser/extensions/webcompat/injections/css/bug1911243-tsu-results.rf.gd-fix-table-headers.css"
+  ],
+  "tab-group-overflow-count": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "tab-group-overflow-count-container": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "table-filter": [
+   "toolkit/themes/shared/design-system/tokens-table.css"
+  ],
+  "task-item": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "theme-item": [
+   "browser/components/profiles/content/edit-profile-card.css"
+  ],
+  "top-filters": [
+   "toolkit/themes/shared/design-system/tokens-table.css"
+  ],
+  "trending-searches-context-menu-wrapper": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "trustpanel-blocker-section": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "trustpanel-graphic-inner": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "trustpanel-header": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "trustpanel-section": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "urlbarView-button-result-menu": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "urlbarView-splitbutton-dropmarker": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "urlbarView-splitbutton-main": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "widgets-container": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "width-full": [
+   "browser/components/profiles/content/profile-avatar-selector.css"
+  ]
+ },
+ "vardefs_removed": {
+  "--fc-dismiss-button-bg": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css"
+  ],
+  "--fc-dismiss-button-bg-active": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css"
+  ],
+  "--fc-dismiss-button-bg-hover": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css"
+  ],
+  "--preview-image-border-radius": [
+   "browser/components/profiles/content/profiles-theme-card.css"
+  ],
+  "--theme-card-border-radius": [
+   "browser/components/profiles/content/profiles-theme-card.css"
+  ],
+  "--theme-card-border-width": [
+   "browser/components/profiles/content/profiles-theme-card.css"
+  ]
+ },
+ "vardefs_added": {
+  "--avatar-selection-width": [
+   "browser/components/profiles/content/profile-avatar-selector.css"
+  ],
+  "--banner-padding": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "--billboard-container-width": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "--button-alignment": [
+   "browser/themes/shared/controlcenter/panel.css",
+   "toolkit/content/widgets/moz-button/moz-button.css"
+  ],
+  "--color-gray-20": [
+   "toolkit/themes/shared/design-system/tokens-shared.css"
+  ],
+  "--fc-dismiss-button-background": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css"
+  ],
+  "--fc-dismiss-button-background-active": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css"
+  ],
+  "--fc-dismiss-button-background-hover": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css"
+  ],
+  "--heading-font-size-large": [
+   "browser/themes/shared/preferences/preferences.css",
+   "toolkit/themes/shared/design-system/tokens-shared.css"
+  ],
+  "--heading-font-size-medium": [
+   "toolkit/themes/shared/design-system/tokens-shared.css"
+  ],
+  "--heading-font-size-xlarge": [
+   "browser/themes/shared/preferences/preferences.css",
+   "toolkit/themes/shared/design-system/tokens-shared.css"
+  ],
+  "--heading-font-weight": [
+   "toolkit/themes/shared/design-system/tokens-shared.css"
+  ],
+  "--icon-size-xsmall": [
+   "toolkit/themes/shared/design-system/tokens-shared.css"
+  ],
+  "--input-text-icon-size": [
+   "toolkit/content/widgets/moz-input-text/moz-input-text.css"
+  ],
+  "--leaderboard-container-width": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "--max-titlebar-button-position": [
+   "browser/themes/linux/browser.css"
+  ],
+  "--mover-offset": [
+   "browser/components/profiles/content/profile-avatar-selector.css"
+  ],
+  "--mover-size": [
+   "browser/components/profiles/content/profile-avatar-selector.css"
+  ],
+  "--profiles-high-layer": [
+   "browser/components/profiles/content/profile-avatar-selector.css"
+  ],
+  "--profiles-low-layer": [
+   "browser/components/profiles/content/profile-avatar-selector.css"
+  ],
+  "--promo-background-color": [
+   "toolkit/content/widgets/moz-promo/moz-promo.css"
+  ],
+  "--promo-border": [
+   "toolkit/content/widgets/moz-promo/moz-promo.css"
+  ],
+  "--promo-border-color": [
+   "toolkit/content/widgets/moz-promo/moz-promo.css"
+  ],
+  "--promo-border-radius": [
+   "toolkit/content/widgets/moz-promo/moz-promo.css"
+  ],
+  "--promo-border-width": [
+   "toolkit/content/widgets/moz-promo/moz-promo.css"
+  ],
+  "--promo-heading-text-color": [
+   "toolkit/content/widgets/moz-promo/moz-promo.css"
+  ],
+  "--promo-message-text-color": [
+   "toolkit/content/widgets/moz-promo/moz-promo.css"
+  ],
+  "--status-card-connected-background-color": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "--tab-group-line-color": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "--titlebar-button-end-spacing": [
+   "browser/themes/linux/browser.css"
+  ],
+  "--titlebar-button-position": [
+   "browser/themes/linux/browser.css"
+  ],
+  "--titlebar-button-size": [
+   "browser/themes/linux/browser.css"
+  ],
+  "--titlebar-button-spacing": [
+   "browser/themes/linux/browser.css"
+  ],
+  "--trustpanel-graphic-bg": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "--trustpanel-highlight-bg": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "--trustpanel-inner-border": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "--trustpanel-inner-warning-border": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "--trustpanel-warning-bg": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "--visual-picker-item-border-color": [
+   "browser/components/profiles/content/profile-avatar-selector.css",
+   "toolkit/content/widgets/moz-visual-picker/moz-visual-picker-item.css"
+  ]
+ },
+ "words_gone": [
+  "--fc-dismiss-button-bg",
+  "--fc-dismiss-button-bg-active",
+  "--fc-dismiss-button-bg-active-dark",
+  "--fc-dismiss-button-bg-active-hcm",
+  "--fc-dismiss-button-bg-active-light",
+  "--fc-dismiss-button-bg-dark",
+  "--fc-dismiss-button-bg-hcm",
+  "--fc-dismiss-button-bg-hover",
+  "--fc-dismiss-button-bg-hover-dark",
+  "--fc-dismiss-button-bg-hover-hcm",
+  "--fc-dismiss-button-bg-hover-light",
+  "--fc-dismiss-button-bg-light",
+  "--preview-image-border-radius",
+  "--tabIdCount",
+  "--theme-card-border-radius",
+  "--theme-card-border-width",
+  "AB0",
+  "AUTOFILL_CREDITCARDS_REAUTH_PREF",
+  "AltTextModal",
+  "B00",
+  "BC00",
+  "BROWSER_RICH_SUGGEST_PREF",
+  "BROWSER_SUGGEST_PREF",
+  "BROWSER_SUGGEST_PRIVATE_PREF",
+  "BindToObject",
+  "C6",
+  "CB9EFF",
+  "CallbackInterfaceRuntime",
+  "Categorical",
+  "Chosing",
+  "D70022",
+  "DATAREPORTING_NOTIFY_DATA_POLICY_INTERACTED",
+  "DownloadMobilePromoHighlight_FEATURE_ID",
+  "EmbedPrompter",
+  "EngineChild",
+  "EngineParent",
+  "FEATURE_HIGHLIGHT_WALLPAPER",
+  "Float32",
+  "Float64",
+  "HISTOGRAMS_IDS",
+  "INSTALLED_AS_XPI",
+  "INTEREST_VECTOR_UPDATE_TIME",
+  "Int16",
+  "Int8",
+  "Launching",
+  "MOZILLA_PKIX_ERROR_ADDITIONAL_POLICY_CONSTRAINT_FAILED",
+  "NavigatorConnection",
+  "OLDEST_ALLOWED_ACCEPTANCE_YEAR",
+  "OS_AUTH_FOR_PASSWORDS_PREF",
+  "ObjectURL",
+  "PREF_TOS_ROLLOUT_ENROLLED",
+  "PROCESS_CRASH_SUBMIT_SUCCESS",
+  "PanelUI-savetopocket",
+  "PanelUI-savetopocket-container",
+  "ProfilesGroup",
+  "ProfilesGroupItem",
+  "REMOTE_TIMEOUT_PREF",
+  "ReorderableList",
+  "Roughly",
+  "Scaled",
+  "UInt16",
+  "UInt32",
+  "UInt8",
+  "UPDATED_AVATAR_SELECTOR_PREF",
+  "URLCLASSIFIER_COMPLETE_TIMEOUT2",
+  "Unprivileged",
+  "UrlbarMuxerUnifiedComplete",
+  "WEBEXT_BROWSERACTION_POPUP_PRELOAD_RESULT_COUNT",
+  "WEBEXT_EVENTPAGE_RUNNING_TIME_MS",
+  "_BY_ADDONID",
+  "_csp",
+  "_dateFormats",
+  "_experimentPrefValue",
+  "_notifyUserViaMessagingSystem",
+  "_openPopupsCount",
+  "_openPopupsCount--",
+  "_res",
+  "_searchPurpose",
+  "_sendResponse",
+  "_sender",
+  "_separatePrivateDefaultEnabledPrefValue",
+  "_separatePrivateDefaultPrefValue",
+  "_shouldNotify",
+  "_timeFormats",
+  "_updatePromptHandler",
+  "aCSP",
+  "aCsp",
+  "activeExtIndex",
+  "addAltTextButton",
+  "addButtonProps",
+  "addButtonl10n",
+  "adminDesc",
+  "allow_eval_",
+  "allow_eval_in_parent_process",
+  "allow_eval_with_system_principal",
+  "allowedFeatureIds",
+  "already-aborted",
+  "alt-text-ml",
+  "alt-text-modal",
+  "altTextModal",
+  "anyAborted",
+  "appendElements",
+  "arg4",
+  "arial-label",
+  "askPermission",
+  "atribute",
+  "availableGroupsToMoveTo",
+  "avatarsPicker",
+  "avatarsTemplate",
+  "barMethBound",
+  "boundArgs_",
+  "boundFn_",
+  "boundSelf_",
+  "boundargs",
+  "browser_custom_avatar_test",
+  "builtin-addon",
+  "builtin_newtab",
+  "call-time",
+  "cc7d29",
+  "ccCorrectPrefDisabled",
+  "ccPrevReauthPrefValue",
+  "ccTypoDisabled",
+  "cert-error-symantec-distrust-admin",
+  "cert-error-symantec-distrust-description",
+  "cert-error-trust-symantec",
+  "certverifier",
+  "close-btn",
+  "compliment",
+  "content-blocking-and-isolating-etp-warning-description-2",
+  "contentanalysis-error-message-download-file",
+  "context-remove-all-highlights",
+  "contextmenu-shim",
+  "contextual-manager-passwords-import-success-message",
+  "contextual-manager-view-alert-button",
+  "contextual-manager-view-alert-heading",
+  "cosine-distance",
+  "createCloseButton",
+  "createModal",
+  "createTextContainer",
+  "createTextDirective",
+  "custom-avatar-area",
+  "custom-image",
+  "decodeImageFromChannelAsync",
+  "defineLazyPreferenceGetters",
+  "dismiss-button-bg",
+  "dismiss-button-bg-active",
+  "dismiss-button-bg-hover",
+  "displayMessage",
+  "distrust",
+  "distrusts",
+  "down-sampling",
+  "downloadError_",
+  "edit-profile-page-avatar-header-2",
+  "encryoted",
+  "engineCreated",
+  "ensureEngineIsReady",
+  "ensureSemanticManagerInitialized",
+  "extLinkList",
+  "extension-link",
+  "extensionLinks",
+  "extensionTemplate",
+  "f44336",
+  "finalizeSignal",
+  "focusableSelector",
+  "focusableselector",
+  "fromSidebar",
+  "gCookiesMaxageCap",
+  "genai-menu-ask-generic",
+  "genai-menu-ask-provider",
+  "genai-menu-no-provider",
+  "generate-alt-text",
+  "generateAltText",
+  "getAddonIdsForUrl",
+  "getCsp",
+  "getCustomAvatarImageType",
+  "getMatchPatterns",
+  "getSecurePref",
+  "getTaskbarTabShortcutPath",
+  "h1-in-section-ua-styles",
+  "h1InSectionUseragentStylesEnabled",
+  "handleAvatarClick",
+  "handleThemeClick",
+  "hasAltTextModal",
+  "hasPendingChange",
+  "hasRunBetaMigration",
+  "has_callback_interface",
+  "icu_locid",
+  "icu_locid_transform",
+  "icu_provider_macros",
+  "interruptSignal",
+  "isFormAssociatedCustomElements",
+  "key_arr",
+  "kickoffUpdate_",
+  "least-painful",
+  "light-dark-overrides",
+  "lnkFile",
+  "loadBuiltInAvatarImage",
+  "loadCustomAvatarImage",
+  "long-press",
+  "makeUpdateRequestForEntry_",
+  "makeUpdateRequest_",
+  "maxage",
+  "maxageCap",
+  "ml-progress",
+  "ml-text-container",
+  "modalId",
+  "moz-field",
+  "moz-gtk-csd-titlebar-button-spacing",
+  "multi_ranker",
+  "myFunction",
+  "myObj",
+  "needsUpdate_",
+  "newfn",
+  "newtab-custom-wallpaper-cta",
+  "newtab-custom-wallpaper-subtitle",
+  "newtab-custom-wallpaper-title",
+  "newtab-trending-searches-trending-on-google",
+  "onSettingChange",
+  "openend",
+  "partially-applied",
+  "passableFile",
+  "passwordsPrevReauthPrefValue",
+  "pre-filled",
+  "pre-specified",
+  "prevSite",
+  "prevTabList",
+  "profiles-group",
+  "profiles-group-item",
+  "quickactions-cmd-extensions",
+  "quickactions-cmd-themes",
+  "radioBtnId",
+  "ranked_scores",
+  "reURI",
+  "renderFirstRow",
+  "renderLastRow",
+  "renderSecondRow",
+  "requestBackoffs_",
+  "requested-crash-minidump",
+  "requested-crash-reports-message",
+  "resolved_scores",
+  "result1",
+  "resultL10n",
+  "safeDefaultValue",
+  "scaled-weighted",
+  "scaled_arrs",
+  "scipt",
+  "scrollDirection",
+  "search-mode-switcher",
+  "securing",
+  "setSecurePref",
+  "shortcutFilename",
+  "shortcutPath",
+  "shouldSaveTabGroup",
+  "shouldShowDiscardChangesPrompt",
+  "shutdown_",
+  "sizeAvailable",
+  "someHidden",
+  "speficied",
+  "splitURI",
+  "ssi_shouldSaveTabGroup",
+  "suggestedFilename",
+  "symantec-warning",
+  "tab-bar-",
+  "tab-group-suggestion-label",
+  "tab-groups-onboarding-create-group-title-2",
+  "tab-groups-onboarding-saved-groups-title-2",
+  "tab-groups-onboarding-session-restore-title",
+  "tabIdCount",
+  "taskbarTabsEnabled",
+  "testIsUserNotified",
+  "text-action-remove-all-highlights",
+  "textContainer",
+  "textDirectives",
+  "toScientificNotation",
+  "tokensWithNewLines",
+  "topsitesClass",
+  "unthemed",
+  "updateCheckers_",
+  "updateError_",
+  "updateFocusIndex",
+  "updateGranted",
+  "updateSuccess_",
+  "updateText",
+  "updated-avatar-selector",
+  "updatesNeeded_",
+  "urlbar-result-action-calculator-result-3",
+  "urlbar-result-action-calculator-result-decimal",
+  "urlbar-result-action-calculator-result-scientific-notation",
+  "userHadEnabledCreditCardReauth",
+  "validDirectives",
+  "webextension-update-permissions",
+  "zero-one",
+  "zeroOneScaler"
+ ],
+ "ccss_hits": {}
+}

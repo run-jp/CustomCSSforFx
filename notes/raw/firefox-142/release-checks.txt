@@ -1,0 +1,15 @@
+## identifiers that vanished entirely (ccss_hits)
+## #id / .class gone as that kind (word may survive)
+.urlbarView-button-menu 2 ['css/locationbar/ac_popup_megabar_title_and_url_50percent_width.css', 'css/locationbar/ac_popup_megabar_url_only.css']
+## var() used by CCSS whose definition is gone
+## variables CCSS overrides that Firefox stopped reading
+## [attr="true"] selectors vs toggleAttribute
+checked value-uses 61->59 toggleAttribute 2->2  CCSS files 2
+disabled value-uses 171->171 toggleAttribute 5->7  CCSS files 29
+## #id/.class newly hidden by Firefox's own CSS (display: none)
+## layout declarations (position/overflow/display/contain/box-sizing) changed for #id/.class CCSS uses
+#nav-bar-overflow-button 28 ['css/appbutton/appbutton_in_titlebar.css', 'css/appbutton/appbutton_in_titlebar_icon_only.css', 'css/buttons/buttons_on_navbar_aero_appearance.css']
+   + display: revert
+.tabbrowser-tab 49 ['config/custom_tab_color_settings.css', 'config/custom_tab_text_settings.css', 'css/generalui/close_icon_firefox3.css']
+   - display: none
+   + position: relative
