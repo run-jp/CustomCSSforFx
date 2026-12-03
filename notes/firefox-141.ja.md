@@ -6,8 +6,8 @@
 
 - **重さ:中。** v4.7.5 は 141 向けの修正を含むが、ピン留めタブの移動に追いついていない箇所が残っていた。
 - **master パッチ 3 本**(タグ `firefox-141-2026-12-03`)
-  1. `#pinned-tabs-container` への追従(4 ファイル 25 か所、ほか 2 ファイル)。本家 Issue #771。
-  2. `tabs_multiple_lines.css` のスクロールボタン非表示をタブ列に限定。本家 Issue #786(v4.7.5 自体の不具合)。
+  1. `#pinned-tabs-container` への追従(4 ファイル 25 か所、ほか 2 ファイル)。本家 Issue Aris-t2/CustomCSSforFx#771。
+  2. `tabs_multiple_lines.css` のスクロールボタン非表示をタブ列に限定。本家 Issue Aris-t2/CustomCSSforFx#786(v4.7.5 自体の不具合)。
   3. Windows のタイトルバーボタン(最小化・最大化・閉じる)の色。
 - 141 は Firefox 側で CSS の一斉整形(prettier)が入った段。生の差分は大半が書式の変化なので、新しく作った `cssdiff.py`(書式の違いを除いた比較)で読んだ。
 
@@ -28,11 +28,11 @@
 
 | 変更 | 見つけ方 | CCSS への影響 | 対応 |
 | --- | --- | --- | --- |
-| 横置きのピン留めタブが `#tabbrowser-arrowscrollbox` の中から、隣の `#pinned-tabs-container` に移った | マークアップの差分を読んで(3.3)。機械チェックでは出ない | `> #tabbrowser-arrowscrollbox > .tabbrowser-tab` の形のルール(区切り線、選択タブ、テーマ)がピン留めタブに当たらない(#771) | パッチ 1:`:is(#tabbrowser-arrowscrollbox, #pinned-tabs-container)` に書き換え(`tools/pinned_tabs_container.py`) |
+| 横置きのピン留めタブが `#tabbrowser-arrowscrollbox` の中から、隣の `#pinned-tabs-container` に移った | マークアップの差分を読んで(3.3)。機械チェックでは出ない | `> #tabbrowser-arrowscrollbox > .tabbrowser-tab` の形のルール(区切り線、選択タブ、テーマ)がピン留めタブに当たらない(Aris-t2/CustomCSSforFx#771) | パッチ 1:`:is(#tabbrowser-arrowscrollbox, #pinned-tabs-container)` に書き換え(`tools/pinned_tabs_container.py`) |
 | ピン留めタブの後ろの 12px の隙間が、最初の通常タブの `margin` から `#pinned-tabs-container` の `margin-inline-end` に移った | `uidiff.py`(`[haspinnedtabs]`、`[positionpinnedtabs]` が消えた)+ 差分 | v4.7.5 は 4 ファイルで対応済み。`default_tabs_reduce_spaces.css` だけ未対応で、隙間が戻る | パッチ 1 に追加 |
 | `[positionpinnedtabs]`(ピン留めタブの絶対配置)が廃止 | `uidiff.py` | `tabs_below_navigation_toolbar_alt.css` の高さ指定がピン留めタブに当たらない | パッチ 1:高さの対象に `#pinned-tabs-container` を追加 |
 | Windows のタイトルバーボタンが、画像(`.toolbarbutton-icon`)から Segoe Fluent Icons の文字(`::before`)に | `cssdiff.py` で差分を読んで | `menubar_color.css` の色が効かない。もともと存在しない `#titlebar-min` などの id を使っていて、141 より前から効いていなかった | パッチ 3:ボタン自体(`.titlebar-min` など)に色を付ける |
-| (v4.7.5 の不具合)`tabs_multiple_lines.css` が `#scrollbutton-up/-down` を全体で隠していた | 本家 Issue #786 | ほかの arrowscrollbox のスクロールボタンも消える | パッチ 2:タブ列の 2 つの arrowscrollbox の `::part()` に限定 |
+| (v4.7.5 の不具合)`tabs_multiple_lines.css` が `#scrollbutton-up/-down` を全体で隠していた | 本家 Issue Aris-t2/CustomCSSforFx#786 | ほかの arrowscrollbox のスクロールボタンも消える | パッチ 2:タブ列の 2 つの arrowscrollbox の `::part()` に限定 |
 
 `[haspinnedtabs]:not([positionpinnedtabs])` を使う古いルールは何にも当たらなくなったが、残しても害はない。旧方式のコードが消えた段で片付ける、という原則どおり、今回は消さない。
 

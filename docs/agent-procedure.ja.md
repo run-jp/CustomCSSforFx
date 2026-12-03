@@ -2,7 +2,7 @@
 
 2026-10-25(第2版)/ 2026-12-03(work ブランチの構成に合わせて改訂)
 
-引き継ぎ文書(2026-10-12)の「段階的な追従の手順」を、143〜158 の試行と事後検証(本家 Discussion #795、Issues、Reddit、pref 依存の見直し)で見つかった穴をふさぐ形で書き直したもの。141〜158 のやり直しはこの手順で行った。以後の段もこの手順書だけを見て進める。
+引き継ぎ文書(2026-10-12)の「段階的な追従の手順」を、143〜158 の試行と事後検証(本家 Discussion Aris-t2/CustomCSSforFx#795、Issues、Reddit、pref 依存の見直し)で見つかった穴をふさぐ形で書き直したもの。141〜158 のやり直しはこの手順で行った。以後の段もこの手順書だけを見て進める。
 
 ## 0. リポジトリの構成
 
@@ -68,7 +68,7 @@ tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 
 | `varusecheck.py` | CCSS が上書きする変数を Firefox が読まなくなった | 149 サイドバー幅、151 パネル余白 |
 | `attrcheck.py` | `setAttribute(x,"true")` → `toggleAttribute(x)` で値が空に | 143・146・149・155 |
 | `hiddencheck.py` | Firefox 自身の CSS が `display: none` にした | 149 旧 `#searchbar` |
-| `propdiff.py` | position・overflow・display・contain・box-sizing の変化 | 157 `.urlbarView-row`(#797) |
+| `propdiff.py` | position・overflow・display・contain・box-sizing の変化 | 157 `.urlbarView-row`(Aris-t2/CustomCSSforFx#797) |
 
 台帳の pref の段階(`prefledger.py`):
 
@@ -160,6 +160,7 @@ git diff master work -- current legacy    # 空であること
 - タグは `firefox-<版>-<日付>`(例:`firefox-141-2026-12-03`)。版は対応させた Firefox のメジャー版、日付はタグを打った日(UTC、`YYYY-MM-DD`)。本家の `v4.x` の番号は続けない。
 - 同じ版を後から直し直したときは、元のタグを動かさず、新しい日付で別のタグを打つ。
 - リリースは GitHub Releases に、このタグで作る。zip はリポジトリに置かず、GitHub が自動で付けるソースの zip を使う。リリース名はタグと同じにし、本文は英語で短く(対応する Firefox の版、主な修正、非公式 fork であることと無保証であること)。
+- 本家の Issue・Discussion は、リリース本文・コミットメッセージ・メモのどこでも `Aris-t2/CustomCSSforFx#NNN` と書く。`#NNN` だけだと、GitHub がこの fork の(無効にしてある)Issue へのリンクにしてしまう。
 - リリースの作成と公開は、頼まれたときだけ行う。
 
 ## 4. 機械チェックで今も見えないもの
@@ -177,7 +178,7 @@ git diff master work -- current legacy    # 空であること
 
 一通り終えたら、外部の報告と突き合わせて、見落としがないかを確かめる。
 
-- 本家の Discussions(#795 など)、Issues(141 以降の不具合報告、open と closed の両方)
+- 本家の Discussions(Aris-t2/CustomCSSforFx#795 など)、Issues(141 以降の不具合報告、open と closed の両方)
 - r/FirefoxCSS などの報告
 - 見落としがあれば、原因を手順の穴として、この手順書に足す。
 
