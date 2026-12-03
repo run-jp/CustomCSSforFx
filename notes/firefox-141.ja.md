@@ -43,6 +43,21 @@
 3. `tabs_multiple_lines.css`:タブ列以外(ブックマークツールバーのあふれメニューなど)のスクロールボタンが出ること。タブ列のスクロールボタンは隠れたままであること
 4. `menubar_color.css`(Windows、タイトルバーにタブを表示):最小化・最大化・閉じるボタンの色
 
+## 実機での確認結果
+
+2026-12-03、Windows 11 の Firefox 141.0.3 で、master(91b6c3e)と本家 14e12f0 を比べた。
+
+1. ピン留めタブ:`classic_squared_tabs.css` とダークテーマの組み合わせでは、選択中のピン留めタブがツールバーと同じ色になる。14e12f0 では枠の色のまま。`default_tabs_photon.css` では、タブの移動中にピン留めタブの間に区切り線が出る。14e12f0 では出ない。
+2. `default_tabs_reduce_spaces.css`:ピン留めタブと通常タブの間の隙間は 0px。14e12f0 では 12px。
+3. `tabs_multiple_lines.css`:ブックマークツールバーのあふれメニューにスクロールボタンが出る。14e12f0 では出ない。タブ列のスクロールボタンは出ない。
+4. `menubar_color.css`:最小化・最大化・元に戻す・閉じるの 4 つのボタンに色が付く。閉じるボタンにマウスを乗せると、Firefox 標準の赤い背景になる。14e12f0 では色が付かない。
+
+### `::part()` が効かない
+
+Firefox 141 では、userChrome.css(ユーザースタイルシート)に書いた `::part()` が効かない。`!important` を付けても効かない。同じルールを author シートとして読み込むと効く。`:host()` も効かない。
+
+このため、パッチ 2 で `tabs_multiple_lines.css` に入れた `:is(#tabbrowser-arrowscrollbox, #pinned-tabs-container)::part(scrollbutton-up)` などのルールは効いていない。それでもタブ列のスクロールボタンが見えないのは、タブ列があふれていないときに Firefox 自身が `visibility: collapse` で隠しているからで、実害はない(複数段表示ではタブ列はあふれない。150 タブで確認)。141 でタブ列だけを確実に対象にする方法がないので、ルールはそのまま残す。
+
 ## 誤検出
 
 - `.searchButton`(`identitybox_replace_search_icon_with_globe.css`):`:not(.searchButton)` の中なので、クラスが無くなっても問題ない。
