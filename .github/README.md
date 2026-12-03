@@ -1,0 +1,42 @@
+> [!NOTE]
+> 🚧 **Under construction.** This fork is being set up. Its contents, structure and this README may change at any time.
+
+# Keeping CustomCSSforFx alive, powered by AI (unofficial fork)
+
+## Purpose
+
+The original author announced the end of [CustomCSSforFx](https://github.com/Aris-t2/CustomCSSforFx) in December 2025 ([Discussion #790](https://github.com/Aris-t2/CustomCSSforFx/discussions/790)).
+
+This fork exists to **keep CustomCSSforFx alive**, so that it continues to work on the latest Firefox releases for as long as possible.
+
+Every Firefox release can change the browser's UI, and each change can break parts of CustomCSSforFx. This fork follows those changes one release at a time. There is no finish line: keeping it alive is the goal itself.
+
+The work is done with the help of AI. AI is used to track what changed in Firefox, find the parts of CustomCSSforFx that are affected, and draft the fixes.
+
+## Scope
+
+- **Compatibility fixes only.** New features, new options and new tweaks will not be added.
+- **No timely updates.** Fixes for a new Firefox release may take time, and some releases may never be covered.
+- **No technical support.** The maintainer is not a CSS expert and cannot help with CSS questions or troubleshooting.
+
+## About this fork
+
+- This is an **unofficial, personal fork** of [Aris-t2/CustomCSSforFx](https://github.com/Aris-t2/CustomCSSforFx). It is not affiliated with or endorsed by the original author.
+- It is provided **as is, with no warranty of any kind**. Use it at your own risk.
+- The license is unchanged: dual-licensed under the GPLv3 and MPL 2.0 (see [LICENSE-GPL-v3](../LICENSE-GPL-v3) and [LICENSE-MPL-v2](../LICENSE-MPL-v2)).
+- All credit for CustomCSSforFx goes to its original author and contributors.
+
+## Feedback
+
+- **Issues and pull requests are disabled.** Bug reports, feature requests and code contributions are not accepted here.
+- **Discussions are open.** Feel free to share findings or ideas there, but they may or may not be taken into account, and replies are not guaranteed.
+- **Discussions may be analyzed by AI.** Posts there may be fed to AI tools to help decide what to fix. Please don't post anything you would not want processed by AI services.
+
+## Original README
+
+The original project's README is kept unchanged: **[README.md](../README.md)**.
+It covers installation, usage and everything else about CustomCSSforFx itself.
+
+---
+
+*The maintainer hopes this repository will become unnecessary as soon as possible.*
