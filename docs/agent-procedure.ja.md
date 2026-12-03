@@ -121,6 +121,86 @@ tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 
 
 1. 直した CCSS で `check-step.sh` を回し直し、直した項目が消えていることを見る。残った項目は、理由をメモに書く。
 2. 構文の確認:`node tools/syntaxcheck.js . firefox-N-<日付> HEAD`(前の段のタグ)。変えたファイルを Chromium で読み込み、ルール数が減っていないことを見る。
+3. 画面の比較(Windows の VM で Firefox を動かせるとき):3.5.1 の手順で、決まった設定の組み合わせごとに同じ画面を撮って比べる。
+
+#### 3.5.1 画面の比較(`tools/visual/`)
+
+決まった設定の組み合わせ(ケース)ごとに、Firefox を新しいプロファイルで起動し、決まった画面を撮る。撮った 2 組を 1 画素ずつ比べ、違う所を赤で示した HTML の報告を作る。PowerShell だけで動く(Python は要らない)。
+
+前提(VM `C:\ClaudeCodeWork`):
+
+- Firefox を版ごとに `C:\ClaudeCodeWork\fx<版>\` に入れておく(自動更新は `distribution\policies.json` で止め、ブックマークツールバーに 90 個のブックマークを入れる)。
+- 画面の解像度・拡大率・Windows の配色は撮るたびに変えない。違う条件で撮った組どうしは比べない。
+- 撮っている間は VM の画面を触らない(実際のマウス操作で右クリックメニューを開き、画面をそのまま撮るため)。
+
+撮る(1 回 = 1 つの Firefox の版 × 1 つの CCSS のリビジョン。12 ケースで約 7 分):
+
+```
+powershell -ExecutionPolicy Bypass -File tools\visual\Shoot.ps1 -Fx 142 -Rev master
+powershell -ExecutionPolicy Bypass -File tools\visual\Shoot.ps1 -Fx 142 -Rev 14e12f0 -Label upstream
+```
+
+結果は `C:\ClaudeCodeWork\visual\fx<版>-<ラベル>\<ケース>\<画面>.png` と、使った設定・版を書いた `case.json`。`-Cases default,menus` で一部だけ撮れる。
+
+比べる:
+
+```
+powershell -ExecutionPolicy Bypass -File tools\visual\Compare.ps1 -A C:\ClaudeCodeWork\visual\fx142-upstream -B C:\ClaudeCodeWork\visual\fx142-master -Out C:\ClaudeCodeWork\report\visual-fx142-upstream-vs-master
+```
+
+比べ方は二通り。
+
+| 比べるもの | A | B | 見ること |
+| --- | --- | --- | --- |
+| この段の CCSS の修正 | 同じ Firefox、前のタグ(最初の段は本家 `14e12f0`) | 同じ Firefox、この段の `HEAD` | 直した所だけが変わり、ほかの画面は「同じ」であること |
+| Firefox の変化 | 前の版の Firefox、前のタグ | 新しい版の Firefox、この段の `HEAD` | 変わった所が、Firefox 自身の変化か CCSS の崩れか |
+
+Firefox の版をまたぐ比べ方では、Firefox 自身の変化(文言、アイコン、余白)もすべて出る。数字ではなく画像で判断する。崩れを見つけたら 3.4 に戻り、メモの「実機で確認してほしいこと」は、ここで確かめたものを「確認済み」に移す。
+
+ケース(`tools/visual/cases.psd1`):
+
+| ケース | 設定 | 選んだ理由 |
+| --- | --- | --- |
+| `default` | 同梱の `userChrome.css` のまま | 多くの人はここから数行だけ変えて使う |
+| `dark` | 同上 + 内蔵のダークテーマ | 色の変数が別の分岐になる |
+| `alpenglow` | 同上 + Alpenglow(画像付きのテーマ) | `:-moz-lwtheme` 向けのルールが多い |
+| `bare` | 設定をすべて無効 | CCSS の土台(変数と共通ルール)だけの変化を切り分ける |
+| `tabs-photon` | Firefox 風タブ(`default_tabs_photon`)、閉じるボタンはホバー時だけ | タブの外観のファイルは崩れやすい |
+| `tabs-compact` | Firefox のタブを小さく(高さ・余白・タブ線) | Firefox の寸法を写しているので、Firefox が寸法を変えるとずれる |
+| `tabs-below` | タブをナビゲーションツールバーの下に | よく使われる配置。ツールバーの並びに依存する |
+| `tabs-multirow` | タブを複数段に(タブ 30 個) | 要望の多い設定で、タブバーの内部に手を入れている |
+| `menus` | メニューバーを表示、コンパクトなメニュー、右クリックメニューの別の形 | メニューは多くのファイルが手を入れている |
+| `buttons` | ボタンを Firefox の平らな形に、アイコンの下に文字、戻る・進むをつなげる、別のアイコン | ツールバーボタンのファイル |
+| `urlbar` | アドレスバーの色・角丸、候補の 2 行表示と区切り線 | Firefox がよく作り直す部分(候補の行の構造) |
+| `sidebar-bars` | サイドバー、検索バーを上に、ブックマークツールバーを下に、複数段 | 内容領域の配置を変えるファイル |
+
+利用者の数の統計は無いので、選び方は「同梱の既定」「本家の Issue や r/FirefoxCSS でよく話題になる設定」「Firefox の変化で崩れやすいファイル」の三つを基準にした。崩れが見つかったのにどのケースにも入っていなかった設定は、ケースに足す。
+
+画面(ケースごとに全部撮る):
+
+| 画面 | 中身 |
+| --- | --- |
+| `toolbox` | ウィンドウ上部(タブ・ツールバー・ブックマークツールバー)だけ |
+| `window` | ウィンドウ全体 |
+| `appmenu` | ≡ メニューを開いたところ |
+| `urlbar` | アドレスバーに「visual」と入れ、候補の 2 行目を選んだところ(履歴は撮るたびに同じものを入れる) |
+| `pagecontext` / `tabcontext` | ページとタブの右クリックメニュー |
+| `menubar` | メニューバーを出し、「表示」メニューを開いたところ |
+| `sidebar` | ブックマークのサイドバーと検索バーを開いたところ |
+| `about-preferences` / `about-addons` | 設定画面とアドオンマネージャー(`default`・`dark`・`alpenglow` だけ。`userContent.css` の確認) |
+
+撮る条件をそろえるためにしていること:
+
+- ケースごとに新しいプロファイルを作る(`tools/visual/user.js`。Firefox の UI の pref は既定のまま)。1 回目の起動で履歴とブックマークの並びを入れて終了し、2 回目の起動で撮る(同じ起動の中で撮ると、ブックマークツールバーが描きかけのことがあった)。
+- ブックマークツールバーは名前順に並べ直す(`policies.json` のブックマークは入る順が毎回違う)。
+- テーマは起動の前に `extensions.activeThemeID` で選ぶ(起動中に切り替えると、ブックマークツールバーが描き直されないことがあった)。
+- ウィンドウは 1300×760、タブは 5 個(先頭 2 個をピン留め、3 個目を選択)。アイコンが動く about:robots と about:credits は開かない。
+- アニメーションと機能紹介の吹き出しを止め、Marionette が付けるアドレスバーの縞模様を外す。
+- 撮る前にマウスを画面の隅へ動かし、キャレットの出ない所にフォーカスを移す。
+
+同じ Firefox と同じリビジョンで 2 回撮って比べると、`about-addons` で文字の描き方が数千画素ぶん揺れることがある(Firefox 142 で確認。原因は未特定)。ほかの画面は「同じ」になる。手順やツールを変えたら、この「同じものを 2 回撮って比べる」を一度やり、揺れが増えていないことを確かめる。
+
+ツールの中身:`Shoot.ps1`(ケースごとに別のプロセスで `Shoot-Case.ps1` を呼ぶ。Marionette が止まっても全体は止まらない)、`Shoot-Case.ps1`(1 ケース)、`Compare.ps1`(比較と報告)、`lib.ps1`(Marionette の接続、画面の取り込み、CCSS の配置と `@import` の切り替え)。画面を足すときは `Shoot-Case.ps1` の `switch` に足し、`Compare.ps1` の `$sceneOrder` に並びを足す。
 
 ### 3.6 記録する
 
@@ -167,7 +247,7 @@ git diff master work -- current legacy    # 空であること
 
 - **firefox.js 以外で既定値が決まる pref**:`StaticPrefList.yaml` などは取得していない。`prefscope.py` で、その pref を読むファイルを見る。
 - **Nimbus での段階的な有効化**:一部の利用者だけ、既定と違う状態になる。台帳の pref を nightly-on の段から追えば、多くは前もって対応できる。
-- **見た目の値の変化**:`vardiff.py` は変数の値だけを見る。高さや余白が合っているかは実機でしか分からない。
+- **見た目の値の変化**:`vardiff.py` は変数の値だけを見る。高さや余白が合っているかは実機でしか分からない。VM が使えるときは 3.5.1 の画面の比較で見る(撮るのはケースに入れた設定の組み合わせと画面だけ)。
 - **操作中だけの見た目**:タブのドラッグ中の `[dragtarget]` のように、操作している間だけ付く属性で配置が変わると、静止した画面では分からない(142 の `default_tabs_photon*.css`。ドラッグ中のタブが `position: absolute` になって高さが縮む)。`propdiff.py` でこの種の属性の `position` や `z-index` が変わったら、実機で操作して確かめる項目に入れる。
 - **JS が動的に付ける属性・id**:`attrcheck.py`、`jshiddencheck.py` で拾えるのは決まった書き方だけ。
 - **誤検出**:クラスは Firefox の CSS 側しか見ていないので、マークアップに残っているクラスを「消えた」と出すことがある。
@@ -202,6 +282,7 @@ git diff master work -- current legacy    # 空であること
 | `cssdiff.py` | 書式の違いを除いた CSS の差分 |
 | `onlyin.py` | 台帳の pref を有効にしたときだけ出る項目を抜き出す |
 | `syntaxcheck.js` | 変えたファイルのルール数を Chromium で比べる |
+| `visual/Shoot.ps1` / `visual/Compare.ps1` | 設定の組み合わせごとに Firefox の画面を撮り、2 組を比べる(3.5.1。Windows の VM で使う) |
 | `migrate_menuitem_icon.py` / `rename_vars.py` / `pinned_tabs_container.py` | 一括書き換え |
 | `deadcheck.py` | CCSS のセレクタ・変数のうち、Firefox のソースのどこにも無いもの(棚卸し用) |
 | `check-nova.sh` / `nova_resolve.py` | 試行で使った Nova 専用版(`check-pref.sh` / `pref_resolve.py` に置き換え) |
