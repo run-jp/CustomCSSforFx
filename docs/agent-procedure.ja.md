@@ -1,0 +1,198 @@
+# 手順書:Firefox の1バージョンずつの追従(第2版)
+
+2026-10-25(第2版)/ 2026-12-03(work ブランチの構成に合わせて改訂)
+
+引き継ぎ文書(2026-10-12)の「段階的な追従の手順」を、143〜158 の試行と事後検証(本家 Discussion #795、Issues、Reddit、pref 依存の見直し)で見つかった穴をふさぐ形で書き直したもの。141〜158 のやり直しはこの手順で行った。以後の段もこの手順書だけを見て進める。
+
+## 0. リポジトリの構成
+
+`work` ブランチは `master` から分かれたブランチで、CSS 一式に加えて次を持つ。`master` は CSS とライセンス・README だけを持つ。
+
+| 場所 | 中身 |
+| --- | --- |
+| `current/`、`legacy/` ほか | CSS 本体(`master` と同じ) |
+| `docs/agent-procedure.ja.md` | この手順書 |
+| `tools/` | チェック用・一括書き換え用のスクリプト |
+| `notes/pref-ledger.tsv` | pref の台帳 |
+| `notes/firefox-NNN.ja.md`、`notes/raw/firefox-NNN/` | 段ごとのメモと `check-step.sh` の生データ |
+| `.work/`(git 管理外) | Firefox のソース(`.work/trees/<版>/`)と `check-step.sh` の出力(`.work/out/firefox-NNN/`) |
+
+CSS の修正は `work` でコミットし、`master` に cherry-pick する(3.7)。コマンドはすべてリポジトリの最上位で実行する。
+
+## 1. 原則
+
+1. **1 段 = Firefox N → N+1。** その段で起きた変更を、その段のパッチで直す。
+2. **既定の設定のまま使う人を基準にする。** 「about:config で旧い値に戻せば動く」は、直ったことにしない。
+3. **新しい UI は、既定で有効になる前から追う。** Firefox は新しい UI を pref の裏に入れ、Nightly → 正式版の順に既定を切り替え、数版後に旧 UI のコードを消す(Nova、新検索バー、信頼パネル、新設定画面、サイドバー新方式)。この pref を「台帳」(`pref-ledger.tsv`)に載せて、毎段その状態を確認する。
+4. **パッチは足す形で書く。** 新 UI 向けのルールは新 UI にしかない要素を対象にするので、旧 UI のときは何にも当たらない。旧と新で同じ部品なら `:is(旧, 新)` で両方に当てる。旧 UI 向けのルールは、旧 UI のコードが消えた段で片付ける。
+   - CCSS 側で `@media -moz-pref()` を使って新旧を分けるのは、userChrome.css / userContent.css で効くことを実機で確かめるまで使わない。
+5. **master に入れるのは CSS の修正だけ。** 解析メモ・生データ・ツールは `work` ブランチにだけ置く。CSS の修正コミットには CSS 以外のファイルを混ぜない(そのまま `master` に cherry-pick できるように)。
+6. **対象は `current/` 以下の全モジュール。** `legacy/` は対象外。
+
+## 2. 準備
+
+1. **起点**:次の段 N → N+1 は、`master` の最新のタグ `firefox-N` から始める。台帳は `notes/pref-ledger.tsv` をそのまま引き継ぐ。
+   - 最初の起点は、本家 master の最新(v4.7.5 の後の README 更新のみ、`14e12f0`)に README の非公式 fork 表記を足したもの。Firefox 141 向けの修正は v4.7.5 に入っているので、最初の段は **140 → 141**(v4.7.5 が 141 の変更を拾い切れているかを確かめる段)だった。
+2. **Firefox のソース**:`tools/fetch-trees.sh .work N N+1`。`browser/`・`toolkit/` の UI 系ファイル(css/js/mjs/xhtml/inc/html/xml、テスト除外)と `sparse-checkout.txt` の範囲を、版ごとに `.work/trees/<版>/` に書き出す。1 版約 3,300〜4,900 ファイル(158 で約 4,900)。2 版で十数秒。Nightly の様子を見たいときも、取得するのは正式版のタグ(`FIREFOX_<版>_0_RELEASE`)だけ。Nightly の既定は firefox.js の `#ifdef NIGHTLY_BUILD` 分岐から読む。
+3. **台帳の初期化**(最初の一度だけ。済んでいる):起点の版(140)の CSS で `-moz-pref()` に使われている pref のうち、正式版でまだ無効の UI 切り替えを台帳に載せた(3.2 の末尾)。以後は段ごとに `prefledger.py` の候補から追記する。
+   - 書式は `<pref>\t<メモ>`。メモには「何が何に置き換わるか」と、載せた段を書く。
+
+## 3. 1 段の手順(N → N+1)
+
+### 3.1 機械チェックを回す
+
+```
+tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 notes/pref-ledger.tsv
+```
+
+中でやること:
+
+| 順 | ツール | 見るもの |
+| --- | --- | --- |
+| 1 | `prefdiff.py` | firefox.js の既定値の変化(正式版、Nightly 先行を分けて) |
+| 2 | `jshiddencheck.py --prefs` | 既定が変わった pref を読む JS が隠す要素(例:157 の `#sidebar-header`) |
+| 3 | `pref_resolve.py --release` + `check.sh` | 正式版の既定に解決した 2 版の比較(下表の全チェック) |
+| 4 | `vardiff.py` | CCSS が使う・上書きする CSS 変数の値の変化 |
+| 4b | `cssdiff.py` | Firefox の CSS の変化(入れ子を展開し、書式の違いを除いたもの)。3.3 で読む |
+| 5 | `prefledger.py` | 台帳の pref の段階(下記)と、台帳に載せる候補 |
+| 6 | `check-pref.sh`(段階が nightly-on / release-flip の pref ごと) | その pref を有効にした同士、無効にした同士、無効 → 有効の比較 |
+| 7 | `prefscope.py` | 台帳の pref が切り替える部分と、そこに当たっている CCSS のファイル |
+
+`check.sh` の中身(どれも「CCSS が使っている識別子・変数」に絞って出す):
+
+| チェック | 拾うもの | 試行で見つかった例 |
+| --- | --- | --- |
+| `uidiff.py` | 識別子が完全に消えた | 153 `#sidebar-main` |
+| `kindcheck.py` | id → class など種類の変化(単語は残る) | 143 `#urlbar-background` |
+| `vardefcheck.py` | 参照される変数の定義が消えた | 143 in-content 変数 |
+| `varusecheck.py` | CCSS が上書きする変数を Firefox が読まなくなった | 149 サイドバー幅、151 パネル余白 |
+| `attrcheck.py` | `setAttribute(x,"true")` → `toggleAttribute(x)` で値が空に | 143・146・149・155 |
+| `hiddencheck.py` | Firefox 自身の CSS が `display: none` にした | 149 旧 `#searchbar` |
+| `propdiff.py` | position・overflow・display・contain・box-sizing の変化 | 157 `.urlbarView-row`(#797) |
+
+台帳の pref の段階(`prefledger.py`):
+
+| 段階 | 意味 | この段でやること |
+| --- | --- | --- |
+| absent / off | まだ無い、どこでも無効 | 何もしない(Nightly で有効になるのを待つ) |
+| **nightly-on** | Nightly だけ既定で有効 | **新 UI 向けのルールを足す形で書く**(`pref/<名前>/on-checks.txt`、`off-to-on-checks.txt`、`prefscope.txt`) |
+| **release-flip** | この段で正式版の既定が有効に | 足したルールで足りているかを確かめる。漏れがあればここで直す |
+| release-on | すでに既定で有効 | 3 の正式版の比較に含まれる。追加の作業なし |
+| **old-gone** | pref か旧側の分岐が消えた | 旧 UI だけに当たるルールを片付ける(`prefscope.py` の off 側) |
+
+### 3.2 台帳を更新する
+
+`.work/out/firefox-N+1/prefledger.txt` の「candidates」を一つずつ見て、UI を切り替えるものを台帳に足す。判断は `prefscope.py <tree> <CCSS> <pref>` の出力(関係するファイルと CCSS のファイル)を見て行う。足したら `check-step.sh` を回し直す。
+
+- 載せる:要素の表示・非表示や、新しい部品への置き換えを切り替えるもの(例:`sidebar.revamp`、`browser.search.widget.new`)。
+- 載せない:通信・テレメトリ・AI 機能の中身など、CCSS が触る UI に関係しないもの。迷ったら載せる(毎段 1 行増えるだけ)。
+- 利用者が設定画面で選ぶ UI(縦タブの `sidebar.verticalTabs` など)は、既定値が切り替わるものではないので台帳に載せない。そのモジュールの対象になる UI として、毎段の正式版の比較で `prefscope.py` を併せて見る。
+- 起点(140)の台帳:`sidebar.revamp`、`sidebar.revamp.round-content-area`、`browser.profiles.enabled`、`browser.privatebrowsing.felt-privacy-v1`、`security.certerrors.felt-privacy-v1`、`browser.theme.native-theme`。140 の CSS で `-moz-pref()` に使われていて、正式版でまだ無効のもの。
+
+### 3.3 差分を読む
+
+機械チェックでは見つからない変更があるので、主要ファイルの差分は毎段読む。例:143 のメニューアイコンの描き方、141 のピン留めタブの親要素の変更(識別子はどれも残るので出ない)、141 のタイトルバーボタンの描き方。
+
+- CSS は `cssdiff.txt`(`cssdiff.py` の出力)で読む。141 のように全体が整形し直された段でも、中身の変化だけが残る。
+- マークアップ(xhtml/inc)は生の差分で読む。要素の親子関係が変わっていないかを見る。
+
+- `browser/themes/shared/` の `browser-shared.css`、`toolbarbuttons.css`、`tabbrowser/tabs.css`、`urlbar*.css`、`sidebar.css`、`menu*.css`、`panels.css`
+- `toolkit/themes/shared/` の `menu.css`、`popup.css`、`global-shared.css`、`design-system/` のトークン
+- `browser/base/content/navigator-toolbox.inc.xhtml`、`browser.xhtml` 系
+- 台帳の pref が nightly-on / release-flip の段は、`prefscope.txt` が挙げるファイル
+
+### 3.4 パッチを書く
+
+三種類に分けて、それぞれ別のコミットにする。
+
+1. **正式版の崩れ**(3.1 の 3・4 で出たもの)
+2. **新 UI 向けの追加**(段階が nightly-on / release-flip の pref)
+   - 新 UI にしかない要素を対象にする。旧と同じ部品なら `:is(旧, 新)`。
+   - Shadow DOM の内側は userChrome.css から届かない。`::part()` があれば使い、無ければ「届かない」とメモに書く。
+3. **旧 UI の片付け**(段階が old-gone の pref)
+
+書き方の決まり:
+
+- 変数の改名は、旧名を消さずに新名を足す(`var(--新, var(--旧))`)か、両方に値を入れる。旧名がまだ別の場所で読まれていることがある(152 → 156 の `--panel-background`)。
+- 値のない属性は `[attr]`、`[attr="true"]` は使わない。
+- 書き換えは手作業ではなくスクリプトで行い、スクリプトは `tools/` に残す(`migrate_menuitem_icon.py`、`rename_vars.py` など)。スクリプトの追加は CSS の修正とは別のコミットにする。
+
+### 3.5 確かめる
+
+1. 直した CCSS で `check-step.sh` を回し直し、直した項目が消えていることを見る。残った項目は、理由をメモに書く。
+2. 構文の確認:`node tools/syntaxcheck.js . firefox-N HEAD`(`firefox-N` は前の段のタグ)。変えたファイルを Chromium で読み込み、ルール数が減っていないことを見る。
+
+### 3.6 記録する
+
+`notes/firefox-NNN.ja.md` を次の形で書く。
+
+1. 結論(重さ、パッチの本数、主な内容)
+2. 台帳の表(各 pref の段階)
+3. 見つかった変更と対応(パッチで直した / 直さない理由)
+4. 実機で確認してほしいこと
+5. 誤検出だったもの
+
+生データ(`.work/out/firefox-NNN/` の中身)は `notes/raw/firefox-NNN/` に写してコミットする。台帳を更新したら `notes/pref-ledger.tsv` も同じコミットに入れる。
+
+### 3.7 master に入れる
+
+`work` での 1 段ぶんのコミットは、次の順に分ける。
+
+1. CSS の修正(3.4 の三種類ごと。`current/` の中だけを変える)。メッセージは `FxNNN: …`。
+2. `tools/` の追加・変更(あれば)
+3. `notes/`(メモ、生データ、台帳)
+
+そのあと:
+
+```
+git switch master
+git cherry-pick <1 の CSS コミット>...
+git tag firefox-N+1                      # 修正が 0 本の段もタグは打つ
+git switch work
+git merge --no-edit master                # 中身は同じなので衝突しない
+git diff master work -- current legacy    # 空であること
+```
+
+`work` を `master` に丸ごとマージしない(`docs/`・`tools/`・`notes/` が master に入ってしまう)。push とタグの push は、頼まれたときだけ行う。
+
+## 4. 機械チェックで今も見えないもの
+
+- **firefox.js 以外で既定値が決まる pref**:`StaticPrefList.yaml` などは取得していない。`prefscope.py` で、その pref を読むファイルを見る。
+- **Nimbus での段階的な有効化**:一部の利用者だけ、既定と違う状態になる。台帳の pref を nightly-on の段から追えば、多くは前もって対応できる。
+- **見た目の値の変化**:`vardiff.py` は変数の値だけを見る。高さや余白が合っているかは実機でしか分からない。
+- **JS が動的に付ける属性・id**:`attrcheck.py`、`jshiddencheck.py` で拾えるのは決まった書き方だけ。
+- **誤検出**:クラスは Firefox の CSS 側しか見ていないので、マークアップに残っているクラスを「消えた」と出すことがある。
+- **pref ごとに JS が作る要素を変える場合**:`if (nova) { … } else { … }` のように、pref で作る要素そのものが変わると、on 側の比較では「CSS から消えた」とだけ出る。マークアップや JS に名前が残っていても、その pref のときに作られているとは限らない(155 の `.urlbarView-userContext-*`。Nova では作られない)。「消えた」と出たら、作っている JS を開いて分岐を確かめる。
+- **文書ごとの識別子の有無**:「識別子が丸ごと消えた」は全ファイルを合わせて見るので、別の about: ページに同じ名前が残っていると出ない(153 の about:addons の `#categories`。about:preferences には残っている)。`propdiff.py` でレイアウトの宣言が消えたことから気づくことが多いので、about: ページの大きな変化はここを見る。
+- **Firefox の値を写したパッチ**:155 の `findbar_on_top.css` は、Firefox の `.browserContainer` のグリッドの定義を写している。以後の段で `content-area.css` の `grid-template-*` が変わったら、パッチも合わせる。
+
+## 5. 事後検証
+
+一通り終えたら、外部の報告と突き合わせて、見落としがないかを確かめる。
+
+- 本家の Discussions(#795 など)、Issues(141 以降の不具合報告、open と closed の両方)
+- r/FirefoxCSS などの報告
+- 見落としがあれば、原因を手順の穴として、この手順書に足す。
+
+## 付録:ツール一覧
+
+| ツール | 用途 |
+| --- | --- |
+| `fetch-trees.sh` | Firefox のソースを版ごとに取得 |
+| `check-step.sh` | 1 段ぶんをまとめて実行 |
+| `check-release.sh` | 正式版の既定に解決して比較 |
+| `check-pref.sh` | 台帳の pref 一つを有効・無効にして比較 |
+| `check.sh` | 2 つのツリーの比較(識別子・変数・属性・非表示・レイアウト) |
+| `prefdiff.py` / `prefdiff_parse.py` | firefox.js の既定値の変化 |
+| `prefledger.py` | 台帳の pref の段階と候補 |
+| `prefscope.py` | pref が切り替える部分と、当たっている CCSS |
+| `pref_resolve.py` | CSS の `-moz-pref()` 分岐を解決したツリーを作る |
+| `jshiddencheck.py` | JS が隠す要素 |
+| `hiddencheck.py` / `propdiff.py` | Firefox 自身の CSS による非表示、レイアウトの変化 |
+| `uidiff.py` / `kindcheck.py` / `vardefcheck.py` / `varusecheck.py` / `attrcheck.py` / `vardiff.py` | 識別子・変数・属性のチェック |
+| `cssdiff.py` | 書式の違いを除いた CSS の差分 |
+| `onlyin.py` | 台帳の pref を有効にしたときだけ出る項目を抜き出す |
+| `syntaxcheck.js` | 変えたファイルのルール数を Chromium で比べる |
+| `migrate_menuitem_icon.py` / `rename_vars.py` / `pinned_tabs_container.py` | 一括書き換え |
+| `deadcheck.py` | CCSS のセレクタ・変数のうち、Firefox のソースのどこにも無いもの(棚卸し用) |
+| `check-nova.sh` / `nova_resolve.py` | 試行で使った Nova 専用版(`check-pref.sh` / `pref_resolve.py` に置き換え) |
