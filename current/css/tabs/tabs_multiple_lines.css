@@ -38,15 +38,12 @@
 }
 
 @-moz-document url(chrome://browser/content/browser.xhtml){
-  /* Only the tab strip: #scrollbutton-up/-down are inside every arrowscrollbox,
-     so unscoped ids also hid the scroll buttons of long bookmark menus. */
-  :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container)::part(scrollbutton-up),
-  :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container)::part(scrollbutton-down),
-  :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container)::part(overflow-start-indicator),
-  :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container)::part(overflow-end-indicator) {
-	display: none;
-  }
-  
+  /* No rule for the tab strip's scroll buttons and overflow indicators: with several
+     tab lines the arrowscrollboxes never overflow, and Firefox itself collapses them
+     (visibility: collapse) then. Hiding #scrollbutton-up/-down by id also hid the
+     scroll buttons of long bookmark menus (upstream issue #786), and ::part() rules
+     on the tab strip are ignored in userChrome.css. */
+
   #pinned-tabs-container[orient="horizontal"],
   #tabbrowser-arrowscrollbox[orient="horizontal"],
   scrollbox[part][orient="horizontal"] > slot,
