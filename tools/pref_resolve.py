@@ -8,8 +8,8 @@
 #    the rest of the condition, e.g. -moz-pref("p") or (not (-moz-platform: linux)) with
 #    p=off becomes `@media not (-moz-platform: linux)`. A condition mediaq.py cannot parse
 #    is kept as it is (printed as "unparsed (kept)").
-#  - @import ... -moz-pref("<pref>") whose condition is decided false drops the imported
-#    chrome://browser/skin/ or chrome://global/skin/ file from the copy.
+#  - a file that every @import of it imports under a condition decided false is dropped
+#    from the copy (chrome://browser/skin/, chrome://global/skin/ and relative urls).
 # Only CSS is resolved; JS that reads the prefs is left as is.
 # With --release instead of pref list, every pref used as -moz-pref("name") in the tree
 # is resolved to its release default from browser/app/profile/firefox.js (prefs only
@@ -71,17 +71,27 @@ def resolve(t):
 if os.path.exists(dst): shutil.rmtree(dst)
 shutil.copytree(src,dst)
 # All prefs at once: resolving one pref after another decided `a or b` from a alone.
-drop=set()
+# An imported file is dropped only when every @import of it in the tree is decided false:
+# one file imported under both `a` and `not a` stays (review, 2026-12-04). Commented-out
+# @import lines are not imports.
+IMPORT=re.compile(r'''@import\s+(?:url\(\s*["']?([^"')]+)["']?\s*\)|["']([^"']+)["'])\s*([^;]*);''')
+COMMENT=re.compile(r'/\*.*?\*/',re.S)
+def target(u,here):
+    for pre,rep in (('chrome://browser/skin/','browser/themes/shared/'),('chrome://global/skin/','toolkit/themes/shared/')):
+        if u.startswith(pre): return os.path.normcase(os.path.normpath(os.path.join(dst,rep+u[len(pre):])))
+    if re.match(r'^[a-z][a-z0-9+.-]*:',u,re.I): return None
+    return os.path.normcase(os.path.normpath(os.path.join(here,u)))
+dead,live={},set()
 for d,_,fs in os.walk(dst):
     for f in fs:
         if not f.endswith('.css'): continue
         p=os.path.join(d,f); t=open(p,encoding='utf-8',errors='ignore').read()
-        if not known_in(t): continue
-        for m in re.finditer(r'''@import\s+url\(["']?([^"')]+)["']?\)\s*([^;]*);''',t):
-            if known_in(m.group(2)) and decide(m.group(2)) is False:
-                u=m.group(1)
-                for pre,rep in (('chrome://browser/skin/','browser/themes/shared/'),('chrome://global/skin/','toolkit/themes/shared/')):
-                    if u.startswith(pre): drop.add(os.path.join(dst,rep+u[len(pre):]))
-        open(p,'w',encoding='utf-8').write(resolve(t))
-for p in sorted(drop):
-    if os.path.exists(p): os.remove(p); print('dropped',os.path.relpath(p,dst).replace(os.sep,"/"))
+        for m in IMPORT.finditer(COMMENT.sub(' ',t)):
+            q=target(m.group(1) or m.group(2),d)
+            if q is None: continue
+            if known_in(m.group(3)) and decide(m.group(3)) is False: dead.setdefault(q,p)
+            else: live.add(q)
+        if known_in(t): open(p,'w',encoding='utf-8').write(resolve(t))
+for q in sorted(dead):
+    if q in live: print('kept (also imported without a false condition)',os.path.relpath(q,dst).replace(os.sep,"/"))
+    elif os.path.exists(q): os.remove(q); print('dropped',os.path.relpath(q,dst).replace(os.sep,"/"))
