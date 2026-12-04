@@ -8,6 +8,7 @@
 #  3. check-pref.sh for every ledger pref in phase nightly-on or release-flip;
 #     pref/<name>/only-{on,off-to-on}.txt keep only what the release comparison lacks
 #  4. prefscope.py for every ledger pref that exists in the new tree
+#  4b. refcheck.py: @import / url() paths in CCSS that point to no file
 #  5. triage.py --template: the table of every item, for the step memo (procedure 3.6)
 # Then read the outputs as described in procedure.ja.md. Update the ledger first if
 # step 2 shows a candidate that switches UI, and run this again.
@@ -36,6 +37,7 @@ for p in $(awk '/^## ledger/{s=1;next} /^##/{s=0} s&&/=> (nightly-on|release-fli
 done
 ps=$(awk '/^## ledger/{s=1;next} /^##/{s=0} s&&/=>/&&!/=> (absent|old-gone)/{print $1}' "$o/prefledger.txt")
 [ -n "$ps" ] && python3 -I "$H/prefscope.py" "$b" "$c" $ps > "$o/prefscope.txt"
+python3 -I "$H/refcheck.py" "$c" > "$o/refcheck.txt" || true
 python3 -I "$H/triage.py" --template "$o" > "$o/triage-template.md"
-echo "wrote $o: prefdiff jshidden release-checks release-vardiff prefledger prefscope triage-template, pref/<name>/"
+echo "wrote $o: prefdiff jshidden release-checks release-vardiff prefledger prefscope refcheck triage-template, pref/<name>/"
 cat "$o/prefledger.txt"

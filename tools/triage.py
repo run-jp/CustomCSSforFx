@@ -6,7 +6,7 @@
 #
 # The memo holds a section "## 機械チェックの仕分け" with one table row per item:
 #   | `<item>` | <source> | <decision> | <note> |
-# <source> is the label --template prints (checks, vardiff, jshidden, pref:<name>:on, ...).
+# <source> is the label --template prints (checks, vardiff, jshidden, refs, pref:<name>:on, ...).
 # <decision> is one of DECISIONS. --template prints the rows to paste and fill in.
 # Without --template, lists items that have no row (exit 1) and rows whose decision is
 # not one of DECISIONS.
@@ -30,6 +30,7 @@ def collect(o):
     r=items(os.path.join(o,'release-checks.txt'),'checks')
     r+=items(os.path.join(o,'release-vardiff.txt'),'vardiff')
     r+=items(os.path.join(o,'jshidden.txt'),'jshidden')
+    r+=items(os.path.join(o,'refcheck.txt'),'refs')
     for f in sorted(glob.glob(os.path.join(o,'pref','*','only-*.txt'))):
         p=os.path.basename(os.path.dirname(f)); m=os.path.basename(f)[5:-4]
         r+=items(f,'pref:%s:%s'%(p,m))

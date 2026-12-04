@@ -72,6 +72,7 @@ tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 
 | `attrcheck.py` | `setAttribute(x,"true")` → `toggleAttribute(x)` で値が空に | 143・146・149・155 |
 | `hiddencheck.py` | Firefox 自身の CSS が `display: none` にした | 149 旧 `#searchbar` |
 | `propdiff.py` | position・overflow・display・contain・box-sizing の変化 | 157 `.urlbarView-row`(Aris-t2/CustomCSSforFx#797) |
+| `refcheck.py` | CCSS の `@import`・`url()` が、無いファイルを指している(Firefox の変化ではなく CCSS 自身の誤り) | 本家から引き継いだ 4 行(2026-12-04 に外部のレビューで見つかった) |
 
 台帳の pref の段階(`prefledger.py`):
 
@@ -327,6 +328,7 @@ git diff master work -- current legacy    # 空であること
 | `hiddencheck.py` / `propdiff.py` | Firefox 自身の CSS による非表示、レイアウトの変化 |
 | `uidiff.py` / `kindcheck.py` / `vardefcheck.py` / `varusecheck.py` / `attrcheck.py` / `vardiff.py` | 識別子・変数・属性のチェック |
 | `cssdiff.py` | 書式の違いを除いた CSS の差分 |
+| `refcheck.py` | CCSS の `@import`・`url()` のうち、指すファイルが無いもの(コメントで無効にした選択肢も見る。`check-step.sh` が `refcheck.txt` に書き、`triage.py` が `refs` として仕分けに入れる) |
 | `triage.py` | 機械チェックの全項目に、メモで扱いを決めたかを確かめる(`--template` で表のひな形) |
 | `onlyin.py` | 台帳の pref を有効にしたときだけ出る項目を抜き出す |
 | `syntaxcheck.js` | 変えたファイルのルール数を Chromium で比べる |
