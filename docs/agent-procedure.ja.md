@@ -257,6 +257,7 @@ git diff master work -- current legacy    # 空であること
 - **pref ごとに JS が作る要素を変える場合**:`if (nova) { … } else { … }` のように、pref で作る要素そのものが変わると、on 側の比較では「CSS から消えた」とだけ出る。マークアップや JS に名前が残っていても、その pref のときに作られているとは限らない(155 の `.urlbarView-userContext-*`。Nova では作られない)。「消えた」と出たら、作っている JS を開いて分岐を確かめる。
 - **文書ごとの識別子の有無**:「識別子が丸ごと消えた」は全ファイルを合わせて見るので、別の about: ページに同じ名前が残っていると出ない(153 の about:addons の `#categories`。about:preferences には残っている)。`propdiff.py` でレイアウトの宣言が消えたことから気づくことが多いので、about: ページの大きな変化はここを見る。
 - **Firefox の値を写したパッチ**:155 の `findbar_on_top.css` は、Firefox の `.browserContainer` のグリッドの定義を写している。以後の段で `content-area.css` の `grid-template-*` が変わったら、パッチも合わせる。
+- **カスタムプロパティに入れた相対 url()**:`--foo: url("../../image/x.png")` の相対パスは、`var(--foo)` を使う側のシート(Firefox 自身の CSS、`chrome://global/…`)を基準に解決される。CSS の文法としては正しく、機械チェックでも Chromium の構文チェックでも分からない。143 の `--menuitem-icon` で、アイコンが逆に消えた(`menuicon_content.ps1` で `content` に置き換えた)。CCSS の画像を指す値は、変数ではなく、使う要素に直接書く。
 
 ## 5. 事後検証
 
@@ -286,6 +287,7 @@ git diff master work -- current legacy    # 空であること
 | `onlyin.py` | 台帳の pref を有効にしたときだけ出る項目を抜き出す |
 | `syntaxcheck.js` | 変えたファイルのルール数を Chromium で比べる |
 | `visual/Shoot.ps1` / `visual/Compare.ps1` | 設定の組み合わせごとに Firefox の画面を撮り、2 組を比べる(3.5.1。Windows の VM で使う) |
-| `migrate_menuitem_icon.py` / `rename_vars.py` / `pinned_tabs_container.py` | 一括書き換え |
+| `migrate_menuitem_icon.py` / `rename_vars.py` / `pinned_tabs_container.py` | 一括書き換え(`migrate_menuitem_icon.py` の出力は相対 url() で効かないので、続けて `menuicon_content.ps1` で置き換える) |
+| `menuicon_content.ps1` | `--menuitem-icon` の宣言を `.menu-icon` の `content` のルールに置き換える(143。PowerShell) |
 | `deadcheck.py` | CCSS のセレクタ・変数のうち、Firefox のソースのどこにも無いもの(棚卸し用) |
 | `check-nova.sh` / `nova_resolve.py` | 試行で使った Nova 専用版(`check-pref.sh` / `pref_resolve.py` に置き換え) |
