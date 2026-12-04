@@ -14,6 +14,10 @@
 # step 2 shows a candidate that switches UI, and run this again.
 [ $# -eq 5 ] || { echo "usage: $0 <old tree> <new tree> <CCSS current/> <out dir> <ledger.tsv>" >&2; exit 2; }
 H=$(cd "$(dirname "$0")" && pwd); . "$H/checklib.sh"; a=$1; b=$2; c=$3; o=$4; l=$5
+# check-step.done is written last, only when every step succeeded; triage.py refuses an
+# out dir without it. Remove an old one before anything can fail (review, 2026-12-04: a run
+# that failed the input checks left the previous mark, and triage.py passed).
+rm -f "$o/check-step.done"
 need_tree "$a" "$b"; need_ccss "$c"
 [ -f "$l" ] || { echo "error: no ledger at $l" >&2; exit 2; }
 # Stop when master has CSS changes that work lacks (procedure 2.1; at 149, two master-only
@@ -29,9 +33,10 @@ if [ -z "$CCSS_ALLOW_DRIFT" ] && git -C "$R" rev-parse -q --verify master >/dev/
   fi
 fi
 mkdir -p "$o"
-# check-step.done is written last, only when every step above and below succeeded;
-# triage.py refuses an out dir without it (a run that stopped halfway leaves none)
-rm -f "$o/check-step.done"
+# Remove what an earlier run wrote here, so nothing of it is read with this run (review,
+# 2026-12-04: pref/<name>/only-on.txt of a pref no longer in the ledger reached the new
+# triage table). Only this script's own outputs; reruns kept in subfolders (on-master/) stay.
+rm -rf "$o"/{prefdiff,jshidden,release-checks,release-vardiff,resolve-old,resolve-new,cssdiff,prefledger,prefscope,refcheck}.txt   "$o"/release.json "$o"/triage-template.md "$o"/pref "$o"/old-release "$o"/new-release
 bash "$H/check-release.sh" "$a" "$b" "$c" "$o" >/dev/null
 rm -rf "$o"/old-release "$o"/new-release
 python3 -I "$H/cssdiff.py" "$a" "$b" > "$o/cssdiff.txt"
