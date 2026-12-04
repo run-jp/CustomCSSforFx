@@ -21,47 +21,82 @@ EXT=('.css','.js','.mjs','.xhtml','.inc','.html','.xml','.ftl')
 WIN=40
 IDENT=re.compile(r'([#.])(-?[A-Za-z_][\w-]*)')
 def blocks(t,pref):
-    """yield (on?, body) for @media blocks that apply with the pref on (True) and with it off
-    (False). A block that applies either way through another condition counts on both
-    sides (it still branches on the pref); one that never applies is left out. See sides()."""
-    for side,body,_ in sides(t,pref):
-        if side in ('on','both'): yield True,body
-        if side in ('off','both'): yield False,body
+    """yield (on?, identifiers) for @media blocks that apply with the pref on (True) and with
+    it off (False). A block that applies either way through another condition counts on both
+    sides (it still branches on the pref); one that never applies, or holds no declaration,
+    is left out. See sides()."""
+    for side,ids,_ in sides(t,pref):
+        if side in ('on','both'): yield True,ids
+        if side in ('off','both'): yield False,ids
 def sides(t,pref):
-    """yield (side, body, note) for @media blocks whose condition mentions -moz-pref("pref").
-    The condition is evaluated with mediaq.py for pref on and for pref off (review,
+    """yield (side, identifiers, note) for each @media block whose conditions, with the ones
+    around it, mention -moz-pref("pref") and that holds at least one declaration.
+    The conditions are evaluated with mediaq.py for pref on and for pref off (review,
     2026-12-05: 'not ((prefers-contrast) or -moz-pref(...))' was put on the on side because
     only a 'not' right in front of the pref was looked at). side: 'on' / 'off' (applies only
     then), 'both' (applies either way, through another condition), 'never'; note: what the
     block still depends on, e.g. 'off: not (prefers-contrast)'. A condition mediaq.py cannot
-    parse falls back to the old rule (a 'not' in front of the pref) with note 'unparsed'."""
+    parse falls back to the old rule (a 'not' in front of the pref) with note 'unparsed'.
+    identifiers: the #ids and .classes of the selectors its declarations apply to."""
     # A nested @media applies only when every condition around it holds: the conditions of
     # the chain are evaluated one by one and combined with 'and' (review, 2026-12-05: a rule
     # in '-moz-pref(x)' inside 'not -moz-pref(x)' applies never, and was put on the off side).
-    # Each block is credited with its own rules only, not those of the @media inside it.
+    # The selectors come from where the declarations are, with the outer style rules carried
+    # down (CSS nesting): '#nav-bar { @media -moz-pref(x) { display: block } }' is #nav-bar
+    # on the on side, and a style rule with no declaration of its own counts for nothing
+    # (review, 2026-12-05).
     key='-moz-pref("%s")'%pref
-    for chain,body in raw_blocks(t,key):
+    found={}
+    for mid,chain,sels in rule_entries(t):
+        if mid is None or not any(key in c for c in chain): continue
+        found.setdefault(mid,(chain,set()))[1].update(sels)
+    for mid,(chain,sels) in found.items():
+        ids=idents(sels)
         r={}
         for v in (True,False):
             parts=[substitute(c,{key:v}) for c in chain]
             r[v]=False if any(x is False for x in parts) else ' and '.join(x for x in parts if isinstance(x,str)) or True
         if any(isinstance(x,str) and key in x for x in r.values()):
             inner=[c for c in chain if key in c][-1]
-            yield ('off' if re.search(r'\bnot\s+'+re.escape(key),inner) else 'on'),body,'unparsed: '+' / '.join(c.strip() for c in chain)
+            yield ('off' if re.search(r'\bnot\s+'+re.escape(key),inner) else 'on'),ids,'unparsed: '+' / '.join(c.strip() for c in chain)
             continue
         note='; '.join('%s: %s'%('on' if v else 'off',x) for v,x in r.items() if isinstance(x,str))
         side={(True,True):'both',(True,False):'on',(False,True):'off',(False,False):'never'}[(r[True] is not False,r[False] is not False)]
-        yield side,body,note
-def raw_blocks(t,key,chain=()):
-    """yield (conditions from the outermost @media in, own body) for every @media block whose
-    chain of conditions mentions key; the own body has the @media blocks inside it removed"""
+        yield side,ids,note
+SKIP_AT=('@keyframes','@-moz-keyframes','@font-face','@property','@counter-style','@page','@font-feature-values')
+def rule_entries(t,parents=('',),chain=(),mid=None,counter=None):
+    """yield (id of the innermost @media, @media conditions from the outermost in, selectors)
+    for every place that holds declarations, with nesting resolved ('&' or a descendant of
+    the outer selectors)"""
+    if counter is None: counter=[0]
+    if parents!=('',) and decls(t): yield mid,chain,parents
     for head,body in top_blocks(t):
         if head.startswith('@media'):
-            ch=chain+(head[6:],)
-            if any(key in c for c in ch): yield ch,without_media(body)
-            yield from raw_blocks(body,key,ch)
+            counter[0]+=1
+            yield from rule_entries(body,parents,chain+(head[6:],),counter[0],counter)
+        elif head.startswith(SKIP_AT): continue
+        elif head.startswith('@'):
+            yield from rule_entries(body,parents,chain,mid,counter)
         else:
-            yield from raw_blocks(body,key,chain)
+            sels=[]
+            for p in parents:
+                for s in split(head):
+                    s=s.strip()
+                    if s: sels.append(s.replace('&',p) if '&' in s else (p+' '+s).strip())
+            yield from rule_entries(body,tuple(sels) or parents,chain,mid,counter)
+def decls(body):
+    """the declarations of body itself, outside the blocks nested in it"""
+    out=[];cur='';depth=0
+    for c in body:
+        if c=='{': depth+=1; cur=''; continue
+        if c=='}': depth-=1; cur=''; continue
+        if depth: continue
+        if c==';':
+            if ':' in cur: out.append(cur.strip())
+            cur=''
+        else: cur+=c
+    if ':' in cur and cur.strip(): out.append(cur.strip())
+    return out
 def top_blocks(t):
     """(head, body) of each {...} block at the top level of t, in order"""
     i=0;n=len(t);start=0
@@ -77,31 +112,11 @@ def top_blocks(t):
             i=j;start=j;continue
         if c in ';}': start=i+1
         i+=1
-def without_media(t):
-    out=[];i=0;n=len(t);start=0;last=0
-    while i<n:
-        c=t[i]
-        if c=='{':
-            depth=1;j=i+1
-            while j<n and depth:
-                if t[j]=='{': depth+=1
-                elif t[j]=='}': depth-=1
-                j+=1
-            head=t[start:i]
-            if head.strip().startswith('@media'): out.append(t[last:start])
-            else: out.append(t[last:i+1]+without_media(t[i+1:j-1])+'}')
-            last=j;i=j;start=j;continue
-        if c in ';}': start=i+1
-        i+=1
-    out.append(t[last:])
-    return ''.join(out)
-def selectors(body):
+def idents(sels):
     out=set()
-    for head in re.findall(r'([^{};]+)\{',body):
-        if head.strip().startswith('@'): continue
-        for s in split(head):
-            for kind,name in IDENT.findall(re.sub(r'\([^()]*\)|\[[^\]]*\]|"[^"]*"','',s)):
-                if not re.fullmatch(r'\d.*',name): out.add(kind+name)
+    for s in sels:
+        for kind,name in IDENT.findall(re.sub(r'\([^()]*\)|\[[^\]]*\]|"[^"]*"','',s)):
+            if not re.fullmatch(r'\d.*',name): out.add(kind+name)
     return out
 def ccss_idents(root):
     use={}
@@ -133,8 +148,8 @@ def main():
         ids={'on':set(),'off':set(),'both':set(),'never':set()}; notes=[]
         for r in hit:
             if r.endswith('.css'):
-                for side,body,note in sides(strip_comments(files[r]),pref):
-                    ids[side]|=selectors(body)
+                for side,found,note in sides(strip_comments(files[r]),pref):
+                    ids[side]|=found
                     if note: notes.append('%s (%s): %s'%(r,side,note))
         js=set()
         for r in hit:
