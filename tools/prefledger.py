@@ -63,10 +63,11 @@ def main():
         p=row[0]; ra,na,_,_,fa=info(p,A); rb,nb,on,off,fb=info(p,B)
         if fa==0 and fb==0: ph='absent'
         elif fb==0: ph='old-gone'
-        # no default could be read (no firefox.js line, an unparsable #if, a non-boolean
-        # value) while UI files still mention the pref: unknown, not gone (review,
-        # 2026-12-04: it said old-gone, which the procedure takes as "remove old-UI rules")
-        elif not isinstance(rb,bool) and not isinstance(nb,bool) and on+off==0: ph='unresolved (no default read; check by hand)'
+        # no default could be read for either build (no firefox.js line, an unparsable #if,
+        # a non-boolean value) while UI files still mention the pref: unknown, not gone
+        # (review, 2026-12-04: it said old-gone, which the procedure takes as "remove old-UI
+        # rules"), whether or not CSS branches on it (review, 2026-12-05: a CSS branch made it 'off')
+        elif not isinstance(rb,bool) and not isinstance(nb,bool): ph='unresolved (no default read; check by hand)'
         elif rb is True and ra is not True: ph='release-flip'
         elif rb is True: ph='release-on' + (' (no off branch left in CSS)' if off==0 and on==0 else '')
         elif nb is True: ph='nightly-on'
