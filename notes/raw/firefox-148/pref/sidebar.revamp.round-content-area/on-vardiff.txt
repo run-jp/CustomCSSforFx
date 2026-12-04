@@ -1,0 +1,15 @@
+--button-background-color-ghost-hover  [1 CCSS files]
+   - 
+   + var(--chat-assistant-footer-button-bg-hover) | var(--memories-accent-bg-hover)
+--button-border-color-ghost  [1 CCSS files]
+   - 
+   + var(--memories-accent-border)
+--button-border-radius  [1 CCSS files]
+   - 
+   + var(--border-radius-circle)
+--text-color  [1 CCSS files]
+   - 
+   + light-dark(#15141a, #fbfbfe)
+--toolbar-bgcolor  [16 CCSS files]
+   - light-dark(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.15))
+   + light-dark(var(--color-white-alpha-60), var(--color-white-alpha-20))

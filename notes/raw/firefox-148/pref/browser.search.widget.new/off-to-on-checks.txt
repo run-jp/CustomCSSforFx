@@ -1,0 +1,23 @@
+## identifiers that vanished entirely (ccss_hits)
+  #searchSubmit 1 ['css/aboutnewtab/dark_appearance.css']
+  #searchSuggestionTable 1 ['css/aboutnewtab/dark_appearance.css']
+  .contentSearchHeader 1 ['css/aboutnewtab/dark_appearance.css']
+  .contentSearchHeaderRow 1 ['css/aboutnewtab/dark_appearance.css']
+  .contentSearchSuggestionTable 1 ['css/aboutnewtab/dark_appearance.css']
+## #id / .class gone as that kind (word may survive)
+.search-button 1 ['css/aboutnewtab/dark_appearance.css']
+## var() used by CCSS whose definition is gone
+## variables CCSS overrides that Firefox stopped reading
+--webextension-toolbar-image-light 1 ['css/tabs/tabs_below_navigation_toolbar_alt.css']
+## [attr="true"] selectors vs toggleAttribute
+checked value-uses 58->57 toggleAttribute 3->3  CCSS files 2
+focused value-uses 5->5 toggleAttribute 2->4  CCSS files 1
+hidden value-uses 20->21 toggleAttribute 7->8  CCSS files 7
+## #id/.class newly hidden by Firefox's own CSS (display: none)
+#searchbar 13 ['css/generalui/increase_ui_font_size.css', 'css/generalui/searchbar_go_button_hidden.css', 'css/locationbar/compact_mode_reduce_fontsize.css', 'css/locationbar/icons_colorized.css']
+    hidden by browser/themes/shared/urlbar-searchbar.css: #searchbar
+## layout declarations (position/overflow/display/contain/box-sizing) changed for #id/.class CCSS uses
+#searchbar 13 ['css/generalui/increase_ui_font_size.css', 'css/generalui/searchbar_go_button_hidden.css', 'css/locationbar/compact_mode_reduce_fontsize.css']
+   + display: none
+.icon 2 ['css/aboutnewtab/dark_appearance.css', 'css/generalui/notification_old_size.css']
+   + display: flex

@@ -1,0 +1,34 @@
+## ledger prefs (release old->new, Nightly old->new, CSS on/off blocks, UI files)
+  sidebar.revamp                                rel False->False  ngt False->True  css 8/8  files 21->21  => nightly-on
+      new sidebar (#sidebar-main launcher, sidebar-panel-header; JS hides #sidebar-header). added fx141
+  sidebar.revamp.round-content-area             rel False->False  ngt True->True  css 2/0  files 1->1  => nightly-on
+      rounded content area next to the revamped sidebar. added fx141
+  browser.profiles.enabled                      rel False->False  ngt True->True  css 0/0  files 2->2  => nightly-on
+      profile manager UI (app menu, about:profiles). added fx141
+  browser.privatebrowsing.felt-privacy-v1       rel False->False  ngt False->False  css 5/0  files 4->4  => off
+      new private browsing UI. added fx141
+  security.certerrors.felt-privacy-v1           rel False->False  ngt False->True  css 1/0  files 2->2  => nightly-on
+      new certificate error pages. added fx141
+  browser.theme.native-theme                    rel None->None  ngt None->None  css 0/0  files 0->0  => absent
+      native (system) theme styling. added fx141
+  browser.urlbar.trustPanel.featureGate         rel False->False  ngt False->True  css 3/0  files 3->3  => nightly-on
+      trust panel: #trust-icon-container replaces #identity-icon-box / #tracking-protection-icon-container. added fx142
+  browser.search.widget.new                     rel False->False  ngt False->True  css 1/1  files 6->8  => nightly-on
+      new search bar: <moz-urlbar id="searchbar-new"> replaces #searchbar (hidden). added fx143
+  browser.tabs.dragDrop.multiselectStacking     rel True->True  ngt True->True  css 1/0  files 2->2  => release-on
+      multi-select drag stacking (tabs under the dragged one get visibility: hidden; release on from fx147). added fx147
+  browser.tabs.splitView.enabled                rel False->False  ngt False->True  css 0/0  files 1->1  => nightly-on
+      split view (two tabs side by side, tab-split-view-wrapper). added fx148
+  browser.design-tokens.nova                    rel None->None  ngt None->None  css 0/0  files 0->0  => absent
+      Nova design tokens (forerunner of browser.nova.enabled). added fx150
+  browser.urlbar.nova.featureGate               rel None->None  ngt None->None  css 0/0  files 0->0  => absent
+      Nova URL bar (forerunner of browser.nova.enabled). added fx150
+  browser.nova.enabled                          rel None->None  ngt None->None  css 0/0  files 0->0  => absent
+      Nova redesign (rounded toolbar, tabs, urlbar; @media -moz-pref blocks and conditional @import). added fx151
+  browser.settings-redesign.enabled             rel False->False  ngt False->False  css 0/0  files 3->4  => off
+      new about:preferences layout. added fx151
+  browser.privateWindowRedesign.enabled         rel None->None  ngt None->None  css 0/0  files 0->0  => absent
+      redesigned about:privatebrowsing page (off in 158 release and Nightly). added fx158
+## candidates (not in the ledger)
+  browser.preferences.aiControls                rel None->True  ngt None->True  css 0/0  UI files 1
+  nimbus.rollouts.enabled                       rel None->True  ngt None->True  css 0/0  UI files 2
