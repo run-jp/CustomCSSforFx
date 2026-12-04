@@ -76,9 +76,11 @@
 
 ## 実機で確認してほしいこと
 
-1. `urlbar_border_roundness` を有効にし、`megabar_expanding_breakout_disabled` を外したときに、候補を開いた URL バーの下の角が四角くなること(パッチ 1)
-2. `urlbar_background_old_colors`(既定で有効)の URL バーの枠の色が 149 と同じに見えること。高コントラストの設定のときも(パッチ 2)
-3. `addonbar_move_bookmarks_toolbar_to_bottom` を使っているとき、タブの文字のにじみ方が気にならないか
+次の 3 点は、2026-12-04 に VM の Firefox 150.0.3 で確かめた(確認済み)。
+
+1. **パッチ 1**:`megabar_expanding_breakout_disabled` を外して候補を開くと、URL バーの入力欄の下の角が、149 のタグでは 13.3px、パッチ 1 では 0px になる(`getComputedStyle`)。150 では入力欄に背景も枠もない(`rgba(0, 0, 0, 0)`)ので、画面上の見た目はどちらも同じ。
+2. **パッチ 2 と高コントラスト**:`ui.useAccessibilityTheme` を 1 にした(`forced-colors` と `prefers-contrast` がどちらも一致する)プロファイルで `default` と `run-setup` を撮り、149(149 のタグ)と 150(パッチ 2 込み)、150 での 149 のタグとパッチ 2 込みを比べた。URL バーはどれも同じ(高コントラストでは Firefox が枠の色を決めるため)。通常の配色では、上の固定の画面の比較のとおり、パッチ 2 で `run-setup` の枠が 149 と同じに戻った。
+3. **`sidebar-bars` のタブの文字**:拡大して比べた。149 は色のにじみのある ClearType、150 は灰色のにじみの描き方。文字の位置・太さ・タブの配置は同じ。
 
 ## 誤検出だったもの
 
