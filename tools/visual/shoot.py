@@ -3,9 +3,15 @@
 #   python3 -I tools/visual/shoot.py --fx 150 --rev 14e12f0 --label upstream --cases default,dark
 # Output: <work>\visual\fx<fx>-<label>\<case>\<scene>.png + case.json (never inside the repository).
 # Each case runs in its own process (a hung Marionette call cannot stall the whole run).
+# One output folder per run: an existing, non-empty folder is refused unless --replace
+# (which deletes it first), so no image from an earlier run is left to be compared.
+# A case counts as captured only when its case.json exists and lists no failed scene;
+# otherwise it is retried once, and the run ends with exit code 1 and the list of failures.
 import argparse
 import os
+import json
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -21,6 +27,7 @@ ap.add_argument('--label', default='', help='folder name part; default: the rev'
 ap.add_argument('--cases', default='', help='comma-separated; default: every case in cases.py')
 ap.add_argument('--out', default='')
 ap.add_argument('--timeout', type=int, default=300, help='seconds per case')
+ap.add_argument('--replace', action='store_true', help='delete an existing output folder first')
 a = ap.parse_args()
 
 label = a.label or re.sub(r'[^\w.-]', '_', a.rev)
@@ -29,9 +36,26 @@ V.assert_outside_repo(out)
 todo = [c for c in a.cases.split(',') if c] or cases.NAMES
 for c in todo:
     cases.get(c)
+if os.path.isdir(out) and os.listdir(out):
+    if not a.replace:
+        raise SystemExit(f'{out} exists and is not empty: give another --label / --out, or --replace to delete it')
+    shutil.rmtree(out)
 os.makedirs(out, exist_ok=True)
 start = time.time()
 env = dict(os.environ, PYTHONIOENCODING='utf-8')
+
+
+def result(c):
+    # None when the case was captured completely, else what went wrong
+    p = os.path.join(out, c, 'case.json')
+    if not os.path.exists(p):
+        return 'no case.json'
+    with open(p, encoding='utf-8') as f:
+        m = json.load(f)
+    return f'failed scenes: {",".join(m["failed"])}' if m.get('failed') else None
+
+
+bad = {}
 for c in todo:
     for attempt in (1, 2):
         logp = os.path.join(out, f'{c}.log')
@@ -49,8 +73,16 @@ for c in todo:
         lines = open(logp, encoding='utf-8', errors='replace').read().splitlines()
         last = lines[-1] if lines else ''
         print(f'[{c}] {last}', flush=True)
-        if re.match(r'case .* done', last):
+        if re.match(r'case .* done', last) and result(c) is None:
             break
         print('\n'.join(open(logp + '.err', encoding='utf-8', errors='replace').read().splitlines()[-5:]), flush=True)
+    r = result(c)
+    if r:
+        bad[c] = r
 V.stop_fx()
 print(f'done in {int(time.time() - start)} s -> {out}')
+if bad:
+    print('NOT captured completely (compare.py marks these as failed):')
+    for c, r in bad.items():
+        print(f'  {c}: {r}')
+    sys.exit(1)

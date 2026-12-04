@@ -21,7 +21,13 @@ a = ap.parse_args()
 V.assert_outside_repo(a.out_dir)
 d = cases.get(a.case)
 scenes = cases.scenes_of(d)
-os.makedirs(a.out_dir, exist_ok=True)
+# Start from an empty folder: a PNG left from an earlier run must never stand in for a scene
+# that fails now (compare.py would show the old image as "the same"). case.json is written
+# last and lists the files this run wrote; without it the case counts as failed.
+if os.path.exists(a.out_dir):
+    shutil.rmtree(a.out_dir)
+os.makedirs(a.out_dir)
+written = []
 prof = os.path.join(V.WORK, 'profiles', f'vis-fx{a.fx}')
 V.stop_fx()
 if os.path.exists(prof):
@@ -128,6 +134,7 @@ def shot(scene):
     p = os.path.join(a.out_dir, f'{scene}.png')
     h = min(r['h'], r['toolbox'] + 4) if scene == 'toolbox' else r['h']
     V.save_rect(p, r['x'], r['y'], r['w'], h)
+    written.append(f'{scene}.png')
 
 
 def screen_point(expr):
@@ -288,6 +295,7 @@ SCENES = {
 
 done, failed = [], []
 for scene in scenes:
+    mark = len(written)
     try:
         mn.js('w.focus(); g.selectedTab = g.tabs[2]; return 1')
         if scene not in SCENES:
@@ -297,13 +305,19 @@ for scene in scenes:
     except Exception as e:  # one broken scene must not stop the others
         print(f'scene {scene} failed: {e}', flush=True)
         failed.append(scene)
+        for f in written[mark:]:  # a half-done scene leaves no image behind
+            try:
+                os.remove(os.path.join(a.out_dir, f))
+            except OSError:
+                pass
+        del written[mark:]
         try:
             V.esc()
         except Exception:
             pass
 
 meta = dict(case=a.case, why=d['why'], rev=a.rev, commit=V.short_rev(a.rev), firefox=setup['version'], options=log,
-            scenes=done, failed=failed, time=time.strftime('%Y-%m-%dT%H:%M:%S'))
+            scenes=done, failed=failed, files=written, time=time.strftime('%Y-%m-%dT%H:%M:%S'))
 with open(os.path.join(a.out_dir, 'case.json'), 'w', encoding='utf-8') as f:
     json.dump(meta, f, ensure_ascii=False, indent=2)
 V.stop_fx()

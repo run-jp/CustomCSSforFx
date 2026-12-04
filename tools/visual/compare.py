@@ -2,6 +2,10 @@
 #   python3 -I tools/visual/compare.py --a <work>\visual\fx142-upstream --b <work>\visual\fx142-master
 #       --out <work>\report\visual-fx142-upstream-vs-master
 # A pixel counts as changed when |dR|+|dG|+|dB| >= --tolerance (default 24).
+# Only the images a case's case.json lists as written by that run are compared. A case with
+# no case.json, or with failed scenes, is marked as failed ("撮影失敗") instead of compared
+# against whatever PNG is in the folder; the run then ends with exit code 1. Older capture
+# sets whose case.json has no file list are trusted only when no scene failed.
 import argparse
 import html
 import json
@@ -80,6 +84,28 @@ def meta(d, c):
     return None
 
 
+def captured(d, c):
+    """(set of image names this run wrote, problem or None); (None, None) when the case is not in d."""
+    cd = os.path.join(d, c)
+    if not os.path.isdir(cd):
+        return None, None
+    m = meta(d, c)
+    if m is None:
+        return set(), 'case.json なし(撮影が途中で止まった)'
+    if 'files' in m:
+        names = {f[:-4] for f in m['files'] if os.path.exists(os.path.join(cd, f))}
+        lost = [f for f in m['files'] if not os.path.exists(os.path.join(cd, f))]
+        prob = []
+        if m.get('failed'):
+            prob.append('失敗したシーン: ' + ', '.join(m['failed']))
+        if lost:
+            prob.append('case.json にある画像がない: ' + ', '.join(lost))
+        return names, '; '.join(prob) or None
+    if m.get('failed'):  # older format: which PNG is from this run is unknown
+        return set(), '失敗したシーン: ' + ', '.join(m['failed']) + '(古い形式のため、このケースの画像は比べない)'
+    return {f[:-4] for f in os.listdir(cd) if f.lower().endswith('.png')}, None
+
+
 def e(s):
     return html.escape(str(s)).replace("&#x27;", "&#39;")
 
@@ -95,16 +121,27 @@ img = os.path.join(a.out, 'img')
 os.makedirs(img, exist_ok=True)
 case_list = [c for c in cases.NAMES if os.path.isdir(os.path.join(a.a, c)) or os.path.isdir(os.path.join(a.b, c))]
 rows = []
+problems = {}  # (case, 'A' or 'B') -> text
 for c in case_list:
-    names = set()
-    for d in (a.a, a.b):
-        if os.path.isdir(os.path.join(d, c)):
-            names |= {f[:-4] for f in os.listdir(os.path.join(d, c)) if f.lower().endswith('.png')}
+    fa, pra = captured(a.a, c)
+    fb, prb = captured(a.b, c)
+    for side, pr in (('A', pra), ('B', prb)):
+        if pr:
+            problems[(c, side)] = pr
+    names = (fa or set()) | (fb or set())
+    # a scene neither side has, because a side failed, still gets a row
+    for d, f in ((a.a, fa), (a.b, fb)):
+        if f is not None and f == set() and os.path.isdir(os.path.join(d, c)):
+            names |= {x[:-4] for x in os.listdir(os.path.join(d, c)) if x.lower().endswith('.png')}
     for s in sorted(names, key=str.lower):
         pa, pb = os.path.join(a.a, c, f'{s}.png'), os.path.join(a.b, c, f'{s}.png')
         rid = f'{c}--{s}'
         r = dict(case=c, scene=s, id=rid, changed=-1, pct='0')
-        if os.path.exists(pa) and os.path.exists(pb):
+        ok_a, ok_b = fa is not None and s in fa, fb is not None and s in fb
+        if not (ok_a and ok_b):
+            miss = [x for x, ok, f, pr in (('A', ok_a, fa, pra), ('B', ok_b, fb, prb)) if not ok and pr]
+            r['failed'] = miss
+        if ok_a and ok_b:
             shutil.copy(pa, os.path.join(img, f'{rid}-a.png'))
             shutil.copy(pb, os.path.join(img, f'{rid}-b.png'))
             dd = diff(pa, pb, os.path.join(img, f'{rid}-d.png'), a.tolerance)
@@ -126,7 +163,7 @@ h = [f"""<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>CCSS 
 body{{font:14px/1.5 system-ui,'Yu Gothic UI',sans-serif;margin:24px;color:#222;background:#fafafa}}
 h1{{font-size:20px}} h2{{font-size:16px;margin-top:32px;border-top:1px solid #ccc;padding-top:12px}}
 table{{border-collapse:collapse;background:#fff}} td,th{{border:1px solid #ccc;padding:4px 8px;text-align:center}}
-td.same{{color:#999}} td.diff{{background:#ffe1e1;font-weight:600}} td.miss{{background:#eee;color:#999}}
+td.same{{color:#999}} td.diff{{background:#ffe1e1;font-weight:600}} td.miss{{background:#eee;color:#999}} td.fail{{background:#fff3c4;color:#7a5a00;font-weight:600}} .prob{{color:#7a5a00}}
 td a{{color:inherit}} .why{{color:#555;font-size:13px;text-align:left;max-width:420px}}
 .pair{{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}} .pair figure{{margin:0}} .pair img,.zoom img{{width:100%;border:1px solid #bbb;background:#fff}}
 figcaption{{font-size:12px;color:#555}} .zoom img{{width:auto;max-width:100%}} .meta{{font-size:12px;color:#555}}
@@ -145,6 +182,8 @@ for c in case_list:
         r = next((r for r in rows if r['case'] == c and r['scene'] == s), None)
         if not r:
             h.append('<td class="miss"></td>')
+        elif r.get('failed'):
+            h.append(f'<td class="fail">撮影失敗({e("・".join(r["failed"]))})</td>')
         elif r['changed'] < 0:
             h.append('<td class="miss">片方のみ</td>')
         elif r['changed'] == 0:
@@ -153,7 +192,8 @@ for c in case_list:
             h.append(f'<td class="diff"><a href="#{r["id"]}">{r["pct"]}%</a></td>')
     why = (ma or mb or {}).get('why', '')
     opts = ', '.join((ma or {}).get('options', []))
-    h.append(f'<td class="why">{e(why)}<br><small>{e(opts)}</small></td></tr>')
+    probs = ''.join(f'<br><span class="prob">撮影失敗 {s}: {e(problems[(c, s)])}</span>' for s in 'AB' if (c, s) in problems)
+    h.append(f'<td class="why">{e(why)}<br><small>{e(opts)}</small>{probs}</td></tr>')
 h.append('</table>')
 m1 = next((m for m in (meta(a.a, c) for c in case_list) if m), None)
 m2 = next((m for m in (meta(a.b, c) for c in case_list) if m), None)
@@ -182,9 +222,14 @@ for c in case_list:
 h.append('</body></html>')
 with open(os.path.join(a.out, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
     f.write(''.join(h))
-changed = [r for r in rows if r['changed'] != 0]
+changed = [r for r in rows if r['changed'] != 0 and not r.get('failed')]
 if changed:
     print(f'{"case":<16} {"scene":<20} {"changed":>9} {"pct":>8}')
     for r in changed:
         print(f'{r["case"]:<16} {r["scene"]:<20} {r["changed"]:>9} {r["pct"]:>8}')
 print('report:', os.path.join(a.out, 'index.html'))
+if problems:
+    print('capture failures (not compared; shown as 撮影失敗 in the report):')
+    for (c, s), pr in problems.items():
+        print(f'  {c} {s}: {pr}')
+    sys.exit(1)
