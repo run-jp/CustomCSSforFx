@@ -51,7 +51,9 @@ CASES = [
          enable=['buttons_on_navbar_windows_classic_theme_appearance', 'icons_custom_icons_fx45'],
          scenes=['Core', 'bmmenu', 'appmenusub', 'bmfolders'],
          why='Windows Classic style toolbar buttons with the Firefox 4.5-era icon set: redraws every toolbar button.'),
-    dict(name='transparent', disable=['config/color_variables'],
+    # classic_squared_tabs is on in the shipped file and userChrome.css says to use one tab
+    # appearance at a time: turn it off with default_tabs_with_colors (review, 2026-12-05)
+    dict(name='transparent', disable=['config/color_variables', 'classic_squared_tabs'],
          enable=['config/color_variables_transparent', 'top_toolbar_colors_tabs_on_top', 'default_tabs_with_colors'],
          scenes=['Core'],
          why='Semi-transparent color preset with colored top toolbars and tabs: the color variables reach most of the UI.'),
