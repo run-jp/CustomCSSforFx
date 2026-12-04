@@ -148,18 +148,29 @@ def screen_point(expr):
     return round(r[0] * dpr), round(r[1] * dpr)
 
 
+def must_open(state, what):
+    # a menu that did not open (or closed again) must not pass as a capture of it: raise, so
+    # the scene loop records the scene as failed and removes its images (review, 2026-12-05:
+    # popup_wait() returned the state and nobody looked at it)
+    if state != 'open':
+        raise RuntimeError(f'{what} did not open (state {state})')
+
+
 def popup_wait(menu_id):
-    return mn.js('return (async()=>{ const m=w.document.getElementById("' + menu_id + '"); '
-                 'for (let i=0;i<50 && m.state!="open";i++) await sleep(100); return m.state; })();')
+    return must_open(mn.js('return (async()=>{ const m=w.document.getElementById("' + menu_id + '"); '
+                 'for (let i=0;i<50 && m.state!="open";i++) await sleep(100); return m.state; })();'), menu_id)
 
 
 MENUBAR_OFF = "w.setToolbarVisibility(w.document.getElementById('toolbar-menubar'), " + menubar + ", false);"
 
 
 def scene_appmenu(s):
-    mn.js('return (async()=>{ w.PanelUI.show(); for (let i=0;i<50 && w.PanelUI.panel.state!="open";i++) await sleep(100); return w.PanelUI.panel.state; })();')
-    shot(s)
-    mn.js('w.PanelUI.hide(); return 1')
+    # the close runs on failure too, so a half-open menu does not spoil the next scenes
+    try:
+        must_open(mn.js('return (async()=>{ w.PanelUI.show(); for (let i=0;i<50 && w.PanelUI.panel.state!="open";i++) await sleep(100); return w.PanelUI.panel.state; })();'), 'app menu')
+        shot(s)
+    finally:
+        mn.js('w.PanelUI.hide(); return 1')
 
 
 def scene_urlbar(s):
@@ -180,59 +191,71 @@ return (async()=>{
 def scene_pagecontext(s):
     x, y = screen_point('g.selectedBrowser')
     V.right_click(x - 300, y - 100)
-    popup_wait('contentAreaContextMenu')
-    shot(s)
-    mn.js('w.document.getElementById("contentAreaContextMenu").hidePopup(); return 1')
+    try:
+        popup_wait('contentAreaContextMenu')
+        shot(s)
+    finally:
+        mn.js('w.document.getElementById("contentAreaContextMenu").hidePopup(); return 1')
 
 
 def scene_tabcontext(s):
     x, y = screen_point('g.tabs[3]')
     V.right_click(x, y)
-    popup_wait('tabContextMenu')
-    shot(s)
-    mn.js('w.document.getElementById("tabContextMenu").hidePopup(); return 1')
+    try:
+        popup_wait('tabContextMenu')
+        shot(s)
+    finally:
+        mn.js('w.document.getElementById("tabContextMenu").hidePopup(); return 1')
 
 
 def open_menubar_menu(menu_id, extra_wait):
-    mn.js(r"""
+    must_open(mn.js(r"""
 return (async()=>{
   w.setToolbarVisibility(w.document.getElementById('toolbar-menubar'), true, false); await sleep(400);
   const m = w.document.getElementById('@ID@'); m.openMenu(true);
   for (let i=0;i<50 && m.menupopup.state!='open';i++) await sleep(100);
-  @WAIT@return 1; })();
-""".replace('@ID@', menu_id).replace('@WAIT@', f'await sleep({extra_wait}); ' if extra_wait else ''))
+  @WAIT@return m.menupopup.state; })();
+""".replace('@ID@', menu_id).replace('@WAIT@', f'await sleep({extra_wait}); ' if extra_wait else '')), menu_id)
 
 
 def scene_menubar(s):
-    open_menubar_menu('view-menu', 0)
-    shot(s)
-    mn.js("w.document.getElementById('view-menu').openMenu(false); " + MENUBAR_OFF + " return 1")
+    try:
+        open_menubar_menu('view-menu', 0)
+        shot(s)
+    finally:
+        mn.js("w.document.getElementById('view-menu').openMenu(false); " + MENUBAR_OFF + " return 1")
 
 
 def scene_bmmenu(s):
     # the Bookmarks menu from the menu bar: folder and item icons (Firefox 143 moved menu icons to .menu-icon)
-    open_menubar_menu('bookmarksMenu', 500)
-    shot(s)
-    mn.js("w.document.getElementById('bookmarksMenu').openMenu(false); " + MENUBAR_OFF + " return 1")
+    try:
+        open_menubar_menu('bookmarksMenu', 500)
+        shot(s)
+    finally:
+        mn.js("w.document.getElementById('bookmarksMenu').openMenu(false); " + MENUBAR_OFF + " return 1")
 
 
 def scene_appmenusub(s):
     # subviews of the app menu (the hamburger panel): bookmarks, history, more tools
     for name, button in (('appmenu-bookmarks', 'appMenu-bookmarks-button'), ('appmenu-history', 'appMenu-history-button'),
                          ('appmenu-moretools', 'appMenu-more-button2')):
-        mn.js(r"""
+        try:
+            must_open(mn.js(r"""
 return (async()=>{
   w.PanelUI.show(); for (let i=0;i<50 && w.PanelUI.panel.state!='open';i++) await sleep(100);
-  await sleep(300); w.document.getElementById('@BTN@').click(); await sleep(1200); return 1; })();
-""".replace('@BTN@', button))
-        shot(name)
-        mn.js('return (async()=>{ w.PanelUI.hide(); await sleep(500); return 1; })();')
+  if (w.PanelUI.panel.state!='open') return w.PanelUI.panel.state;
+  await sleep(300); w.document.getElementById('@BTN@').click(); await sleep(1200); return w.PanelUI.panel.state; })();
+""".replace('@BTN@', button)), 'app menu for ' + name)
+            shot(name)
+        finally:
+            mn.js('return (async()=>{ w.PanelUI.hide(); await sleep(500); return 1; })();')
 
 
 def scene_bmfolders(s):
     # a folder (with a subfolder, items and a separator) at the start of the bookmarks toolbar:
     # its toolbar button, its drop-down, and the Bookmarks menu > Bookmarks Toolbar submenu. Removed afterwards.
-    mn.js(r"""
+    try:
+        must_open(mn.js(r"""
 return (async()=>{
   const {PlacesUtils} = ChromeUtils.importESModule('resource://gre/modules/PlacesUtils.sys.mjs');
   const BM = PlacesUtils.bookmarks;
@@ -246,10 +269,10 @@ return (async()=>{
   await sleep(1500);
   const b = w.document.querySelector('#PlacesToolbarItems > toolbarbutton[container]');
   b.open = true; for (let i=0;i<50 && b.menupopup?.state!='open';i++) await sleep(100);
-  await sleep(500); return 1; })();
-""")
-    shot('bmfolder-toolbar')
-    mn.js(r"""
+  await sleep(500); return b.menupopup?.state; })();
+"""), 'bookmarks toolbar folder')
+        shot('bmfolder-toolbar')
+        must_open(mn.js(r"""
 return (async()=>{
   w.document.querySelector('#PlacesToolbarItems > toolbarbutton[container]').open = false; await sleep(400);
   w.setToolbarVisibility(w.document.getElementById('toolbar-menubar'), true, false); await sleep(400);
@@ -258,15 +281,21 @@ return (async()=>{
   await sleep(400);
   const t = w.document.getElementById('bookmarksToolbarFolderMenu'); t.openMenu(true);
   for (let i=0;i<50 && t.menupopup.state!='open';i++) await sleep(100);
-  await sleep(600); return 1; })();
-""")
-    shot('bmmenu-toolbarsub')
+  await sleep(600); return m.menupopup.state=='open' ? t.menupopup.state : 'bookmarksMenu ' + m.menupopup.state; })();
+"""), 'Bookmarks menu > Bookmarks Toolbar')
+        shot('bmmenu-toolbarsub')
+    finally:
+        cleanup_bmfolder()
+
+
+def cleanup_bmfolder():
     mn.js(r"""
 return (async()=>{
   w.document.getElementById('bookmarksMenu').openMenu(false);
+  const b = w.document.querySelector('#PlacesToolbarItems > toolbarbutton[container]'); if (b) b.open = false;
   @MENUBAR_OFF@
   const {PlacesUtils} = ChromeUtils.importESModule('resource://gre/modules/PlacesUtils.sys.mjs');
-  await PlacesUtils.bookmarks.remove(w._bmfolder); await sleep(800); return 1; })();
+  if (w._bmfolder) await PlacesUtils.bookmarks.remove(w._bmfolder); w._bmfolder = null; await sleep(800); return 1; })();
 """.replace('@MENUBAR_OFF@', MENUBAR_OFF))
 
 
