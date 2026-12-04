@@ -16,12 +16,36 @@
 import os,re,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from hiddencheck import strip_comments,split
+from mediaq import substitute
 EXT=('.css','.js','.mjs','.xhtml','.inc','.html','.xml','.ftl')
 WIN=40
 IDENT=re.compile(r'([#.])(-?[A-Za-z_][\w-]*)')
 def blocks(t,pref):
-    """yield (on?, body) for @media blocks whose condition mentions -moz-pref("pref")."""
-    key='-moz-pref("%s")'%pref; i=0
+    """yield (on?, body) for @media blocks that apply with the pref on (True) and with it off
+    (False). A block that applies either way through another condition counts on both
+    sides (it still branches on the pref); one that never applies is left out. See sides()."""
+    for side,body,_ in sides(t,pref):
+        if side in ('on','both'): yield True,body
+        if side in ('off','both'): yield False,body
+def sides(t,pref):
+    """yield (side, body, note) for @media blocks whose condition mentions -moz-pref("pref").
+    The condition is evaluated with mediaq.py for pref on and for pref off (review,
+    2026-12-05: 'not ((prefers-contrast) or -moz-pref(...))' was put on the on side because
+    only a 'not' right in front of the pref was looked at). side: 'on' / 'off' (applies only
+    then), 'both' (applies either way, through another condition), 'never'; note: what the
+    block still depends on, e.g. 'off: not (prefers-contrast)'. A condition mediaq.py cannot
+    parse falls back to the old rule (a 'not' in front of the pref) with note 'unparsed'."""
+    key='-moz-pref("%s")'%pref
+    for cond,body in raw_blocks(t,key):
+        r={v:substitute(cond,{key:v}) for v in (True,False)}
+        if any(isinstance(x,str) and key in x for x in r.values()):
+            yield ('off' if re.search(r'\bnot\s+'+re.escape(key),cond) else 'on'),body,'unparsed: '+cond.strip()
+            continue
+        note='; '.join('%s: %s'%('on' if v else 'off',x) for v,x in r.items() if isinstance(x,str))
+        side={(True,True):'both',(True,False):'on',(False,True):'off',(False,False):'never'}[(r[True] is not False,r[False] is not False)]
+        yield side,body,note
+def raw_blocks(t,key):
+    i=0
     while True:
         j=t.find('@media',i)
         if j<0: return
@@ -34,7 +58,7 @@ def blocks(t,pref):
             if t[m]=='{': depth+=1
             elif t[m]=='}': depth-=1
             m+=1
-        yield (not re.search(r'\bnot\s+'+re.escape(key),cond)), t[k+1:m-1]
+        yield cond, t[k+1:m-1]
         i=m
 def selectors(body):
     out=set()
@@ -71,10 +95,12 @@ def main():
         hit=sorted(r for r,t in files.items() if pref in t)
         print('## files mentioning it (%d)'%len(hit))
         for r in hit: print('  ',r)
-        ids={True:set(),False:set()}
+        ids={'on':set(),'off':set(),'both':set(),'never':set()}; notes=[]
         for r in hit:
             if r.endswith('.css'):
-                for on,body in blocks(strip_comments(files[r]),pref): ids[on]|=selectors(body)
+                for side,body,note in sides(strip_comments(files[r]),pref):
+                    ids[side]|=selectors(body)
+                    if note: notes.append('%s (%s): %s'%(r,side,note))
         js=set()
         for r in hit:
             if r.endswith(('.js','.mjs')):
@@ -87,11 +113,16 @@ def main():
                 for q in re.findall(r'querySelector(?:All)?\(\s*["\']([^"\']+)["\']',t):
                     js|={k+n for k,n in IDENT.findall(q)}
                 js|={'<'+x+'>' for x in re.findall(r'createElement\(\s*["\']([a-z]+-[\w-]+)["\']',t)}
-        for label,s in (('CSS, pref on',ids[True]),('CSS, pref off',ids[False]),('JS in those files',js)):
+        for label,s in (('CSS, pref on',ids['on']),('CSS, pref off',ids['off']),
+                        ('CSS, either way (another condition decides)',ids['both']),('JS in those files',js)):
             used=sorted(x for x in s if x in use)
             print('## %s: %d identifiers, %d used by CCSS'%(label,len(s),len(used)))
             for x in used: print('   %-45s %s'%(x,' '.join(sorted(use[x])[:4])+(' …+%d'%(len(use[x])-4) if len(use[x])>4 else '')))
-        new=sorted(x for x in ids[True]|js if x not in use and not x.startswith('<'))
+        if notes:
+            # blocks that also depend on another condition: read these before removing old-UI rules
+            print('## blocks that depend on another condition too (%d)'%len(notes))
+            for n in notes: print('  ',n)
+        new=sorted(x for x in ids['on']|js if x not in use and not x.startswith('<'))
         print('## identifiers only on the pref-on side or in its JS that CCSS does not use (%d):'%len(new))
         print('  ',' '.join(new[:120])+(' …' if len(new)>120 else ''))
         print()
