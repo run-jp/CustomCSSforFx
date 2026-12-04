@@ -21,6 +21,11 @@ import os,re,shutil,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from mediaq import substitute
 src,dst=sys.argv[1],sys.argv[2]
+# the output is deleted first: refuse an output that is the input, holds it or lies inside
+# it, by real path (review, 2026-12-05: the same path for both went to rmtree)
+rs,rd=(os.path.normcase(os.path.realpath(x)) for x in (src,dst))
+if rs==rd or rs.startswith(rd.rstrip(os.sep)+os.sep) or rd.startswith(rs.rstrip(os.sep)+os.sep):
+    sys.exit('error: output %s is the input tree %s, holds it or lies inside it'%(dst,src))
 args=sys.argv[3:]
 if '--release' in args:
     rel,_=__import__('prefdiff_parse').parse(os.path.join(src,'browser/app/profile/firefox.js'))
