@@ -90,11 +90,11 @@ def collect1(o):
         for line in lines(f):
             if line not in rel and (line.split()[0],lab) not in r: r.append((line.split()[0],lab))
     # variables that change differently with a ledger pref on (Nightly-only UI, early opt-in):
-    # every variable of pref/<name>/{on,off-to-on}-vardiff.txt whose entry is not the same
+    # every variable of pref/<name>/{on,off,off-to-on}-vardiff.txt whose entry is not the same
     # in release-vardiff.txt (review, 2026-12-04: a change only in on-vardiff.txt passed)
     base=blocks(os.path.join(o,'release-vardiff.txt'))
     for p in sorted(os.listdir(os.path.join(o,'pref'))) if os.path.isdir(os.path.join(o,'pref')) else []:
-        for m in ('on','off-to-on'):
+        for m in ('on','off','off-to-on'):
             for k,b in blocks(os.path.join(o,'pref',p,m+'-vardiff.txt')).items():
                 lab='pref:%s:%s-vardiff'%(p,m)
                 if base.get(k)!=b and (k,lab) not in r: r.append((k,lab))

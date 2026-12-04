@@ -6,7 +6,7 @@
 #  1b. cssdiff.py: Firefox's CSS changes with reformatting removed, for reading (3.3)
 #  2. prefledger.py: phase of every ledger pref, and new candidates for the ledger
 #  3. check-pref.sh for every ledger pref in phase nightly-on or release-flip;
-#     pref/<name>/only-{on,off-to-on}.txt keep only what the release comparison lacks
+#     pref/<name>/only-{on,off,off-to-on}.txt keep only what the release comparison lacks
 #  4. prefscope.py for every ledger pref that exists in the new tree
 #  4b. refcheck.py: @import / url() paths in CCSS that point to no file
 #  5. triage.py --template: the table of every item, for the step memo (procedure 3.6)
@@ -46,7 +46,7 @@ python3 -I "$H/cssdiff.py" "$a" "$b" > "$o/cssdiff.txt"
 python3 -I "$H/prefledger.py" "$a" "$b" "$l" > "$o/prefledger.txt"
 for p in $(awk '/^## ledger/{s=1;next} /^##/{s=0} s&&/=> (nightly-on|release-flip)/{print $1}' "$o/prefledger.txt"); do
   bash "$H/check-pref.sh" "$a" "$b" "$c" "$o/pref" "$p" >/dev/null
-  for m in on off-to-on; do python3 -I "$H/onlyin.py" "$o/pref/$p/$m-checks.txt" "$o/release-checks.txt" > "$o/pref/$p/only-$m.txt"; done
+  for m in on off off-to-on; do python3 -I "$H/onlyin.py" "$o/pref/$p/$m-checks.txt" "$o/release-checks.txt" > "$o/pref/$p/only-$m.txt"; done
 done
 ps=$(awk '/^## ledger/{s=1;next} /^##/{s=0} s&&/=>/&&!/=> (absent|old-gone)/{print $1}' "$o/prefledger.txt")
 [ -n "$ps" ] && python3 -I "$H/prefscope.py" "$b" "$c" $ps > "$o/prefscope.txt"
