@@ -237,15 +237,23 @@ def scene_bmmenu(s):
 
 def scene_appmenusub(s):
     # subviews of the app menu (the hamburger panel): bookmarks, history, more tools
-    for name, button in (('appmenu-bookmarks', 'appMenu-bookmarks-button'), ('appmenu-history', 'appMenu-history-button'),
-                         ('appmenu-moretools', 'appMenu-more-button2')):
+    # the subview itself must be shown, not just the panel: a click that did not switch views would
+    # save the main menu as the subview (review, 2026-12-05)
+    for name, button, view in (('appmenu-bookmarks', 'appMenu-bookmarks-button', 'PanelUI-bookmarks'),
+                               ('appmenu-history', 'appMenu-history-button', 'PanelUI-history'),
+                               ('appmenu-moretools', 'appMenu-more-button2', 'appmenu-moreTools')):
         try:
             must_open(mn.js(r"""
 return (async()=>{
   w.PanelUI.show(); for (let i=0;i<50 && w.PanelUI.panel.state!='open';i++) await sleep(100);
   if (w.PanelUI.panel.state!='open') return w.PanelUI.panel.state;
-  await sleep(300); w.document.getElementById('@BTN@').click(); await sleep(1200); return w.PanelUI.panel.state; })();
-""".replace('@BTN@', button)), 'app menu for ' + name)
+  await sleep(300); w.document.getElementById('@BTN@').click();
+  const shown = () => { const v = w.document.getElementById('@VIEW@'); const m = w.document.getElementById('appMenu-mainView');
+    return v && v.hasAttribute('visible') && !(m && m.hasAttribute('visible')); };
+  for (let i=0;i<50 && !shown();i++) await sleep(100);
+  if (!shown()) return 'subview @VIEW@ not shown';
+  await sleep(800); return w.PanelUI.panel.state; })();
+""".replace('@BTN@', button).replace('@VIEW@', view)), 'app menu subview ' + name)
             shot(name)
         finally:
             mn.js('return (async()=>{ w.PanelUI.hide(); await sleep(500); return 1; })();')
