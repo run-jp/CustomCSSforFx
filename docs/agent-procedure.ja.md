@@ -256,6 +256,7 @@ git diff master work -- current legacy    # 空であること
 - **Nimbus での段階的な有効化**:一部の利用者だけ、既定と違う状態になる。台帳の pref を nightly-on の段から追えば、多くは前もって対応できる。
 - **見た目の値の変化**:`vardiff.py` は変数の値だけを見る。高さや余白が合っているかは実機でしか分からない。VM が使えるときは 3.5.1 の画面の比較で見る(撮るのはケースに入れた設定の組み合わせと画面だけ)。
 - **操作中だけの見た目**:タブのドラッグ中の `[dragtarget]` のように、操作している間だけ付く属性で配置が変わると、静止した画面では分からない(142 の `default_tabs_photon*.css`。ドラッグ中のタブが `position: absolute` になって高さが縮む)。`propdiff.py` でこの種の属性の `position` や `z-index` が変わったら、実機で操作して確かめる項目に入れる。
+- **`visibility: visible` の強制**:`visibility` は子が自分で `visible` にすると、親が `hidden` でも見える。Firefox が親要素を `visibility: hidden` で隠すようになると、CCSS が子に `visibility: visible !important` を付けている所だけが透けて見える。147 で複数タブのドラッグの重ね表示(`browser.tabs.dragDrop.multiselectStacking`)が有効になり、下に隠れたタブの × ボタンが `tab_close_always_visible.css` で見えていた(147 の段で修正。`inherit` にした)。Firefox の CSS に `visibility: hidden` が増えたら、その要素の子に CCSS が `visibility: visible` を付けていないかを `git grep` で探す。表示を強制したいだけなら `visible` ではなく `inherit` にする。
 - **JS が動的に付ける属性・id**:`attrcheck.py`、`jshiddencheck.py` で拾えるのは決まった書き方だけ。
 - **誤検出**:クラスは Firefox の CSS 側しか見ていないので、マークアップに残っているクラスを「消えた」と出すことがある。
 - **pref ごとに JS が作る要素を変える場合**:`if (nova) { … } else { … }` のように、pref で作る要素そのものが変わると、on 側の比較では「CSS から消えた」とだけ出る。マークアップや JS に名前が残っていても、その pref のときに作られているとは限らない(155 の `.urlbarView-userContext-*`。Nova では作られない)。「消えた」と出たら、作っている JS を開いて分岐を確かめる。

@@ -7,6 +7,7 @@ security.certerrors.felt-privacy-v1	new certificate error pages. added fx141
 browser.theme.native-theme	native (system) theme styling. added fx141
 browser.urlbar.trustPanel.featureGate	trust panel: #trust-icon-container replaces #identity-icon-box / #tracking-protection-icon-container. added fx142
 browser.search.widget.new	new search bar: <moz-urlbar id="searchbar-new"> replaces #searchbar (hidden). added fx143
+browser.tabs.dragDrop.multiselectStacking	multi-select drag stacking (tabs under the dragged one get visibility: hidden; release on from fx147). added fx147
 browser.tabs.splitView.enabled	split view (two tabs side by side, tab-split-view-wrapper). added fx148
 browser.design-tokens.nova	Nova design tokens (forerunner of browser.nova.enabled). added fx150
 browser.urlbar.nova.featureGate	Nova URL bar (forerunner of browser.nova.enabled). added fx150
