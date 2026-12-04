@@ -324,7 +324,7 @@ git diff master work -- current    # 空であること
 | `check-release.sh` | 正式版の既定に解決して比較 |
 | `check-pref.sh` | 台帳の pref 一つを有効・無効にして比較 |
 | `check.sh` | 2 つのツリーの比較(識別子・変数・属性・非表示・レイアウト) |
-| `prefdiff.py` / `prefdiff_parse.py` | firefox.js の既定値の変化。`#if` の条件は、正式版(`NIGHTLY_BUILD`・`EARLY_BETA_OR_EARLIER` が無い)と Nightly で評価する(否定・`&&`・`||` も)。プラットフォームの記号だけで決まる分岐は両方に入れ、解釈できない条件の下の pref はどちらにも入れない(2026-12-04 のレビューまでは、`NIGHTLY_BUILD` が条件に出てくるだけで Nightly 向けと見なし、`#if !defined(NIGHTLY_BUILD)` を逆に読んでいた) |
+| `prefdiff.py` / `prefdiff_parse.py` | firefox.js の既定値の変化。`#if` の条件は、正式版(`NIGHTLY_BUILD`・`EARLY_BETA_OR_EARLIER` が無い)と Nightly で評価する(否定・`&&`・`||` も)。プラットフォームの記号だけで決まる分岐は両方に入れ、解釈できない条件の下の pref は、その条件を読む必要があった版にだけ入れない(もう片方で決まった値は残す)(2026-12-04 のレビューまでは、`NIGHTLY_BUILD` が条件に出てくるだけで Nightly 向けと見なし、`#if !defined(NIGHTLY_BUILD)` を逆に読んでいた) |
 | `prefledger.py` | 台帳の pref の段階と候補 |
 | `prefscope.py` | pref が切り替える部分と、当たっている CCSS |
 | `pref_resolve.py` / `mediaq.py` | CSS の `-moz-pref()` 分岐を解決したツリーを作る。条件のうち pref の部分だけを値に置き換えて簡単にし、ほかの条件(`-moz-platform` など)は残す(`mediaq.py`。2026-12-04 までは pref だけで `@media` のブロック全体を残すか消すかを決めていて、`-moz-pref("sidebar.revamp") or (not (-moz-platform: linux))` のように別の条件で効くブロックまで消していた) |

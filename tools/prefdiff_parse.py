@@ -6,8 +6,9 @@
 # MOZ_* features) are unknown: a branch that depends only on them applies to both builds,
 # as before. Before 2026-12-04 a condition counted as "Nightly" whenever it named
 # NIGHTLY_BUILD, so `#if !defined(NIGHTLY_BUILD)` was read the wrong way round (review).
-# A condition that cannot be parsed leaves the prefs under it out of both results and
-# names them in UNRESOLVED, so they are treated as unknown rather than guessed.
+# A condition that cannot be parsed leaves the prefs under it out of the result of the
+# build that had to read it, and UNRESOLVED names them as (pref, build); the other build
+# keeps its value when it was decided without that condition.
 import re
 
 ENVS = {
@@ -124,13 +125,15 @@ def parse(path):
         if not m:
             continue
         k, v = m.group(1), m.group(2)
-        try:
-            for name, env in ENVS.items():
+        # each build on its own: a condition that only one build has to read (an #elif after
+        # a branch the other build already took) leaves the other build's value (review, 2026-12-04)
+        for name, env in ENVS.items():
+            try:
                 if all(_active(f, env) for f in stack):
                     res[name][k] = v
-        except _Bad:
-            UNRESOLVED.append(k)
-            for name in res:
+            except _Bad:
+                if (k, name) not in UNRESOLVED:
+                    UNRESOLVED.append((k, name))
                 res[name].pop(k, None)
     return res['release'], res['nightly']
 
@@ -171,6 +174,13 @@ pref("e", 3);
 #endif
 #if NIGHTLY_BUILD ==
 pref("f", true);
+#endif
+#ifdef NIGHTLY_BUILD
+pref("g", true);
+#elif FOO ==
+pref("g", 1);
+#else
+pref("g", false);
 #endif
 '''
     fd, p = tempfile.mkstemp(suffix='.js')
