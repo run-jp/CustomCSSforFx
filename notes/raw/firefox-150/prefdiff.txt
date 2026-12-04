@@ -1,0 +1,57 @@
+## release default changed
+  browser.backup.enabled_on.profiles: (none) -> "{}"
+  browser.contentblocking.report.privacy_metrics.enabled: (none) -> false
+  browser.design-tokens.nova: (none) -> false
+  browser.firefox-view.button-clicks: (none) -> "{\"count\":0,\"lastCountTime\":\"\"}"
+  browser.firefox-view.view-count: 0 -> (none)
+  browser.ipProtection.bandwidthWarningDismissedThreshold: (none) -> 0
+  browser.newtabpage.activity-stream.discoverystream.sections.locale-content-config: "en-US,en-CA" -> "en-US,en-CA,en-GB"
+  browser.newtabpage.activity-stream.discoverystream.sections.region-content-config: "US" -> "US,GB,CA,IE"
+  browser.newtabpage.activity-stream.externalComponents.enabled: true -> (none)
+  browser.newtabpage.activity-stream.search.useHandoffComponent: true -> (none)
+  browser.newtabpage.activity-stream.selfLoading.enabled: (none) -> true
+  browser.newtabpage.activity-stream.unifiedAds.ohttp.enabled: false -> true
+  browser.newtabpage.activity-stream.weather.display: "simple" -> "detailed"
+  browser.profiles.enabled: false -> true
+  browser.profiles.forceEnableRefresh: false -> (none)
+  browser.shareqrcode.enabled: (none) -> false
+  browser.smartwindow.conversation.logLevel: (none) -> "Error"
+  browser.smartwindow.firstrun.explainerURL: (none) -> "https://www.firefox.com/en-US/smart-window/?v=product"
+  browser.smartwindow.memories: true -> (none)
+  browser.smartwindow.memories.generateFromConversation: (none) -> true
+  browser.smartwindow.memories.generateFromHistory: (none) -> true
+  browser.smartwindow.memories.hasSeenMemories: (none) -> false
+  browser.smartwindow.showThemesNotice: (none) -> true
+  browser.smartwindow.sidebar.openByDefault: (none) -> true
+  browser.tabs.dragDrop.createGroup.enabled: (none) -> true
+  browser.tabs.groups.alternateMenu: (none) -> false
+  browser.translations.quickAction.enabled: false -> true
+  browser.urlbar.autoFill.adaptiveHistory.backspaceBlockDurationMs: (none) -> 172800000
+  browser.urlbar.autoFill.adaptiveHistory.dismissalBlockDurationMs: (none) -> 604800000
+  browser.urlbar.merino.ohttpConfigURL: "" -> "https://ohttp-gateway-merino.services.mozilla.com/ohttp-configs"
+  browser.urlbar.merino.ohttpRelayURL: "" -> "https://ohttp-merino.mozilla.fastly-edge.com"
+  browser.urlbar.merino.timeoutMs: 200 -> 500
+  browser.urlbar.merino.weather.hourlyEndpointURL: (none) -> "https://merino.services.mozilla.com/api/v1/weather/hourly-forecasts"
+  browser.urlbar.merino.weather.reportEndpointURL: (none) -> "https://merino.services.mozilla.com/api/v1/suggest"
+  browser.urlbar.nova.featureGate: (none) -> false
+  browser.urlbar.perplexity.hasBeenInSearchMode: false -> (none)
+  devtools.inspector.remote: false -> (none)
+  network.cookie.cookieBehavior: 5 /* BEHAVIOR_REJECT_TRACKER_AND_PARTITION_FOREIGN */ -> 5
+  network.cookie.cookieBehavior.pbmode: 5 /* BEHAVIOR_REJECT_TRACKER_AND_PARTITION_FOREIGN */ -> 5
+  network.lna.temporary_permission_expire_time_ms: (none) -> 86400000
+  permissions.default.localhost: 0 -> (none)
+  permissions.default.loopback-network: (none) -> 0
+  sidebar.history.sortOption: (none) -> "date"
+  signon.firefoxRelay.firstOfferVersionFallback: "control" -> (none)
+## Nightly/early-beta default changed (release unchanged)
+  browser.firefox-view.view-count: 0 -> (none)
+  browser.newtabpage.activity-stream.externalComponents.enabled: true -> (none)
+  browser.newtabpage.activity-stream.search.useHandoffComponent: true -> (none)
+  browser.profiles.forceEnableRefresh: false -> (none)
+  browser.smartwindow.memories: true -> (none)
+  browser.tabs.notes.enabled: true -> false
+  browser.urlbar.merino.endpointURL: "https://prod.merino.prod.webservices.mozgcp.net/api/v1/suggest" -> "https://merino.services.mozilla.com/api/v1/suggest"
+  browser.urlbar.perplexity.hasBeenInSearchMode: false -> (none)
+  devtools.inspector.remote: false -> (none)
+  permissions.default.localhost: 0 -> (none)
+  signon.firefoxRelay.firstOfferVersionFallback: "control" -> (none)

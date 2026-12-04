@@ -1,0 +1,24 @@
+--border-color  [1 CCSS files]
+   - var(--border-color-card)
+   + light-dark(var(--color-neutral-20), var(--color-neutral-50)) | var(--card-border-color)
+--border-color-interactive  [2 CCSS files]
+   - 
+   + light-dark(var(--color-neutral-30), var(--color-neutral-50))
+--button-border-color-ghost  [1 CCSS files]
+   - 
+   + transparent
+--button-icon-fill  [1 CCSS files]
+   - 
+   + var(--aiwindow-text-accent)
+--button-min-height-small  [1 CCSS files]
+   - 
+   + var(--size-item-large)
+--button-size-icon-small  [1 CCSS files]
+   - 
+   + var(--size-item-medium)
+--chrome-content-separator-color  [1 CCSS files]
+   - ThreeDShadow | light-dark(rgb(204, 204, 204), hsl(240, 5%, 5%)) | var(--border-color-card)
+   + var(--card-border-color)
+--panel-padding  [1 CCSS files]
+   - var(--space-large)
+   + 

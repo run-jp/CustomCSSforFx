@@ -1,0 +1,16 @@
+## identifiers that vanished entirely (ccss_hits)
+## #id / .class gone as that kind (word may survive)
+## var() used by CCSS whose definition is gone
+## variables CCSS overrides that Firefox stopped reading
+## [attr="true"] selectors vs toggleAttribute
+remote value-uses 17->16 toggleAttribute 0->2  CCSS files 2
+## #id/.class newly hidden by Firefox's own CSS (display: none)
+#PanelUI-button 37 ['css/appbutton/appbutton_hidden.css', 'css/appbutton/appbutton_in_titlebar.css', 'css/appbutton/appbutton_in_titlebar_aurora.css', 'css/appbutton/appbutton_in_titlebar_autocolor.css']
+    hidden by browser/themes/shared/browser-shared.css: :root[ai-window][aiwindow-immersive-view][aiwindow-first-run] #PanelUI-button
+## layout declarations (position/overflow/display/contain/box-sizing) changed for #id/.class CCSS uses
+.panel-subview-body 4 ['css/buttons/buttons_on_navbar_aero_appearance.css', 'css/generalui/overflow_menu_horizontal_remove_text.css', 'css/generalui/popup_compact_menus.css']
+   - display: flex
+   - overflow-x: hidden
+   - overflow-y: auto
+.sidebar 1 ['css/aboutnewtab/dark_appearance.css']
+   + position: relative
