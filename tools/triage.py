@@ -81,6 +81,14 @@ def collect1(o):
     for f in sorted(glob.glob(os.path.join(o,'pref','*','only-*.txt'))):
         p=os.path.basename(os.path.dirname(f)); m=os.path.basename(f)[5:-4]
         r+=items(f,'pref:%s:%s'%(p,m))
+    # elements that JS reading a ledger pref hides (check-pref.sh): every line that the
+    # release jshidden.txt does not have (review, 2026-12-05: a Nightly-on pref hiding a
+    # button showed in pref/<name>/jshidden.txt only, and the table stayed empty)
+    rel=set(lines(os.path.join(o,'jshidden.txt')))
+    for f in sorted(glob.glob(os.path.join(o,'pref','*','jshidden.txt'))):
+        lab='pref:%s:jshidden'%os.path.basename(os.path.dirname(f))
+        for line in lines(f):
+            if line not in rel and (line.split()[0],lab) not in r: r.append((line.split()[0],lab))
     # variables that change differently with a ledger pref on (Nightly-only UI, early opt-in):
     # every variable of pref/<name>/{on,off-to-on}-vardiff.txt whose entry is not the same
     # in release-vardiff.txt (review, 2026-12-04: a change only in on-vardiff.txt passed)
@@ -91,6 +99,10 @@ def collect1(o):
                 lab='pref:%s:%s-vardiff'%(p,m)
                 if base.get(k)!=b and (k,lab) not in r: r.append((k,lab))
     return r
+def lines(path):
+    # the item lines of a jshiddencheck.py output ('## ' headers and blank lines left out)
+    if not os.path.exists(path): return []
+    return [l.rstrip('\n') for l in open(path,encoding='utf-8',errors='ignore') if l.strip() and not l.startswith(('## ','wrote ','   '))]
 def blocks(path):
     # vardiff.py output: an unindented "--name  [...]" line, then its indented value lines
     out={}; key=None
