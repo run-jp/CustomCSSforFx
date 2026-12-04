@@ -178,7 +178,7 @@ Firefox の版をまたぐ比べ方では、Firefox 自身の変化(文言、ア
 | `sidebar-bars` | サイドバー、検索バーを上に、ブックマークツールバーを下に、複数段 | 内容領域の配置を変えるファイル |
 | `winclassic` | ボタンを Windows クラシック風に、Firefox 4.5 ごろのアイコン | ツールバーのボタンをすべて描き直す。実際に使われている設定から |
 | `transparent` | 半透明の配色(`color_variables_transparent`)、上部ツールバーとタブに色 | 色の変数が UI の大部分に届く。実際に使われている設定から |
-| `run-setup` | 実際に使われている設定の組み合わせ(同梱の設定だけ。末尾の独自 CSS は除く)、メニューバーを表示 | 実際に使われている組み合わせを 1 つは必ず確かめる |
+| `my-local-setup` | 実際に使われている設定の組み合わせ(同梱の設定だけ。末尾の独自 CSS は除く)、メニューバーを表示 | 実際に使われている組み合わせを 1 つは必ず確かめる |
 
 利用者の数の統計は無いので、選び方は「同梱の既定」「本家の Issue や r/FirefoxCSS でよく話題になる設定」「Firefox の変化で崩れやすいファイル」の三つを基準にした。崩れが見つかったのにどのケースにも入っていなかった設定は、ケースに足す。
 
@@ -192,8 +192,8 @@ Firefox の版をまたぐ比べ方では、Firefox 自身の変化(文言、ア
 | `urlbar` | アドレスバーに「visual」と入れ、候補の 2 行目を選んだところ(履歴は撮るたびに同じものを入れる) |
 | `pagecontext` / `tabcontext` | ページとタブの右クリックメニュー |
 | `menubar` | メニューバーを出し、「表示」メニューを開いたところ |
-| `bmmenu` | メニューバーを出し、「ブックマーク」メニューを開いたところ(メニューのアイコン。`default`・`menus`・`winclassic`・`run-setup` だけ。Firefox 143 で、ほかの画面に写らないメニューのアイコンが消えていたので足した) |
-| `appmenu-bookmarks` / `appmenu-history` / `appmenu-moretools` | ≡ メニューの「ブックマーク」「履歴」「その他のツール」を開いたところ(`bmmenu` と同じ 4 ケース。`appmenusub` で指定。`run-setup` は ≡ ボタンを隠しているので開かない) |
+| `bmmenu` | メニューバーを出し、「ブックマーク」メニューを開いたところ(メニューのアイコン。`default`・`menus`・`winclassic`・`my-local-setup` だけ。Firefox 143 で、ほかの画面に写らないメニューのアイコンが消えていたので足した) |
+| `appmenu-bookmarks` / `appmenu-history` / `appmenu-moretools` | ≡ メニューの「ブックマーク」「履歴」「その他のツール」を開いたところ(`bmmenu` と同じ 4 ケース。`appmenusub` で指定。`my-local-setup` は ≡ ボタンを隠しているので開かない) |
 | `bmfolder-toolbar` / `bmmenu-toolbarsub` | ブックマークツールバーの先頭にフォルダー(中にフォルダー・項目・区切り)を作り、そのドロップダウンと、「ブックマーク」メニュー →「ブックマークツールバー」を開いたところ。撮った後にフォルダーは消す(同じ 4 ケース。`bmfolders` で指定。146 の段で、フォルダーのアイコンを確かめるために足した) |
 | `sidebar` | ブックマークのサイドバーと検索バーを開いたところ |
 | `about-preferences` / `about-addons` | 設定画面とアドオンマネージャー(`default`・`dark`・`alpenglow` だけ。`userContent.css` の確認) |

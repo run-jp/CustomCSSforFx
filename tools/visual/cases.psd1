@@ -37,7 +37,7 @@
        Why = 'Windows Classic style toolbar buttons with the Firefox 4.5-era icon set: redraws every toolbar button.' }
     @{ Name = 'transparent'; Disable = @('config/color_variables'); Enable = @('config/color_variables_transparent', 'top_toolbar_colors_tabs_on_top', 'default_tabs_with_colors'); Scenes = @('Core')
        Why = 'Semi-transparent color preset with colored top toolbars and tabs: the color variables reach most of the UI.' }
-    @{ Name = 'run-setup'; DisableAll = $true; Menubar = $true; Scenes = @('Core', 'bmmenu', 'appmenusub', 'bmfolders')
+    @{ Name = 'my-local-setup'; DisableAll = $true; Menubar = $true; Scenes = @('Core', 'bmmenu', 'appmenusub', 'bmfolders')
        Disable = @('config/color_variables')
        Enable = @('config/color_variables_transparent', 'icons_custom_icons_fx45', 'buttons_on_navbar_windows_classic_theme_appearance',
          'whatnew_button_always_hidden', 'firefox_view_button_hidden', 'appbutton_hidden', 'classic_squared_tabs', 'default_tabs_with_colors',

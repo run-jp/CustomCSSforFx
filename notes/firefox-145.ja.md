@@ -17,7 +17,7 @@
 | 3 | `default_tabs_no_tab_line.css` | タブグループの名前・隠れたタブ数の下の線(`::after`)も隠す | 142 |
 
 1. 142 から、ドラッグ中のタブは `position: absolute` になり、タブ列の高さに合わせて伸びなくなった。タブの高さを列に任せている photon 系では、中身の高さまで縮んでいた(photon 28px → 24px、photon_alt 36px → 24px)。142 のメモで「4px 上に寄る」とした件。`#tabbrowser-tabs[orient="horizontal"]` に限ったので縦タブには当たらない。`--tab-min-height` は 146 で値が変わるが名前は 158 まで同じで、やり直しの後の段のパッチ(0016 の photon の 2 行、0025)とも触る行が離れている。
-2. 143 で、メニューのアイコンが `<image>` から `<img class="menu-icon">` に替わり、`:is(#context-back, …) image` が当たらなくなった。Firefox 側の 7px の余白が残り、列の高さが 22px から 36px になっていた。143 のメモでは「Firefox 側の変化」「`increase_ui_font_size.css` と組み合わせたときだけ」としたが、実際の原因はこのモジュール(`run-setup` に入っていて、`menus` ケースには入っていない)。`box-sizing: content-box` と幅 16px で、142 と同じ 20×16px のアイコン、22px の列に戻る。
+2. 143 で、メニューのアイコンが `<image>` から `<img class="menu-icon">` に替わり、`:is(#context-back, …) image` が当たらなくなった。Firefox 側の 7px の余白が残り、列の高さが 22px から 36px になっていた。143 のメモでは「Firefox 側の変化」「`increase_ui_font_size.css` と組み合わせたときだけ」としたが、実際の原因はこのモジュール(`my-local-setup` に入っていて、`menus` ケースには入っていない)。`box-sizing: content-box` と幅 16px で、142 と同じ 20×16px のアイコン、22px の列に戻る。
 3. 142 から、折りたたんだグループに選択中のタブがあるとき、グループ名と「+1」の下に線が出る。描いているのは `.tab-group-label-container` / `.tab-group-overflow-count-container` の `::after` で、`.tab-group-line` だけを隠すこのモジュールでは消えなかった。開いたグループの名前の下の線も同じ `::after` なので、あわせて消える(このモジュールの目的どおり)。
 
 ## 台帳
@@ -40,7 +40,7 @@
 | --- | --- |
 | 145 で本家(14e12f0)と master(パッチ前の 060b4a2) | 違いの出る画面は 144 と同じ 110 枚に、`bmmenu` の 4 枚を足した 114 枚。master で直した所が 145 でもそのまま効いている |
 | 144 と 145(master) | ほぼ全画面で少しずつ違う。本家どうし(144 と 145)でも同じ画面が同じ程度違うので、Firefox 側の変化(下記) |
-| 145 で master(060b4a2)とパッチ 1〜3 | 違うのは `run-setup` の右クリックメニューだけ(上部の列が 36px → 22px)。ほかの 14 ケースは同じ |
+| 145 で master(060b4a2)とパッチ 1〜3 | 違うのは `my-local-setup` の右クリックメニューだけ(上部の列が 36px → 22px)。ほかの 14 ケースは同じ |
 | ドラッグ中のタブ(`default_tabs_photon` / `_alt`、`classic_squared_tabs` を外す) | パッチ前は 28 → 24px、36 → 24px。パッチ後はどちらも縮まない |
 | 折りたたんだタブグループ(`default_tabs_no_tab_line`) | パッチ前は名前と「+1」の下に線。パッチ後は開いても折りたたんでも線なし |
 
