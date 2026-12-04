@@ -35,31 +35,66 @@ def sides(t,pref):
     then), 'both' (applies either way, through another condition), 'never'; note: what the
     block still depends on, e.g. 'off: not (prefers-contrast)'. A condition mediaq.py cannot
     parse falls back to the old rule (a 'not' in front of the pref) with note 'unparsed'."""
+    # A nested @media applies only when every condition around it holds: the conditions of
+    # the chain are evaluated one by one and combined with 'and' (review, 2026-12-05: a rule
+    # in '-moz-pref(x)' inside 'not -moz-pref(x)' applies never, and was put on the off side).
+    # Each block is credited with its own rules only, not those of the @media inside it.
     key='-moz-pref("%s")'%pref
-    for cond,body in raw_blocks(t,key):
-        r={v:substitute(cond,{key:v}) for v in (True,False)}
+    for chain,body in raw_blocks(t,key):
+        r={}
+        for v in (True,False):
+            parts=[substitute(c,{key:v}) for c in chain]
+            r[v]=False if any(x is False for x in parts) else ' and '.join(x for x in parts if isinstance(x,str)) or True
         if any(isinstance(x,str) and key in x for x in r.values()):
-            yield ('off' if re.search(r'\bnot\s+'+re.escape(key),cond) else 'on'),body,'unparsed: '+cond.strip()
+            inner=[c for c in chain if key in c][-1]
+            yield ('off' if re.search(r'\bnot\s+'+re.escape(key),inner) else 'on'),body,'unparsed: '+' / '.join(c.strip() for c in chain)
             continue
         note='; '.join('%s: %s'%('on' if v else 'off',x) for v,x in r.items() if isinstance(x,str))
         side={(True,True):'both',(True,False):'on',(False,True):'off',(False,False):'never'}[(r[True] is not False,r[False] is not False)]
         yield side,body,note
-def raw_blocks(t,key):
-    i=0
-    while True:
-        j=t.find('@media',i)
-        if j<0: return
-        k=t.find('{',j)
-        if k<0: return
-        cond=t[j+6:k]
-        if key not in cond or ';' in cond or '}' in cond: i=k+1; continue
-        depth=1;m=k+1
-        while m<len(t) and depth:
-            if t[m]=='{': depth+=1
-            elif t[m]=='}': depth-=1
-            m+=1
-        yield cond, t[k+1:m-1]
-        i=m
+def raw_blocks(t,key,chain=()):
+    """yield (conditions from the outermost @media in, own body) for every @media block whose
+    chain of conditions mentions key; the own body has the @media blocks inside it removed"""
+    for head,body in top_blocks(t):
+        if head.startswith('@media'):
+            ch=chain+(head[6:],)
+            if any(key in c for c in ch): yield ch,without_media(body)
+            yield from raw_blocks(body,key,ch)
+        else:
+            yield from raw_blocks(body,key,chain)
+def top_blocks(t):
+    """(head, body) of each {...} block at the top level of t, in order"""
+    i=0;n=len(t);start=0
+    while i<n:
+        c=t[i]
+        if c=='{':
+            depth=1;j=i+1
+            while j<n and depth:
+                if t[j]=='{': depth+=1
+                elif t[j]=='}': depth-=1
+                j+=1
+            yield t[start:i].strip(),t[i+1:j-1]
+            i=j;start=j;continue
+        if c in ';}': start=i+1
+        i+=1
+def without_media(t):
+    out=[];i=0;n=len(t);start=0;last=0
+    while i<n:
+        c=t[i]
+        if c=='{':
+            depth=1;j=i+1
+            while j<n and depth:
+                if t[j]=='{': depth+=1
+                elif t[j]=='}': depth-=1
+                j+=1
+            head=t[start:i]
+            if head.strip().startswith('@media'): out.append(t[last:start])
+            else: out.append(t[last:i+1]+without_media(t[i+1:j-1])+'}')
+            last=j;i=j;start=j;continue
+        if c in ';}': start=i+1
+        i+=1
+    out.append(t[last:])
+    return ''.join(out)
 def selectors(body):
     out=set()
     for head in re.findall(r'([^{};]+)\{',body):
