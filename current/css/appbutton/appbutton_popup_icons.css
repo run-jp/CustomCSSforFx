@@ -37,6 +37,10 @@
   padding-inline-end: 4px;
   fill: currentColor;
 }
+:is(#PanelUI-fxa-menu-setup-sync-button > .toolbarbutton-icon) > .menu-icon,
+:is(#PanelUI-fxa-menu-setup-sync-button > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/developer.svg");
+}
 
 #appMenu_helpSwitchDevice > .toolbarbutton-icon,
 #PanelUI-fxa-menu-connect-device-button > .toolbarbutton-icon {
@@ -45,12 +49,20 @@
   padding-inline-end: 4px;
   fill: currentColor;
 }
+:is(#appMenu_helpSwitchDevice > .toolbarbutton-icon, #PanelUI-fxa-menu-connect-device-button > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu_helpSwitchDevice > .toolbarbutton-icon, #PanelUI-fxa-menu-connect-device-button > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/device-desktop.svg");
+}
 
 #PanelUI-fxa-menu-sendtab-button > .toolbarbutton-icon {
   -moz-context-properties: fill;
   list-style-image: url("chrome://browser/skin/fxa/send.svg");
   padding-inline-end: 4px;
   fill: currentColor;
+}
+:is(#PanelUI-fxa-menu-sendtab-button > .toolbarbutton-icon) > .menu-icon,
+:is(#PanelUI-fxa-menu-sendtab-button > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/fxa/send.svg");
 }
 
 #PanelUI-fxa-menu-sync-prefs-button > .toolbarbutton-icon {
@@ -59,12 +71,20 @@
   padding-inline-end: 4px;
   fill: currentColor;
 }
+:is(#PanelUI-fxa-menu-sync-prefs-button > .toolbarbutton-icon) > .menu-icon,
+:is(#PanelUI-fxa-menu-sync-prefs-button > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/skin/icons/settings.svg");
+}
 
 #PanelUI-fxa-menu-account-signout-button > .toolbarbutton-icon {
   -moz-context-properties: fill;
   list-style-image: url("chrome://global/skin/icons/close.svg");
   padding-inline-end: 4px;
   fill: currentColor;
+}
+:is(#PanelUI-fxa-menu-account-signout-button > .toolbarbutton-icon) > .menu-icon,
+:is(#PanelUI-fxa-menu-account-signout-button > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/skin/icons/close.svg");
 }
 
 #appMenu-new-tab-button2 > .toolbarbutton-icon {
@@ -73,12 +93,20 @@
   padding-inline-end: 4px;
   fill: currentColor;
 }
+:is(#appMenu-new-tab-button2 > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu-new-tab-button2 > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/new-tab.svg");
+}
 
 #appMenu-new-window-button2 > .toolbarbutton-icon {
   -moz-context-properties: fill;
   list-style-image: url("chrome://browser/skin/window.svg");
   padding-inline-end: 4px;
   fill: currentColor;
+}
+:is(#appMenu-new-window-button2 > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu-new-window-button2 > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/window.svg");
 }
 
 #appMenu-new-private-window-button2 > .toolbarbutton-icon {
@@ -87,12 +115,20 @@
   padding-inline-end: 4px;
   fill: currentColor;
 }
+:is(#appMenu-new-private-window-button2 > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu-new-private-window-button2 > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/privateBrowsing.svg");
+}
 
 #appMenu-bookmarks-button > .toolbarbutton-icon {
   -moz-context-properties: fill;
   list-style-image: url("chrome://browser/skin/bookmark.svg");
   padding-inline-end: 4px;
   fill: currentColor;
+}
+:is(#appMenu-bookmarks-button > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu-bookmarks-button > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/bookmark.svg");
 }
 
 #appMenuSearchHistory > .toolbarbutton-icon,
@@ -102,12 +138,20 @@
   padding-inline-end: 4px;
   fill: currentColor;
 }
+:is(#appMenuSearchHistory > .toolbarbutton-icon, #appMenu-history-button > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenuSearchHistory > .toolbarbutton-icon, #appMenu-history-button > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/history.svg");
+}
 
 #appMenu-downloads-button > .toolbarbutton-icon {
   -moz-context-properties: fill;
   list-style-image: url("chrome://browser/skin/downloads/downloads.svg");
   padding-inline-end: 4px;
   fill: currentColor;
+}
+:is(#appMenu-downloads-button > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu-downloads-button > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/downloads/downloads.svg");
 }
 
 #appMenu-passwords-button > .toolbarbutton-icon {
@@ -116,12 +160,20 @@
   padding-inline-end: 4px;
   fill: currentColor;
 }
+:is(#appMenu-passwords-button > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu-passwords-button > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/login.svg");
+}
 
 #appMenu-extensions-themes-button > .toolbarbutton-icon {
   -moz-context-properties: fill;
   list-style-image: url("chrome://mozapps/skin/extensions/extension.svg");
   padding-inline-end: 4px;
   fill: currentColor;
+}
+:is(#appMenu-extensions-themes-button > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu-extensions-themes-button > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://mozapps/skin/extensions/extension.svg");
 }
 
 #appMenu-print-button2 > .toolbarbutton-icon {
@@ -130,12 +182,20 @@
   padding-inline-end: 4px;
   fill: currentColor;
 }
+:is(#appMenu-print-button2 > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu-print-button2 > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/skin/icons/print.svg");
+}
 
 #appMenu-report-broken-site-button > .toolbarbutton-icon {
   -moz-context-properties: fill;
   list-style-image: url("chrome://global/skin/icons/trending.svg");
   padding-inline-end: 4px;
   fill: currentColor;
+}
+:is(#appMenu-report-broken-site-button > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu-report-broken-site-button > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/skin/icons/trending.svg");
 }
 
 #appMenu-save-file-button2 > .toolbarbutton-icon {
@@ -144,6 +204,10 @@
   padding-inline-end: 4px;
   fill: currentColor;
 }
+:is(#appMenu-save-file-button2 > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu-save-file-button2 > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/save.svg");
+}
 
 #appMenu-find-button2 > .toolbarbutton-icon {
   -moz-context-properties: fill;
@@ -151,12 +215,20 @@
   padding-inline-end: 4px;
   fill: currentColor;
 }
+:is(#appMenu-find-button2 > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu-find-button2 > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/skin/icons/search-glass.svg");
+}
 
 #appMenu-translate-button  > .toolbarbutton-icon {
   -moz-context-properties: fill;
   list-style-image: url("chrome://browser/skin/translations.svg");
   padding-inline-end: 4px;
   fill: currentColor;
+}
+:is(#appMenu-translate-button  > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu-translate-button  > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/translations.svg");
 }
 
 :is(#appMenu-zoom-controls,#appMenu-zoom-controls2)::before {
@@ -176,12 +248,20 @@
   padding-inline-end: 4px;
   fill: currentColor;
 }
+:is(#appMenu-settings-button > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu-settings-button > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/skin/icons/settings.svg");
+}
 
 #appMenu-more-button2 > .toolbarbutton-icon {
   -moz-context-properties: fill;
   list-style-image: url("chrome://global/skin/icons/chevron.svg");
   padding-inline-end: 4px;
   fill: currentColor;
+}
+:is(#appMenu-more-button2 > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu-more-button2 > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/skin/icons/chevron.svg");
 }
 
 #appMenu-help-button2 > .toolbarbutton-icon {
@@ -190,12 +270,20 @@
   padding-inline-end: 4px;
   fill: currentColor;
 }
+:is(#appMenu-help-button2 > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu-help-button2 > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/skin/icons/help.svg");
+}
 
 #appMenu-quit-button2 > .toolbarbutton-icon {
   -moz-context-properties: fill;
   list-style-image: url("chrome://global/skin/icons/close.svg"); /* ../../image/quit.svg */
   padding-inline-end: 4px;
   fill: currentColor;
+}
+:is(#appMenu-quit-button2 > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu-quit-button2 > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/skin/icons/close.svg");
 }
 
 #appmenu-moreTools-button > .toolbarbutton-icon {
@@ -204,12 +292,20 @@
   padding-inline-end: 4px;
   fill: currentColor;
 }
+:is(#appmenu-moreTools-button > .toolbarbutton-icon) > .menu-icon,
+:is(#appmenu-moreTools-button > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/customize.svg");
+}
 
 #PanelUI-bookmarks #panelMenuBookmarkThisPage > .toolbarbutton-icon {
   -moz-context-properties: fill;
   list-style-image: url("chrome://browser/skin/bookmark.svg");
   padding-inline-end: 4px;
   fill: currentColor;
+}
+:is(#PanelUI-bookmarks #panelMenuBookmarkThisPage > .toolbarbutton-icon) > .menu-icon,
+:is(#PanelUI-bookmarks #panelMenuBookmarkThisPage > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/bookmark.svg");
 }
 
 #PanelUI-bookmarks #panelMenu_searchBookmarks > .toolbarbutton-icon {
@@ -218,12 +314,20 @@
   padding-inline-end: 4px;
   fill: currentColor;
 }
+:is(#PanelUI-bookmarks #panelMenu_searchBookmarks > .toolbarbutton-icon) > .menu-icon,
+:is(#PanelUI-bookmarks #panelMenu_searchBookmarks > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/skin/icons/search-glass.svg");
+}
 
 #PanelUI-bookmarks #panelMenu_viewBookmarksToolbar > .toolbarbutton-icon {
   -moz-context-properties: fill;
   list-style-image: url("chrome://browser/skin/bookmarks-toolbar.svg");
   padding-inline-end: 4px;
   fill: currentColor;
+}
+:is(#PanelUI-bookmarks #panelMenu_viewBookmarksToolbar > .toolbarbutton-icon) > .menu-icon,
+:is(#PanelUI-bookmarks #panelMenu_viewBookmarksToolbar > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/bookmarks-toolbar.svg");
 }
 
 #PanelUI-history #appMenuRecentlyClosedTabs > .toolbarbutton-icon {
@@ -232,12 +336,20 @@
   padding-inline-end: 4px;
   fill: currentColor;
 }
+:is(#PanelUI-history #appMenuRecentlyClosedTabs > .toolbarbutton-icon) > .menu-icon,
+:is(#PanelUI-history #appMenuRecentlyClosedTabs > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/tab.svg");
+}
 
 #PanelUI-history #appMenuRecentlyClosedWindows > .toolbarbutton-icon {
   -moz-context-properties: fill;
   list-style-image: url("chrome://browser/skin/window.svg");
   padding-inline-end: 4px;
   fill: currentColor;
+}
+:is(#PanelUI-history #appMenuRecentlyClosedWindows > .toolbarbutton-icon) > .menu-icon,
+:is(#PanelUI-history #appMenuRecentlyClosedWindows > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/window.svg");
 }
 
 #PanelUI-history #appMenuClearRecentHistory > .toolbarbutton-icon,
@@ -247,11 +359,19 @@
   padding-inline-end: 4px;
   fill: currentColor;
 }
+:is(#PanelUI-history #appMenuClearRecentHistory > .toolbarbutton-icon, #PanelUI-history :is(#appMenuRestoreSession,#appMenu-restoreSession) > .toolbarbutton-icon) > .menu-icon,
+:is(#PanelUI-history #appMenuClearRecentHistory > .toolbarbutton-icon, #PanelUI-history :is(#appMenuRestoreSession,#appMenu-restoreSession) > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/forget.svg");
+}
 
 #appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"]:not([checked=true]) > image.toolbarbutton-icon {
   -moz-context-properties: fill;
   fill: currentColor;
   list-style-image: url("chrome://global/content/aboutconfig/toggle.svg");
+}
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"]:not([checked=true]) > image.toolbarbutton-icon) > .menu-icon,
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"]:not([checked=true]) > image.toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/content/aboutconfig/toggle.svg");
 }
 
 #appmenu-developer-tools-view toolbarbutton[key="key_inspector"] > image.toolbarbutton-icon {
@@ -259,11 +379,19 @@
   fill: currentColor;
   list-style-image: url("chrome://devtools/skin/images/tool-inspector.svg");
 }
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_inspector"] > image.toolbarbutton-icon) > .menu-icon,
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_inspector"] > image.toolbarbutton-icon).menu-icon {
+  content: url("chrome://devtools/skin/images/tool-inspector.svg");
+}
 
 #appmenu-developer-tools-view toolbarbutton[key="key_webconsole"] > image.toolbarbutton-icon {
   -moz-context-properties: fill;
   fill: currentColor;
   list-style-image: url("chrome://devtools/skin/images/tool-webconsole.svg");
+}
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_webconsole"] > image.toolbarbutton-icon) > .menu-icon,
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_webconsole"] > image.toolbarbutton-icon).menu-icon {
+  content: url("chrome://devtools/skin/images/tool-webconsole.svg");
 }
 
 #appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"] + toolbarbutton > image.toolbarbutton-icon {
@@ -273,11 +401,19 @@
   width: 16px !important;
   height: 16px !important;
 }
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"] + toolbarbutton > image.toolbarbutton-icon) > .menu-icon,
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"] + toolbarbutton > image.toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/skin/icons/performance.svg");
+}
 
 #appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"] + toolbarbutton + toolbarbutton > image.toolbarbutton-icon {
   -moz-context-properties: fill;
   fill: currentColor;
   list-style-image: url("chrome://devtools/skin/images/tool-debugger.svg");
+}
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"] + toolbarbutton + toolbarbutton > image.toolbarbutton-icon) > .menu-icon,
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"] + toolbarbutton + toolbarbutton > image.toolbarbutton-icon).menu-icon {
+  content: url("chrome://devtools/skin/images/tool-debugger.svg");
 }
 
 #appmenu-developer-tools-view toolbarbutton[key="key_netmonitor"] > image.toolbarbutton-icon {
@@ -285,11 +421,19 @@
   fill: currentColor;
   list-style-image: url("chrome://devtools/skin/images/tool-network.svg");
 }
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_netmonitor"] > image.toolbarbutton-icon) > .menu-icon,
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_netmonitor"] > image.toolbarbutton-icon).menu-icon {
+  content: url("chrome://devtools/skin/images/tool-network.svg");
+}
 
 #appmenu-developer-tools-view toolbarbutton[key="key_styleeditor"] > image.toolbarbutton-icon {
   -moz-context-properties: fill;
   fill: currentColor;
   list-style-image: url("chrome://devtools/skin/images/tool-styleeditor.svg");
+}
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_styleeditor"] > image.toolbarbutton-icon) > .menu-icon,
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_styleeditor"] > image.toolbarbutton-icon).menu-icon {
+  content: url("chrome://devtools/skin/images/tool-styleeditor.svg");
 }
 
 #appmenu-developer-tools-view toolbarbutton[key="key_performance"] > image.toolbarbutton-icon {
@@ -297,11 +441,19 @@
   fill: currentColor;
   list-style-image: url("chrome://devtools/skin/images/tool-profiler.svg");
 }
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_performance"] > image.toolbarbutton-icon) > .menu-icon,
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_performance"] > image.toolbarbutton-icon).menu-icon {
+  content: url("chrome://devtools/skin/images/tool-profiler.svg");
+}
 
 #appmenu-developer-tools-view toolbarbutton[key="key_storage"] > image.toolbarbutton-icon {
   -moz-context-properties: fill;
   fill: currentColor;
   list-style-image: url("chrome://devtools/skin/images/tool-storage.svg");
+}
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_storage"] > image.toolbarbutton-icon) > .menu-icon,
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_storage"] > image.toolbarbutton-icon).menu-icon {
+  content: url("chrome://devtools/skin/images/tool-storage.svg");
 }
 
 #appmenu-developer-tools-view toolbarbutton[key="key_accessibility"] > image.toolbarbutton-icon {
@@ -309,11 +461,19 @@
   fill: currentColor;
   list-style-image: url("chrome://devtools/skin/images/tool-accessibility.svg");
 }
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_accessibility"] > image.toolbarbutton-icon) > .menu-icon,
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_accessibility"] > image.toolbarbutton-icon).menu-icon {
+  content: url("chrome://devtools/skin/images/tool-accessibility.svg");
+}
 
 #appmenu-developer-tools-view toolbarbutton[key="key_application"] > image.toolbarbutton-icon {
   -moz-context-properties: fill;
   fill: currentColor;
   list-style-image: url("chrome://devtools/skin/images/tool-application.svg");
+}
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_application"] > image.toolbarbutton-icon) > .menu-icon,
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_application"] > image.toolbarbutton-icon).menu-icon {
+  content: url("chrome://devtools/skin/images/tool-application.svg");
 }
 
 #appmenu-developer-tools-view toolbarbutton[key="key_dom"] > image.toolbarbutton-icon {
@@ -321,17 +481,29 @@
   fill: currentColor;
   list-style-image: url("chrome://devtools/skin/images/tool-dom.svg");
 }
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_dom"] > image.toolbarbutton-icon) > .menu-icon,
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_dom"] > image.toolbarbutton-icon).menu-icon {
+  content: url("chrome://devtools/skin/images/tool-dom.svg");
+}
 
 #appmenu-developer-tools-view toolbarbutton[key="key_browserToolbox"] > image.toolbarbutton-icon {
   -moz-context-properties: fill;
   fill: currentColor;
   list-style-image: url("chrome://devtools/skin/images/tool-debugger.svg");
 }
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_browserToolbox"] > image.toolbarbutton-icon) > .menu-icon,
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_browserToolbox"] > image.toolbarbutton-icon).menu-icon {
+  content: url("chrome://devtools/skin/images/tool-debugger.svg");
+}
 
 #appmenu-developer-tools-view toolbarbutton[key="key_browserConsole"] > image.toolbarbutton-icon {
   -moz-context-properties: fill;
   fill: currentColor;
   list-style-image: url("chrome://devtools/skin/images/tool-webconsole.svg");
+}
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_browserConsole"] > image.toolbarbutton-icon) > .menu-icon,
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_browserConsole"] > image.toolbarbutton-icon).menu-icon {
+  content: url("chrome://devtools/skin/images/tool-webconsole.svg");
 }
 
 #appmenu-developer-tools-view toolbarbutton[key="key_responsiveDesignMode"] > image.toolbarbutton-icon {
@@ -340,17 +512,29 @@
   fill: currentColor;
   list-style-image: url("chrome://devtools/skin/images/command-responsivemode.svg");
 }
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_responsiveDesignMode"] > image.toolbarbutton-icon) > .menu-icon,
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_responsiveDesignMode"] > image.toolbarbutton-icon).menu-icon {
+  content: url("chrome://devtools/skin/images/command-responsivemode.svg");
+}
 
 #appmenu-developer-tools-view toolbarbutton[key="key_viewSource"] > image.toolbarbutton-icon { /* Re-using the DOM icon since I expect everyone uses the Inspector instead */
   -moz-context-properties: fill;
   fill: currentColor;
   list-style-image: url("chrome://devtools/skin/images/tool-dom.svg");
 }
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_viewSource"] > image.toolbarbutton-icon) > .menu-icon,
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_viewSource"] > image.toolbarbutton-icon).menu-icon {
+  content: url("chrome://devtools/skin/images/tool-dom.svg");
+}
 
 #appmenu-developer-tools-view toolbarbutton[data-l10n-id="appmenu-developer-tools-extensions"] > image.toolbarbutton-icon {
   -moz-context-properties: fill;
   fill: currentColor;
   list-style-image: url("chrome://mozapps/skin/extensions/extension.svg");
+}
+:is(#appmenu-developer-tools-view toolbarbutton[data-l10n-id="appmenu-developer-tools-extensions"] > image.toolbarbutton-icon) > .menu-icon,
+:is(#appmenu-developer-tools-view toolbarbutton[data-l10n-id="appmenu-developer-tools-extensions"] > image.toolbarbutton-icon).menu-icon {
+  content: url("chrome://mozapps/skin/extensions/extension.svg");
 }
 
 #appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"]:not([checked=true]) > label.toolbarbutton-text,
@@ -417,11 +601,16 @@
   fill: currentColor;
   list-style-image: url("chrome://devtools/skin/images/command-eyedropper.svg");
 }
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_responsiveDesignMode"] + toolbarbutton image.toolbarbutton-icon) > .menu-icon,
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_responsiveDesignMode"] + toolbarbutton image.toolbarbutton-icon).menu-icon {
+  content: url("chrome://devtools/skin/images/command-eyedropper.svg");
+}
 /*
 #appmenu-developer-tools-view toolbarbutton[key="key_viewSource"] + toolbarbutton image.toolbarbutton-icon {
   -moz-context-properties: fill;
   fill: currentColor;
   list-style-image: url("chrome://browser/skin/developer.svg");
+  --menuitem-icon: url("chrome://browser/skin/developer.svg");
 }*/
 
 #appmenu-developer-tools-view toolbarbutton[key="key_responsiveDesignMode"] + toolbarbutton > label.toolbarbutton-text,
@@ -434,6 +623,7 @@
 #appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"] + toolbarbutton + toolbarbutton + toolbarbutton > image.toolbarbutton-icon,
 #appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"] + toolbarbutton + toolbarbutton + toolbarbutton + toolbarbutton > image.toolbarbutton-icon {
   list-style-image: url("../../image/command-tilt.png");
+  --menuitem-icon: url("../../image/command-tilt.png");
   filter: grayscale(100%) brightness(10%);
 }*/
 
@@ -445,6 +635,7 @@
 :root[lwtheme]:-moz-lwtheme-brighttext #appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"] + toolbarbutton + toolbarbutton + toolbarbutton > image.toolbarbutton-icon,
 :root[lwtheme]:-moz-lwtheme-brighttext #appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"] + toolbarbutton + toolbarbutton + toolbarbutton + toolbarbutton > image.toolbarbutton-icon {
   list-style-image: url("../../image/command-tilt.png");
+  --menuitem-icon: url("../../image/command-tilt.png");
   filter: grayscale(100%) brightness(220%) !important;
 }*/
 /*
@@ -452,6 +643,7 @@
 	#appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"] + toolbarbutton + toolbarbutton + toolbarbutton > image.toolbarbutton-icon,
 	#appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"] + toolbarbutton + toolbarbutton + toolbarbutton + toolbarbutton > image.toolbarbutton-icon {
 	  list-style-image: url("../../image/command-tilt.png");
+	  --menuitem-icon: url("../../image/command-tilt.png");
 	  filter: grayscale(100%) brightness(220%) !important;
 	}
 }*/
@@ -470,12 +662,20 @@
   padding-inline-end: 4px;
   fill: currentColor;
 }
+:is(#panelMenu_showAllBookmarks > .toolbarbutton-icon) > .menu-icon,
+:is(#panelMenu_showAllBookmarks > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/skin/icons/chevron.svg");
+}
 
 #PanelUI-historyMore > .toolbarbutton-icon {
   -moz-context-properties: fill;
   list-style-image: url("chrome://global/skin/icons/chevron.svg");
   padding-inline-end: 4px;
   fill: currentColor;
+}
+:is(#PanelUI-historyMore > .toolbarbutton-icon) > .menu-icon,
+:is(#PanelUI-historyMore > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/skin/icons/chevron.svg");
 }
 
 /**/
@@ -485,12 +685,20 @@
   padding-inline-end: 4px;
   fill: currentColor;
 }
+:is(#appMenu_menu_openHelp > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu_menu_openHelp > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/skin/icons/help.svg");
+}
 
 #appMenu_feedbackPage > .toolbarbutton-icon {
   -moz-context-properties: fill;
   list-style-image: url("chrome://devtools/skin/images/tool-network.svg");
   padding-inline-end: 4px;
   fill: currentColor;
+}
+:is(#appMenu_feedbackPage > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu_feedbackPage > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://devtools/skin/images/tool-network.svg");
 }
 
 #appMenu_helpSafeMode > .toolbarbutton-icon {
@@ -499,12 +707,20 @@
   padding-inline-end: 4px;
   fill: currentColor;
 }
+:is(#appMenu_helpSafeMode > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu_helpSafeMode > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/skin/icons/info.svg");
+}
 
 #appMenu_troubleShooting > .toolbarbutton-icon {
   -moz-context-properties: fill;
   list-style-image: url("chrome://global/skin/icons/info.svg");
   padding-inline-end: 4px;
   fill: currentColor;
+}
+:is(#appMenu_troubleShooting > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu_troubleShooting > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/skin/icons/info.svg");
 }
 
 #appMenu_help_reportSiteIssue > .toolbarbutton-icon {
@@ -513,6 +729,10 @@
   padding-inline-end: 4px;
   fill: currentColor;
 }
+:is(#appMenu_help_reportSiteIssue > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu_help_reportSiteIssue > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/skin/icons/info.svg");
+}
 
 #appMenu_menu_HelpPopup_reportPhishingtoolmenu > .toolbarbutton-icon {
   -moz-context-properties: fill;
@@ -520,12 +740,20 @@
   padding-inline-end: 4px;
   fill: currentColor;
 }
+:is(#appMenu_menu_HelpPopup_reportPhishingtoolmenu > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu_menu_HelpPopup_reportPhishingtoolmenu > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/skin/icons/info.svg");
+}
 
 #appMenu_aboutName > .toolbarbutton-icon {
   -moz-context-properties: fill;
   list-style-image: url("chrome://global/skin/icons/help.svg");
   padding-inline-end: 4px;
   fill: currentColor;
+}
+:is(#appMenu_aboutName > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu_aboutName > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/skin/icons/help.svg");
 }
 
 
@@ -536,6 +764,10 @@
   padding-inline-start: 4px;
   fill: currentColor;
   transform: scaleX(-1);
+}
+:is(#appMenu-restart-button > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu-restart-button > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/skin/icons/reload.svg");
 }
 
 #appMenu-restart-button > .toolbarbutton-text {

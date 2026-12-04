@@ -16,6 +16,7 @@
 	
 	:root{
 	  --in-content-page-background: #edf6ff !important;
+	  --background-color-canvas: #edf6ff !important;
 	}
 	
 	body > div#full {
@@ -31,6 +32,7 @@
 		
 	  :root{
 		--in-content-page-background: rgb(28,27,34) !important;
+		--background-color-canvas: rgb(28,27,34) !important;
 	  }
 		
 	  body > div#full {

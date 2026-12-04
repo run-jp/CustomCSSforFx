@@ -8,10 +8,18 @@
 #reader-mode-button {
   list-style-image: url("./../../image/reader.png") !important;
 }
+:is(#reader-mode-button-icon, #reader-mode-button) > .menu-icon,
+:is(#reader-mode-button-icon, #reader-mode-button).menu-icon {
+  content: url("./../../image/reader.png") !important;
+}
 
 #reader-mode-button[readeractive] #reader-mode-button-icon,
 #reader-mode-button[readeractive] {
   list-style-image: url("./../../image/reader2.png") !important;
+}
+:is(#reader-mode-button[readeractive] #reader-mode-button-icon, #reader-mode-button[readeractive]) > .menu-icon,
+:is(#reader-mode-button[readeractive] #reader-mode-button-icon, #reader-mode-button[readeractive]).menu-icon {
+  content: url("./../../image/reader2.png") !important;
 }
 
 #reader-mode-button-icon:hover,

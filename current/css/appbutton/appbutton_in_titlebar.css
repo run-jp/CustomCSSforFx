@@ -26,19 +26,19 @@
 }
 
 /* tabs toolbar adjustments */
-#main-window:is([tabsintitlebar],[customtitlebar]) #toolbar-menubar[autohide="true"][inactive="true"] ~ #TabsToolbar {
+#main-window:is([tabsintitlebar],[customtitlebar]) #toolbar-menubar[autohide][inactive="true"] ~ #TabsToolbar {
   padding-inline-start: var(--appbutton_in_titlebar) !important;
 }
 
-#main-window:is([tabsintitlebar],[customtitlebar])[sizemode="maximized"] #toolbar-menubar[autohide="true"][inactive="true"] ~ #TabsToolbar {
+#main-window:is([tabsintitlebar],[customtitlebar])[sizemode="maximized"] #toolbar-menubar[autohide][inactive="true"] ~ #TabsToolbar {
   padding-inline-start: var(--appbutton_in_titlebar) !important;
 }
 
-#main-window[uidensity=compact]:is([tabsintitlebar],[customtitlebar]) #toolbar-menubar[autohide="true"][inactive="true"] ~ #TabsToolbar {
+#main-window[uidensity=compact]:is([tabsintitlebar],[customtitlebar]) #toolbar-menubar[autohide][inactive="true"] ~ #TabsToolbar {
   padding-inline-start: var(--appbutton_in_titlebar) !important;
 }
 
-#main-window[uidensity=compact]:is([tabsintitlebar],[customtitlebar])[sizemode="maximized"] #toolbar-menubar[autohide="true"][inactive="true"] ~ #TabsToolbar {
+#main-window[uidensity=compact]:is([tabsintitlebar],[customtitlebar])[sizemode="maximized"] #toolbar-menubar[autohide][inactive="true"] ~ #TabsToolbar {
   padding-inline-start: var(--appbutton_in_titlebar) !important;
 }
 
@@ -46,8 +46,8 @@
  padding-inline-start: var(--appbutton_in_titlebar) !important;
 }
 
-#main-window:is([tabsintitlebar],[customtitlebar]):not([sizemode="fullscreen"]) #toolbar-menubar[autohide="true"]:not([inactive="true"]) ~ #TabsToolbar,
-#main-window:is([tabsintitlebar],[customtitlebar]):not([sizemode="fullscreen"]) #toolbar-menubar[autohide="false"] ~ #TabsToolbar {
+#main-window:is([tabsintitlebar],[customtitlebar]):not([sizemode="fullscreen"]) #toolbar-menubar[autohide]:not([inactive="true"]) ~ #TabsToolbar,
+#main-window:is([tabsintitlebar],[customtitlebar]):not([sizemode="fullscreen"]) #toolbar-menubar:not([autohide]) ~ #TabsToolbar {
   margin-top: 4px !important;
 }
 
@@ -115,6 +115,10 @@
   background: unset !important;
   box-shadow: unset !important;
   margin-inline-end: -2px !important;
+}
+:is(#main-window:is([tabsintitlebar],[customtitlebar]) #PanelUI-button .toolbarbutton-icon) > .menu-icon,
+:is(#main-window:is([tabsintitlebar],[customtitlebar]) #PanelUI-button .toolbarbutton-icon).menu-icon {
+  content: url("../../image/dropdown-arrow-inverted.svg") !important;
 }
 
 #main-window:is([tabsintitlebar],[customtitlebar]) #PanelUI-menu-button::after {

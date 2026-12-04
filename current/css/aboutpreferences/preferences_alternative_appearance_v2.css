@@ -122,17 +122,37 @@
 	#category-search .category-icon {
 	  list-style-image: url("./../../image/prefs_search.png") !important;
 	}
+	:is(#category-search .category-icon) > .menu-icon,
+	:is(#category-search .category-icon).menu-icon {
+	  content: url("./../../image/prefs_search.png") !important;
+	}
 	#category-general .category-icon {
 	  list-style-image: url("./../../image/prefs_general.png") !important;
+	}
+	:is(#category-general .category-icon) > .menu-icon,
+	:is(#category-general .category-icon).menu-icon {
+	  content: url("./../../image/prefs_general.png") !important;
 	}
 	#category-home .category-icon {
 	  list-style-image: url("./../../image/prefs_home.png") !important;
 	}
+	:is(#category-home .category-icon) > .menu-icon,
+	:is(#category-home .category-icon).menu-icon {
+	  content: url("./../../image/prefs_home.png") !important;
+	}
 	#category-privacy .category-icon {
 	  list-style-image: url("./../../image/prefs_privacy.png") !important; 
 	}
+	:is(#category-privacy .category-icon) > .menu-icon,
+	:is(#category-privacy .category-icon).menu-icon {
+	  content: url("./../../image/prefs_privacy.png") !important;
+	}
 	#category-sync .category-icon {
 	  list-style-image: url("./../../image/prefs_sync.png") !important;
+	}
+	:is(#category-sync .category-icon) > .menu-icon,
+	:is(#category-sync .category-icon).menu-icon {
+	  content: url("./../../image/prefs_sync.png") !important;
 	}
 	#categories .category .category-icon {
 	  height: 32px !important;

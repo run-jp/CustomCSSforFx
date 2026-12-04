@@ -9,6 +9,10 @@ treechildren::-moz-tree-image(title, container),
 treechildren::-moz-tree-image(title, query, hostContainer) {
  list-style-image: url("./../../image/folder-item.png")!important;
 }
+:is(.folder-icon, #editBMPanel_chooseFolderMenuItem :is(.menu-icon,.menu-iconic-icon), treechildren::-moz-tree-image(title, container), treechildren::-moz-tree-image(title, query, hostContainer)) > .menu-icon,
+:is(.folder-icon, #editBMPanel_chooseFolderMenuItem :is(.menu-icon,.menu-iconic-icon), treechildren::-moz-tree-image(title, container), treechildren::-moz-tree-image(title, query, hostContainer)).menu-icon {
+  content: url("./../../image/folder-item.png")!important;
+}
 
 treechildren::-moz-tree-image(title, open) {
  list-style-image: url("./../../image/folder-item2.png")!important;
@@ -24,6 +28,10 @@ treechildren::-moz-tree-image(container, OrganizerQuery_BookmarksToolbar),
 treechildren::-moz-tree-image(container, queryFolder_toolbar_____) {
  list-style-image: url("./../../image/bookmarksToolbar.png") !important;
 }
+:is(#editBMPanel_folderMenuList:-moz-any([label="Bookmarks Toolbar"],[label="Lesezeichen-Symbolleiste"]) .menulist-icon, #editBMPanel_toolbarFolderItem :is(.menu-icon,.menu-iconic-icon), treechildren::-moz-tree-image(container, OrganizerQuery_BookmarksToolbar), treechildren::-moz-tree-image(container, queryFolder_toolbar_____)) > .menu-icon,
+:is(#editBMPanel_folderMenuList:-moz-any([label="Bookmarks Toolbar"],[label="Lesezeichen-Symbolleiste"]) .menulist-icon, #editBMPanel_toolbarFolderItem :is(.menu-icon,.menu-iconic-icon), treechildren::-moz-tree-image(container, OrganizerQuery_BookmarksToolbar), treechildren::-moz-tree-image(container, queryFolder_toolbar_____)).menu-icon {
+  content: url("./../../image/bookmarksToolbar.png") !important;
+}
 
 #editBMPanel_folderMenuList:-moz-any([label="Bookmarks Menu"],[label="Lesezeichen-Menü"]) .menulist-icon,
 #editBMPanel_bmRootItem :is(.menu-icon,.menu-iconic-icon),
@@ -31,12 +39,20 @@ treechildren::-moz-tree-image(container, OrganizerQuery_BookmarksMenu),
 treechildren::-moz-tree-image(container, queryFolder_menu________) {
  list-style-image: url("./../../image/bookmarksMenu.png") !important;
 }
+:is(#editBMPanel_folderMenuList:-moz-any([label="Bookmarks Menu"],[label="Lesezeichen-Menü"]) .menulist-icon, #editBMPanel_bmRootItem :is(.menu-icon,.menu-iconic-icon), treechildren::-moz-tree-image(container, OrganizerQuery_BookmarksMenu), treechildren::-moz-tree-image(container, queryFolder_menu________)) > .menu-icon,
+:is(#editBMPanel_folderMenuList:-moz-any([label="Bookmarks Menu"],[label="Lesezeichen-Menü"]) .menulist-icon, #editBMPanel_bmRootItem :is(.menu-icon,.menu-iconic-icon), treechildren::-moz-tree-image(container, OrganizerQuery_BookmarksMenu), treechildren::-moz-tree-image(container, queryFolder_menu________)).menu-icon {
+  content: url("./../../image/bookmarksMenu.png") !important;
+}
 
 #editBMPanel_folderMenuList:-moz-any([label="Other Bookmarks"],[label="Weitere Lesezeichen"]) .menulist-icon,
 #editBMPanel_unfiledRootItem :is(.menu-icon,.menu-iconic-icon),
 treechildren::-moz-tree-image(container, OrganizerQuery_UnfiledBookmarks),
 treechildren::-moz-tree-image(container, queryFolder_unfiled_____) {
  list-style-image: url("./../../image/unsortedBookmarks.png") !important;
+}
+:is(#editBMPanel_folderMenuList:-moz-any([label="Other Bookmarks"],[label="Weitere Lesezeichen"]) .menulist-icon, #editBMPanel_unfiledRootItem :is(.menu-icon,.menu-iconic-icon), treechildren::-moz-tree-image(container, OrganizerQuery_UnfiledBookmarks), treechildren::-moz-tree-image(container, queryFolder_unfiled_____)) > .menu-icon,
+:is(#editBMPanel_folderMenuList:-moz-any([label="Other Bookmarks"],[label="Weitere Lesezeichen"]) .menulist-icon, #editBMPanel_unfiledRootItem :is(.menu-icon,.menu-iconic-icon), treechildren::-moz-tree-image(container, OrganizerQuery_UnfiledBookmarks), treechildren::-moz-tree-image(container, queryFolder_unfiled_____)).menu-icon {
+  content: url("./../../image/unsortedBookmarks.png") !important;
 }
 
 treechildren::-moz-tree-image(title, query),
@@ -66,20 +82,40 @@ toolbarbutton.bookmark-item[container],
 .bookmark-item[container] .menu-iconic-left :is(.menu-icon,.menu-iconic-icon) {
   list-style-image: url("./../../image/folder-item.png") !important;
 }
+:is(toolbarbutton.bookmark-item[container], .bookmark-item[container] .menu-iconic-left :is(.menu-icon,.menu-iconic-icon)) > .menu-icon,
+:is(toolbarbutton.bookmark-item[container], .bookmark-item[container] .menu-iconic-left :is(.menu-icon,.menu-iconic-icon)).menu-icon {
+  content: url("./../../image/folder-item.png") !important;
+}
 
 toolbarbutton.bookmark-item[container][open],
 .bookmark-item[container][open] .menu-iconic-left :is(.menu-icon,.menu-iconic-icon) {
  list-style-image: url("./../../image/folder-item2.png")!important;
 }
+:is(toolbarbutton.bookmark-item[container][open], .bookmark-item[container][open] .menu-iconic-left :is(.menu-icon,.menu-iconic-icon)) > .menu-icon,
+:is(toolbarbutton.bookmark-item[container][open], .bookmark-item[container][open] .menu-iconic-left :is(.menu-icon,.menu-iconic-icon)).menu-icon {
+  content: url("./../../image/folder-item2.png")!important;
+}
 
 .bookmark-item[container][livemark] {
   list-style-image: url("./../../image/livemark-folder.png") !important;
 }
+:is(.bookmark-item[container][livemark]) > .menu-icon,
+:is(.bookmark-item[container][livemark]).menu-icon {
+  content: url("./../../image/livemark-folder.png") !important;
+}
 .bookmark-item[container][livemark] .bookmark-item {
   list-style-image: url("./../../image/livemark-item.png") !important;
 }
+:is(.bookmark-item[container][livemark] .bookmark-item) > .menu-icon,
+:is(.bookmark-item[container][livemark] .bookmark-item).menu-icon {
+  content: url("./../../image/livemark-item.png") !important;
+}
 .bookmark-item[container][livemark] .bookmark-item[visited] {
   list-style-image: url("./../../image/livemark-item2.png") !important;
+}
+:is(.bookmark-item[container][livemark] .bookmark-item[visited]) > .menu-icon,
+:is(.bookmark-item[container][livemark] .bookmark-item[visited]).menu-icon {
+  content: url("./../../image/livemark-item2.png") !important;
 }
 
 .bookmark-item[container][query],
@@ -88,23 +124,43 @@ toolbarbutton.bookmark-item[container][open],
 .bookmark-item[container][query][open] > .menu-iconic-left > :is(.menu-icon,.menu-iconic-icon) {
   list-style-image: url("./../../image/query.png") !important;
 }
+:is(.bookmark-item[container][query], .bookmark-item[container][query][open], .bookmark-item[container][query] > .menu-iconic-left > :is(.menu-icon,.menu-iconic-icon), .bookmark-item[container][query][open] > .menu-iconic-left > :is(.menu-icon,.menu-iconic-icon)) > .menu-icon,
+:is(.bookmark-item[container][query], .bookmark-item[container][query][open], .bookmark-item[container][query] > .menu-iconic-left > :is(.menu-icon,.menu-iconic-icon), .bookmark-item[container][query][open] > .menu-iconic-left > :is(.menu-icon,.menu-iconic-icon)).menu-icon {
+  content: url("./../../image/query.png") !important;
+}
 
 treechildren::-moz-tree-image(title, query, tagContainer),
 treechildren::-moz-tree-image(query, OrganizerQuery_tags_______v),
 .bookmark-item[query][tagContainer] {
   list-style-image: url("./../../image/tag.png") !important;
 }
+:is(treechildren::-moz-tree-image(title, query, tagContainer), treechildren::-moz-tree-image(query, OrganizerQuery_tags_______v), .bookmark-item[query][tagContainer]) > .menu-icon,
+:is(treechildren::-moz-tree-image(title, query, tagContainer), treechildren::-moz-tree-image(query, OrganizerQuery_tags_______v), .bookmark-item[query][tagContainer]).menu-icon {
+  content: url("./../../image/tag.png") !important;
+}
 
 .bookmark-item[query][dayContainer] {
   list-style-image: url("./../../image/calendar.png") !important;
+}
+:is(.bookmark-item[query][dayContainer]) > .menu-icon,
+:is(.bookmark-item[query][dayContainer]).menu-icon {
+  content: url("./../../image/calendar.png") !important;
 }
 
 .bookmark-item[query][hostContainer] {
   list-style-image: url("./../../image/folder-item.png") !important;
 }
+:is(.bookmark-item[query][hostContainer]) > .menu-icon,
+:is(.bookmark-item[query][hostContainer]).menu-icon {
+  content: url("./../../image/folder-item.png") !important;
+}
 
 .bookmark-item[query][hostContainer][open] {
   list-style-image: url("./../../image/folder-item2.png") !important;
+}
+:is(.bookmark-item[query][hostContainer][open]) > .menu-icon,
+:is(.bookmark-item[query][hostContainer][open]).menu-icon {
+  content: url("./../../image/folder-item2.png") !important;
 }
 
 /* Bookmarks roots menu-items */
@@ -112,11 +168,19 @@ treechildren::-moz-tree-image(query, OrganizerQuery_tags_______v),
 #subscribeToPageMenupopup {
   list-style-image: url("./../../image/feedIcon16.png") !important;
 }
+:is(#subscribeToPageMenuitem:not([disabled]), #subscribeToPageMenupopup) > .menu-icon,
+:is(#subscribeToPageMenuitem:not([disabled]), #subscribeToPageMenupopup).menu-icon {
+  content: url("./../../image/feedIcon16.png") !important;
+}
 
 #bookmarksToolbarFolderMenu > .menu-iconic-left > :is(.menu-icon,.menu-iconic-icon),
 #BMB_bookmarksToolbar > .menu-iconic-left > :is(.menu-icon,.menu-iconic-icon),
 #panelMenu_bookmarksToolbar {
   list-style-image: url("./../../image/bookmarksToolbar.png") !important;
+}
+:is(#bookmarksToolbarFolderMenu > .menu-iconic-left > :is(.menu-icon,.menu-iconic-icon), #BMB_bookmarksToolbar > .menu-iconic-left > :is(.menu-icon,.menu-iconic-icon), #panelMenu_bookmarksToolbar) > .menu-icon,
+:is(#bookmarksToolbarFolderMenu > .menu-iconic-left > :is(.menu-icon,.menu-iconic-icon), #BMB_bookmarksToolbar > .menu-iconic-left > :is(.menu-icon,.menu-iconic-icon), #panelMenu_bookmarksToolbar).menu-icon {
+  content: url("./../../image/bookmarksToolbar.png") !important;
 }
 
 #menu_unsortedBookmarks > .menu-iconic-left > :is(.menu-icon,.menu-iconic-icon),
@@ -124,14 +188,26 @@ treechildren::-moz-tree-image(query, OrganizerQuery_tags_______v),
 #panelMenu_unsortedBookmarks {
   list-style-image: url("./../../image/unsortedBookmarks.png") !important;
 }
+:is(#menu_unsortedBookmarks > .menu-iconic-left > :is(.menu-icon,.menu-iconic-icon), #BMB_unsortedBookmarks > .menu-iconic-left > :is(.menu-icon,.menu-iconic-icon), #panelMenu_unsortedBookmarks) > .menu-icon,
+:is(#menu_unsortedBookmarks > .menu-iconic-left > :is(.menu-icon,.menu-iconic-icon), #BMB_unsortedBookmarks > .menu-iconic-left > :is(.menu-icon,.menu-iconic-icon), #panelMenu_unsortedBookmarks).menu-icon {
+  content: url("./../../image/unsortedBookmarks.png") !important;
+}
 
 /* Fx 139+*/
 .bookmark-item {
   &[container] {
     list-style-image: url("./../../image/folder-item.png")!important;
   }
+  :is(&[container]) > .menu-icon,
+  :is(&[container]).menu-icon {
+    content: url("./../../image/folder-item.png")!important;
+  }
   &[hostContainer] {
     list-style-image: url("./../../image/folder-item.png")!important;
+  }
+  :is(&[hostContainer]) > .menu-icon,
+  :is(&[hostContainer]).menu-icon {
+    content: url("./../../image/folder-item.png")!important;
   }
 }
 
@@ -139,10 +215,18 @@ treechildren::-moz-tree-image(query, OrganizerQuery_tags_______v),
   &[container] {
     list-style-image: url("./../../image/bookmarksToolbar.png")!important;
   }
+  :is(&[container]) > .menu-icon,
+  :is(&[container]).menu-icon {
+    content: url("./../../image/bookmarksToolbar.png")!important;
+  }
 }
 
 :is(#menu_unsortedBookmarks,#BMB_unsortedBookmarks,#panelMenu_unsortedBookmarks).bookmark-item {
   &[container] {
     list-style-image: url("./../../image/unsortedBookmarks.png")!important;
+  }
+  :is(&[container]) > .menu-icon,
+  :is(&[container]).menu-icon {
+    content: url("./../../image/unsortedBookmarks.png")!important;
   }
 }

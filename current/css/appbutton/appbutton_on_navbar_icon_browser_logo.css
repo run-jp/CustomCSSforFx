@@ -12,3 +12,7 @@
   width: 16px !important;
   height: 16px !important;
 }
+:is(#PanelUI-button #PanelUI-menu-button .toolbarbutton-icon) > .menu-icon,
+:is(#PanelUI-button #PanelUI-menu-button .toolbarbutton-icon).menu-icon {
+  content: url("chrome://branding/content/about-logo.png") !important;
+}

@@ -15,13 +15,13 @@
 }
 
 
-#main-window:not([privatebrowsingmode]) :is(#urlbar-search-mode-indicator,#urlbar-background,#searchbar) {
+#main-window:not([privatebrowsingmode]) :is(#urlbar-search-mode-indicator,:is(#urlbar-background, #urlbar > .urlbar-background),#searchbar) {
   background-color: var(--urlbar_background_color) !important;
 }
 
 
 :root[lwtheme]:not([privatebrowsingmode]) #searchbar,
-:root[lwtheme]:not([privatebrowsingmode]) #urlbar :is(#urlbar-input,#urlbar-scheme,#page-action-buttons,#identity-icon-box,#urlbar-input-container,.urlbar-input-container,#urlbar-background,.urlbarView),
+:root[lwtheme]:not([privatebrowsingmode]) #urlbar :is(#urlbar-input,#urlbar-scheme,#page-action-buttons,#identity-icon-box,#urlbar-input-container,.urlbar-input-container,:is(#urlbar-background, #urlbar > .urlbar-background),.urlbarView),
 :root[lwtheme]:not(:-moz-lwtheme-brighttext):not([privatebrowsingmode]) #urlbar .urlbarView-row:not([type=tip], [type=dynamic])[selected] > .urlbarView-row-inner,
 :root[lwtheme]:not(:-moz-lwtheme-brighttext):not([privatebrowsingmode]) #urlbar .urlbarView-row-inner[selected] {
   color: var(--urlbar_text_color) !important;
@@ -35,7 +35,7 @@
 	  color: var(--urlbar_text_color) !important;
 	  fill: var(--urlbar_text_color) !important;
 	}
-	#main-window:not([privatebrowsingmode]) :is(#urlbar,#urlbar-search-mode-indicator,#urlbar-background,#searchbar) {
+	#main-window:not([privatebrowsingmode]) :is(#urlbar,#urlbar-search-mode-indicator,:is(#urlbar-background, #urlbar > .urlbar-background),#searchbar) {
 	  color: var(--urlbar_text_color) !important;
 	  fill: var(--urlbar_text_color) !important;
 	}

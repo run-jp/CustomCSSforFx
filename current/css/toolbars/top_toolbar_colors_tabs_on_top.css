@@ -60,14 +60,18 @@ arrowscrollbox:not([clicktoscroll="true"]) > .scrollbutton-up:not([disabled="tru
 }
 .titlebar-min {
   list-style-image: url(chrome://browser/skin/window-controls/minimize-themes.svg) !important;
+  --menuitem-icon: url(chrome://browser/skin/window-controls/minimize-themes.svg) !important;
 }
 .titlebar-max {
   list-style-image: url(chrome://browser/skin/window-controls/maximize-themes.svg) !important;
+  --menuitem-icon: url(chrome://browser/skin/window-controls/maximize-themes.svg) !important;
 }
 .titlebar-restore {
   list-style-image: url(chrome://browser/skin/window-controls/restore-themes.svg) !important;
+  --menuitem-icon: url(chrome://browser/skin/window-controls/restore-themes.svg) !important;
 }
 .titlebar-close {
   list-style-image: url(chrome://browser/skin/window-controls/close-themes.svg) !important;
+  --menuitem-icon: url(chrome://browser/skin/window-controls/close-themes.svg) !important;
 }
 */

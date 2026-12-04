@@ -14,6 +14,10 @@
   width: 16px !important;
   height: 16px !important;
 }
+:is(#main-window .tabbrowser-tab[pinned] .tab-icon-image:not([src]), #main-window .tabbrowser-tab:not([pinned]) .tab-icon-image:not([src])) > .menu-icon,
+:is(#main-window .tabbrowser-tab[pinned] .tab-icon-image:not([src]), #main-window .tabbrowser-tab:not([pinned]) .tab-icon-image:not([src])).menu-icon {
+  content: url('chrome://branding/content/icon64.png') !important;
+}
 
 .tabbrowser-tab:not([pinned])[busy] .tab-icon-image {
   display: none !important;

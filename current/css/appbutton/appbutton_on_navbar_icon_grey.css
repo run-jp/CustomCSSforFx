@@ -10,3 +10,7 @@
 #PanelUI-button #PanelUI-menu-button .toolbarbutton-icon {
   list-style-image: url("../../image/appbutton_grey.svg") !important;
 }
+:is(#PanelUI-button #PanelUI-menu-button .toolbarbutton-icon) > .menu-icon,
+:is(#PanelUI-button #PanelUI-menu-button .toolbarbutton-icon).menu-icon {
+  content: url("../../image/appbutton_grey.svg") !important;
+}

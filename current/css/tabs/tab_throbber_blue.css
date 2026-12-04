@@ -24,6 +24,10 @@
 	.tab-throbber-fallback[busy] {
 	  list-style-image: url("./../../image/tabthrobber_connecting-alt.png") !important;
 	}
+	:is(.tab-throbber-fallback[busy]) > .menu-icon,
+	:is(.tab-throbber-fallback[busy]).menu-icon {
+	  content: url("./../../image/tabthrobber_connecting-alt.png") !important;
+	}
 
 	.tab-throbber[progress]{
 	  background-image: url("./../../image/tabthrobber_loading-alt.png") !important;
@@ -31,6 +35,10 @@
 
 	.tab-throbber-fallback[progress] {
 	  list-style-image: url("./../../image/tabthrobber_loading-alt.png") !important;
+	}
+	:is(.tab-throbber-fallback[progress]) > .menu-icon,
+	:is(.tab-throbber-fallback[progress]).menu-icon {
+	  content: url("./../../image/tabthrobber_loading-alt.png") !important;
 	}
 
 }
@@ -56,6 +64,10 @@
 	.tab-throbber-fallback[busy] {
 	  list-style-image: url("./../../image/tabthrobber_connecting-alt.png") !important;
 	}
+	:is(.tab-throbber-fallback[busy]) > .menu-icon,
+	:is(.tab-throbber-fallback[busy]).menu-icon {
+	  content: url("./../../image/tabthrobber_connecting-alt.png") !important;
+	}
 
 	.tab-throbber[progress]::before{
 	  background-image: url("./../../image/tabthrobber_loading-alt.png") !important;
@@ -63,6 +75,10 @@
 
 	.tab-throbber-fallback[progress] {
 	  list-style-image: url("./../../image/tabthrobber_loading-alt.png") !important;
+	}
+	:is(.tab-throbber-fallback[progress]) > .menu-icon,
+	:is(.tab-throbber-fallback[progress]).menu-icon {
+	  content: url("./../../image/tabthrobber_loading-alt.png") !important;
 	}
 
 }
