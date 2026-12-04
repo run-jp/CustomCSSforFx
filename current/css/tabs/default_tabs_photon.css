@@ -132,6 +132,14 @@
   border-right: 1px solid transparent;
 }
 
+/* Fx 141+: pinned tabs moved to #pinned-tabs-container, so the first normal tab is now
+   the first child of #tabbrowser-arrowscrollbox and lost its separator. Keep the line
+   between the pinned tabs and the first normal tab, as before 141. */
+#pinned-tabs-container[orient="horizontal"]:has(> .tabbrowser-tab:not([hidden])):not(:has(> .tabbrowser-tab:is([selected],[multiselected]):last-child)) ~ #tabbrowser-arrowscrollbox > .tabbrowser-tab:not([selected],[multiselected]):nth-child(1 of :not([hidden]))::before,
+#tabbrowser-tabs[movingtab] > #pinned-tabs-container[orient="horizontal"]:has(> .tabbrowser-tab[selected]:last-child) ~ #tabbrowser-arrowscrollbox > .tabbrowser-tab:nth-child(1 of :not([hidden]))::before {
+  border-right-color: var(--lwt-background-tab-separator-color, currentColor);
+}
+
 .tabbrowser-tab:not([selected],[multiselected]):last-of-type::after {
   margin-inline-end: -1px;
 }
