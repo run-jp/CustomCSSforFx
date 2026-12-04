@@ -264,3 +264,7 @@
   margin-inline-end: 0 !important;
 }
 
+/* Fx 142+: a dragged tab is position: absolute and no longer stretches to the tab strip height */
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab[dragtarget] {
+  min-height: var(--tab-min-height) !important;
+}
