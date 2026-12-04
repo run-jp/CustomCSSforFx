@@ -19,6 +19,16 @@
 import os,re,sys,glob
 DECISIONS=('パッチ','誤検出','影響なし','実機で確認','判断が要る')
 HEAD='## 機械チェックの仕分け'
+# check.sh sections, by the start of their header: the same selector found by two checks
+# is two items (review, 2026-12-04: 149's #searchbar was both newly hidden and a layout
+# change, and one row covered both)
+KINDS=(('identifiers that vanished','gone'),('#id / .class gone as that kind','kind'),
+       ('variables CCSS overrides','varuse'),('var','vardef'),  # header cut at '(': 'var'
+       ('[attr=','attr'),('#id/.class newly hidden','hidden'),('layout declarations','layout'))
+def kind(sec):
+    for start,k in KINDS:
+        if sec.startswith(start): return k
+    return re.sub(r'\W+','-',sec).strip('-')[:20] or 'other'
 def items(path,label):
     out=[]; sec=''
     if not os.path.exists(path): return out
@@ -29,7 +39,9 @@ def items(path,label):
         s=line.strip()
         if s[:2] in ('- ','+ ') or s[0]=='(' or s.startswith('resolved') or s.startswith('hidden by'): continue
         key=s.split()[0]
-        lab=label if label!='vardiff' else 'vardiff:'+sec.split()[0] if sec else 'vardiff'
+        if label=='vardiff': lab='vardiff:'+sec.split()[0] if sec else 'vardiff'
+        elif label=='checks' or label.startswith('pref:'): lab=label+(':'+kind(sec) if sec else '')
+        else: lab=label
         if (key,lab) not in out: out.append((key,lab))
     return out
 DONE='check-step.done'; STARTED='check-step.started'
@@ -61,6 +73,11 @@ def collect1(o):
     r+=items(os.path.join(o,'release-vardiff.txt'),'vardiff')
     r+=items(os.path.join(o,'jshidden.txt'),'jshidden')
     r+=items(os.path.join(o,'refcheck.txt'),'refs')
+    # ledger prefs prefledger.py could not place (no default read): decide by hand
+    lp=os.path.join(o,'prefledger.txt')
+    if os.path.exists(lp):
+        for line in open(lp,encoding='utf-8',errors='ignore'):
+            if '=> unresolved' in line and (line.split()[0],'ledger:unresolved') not in r: r.append((line.split()[0],'ledger:unresolved'))
     for f in sorted(glob.glob(os.path.join(o,'pref','*','only-*.txt'))):
         p=os.path.basename(os.path.dirname(f)); m=os.path.basename(f)[5:-4]
         r+=items(f,'pref:%s:%s'%(p,m))
