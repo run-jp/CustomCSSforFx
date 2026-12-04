@@ -131,3 +131,13 @@ menuseparator {
   padding-inline-start: 0 !important;
   width: 28em !important;
 }
+
+/* Fx 143+: the icon is an <img class="menu-icon"> instead of <image> */
+:is(#context-back,#context-forward,#context-reload,#context-stop,#context-bookmarkpage) > .menu-icon {
+  margin-block: 0 !important;
+  padding: 0 !important;
+  padding-inline-start: 4px !important;
+  box-sizing: content-box !important;
+  width: 16px !important;
+  height: 16px !important;
+}
