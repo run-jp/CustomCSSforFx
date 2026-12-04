@@ -23,7 +23,10 @@
 	}
 	.tab-throbber-fallback[busy] {
 	  list-style-image: url("./../../image/tabthrobber_fx56_connecting.png") !important;
-	  --menuitem-icon: url("./../../image/tabthrobber_fx56_connecting.png") !important;
+	}
+	:is(.tab-throbber-fallback[busy]) > .menu-icon,
+	:is(.tab-throbber-fallback[busy]).menu-icon {
+	  content: url("./../../image/tabthrobber_fx56_connecting.png") !important;
 	}
 
 	.tab-throbber[progress]{
@@ -31,7 +34,10 @@
 	}
 	.tab-throbber-fallback[progress] {
 	  list-style-image: url("./../../image/tabthrobber_fx56_loading.png") !important;
-	  --menuitem-icon: url("./../../image/tabthrobber_fx56_loading.png") !important;
+	}
+	:is(.tab-throbber-fallback[progress]) > .menu-icon,
+	:is(.tab-throbber-fallback[progress]).menu-icon {
+	  content: url("./../../image/tabthrobber_fx56_loading.png") !important;
 	}
 
 	@media (min-resolution: 1.1dppx) {
@@ -40,7 +46,10 @@
 	  }
 	  .tab-throbber-fallback[busy] {
 		list-style-image: url("./../../image/tabthrobber_fx56_connecting@2x.png") !important;
-		--menuitem-icon: url("./../../image/tabthrobber_fx56_connecting@2x.png") !important;
+	  }
+	  :is(.tab-throbber-fallback[busy]) > .menu-icon,
+	  :is(.tab-throbber-fallback[busy]).menu-icon {
+	    content: url("./../../image/tabthrobber_fx56_connecting@2x.png") !important;
 	  }
 
 	  .tab-throbber[progress]{
@@ -48,7 +57,10 @@
 	  }
 	  .tab-throbber-fallback[progress] {
 		list-style-image: url("./../../image/tabthrobber_fx56_loading@2x.png") !important;
-		--menuitem-icon: url("./../../image/tabthrobber_fx56_loading@2x.png") !important;
+	  }
+	  :is(.tab-throbber-fallback[progress]) > .menu-icon,
+	  :is(.tab-throbber-fallback[progress]).menu-icon {
+	    content: url("./../../image/tabthrobber_fx56_loading@2x.png") !important;
 	  }
 	}
 
@@ -74,7 +86,10 @@
 	}
 	.tab-throbber-fallback[busy] {
 	  list-style-image: url("./../../image/tabthrobber_fx56_connecting.png") !important;
-	  --menuitem-icon: url("./../../image/tabthrobber_fx56_connecting.png") !important;
+	}
+	:is(.tab-throbber-fallback[busy]) > .menu-icon,
+	:is(.tab-throbber-fallback[busy]).menu-icon {
+	  content: url("./../../image/tabthrobber_fx56_connecting.png") !important;
 	}
 
 	.tab-throbber[progress]::before{
@@ -82,7 +97,10 @@
 	}
 	.tab-throbber-fallback[progress] {
 	  list-style-image: url("./../../image/tabthrobber_fx56_loading.png") !important;
-	  --menuitem-icon: url("./../../image/tabthrobber_fx56_loading.png") !important;
+	}
+	:is(.tab-throbber-fallback[progress]) > .menu-icon,
+	:is(.tab-throbber-fallback[progress]).menu-icon {
+	  content: url("./../../image/tabthrobber_fx56_loading.png") !important;
 	}
 
 	@media (min-resolution: 1.1dppx) {
@@ -91,7 +109,10 @@
 	  }
 	  .tab-throbber-fallback[busy] {
 		list-style-image: url("./../../image/tabthrobber_fx56_connecting@2x.png") !important;
-		--menuitem-icon: url("./../../image/tabthrobber_fx56_connecting@2x.png") !important;
+	  }
+	  :is(.tab-throbber-fallback[busy]) > .menu-icon,
+	  :is(.tab-throbber-fallback[busy]).menu-icon {
+	    content: url("./../../image/tabthrobber_fx56_connecting@2x.png") !important;
 	  }
 
 	  .tab-throbber[progress]::before{
@@ -99,7 +120,10 @@
 	  }
 	  .tab-throbber-fallback[progress] {
 		list-style-image: url("./../../image/tabthrobber_fx56_loading@2x.png") !important;
-		--menuitem-icon: url("./../../image/tabthrobber_fx56_loading@2x.png") !important;
+	  }
+	  :is(.tab-throbber-fallback[progress]) > .menu-icon,
+	  :is(.tab-throbber-fallback[progress]).menu-icon {
+	    content: url("./../../image/tabthrobber_fx56_loading@2x.png") !important;
 	  }
 	}
 

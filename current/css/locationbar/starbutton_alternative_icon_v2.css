@@ -52,10 +52,13 @@
 .urlbarView-row[type=bookmark] > .urlbarView-row-inner > .urlbarView-type-icon,
 #urlbar #star-button {
   list-style-image: url("chrome://browser/skin/bookmark.svg") !important;
-  --menuitem-icon: url("chrome://browser/skin/bookmark.svg") !important;
   -moz-context-properties: fill !important;
   filter: unset !important;
   fill: #ffd100 !important;
+}
+:is(#PopupAutoCompleteRichResult[autocompleteinput="urlbar"] .ac-type-icon[type=bookmark], .urlbarView-row[type=bookmark] > .urlbarView-row-inner > .urlbarView-type-icon, #urlbar #star-button) > .menu-icon,
+:is(#PopupAutoCompleteRichResult[autocompleteinput="urlbar"] .ac-type-icon[type=bookmark], .urlbarView-row[type=bookmark] > .urlbarView-row-inner > .urlbarView-type-icon, #urlbar #star-button).menu-icon {
+  content: url("chrome://browser/skin/bookmark.svg") !important;
 }
 
 /* yellow star button on favicon (megabar) */

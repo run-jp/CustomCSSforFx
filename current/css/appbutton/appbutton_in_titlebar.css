@@ -110,12 +110,15 @@
   margin-top: 2px !important;
   margin-bottom: 0px !important;
   list-style-image: url("../../image/dropdown-arrow-inverted.svg") !important;
-  --menuitem-icon: url("../../image/dropdown-arrow-inverted.svg") !important;
   width: 9px !important;
   height: 7px !important;
   background: unset !important;
   box-shadow: unset !important;
   margin-inline-end: -2px !important;
+}
+:is(#main-window:is([tabsintitlebar],[customtitlebar]) #PanelUI-button .toolbarbutton-icon) > .menu-icon,
+:is(#main-window:is([tabsintitlebar],[customtitlebar]) #PanelUI-button .toolbarbutton-icon).menu-icon {
+  content: url("../../image/dropdown-arrow-inverted.svg") !important;
 }
 
 #main-window:is([tabsintitlebar],[customtitlebar]) #PanelUI-menu-button::after {

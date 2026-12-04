@@ -13,175 +13,280 @@
 
 #tabs-newtab-button {
   list-style-image: url("../../image/newtabmac.png") !important;
-  --menuitem-icon: url("../../image/newtabmac.png") !important;
+}
+:is(#tabs-newtab-button) > .menu-icon,
+:is(#tabs-newtab-button).menu-icon {
+  content: url("../../image/newtabmac.png") !important;
 }
 
 #back-button {
   list-style-image: url("../../image/icons_fx3_old_osx/back.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/back.png") !important;
+}
+:is(#back-button) > .menu-icon,
+:is(#back-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/back.png") !important;
 }
 
 #forward-button {
   list-style-image: url("../../image/icons_fx3_old_osx/forward.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/forward.png") !important;
+}
+:is(#forward-button) > .menu-icon,
+:is(#forward-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/forward.png") !important;
 }
 
 #home-button {
   list-style-image: url("../../image/icons_fx3_old_osx/home.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/home.png") !important;
+}
+:is(#home-button) > .menu-icon,
+:is(#home-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/home.png") !important;
 }
 
 #stop-button {
   list-style-image: url("../../image/icons_fx3_old_osx/stop.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/stop.png") !important;
+}
+:is(#stop-button) > .menu-icon,
+:is(#stop-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/stop.png") !important;
 }
 
 #reload-button {
   list-style-image: url("../../image/icons_fx3_old_osx/reload.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/reload.png") !important;
+}
+:is(#reload-button) > .menu-icon,
+:is(#reload-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/reload.png") !important;
 }
 
 #bookmarks-menu-button,#bookmarks-toolbar-placeholder {
   list-style-image: url("../../image/icons_fx3_old_osx/bookmarks.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/bookmarks.png") !important;
+}
+:is(#bookmarks-menu-button,#bookmarks-toolbar-placeholder) > .menu-icon,
+:is(#bookmarks-menu-button,#bookmarks-toolbar-placeholder).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/bookmarks.png") !important;
 }
 
 #history-panelmenu {
   list-style-image: url("../../image/icons_fx3_old_osx/history.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/history.png") !important;
+}
+:is(#history-panelmenu) > .menu-icon,
+:is(#history-panelmenu).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/history.png") !important;
 }
 
 #add-ons-button,#unified-extensions-button {
   list-style-image: url("../../image/icons_fx3_old_osx/addons.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/addons.png") !important;
+}
+:is(#add-ons-button,#unified-extensions-button) > .menu-icon,
+:is(#add-ons-button,#unified-extensions-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/addons.png") !important;
 }
 
 #open-file-button {
   list-style-image: url("../../image/icons_fx3_old_osx/openfile.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/openfile.png") !important;
+}
+:is(#open-file-button) > .menu-icon,
+:is(#open-file-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/openfile.png") !important;
 }
 
 #save-page-button {
   list-style-image: url("../../image/icons_fx3_old_osx/savepage.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/savepage.png") !important;
+}
+:is(#save-page-button) > .menu-icon,
+:is(#save-page-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/savepage.png") !important;
 }
 
 #sync-button {
   list-style-image: url("../../image/icons_fx3_old_osx/sync.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/sync.png") !important;
+}
+:is(#sync-button) > .menu-icon,
+:is(#sync-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/sync.png") !important;
 }
 
 #characterencoding-button {
   list-style-image: url("../../image/icons_fx3_old_osx/characterencoding.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/characterencoding.png") !important;
+}
+:is(#characterencoding-button) > .menu-icon,
+:is(#characterencoding-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/characterencoding.png") !important;
 }
 
 #new-window-button {
   list-style-image: url("../../image/icons_fx3_old_osx/newwindow.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/newwindow.png") !important;
+}
+:is(#new-window-button) > .menu-icon,
+:is(#new-window-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/newwindow.png") !important;
 }
 
 #new-tab-button {
   list-style-image: url("../../image/icons_fx3_old_osx/newtab.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/newtab.png") !important;
+}
+:is(#new-tab-button) > .menu-icon,
+:is(#new-tab-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/newtab.png") !important;
 }
 
 #privatebrowsing-button {
   list-style-image: url("../../image/icons_fx3_old_osx/privatebrowsing.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/privatebrowsing.png") !important;
+}
+:is(#privatebrowsing-button) > .menu-icon,
+:is(#privatebrowsing-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/privatebrowsing.png") !important;
 }
 
 #find-button {
   list-style-image: url("../../image/icons_fx3_old_osx/find.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/find.png") !important;
+}
+:is(#find-button) > .menu-icon,
+:is(#find-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/find.png") !important;
 }
 
 #print-button {
   list-style-image: url("../../image/icons_fx3_old_osx/print.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/print.png") !important;
+}
+:is(#print-button) > .menu-icon,
+:is(#print-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/print.png") !important;
 }
 
 #fullscreen-button {
   list-style-image: url("../../image/icons_fx3_old_osx/fullscreen.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/fullscreen.png") !important;
+}
+:is(#fullscreen-button) > .menu-icon,
+:is(#fullscreen-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/fullscreen.png") !important;
 }
 
 #developer-button {
   list-style-image: url("../../image/icons_fx3_old_osx/developer.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/developer.png") !important;
+}
+:is(#developer-button) > .menu-icon,
+:is(#developer-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/developer.png") !important;
 }
 
 #preferences-button {
   list-style-image: url("../../image/icons_fx3_old_osx/preferences.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/preferences.png") !important;
+}
+:is(#preferences-button) > .menu-icon,
+:is(#preferences-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/preferences.png") !important;
 }
 
 #PanelUI-menu-button {
   list-style-image: url("../../image/icons_fx3_old_osx/appmenu.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/appmenu.png") !important;
+}
+:is(#PanelUI-menu-button) > .menu-icon,
+:is(#PanelUI-menu-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/appmenu.png") !important;
 }
 
 #cut-button {
   list-style-image: url("../../image/icons_fx3_old_osx/edit_cut.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/edit_cut.png") !important;
+}
+:is(#cut-button) > .menu-icon,
+:is(#cut-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/edit_cut.png") !important;
 }
 
 #copy-button {
   list-style-image: url("../../image/icons_fx3_old_osx/edit_copy.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/edit_copy.png") !important;
+}
+:is(#copy-button) > .menu-icon,
+:is(#copy-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/edit_copy.png") !important;
 }
 
 #paste-button {
   list-style-image: url("../../image/icons_fx3_old_osx/edit_paste.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/edit_paste.png") !important;
+}
+:is(#paste-button) > .menu-icon,
+:is(#paste-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/edit_paste.png") !important;
 }
 
 #zoom-out-button {
   list-style-image: url("../../image/icons_fx3_old_osx/zoom_out.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/zoom_out.png") !important;
+}
+:is(#zoom-out-button) > .menu-icon,
+:is(#zoom-out-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/zoom_out.png") !important;
 }
 
 #zoom-in-button {
   list-style-image: url("../../image/icons_fx3_old_osx/zoom_in.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/zoom_in.png") !important;
+}
+:is(#zoom-in-button) > .menu-icon,
+:is(#zoom-in-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/zoom_in.png") !important;
 }
 
 #email-link-button {
   list-style-image: url("../../image/icons_fx3_old_osx/emaillink.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/emaillink.png") !important;
+}
+:is(#email-link-button) > .menu-icon,
+:is(#email-link-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/emaillink.png") !important;
 }
 
 #sidebar-button {
   list-style-image: url("../../image/icons_fx3_old_osx/sidebar.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/sidebar.png") !important;
+}
+:is(#sidebar-button) > .menu-icon,
+:is(#sidebar-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/sidebar.png") !important;
 }
 
 #library-button {
   list-style-image: url("../../image/icons_fx3_old_osx/library.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/library.png") !important;
+}
+:is(#library-button) > .menu-icon,
+:is(#library-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/library.png") !important;
 }
 
 #nav-bar-overflow-button {
   list-style-image: url("../../image/icons_fx3_old_osx/overflow_chevron.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/overflow_chevron.png") !important;
+}
+:is(#nav-bar-overflow-button) > .menu-icon,
+:is(#nav-bar-overflow-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/overflow_chevron.png") !important;
 }
 
 #alltabs-button {
   list-style-image: url("../../image/icons_fx3_old_osx/alltabs.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/alltabs.png") !important;
+}
+:is(#alltabs-button) > .menu-icon,
+:is(#alltabs-button).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/alltabs.png") !important;
 }
 
 #downloads-indicator-anchor {
   list-style-image: url("../../image/icons_fx3_old_osx/downloads.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/downloads.png") !important;
+}
+:is(#downloads-indicator-anchor) > .menu-icon,
+:is(#downloads-indicator-anchor).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/downloads.png") !important;
 }
 
 #panic-button:not([open]) {
   list-style-image: url("../../image/icons_fx3_old_osx/panic.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/panic.png") !important;
+}
+:is(#panic-button:not([open])) > .menu-icon,
+:is(#panic-button:not([open])).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/panic.png") !important;
 }
 
 #save-to-pocket-button:not([open]) {
   list-style-image: url("../../image/icons_fx3_old_osx/savetopocket.png") !important;
-  --menuitem-icon: url("../../image/icons_fx3_old_osx/savetopocket.png") !important;
+}
+:is(#save-to-pocket-button:not([open])) > .menu-icon,
+:is(#save-to-pocket-button:not([open])).menu-icon {
+  content: url("../../image/icons_fx3_old_osx/savetopocket.png") !important;
 }

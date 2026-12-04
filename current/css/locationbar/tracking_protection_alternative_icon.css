@@ -6,17 +6,26 @@
 /* Replace tracking protection icon by old one */
 :is(#urlbar-input-container,.urlbar-input-container)[pageproxystate="valid"] > #tracking-protection-icon-container > #tracking-protection-icon-box > #tracking-protection-icon {
   list-style-image: url(../../image/tracking-protection.svg) !important;
-  --menuitem-icon: url(../../image/tracking-protection.svg) !important;
+}
+:is(:is(#urlbar-input-container,.urlbar-input-container)[pageproxystate="valid"] > #tracking-protection-icon-container > #tracking-protection-icon-box > #tracking-protection-icon) > .menu-icon,
+:is(:is(#urlbar-input-container,.urlbar-input-container)[pageproxystate="valid"] > #tracking-protection-icon-container > #tracking-protection-icon-box > #tracking-protection-icon).menu-icon {
+  content: url(../../image/tracking-protection.svg) !important;
 }
 
 :is(#urlbar-input-container,.urlbar-input-container)[pageproxystate="valid"] > #tracking-protection-icon-container > #tracking-protection-icon-box[hasException] > #tracking-protection-icon {
   list-style-image: url(../../image/tracking-protection-disabled.svg) !important;
-  --menuitem-icon: url(../../image/tracking-protection-disabled.svg) !important;
+}
+:is(:is(#urlbar-input-container,.urlbar-input-container)[pageproxystate="valid"] > #tracking-protection-icon-container > #tracking-protection-icon-box[hasException] > #tracking-protection-icon) > .menu-icon,
+:is(:is(#urlbar-input-container,.urlbar-input-container)[pageproxystate="valid"] > #tracking-protection-icon-container > #tracking-protection-icon-box[hasException] > #tracking-protection-icon).menu-icon {
+  content: url(../../image/tracking-protection-disabled.svg) !important;
 }
 
 :is(#urlbar-input-container,.urlbar-input-container)[pageproxystate="valid"] > #tracking-protection-icon-container > #tracking-protection-icon-box:not([hasException])[active] > #tracking-protection-icon {
   list-style-image: url(../../image/tracking-protection.svg) !important;
-  --menuitem-icon: url(../../image/tracking-protection.svg) !important;
+}
+:is(:is(#urlbar-input-container,.urlbar-input-container)[pageproxystate="valid"] > #tracking-protection-icon-container > #tracking-protection-icon-box:not([hasException])[active] > #tracking-protection-icon) > .menu-icon,
+:is(:is(#urlbar-input-container,.urlbar-input-container)[pageproxystate="valid"] > #tracking-protection-icon-container > #tracking-protection-icon-box:not([hasException])[active] > #tracking-protection-icon).menu-icon {
+  content: url(../../image/tracking-protection.svg) !important;
 }
 
 #main-window[lwt-toolbar-field-brighttext] :is(#urlbar-input-container,.urlbar-input-container)[pageproxystate="valid"] > #tracking-protection-icon-container > #tracking-protection-icon-box > #tracking-protection-icon {

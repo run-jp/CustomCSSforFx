@@ -18,214 +18,337 @@
 
 #back-button {
   list-style-image: url("../../image/icons_fx88/back.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/back.svg") !important;
+}
+:is(#back-button) > .menu-icon,
+:is(#back-button).menu-icon {
+  content: url("../../image/icons_fx88/back.svg") !important;
 }
 
 #forward-button {
   list-style-image: url("../../image/icons_fx88/forward.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/forward.svg") !important;
+}
+:is(#forward-button) > .menu-icon,
+:is(#forward-button).menu-icon {
+  content: url("../../image/icons_fx88/forward.svg") !important;
 }
 
 #home-button {
   list-style-image: url("../../image/icons_fx88/home.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/home.svg") !important;
+}
+:is(#home-button) > .menu-icon,
+:is(#home-button).menu-icon {
+  content: url("../../image/icons_fx88/home.svg") !important;
 }
 
 #stop-button {
   list-style-image: url("../../image/icons_fx88/stop.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/stop.svg") !important;
+}
+:is(#stop-button) > .menu-icon,
+:is(#stop-button).menu-icon {
+  content: url("../../image/icons_fx88/stop.svg") !important;
 }
 
 #reload-button {
   list-style-image: url("../../image/icons_fx88/reload.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/reload.svg") !important;
+}
+:is(#reload-button) > .menu-icon,
+:is(#reload-button).menu-icon {
+  content: url("../../image/icons_fx88/reload.svg") !important;
 }
 
 #bookmarks-menu-button,#bookmarks-toolbar-placeholder {
   list-style-image: url("../../image/icons_fx88/bookmarks.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/bookmarks.svg") !important;
+}
+:is(#bookmarks-menu-button,#bookmarks-toolbar-placeholder) > .menu-icon,
+:is(#bookmarks-menu-button,#bookmarks-toolbar-placeholder).menu-icon {
+  content: url("../../image/icons_fx88/bookmarks.svg") !important;
 }
 
 #history-panelmenu {
   list-style-image: url("../../image/icons_fx88/history.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/history.svg") !important;
+}
+:is(#history-panelmenu) > .menu-icon,
+:is(#history-panelmenu).menu-icon {
+  content: url("../../image/icons_fx88/history.svg") !important;
 }
 
 #add-ons-button,#unified-extensions-button {
   list-style-image: url("../../image/icons_fx88/addons.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/addons.svg") !important;
+}
+:is(#add-ons-button,#unified-extensions-button) > .menu-icon,
+:is(#add-ons-button,#unified-extensions-button).menu-icon {
+  content: url("../../image/icons_fx88/addons.svg") !important;
 }
 
 #open-file-button {
   list-style-image: url("../../image/icons_fx88/openfile.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/openfile.svg") !important;
+}
+:is(#open-file-button) > .menu-icon,
+:is(#open-file-button).menu-icon {
+  content: url("../../image/icons_fx88/openfile.svg") !important;
 }
 
 #save-page-button {
   list-style-image: url("../../image/icons_fx88/savepage.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/savepage.svg") !important;
+}
+:is(#save-page-button) > .menu-icon,
+:is(#save-page-button).menu-icon {
+  content: url("../../image/icons_fx88/savepage.svg") !important;
 }
 
 #sync-button {
   list-style-image: url("../../image/icons_fx88/sync.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/sync.svg") !important;
+}
+:is(#sync-button) > .menu-icon,
+:is(#sync-button).menu-icon {
+  content: url("../../image/icons_fx88/sync.svg") !important;
 }
 
 #characterencoding-button {
   list-style-image: url("../../image/icons_fx88/characterencoding.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/characterencoding.svg") !important;
+}
+:is(#characterencoding-button) > .menu-icon,
+:is(#characterencoding-button).menu-icon {
+  content: url("../../image/icons_fx88/characterencoding.svg") !important;
 }
 
 #new-window-button {
   list-style-image: url("../../image/icons_fx88/newwindow.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/newwindow.svg") !important;
+}
+:is(#new-window-button) > .menu-icon,
+:is(#new-window-button).menu-icon {
+  content: url("../../image/icons_fx88/newwindow.svg") !important;
 }
 
 #new-tab-button {
   list-style-image: url("../../image/icons_fx88/newtab.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/newtab.svg") !important;
+}
+:is(#new-tab-button) > .menu-icon,
+:is(#new-tab-button).menu-icon {
+  content: url("../../image/icons_fx88/newtab.svg") !important;
 }
 
 #privatebrowsing-button {
   list-style-image: url("../../image/icons_fx88/privatebrowsing.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/privatebrowsing.svg") !important;
+}
+:is(#privatebrowsing-button) > .menu-icon,
+:is(#privatebrowsing-button).menu-icon {
+  content: url("../../image/icons_fx88/privatebrowsing.svg") !important;
 }
 
 #find-button {
   list-style-image: url("../../image/icons_fx88/find.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/find.svg") !important;
+}
+:is(#find-button) > .menu-icon,
+:is(#find-button).menu-icon {
+  content: url("../../image/icons_fx88/find.svg") !important;
 }
 
 #print-button {
   list-style-image: url("../../image/icons_fx88/print.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/print.svg") !important;
+}
+:is(#print-button) > .menu-icon,
+:is(#print-button).menu-icon {
+  content: url("../../image/icons_fx88/print.svg") !important;
 }
 
 #fullscreen-button {
   list-style-image: url("../../image/icons_fx88/fullscreen.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/fullscreen.svg") !important;
+}
+:is(#fullscreen-button) > .menu-icon,
+:is(#fullscreen-button).menu-icon {
+  content: url("../../image/icons_fx88/fullscreen.svg") !important;
 }
 
 #developer-button {
   list-style-image: url("../../image/icons_fx88/developer.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/developer.svg") !important;
+}
+:is(#developer-button) > .menu-icon,
+:is(#developer-button).menu-icon {
+  content: url("../../image/icons_fx88/developer.svg") !important;
 }
 
 #preferences-button {
   list-style-image: url("../../image/icons_fx88/preferences.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/preferences.svg") !important;
+}
+:is(#preferences-button) > .menu-icon,
+:is(#preferences-button).menu-icon {
+  content: url("../../image/icons_fx88/preferences.svg") !important;
 }
 
 #PanelUI-menu-button {
   list-style-image: url("../../image/icons_fx88/appmenu.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/appmenu.svg") !important;
+}
+:is(#PanelUI-menu-button) > .menu-icon,
+:is(#PanelUI-menu-button).menu-icon {
+  content: url("../../image/icons_fx88/appmenu.svg") !important;
 }
 
 #cut-button {
   list-style-image: url("../../image/icons_fx88/edit_cut.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/edit_cut.svg") !important;
+}
+:is(#cut-button) > .menu-icon,
+:is(#cut-button).menu-icon {
+  content: url("../../image/icons_fx88/edit_cut.svg") !important;
 }
 
 #copy-button {
   list-style-image: url("../../image/icons_fx88/edit_copy.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/edit_copy.svg") !important;
+}
+:is(#copy-button) > .menu-icon,
+:is(#copy-button).menu-icon {
+  content: url("../../image/icons_fx88/edit_copy.svg") !important;
 }
 
 #paste-button {
   list-style-image: url("../../image/icons_fx88/edit_paste.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/edit_paste.svg") !important;
+}
+:is(#paste-button) > .menu-icon,
+:is(#paste-button).menu-icon {
+  content: url("../../image/icons_fx88/edit_paste.svg") !important;
 }
 
 #zoom-out-button {
   list-style-image: url("../../image/icons_fx88/zoom_out.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/zoom_out.svg") !important;
+}
+:is(#zoom-out-button) > .menu-icon,
+:is(#zoom-out-button).menu-icon {
+  content: url("../../image/icons_fx88/zoom_out.svg") !important;
 }
 
 #zoom-in-button {
   list-style-image: url("../../image/icons_fx88/zoom_in.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/zoom_in.svg") !important;
+}
+:is(#zoom-in-button) > .menu-icon,
+:is(#zoom-in-button).menu-icon {
+  content: url("../../image/icons_fx88/zoom_in.svg") !important;
 }
 
 #email-link-button {
   list-style-image: url("../../image/icons_fx88/emaillink.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/emaillink.svg") !important;
+}
+:is(#email-link-button) > .menu-icon,
+:is(#email-link-button).menu-icon {
+  content: url("../../image/icons_fx88/emaillink.svg") !important;
 }
 
 #sidebar-button {
   list-style-image: url("../../image/icons_fx88/sidebar.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/sidebar.svg") !important;
+}
+:is(#sidebar-button) > .menu-icon,
+:is(#sidebar-button).menu-icon {
+  content: url("../../image/icons_fx88/sidebar.svg") !important;
 }
 
 #library-button {
   list-style-image: url("../../image/icons_fx88/library.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/library.svg") !important;
+}
+:is(#library-button) > .menu-icon,
+:is(#library-button).menu-icon {
+  content: url("../../image/icons_fx88/library.svg") !important;
 }
 
 #nav-bar-overflow-button {
   list-style-image: url("../../image/icons_fx88/overflow_chevron.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/overflow_chevron.svg") !important;
+}
+:is(#nav-bar-overflow-button) > .menu-icon,
+:is(#nav-bar-overflow-button).menu-icon {
+  content: url("../../image/icons_fx88/overflow_chevron.svg") !important;
 }
 
 #alltabs-button {
   list-style-image: url("../../image/icons_fx88/alltabs.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/alltabs.svg") !important;
+}
+:is(#alltabs-button) > .menu-icon,
+:is(#alltabs-button).menu-icon {
+  content: url("../../image/icons_fx88/alltabs.svg") !important;
 }
 
 #downloads-indicator-anchor {
   list-style-image: url("../../image/icons_fx88/downloads.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/downloads.svg") !important;
+}
+:is(#downloads-indicator-anchor) > .menu-icon,
+:is(#downloads-indicator-anchor).menu-icon {
+  content: url("../../image/icons_fx88/downloads.svg") !important;
 }
 
 #panic-button:not([open]) {
   list-style-image: url("../../image/icons_fx88/panic.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/panic.svg") !important;
+}
+:is(#panic-button:not([open])) > .menu-icon,
+:is(#panic-button:not([open])).menu-icon {
+  content: url("../../image/icons_fx88/panic.svg") !important;
 }
 
 #save-to-pocket-button:not([open]) {
   list-style-image: url("../../image/icons_fx88/savetopocket.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/savetopocket.svg") !important;
+}
+:is(#save-to-pocket-button:not([open])) > .menu-icon,
+:is(#save-to-pocket-button:not([open])).menu-icon {
+  content: url("../../image/icons_fx88/savetopocket.svg") !important;
 }
 
 #import-button {
   list-style-image: url("../../image/icons_fx88/import.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/import.svg") !important;
+}
+:is(#import-button) > .menu-icon,
+:is(#import-button).menu-icon {
+  content: url("../../image/icons_fx88/import.svg") !important;
 }
 
 #screenshot-button {
   list-style-image: url("../../image/icons_fx88/screenshot.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/screenshot.svg") !important;
+}
+:is(#screenshot-button) > .menu-icon,
+:is(#screenshot-button).menu-icon {
+  content: url("../../image/icons_fx88/screenshot.svg") !important;
 }
 
 #logins-button {
   list-style-image: url("../../image/icons_fx88/logins.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/logins.svg") !important;
+}
+:is(#logins-button) > .menu-icon,
+:is(#logins-button).menu-icon {
+  content: url("../../image/icons_fx88/logins.svg") !important;
 }
 
 /* identity box extra*/
 
 #identity-box[pageproxystate="valid"].localResource #identity-icon {
   list-style-image: url("../../image/icons_fx88/ib_page-portrait.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/ib_page-portrait.svg") !important;
+}
+:is(#identity-box[pageproxystate="valid"].localResource #identity-icon) > .menu-icon,
+:is(#identity-box[pageproxystate="valid"].localResource #identity-icon).menu-icon {
+  content: url("../../image/icons_fx88/ib_page-portrait.svg") !important;
 }
 
 #identity-box[pageproxystate="invalid"] {
 
   #identity-icon {
     list-style-image: url("../../image/icons_fx88/ib_search-glass.svg") !important;
-    --menuitem-icon: url("../../image/icons_fx88/ib_search-glass.svg") !important;
+  }
+  :is(#identity-icon) > .menu-icon,
+  :is(#identity-icon).menu-icon {
+    content: url("../../image/icons_fx88/ib_search-glass.svg") !important;
   }
 }
 
 #urlbar[actiontype="extension"] > .urlbar-input-container > #identity-box #identity-icon,
 #identity-box[pageproxystate="valid"].extensionPage #identity-icon {
   list-style-image: url("../../image/icons_fx88/ib_extension.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/ib_extension.svg") !important;
+}
+:is(#urlbar[actiontype="extension"] > .urlbar-input-container > #identity-box #identity-icon, #identity-box[pageproxystate="valid"].extensionPage #identity-icon) > .menu-icon,
+:is(#urlbar[actiontype="extension"] > .urlbar-input-container > #identity-box #identity-icon, #identity-box[pageproxystate="valid"].extensionPage #identity-icon).menu-icon {
+  content: url("../../image/icons_fx88/ib_extension.svg") !important;
 }
 
 #identity-box[pageproxystate="valid"].verifiedDomain #identity-icon,
 #identity-box[pageproxystate="valid"].mixedActiveBlocked #identity-icon {
   list-style-image: url("../../image/icons_fx88/ib_security.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/ib_security.svg") !important;
+}
+:is(#identity-box[pageproxystate="valid"].verifiedDomain #identity-icon, #identity-box[pageproxystate="valid"].mixedActiveBlocked #identity-icon) > .menu-icon,
+:is(#identity-box[pageproxystate="valid"].verifiedDomain #identity-icon, #identity-box[pageproxystate="valid"].mixedActiveBlocked #identity-icon).menu-icon {
+  content: url("../../image/icons_fx88/ib_security.svg") !important;
 }
 
 #identity-box[pageproxystate="valid"].weakCipher #identity-icon,
@@ -234,7 +357,10 @@
 #identity-box[pageproxystate="valid"].certUserOverridden #identity-icon,
 #identity-box[pageproxystate="valid"].certErrorPage #identity-icon {
   list-style-image: url("../../image/icons_fx88/ib_security-warning.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/ib_security-warning.svg") !important;
+}
+:is(#identity-box[pageproxystate="valid"].weakCipher #identity-icon, #identity-box[pageproxystate="valid"].mixedDisplayContent #identity-icon, #identity-box[pageproxystate="valid"].mixedDisplayContentLoadedActiveBlocked #identity-icon, #identity-box[pageproxystate="valid"].certUserOverridden #identity-icon, #identity-box[pageproxystate="valid"].certErrorPage #identity-icon) > .menu-icon,
+:is(#identity-box[pageproxystate="valid"].weakCipher #identity-icon, #identity-box[pageproxystate="valid"].mixedDisplayContent #identity-icon, #identity-box[pageproxystate="valid"].mixedDisplayContentLoadedActiveBlocked #identity-icon, #identity-box[pageproxystate="valid"].certUserOverridden #identity-icon, #identity-box[pageproxystate="valid"].certErrorPage #identity-icon).menu-icon {
+  content: url("../../image/icons_fx88/ib_security-warning.svg") !important;
 }
 
 
@@ -242,10 +368,16 @@
 #identity-box[pageproxystate="valid"].mixedActiveContent #identity-icon,
 #identity-box[pageproxystate="valid"].httpsOnlyErrorPage #identity-icon {
   list-style-image: url("../../image/icons_fx88/ib_security-broken.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/ib_security-broken.svg") !important;
+}
+:is(#identity-box[pageproxystate="valid"].notSecure #identity-icon, #identity-box[pageproxystate="valid"].mixedActiveContent #identity-icon, #identity-box[pageproxystate="valid"].httpsOnlyErrorPage #identity-icon) > .menu-icon,
+:is(#identity-box[pageproxystate="valid"].notSecure #identity-icon, #identity-box[pageproxystate="valid"].mixedActiveContent #identity-icon, #identity-box[pageproxystate="valid"].httpsOnlyErrorPage #identity-icon).menu-icon {
+  content: url("../../image/icons_fx88/ib_security-broken.svg") !important;
 }
 
 #permissions-granted-icon {
   list-style-image: url("../../image/icons_fx88/ib_permissions.svg") !important;
-  --menuitem-icon: url("../../image/icons_fx88/ib_permissions.svg") !important;
+}
+:is(#permissions-granted-icon) > .menu-icon,
+:is(#permissions-granted-icon).menu-icon {
+  content: url("../../image/icons_fx88/ib_permissions.svg") !important;
 }
