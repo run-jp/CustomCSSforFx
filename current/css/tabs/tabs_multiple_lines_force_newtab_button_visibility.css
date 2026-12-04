@@ -6,17 +6,21 @@
 @import "./tabs_multiple_lines.css";
 
 
-:root:not([customizing]) #navigator-toolbox #TabsToolbar #new-tab-button {
-  display: unset !important;
-  visibility: visible !important;
-  margin: -1px !important;
-}
+@media not -moz-pref("sidebar.verticalTabs") {
 
-:is(.tabs-newtab-button,#tabs-newtab-button) {
-  display: none !important;
-  visibility: hidden !important;
-}
+  :root:not([customizing]) #navigator-toolbox #TabsToolbar #new-tab-button {
+    display: unset !important;
+    visibility: visible !important;
+    margin: -1px !important;
+  }
 
-#new-tab-button {
-  align-self: center;
+  :is(.tabs-newtab-button,#tabs-newtab-button) {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  #new-tab-button {
+    align-self: center;
+  }
+
 }
