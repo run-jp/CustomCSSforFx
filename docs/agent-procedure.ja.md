@@ -38,7 +38,7 @@ CSS の修正は `work` でコミットし、`master` に cherry-pick する(3.7
 2. **Firefox のソース**:`tools/fetch-trees.sh .work N N+1`。`browser/`・`toolkit/` の UI 系ファイル(css/js/mjs/xhtml/inc/html/xml、テスト除外)と `sparse-checkout.txt` の範囲を、版ごとに `.work/trees/<版>/` に書き出す。1 版約 3,300〜4,900 ファイル(158 で約 4,900)。2 版で十数秒。Nightly の様子を見たいときも、取得するのは正式版のタグ(`FIREFOX_<版>_0_RELEASE`)だけ。Nightly の既定は firefox.js の `#ifdef NIGHTLY_BUILD` 分岐から読む。
 3. **台帳の初期化**(最初の一度だけ。済んでいる):起点の版(140)の CSS で `-moz-pref()` に使われている pref のうち、正式版でまだ無効の UI 切り替えを台帳に載せた(3.2 の末尾)。以後は段ごとに `prefledger.py` の候補から追記する。
    - 書式は `<pref>\t<メモ>`。メモには「何が何に置き換わるか」と、載せた段を書く。
-4. **Windows の VM で回すとき**:Git Bash から `tools/*.sh` を使う。`python3` は Microsoft Store の案内に化けるので、Windows 版 Python(3.13)を `python3` の名前で呼べるようにする(`~/bin/python3` に `python.exe -X utf8 "$@" | tr -d '\r'` を書く。UTF-8 と LF で出力させ、Linux で回したときと同じ出力にするため)。2026-12-04 の 143 の段で、やり直しのときの生データと同じ出力になることを確かめた。
+4. **Windows の VM で回すとき**:Git Bash から `tools/*.sh` を使う。`python3` は Microsoft Store の案内に化けるので、Windows 版 Python(3.13)を `python3` の名前で呼べるようにする(`~/bin/python3` に `set -o pipefail` と `python.exe -X utf8 "$@" | tr -d '\r'` の 2 行を書く。UTF-8 と LF で出力させ、Linux で回したときと同じ出力にするため。`set -o pipefail` が無いと、`tr` が Python の終了コードを隠し、ツールが失敗しても成功に見える)。2026-12-04 の 143 の段で、やり直しのときの生データと同じ出力になることを確かめた。
 
 ## 3. 1 段の手順(N → N+1)
 
@@ -47,6 +47,8 @@ CSS の修正は `work` でコミットし、`master` に cherry-pick する(3.7
 ```
 tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 notes/pref-ledger.tsv
 ```
+
+終了コードが 0 で、最後に `wrote …` が出たときだけ、出力を使う。渡したツリーが `fetch-trees.sh` の出力でない、どこかのツールが失敗した、といったときは `error:` を出して 0 以外で止まる(2026-12-04 のレビューで、存在しないツリーを渡しても空の仕分け表を作って 0 で終わることが分かって直した)。
 
 中でやること:
 
@@ -145,7 +147,9 @@ python3 -I tools/visual/shoot.py --fx 142 --rev master
 python3 -I tools/visual/shoot.py --fx 142 --rev 14e12f0 --label upstream
 ```
 
-結果は `C:\ClaudeCodeWork\visual\fx<版>-<ラベル>\<ケース>\<画面>.png` と、使った設定・版を書いた `case.json`。`--cases default,menus` で一部だけ撮れる。
+結果は `C:\ClaudeCodeWork\visual\fx<版>-<ラベル>\<ケース>\<画面>.png` と、使った設定・版・その回に書いた画像の一覧を書いた `case.json`。`--cases default,menus` で一部だけ撮れる。
+
+出力先は 1 回ごとに分ける。中身のある出力先は使わずに止まる(`--label` を変えるか、消してよければ `--replace`)。前の回の画像が残っていると、今回撮れなかった画面を前の画像で「同じ」と比べてしまうため(2026-12-04 のレビューの指摘)。撮れなかったケース(`case.json` が無い、失敗した画面がある)は 1 回撮り直し、それでも撮れなければ最後に一覧を出して終了コード 1 で終わる。`compare.py` はそのケースを比べず「撮影失敗」と表に出し、終了コード 1 で終わる。撮り直してから比べる。
 
 比べる:
 
@@ -253,7 +257,7 @@ python3 -I tools/visual/scene.py compose --out 'C:\ClaudeCodeWork\shots\drag.png
 3. 見つかった変更と対応(パッチで直した / 直さない理由)
 4. 実機で確認してほしいこと(Windows の VM で Firefox を動かせるときは、ここに挙げた項目はすべて VM で確かめてから報告し、結果を「確認済み」として書く。利用者に確認を頼むのは、VM では確かめられないものだけ。2026-12-04 からの決まり)
 5. 誤検出だったもの
-6. 機械チェックの仕分け(`## 機械チェックの仕分け`):`check-step.sh` が書く `triage-template.md` の表を貼り、全項目の「扱い」を `パッチ` / `誤検出` / `影響なし` / `実機で確認` / `判断が要る` のどれかで埋め、メモに理由を一言書く。`python3 -I tools/triage.py .work/out/firefox-NNN notes/firefox-NNN.ja.md` が 0 で終わる(埋めていない項目が無い)ことを確かめてからコミットする。直した CSS で回し直した出力(`on-master/` など)で増えた項目も同じ表に足す。150 の段で、`release-vardiff.txt` に出ていた `--input-border-color` を読み飛ばした(やり直しのときと合わせて 2 回)ことから足した。
+6. 機械チェックの仕分け(`## 機械チェックの仕分け`):`check-step.sh` が書く `triage-template.md` の表を貼り、全項目の「扱い」を `パッチ` / `誤検出` / `影響なし` / `実機で確認` / `判断が要る` のどれかで埋め、メモに理由を一言書く。`python3 -I tools/triage.py .work/out/firefox-NNN [.work/out/firefox-NNN-on-master …] notes/firefox-NNN.ja.md` が 0 で終わる(埋めていない項目が無い)ことを確かめてからコミットする。直した CSS で回し直した出力も、同じ表で仕分ける。`triage.py` は出力先の下にある回し直しの出力(`on-master/` など、`release-checks.txt` のあるフォルダー)も一緒に読み、別の場所に置いた回し直しは出力先をもう一つ渡す。回し直しでだけ出た項目に行が無ければ 0 で終わらない(2026-12-04 のレビューで、150 の `on-master/` にだけ出た `--border-color-interactive` が表に無いまま通ることが分かって直した)。150 の段で、`release-vardiff.txt` に出ていた `--input-border-color` を読み飛ばした(やり直しのときと合わせて 2 回)ことから足した。
 
 生データ(`.work/out/firefox-NNN/` の中身)は `notes/raw/firefox-NNN/` に写してコミットする。台帳を更新したら `notes/pref-ledger.tsv` も同じコミットに入れる。
 
@@ -323,7 +327,7 @@ git diff master work -- current    # 空であること
 | `prefdiff.py` / `prefdiff_parse.py` | firefox.js の既定値の変化 |
 | `prefledger.py` | 台帳の pref の段階と候補 |
 | `prefscope.py` | pref が切り替える部分と、当たっている CCSS |
-| `pref_resolve.py` | CSS の `-moz-pref()` 分岐を解決したツリーを作る |
+| `pref_resolve.py` / `mediaq.py` | CSS の `-moz-pref()` 分岐を解決したツリーを作る。条件のうち pref の部分だけを値に置き換えて簡単にし、ほかの条件(`-moz-platform` など)は残す(`mediaq.py`。2026-12-04 までは pref だけで `@media` のブロック全体を残すか消すかを決めていて、`-moz-pref("sidebar.revamp") or (not (-moz-platform: linux))` のように別の条件で効くブロックまで消していた) |
 | `jshiddencheck.py` | JS が隠す要素 |
 | `hiddencheck.py` / `propdiff.py` | Firefox 自身の CSS による非表示、レイアウトの変化 |
 | `uidiff.py` / `kindcheck.py` / `vardefcheck.py` / `varusecheck.py` / `attrcheck.py` / `vardiff.py` | 識別子・変数・属性のチェック |
@@ -337,4 +341,5 @@ git diff master work -- current    # 空であること
 | `migrate_menuitem_icon.py` / `rename_vars.py` / `pinned_tabs_container.py` | 一括書き換え(`migrate_menuitem_icon.py` の出力は相対 url() で効かないので、続けて `menuicon_content.py` で置き換える) |
 | `menuicon_content.py` | `--menuitem-icon` の宣言を `.menu-icon` の `content` のルールに置き換える(143) |
 | `deadcheck.py` | CCSS のセレクタ・変数のうち、Firefox のソースのどこにも無いもの(棚卸し用) |
-| `check-nova.sh` / `nova_resolve.py` | 試行で使った Nova 専用版(`check-pref.sh` / `pref_resolve.py` に置き換え) |
+| `check-nova.sh` / `nova_resolve.py` | 試行で使った Nova 専用版(`check-pref.sh` / `pref_resolve.py` に置き換え。`nova_resolve.py` は今は `pref_resolve.py` を呼ぶだけ) |
+| `checklib.sh` | `check-*.sh` と `check.sh` が読み込む共通部分。途中のコマンドが失敗したら止めて 0 以外で終わる(`set -eo pipefail`)。渡されたツリーと CCSS のフォルダーを先に確かめる |
