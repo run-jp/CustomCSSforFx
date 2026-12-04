@@ -58,7 +58,7 @@ tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 
 | 2 | `jshiddencheck.py --prefs` | 既定が変わった pref を読む JS が隠す要素(例:157 の `#sidebar-header`) |
 | 3 | `pref_resolve.py --release` + `check.sh` | 正式版の既定に解決した 2 版の比較(下表の全チェック) |
 | 4 | `vardiff.py` | CCSS が使う・上書きする CSS 変数の値の変化。Firefox の中の `var()` をたどって解決した値でも比べる。CCSS が読むだけの変数(borrowed、CCSS の見た目がそのまま変わる)を先に、CCSS も値を入れる変数(overridden)を後に出す |
-| 4b | `cssdiff.py` | Firefox の CSS の変化(入れ子を展開し、書式の違いを除いたもの)。3.3 で読む |
+| 4b | `cssdiff.py` | Firefox の CSS の変化(入れ子を展開し、書式の違いを除いたもの)。ルールの順序だけが変わって、同じファイル・セレクター・プロパティで勝つ値が変わったものは `~` で出す。3.3 で読む |
 | 5 | `prefledger.py` | 台帳の pref の段階(下記)と、台帳に載せる候補 |
 | 6 | `check-pref.sh`(段階が nightly-on / release-flip の pref ごと) | その pref を有効にした同士、無効にした同士、無効 → 有効の比較 |
 | 7 | `prefscope.py` | 台帳の pref が切り替える部分と、そこに当たっている CCSS のファイル |
@@ -73,7 +73,7 @@ tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 
 | `varusecheck.py` | CCSS が上書きする変数を Firefox が読まなくなった | 149 サイドバー幅、151 パネル余白 |
 | `attrcheck.py` | `setAttribute(x,"true")` → `toggleAttribute(x)` で値が空に | 143・146・149・155 |
 | `hiddencheck.py` | Firefox 自身の CSS が `display: none` にした | 149 旧 `#searchbar` |
-| `propdiff.py` | position・overflow・display・contain・box-sizing の変化 | 157 `.urlbarView-row`(Aris-t2/CustomCSSforFx#797) |
+| `propdiff.py` | position・overflow・display・contain・box-sizing の変化(ルールの順序だけが変わって勝つ値が変わったものも `~` で出す。2026-12-05 のレビューで、`#nav-bar` の `display: flex` と `display: block` のルールを入れ替えても何も出ないことが分かって足した) | 157 `.urlbarView-row`(Aris-t2/CustomCSSforFx#797) |
 | `refcheck.py` | CCSS の `@import`・`url()` が、無いファイルを指している(Firefox の変化ではなく CCSS 自身の誤り) | 本家から引き継いだ 4 行(2026-12-04 に外部のレビューで見つかった) |
 
 台帳の pref の段階(`prefledger.py`):
@@ -335,7 +335,7 @@ git diff master work -- current    # 空であること
 | `cssdiff.py` | 書式の違いを除いた CSS の差分 |
 | `refcheck.py` | CCSS の `@import`・`url()` のうち、指すファイルが無いもの(コメントで無効にした選択肢も見る。`check-step.sh` が `refcheck.txt` に書き、`triage.py` が `refs` として仕分けに入れる) |
 | `triage.py` | 機械チェックの全項目に、メモで扱いを決めたかを確かめる(`--template` で表のひな形) |
-| `onlyin.py` | 台帳の pref を有効にしたときだけ出る項目を抜き出す(変数の差分 `pref/<名前>/{on,off-to-on}-vardiff.txt` は、`triage.py` が `release-vardiff.txt` と違う項目を `pref:<名前>:<on|off-to-on>-vardiff` として拾う) |
+| `onlyin.py` | 台帳の pref を有効にしたときだけ出る項目を抜き出す(変数の差分 `pref/<名前>/{on,off-to-on}-vardiff.txt` は、`triage.py` が `release-vardiff.txt` と違う項目を `pref:<名前>:<on|off-to-on>-vardiff` として拾う。JS が隠す要素 `pref/<名前>/jshidden.txt` も、正式版の `jshidden.txt` に無い行を `pref:<名前>:jshidden` として拾う。2026-12-05 のレビューで、Nightly で有効な pref が隠すボタンが仕分け表に入らないことが分かって足した) |
 | `syntaxcheck.js` | 変えたファイルのルール数を Chromium で比べる |
 | `visual/shoot.py` / `visual/compare.py` | 設定の組み合わせごとに Firefox の画面を撮り、2 組を比べる(3.5.1。Windows の VM で使う。Pillow が要る) |
 | `visual/scene.py` | 操作中・pref を切り替えたときの画面を個別に撮る(3.5.2。Windows の VM で使う。Pillow が要る) |
