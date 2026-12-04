@@ -32,7 +32,7 @@ def items(path,label):
         lab=label if label!='vardiff' else 'vardiff:'+sec.split()[0] if sec else 'vardiff'
         if (key,lab) not in out: out.append((key,lab))
     return out
-DONE='check-step.done'
+DONE='check-step.done'; STARTED='check-step.started'
 def runs(dirs,need_done):
     # need_done: every run must hold check-step.done, which check-step.sh writes only after
     # every step succeeded (a review on 2026-12-04: a run stopped at cssdiff.py passed as
@@ -42,7 +42,7 @@ def runs(dirs,need_done):
         if not os.path.isdir(o): print('not a directory: %s'%o,file=sys.stderr); sys.exit(2)
         out.append(o)
         for s in sorted(os.listdir(o)):
-            if any(os.path.isfile(os.path.join(o,s,f)) for f in ('release-checks.txt',DONE)): out.append(os.path.join(o,s))
+            if any(os.path.isfile(os.path.join(o,s,f)) for f in ('release-checks.txt',DONE,STARTED)): out.append(os.path.join(o,s))
     if not any(os.path.isfile(os.path.join(o,'release-checks.txt')) for o in out):
         print('no release-checks.txt in %s: not check-step.sh output'%' '.join(dirs),file=sys.stderr); sys.exit(2)
     if need_done:

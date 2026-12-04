@@ -18,6 +18,9 @@ H=$(cd "$(dirname "$0")" && pwd); . "$H/checklib.sh"; a=$1; b=$2; c=$3; o=$4; l=
 # out dir without it. Remove an old one before anything can fail (review, 2026-12-04: a run
 # that failed the input checks left the previous mark, and triage.py passed).
 rm -f "$o/check-step.done"
+# check-step.started marks the folder as a run from the start, so triage.py also finds a
+# rerun (e.g. on-master/) that failed before writing release-checks.txt (review, 2026-12-04)
+mkdir -p "$o"; date -u +%Y-%m-%dT%H:%M:%SZ > "$o/check-step.started"
 need_tree "$a" "$b"; need_ccss "$c"
 [ -f "$l" ] || { echo "error: no ledger at $l" >&2; exit 2; }
 # Stop when master has CSS changes that work lacks (procedure 2.1; at 149, two master-only
