@@ -1,12 +1,13 @@
 # usage: pref_resolve.py <Firefox tree> <out tree> <pref>=on|off [<pref>=on|off ...]
 # Generalised nova_resolve.py: copies the tree and resolves CSS that branches on the
-# given boolean prefs, one pref after another:
+# given boolean prefs, all at once (a condition such as `-moz-pref("a") or -moz-pref("b")`
+# is decided from both values):
 #  - in an @media condition that has -moz-pref("<pref>"), only that test is replaced by
 #    its value and the condition simplified (mediaq.py); the other tests stay. Decided
 #    true: kept as `@media all`; decided false: the block is dropped; otherwise kept with
 #    the rest of the condition, e.g. -moz-pref("p") or (not (-moz-platform: linux)) with
 #    p=off becomes `@media not (-moz-platform: linux)`. A condition mediaq.py cannot parse
-#    falls back to the pref's polarity alone, as before 2026-12-04 (printed as "unparsed").
+#    is kept as it is (printed as "unparsed (kept)").
 #  - @import ... -moz-pref("<pref>") whose condition is decided false drops the imported
 #    chrome://browser/skin/ or chrome://global/skin/ file from the copy.
 # Only CSS is resolved; JS that reads the prefs is left as is.
@@ -34,16 +35,19 @@ if '--release' in args:
     print('resolving',len(PREFS),'prefs:',' '.join(k+('=on' if v else '=off') for k,v in PREFS))
 else:
     PREFS=[(a.split('=')[0],a.split('=')[1]=='on') for a in args]
-def polarity(cond,PREF):
-    return not re.search(r'\bnot\s+'+re.escape(PREF),cond)
-def decide(cond,PREF,ON):
-    # True / False, or the condition left after replacing PREF by its value
-    r=substitute(cond,{PREF:ON})
-    if isinstance(r,str) and PREF in r:
-        print('unparsed:',' '.join(cond.split()))
-        return polarity(cond,PREF)==ON
+PREFRX=re.compile(r'''-moz-pref\(\s*["']([^"']+)["']\s*\)''')
+KNOWN=dict(PREFS)
+TESTS={'-moz-pref("%s")'%k:v for k,v in PREFS}
+def known_in(cond):
+    return any(n in KNOWN for n in PREFRX.findall(cond))
+def decide(cond):
+    # True / False, or the condition left after replacing every known pref by its value.
+    # A condition mediaq.py cannot parse is kept as it is.
+    r=substitute(cond,TESTS)
+    if isinstance(r,str) and known_in(r):
+        print('unparsed (kept):',' '.join(cond.split()))
     return r
-def resolve(t,PREF,ON):
+def resolve(t):
     out=[];i=0;n=len(t)
     while i<n:
         j=t.find('@media',i)
@@ -51,7 +55,7 @@ def resolve(t,PREF,ON):
         k=t.find('{',j)
         if k<0: out.append(t[i:]);break
         cond=t[j+6:k]
-        if PREF not in cond or ';' in cond or '}' in cond:
+        if not known_in(cond) or ';' in cond or '}' in cond:
             out.append(t[i:k+1]); i=k+1; continue
         depth=1;m=k+1
         while m<n and depth:
@@ -59,26 +63,25 @@ def resolve(t,PREF,ON):
             elif t[m]=='}': depth-=1
             m+=1
         out.append(t[i:j])
-        r=decide(cond,PREF,ON)
-        if r is True: out.append('@media all {'+resolve(t[k+1:m-1],PREF,ON)+'}')
-        elif r is not False: out.append('@media '+r+' {'+resolve(t[k+1:m-1],PREF,ON)+'}')
+        r=decide(cond)
+        if r is True: out.append('@media all {'+resolve(t[k+1:m-1])+'}')
+        elif r is not False: out.append('@media '+r.strip()+' {'+resolve(t[k+1:m-1])+'}')
         i=m
     return ''.join(out)
 if os.path.exists(dst): shutil.rmtree(dst)
 shutil.copytree(src,dst)
-for name,ON in PREFS:
-    PREF='-moz-pref("%s")'%name
-    drop=set()
-    for d,_,fs in os.walk(dst):
-        for f in fs:
-            if not f.endswith('.css'): continue
-            p=os.path.join(d,f); t=open(p,encoding='utf-8',errors='ignore').read()
-            if PREF not in t: continue
-            for m in re.finditer(r'@import\s+url\(["\']?([^"\')]+)["\']?\)\s*([^;]*);',t):
-                if PREF in m.group(2) and decide(m.group(2),PREF,ON) is False:
-                    u=m.group(1)
-                    for pre,rep in (('chrome://browser/skin/','browser/themes/shared/'),('chrome://global/skin/','toolkit/themes/shared/')):
-                        if u.startswith(pre): drop.add(os.path.join(dst,rep+u[len(pre):]))
-            open(p,'w',encoding='utf-8').write(resolve(t,PREF,ON))
-    for p in drop:
-        if os.path.exists(p): os.remove(p); print('dropped',os.path.relpath(p,dst).replace(os.sep,"/"))
+# All prefs at once: resolving one pref after another decided `a or b` from a alone.
+drop=set()
+for d,_,fs in os.walk(dst):
+    for f in fs:
+        if not f.endswith('.css'): continue
+        p=os.path.join(d,f); t=open(p,encoding='utf-8',errors='ignore').read()
+        if not known_in(t): continue
+        for m in re.finditer(r'''@import\s+url\(["']?([^"')]+)["']?\)\s*([^;]*);''',t):
+            if known_in(m.group(2)) and decide(m.group(2)) is False:
+                u=m.group(1)
+                for pre,rep in (('chrome://browser/skin/','browser/themes/shared/'),('chrome://global/skin/','toolkit/themes/shared/')):
+                    if u.startswith(pre): drop.add(os.path.join(dst,rep+u[len(pre):]))
+        open(p,'w',encoding='utf-8').write(resolve(t))
+for p in sorted(drop):
+    if os.path.exists(p): os.remove(p); print('dropped',os.path.relpath(p,dst).replace(os.sep,"/"))

@@ -187,7 +187,9 @@ def substitute(query, known):
     """known: {'-moz-pref("name")': bool}. Returns True, False or the simplified text."""
     known = {re.sub(r'\s+', '', k).replace("'", '"'): v for k, v in known.items()}
     try:
-        tree = _P(_tokens(query)).query_list()
+        # comments may sit anywhere in a condition (a review on 2026-12-04 put one inside
+        # the Firefox 142 sidebar condition); they are dropped from the result
+        tree = _P(_tokens(re.sub(r'/\*.*?\*/', ' ', query, flags=re.S))).query_list()
     except ParseError:
         return query
     r = _simplify(tree, known)
