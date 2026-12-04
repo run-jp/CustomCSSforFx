@@ -73,7 +73,7 @@ tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 
 | `varusecheck.py` | CCSS が上書きする変数を Firefox が読まなくなった | 149 サイドバー幅、151 パネル余白 |
 | `attrcheck.py` | `setAttribute(x,"true")` → `toggleAttribute(x)` で値が空に | 143・146・149・155 |
 | `hiddencheck.py` | Firefox 自身の CSS が `display: none` にした | 149 旧 `#searchbar` |
-| `propdiff.py` | position・overflow・display・contain・box-sizing の変化(ルールの順序だけが変わって勝つ値が変わったものも `~` で出す。2026-12-05 のレビューで、`#nav-bar` の `display: flex` と `display: block` のルールを入れ替えても何も出ないことが分かって足した) | 157 `.urlbarView-row`(Aris-t2/CustomCSSforFx#797) |
+| `propdiff.py` | position・overflow・display・contain・box-sizing の変化(ルールの順序だけが変わって勝つ値が変わったものも `~` で出す。勝つ値は、ファイル・`@media` などの条件・セレクター・プロパティごとに比べる。2026-12-05 のレビューで、`#nav-bar` の `display: flex` と `display: block` のルールを入れ替えても何も出ないことが分かって足した) | 157 `.urlbarView-row`(Aris-t2/CustomCSSforFx#797) |
 | `refcheck.py` | CCSS の `@import`・`url()` が、無いファイルを指している(Firefox の変化ではなく CCSS 自身の誤り) | 本家から引き継いだ 4 行(2026-12-04 に外部のレビューで見つかった) |
 
 台帳の pref の段階(`prefledger.py`):
