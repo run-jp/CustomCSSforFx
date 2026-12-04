@@ -167,6 +167,18 @@ return (async()=>{
         Shot $scene
         $null = Invoke-Js "w.document.getElementById('view-menu').openMenu(false); w.setToolbarVisibility(w.document.getElementById('toolbar-menubar'), $menubar, false); return 1"
       }
+      'bmmenu' {
+        # the Bookmarks menu from the menu bar: folder and item icons (Firefox 143 moved menu icons to .menu-icon)
+        $null = Invoke-Js @'
+return (async()=>{
+  w.setToolbarVisibility(w.document.getElementById('toolbar-menubar'), true, false); await sleep(400);
+  const m = w.document.getElementById('bookmarksMenu'); m.openMenu(true);
+  for (let i=0;i<50 && m.menupopup.state!='open';i++) await sleep(100);
+  await sleep(500); return 1; })();
+'@
+        Shot $scene
+        $null = Invoke-Js "w.document.getElementById('bookmarksMenu').openMenu(false); w.setToolbarVisibility(w.document.getElementById('toolbar-menubar'), $menubar, false); return 1"
+      }
       'sidebar' {
         $null = Invoke-Js @'
 return (async()=>{

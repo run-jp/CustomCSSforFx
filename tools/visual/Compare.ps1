@@ -86,7 +86,7 @@ foreach ($c in $cases) {
 }
 
 $scenes = @($rows.Scene | Sort-Object -Unique)
-$sceneOrder = 'toolbox', 'window', 'appmenu', 'urlbar', 'pagecontext', 'tabcontext', 'menubar', 'sidebar', 'about-preferences', 'about-addons'
+$sceneOrder = 'toolbox', 'window', 'appmenu', 'urlbar', 'pagecontext', 'tabcontext', 'menubar', 'bmmenu', 'sidebar', 'about-preferences', 'about-addons'
 $scenes = @($sceneOrder | Where-Object { $scenes -contains $_ }) + @($scenes | Where-Object { $sceneOrder -notcontains $_ })
 $sb = New-Object Text.StringBuilder
 $null = $sb.Append(@"

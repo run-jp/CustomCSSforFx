@@ -190,6 +190,7 @@ Firefox の版をまたぐ比べ方では、Firefox 自身の変化(文言、ア
 | `urlbar` | アドレスバーに「visual」と入れ、候補の 2 行目を選んだところ(履歴は撮るたびに同じものを入れる) |
 | `pagecontext` / `tabcontext` | ページとタブの右クリックメニュー |
 | `menubar` | メニューバーを出し、「表示」メニューを開いたところ |
+| `bmmenu` | メニューバーを出し、「ブックマーク」メニューを開いたところ(メニューのアイコン。`default`・`menus`・`winclassic`・`run-setup` だけ。Firefox 143 で、ほかの画面に写らないメニューのアイコンが消えていたので足した) |
 | `sidebar` | ブックマークのサイドバーと検索バーを開いたところ |
 | `about-preferences` / `about-addons` | 設定画面とアドオンマネージャー(`default`・`dark`・`alpenglow` だけ。`userContent.css` の確認) |
 
