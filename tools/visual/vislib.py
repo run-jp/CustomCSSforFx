@@ -46,6 +46,36 @@ def short_rev(rev):
                           capture_output=True, text=True).stdout.strip()
 
 
+# ---------------------------------------------------------------- case.json
+CASE_STR = ('case', 'why', 'rev', 'commit', 'firefox', 'time')
+CASE_LIST = ('scenes', 'failed', 'options')
+
+
+def read_case(path):
+    """(case.json as a dict, None) or (None, what is wrong). Checks the fields shoot.py and
+    compare.py use and the type of each, so that a damaged file is that case's failure and
+    does not stop the run (review, 2026-12-05: "failed": [1] stopped shoot.py, and
+    "files": null stopped compare.py). 'files' (lists the PNGs this run wrote) is optional:
+    sets from before 2026-12-04 have none."""
+    try:
+        with open(path, encoding='utf-8-sig') as f:
+            m = json.load(f)
+    except (OSError, ValueError) as e:
+        return None, f'unreadable ({type(e).__name__})'
+    if not isinstance(m, dict):
+        return None, 'not an object'
+    for k in CASE_STR:
+        if not isinstance(m.get(k), str):
+            return None, f'"{k}" is not a string'
+    for k in CASE_LIST + (('files',) if 'files' in m else ()):
+        v = m.get(k)
+        if not isinstance(v, list) or not all(isinstance(x, str) for x in v):
+            return None, f'"{k}" is not a list of strings'
+    if 'files' in m and not all(x.endswith('.png') and os.path.basename(x) == x for x in m['files']):
+        return None, '"files" holds a name that is not a PNG in the case folder'
+    return m, None
+
+
 # ---------------------------------------------------------------- input (user32)
 user32 = ctypes.windll.user32
 MOUSE_LEFTDOWN, MOUSE_LEFTUP, MOUSE_RIGHTDOWN, MOUSE_RIGHTUP = 2, 4, 8, 16
