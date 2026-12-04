@@ -29,6 +29,9 @@ if [ -z "$CCSS_ALLOW_DRIFT" ] && git -C "$R" rev-parse -q --verify master >/dev/
   fi
 fi
 mkdir -p "$o"
+# check-step.done is written last, only when every step above and below succeeded;
+# triage.py refuses an out dir without it (a run that stopped halfway leaves none)
+rm -f "$o/check-step.done"
 bash "$H/check-release.sh" "$a" "$b" "$c" "$o" >/dev/null
 rm -rf "$o"/old-release "$o"/new-release
 python3 -I "$H/cssdiff.py" "$a" "$b" > "$o/cssdiff.txt"
@@ -44,5 +47,6 @@ ps=$(awk '/^## ledger/{s=1;next} /^##/{s=0} s&&/=>/&&!/=> (absent|old-gone)/{pri
 rc=0; python3 -I "$H/refcheck.py" "$c" > "$o/refcheck.txt" || rc=$?
 [ $rc -eq 0 ] || tail -n 1 "$o/refcheck.txt" | grep -q ' missing)$' || { echo "error: refcheck.py failed (exit $rc)" >&2; exit 1; }
 python3 -I "$H/triage.py" --template "$o" > "$o/triage-template.md"
-echo "wrote $o: prefdiff jshidden release-checks release-vardiff prefledger prefscope refcheck triage-template, pref/<name>/"
+printf '%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$a" "$b" "$c" "$l" > "$o/check-step.done"
+echo "wrote $o: prefdiff jshidden release-checks release-vardiff prefledger prefscope refcheck triage-template check-step.done, pref/<name>/"
 cat "$o/prefledger.txt"

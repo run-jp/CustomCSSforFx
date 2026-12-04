@@ -32,19 +32,27 @@ def items(path,label):
         lab=label if label!='vardiff' else 'vardiff:'+sec.split()[0] if sec else 'vardiff'
         if (key,lab) not in out: out.append((key,lab))
     return out
-def runs(dirs):
+DONE='check-step.done'
+def runs(dirs,need_done):
+    # need_done: every run must hold check-step.done, which check-step.sh writes only after
+    # every step succeeded (a review on 2026-12-04: a run stopped at cssdiff.py passed as
+    # "0 items"). --template skips this, as check-step.sh itself runs it before the mark.
     out=[]
     for o in dirs:
         if not os.path.isdir(o): print('not a directory: %s'%o,file=sys.stderr); sys.exit(2)
         out.append(o)
         for s in sorted(os.listdir(o)):
-            if os.path.isfile(os.path.join(o,s,'release-checks.txt')): out.append(os.path.join(o,s))
+            if any(os.path.isfile(os.path.join(o,s,f)) for f in ('release-checks.txt',DONE)): out.append(os.path.join(o,s))
     if not any(os.path.isfile(os.path.join(o,'release-checks.txt')) for o in out):
         print('no release-checks.txt in %s: not check-step.sh output'%' '.join(dirs),file=sys.stderr); sys.exit(2)
+    if need_done:
+        bad=[o for o in out if not os.path.isfile(os.path.join(o,DONE))]
+        if bad:
+            print('no %s in %s: check-step.sh did not finish there; run it again'%(DONE,', '.join(bad)),file=sys.stderr); sys.exit(2)
     return out
-def collect(dirs):
+def collect(dirs,need_done=True):
     r=[]
-    for o in runs(dirs):
+    for o in runs(dirs,need_done):
         for x in collect1(o):
             if x not in r: r.append(x)
     return r
@@ -71,7 +79,7 @@ def rows(md):
     return out
 if len(sys.argv)<3: sys.exit('usage: triage.py [--template] <out dir> [<more out dirs>...] [<memo.md>]')
 if sys.argv[1]=='--template':
-    it=collect(sys.argv[2:])
+    it=collect(sys.argv[2:],need_done=False)
     print(HEAD+'\n\n| 項目 | 出どころ | 扱い | メモ |\n| --- | --- | --- | --- |')
     for k,l in it: print('| `%s` | %s |  |  |'%(k,l))
     sys.exit(0)
