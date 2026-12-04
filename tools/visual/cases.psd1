@@ -5,9 +5,10 @@
 # Tabs: number of tabs (2 of them pinned). Menubar: show the menu bar.
 # Scenes: see Shoot-Case.ps1. 'Core' = toolbox, window, appmenu, urlbar, pagecontext, tabcontext, menubar, sidebar.
 # 'bmmenu' (the Bookmarks menu, for the menu icons, which no Core scene shows) is in the cases that set menu icons.
+# 'appmenusub' (app menu subviews) and 'bmfolders' (a bookmarks toolbar folder, its drop-down and the Bookmarks Toolbar submenu) go with it (2026-12-04).
 @{
   Cases = @(
-    @{ Name = 'default'; Scenes = @('Core', 'bmmenu', 'aboutpages')
+    @{ Name = 'default'; Scenes = @('Core', 'bmmenu', 'appmenusub', 'bmfolders', 'aboutpages')
        Why = 'The shipped userChrome.css as is. Most users start here and change only a few lines.' }
     @{ Name = 'dark'; Theme = 'firefox-compact-dark@mozilla.org'; Scenes = @('Core', 'aboutpages')
        Why = 'Same options with the built-in Dark theme: the color variables take a different branch.' }
@@ -23,7 +24,7 @@
        Why = 'Tabs under the navigation toolbar: a popular layout that depends on the toolbox order.' }
     @{ Name = 'tabs-multirow'; Enable = @('tabs_multiple_lines'); Tabs = 30; Scenes = @('Core')
        Why = 'Several rows of tabs: one of the most requested options, and it reaches into the tab strip internals.' }
-    @{ Name = 'menus'; Menubar = $true; Enable = @('popup_compact_menus', 'context_bfrsb_labels_with_icons', 'menubar_color'); Disable = @('context_bfrsb_labels_without_icons'); Scenes = @('Core', 'bmmenu')
+    @{ Name = 'menus'; Menubar = $true; Enable = @('popup_compact_menus', 'context_bfrsb_labels_with_icons', 'menubar_color'); Disable = @('context_bfrsb_labels_without_icons'); Scenes = @('Core', 'bmmenu', 'appmenusub', 'bmfolders')
        Why = 'Menu bar shown, compact menus and a different context menu style: menus are restyled by many files.' }
     @{ Name = 'buttons'; Disable = @('buttons_on_navbar_classic_appearance'); Enable = @('toolbar_mode_icons_and_text', 'custom_backforward_connected_to_location_bar', 'icons_custom_icons_fx3'); Scenes = @('Core')
        Why = 'Text under icons, joined back/forward button and a custom icon set: the toolbar button files.' }
@@ -32,11 +33,11 @@
     @{ Name = 'sidebar-bars'; Enable = @('sidebar_header_icons_colorized', 'sidebar_items_compact', 'findbar_on_top', 'addonbar_move_bookmarks_toolbar_to_bottom', 'bookmarks_toolbar_multiple_lines'); Scenes = @('Core')
        Why = 'Sidebar, find bar on top and the bookmarks toolbar moved to the bottom: the content-area layout files.' }
     # Options that change the look a lot, taken from Run's own setup (2026-12-04)
-    @{ Name = 'winclassic'; Disable = @('buttons_on_navbar_classic_appearance'); Enable = @('buttons_on_navbar_windows_classic_theme_appearance', 'icons_custom_icons_fx45'); Scenes = @('Core', 'bmmenu')
+    @{ Name = 'winclassic'; Disable = @('buttons_on_navbar_classic_appearance'); Enable = @('buttons_on_navbar_windows_classic_theme_appearance', 'icons_custom_icons_fx45'); Scenes = @('Core', 'bmmenu', 'appmenusub', 'bmfolders')
        Why = 'Windows Classic style toolbar buttons with the Firefox 4.5-era icon set: redraws every toolbar button.' }
     @{ Name = 'transparent'; Disable = @('config/color_variables'); Enable = @('config/color_variables_transparent', 'top_toolbar_colors_tabs_on_top', 'default_tabs_with_colors'); Scenes = @('Core')
        Why = 'Semi-transparent color preset with colored top toolbars and tabs: the color variables reach most of the UI.' }
-    @{ Name = 'run-setup'; DisableAll = $true; Menubar = $true; Scenes = @('Core', 'bmmenu')
+    @{ Name = 'run-setup'; DisableAll = $true; Menubar = $true; Scenes = @('Core', 'bmmenu', 'appmenusub', 'bmfolders')
        Disable = @('config/color_variables')
        Enable = @('config/color_variables_transparent', 'icons_custom_icons_fx45', 'buttons_on_navbar_windows_classic_theme_appearance',
          'whatnew_button_always_hidden', 'firefox_view_button_hidden', 'appbutton_hidden', 'classic_squared_tabs', 'default_tabs_with_colors',

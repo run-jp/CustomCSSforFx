@@ -179,6 +179,58 @@ return (async()=>{
         Shot $scene
         $null = Invoke-Js "w.document.getElementById('bookmarksMenu').openMenu(false); w.setToolbarVisibility(w.document.getElementById('toolbar-menubar'), $menubar, false); return 1"
       }
+      'appmenusub' {
+        # subviews of the app menu (the hamburger panel): bookmarks, history, more tools
+        foreach ($sv in @(@('appmenu-bookmarks', 'appMenu-bookmarks-button'), @('appmenu-history', 'appMenu-history-button'), @('appmenu-moretools', 'appMenu-more-button2'))) {
+          $null = Invoke-Js @"
+return (async()=>{
+  w.PanelUI.show(); for (let i=0;i<50 && w.PanelUI.panel.state!='open';i++) await sleep(100);
+  await sleep(300); w.document.getElementById('$($sv[1])').click(); await sleep(1200); return 1; })();
+"@
+          Shot $sv[0]
+          $null = Invoke-Js 'return (async()=>{ w.PanelUI.hide(); await sleep(500); return 1; })();'
+        }
+      }
+      'bmfolders' {
+        # a folder (with a subfolder, items and a separator) at the start of the bookmarks toolbar:
+        # its toolbar button, its drop-down, and the Bookmarks menu > Bookmarks Toolbar submenu. Removed afterwards.
+        $null = Invoke-Js @'
+return (async()=>{
+  const {PlacesUtils} = ChromeUtils.importESModule('resource://gre/modules/PlacesUtils.sys.mjs');
+  const BM = PlacesUtils.bookmarks;
+  const f = await BM.insert({parentGuid: BM.toolbarGuid, index: 0, type: BM.TYPE_FOLDER, title: 'Folder A'});
+  const s = await BM.insert({parentGuid: f.guid, type: BM.TYPE_FOLDER, title: 'Subfolder'});
+  await BM.insert({parentGuid: s.guid, url: 'https://example.org/visual-check/inner', title: 'Inner item'});
+  await BM.insert({parentGuid: f.guid, url: 'https://example.org/visual-check/b', title: 'Item B'});
+  await BM.insert({parentGuid: f.guid, type: BM.TYPE_SEPARATOR});
+  await BM.insert({parentGuid: f.guid, url: 'https://example.org/visual-check/c', title: 'Item C'});
+  w._bmfolder = f.guid;
+  await sleep(1500);
+  const b = w.document.querySelector('#PlacesToolbarItems > toolbarbutton[container]');
+  b.open = true; for (let i=0;i<50 && b.menupopup?.state!='open';i++) await sleep(100);
+  await sleep(500); return 1; })();
+'@
+        Shot 'bmfolder-toolbar'
+        $null = Invoke-Js @'
+return (async()=>{
+  w.document.querySelector('#PlacesToolbarItems > toolbarbutton[container]').open = false; await sleep(400);
+  w.setToolbarVisibility(w.document.getElementById('toolbar-menubar'), true, false); await sleep(400);
+  const m = w.document.getElementById('bookmarksMenu'); m.openMenu(true);
+  for (let i=0;i<50 && m.menupopup.state!='open';i++) await sleep(100);
+  await sleep(400);
+  const t = w.document.getElementById('bookmarksToolbarFolderMenu'); t.openMenu(true);
+  for (let i=0;i<50 && t.menupopup.state!='open';i++) await sleep(100);
+  await sleep(600); return 1; })();
+'@
+        Shot 'bmmenu-toolbarsub'
+        $null = Invoke-Js @"
+return (async()=>{
+  w.document.getElementById('bookmarksMenu').openMenu(false);
+  w.setToolbarVisibility(w.document.getElementById('toolbar-menubar'), $menubar, false);
+  const {PlacesUtils} = ChromeUtils.importESModule('resource://gre/modules/PlacesUtils.sys.mjs');
+  await PlacesUtils.bookmarks.remove(w._bmfolder); await sleep(800); return 1; })();
+"@
+      }
       'sidebar' {
         $null = Invoke-Js @'
 return (async()=>{

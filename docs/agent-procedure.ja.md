@@ -191,6 +191,8 @@ Firefox の版をまたぐ比べ方では、Firefox 自身の変化(文言、ア
 | `pagecontext` / `tabcontext` | ページとタブの右クリックメニュー |
 | `menubar` | メニューバーを出し、「表示」メニューを開いたところ |
 | `bmmenu` | メニューバーを出し、「ブックマーク」メニューを開いたところ(メニューのアイコン。`default`・`menus`・`winclassic`・`run-setup` だけ。Firefox 143 で、ほかの画面に写らないメニューのアイコンが消えていたので足した) |
+| `appmenu-bookmarks` / `appmenu-history` / `appmenu-moretools` | ≡ メニューの「ブックマーク」「履歴」「その他のツール」を開いたところ(`bmmenu` と同じ 4 ケース。`appmenusub` で指定。`run-setup` は ≡ ボタンを隠しているので開かない) |
+| `bmfolder-toolbar` / `bmmenu-toolbarsub` | ブックマークツールバーの先頭にフォルダー(中にフォルダー・項目・区切り)を作り、そのドロップダウンと、「ブックマーク」メニュー →「ブックマークツールバー」を開いたところ。撮った後にフォルダーは消す(同じ 4 ケース。`bmfolders` で指定。146 の段で、フォルダーのアイコンを確かめるために足した) |
 | `sidebar` | ブックマークのサイドバーと検索バーを開いたところ |
 | `about-preferences` / `about-addons` | 設定画面とアドオンマネージャー(`default`・`dark`・`alpenglow` だけ。`userContent.css` の確認) |
 
