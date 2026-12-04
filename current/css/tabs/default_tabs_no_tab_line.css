@@ -7,3 +7,8 @@
 .tab-context-line {
   display: none !important;
 }
+
+/* Fx 142+: the line under a tab group's label and its hidden-tab counter (also drawn for a collapsed group with the active tab) */
+:is(.tab-group-label-container, .tab-group-overflow-count-container)::after {
+  display: none !important;
+}
