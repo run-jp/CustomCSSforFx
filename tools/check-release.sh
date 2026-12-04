@@ -10,12 +10,13 @@
 # For prefs flipped on Nightly first, check-step.sh also runs check-pref.sh with the
 # pref on, for users who enable it early.
 [ $# -eq 4 ] || { echo "usage: $0 <old tree> <new tree> <CCSS current/> <out dir>" >&2; exit 2; }
-H=$(cd "$(dirname "$0")" && pwd); a=$1; b=$2; c=$3; o=$4; mkdir -p "$o"
+H=$(cd "$(dirname "$0")" && pwd); . "$H/checklib.sh"; a=$1; b=$2; c=$3; o=$4
+need_tree "$a" "$b"; need_ccss "$c"; mkdir -p "$o"
 python3 -I "$H/prefdiff.py" "$a" "$b" > "$o/prefdiff.txt"
 flipped=$(awk '/^## release/{s=1;next} /^##/{s=0} s&&/^  /{sub(/^  /,"");sub(/:.*/,"");print}' "$o/prefdiff.txt" | paste -sd, -)
 python3 -I "$H/jshiddencheck.py" "$a" "$b" "$c" ${flipped:+--prefs "$flipped"} > "$o/jshidden.txt"
 python3 -I "$H/pref_resolve.py" "$a" "$o/old-release" --release > "$o/resolve-old.txt"
 python3 -I "$H/pref_resolve.py" "$b" "$o/new-release" --release > "$o/resolve-new.txt"
-bash "$H/check.sh" "$o/old-release" "$o/new-release" "$c" "$o/release.json" > "$o/release-checks.txt" 2>&1
-python3 -I "$H/vardiff.py" "$o/old-release" "$o/new-release" "$c" > "$o/release-vardiff.txt" 2>&1
+run_into "$o/release-checks.txt" bash "$H/check.sh" "$o/old-release" "$o/new-release" "$c" "$o/release.json"
+run_into "$o/release-vardiff.txt" python3 -I "$H/vardiff.py" "$o/old-release" "$o/new-release" "$c"
 echo "wrote $o/{prefdiff,jshidden,release-checks,release-vardiff}.txt"

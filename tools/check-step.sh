@@ -13,7 +13,9 @@
 # Then read the outputs as described in procedure.ja.md. Update the ledger first if
 # step 2 shows a candidate that switches UI, and run this again.
 [ $# -eq 5 ] || { echo "usage: $0 <old tree> <new tree> <CCSS current/> <out dir> <ledger.tsv>" >&2; exit 2; }
-H=$(cd "$(dirname "$0")" && pwd); a=$1; b=$2; c=$3; o=$4; l=$5
+H=$(cd "$(dirname "$0")" && pwd); . "$H/checklib.sh"; a=$1; b=$2; c=$3; o=$4; l=$5
+need_tree "$a" "$b"; need_ccss "$c"
+[ -f "$l" ] || { echo "error: no ledger at $l" >&2; exit 2; }
 # Stop when master has CSS changes that work lacks (procedure 2.1; at 149, two master-only
 # fixes were missing from work because the merge at the end of 3.7 had been skipped).
 # --cherry-pick drops master commits whose patch is already in work, so a step's own
@@ -37,7 +39,10 @@ for p in $(awk '/^## ledger/{s=1;next} /^##/{s=0} s&&/=> (nightly-on|release-fli
 done
 ps=$(awk '/^## ledger/{s=1;next} /^##/{s=0} s&&/=>/&&!/=> (absent|old-gone)/{print $1}' "$o/prefledger.txt")
 [ -n "$ps" ] && python3 -I "$H/prefscope.py" "$b" "$c" $ps > "$o/prefscope.txt"
-python3 -I "$H/refcheck.py" "$c" > "$o/refcheck.txt" || true
+# refcheck.py exits 1 both when it lists missing files and when it crashes; only the
+# first (its last line is "(N missing)") is a result to triage
+rc=0; python3 -I "$H/refcheck.py" "$c" > "$o/refcheck.txt" || rc=$?
+[ $rc -eq 0 ] || tail -n 1 "$o/refcheck.txt" | grep -q ' missing)$' || { echo "error: refcheck.py failed (exit $rc)" >&2; exit 1; }
 python3 -I "$H/triage.py" --template "$o" > "$o/triage-template.md"
 echo "wrote $o: prefdiff jshidden release-checks release-vardiff prefledger prefscope refcheck triage-template, pref/<name>/"
 cat "$o/prefledger.txt"
