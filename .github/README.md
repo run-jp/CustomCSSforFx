@@ -22,6 +22,10 @@ The work is done with the help of AI. AI is used to track what changed in Firefo
 - **No timely updates.** Fixes for a new Firefox release may take time, and some releases may never be covered.
 - **No technical support.** The maintainer is not a CSS expert and cannot help with CSS questions or troubleshooting.
 
+## Download
+
+Get this fork from its **[Releases](https://github.com/run-jp/CustomCSSforFx/releases)**.
+
 ## About this fork
 
 - This is an **unofficial, personal fork** of [Aris-t2/CustomCSSforFx](https://github.com/Aris-t2/CustomCSSforFx). It is not affiliated with or endorsed by the original author.
