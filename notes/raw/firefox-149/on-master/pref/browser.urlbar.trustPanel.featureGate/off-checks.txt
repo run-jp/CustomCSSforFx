@@ -1,0 +1,29 @@
+## identifiers that vanished entirely (ccss_hits)
+  --in-content-sidebar-width 1 ['css/aboutaddons/addons_manager_alternative_appearance_compact_categories.css']
+## #id / .class gone as that kind (word may survive)
+## var() used by CCSS whose definition is gone
+--in-content-sidebar-width (also defined in CCSS) 1 ['css/aboutaddons/addons_manager_alternative_appearance_compact_categories.css']
+## variables CCSS overrides that Firefox stopped reading
+--in-content-sidebar-width 1 ['css/aboutaddons/addons_manager_alternative_appearance.css']
+## [attr="true"] selectors vs toggleAttribute
+focused value-uses 5->4 toggleAttribute 4->5  CCSS files 1
+## #id/.class newly hidden by Firefox's own CSS (display: none)
+#searchbar 13 ['css/generalui/increase_ui_font_size.css', 'css/generalui/searchbar_go_button_hidden.css', 'css/locationbar/compact_mode_reduce_fontsize.css', 'css/locationbar/icons_colorized.css']
+    hidden by browser/themes/shared/urlbar-searchbar.css: #searchbar
+.identity-box-button 3 ['css/locationbar/identitybox_colors.css', 'css/locationbar/identitybox_labels_hidden.css', 'css/locationbar/urlbar_icons_aero_appearance.css']
+    hidden by browser/components/sidebar/sidebar.css: #permissions-indicator .identity-box-button
+## layout declarations (position/overflow/display/contain/box-sizing) changed for #id/.class CCSS uses
+#notification-popup-box 1 ['css/buttons/custom_backforward_connected_to_location_bar.css']
+   + overflow: hidden
+#searchbar 13 ['css/generalui/increase_ui_font_size.css', 'css/generalui/searchbar_go_button_hidden.css', 'css/locationbar/compact_mode_reduce_fontsize.css']
+   + display: none
+.panel-header 2 ['css/buttons/unified_extensions_button_popup_icons_only.css', 'css/buttons/unified_extensions_button_popup_icons_only_horizontal.css']
+   + box-sizing: border-box
+.panel-subview-body 4 ['css/buttons/buttons_on_navbar_aero_appearance.css', 'css/generalui/overflow_menu_horizontal_remove_text.css', 'css/generalui/popup_compact_menus.css']
+   + display: flex
+.sidebar 1 ['css/aboutnewtab/dark_appearance.css']
+   + box-sizing: border-box
+.urlbar-input-container 12 ['css/buttons/icons_custom_icons_fx88.css', 'css/buttons/icons_custom_icons_fx88_colorized.css', 'css/locationbar/icons_colorized.css']
+   + overflow: visible
+.urlbarView 9 ['css/locationbar/ac_popup_firefox_background_logo.css', 'css/locationbar/ac_popup_megabar_compact_results.css', 'css/locationbar/ac_popup_megabar_result_highlighting_aero.css']
+   + overflow-y: auto

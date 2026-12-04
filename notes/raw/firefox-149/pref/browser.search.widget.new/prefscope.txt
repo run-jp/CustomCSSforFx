@@ -1,0 +1,24 @@
+# browser.search.widget.new
+## files mentioning it (9)
+   browser/app/profile/firefox.js
+   browser/base/content/browser-init.js
+   browser/components/search/SearchUIUtils.sys.mjs
+   browser/components/search/content/searchbar.js
+   browser/components/uitour/UITour.sys.mjs
+   browser/components/urlbar/UrlbarPrefs.sys.mjs
+   browser/components/urlbar/content/SmartbarInput.mjs
+   browser/components/urlbar/content/UrlbarInput.mjs
+   browser/themes/shared/urlbar-searchbar.css
+## CSS, pref on: 1 identifiers, 1 used by CCSS
+   #searchbar                                    css/generalui/increase_ui_font_size.css css/generalui/searchbar_go_button_hidden.css css/locationbar/compact_mode_reduce_fontsize.css css/locationbar/icons_colorized.css …+9
+## CSS, pref off: 1 identifiers, 1 used by CCSS
+   #searchbar-new                                css/generalui/increase_ui_font_size.css css/generalui/searchbar_go_button_hidden.css css/locationbar/compact_mode_reduce_fontsize.css css/locationbar/icons_colorized.css …+9
+## JS in those files: 11 identifiers, 5 used by CCSS
+   #searchbar                                    css/generalui/increase_ui_font_size.css css/generalui/searchbar_go_button_hidden.css css/locationbar/compact_mode_reduce_fontsize.css css/locationbar/icons_colorized.css …+9
+   #searchbar-new                                css/generalui/increase_ui_font_size.css css/generalui/searchbar_go_button_hidden.css css/locationbar/compact_mode_reduce_fontsize.css css/locationbar/icons_colorized.css …+9
+   #star-button-box                              css/locationbar/icons_colorized.css css/locationbar/starbutton_alternative_icon.css css/locationbar/starbutton_alternative_icon_v2.css
+   .searchbar-search-button                      css/generalui/searchbar_glassplus_indicator_hidden.css
+   .searchbar-textbox                            css/generalui/increase_ui_font_size.css css/generalui/searchbar_go_button_hidden.css css/locationbar/compact_mode_reduce_fontsize.css css/locationbar/urlbar_background_color_dark.css …+1
+## identifiers only on the pref-on side or in its JS that CCSS does not use (6):
+   #documentDirection-separator #documentDirection-swap #helpSafeMode #textfieldDirection-separator #textfieldDirection-swap .searchmode-switcher
+

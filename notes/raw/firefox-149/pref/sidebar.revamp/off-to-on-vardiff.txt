@@ -1,0 +1,63 @@
+--arrowpanel-border-radius  [1 CCSS files]
+   - 8px
+   + var(--border-radius-medium)
+--border-color  [1 CCSS files]
+   - 
+   + var(--chip-border-color)
+--button-background-color-ghost-hover  [1 CCSS files]
+   - 
+   + light-dark(color-mix(in srgb, var(--color-violet-50) 15%, transparent), color-mix(in srgb, white 10%, transparent))
+--button-border-radius  [1 CCSS files]
+   - 
+   + var(--border-radius-large)
+--button-icon-fill  [1 CCSS files]
+   - 
+   + light-dark(var(--color-gray-60), white) | light-dark(var(--color-gray-70), var(--color-white)) | light-dark(var(--color-gray-70), white) | var(--color-gray-05) | var(--icon-color) | white
+--chrome-content-separator-color  [1 CCSS files]
+   - ThreeDShadow | light-dark(rgb(204, 204, 204), hsl(240, 5%, 5%))
+   + 
+--in-content-sidebar-width  [2 CCSS files]
+   - 118px | 280px
+   + 
+--menuitem-icon  [87 CCSS files]
+   - 
+   + url("chrome://global/skin/icons/more.svg")
+--panel-padding  [1 CCSS files]
+   - 
+   + var(--space-small)
+--tab-min-height  [12 CCSS files]
+   - 32px
+   + 
+--text-color  [1 CCSS files]
+   - 
+   + var(--chip-label-color) | var(--chip-text-color-empty)
+--toolbar-bgcolor  [16 CCSS files]
+   - color-mix(in srgb, -moz-dialog 85%, white) | rgba(255, 255, 255, 0.4) | white
+   + color-mix(in srgb, -moz-dialog 85%, var(--color-white)) | var(--color-white) | var(--color-white-alpha-40)
+--toolbar-color  [3 CCSS files]
+   - light-dark(rgb(21, 20, 26), rgb(251, 251, 254))
+   + light-dark(var(--color-gray-100), var(--color-gray-05))
+--toolbar-field-background-color  [3 CCSS files]
+   - light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3))
+   + light-dark(rgba(0, 0, 0, 0.05), var(--color-black-alpha-30))
+--toolbar-field-border-color  [2 CCSS files]
+   - transparent
+   + var(--border-color-transparent)
+--toolbar-field-color  [2 CCSS files]
+   - light-dark(rgb(21, 20, 26), rgb(251, 251, 254))
+   + light-dark(var(--color-gray-100), var(--color-gray-05))
+--toolbar-field-focus-background-color  [2 CCSS files]
+   - light-dark(white, rgb(66, 65, 77))
+   + light-dark(var(--color-white), rgb(66, 65, 77))
+--toolbar-field-focus-color  [2 CCSS files]
+   - light-dark(black, rgb(251, 251, 254))
+   + light-dark(var(--color-black), var(--color-gray-05))
+--toolbarbutton-hover-background  [1 CCSS files]
+   - 
+   + transparent
+--toolbarbutton-inner-padding  [3 CCSS files]
+   - 6px | 7px | 9px
+   + 0 | var(--toolbarbutton-inner-padding-compact) | var(--toolbarbutton-inner-padding-narrow) | var(--toolbarbutton-inner-padding-touch) | var(--toolbarbutton-inner-padding-touch-narrow)
+--toolbarbutton-outer-padding  [1 CCSS files]
+   - 
+   + var(--space-small) | var(--toolbarbutton-outer-padding-narrow)

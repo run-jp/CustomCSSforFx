@@ -1,0 +1,33 @@
+wrote redo/raw/fx149: prefdiff jshidden release-checks release-vardiff prefledger prefscope, pref/<name>/
+## ledger prefs (release old->new, Nightly old->new, CSS on/off blocks, UI files)
+  sidebar.revamp                                rel False->False  ngt True->True  css 8/8  files 21->20  => nightly-on
+      new sidebar (#sidebar-main launcher, sidebar-panel-header; JS hides #sidebar-header). added fx141
+  sidebar.revamp.round-content-area             rel False->True  ngt True->True  css 2/0  files 1->1  => release-flip
+      rounded content area next to the revamped sidebar. added fx141
+  browser.profiles.enabled                      rel False->False  ngt True->True  css 0/0  files 2->2  => nightly-on
+      profile manager UI (app menu, about:profiles). added fx141
+  browser.privatebrowsing.felt-privacy-v1       rel False->False  ngt False->False  css 5/0  files 4->4  => off
+      new private browsing UI. added fx141
+  security.certerrors.felt-privacy-v1           rel False->True  ngt True->True  css 1/0  files 2->2  => release-flip
+      new certificate error pages. added fx141
+  browser.theme.native-theme                    rel None->None  ngt None->None  css 0/0  files 0->0  => absent
+      native (system) theme styling. added fx141
+  browser.urlbar.trustPanel.featureGate         rel False->True  ngt True->True  css 3/0  files 3->3  => release-flip
+      trust panel: #trust-icon-container replaces #identity-icon-box / #tracking-protection-icon-container. added fx142
+  browser.search.widget.new                     rel False->True  ngt True->True  css 1/1  files 8->8  => release-flip
+      new search bar: <moz-urlbar id="searchbar-new"> replaces #searchbar (hidden). added fx143
+  browser.tabs.splitView.enabled                rel False->True  ngt True->True  css 0/0  files 1->1  => release-flip
+      split view (two tabs side by side, tab-split-view-wrapper). added fx148
+## candidates (not in the ledger)
+  browser.ipProtection.bandwidth.enabled        rel None->True  ngt None->True  css 0/0  UI files 2
+  browser.ipProtection.features.siteExceptions  rel False->True  ngt False->True  css 0/0  UI files 3
+  browser.ipProtection.siteExceptionsHintsEnabled rel None->True  ngt None->True  css 0/0  UI files 1
+  browser.newtabpage.activity-stream.improvesearch.handoffToAwesomebar rel None->True  ngt None->True  css 0/0  UI files 1
+  browser.smartwindow.memories                  rel None->True  ngt None->True  css 0/0  UI files 5
+  browser.tabs.remoteSVGIconDecoding            rel False->True  ngt False->True  css 0/0  UI files 1
+  browser.toolbars.share-button.enabled         rel None->True  ngt None->True  css 0/0  UI files 1
+  extensions.webextensions.pageActionIconDarkModeFilter.enabled rel None->True  ngt None->False  css 1/0  UI files 1
+
+real	8m52.803s
+user	7m25.381s
+sys	1m3.675s

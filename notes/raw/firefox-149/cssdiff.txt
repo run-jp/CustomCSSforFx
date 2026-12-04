@@ -1,0 +1,2771 @@
+=== browser/components/aboutlogins/content/components/confirmation-dialog.css  -2 +2
+  .warning-icon
+      - height: 40px
+      + height: var(--size-image-xsmall)
+      - width: 40px
+      + width: var(--size-image-xsmall)
+=== browser/components/aboutlogins/content/components/login-alert.css  -4 +4
+  :host([variant=error])
+      - background-color: #a4000f
+      + background-color: var(--background-color-critical)
+      + color: var(--text-color)
+      - color: white
+  :host([variant=warning])
+      - background: #d7b600
+      + background: var(--background-color-warning)
+      - color: black
+      + color: var(--text-color)
+=== browser/components/aboutlogins/content/components/login-item.css  -2 +2
+  .error-message
+      + background-color: var(--background-color-critical)
+      - background-color: var(--red-60)
+      - color: #fff
+      + color: var(--text-color)
+=== browser/components/aboutwelcome/content/aboutwelcome.css  -18 +74
+  #feature-callout .screen[pos=callout] .section-main .dismiss-button[button-size=x-small]
+      + background-size: 10px
+      + height: 20px
+      + min-height: 20px
+      + min-width: 20px
+      + width: 20px
+  #feature-callout .screen[pos=callout] .textarea-container .textarea-char-counter
+      + font-size: 0.813em
+  .dummy
+      - background: var(--mr-welcome-background-color) var(--mr-welcome-background-gradient) var(--mr-secondary-position) var(--mr-screen-background-color)
+      + background: var(--mr-welcome-background-color) var(--mr-welcome-background-gradient) var(--mr-secondary-position) var(--mr-screen-background-color) var(--mr-smart-window-background-gradient)
+  .onboardingContainer
+      + --fancy-heading-selection-background-color: var(--color-gray-70)
+      - --grey-subtitle-1: light-dark(#696977, #fff)
+      + --grey-subtitle-1: light-dark(var(--color-gray-70), white)
+      - --mr-screen-background-color: light-dark(#f8f6f4, #62697a)
+      + --mr-screen-background-color: light-dark(var(--color-gray-05), var(--color-gray-70))
+      + --mr-smart-window-background-gradient: radial-gradient(190% 105% at 50% 90%, light-dark(#fdf3f2, #4e243f) 0%, light-dark(#ece4fb, #311764) 100%)
+      - --mr-welcome-background-color: light-dark(#f8f6f4, #333336)
+      + --mr-welcome-background-color: light-dark(var(--color-gray-05), var(--color-gray-80))
+      + --screen-1-yellow-circle-background-color: var(--color-purple-60)
+      + --screen-2-yellow-circle-background-color: var(--color-pink-50)
+      + --select-item-flair-background-color: var(--color-violet-50)
+      - --single-select-border-color: #8f8f9d
+      + --single-select-border-color: var(--color-gray-60)
+      - --single-select-hover-color: light-dark(#dededf, #52525e)
+      + --single-select-hover-color: light-dark(var(--color-gray-20), var(--color-gray-70))
+      + --tile-info-hover-background-color: oklch(from var(--color-violet-10) l c h / 30%)
+  .onboardingContainer #content-tiles-container .content-tile button.tile-header .header-text-container .header-title
+      + font-weight: normal
+      - font-weight: var(--heading-font-weight)
+  .onboardingContainer #content-tiles-container .content-tile.has-header:has( + .content-tile.has-header) button.tile-header[role=link]
+      + border-bottom: none
+  .onboardingContainer #content-tiles-container button.tile-header .external-link-icon
+      + -moz-context-properties: fill
+      + background: url("chrome://global/skin/icons/open-in-new.svg") center center/100% no-repeat
+      + fill: currentColor
+      + height: 1.3em
+      + width: 1.2em
+  .onboardingContainer .screen-1 .yellow-circle
+      - background: #952bb9
+      + background: var(--screen-1-yellow-circle-background-color)
+  .onboardingContainer .screen-2 .yellow-circle
+      - background: #e7258c
+      + background: var(--screen-2-yellow-circle-background-color)
+  .onboardingContainer .screen[pos=split][fullscreen] .section-secondary .message-text.simple
+      + margin-block: auto
+      + margin-inline: 17% auto
+      + max-width: 450px
+      + text-align: start
+      + width: 100%
+  .onboardingContainer .screen[pos=split][fullscreen] .section-secondary .message-text.simple h1
+      + font-size: 84px
+      + font-weight: var(--heading-font-weight)
+      + margin: 0
+      + max-width: 100%
+      + width: 100%
+  .onboardingContainer .textarea-container
+      + display: flex
+      + flex-flow: column nowrap
+  .onboardingContainer .textarea-container .textarea-char-counter
+      + color: var(--text-color-deemphasized)
+      + font-size: 13px
+      + margin-block: -10px 4px
+      + text-align: end
+  .onboardingContainer .textarea-container .textarea-char-counter.invalid
+      + color: var(--text-color-error)
+  .onboardingContainer .textarea-container .textarea-input
+      + resize: none
+  .onboardingContainer .textarea-container .textarea-input.invalid
+      + border-color: var(--outline-color-error)
+      + outline-color: var(--outline-color-error)
+  .onboardingContainer .tiles-container.info:focus
+      - background-color: rgba(217, 217, 227, 0.3)
+      + background-color: var(--tile-info-hover-background-color)
+  .onboardingContainer .tiles-container.info:hover
+      - background-color: rgba(217, 217, 227, 0.3)
+      + background-color: var(--tile-info-hover-background-color)
+  .onboardingContainer .tiles-single-select-section.single-select .select-item .flair
+      - background-color: #9059ff
+      + background-color: var(--select-item-flair-background-color)
+      - color: #fff
+      + color: white
+  .onboardingContainer .tiles-single-select-section.theme .select-item .flair
+      - background-color: #9059ff
+      + background-color: var(--select-item-flair-background-color)
+      - color: #fff
+      + color: white
+  .onboardingContainer .welcome-text .cta-paragraph .cta-paragraph-icon
+      + display: inline-block
+  .onboardingContainer .welcome-text .cta-paragraph .cta-paragraph-icon-wrapper
+      + display: inline
+      + padding-block-start: 2px
+  .onboardingContainer .welcome-text .cta-paragraph.info-tile
+      + background-color: var(--background-color-information)
+      + border-radius: var(--border-radius-small)
+      + border: 1px solid var(--border-color-card)
+      + display: flex
+      + padding: 10px 12px
+  .onboardingContainer button.content-tiles-header .external-link-icon
+      + -moz-context-properties: fill
+      + background: url("chrome://global/skin/icons/open-in-new.svg") center center/100% no-repeat
+      + fill: currentColor
+      + height: 1.3em
+      + width: 1.2em
+  :root[ai-window] #feature-callout
+      + --smart-window-callout-drop-shadow: none
+  :root[ai-window] #feature-callout .screen[pos=callout] .main-content
+      + border-radius: var(--border-radius-medium)
+      + filter: var(--smart-window-callout-drop-shadow)
+  :root[ai-window] #feature-callout .shadow-arrow
+      + filter: var(--smart-window-callout-drop-shadow)
+  :root[ai-window][lwt-popup=light] #feature-callout
+      + --smart-window-callout-drop-shadow: drop-shadow(0px 2px 4px rgba(120, 68, 240, 15%)) drop-shadow(0px 1px 1px rgba(40, 25, 83, 8%))
+  [@media (prefers-color-scheme: dark)] .onboardingContainer .welcome-text.fancy h1::selection
+      - background-color: #696977
+      + background-color: var(--fancy-heading-selection-background-color)
+      - color: #fff
+      + color: white
+  [@media (prefers-contrast)] .onboardingContainer .screen[pos=split] .section-main .main-content .steps.progress-bar .indicator
+      + background-color: var(--button-background-color-primary)
+      - background-color: var(--color-accent-primary)
+=== browser/components/aiwindow/ui/components/ai-chat-content/ai-chat-content.css  -4 +25
+  .chat-bubble
+      - border: 1px dashed #ccc
+      + padding-block: var(--space-large)
+      - padding: var(--space-large)
+      - width: 400px
+  .chat-bubble-assistant
+      + width: 100%
+  .chat-bubble-user
+      - align-items: flex-end
+      + align-self: flex-end
+      + background: light-dark(white, var(--color-violet-110))
+      + border-radius: var(--space-medium)
+      + box-shadow: var(--smartwindow-shadow)
+      + max-width: 100%
+      + padding-inline: var(--space-large)
+      + width: fit-content
+  .chat-content-wrapper
+      + align-items: flex-start
+      + box-sizing: border-box
+      + flex: 1
+      + margin-inline: auto
+      + min-height: 0
+      + overflow-y: auto
+      + padding-block: var(--space-large)
+      + padding-inline: max(var(--space-medium), calc((100% - var(--smartwindow-content-max-width)) / 2))
+      + scroll-behavior: smooth
+      + width: 100%
+  .chat-content-wrapper::before
+      + content: ""
+      + flex: 1
+      + min-height: 0
+  :host
+      + display: flex
+      + flex-direction: column
+      + height: 100%
+=== browser/components/aiwindow/ui/components/ai-chat-content/chat-assistant-error/chat-assistant-error.css (new file)  -0 +16
+=== browser/components/aiwindow/ui/components/ai-chat-content/chat-assistant-footer/applied-memories-button.css  -4 +7
+  .memories-list-label
+      + color: var(--text-color)
+  .popover
+      + background: var(--aiwindow-popover-bg)
+      - background: var(--color-white, white)
+  :host
+      + --aiwindow-border-subtle: light-dark(var(--color-gray-20), var(--color-gray-60))
+      - --aiwindow-border-subtle: var(--color-gray-20)
+      + --aiwindow-memory-item-bg: light-dark(var(--color-gray-05), var(--color-gray-80))
+      - --aiwindow-memory-item-bg: var(--color-gray-05)
+      + --aiwindow-popover-bg: light-dark(var(--color-white), var(--color-gray-90))
+      + --aiwindow-text-accent: light-dark(var(--color-violet-90), var(--color-white))
+      - --aiwindow-text-accent: var(--color-violet-90)
+  moz-button.memories-trigger
+      + --button-icon-fill: light-dark(var(--color-gray-70), var(--color-white))
+=== browser/components/aiwindow/ui/components/ai-chat-content/chat-assistant-footer/assistant-message-footer.css  -1 +1
+  moz-button.footer-icon-button
+      + --button-icon-fill: light-dark(var(--color-gray-70), var(--color-white))
+      - --button-icon-fill: var(--color-gray-70)
+=== browser/components/aiwindow/ui/components/ai-chat-content/chat-assistant-loader/chat-assistant-loader.css (new file)  -0 +17
+=== browser/components/aiwindow/ui/components/ai-chat-message/ai-chat-message.css  -2 +0
+  .message-user
+      - border-radius: var(--border-radius-small)
+      - border: var(--border-width) solid white
+=== browser/components/aiwindow/ui/components/ai-website-chip/ai-website-chip.css (new file)  -0 +91
+=== browser/components/aiwindow/ui/components/ai-window/ai-window.css  -8 +61
+  #ai-window-smartbar
+      + position: absolute
+      + z-index: 1
+  #aichat-browser
+      - display: flex
+      - flex: 1
+      + height: 100%
+      - min-height: 400px
+      + width: 100%
+  #browser-container
+      + display: contents
+      - display: flex
+      - flex: 1
+      + grid-area: browser
+      - min-height: 400px
+      + width: 100%
+  #browser-container.chat-active #ai-window-smartbar
+      + grid-area: 2 / 1
+  #smartbar-toggle-button
+      + --smartbar-button-background-color: color-mix(in srgb, var(--color-purple-40) 20%, transparent)
+      + --smartbar-button-border-color: color-mix(in srgb, var(--color-purple-70) 15%, transparent)
+      + --smartbar-button-text-color: var(--color-gray-100)
+  #smartbar-toggle-button::part(button)
+      + background: var(--smartbar-button-background-color)
+      + border-radius: var(--border-radius-circle)
+      + border: var(--border-width) solid var(--smartbar-button-border-color)
+      + box-shadow: var(--box-shadow-level-2)
+      + display: flex
+      + padding: calc(var(--space-medium) + var(--space-xxsmall)) var(--space-large)
+  #smartbar-toggle-button::part(moz-button-label)
+      + color: var(--smartbar-button-text-color)
+      + font-size: var(--button-font-size)
+      + font-weight: var(--font-weight)
+  #smartbar-toggle-button:not([hidden])
+      + --icon-size: var(--icon-size-medium)
+      + align-self: center
+      + display: flex
+      + justify-self: center
+  #smartbar-wrapper
+      + grid-area: smartbar
+      + height: var(--smartbar-height, auto)
+      + margin-block-end: var(--space-medium)
+      + max-width: var(--smartwindow-content-max-width)
+      + position: relative
+      + width: calc(100% - var(--space-large))
+  .sidebar-header
+      + box-sizing: border-box
+      + display: flex
+      + grid-area: sidebar-header
+      + justify-content: flex-end
+      + padding: var(--space-small)
+      + width: 100%
+  :host
+      + align-items: center
+      + align-self: center
+      - display: flex
+      + display: grid
+      - flex-direction: column
+      + grid-template-columns: 1fr
+      + height: 100vh
+      + justify-items: center
+      + width: 100%
+  :host(.chat-active)
+      + grid-template-areas: "browser" "smartbar"
+      + grid-template-rows: 1fr auto
+  :host([mode=fullpage])
+      + align-content: stretch
+      + grid-template-areas: "browser" "." "smartbar" "prompts" "." "footer"
+      + grid-template-rows: 0 1fr auto auto 1fr auto
+  :host([mode=fullpage]) #ai-window-smartbar
+      + top: 0
+  :host([mode=sidebar])
+      + grid-template-areas: "sidebar-header" "browser" "prompts" "smartbar"
+      + grid-template-rows: auto 1fr auto auto
+  :host([mode=sidebar]) #ai-window-smartbar
+      + bottom: 0
+  :host([mode=sidebar].chat-active)
+      + grid-template-areas: "sidebar-header" "browser" "smartbar"
+      + grid-template-rows: auto 1fr auto
+  moz-button.new-chat-icon-button
+      + --button-border-radius: var(--border-radius-large)
+  smartwindow-footer
+      + display: flex
+      + grid-area: footer
+      + justify-content: center
+      + width: 100%
+  smartwindow-prompts
+      + grid-area: prompts
+      + width: 100%
+=== browser/components/aiwindow/ui/components/context-icon-button/context-icon-button.css (new file)  -0 +2
+=== browser/components/aiwindow/ui/components/input-cta/input-cta.css  -3 +42
+  :host
+      + --button-background-dark: linear-gradient(65deg, #4e2e9d -5%, #c1a9ff 135%)
+      + --button-background: linear-gradient(235deg, #d6b4fd -57%, #8341ca 219%)
+      + --button-border-color: color-mix(in srgb, white 20%, transparent)
+      + --button-border-width: var(--border-width)
+      + --button-box-shadow: inset 0 0 0 var(--button-border-width) var(--button-border-color)
+      + --button-separator-color: color-mix(in srgb, white 60%, transparent)
+      + --panel-icon-fill-color: light-dark(var(--color-violet-70), white)
+      + --panel-icon-stroke-color: light-dark(var(--color-pink-0), var(--button-separator-color))
+  :host(:dir(rtl)) moz-button.input-cta::part(button)
+      + padding-inline-end: var(--space-xsmall)
+  :host([action=]) moz-button.input-cta::part(button)
+      + min-width: var(--size-item-xlarge)
+  :host([action=search]) moz-button.input-cta::part(button)
+      + background-image: var(--search-icon)
+      + background-position: left var(--space-small) center
+      + background-repeat: no-repeat
+      + background-size: var(--size-item-small)
+      + padding-inline-start: calc(var(--space-small) + var(--size-item-small) + var(--space-xsmall))
+  :host([action=search]:dir(rtl)) moz-button.input-cta::part(button)
+      + background-position-x: right var(--space-small)
+  moz-button.input-cta
+      + --button-background-color-active: color-mix(in srgb, black 25%, transparent)
+      + --button-background-color-disabled: light-dark(var(--color-gray-20), var(--color-gray-60))
+      - --button-background-color-disabled: var(--color-gray-20)
+      + --button-background-color-hover: color-mix(in srgb, black 15%, transparent)
+      + --button-background-color-selected: color-mix(in srgb, black 25%, transparent)
+      + --button-background-color: transparent
+      + --button-icon-fill: light-dark(var(--color-gray-60), white)
+      + --button-padding: 0 var(--space-small) 0 var(--space-large)
+  moz-button[type=default].input-cta::part(button)
+      - padding-inline: var(--space-xxlarge)
+  moz-button[type=split].input-cta
+      + --button-icon-fill: white
+      + background: light-dark(var(--button-background), var(--button-background-dark))
+      - background: linear-gradient(260deg, rgba(255, 183, 148, 0.8) -45%, rgba(181, 62, 175, 0.8) 65%, rgba(131, 62, 181, 0.8) 150%)
+      + box-shadow: var(--button-box-shadow)
+      + gap: 0
+  moz-button[type=split].input-cta::part(chevron-button)::before
+      + background: var(--button-separator-color)
+      + border-radius: var(--border-radius-circle)
+      + content: ""
+      + display: block
+      + height: var(--size-item-small)
+      + inset-inline-start: 0
+      + margin-inline-start: calc(-1 * var(--button-border-width))
+      + position: absolute
+      + width: var(--button-border-width)
+  panel-item::part(button)
+      + -moz-context-properties: fill, stroke
+      + fill: var(--panel-icon-fill-color)
+      + stroke: var(--panel-icon-stroke-color)
+  panel-item[icon=chat]::part(button)
+      + background-image: url("chrome://browser/content/aiwindow/assets/ask-icon.svg")
+  panel-item[icon=navigate]::part(button)
+      + background-image: url("chrome://browser/skin/forward.svg")
+  panel-item[icon=search]::part(button)
+      + background-image: var(--search-icon)
+=== browser/components/aiwindow/ui/components/memories-icon-button/memories-icon-button.css (new file)  -0 +2
+=== browser/components/aiwindow/ui/components/smartwindow-footer/smartwindow-footer.css (new file)  -0 +7
+=== browser/components/aiwindow/ui/components/smartwindow-panel-list/smartwindow-panel-list.css (new file)  -0 +35
+=== browser/components/aiwindow/ui/components/smartwindow-prompts/smartwindow-prompts.css (new file)  -0 +36
+=== browser/components/aiwindow/ui/components/website-chip-container/website-chip-container.css (new file)  -0 +14
+=== browser/components/aiwindow/ui/content/ai-window-content.css  -2 +13
+  #ai-window-wrapper
+      + display: flex
+      + flex-direction: column
+      + height: 100%
+  :root
+      + --aiwindow-gradient-button-dark: linear-gradient(64deg, #4e2e9d -5.71%, #c1a9ff 122.83%)
+      + --aiwindow-gradient-button: linear-gradient(97deg, #8341ca -31.39%, #656fff 90.52%)
+      + --aiwindow-input-gradient-dark: linear-gradient(90deg, #945af2, #f37e49)
+      + --aiwindow-input-gradient: linear-gradient(117deg, #321bfd -17.87%, #cf30e2 52.93%, #f90 89.02%, #f5c451 109.44%)
+      - --gradient-button: linear-gradient(97deg, #8341ca -31.39%, #656fff 90.52%)
+      - --gradient-selected-border: linear-gradient(117deg, #321bfd -17.87%, #cf30e2 52.93%, #f90 89.02%, #f5c451 109.44%)
+      + --smartwindow-brand-accent: light-dark(var(--color-violet-90), var(--color-violet-40))
+      + --smartwindow-shadow: var(--box-shadow-level-2)
+  body
+      + height: 100%
+      + margin: 0
+  html
+      + height: 100%
+      + margin: 0
+=== browser/components/aiwindow/ui/content/ai-window-overrides.css (new file)  -0 +10
+=== browser/components/aiwindow/ui/content/ai-window-shared.css (new file)  -0 +1
+=== browser/components/aiwindow/ui/content/firstrun.css  -12 +20
+  #multi-stage-message-root
+      - --bg-white: light-dark(#fff, #fff)
+      + --brand-text-color: light-dark(#210340, #e4dcf7)
+      + --button-gradient: light-dark(var(--aiwindow-gradient-button), var(--aiwindow-gradient-button-dark))
+      + --button-text-color: light-dark(var(--button-text-color-primary), #fbfbfe)
+      + --card-bg-translucent: light-dark(color-mix(in srgb, #fff 60%, var(--bg-transparent)), color-mix(in srgb, #191622 40%, var(--bg-transparent)))
+      + --card-bg: light-dark(#fff, #191622)
+      + --card-border-color: light-dark(#f1e7f8, #736a8a)
+      + --card-border-gradient: light-dark(var(--aiwindow-input-gradient), var(--aiwindow-input-gradient-dark))
+      + --card-selected-shadow: light-dark(0 3px 16px 0 color-mix(in srgb, rgb(59 34 121) 12%, var(--bg-transparent)), 0 27px 124px 0 rgba(117, 67, 227, 0.18))
+      - --shadow-color: rgb(59 34 121)
+      - --tile-border-color: #f1e7f8
+  #multi-stage-message-root #mainContentHeader
+      + background: light-dark(linear-gradient(91deg, #7630c0 22.04%, #5c66ee 78.7%), linear-gradient(65deg, #9165ff 18.85%, #d8c9ff 78.79%))
+      - background: linear-gradient(91deg, #7630c0 22.04%, #5c66ee 78.7%)
+  #multi-stage-message-root .screen.AI_WINDOW_CHOOSE_MODEL button.primary
+      + background: var(--button-gradient)
+      - background: var(--gradient-button)
+      + border: none
+      - border: var(--border-width) solid var(--border-color-transparent)
+      + color: var(--button-text-color)
+      - color: var(--button-text-color-primary)
+  #multi-stage-message-root .screen.AI_WINDOW_CHOOSE_MODEL h2
+      + color: var(--brand-text-color)
+  #multi-stage-message-root .screen.AI_WINDOW_CHOOSE_MODEL p
+      + color: var(--brand-text-color)
+  #multi-stage-message-root .tiles-single-select-section.single-select .select-item
+      - background: color-mix(in srgb, var(--bg-white) 60%, var(--bg-transparent))
+      + background: var(--card-bg-translucent)
+      + border: var(--border-width) solid var(--card-border-color)
+      - border: var(--border-width) solid var(--tile-border-color)
+      + color: var(--brand-text-color)
+  #multi-stage-message-root .tiles-single-select-section.single-select .select-item:has(.selected)
+      - background: linear-gradient(#fff, #fff) padding-box, var(--gradient-selected-border) border-box
+      + background: linear-gradient(var(--card-bg), var(--card-bg)) padding-box, var(--card-border-gradient) border-box
+      - box-shadow: 0 3px 16px 0 color-mix(in srgb, var(--shadow-color) 12%, var(--bg-transparent)), 0 1px 2px 0 color-mix(in srgb, var(--shadow-color) 20%, var(--bg-transparent))
+      + box-shadow: var(--card-selected-shadow)
+  #multi-stage-message-root .tiles-single-select-section.single-select .select-item:hover:not(:has(.selected))
+      - background: var(--bg-white)
+      + background: var(--card-bg)
+=== browser/components/asrouter/content/components/ASRouterAdmin/ASRouterAdmin.css  -2 +2
+  .asrouter-admin .sourceLabel:not(:empty).isDisabled
+      - background: rgba(215, 0, 34, 0.3)
+      + background: var(--background-color-critical)
+      - color: var(--dialog-warning-text-color)
+      + color: var(--text-color)
+=== browser/components/contextualidentity/content/usercontext.css  -2 +1
+  .menuitem-iconic[data-usercontextid]
+      + --menuitem-icon-fill: var(--identity-icon-color)
+      - -moz-context-properties: fill
+      - fill: var(--identity-icon-color)
+=== browser/components/firefoxview/chats-tab-list.css (new file)  -0 +3
+=== browser/components/firefoxview/fxview-tab-row.css  -2 +2
+  .fxview-tab-row-main[disabled=true]
+      - color: var(--text-color-disabled)
+      - pointer-events: none
+  .fxview-tab-row-main[disabled]
+      + color: var(--text-color-disabled)
+      + pointer-events: none
+=== browser/components/genai/chat.css  -0 +2
+  #header select
+      + --select-default-width: 300px
+      + max-width: var(--select-default-width)
+=== browser/components/genai/content/smart-assist.css (removed file)  -35 +0
+=== browser/components/ipprotection/content/bandwidth-usage.css (new file)  -0 +32
+=== browser/components/ipprotection/content/ipprotection-content.css  -10 +41
+  #ipprotection-content-wrapper
+      + --panel-subview-body-padding-inline: 0
+      - padding-block: var(--panel-subview-body-padding-block)
+      - padding-inline: var(--panel-subview-body-padding-inline)
+  #signed-out-vpn-content
+      - display: flex
+      - flex-direction: column
+      - padding: var(--space-medium) var(--space-large) var(--space-small)
+  #signed-out-vpn-title
+      - margin-bottom: 0
+  #site-exclusion-control
+      + display: flex
+      + justify-content: space-between
+      + padding-block: var(--space-medium)
+      + padding-inline: var(--space-medium)
+  #site-exclusion-control:has( + .vpn-bottom-content)
+      + border-bottom: var(--border-width) solid var(--border-color-card)
+  #site-exclusion-icon
+      + -moz-context-properties: fill
+      + fill: var(--icon-color)
+  #site-exclusion-label-container
+      + display: flex
+      + flex-grow: 1
+      + gap: var(--space-small)
+  #unauthenticated-vpn-content
+      + display: flex
+      + flex-direction: column
+      + padding-block-end: var(--space-small)
+      + padding-block-start: 0
+      + padding-inline-end: var(--space-large)
+      + padding-inline-start: var(--space-large)
+  #unauthenticated-vpn-message
+      + margin: 0
+  .vpn-bottom-content
+      + margin-block-start: var(--space-small)
+      - padding: var(--space-small) var(--space-large)
+  .vpn-bottom-content moz-button
+      + --button-alignment: start
+      + --button-border-radius: var(--border-radius-small)
+      + --button-font-weight: var(--font-weight)
+      + --button-icon-fill: var(--icon-color)
+      + --button-padding: var(--space-small) var(--space-medium)
+      + width: 100%
+  .vpn-button
+      - align-self: end
+      + display: block
+      + font-size: 1.2em
+      + padding-top: var(--space-medium)
+  .vpn-description
+      + color: var(--text-color-deemphasized)
+      + font-size: 1.23em
+  .vpn-description li
+      + padding-block-start: var(--space-xsmall)
+  .vpn-description li:last-of-type
+      + padding-block-end: var(--space-small)
+  .vpn-description ul
+      + padding-inline-start: var(--space-xxlarge)
+  .vpn-title
+      + font-size: 1.4em
+      + font-weight: var(--font-weight-semibold)
+      + margin-block: 0
+      + padding-bottom: var(--space-xsmall)
+      + padding-top: var(--space-large)
+  .vpn-top-content
+      - margin-inline: var(--space-large)
+  ipprotection-message-bar.vpn-top-content
+      + margin-block-end: var(--space-small)
+      + margin-block-start: 0
+  [@media (prefers-color-scheme: dark)] #signed-out-vpn-img
+      - content: url("chrome://browser/content/ipprotection/assets/ipprotection-darkmode.svg")
+  [@media (prefers-color-scheme: dark)] #unauthenticated-vpn-img
+      + content: url("chrome://browser/content/ipprotection/assets/vpn-panel-get-started-dark.svg")
+=== browser/components/ipprotection/content/ipprotection-site-settings-control.css (removed file)  -4 +0
+=== browser/components/ipprotection/content/ipprotection-status-box.css (new file)  -0 +48
+=== browser/components/ipprotection/content/ipprotection-status-card.css (removed file)  -14 +0
+=== browser/components/multilineeditor/multiline-editor.css  -0 +14
+  .multiline-editor
+      + border-radius: var(--multiline-editor-border-radius)
+      + border: var(--multiline-editor-border)
+      + color: var(--multiline-editor-color)
+      + padding: var(--space-small) var(--space-medium)
+  .multiline-editor .ProseMirror .mention
+      + cursor: default
+      + display: inline-flex
+      + line-height: inherit
+      + user-select: all
+  .multiline-editor:focus-within
+      + outline: var(--multiline-editor-focus-outline)
+  :host
+      + --multiline-editor-border-color: var(--border-color-interactive)
+      + --multiline-editor-border-radius: var(--border-radius-medium)
+      + --multiline-editor-border: var(--border-width) solid var(--multiline-editor-border-color)
+      + --multiline-editor-color: var(--text-color)
+      + --multiline-editor-focus-outline: var(--focus-outline)
+=== browser/components/preferences/dialogs/clearSiteData.css (removed file)  -8 +0
+=== browser/components/preferences/widgets/security-privacy/security-privacy-card/security-privacy-card.css  -1 +1
+  .status-image
+      + object-fit: contain
+  .status-image:dir(rtl)
+      - transform: scaleX(-1)
+=== browser/components/preferences/widgets/setting-control/setting-control.css  -2 +2
+  .extension-controlled-message-bar
+      + margin-block-end: var(--space-large)
+      - margin-block: var(--space-large)
+  .reenable-extensions-message-bar
+      + margin-block-end: var(--space-large)
+      - margin-block: var(--space-large)
+=== browser/components/protections/content/protections.css  -4 +4
+  .icon
+      - height: 64px
+      + height: var(--size-image-large)
+      - width: 64px
+      + width: var(--size-image-large)
+  .vpn-card .icon
+      - height: 56px
+      + height: var(--size-image-medium)
+      - width: 56px
+      + width: var(--size-image-medium)
+=== browser/components/search/content/contentSearchHandoffUI.css  -0 +168
+  :host([nonhandoff]) #newtab-search-text
+      + -moz-context-properties: fill
+      + background-size: var(--size-item-medium)
+      + background: var(--content-search-handoff-ui-background-color) var(--newtab-search-icon) 16px center no-repeat
+      + border-radius: var(--border-radius-medium)
+      + border: var(--content-search-handoff-ui-border-width) solid var(--content-search-handoff-ui-unfocused-border-color)
+      + box-shadow: var(--box-shadow-level-3)
+      + color: var(--content-search-handoff-ui-color)
+      + fill: var(--content-search-handoff-ui-fill)
+      + padding-block: 0
+      + padding-inline-end: calc(48px + var(--space-medium))
+      + padding-inline-start: calc(2 * var(--space-xlarge))
+      + position: relative
+      + width: 100%
+  :host([nonhandoff]) #newtab-search-text::-moz-search-clear-button
+      + display: none
+  :host([nonhandoff]) #newtab-search-text:dir(rtl)
+      + background-position-x: right 16px
+  :host([nonhandoff]) .contentSearchHeader
+      + background-color: hsl(0, 0%, 97%)
+      + border-bottom: 1px solid hsl(0, 0%, 92%)
+      + color: #666
+      + font-size: 75%
+      + margin: 0
+      + max-width: inherit
+      + overflow: hidden
+      + padding: 4px 10px
+      + text-overflow: ellipsis
+      + white-space: nowrap
+  :host([nonhandoff]) .contentSearchHeader > img
+      + height: 16px
+      + margin: 0
+      + padding: 0
+      + width: 16px
+  :host([nonhandoff]) .contentSearchHeaderRow
+      + margin: 0
+      + max-width: inherit
+      + padding: 0
+  :host([nonhandoff]) .contentSearchHeaderRow > td > img
+      + margin-bottom: -3px
+      + margin-inline-end: 8px
+      + margin-inline-end: var(--space-large)
+      + margin-inline-start: var(--space-small)
+  :host([nonhandoff]) .contentSearchOneOffItem
+      + appearance: none
+      + background-image: url("data:image/png
+      + background-position: right center
+      + background-repeat: no-repeat
+      + background: none
+      + border: none
+      + height: 32px
+      + margin: 0
+      + padding: 0
+  :host([nonhandoff]) .contentSearchOneOffItem > img
+      + height: 16px
+      + margin-bottom: -2px
+      + pointer-events: none
+      + width: 16px
+  :host([nonhandoff]) .contentSearchOneOffItem.end-of-row
+      + background-image: none
+  :host([nonhandoff]) .contentSearchOneOffItem.selected
+      + background-color: SelectedItem
+      + background-image: none
+  :host([nonhandoff]) .contentSearchOneOffItem:dir(rtl)
+      + background-position-x: left
+  :host([nonhandoff]) .contentSearchOneOffItem:not(.last-row)
+      + border-bottom: 1px solid hsl(0, 0%, 92%)
+  :host([nonhandoff]) .contentSearchOneOffsTable
+      + width: 100%
+  :host([nonhandoff]) .contentSearchSearchWithHeaderSearchText
+      + font-weight: var(--font-weight-bold)
+      + white-space: pre
+  :host([nonhandoff]) .contentSearchSettingsButton
+      + border-top: 1px solid hsla(0, 0%, 0%, 0.08)
+      + border: none
+      + height: 32px
+      + margin: 0
+      + padding: 0
+      + text-align: center
+      + width: 100%
+  :host([nonhandoff]) .contentSearchSettingsButton.selected
+      + background-color: hsl(0, 0%, 90%)
+  :host([nonhandoff]) .contentSearchSettingsButton:active
+      + background-color: hsl(0, 0%, 85%)
+  :host([nonhandoff]) .contentSearchSuggestionEntry
+      + font-size: 75%
+      + margin: 0
+      + max-width: inherit
+      + overflow: hidden
+      + padding: 4px 10px
+      + text-overflow: ellipsis
+      + white-space: nowrap
+  :host([nonhandoff]) .contentSearchSuggestionRow
+      + margin: 0
+      + max-width: inherit
+      + padding: 0
+  :host([nonhandoff]) .contentSearchSuggestionRow > td > .historyIcon
+      + margin-bottom: -3px
+      + margin-inline-end: 8px
+      + margin-inline-end: var(--space-large)
+      + margin-inline-start: var(--space-small)
+  :host([nonhandoff]) .contentSearchSuggestionRow.remote > td > .historyIcon
+      + visibility: hidden
+  :host([nonhandoff]) .contentSearchSuggestionRow.selected
+      + background-color: SelectedItem
+      + color: SelectedItemText
+  :host([nonhandoff]) .contentSearchSuggestionRow.selected > td > .historyIcon
+      + fill: HighlightText
+  :host([nonhandoff]) .contentSearchSuggestionTable
+      + --newtab-background-color-secondary: light-dark(var(--color-white), #42414d)
+      + --newtab-background-color: light-dark(#f9f9fb, #2b2a33)
+      + --newtab-border-color: light-dark(color-mix(in srgb, var(--newtab-background-color) 75%, #000), color-mix(in srgb, var(--newtab-background-color) 75%, #fff))
+      + --newtab-element-hover-color: light-dark(color-mix(in srgb, var(--newtab-background-color) 90%, #000), color-mix(in srgb, var(--newtab-background-color) 80%, #fff))
+      + --newtab-text-secondary-color: light-dark(color-mix(in srgb, var(--text-color) 70%, transparent), var(--text-color))
+      + background-color: hsla(0, 0%, 100%, 0.99)
+      + background-color: var(--newtab-background-color)
+      + border-spacing: 0
+      + border-top: none
+      + border: 0
+      + border: 1px solid hsla(0, 0%, 0%, 0.2)
+      + box-shadow: 0 5px 10px hsla(0, 0%, 0%, 0.1)
+      + box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.2)
+      + color: black
+      + cursor: default
+      + inset-inline-start: 0
+      + margin: 0
+      + overflow: hidden
+      + padding: 0
+      + position: absolute
+      + text-align: start
+      + transform: translateY(4px)
+      + user-select: none
+      + z-index: 1001
+  :host([nonhandoff]) .contentSearchSuggestionTable .contentSearchHeader
+      + background-color: var(--newtab-background-color-secondary)
+      + border-color: var(--newtab-border-color)
+      + color: var(--newtab-text-secondary-color)
+  :host([nonhandoff]) .contentSearchSuggestionTable .contentSearchOneOffItem
+      + background-image: none
+      + border-image: linear-gradient(transparent 18%, var(--newtab-border-color) 18%, var(--newtab-border-color) 82%, transparent 82%) 1
+      + border-inline-end: 1px solid
+      + position: relative
+  :host([nonhandoff]) .contentSearchSuggestionTable .contentSearchOneOffItem.selected
+      + background: var(--newtab-element-hover-color)
+  :host([nonhandoff]) .contentSearchSuggestionTable .contentSearchOneOffItem:active
+      + background: var(--newtab-element-active-color)
+  :host([nonhandoff]) .contentSearchSuggestionTable .contentSearchOneOffsTable
+      + background-color: var(--newtab-background-color)
+      + border-block-start: solid 1px var(--newtab-border-color)
+  :host([nonhandoff]) .contentSearchSuggestionTable .contentSearchSearchWithHeaderSearchText
+      + color: var(--text-color)
+  :host([nonhandoff]) .contentSearchSuggestionTable .contentSearchSettingsButton
+      + border-color: var(--newtab-border-color)
+  :host([nonhandoff]) .contentSearchSuggestionTable .contentSearchSettingsButton:hover
+      + background: var(--newtab-element-hover-color)
+      + color: var(--text-color)
+  :host([nonhandoff]) .contentSearchSuggestionTable .contentSearchSuggestionRow.selected
+      + background: var(--newtab-element-hover-color)
+      + color: var(--text-color)
+  :host([nonhandoff]) .contentSearchSuggestionTable .contentSearchSuggestionRow.selected .historyIcon
+      + fill: var(--newtab-text-secondary-color)
+  :host([nonhandoff]) .contentSearchSuggestionTable .contentSearchSuggestionRow.selected:active
+      + background: var(--newtab-element-active-color)
+  :host([nonhandoff]) .contentSearchSuggestionTable .contentSearchSuggestionsList
+      + border: 0
+      + color: var(--text-color)
+  :host([nonhandoff]) .contentSearchSuggestionTable .historyIcon
+      + -moz-context-properties: fill
+      + background-image: url("chrome://browser/skin/history.svg")
+      + display: inline-block
+      + fill: graytext
+      + height: 16px
+      + width: 16px
+  :host([nonhandoff]) .contentSearchSuggestionsContainer
+      + border-spacing: 0
+      + margin: 0
+      + padding: 0
+      + width: 100%
+  :host([nonhandoff]) .contentSearchSuggestionsList
+      + border-bottom: 1px solid hsl(0, 0%, 92%)
+      + border-spacing: 0
+      + height: 100%
+      + margin: 0
+      + overflow: hidden
+      + padding: 0
+      + text-align: start
+      + width: 100%
+  :host([nonhandoff]) .non-handoff-container
+      + display: flex
+      + flex: 1
+  :host([nonhandoff]) .search-button
+      + -moz-context-properties: fill
+      + background-size: 16px 16px
+      + background: url("chrome://browser/skin/forward.svg") no-repeat center center
+      + border-radius: 0 var(--border-radius-medium) var(--border-radius-medium) 0
+      + border: 0
+      + fill: var(--newtab-text-secondary-color)
+      + height: 100%
+      + inset-inline-end: 0
+      + position: absolute
+      + width: var(--size-item-xlarge)
+  :host([nonhandoff]) .search-button:active
+      + background-color: var(--newtab-element-hover-color)
+  :host([nonhandoff]) .search-button:focus
+      + background-color: var(--newtab-element-hover-color)
+      + border-radius: 0 var(--border-radius-medium) var(--border-radius-medium) 0
+      + border: 1px solid var(--newtab-primary-action-background)
+      + box-shadow: 0 0 0 2px var(--newtab-primary-action-background-dimmed)
+      + cursor: pointer
+      + outline: 0
+  :host([nonhandoff]) .search-button:hover
+      + background-color: var(--newtab-element-hover-color)
+      + cursor: pointer
+=== browser/components/sidebar/sidebar.css  -0 +30
+  #permissions-indicator
+      + margin-inline: var(--space-xsmall)
+  #permissions-indicator #notification-popup-box
+      + border-radius: var(--border-radius-small)
+      + fill-opacity: var(--urlbar-icon-fill-opacity)
+      + fill: currentColor
+      + height: 0
+      + overflow: hidden
+      + width: 0
+  #permissions-indicator #notification-popup-box .notification-anchor-icon
+      + display: block
+      + display: none
+  #permissions-indicator #notification-popup-box.showing
+      + height: 32px
+      + overflow: visible
+      + width: 32px
+  #permissions-indicator #notification-popup-box:hover:active
+      + background-color: var(--button-background-color-ghost-hover)
+      + color: var(--button-text-color-ghost-hover)
+  #permissions-indicator #notification-popup-box[open]
+      + background-color: var(--button-background-color-ghost-hover)
+      + color: var(--button-text-color-ghost-hover)
+  #permissions-indicator .blocked-permission-icon
+      + margin-inline-start: 0
+  #permissions-indicator .blocked-permission-icon:not([showing])
+      + display: none
+  #permissions-indicator .identity-box-button
+      + border-radius: var(--border-radius-small)
+      + display: none
+      + fill-opacity: var(--urlbar-icon-fill-opacity)
+      + fill: currentColor
+      + padding: var(--space-small)
+  #permissions-indicator .identity-box-button #permission-sharing .sharing-icon
+      + margin-inline-start: 0
+  #permissions-indicator .identity-box-button.showing
+      + display: flex
+  #permissions-indicator .identity-box-button:hover:active
+      + background-color: var(--button-background-color-ghost-hover)
+      + color: var(--button-text-color-ghost-hover)
+  #permissions-indicator .identity-box-button[open]
+      + background-color: var(--button-background-color-ghost-hover)
+      + color: var(--button-text-color-ghost-hover)
+  #permissions-indicator .notification-anchor-icon
+      + padding: var(--space-small)
+=== browser/themes/addons/aiwindow/aiwindow-theme.css  -1 +2
+  #tabbrowser-tabs tab[selected] .tab-background
+      + background-image: light-dark(linear-gradient(to bottom, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.3)), linear-gradient(180deg, rgba(199, 194, 255, 0.36) 0%, rgba(194, 188, 247, 0.11) 100%))
+      - background-image: linear-gradient(to bottom, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.3))
+      + box-shadow: 0 3px 16px 0 rgba(59, 34, 121, 0.12), 0 1px 2px 0 rgba(59, 34, 121, 0.2)
+=== browser/themes/linux/browser.css  -9 +10
+  .titlebar-return-to-opener
+      + --titlebar-button-position: env(-moz-gtk-csd-minimize-button-position)
+  [@media (-moz-gtk-csd-transparency-available)] :root[customtitlebar][sizemode=normal]:not([gtktiledwindow=true])
+      - -moz-default-appearance: -moz-window-decorations
+      - appearance: auto
+  [@media (-moz-gtk-csd-transparency-available)] :root[customtitlebar][sizemode=normal]:not([gtktiledwindow=true]) #navigator-toolbox
+      - border-top-left-radius: env(-moz-gtk-csd-titlebar-radius)
+      - border-top-right-radius: env(-moz-gtk-csd-titlebar-radius)
+  [@media (-moz-gtk-csd-transparency-available)] :root[customtitlebar][sizemode=normal]:not([gtktiledwindow=true]) dialog::backdrop
+      - border-top-left-radius: env(-moz-gtk-csd-titlebar-radius)
+      - border-top-right-radius: env(-moz-gtk-csd-titlebar-radius)
+  [@media (-moz-gtk-csd-transparency-available)] :root[customtitlebar][sizemode=normal]:not([gtktiledwindow])
+      + -moz-default-appearance: -moz-window-decorations
+      + appearance: auto
+  [@media (-moz-gtk-csd-transparency-available)] :root[customtitlebar][sizemode=normal]:not([gtktiledwindow]) #navigator-toolbox
+      + border-top-left-radius: env(-moz-gtk-csd-titlebar-radius)
+      + border-top-right-radius: env(-moz-gtk-csd-titlebar-radius)
+  [@media (-moz-gtk-csd-transparency-available)] :root[customtitlebar][sizemode=normal]:not([gtktiledwindow]) dialog::backdrop
+      + border-top-left-radius: env(-moz-gtk-csd-titlebar-radius)
+      + border-top-right-radius: env(-moz-gtk-csd-titlebar-radius)
+  [@media (-moz-gtk-csd-transparency-available) @media -moz-pref("widget.gtk.rounded-bottom-corners.enabled")] :root[customtitlebar][sizemode=normal]:not([gtktiledwindow=true]) #navigator-toolbox
+      - border-radius: 0
+  [@media (-moz-gtk-csd-transparency-available) @media -moz-pref("widget.gtk.rounded-bottom-corners.enabled")] :root[customtitlebar][sizemode=normal]:not([gtktiledwindow=true]) body
+      - border-radius: env(-moz-gtk-csd-titlebar-radius)
+  [@media (-moz-gtk-csd-transparency-available) @media -moz-pref("widget.gtk.rounded-bottom-corners.enabled")] :root[customtitlebar][sizemode=normal]:not([gtktiledwindow=true]) dialog::backdrop
+      - border-radius: env(-moz-gtk-csd-titlebar-radius)
+  [@media (-moz-gtk-csd-transparency-available) @media -moz-pref("widget.gtk.rounded-bottom-corners.enabled")] :root[customtitlebar][sizemode=normal]:not([gtktiledwindow]) #navigator-toolbox
+      + border-radius: 0
+  [@media (-moz-gtk-csd-transparency-available) @media -moz-pref("widget.gtk.rounded-bottom-corners.enabled")] :root[customtitlebar][sizemode=normal]:not([gtktiledwindow]) body
+      + border-radius: env(-moz-gtk-csd-titlebar-radius)
+  [@media (-moz-gtk-csd-transparency-available) @media -moz-pref("widget.gtk.rounded-bottom-corners.enabled")] :root[customtitlebar][sizemode=normal]:not([gtktiledwindow]) dialog::backdrop
+      + border-radius: env(-moz-gtk-csd-titlebar-radius)
+=== browser/themes/linux/sanitizeDialog.css (removed file)  -3 +0
+=== browser/themes/osx/browser.css  -1 +1
+  :root:not([customizing]) .toolbarbutton-1:-moz-window-inactive[disabled=true]
+      - opacity: 0.5
+  :root:not([customizing]) .toolbarbutton-1:-moz-window-inactive[disabled]
+      + opacity: 0.5
+=== browser/themes/osx/sanitizeDialog.css (removed file)  -2 +0
+=== browser/themes/shared/aiWindowSidebar.css  -0 +2
+  :root[hide-ai-sidebar] #ai-window-box
+      + display: none
+  :root[hide-ai-sidebar] #ai-window-splitter
+      + display: none
+=== browser/themes/shared/autocomplete.css  -11 +14
+  #PopupAutoComplete > richlistbox
+      - padding: 0
+      + padding: var(--space-medium)
+  #PopupAutoComplete > richlistbox > richlistitem
+      - border-radius: 0
+      + border-radius: var(--border-radius-small)
+      - min-height: 20px
+      + min-height: var(--size-item-medium)
+      - padding: 0 1px
+  #PopupAutoComplete > richlistbox > richlistitem > .ac-login-item
+      - align-items: center
+  #PopupAutoComplete > richlistbox > richlistitem > .ac-login-item > .ac-secondary-action
+      - margin-inline: 8px
+      + margin: 8px
+  #PopupAutoComplete > richlistbox > richlistitem > .two-line-wrapper
+      - padding: 4px
+      + padding: var(--space-xsmall)
+  #PopupAutoComplete > richlistbox > richlistitem > .two-line-wrapper > .ac-site-icon
+      - margin-left: 6px
+  #PopupAutoComplete > richlistbox > richlistitem:not(:last-child)
+      + margin-block-end: var(--space-xsmall)
+  #PopupAutoComplete > richlistbox > richlistitem[originaltype=loginWithOrigin] + richlistitem[originaltype=generatedPassword]
+      + border-start-end-radius: 0
+      + border-start-start-radius: 0
+  #PopupAutoComplete > richlistbox > richlistitem[originaltype=login] + richlistitem[originaltype=generatedPassword]
+      + border-start-end-radius: 0
+      + border-start-start-radius: 0
+  #PopupAutoComplete > richlistbox > richlistitem[originaltype=loginsFooter]
+      - min-height: 2.6666em
+  #PopupAutoComplete > richlistbox > richlistitem[originaltype=loginsFooter]::before
+      - border-top: 1px solid var(--panel-separator-color)
+  #PopupAutoComplete > richlistbox > richlistitem[originaltype=loginsFooter]:not(:first-child)
+      + border-start-end-radius: 0
+      + border-start-start-radius: 0
+      + border-top: 1px solid var(--panel-separator-color)
+  .autocomplete-richlistitem:not([disabled=true]):not([selected]):hover
+      - background-color: var(--arrowpanel-dimmed)
+  .autocomplete-richlistitem:not([disabled]):not([selected]):hover
+      + background-color: var(--arrowpanel-dimmed)
+=== browser/themes/shared/browser-colors.css  -22 +0
+  :root
+      - --toolbox-bgcolor-inactive: -moz-headerbarinactive
+      - --toolbox-bgcolor: -moz-headerbar
+      - --toolbox-textcolor-inactive: -moz-headerbarinactivetext
+      - --toolbox-textcolor: -moz-headerbartext
+  :root[lwtheme]
+      - --toolbox-bgcolor-inactive: var(--lwt-accent-color-inactive, var(--lwt-accent-color))
+      - --toolbox-bgcolor: var(--lwt-accent-color)
+      - --toolbox-textcolor-inactive: var(--lwt-text-color, currentColor)
+      - --toolbox-textcolor: var(--lwt-text-color, currentColor)
+  [@media not ((forced-colors) or (-moz-native-theme))] :root:not([lwtheme])
+      - --toolbar-bgcolor: light-dark(#f9f9fb, rgb(43, 42, 51))
+      - --toolbar-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254))
+      - --toolbar-field-background-color: light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3))
+      - --toolbar-field-border-color: transparent
+      - --toolbar-field-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254))
+      - --toolbar-field-focus-background-color: light-dark(white, rgb(66, 65, 77))
+      - --toolbar-field-focus-color: light-dark(black, rgb(251, 251, 254))
+      - --toolbarbutton-icon-fill-attention-text: light-dark(rgb(240, 240, 244), rgb(28, 27, 34))
+      - --toolbarbutton-icon-fill-attention: light-dark(rgb(0, 97, 224), rgb(0, 221, 255))
+      - --toolbarbutton-icon-fill: light-dark(rgb(91, 91, 102), rgb(251, 251, 254))
+      - --toolbox-bgcolor-inactive: var(--toolbox-bgcolor)
+      - --toolbox-bgcolor: light-dark(rgb(234, 234, 237), rgb(28, 27, 34))
+      - --toolbox-textcolor-inactive: var(--toolbox-textcolor)
+      - --toolbox-textcolor: light-dark(rgb(21, 20, 26), rgb(251, 251, 254))
+=== browser/themes/shared/browser-shared.css  -22 +23
+  #ai-window-toggle > .toolbarbutton-icon
+      + box-shadow: 0 0 16px 4px var(--box-shadow-color-darker-layer-1) inset
+  #contextual-feature-recommendation-notification
+      - width: 400px
+      + width: var(--size-layout-large)
+  #menu_newProfile
+      - -moz-context-properties: fill
+      - fill: currentColor
+  #screenshotsPagePanel
+      - max-height: 0
+      - position: relative
+      - z-index: 1
+  .menuitem-iconic-profile
+      + --menuitem-icon-fill: var(--menu-profiles-theme-bg)
+      - fill: var(--menu-profiles-theme-bg)
+  .screenshotsPagePanel
+      + max-height: 0
+      + position: relative
+      + z-index: var(--browser-stack-z-index-screenshots-panel)
+  .share-more-button
+      + --menuitem-icon: url("chrome://global/skin/icons/more.svg")
+  .unified-nav-back
+      - -moz-context-properties: fill
+      - fill: currentColor
+  .unified-nav-forward
+      - -moz-context-properties: fill
+      - fill: currentColor
+  :root
+      + --browser-stack-z-index-screenshots-panel: 4
+      - --identity-box-margin-inline: 4px
+      - --toolbarbutton-border-radius: var(--button-border-radius)
+      - --urlbar-icon-padding: calc((var(--urlbar-min-height) - 2px - 2px - 16px) / 2)
+      - --urlbar-inner-border-radius: calc(var(--toolbarbutton-border-radius) - 1px)
+      - --urlbar-min-height: max(32px, 1.4em)
+      - --urlbar-searchmodeswitcher-inline-padding: 6px
+      - --urlbar-searchmodeswitcher-margin-inline-end: 0.45em
+  :root[ai-window] #ai-window-toggle > .toolbarbutton-icon
+      + box-shadow: 0 0 16px 4px var(--smartwindow-toggle-shadow-color) inset
+  :root[ai-window][aiwindow-immersive-view] #PanelUI-button
+      + visibility: hidden
+  :root[ai-window][aiwindow-immersive-view] #nav-bar-customization-target > *:not(#sidebar-button)
+      + visibility: hidden
+  :root[ai-window][aiwindow-immersive-view] #nav-bar-overflow-button
+      + visibility: hidden
+  :root[ai-window][aiwindow-immersive-view] #nav-bar:not(.browser-titlebar)
+      + height: 0
+      + min-height: 0
+      + visibility: hidden
+  :root[ai-window][aiwindow-immersive-view] #smartwindow-ask-button
+      + visibility: hidden
+  :root[ai-window][aiwindow-immersive-view] #urlbar-container
+      + visibility: hidden
+  :root[ai-window][aiwindow-immersive-view][aiwindow-first-run] #TabsToolbar > .toolbar-items
+      + opacity: 0.2
+      + pointer-events: none
+  :root[uidensity=compact]
+      - --urlbar-min-height: max(26px, 1.4em)
+  :root[uidensity=touch]
+      - --urlbar-min-height: max(34px, 1.4em)
+  [@media (-moz-gtk-csd-reversed-placement)] :root[gtktiledwindow=true] .titlebar-spacer[type=post-tabs]
+      - display: none
+  [@media (-moz-gtk-csd-reversed-placement)] :root[gtktiledwindow] .titlebar-spacer[type=post-tabs]
+      + display: none
+  [@media (-moz-platform: linux) and (-moz-gtk-csd-reversed-placement: 0)] :root[gtktiledwindow=true] .titlebar-spacer[type=pre-tabs]
+      - display: none
+  [@media (-moz-platform: linux) and (-moz-gtk-csd-reversed-placement: 0)] :root[gtktiledwindow] .titlebar-spacer[type=pre-tabs]
+      + display: none
+  [@media -moz-pref("sidebar.verticalTabs")] :root[ai-window][aiwindow-immersive-view][aiwindow-first-run] #sidebar-main
+      + opacity: 0.2
+      + pointer-events: none
+=== browser/themes/shared/contextmenu.css  -4 +0
+  #context-media-eme-learnmore
+      - -moz-context-properties: fill
+      - fill: currentColor
+  #context-navigation > .menuitem-iconic > .menu-icon
+      - -moz-context-properties: fill
+      - fill: currentColor
+=== browser/themes/shared/controlcenter/panel.css  -2 +4
+  #trustpanel-popup:is([connection^=secure], [connection=extension], [connection=chrome], [connection=file]) #trustpanel-connection-icon
+      - list-style-image: url(chrome://global/skin/icons/security.svg)
+  #trustpanel-popup:is([connection^=secure], [connection=extension], [connection=chrome], [connection=file]) #trustpanel-siteinfo-icon
+      - list-style-image: url(chrome://global/skin/icons/security.svg)
+  #trustpanel-popup:is([connection^=secure], [connection=extension], [connection=chrome], [connection=file]):not( [connection=secure-cert-user-overridden] ) #trustpanel-connection-icon
+      + list-style-image: url(chrome://global/skin/icons/security.svg)
+  #trustpanel-popup:is([connection^=secure], [connection=extension], [connection=chrome], [connection=file]):not( [connection=secure-cert-user-overridden] ) #trustpanel-siteinfo-icon
+      + list-style-image: url(chrome://global/skin/icons/security.svg)
+  #trustpanel-popup[connection=net-error-page] #trustpanel-connection-icon
+      + list-style-image: url(chrome://global/skin/icons/info.svg)
+  #trustpanel-popup[connection=net-error-page] #trustpanel-siteinfo-icon
+      + list-style-image: url(chrome://global/skin/icons/info.svg)
+=== browser/themes/shared/customizableui/customizeMode.css  -3 +3
+  #PersonalToolbar toolbarpaletteitem toolbarbutton[checked=true]
+      - background-color: revert !important
+  #PersonalToolbar toolbarpaletteitem toolbarbutton[checked]
+      + background-color: revert !important
+  :root[customizing] .customization-target:not(#widget-overflow-fixed-list)
+      - min-width: 100px
+      + min-width: var(--size-layout-xsmall)
+  toolbar toolbarpaletteitem toolbarbutton[checked=true] > :where(.toolbarbutton-icon, .toolbarbutton-text, .toolbarbutton-badge-stack)
+      - background-color: revert !important
+  toolbar toolbarpaletteitem toolbarbutton[checked] > :where(.toolbarbutton-icon, .toolbarbutton-text, .toolbarbutton-badge-stack)
+      + background-color: revert !important
+=== browser/themes/shared/customizableui/panelUI-shared.css  -20 +32
+  #PanelUI-ipprotection
+      + padding: var(--space-small)
+  #PanelUI-ipprotection > .panel-header
+      + margin: 0
+  #PanelUI-ipprotection > .panel-subview-body
+      + padding: 0
+  #PanelUI-ipprotection > toolbarseparator
+      + display: none
+  #PanelUI-profiler-presets[disabled=true]::part(label-box)
+      - opacity: 0.5
+  #PanelUI-profiler-presets[disabled]::part(label-box)
+      + opacity: 0.5
+  #confirmation-hint[data-message-id=confirmation-hint-ipprotection-navigated-to-excluded-site] #confirmation-hint-checkmark-animation-container
+      + display: none
+  #confirmation-hint[data-message-id=confirmation-hint-ipprotection-navigated-to-excluded-site] #confirmation-hint-message
+      + margin-inline-start: 0
+  #ipprotection-experiment-badge
+      + color: var(--text-color-deemphasized)
+  .PanelUI-tabitem-container > toolbarbutton[itemtype=tab][disabled=true]
+      - pointer-events: none
+  .PanelUI-tabitem-container > toolbarbutton[itemtype=tab][disabled]
+      + pointer-events: none
+  .panel-header
+      + box-sizing: border-box
+  .panel-info-button[disabled=true]
+      - visibility: hidden
+  .panel-info-button[disabled]
+      + visibility: hidden
+  .panel-subview-body
+      + display: flex
+      + flex-direction: column
+  .subviewbutton[checked=true]
+      - -moz-context-properties: fill
+      - color: inherit
+      - fill: currentColor
+      - list-style-image: url(chrome://global/skin/icons/check.svg)
+  .subviewbutton[checked=true] > .toolbarbutton-text
+      - padding-inline-start: 8px
+  .subviewbutton[checked]
+      + -moz-context-properties: fill
+      + color: inherit
+      + fill: currentColor
+      + list-style-image: url(chrome://global/skin/icons/check.svg)
+  .subviewbutton[checked] > .toolbarbutton-text
+      + padding-inline-start: 8px
+  .tab-preview-add-note.subviewbutton-nav:-moz-locale-dir(rtl)::after
+      + content: url(chrome://global/skin/icons/arrow-left.svg)
+  .tab-preview-add-note.subviewbutton-nav::after
+      + -moz-context-properties: fill, fill-opacity
+      + content: url(chrome://global/skin/icons/arrow-right.svg)
+      + display: flex
+      + fill-opacity: 0.6
+      + fill: currentColor
+  :root
+      - --arrowpanel-header-info-icon-full-width: calc(16px + (2 * var(--arrowpanel-header-info-icon-padding)))
+      - --arrowpanel-header-info-icon-padding: 4px
+      - --panel-and-palette-icon-size: 16px
+      + --panel-and-palette-icon-size: var(--icon-size-small)
+      - --panel-separator-padding-horizontal: 8px
+      + --panel-separator-padding-horizontal: var(--dimension-8)
+      - --panel-separator-padding-vertical: 4px
+      + --panel-separator-padding-vertical: var(--dimension-4)
+      - --panel-subview-body-padding-block: 8px
+      + --panel-subview-body-padding-block: var(--dimension-8)
+      - --panel-subview-body-padding-inline: 0
+      + --panel-subview-body-padding-inline: 0px
+  :root[uidensity=compact]
+      - --arrowpanel-menuitem-margin-inline: 4px
+      - --arrowpanel-menuitem-padding-block: 4px
+      - --panel-separator-padding-horizontal: 4px
+      + --panel-separator-padding-horizontal: var(--dimension-4)
+      - --panel-subview-body-padding-block: 4px
+      + --panel-subview-body-padding-block: var(--dimension-4)
+  :root[uidensity=compact] :is(panel, menupopup):not([touchmode])
+      - --arrowpanel-header-back-icon-padding: 4px
+      + --arrowpanel-header-back-icon-padding: var(--dimension-4)
+=== browser/themes/shared/downloads/contentAreaDownloadsView.css  -4 +2
+  .downloadButton:not([disabled=true]):hover
+      - background: transparent
+      - border: none
+  .downloadButton:not([disabled=true]):hover:active
+      - background: transparent
+      - border: none
+  .downloadButton:not([disabled]):hover
+      + background: transparent
+      + border: none
+=== browser/themes/shared/identity-block/identity-block.css  -1 +1
+  [@media -moz-pref("browser.urlbar.trustPanel.featureGate")] #trust-icon-container.inactive
+      - list-style-image: url(chrome://browser/skin/trust-icon-disabled.svg)
+  [@media -moz-pref("browser.urlbar.trustPanel.featureGate")] #trust-icon-container.inactive:not(.insecure)
+      + list-style-image: url(chrome://browser/skin/trust-icon-disabled.svg)
+=== browser/themes/shared/pageInfo.css  -5 +5
+  [@media (-moz-platform: linux)] #viewGroup > radio[selected=true]
+      - background-color: SelectedItem
+      - color: SelectedItemText
+  [@media (-moz-platform: linux)] #viewGroup > radio[selected]
+      + background-color: SelectedItem
+      + color: SelectedItemText
+  [@media (-moz-platform: windows)] #viewGroup > radio:is(:hover, [selected=true]) .radio-icon
+      - background-position-y: -32px
+  [@media (-moz-platform: windows)] #viewGroup > radio:is(:hover, [selected]) .radio-icon
+      + background-position-y: -32px
+  [@media (-moz-platform: windows)] #viewGroup > radio[selected=true]
+      - background-color: #c1d2ee
+      - color: black
+  [@media (-moz-platform: windows)] #viewGroup > radio[selected]
+      + background-color: #c1d2ee
+      + color: black
+=== browser/themes/shared/places/editBookmark.css  -2 +2
+  .folder-icon
+      - -moz-context-properties: fill
+      - fill: currentColor
+  menulist.folder-icon
+      + -moz-context-properties: fill
+      + fill: currentColor
+=== browser/themes/shared/preferences/containers-dialog.css  -2 +2
+  .radio-buttons > radio[focused=true]
+      - outline-color: var(--border-color-selected)
+  .radio-buttons > radio[focused]
+      + outline-color: var(--border-color-selected)
+  .radio-buttons > radio[selected=true]
+      - outline-color: var(--text-color)
+  .radio-buttons > radio[selected]
+      + outline-color: var(--text-color)
+=== browser/themes/shared/preferences/preferences.css  -18 +24
+  #engineList
+      - margin: 2px 0 5px
+  #etpBannerEl
+      + background-image: url("chrome://browser/content/preferences/etp-advanced-banner.svg"), radial-gradient(151.822% 149.985% at 50% -42.53%, rgba(174, 73, 236, 1), rgba(33, 3, 64, 1))
+      - background-image: url("chrome://browser/content/preferences/etp-advanced-banner.svg"), radial-gradient(94.12% 34.67% at 50% 50%, rgba(159, 116, 255, 0.5) 0%, rgba(159, 116, 255, 0) 100%), linear-gradient(135deg, #592acb 0%, #ab43e7 100%)
+      - background-size: cover
+  #formAutofillGroupBox:not([hidden])
+      + display: flex
+      + flex-direction: column
+      + gap: 32px
+  .appearance-chooser-item
+      - flex: 1
+  .appearance-chooser-item::part(image)
+      - border-radius: var(--border-radius-small)
+      - border: var(--border-width) solid var(--border-color)
+      - box-shadow: var(--box-shadow-card)
+      - margin-block: var(--space-medium)
+      - width: 54px
+  .appearance-chooser-item:dir(rtl)::part(image)
+      - transform: scaleX(-1)
+  .setting-chooser-item
+      + flex: 1
+  .setting-chooser-item::part(image)
+      + border-radius: var(--border-radius-small)
+      + border: var(--border-width) solid var(--border-color)
+      + box-shadow: var(--box-shadow-card)
+      + margin-block-start: var(--space-medium)
+      + width: 54px
+  .setting-chooser-item:dir(rtl)::part(image)
+      + transform: scaleX(-1)
+  .spotlight
+      - animation: fade-out 0.5s ease-out 2s forwards
+      - background-color: color-mix(in srgb, var(--color-accent-primary) 15%, transparent)
+      - border-radius: var(--border-radius-xsmall)
+      - border: 1px solid transparent
+      - outline: var(--border-color-selected) 1px dotted
+  .spotlight:not(setting-group:has( > moz-card))
+      + animation: fade-out 0.5s ease-out 2s forwards
+      + background-color: color-mix(in srgb, var(--color-accent-primary) 15%, transparent)
+      + border-radius: var(--border-radius-xsmall)
+      + border: 1px solid transparent
+      + outline: var(--border-color-selected) 1px dotted
+  .text-link[disabled=true]
+      - pointer-events: none
+  .text-link[disabled]
+      + pointer-events: none
+  [data-subcategory]
+      - margin-inline: -4px
+      - padding-inline: 4px
+  [data-subcategory]:not(setting-group:has( > moz-card))
+      + margin-inline: -4px
+      + padding-inline: 4px
+  setting-group:has( > moz-card).spotlight
+      + animation: fade-out 0.5s ease-out 2s forwards
+      + border-radius: var(--border-radius-medium)
+      + outline: 2px solid var(--border-color-selected)
+  setting-group[groupid=history] > moz-card > moz-fieldset::part(inputs)
+      + margin-block-start: 0
+  setting-group[groupid=history] > moz-fieldset::part(inputs)
+      + margin-block-start: 0
+=== browser/themes/shared/preferences/search.css  -1 +2
+  #engineList
+      + --box-group-max-height: 500px
+      - margin: 0.5em 0
+  #oneClickSearchProvidersGroup > #engineList
+      + margin: 0.5em 0
+=== browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css  -3 +3
+  .logo
+      - background-size: 96px
+      + background-size: var(--size-image-xxlarge)
+      - height: 96px
+      + height: var(--size-image-xxlarge)
+      - width: 96px
+      + width: var(--size-image-xxlarge)
+=== browser/themes/shared/sanitizeDialog_v2.css  -0 +11
+  .data-size-label
+      + font-size: var(--font-size-small)
+      + opacity: 0.7
+  .data-size-loading
+      + gap: 4px
+      + margin-inline-start: 8px
+  .data-size-spinner
+      + -moz-context-properties: fill
+      + animation: spin 1s linear infinite
+      + fill: currentColor
+      + height: var(--icon-size)
+      + opacity: 0.6
+      + width: var(--icon-size)
+  @keyframes spin
+      + (keyframes)
+=== browser/themes/shared/sidebar.css  -1 +4
+  #sidebar-history-clear > .menu-icon
+      + display: none
+  #sidebar-history-sort-by-heading
+      - margin-block: var(--space-xsmall)
+      + padding: var(--menuitem-padding)
+  #sidebar-history-sort-by-heading > .menu-icon
+      + display: none
+  #sidebar-history-sort-by-heading::before
+      + content: unset
+=== browser/themes/shared/smartbar.css  -7 +61
+  .smartbar
+      - --smartbar-min-height: var(--urlbar-min-height)
+      - bottom: 0
+      - display: block
+      + display: flex
+      + flex-direction: column
+      - height: auto
+      + max-height: var(--smartbar-max-height)
+      + max-width: var(--smartbar-max-width)
+      - min-height: var(--smartbar-min-height)
+      - position: absolute
+      + transition: opacity 0.5s ease-out
+  .smartbar .urlbar-go-button
+      + display: none
+  .smartbar .urlbar-input
+      - min-height: var(--smartbar-min-height)
+  .smartbar > .urlbar-background
+      + background-clip: padding-box, border-box
+      + background-color: white
+      + background-image: linear-gradient(var(--smartbar-background-color), var(--smartbar-background-color)), var(--smartbar-border-color-gradient)
+      + background-origin: border-box
+      + border-radius: var(--border-radius-large)
+      + border: var(--smartbar-border-style-gradient) transparent
+  .smartbar > .urlbar-background::before
+      + background-color: var(--smartbar-glow-color)
+      + border-radius: inherit
+      + content: ""
+      + filter: blur(30px)
+      + inset: 0
+      + opacity: 0
+      + position: absolute
+      + transition: opacity 0.5s ease-out
+      + z-index: -1
+  .smartbar > .urlbar-input-container
+      + overflow: visible
+  .smartbar > .urlbar-input-container > .searchmode-switcher
+      + display: none
+  .smartbar > .urlbarView
+      + overflow-y: auto
+  .smartbar moz-multiline-editor
+      + --multiline-editor-border: none
+      + --multiline-editor-focus-outline: none
+      + padding: var(--space-xsmall)
+  .smartbar-button-container
+      + padding: 0 var(--space-large) var(--space-medium)
+      + position: relative
+  .smartbar-button-container input-cta
+      + margin-inline-start: auto
+  .smartbar-context-chips-header
+      + margin-inline: var(--space-medium)
+      + margin-top: var(--space-medium)
+      + position: relative
+  .smartbar:focus-within > .urlbar-background::before
+      + opacity: 0.7
+      + transition: opacity 0.2s ease-in
+  .smartbar:focus-within:not([usertyping]):not([suppress-focus-border]) > .urlbar-background
+      + outline-offset: var(--focus-outline-offset)
+      + outline: var(--smartbar-outline)
+  .smartbar:hover:not(:focus-within) > .urlbar-background::before
+      + opacity: 0.7
+      + transition: opacity 0.2s ease-in
+  .smartbar[hidden]
+      + display: none
+  .smartbar[open] > .urlbarView
+      + display: block
+  .smartbar[suggestions-position=top] > .urlbarView
+      + order: -1
+      + z-index: 1
+  :host
+      + --smartbar-background-color: light-dark(white, var(--color-violet-110))
+      + --smartbar-border-color-gradient-dark: linear-gradient(270deg, var(--color-orange-40) 0%, var(--color-violet-50) 105.15%)
+      + --smartbar-border-color-gradient: linear-gradient(172deg, #321bfd -18%, #cf30e2 53%, #ff9900 89%, #f5c451 109%)
+      + --smartbar-border-style-gradient: var(--border-width) solid
+      + --smartbar-glow-color: color-mix(in srgb, var(--color-violet-40) 30%, transparent)
+      + --smartbar-max-height: 50vh
+      + --smartbar-max-width: calc(var(--size-item-xlarge) * 12)
+      + --smartbar-outline-color: light-dark(var(--color-violet-30), var(--color-violet-50))
+      + --smartbar-outline: var(--focus-outline-width) solid var(--smartbar-outline-color)
+  :root
+      + --smartbar-background-color: light-dark(white, var(--color-violet-110))
+      + --smartbar-border-color-gradient-dark: linear-gradient(270deg, var(--color-orange-40) 0%, var(--color-violet-50) 105.15%)
+      + --smartbar-border-color-gradient: linear-gradient(172deg, #321bfd -18%, #cf30e2 53%, #ff9900 89%, #f5c451 109%)
+      + --smartbar-border-style-gradient: var(--border-width) solid
+      + --smartbar-glow-color: color-mix(in srgb, var(--color-violet-40) 30%, transparent)
+      + --smartbar-max-height: 50vh
+      + --smartbar-max-width: calc(var(--size-item-xlarge) * 12)
+      + --smartbar-outline-color: light-dark(var(--color-violet-30), var(--color-violet-50))
+      + --smartbar-outline: var(--focus-outline-width) solid var(--smartbar-outline-color)
+=== browser/themes/shared/tabbrowser/content-area.css  -1 +4
+  #tabbrowser-tabpanels browser[type=content]
+      - color-scheme: env(-moz-content-preferred-color-scheme)
+  #tabbrowser-tabpanels browser[type=content]:not([smartwindow-content])
+      + color-scheme: env(-moz-content-preferred-color-scheme)
+  #tabbrowser-tabpanels[splitview] .split-view-splitter
+      + -moz-user-focus: normal
+  #tabbrowser-tabpanels[splitview] .split-view-splitter:focus-visible
+      + outline: auto
+  :root[inDOMFullscreen] #tabbrowser-tabpanels[splitview] > .split-view-panel-active.deck-selected
+      + width: 100% !important
+=== browser/themes/shared/tabbrowser/tab-hover-preview.css  -9 +45
+  #tab-note-preview-panel
+      + --panel-padding: var(--space-small)
+      + --panel-width: 280px
+      + --tab-note-text-background: light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3))
+      + --tab-note-text-border-color: transparent
+  #tab-note-preview-panel:not([note-expanded]) .tab-note-preview-text
+      + --gradient-direction: right
+      + --gradient-offset: 10px
+      + --gradient-width: 40px
+      + --tab-note-expand-toggle-width: 0
+      + -webkit-line-clamp: 10
+      + mask: linear-gradient(black) 0 0 / 100% calc(100% - 1lh) no-repeat, linear-gradient(to var(--gradient-direction), black calc(100% - var(--tab-note-expand-toggle-width) - var(--gradient-width) - var(--gradient-offset)), transparent calc(100% - var(--tab-note-expand-toggle-width) - var(--gradient-offset))) 0 100% / 100% 1lh no-repeat
+      + overflow: hidden
+  #tab-note-preview-panel:not([note-expanded]) .tab-note-preview-text:dir(rtl)
+      + --gradient-direction: left
+  #tab-note-preview-panel[note-overflow]:not([note-expanded]) .tab-note-preview-expand
+      + display: block
+  .tab-note-preview-container
+      + background-color: var(--tab-note-text-background)
+      + border-radius: var(--border-radius-medium)
+      + border: var(--border-width) solid var(--tab-note-text-border-color)
+      + font: menu
+      + padding: var(--space-small)
+      + position: relative
+  .tab-note-preview-expand
+      + cursor: pointer
+      + display: none
+      + inset-block-end: 0
+      + inset-inline-end: 0
+      + padding: var(--space-small)
+      + position: absolute
+      + text-decoration: underline
+  .tab-note-preview-text
+      + overflow-wrap: break-word
+  .tab-note-text-container:not(:empty)
+      - font: menu
+      - margin: 0 var(--space-large) var(--space-large)
+  .tab-preview-add-note
+      - --box-border-color: transparent
+      - --box-padding: var(--space-medium)
+      + margin: 0 !important
+      - margin: 0 var(--space-small) var(--space-small)
+  .tab-preview-add-note > .toolbarbutton-text
+      + max-width: max-content
+  .tab-preview-add-note > moz-badge
+      + align-self: center
+      + margin-inline-start: 8px
+  .tab-preview-add-note::after
+      + margin-inline-start: auto
+  .tab-preview-content-interactive:not(:empty)
+      + display: flex
+      + flex-direction: column
+      + gap: var(--space-small)
+      + padding-block-end: 0
+      + padding: var(--space-small)
+  .tab-preview-content-main
+      + display: flex
+      + flex-direction: column
+      + gap: var(--space-small)
+      + padding: var(--space-small)
+  .tab-preview-text-container
+      + margin: 0 var(--space-small)
+      - padding: var(--space-small)
+  .tab-preview-thumbnail-container
+      + margin: 0 auto
+      - margin: 0 auto var(--space-small)
+  .tab-preview-title
+      - -webkit-box-orient: vertical
+      - display: -webkit-box
+  [@media not -moz-pref("browser.tabs.notes.enabled")] #tab-preview-panel .tab-preview-text-container
+      + order: 1
+  [@media not -moz-pref("browser.tabs.notes.enabled")] #tab-preview-panel .tab-preview-thumbnail-container
+      + order: 2
+=== browser/themes/shared/tabbrowser/tabs.css  -38 +45
+  #tab-note-text
+      - width: 100%
+  #tabbrowser-tabs tab-split-view-wrapper:not([hasactivetab]) .tabbrowser-tab .tab-background
+      - outline-color: transparent
+  #tabbrowser-tabs tab-split-view-wrapper:not([hasactivetab]) .tabbrowser-tab:hover .tab-background
+      - background-color: transparent
+      - outline-color: transparent
+  #tabbrowser-tabs tab-split-view-wrapper:not([hasactivetab]) .tabbrowser-tab:not([multiselected]) .tab-background
+      + outline-color: transparent
+  #tabbrowser-tabs tab-split-view-wrapper:not([hasactivetab]) .tabbrowser-tab:not([multiselected]):hover .tab-background
+      + background-color: transparent
+      + outline-color: transparent
+  #tabbrowser-tabs tab-split-view-wrapper[multiselected][big-stack]
+      + outline: 1px solid var(--tab-dragover-outline-color)
+  #tabbrowser-tabs tab-split-view-wrapper[multiselected][small-stack]
+      + outline: 1px solid var(--tab-dragover-outline-color)
+  #tabbrowser-tabs:not([secondarytext-unsupported], [orient=vertical]) .tab-label-container
+      - height: 2.7em
+      + height: var(--tab-label-height)
+  #tabbrowser-tabs[movingtab-group]
+      + --tab-dragover-outline-color: var(--dragover-tab-group-color)
+  #tabbrowser-tabs[orient=horizontal] > #pinned-drop-indicator
+      + transition-property: min-width
+      - transition-property: width
+  #tabbrowser-tabs[orient=horizontal] > #pinned-drop-indicator[visible]
+      + min-width: calc(2 * var(--size-item-large))
+      - width: calc(2 * var(--size-item-large))
+  #tabbrowser-tabs[orient=horizontal] tab-group[movingtabgroup][collapsed] > tab-split-view-wrapper[hasactivetab]
+      + display: none
+  #tabbrowser-tabs[orient=horizontal] tab-split-view-wrapper .tabbrowser-tab .tab-background
+      - --tab-min-height: 32px
+      + min-height: calc(var(--tab-min-height) - 4px)
+  #tabbrowser-tabs[orient=horizontal] tab-split-view-wrapper .tabbrowser-tab .tab-label-container
+      + height: calc(var(--tab-label-height) - 8px)
+  #tabbrowser-tabs[orient=horizontal] tab-split-view-wrapper:-moz-locale-dir(rtl)[big-stack]
+      + box-shadow: -5px 0 0 -3px var(--tab-selected-bgcolor), -3px 0 0 1px var(--tab-dragover-outline-color), -8px 0 0 -3px var(--tab-selected-bgcolor), -6px 0 0 1px var(--tab-dragover-outline-color)
+  #tabbrowser-tabs[orient=horizontal] tab-split-view-wrapper:-moz-locale-dir(rtl)[small-stack]
+      + box-shadow: -5px 0 0 -3px var(--tab-selected-bgcolor), -3px 0 0 1px var(--tab-dragover-outline-color)
+  #tabbrowser-tabs[orient=horizontal] tab-split-view-wrapper[big-stack]
+      + box-shadow: 5px 0 0 -3px var(--tab-selected-bgcolor), 3px 0 0 1px var(--tab-dragover-outline-color), 8px 0 0 -3px var(--tab-selected-bgcolor), 6px 0 0 1px var(--tab-dragover-outline-color)
+  #tabbrowser-tabs[orient=horizontal] tab-split-view-wrapper[small-stack]
+      + box-shadow: 5px 0 0 -3px var(--tab-selected-bgcolor), 3px 0 0 1px var(--tab-dragover-outline-color)
+  #tabbrowser-tabs[orient=vertical] .tabbrowser-tab:nth-child(1 of :not([hidden], [pinned]))
+      - padding-block-start: 5px
+      + padding-block-start: var(--space-xsmall)
+  #tabbrowser-tabs[orient=vertical] tab-group[movingtabgroup][collapsed] > tab-split-view-wrapper[hasactivetab]
+      + display: none
+  #tabbrowser-tabs[orient=vertical] tab-split-view-wrapper[big-stack]
+      + box-shadow: 0 6px 0 -3px var(--tab-selected-bgcolor), 0 4px var(--tab-dragover-outline-color), 0 9px 0 -3px var(--tab-selected-bgcolor), 0 7px var(--tab-dragover-outline-color)
+  #tabbrowser-tabs[orient=vertical] tab-split-view-wrapper[small-stack]
+      + box-shadow: 0 5px 0 -3px var(--tab-selected-bgcolor), 0 3px var(--tab-dragover-outline-color)
+  #tabbrowser-tabs[orient=vertical]:not([expanded]) #tabbrowser-tabs tab-split-view-wrapper .tabbrowser-tab
+      + overflow: visible
+  #tabbrowser-tabs[orient=vertical]:not([expanded]) #tabbrowser-tabs tab-split-view-wrapper:first-child
+      + margin-block-start: var(--space-xsmall)
+  .tab-group-icon.tab-group-icon
+      + --menuitem-icon-fill: light-dark(var(--tab-group-color), var(--tab-group-color-invert))
+      - fill: light-dark(var(--tab-group-color), var(--tab-group-color-invert))
+  .tab-group-icon.tab-group-icon > .toolbarbutton-icon
+      + fill: var(--menuitem-icon-fill)
+  .tab-group-icon.tab-group-icon.tab-group-icon-closed
+      + --menuitem-icon-fill: transparent
+      - fill: transparent
+  .tab-group-icon.tab-group-icon.tab-group-icon-collapsed
+      + --menuitem-icon-fill: light-dark(var(--tab-group-color-pale), var(--tab-group-color))
+      - fill: light-dark(var(--tab-group-color-pale), var(--tab-group-color))
+  .tab-icon-sound-label
+      - height: 1.3333em
+  .tab-note-editor-panel
+      - --arrowpanel-header-min-height: auto
+      - padding-block: 0
+      - padding-inline: var(--space-xsmall)
+  .tab-note-editor-panel .panel-action-row
+      - display: flex
+      - gap: var(--space-large)
+      - justify-content: space-between
+  .tab-note-editor-panel .panel-body
+      - display: flex
+      - padding-block: var(--space-medium)
+  .tab-note-editor-panel .panel-header
+      - padding-block-start: 0
+  .tab-note-editor-panel .panel-header > h1
+      - margin: var(--space-small)
+  .tab-note-editor-panel > .panel-action-row
+      + display: flex
+      + gap: var(--space-large)
+      + justify-content: space-between
+  .tab-note-editor-panel > .panel-subview-body
+      + padding-inline: var(--panel-padding)
+      + padding-top: var(--panel-subview-body-padding-block)
+  .tab-note-editor-panel > toolbarseparator
+      + padding-inline: var(--panel-padding)
+  .tab-note-editor-panel toolbarseparator
+      - padding-inline: 0
+  .tabbrowser-tab[big-stack] > .tab-stack > #tabbrowser-tabs[orient=horizontal] .tab-background
+      + box-shadow: 5px 0 0 -3px var(--tab-selected-bgcolor), 3px 0 var(--tab-dragover-outline-color), 8px 0 0 -3px var(--tab-selected-bgcolor), 6px 0 var(--tab-dragover-outline-color)
+  .tabbrowser-tab[big-stack] > .tab-stack > #tabbrowser-tabs[orient=horizontal] .tab-background:-moz-locale-dir(rtl)
+      + box-shadow: -5px 0 0 -3px var(--tab-selected-bgcolor), -3px 0 var(--tab-dragover-outline-color), -8px 0 0 -3px var(--tab-selected-bgcolor), -6px 0 var(--tab-dragover-outline-color)
+  .tabbrowser-tab[big-stack] > .tab-stack > #tabbrowser-tabs[orient=horizontal]:not([movingtab-group]) .tab-background
+      - box-shadow: 5px 0 0 -3px var(--tab-selected-bgcolor), 3px 0 var(--focus-outline-color), 8px 0 0 -3px var(--tab-selected-bgcolor), 6px 0 var(--focus-outline-color)
+  .tabbrowser-tab[big-stack] > .tab-stack > #tabbrowser-tabs[orient=horizontal]:not([movingtab-group]) .tab-background:-moz-locale-dir(rtl)
+      - box-shadow: -5px 0 0 -3px var(--tab-selected-bgcolor), -3px 0 var(--focus-outline-color), -8px 0 0 -3px var(--tab-selected-bgcolor), -6px 0 var(--focus-outline-color)
+  .tabbrowser-tab[big-stack] > .tab-stack > #tabbrowser-tabs[orient=horizontal][movingtab-group] .tab-background
+      - box-shadow: 5px 0 0 -3px var(--tab-selected-bgcolor), 3px 0 var(--dragover-tab-group-color), 8px 0 0 -3px var(--tab-selected-bgcolor), 6px 0 var(--dragover-tab-group-color)
+  .tabbrowser-tab[big-stack] > .tab-stack > #tabbrowser-tabs[orient=horizontal][movingtab-group] .tab-background:-moz-locale-dir(rtl)
+      - box-shadow: -5px 0 0 -3px var(--tab-selected-bgcolor), -3px 0 var(--dragover-tab-group-color), -8px 0 0 -3px var(--tab-selected-bgcolor), -6px 0 var(--dragover-tab-group-color)
+  .tabbrowser-tab[big-stack] > .tab-stack > #tabbrowser-tabs[orient=vertical] .tab-background
+      + box-shadow: 0 5px 0 -3px var(--tab-selected-bgcolor), 0 3px var(--tab-dragover-outline-color), 0 8px 0 -3px var(--tab-selected-bgcolor), 0 6px var(--tab-dragover-outline-color)
+  .tabbrowser-tab[big-stack] > .tab-stack > #tabbrowser-tabs[orient=vertical]:not([movingtab-group]) .tab-background
+      - box-shadow: 0 5px 0 -3px var(--tab-selected-bgcolor), 0 3px var(--focus-outline-color), 0 8px 0 -3px var(--tab-selected-bgcolor), 0 6px var(--focus-outline-color)
+  .tabbrowser-tab[big-stack] > .tab-stack > #tabbrowser-tabs[orient=vertical][movingtab-group] .tab-background
+      - box-shadow: 0 5px 0 -3px var(--tab-selected-bgcolor), 0 3px var(--dragover-tab-group-color), 0 8px 0 -3px var(--tab-selected-bgcolor), 0 6px var(--dragover-tab-group-color)
+  .tabbrowser-tab[dragtarget][multiselected]:not([small-stack], [big-stack], [hasactivetab])
+      + visibility: hidden
+  .tabbrowser-tab[small-stack] > .tab-stack > #tabbrowser-tabs[orient=horizontal] .tab-background
+      + box-shadow: 5px 0 0 -3px var(--tab-selected-bgcolor), 3px 0 var(--tab-dragover-outline-color)
+  .tabbrowser-tab[small-stack] > .tab-stack > #tabbrowser-tabs[orient=horizontal] .tab-background:-moz-locale-dir(rtl)
+      + box-shadow: -5px 0 0 -3px var(--tab-selected-bgcolor), -3px 0 var(--tab-dragover-outline-color)
+  .tabbrowser-tab[small-stack] > .tab-stack > #tabbrowser-tabs[orient=horizontal]:not([movingtab-group]) .tab-background
+      - box-shadow: 5px 0 0 -3px var(--tab-selected-bgcolor), 3px 0 var(--focus-outline-color)
+  .tabbrowser-tab[small-stack] > .tab-stack > #tabbrowser-tabs[orient=horizontal]:not([movingtab-group]) .tab-background:-moz-locale-dir(rtl)
+      - box-shadow: -5px 0 0 -3px var(--tab-selected-bgcolor), -3px 0 var(--focus-outline-color)
+  .tabbrowser-tab[small-stack] > .tab-stack > #tabbrowser-tabs[orient=horizontal][movingtab-group] .tab-background
+      - box-shadow: 5px 0 0 -3px var(--tab-selected-bgcolor), 3px 0 var(--dragover-tab-group-color)
+  .tabbrowser-tab[small-stack] > .tab-stack > #tabbrowser-tabs[orient=horizontal][movingtab-group] .tab-background:-moz-locale-dir(rtl)
+      - box-shadow: -5px 0 0 -3px var(--tab-selected-bgcolor), -3px 0 var(--dragover-tab-group-color)
+  .tabbrowser-tab[small-stack] > .tab-stack > #tabbrowser-tabs[orient=vertical] .tab-background
+      + box-shadow: 0 5px 0 -3px var(--tab-selected-bgcolor), 0 3px var(--tab-dragover-outline-color)
+  .tabbrowser-tab[small-stack] > .tab-stack > #tabbrowser-tabs[orient=vertical]:not([movingtab-group]) .tab-background
+      - box-shadow: 0 5px 0 -3px var(--tab-selected-bgcolor), 0 3px var(--focus-outline-color)
+  .tabbrowser-tab[small-stack] > .tab-stack > #tabbrowser-tabs[orient=vertical][movingtab-group] .tab-background
+      - box-shadow: 0 5px 0 -3px var(--tab-selected-bgcolor), 0 3px var(--dragover-tab-group-color)
+  :root
+      + --tab-dragover-outline-color: var(--focus-outline-color)
+      + --tab-label-height: 2.7em
+  :root[uidensity=compact]
+      + --tab-label-height: 2em
+  :root[uidensity=touch]
+      + --tab-label-height: 2.8em
+  tab-split-view-wrapper[dragtarget][multiselected]:not([small-stack], [big-stack], [hasactivetab])
+      + visibility: hidden
+  [@media (prefers-reduced-motion: no-preference)] #tabbrowser-tabs[movingtab] #tabbrowser-tabs tab-split-view-wrapper:not(:active)
+      + transition: var(--tab-dragover-transition)
+  [@media -moz-pref("browser.tabs.dragDrop.multiselectStacking")] .tabbrowser-tab[dragtarget][multiselected]:not([small-stack], [big-stack])
+      - visibility: hidden
+  [@media -moz-pref("browser.tabs.dragDrop.multiselectStacking")] tab-split-view-wrapper[dragtarget][multiselected]:not([small-stack], [big-stack])
+      - visibility: hidden
+=== browser/themes/shared/toolbarbutton-icons.css  -2 +16
+  #document-pip-return-to-opener-button
+      + list-style-image: url("chrome://global/skin/media/picture-in-picture-closed.svg")
+  #ipprotection-button.ipprotection-error:is([overflowedItem=true], [cui-areatype=panel])
+      + fill: var(--icon-color-critical)
+      + list-style-image: url("chrome://browser/content/ipprotection/assets/states/ipprotection-error.svg")
+  #ipprotection-button.ipprotection-excluded
+      + list-style-image: url("chrome://browser/content/logos/ipprotection-excluded.svg")
+      + stroke: var(--icon-color-success)
+  #ipprotection-button.ipprotection-excluded:is([overflowedItem=true], [cui-areatype=panel])
+      + fill: transparent
+      + list-style-image: url("chrome://browser/content/ipprotection/assets/states/ipprotection-excluded.svg")
+      + stroke: var(--icon-color-success)
+  #ipprotection-button.ipprotection-on:is([overflowedItem=true], [cui-areatype=panel])
+      + fill: var(--icon-color-success)
+      + list-style-image: url("chrome://browser/content/ipprotection/assets/states/ipprotection-on.svg")
+  #ipprotection-button:is([overflowedItem=true], [cui-areatype=panel])
+      + list-style-image: url("chrome://browser/content/ipprotection/assets/states/ipprotection-off.svg")
+  #ipprotection-button:is([overflowedItem=true], [cui-areatype=panel]) > .toolbarbutton-icon
+      + height: var(--icon-size-small)
+      + width: var(--icon-size-small)
+  #share-tab-button
+      + list-style-image: url("chrome://browser/skin/share.svg")
+  #smartwindow-ask-button
+      + list-style-image: url("chrome://browser/content/aiwindow/assets/ask-icon.svg")
+  #smartwindow-ask-button.sidebar-is-open
+      + list-style-image: url("chrome://global/skin/icons/close.svg")
+  .bookmark-item
+      - -moz-context-properties: fill
+      - fill: currentColor
+=== browser/themes/shared/toolbarbuttons.css  -17 +55
+  #ipprotection-button > .toolbarbutton-icon
+      + --icon-width: 48px
+      - width: calc(2 * var(--toolbarbutton-inner-padding) + 35px)
+      + width: calc(2 * var(--toolbarbutton-inner-padding) + var(--icon-width))
+  #smartwindow-ask-button
+      + --toolbarbutton-hover-background: transparent
+      + --toolbarbutton-hover-outline-color: none
+      + --toolbarbutton-outer-padding: var(--space-small)
+      + align-self: center
+      + background-image: var(--smartwindow-ask-btn-gradient)
+      + background-origin: border-box
+      + border-radius: var(--border-radius-circle)
+      + border: 1px solid var(--smartwindow-ask-btn-border-color)
+      + color: var(--smartwindow-ask-btn-text-color)
+      + flex-direction: row-reverse
+      + font-weight: var(--font-weight-semibold)
+      + height: var(--size-item-medium)
+  #smartwindow-ask-button > .toolbarbutton-icon
+      + --focus-outline: none
+      + --toolbarbutton-inner-padding: 0
+      + -moz-context-properties: fill, stroke
+      + height: var(--smartwindow-ask-btn-icon-height)
+      + stroke: var(--smartwindow-ask-btn-icon-stroke-color)
+      + width: var(--smartwindow-ask-btn-icon-width)
+  #smartwindow-ask-button > .toolbarbutton-text
+      + --focus-outline: none
+      + --toolbarbutton-inner-padding: 0
+      + display: block
+      + padding-inline-end: var(--space-xsmall)
+  #smartwindow-ask-button.sidebar-is-open
+      + --smartwindow-ask-btn-border-color: var(--smartwindow-ask-btn-border-color-opened)
+      + --smartwindow-ask-btn-text-color: var(--smartwindow-ask-btn-text-color-opened)
+      + background-image: linear-gradient(var(--smartwindow-ask-btn-bg-opened), var(--smartwindow-ask-btn-bg-opened))
+  #smartwindow-ask-button.sidebar-is-open:hover
+      + background-color: var(--smartwindow-ask-btn-bg-opened-hover)
+      + background-image: none
+  #smartwindow-ask-button:focus-visible
+      + outline: var(--focus-outline)
+  #smartwindow-ask-button:hover
+      + --smartwindow-ask-btn-border-color: var(--smartwindow-ask-btn-border-color-hover)
+  #smartwindow-ask-button:hover > :is(.toolbarbutton-icon, .toolbarbutton-text)
+      + background-color: transparent
+      + outline-color: transparent
+  .sidebar-is-open > #smartwindow-ask-button > .toolbarbutton-icon
+      + padding: var(--space-xxsmall)
+  :root
+      + --smartwindow-ask-btn-bg-opened-dark: #321342
+      + --smartwindow-ask-btn-bg-opened-hover-dark: linear-gradient(color-mix(in srgb, var(--smartwindow-ask-btn-bg-opened-dark) 85%, white), color-mix(in srgb, var(--smartwindow-ask-btn-bg-opened-dark) 85%, white))
+      + --smartwindow-ask-btn-bg-opened-hover: var(--color-violet-20)
+      + --smartwindow-ask-btn-bg-opened: transparent
+      + --smartwindow-ask-btn-border-color-hover: light-dark(var(--color-violet-80), var(--color-white))
+      + --smartwindow-ask-btn-border-color-opened: light-dark(var(--color-violet-80), transparent)
+      + --smartwindow-ask-btn-border-color: light-dark(var(--color-white), transparent)
+      + --smartwindow-ask-btn-gradient-dark: linear-gradient(83deg, #5119dc 0.73%, var(--color-violet-30) 98.05%)
+      + --smartwindow-ask-btn-gradient: linear-gradient(117deg, rgba(50, 27, 253, 0.3) -17.87%, rgba(207, 48, 226, 0.3) 52.93%, rgba(255, 153, 0, 0.3) 89.02%, rgba(245, 196, 81, 0.3) 109.44%)
+      + --smartwindow-ask-btn-icon-height: var(--size-item-small)
+      + --smartwindow-ask-btn-icon-stroke-color: light-dark(#ecbcea, var(--color-violet-40))
+      + --smartwindow-ask-btn-icon-width: var(--size-item-small)
+      + --smartwindow-ask-btn-text-color-opened: light-dark(var(--color-violet-80), var(--color-violet-10))
+      + --smartwindow-ask-btn-text-color: light-dark(var(--color-violet-80), var(--color-white))
+      + --smartwindow-toggle-shadow-color: light-dark(color-mix(in srgb, var(--color-violet-60) 20%, transparent), color-mix(in srgb, var(--color-violet-40) 20%, transparent))
+      - --toolbar-start-end-padding: 8px
+      - --toolbarbutton-active-background: color-mix(in srgb, currentColor 30%, transparent)
+      - --toolbarbutton-active-outline-color: transparent
+      - --toolbarbutton-hover-background: color-mix(in srgb, currentColor 17%, transparent)
+      - --toolbarbutton-hover-outline-color: transparent
+      - --toolbarbutton-inner-padding: 8px
+      - --toolbarbutton-outer-padding: 2px
+      - --toolbarbutton-outline-color: transparent
+      - --toolbarbutton-outline-offset: -1px
+      - --toolbarbutton-outline: 1px solid var(--toolbarbutton-outline-color)
+      - --toolbarbutton-selected-outline-color: var(--toolbarbutton-active-outline-color)
+      - --toolbarseparator-color: color-mix(in srgb, currentColor 60%, transparent)
+  :root:where([uidensity=compact])
+      - --toolbarbutton-inner-padding: 6px
+      + --toolbarbutton-inner-padding: var(--toolbarbutton-inner-padding-compact)
+  :root:where([uidensity=touch])
+      - --toolbarbutton-inner-padding: 9px
+      + --toolbarbutton-inner-padding: var(--toolbarbutton-inner-padding-touch)
+  :root[disallowReturnToOpener] #document-pip-return-to-opener-button
+      + display: none
+  [@media (display-mode: picture-in-picture)] #PanelUI-button
+      + display: none
+  [@media (forced-colors)] :root[lwtheme]
+      - --toolbarbutton-outline-color: currentColor
+  [@media (prefers-color-scheme: dark)] #smartwindow-ask-button.sidebar-is-open:hover
+      + background-image: var(--smartwindow-ask-btn-bg-opened-hover-dark), var(--smartwindow-ask-btn-gradient-dark)
+  [@media (width <= 800px)] :root:where([uidensity=touch])
+      - --toolbarbutton-inner-padding: 8px
+      + --toolbarbutton-inner-padding: var(--toolbarbutton-inner-padding-touch-narrow)
+=== browser/themes/shared/translations/panel.css  -2 +2
+  .translations-panel-button-group > button[default][disabled=true]
+      - background-color: var(--color-accent-primary)
+      - color: var(--button-text-color-primary)
+  .translations-panel-button-group > button[default][disabled]
+      + background-color: var(--color-accent-primary)
+      + color: var(--button-text-color-primary)
+=== browser/themes/shared/urlbar-searchbar.css  -41 +34
+  #searchbar-new .searchmode-switcher-title
+      - display: none
+  #urlbar .urlbar-input
+      + mask-repeat: no-repeat
+      + text-align: match-parent
+      + unicode-bidi: plaintext
+  #urlbar .urlbar-input-box
+      + direction: ltr
+      + position: relative
+  #urlbar .urlbar-input:-moz-locale-dir(rtl)
+      + text-align: right !important
+  #urlbar .urlbar-input[dir=ltr]:-moz-locale-dir(rtl)
+      + text-align: left !important
+  #urlbar .urlbar-input[dir=rtl]:-moz-locale-dir(ltr)
+      + text-align: right !important
+  .searchmode-switcher-chicklet
+      - align-items: center
+      - background-color: var(--urlbar-box-bgcolor)
+      - border-end-end-radius: var(--urlbar-inner-border-radius)
+      - border-start-end-radius: var(--urlbar-inner-border-radius)
+      - display: none
+      - height: 100%
+      - margin-inline-end: var(--urlbar-searchmodeswitcher-margin-inline-end)
+      - max-width: 40%
+  .searchmode-switcher-close
+      + display: none
+      - margin-inline-end: var(--urlbar-searchmodeswitcher-inline-padding)
+  .searchmode-switcher-popup-description
+      + font-weight: revert
+      - margin-inline: 4px
+      - padding: var(--arrowpanel-menuitem-padding)
+  .searchmode-switcher-title
+      + display: none
+      - margin-inline-end: var(--urlbar-searchmodeswitcher-inline-padding)
+      + margin-inline: var(--urlbar-searchmodeswitcher-inline-padding)
+  .searchmode-switcher-title:empty
+      - display: none
+  .share-more-button
+      - list-style-image: url("chrome://global/skin/icons/more.svg")
+  .urlbar-input
+      - mask-repeat: no-repeat
+      - text-align: match-parent
+      - unicode-bidi: plaintext
+  .urlbar-input-box
+      - direction: ltr
+      - position: relative
+  .urlbar-input:-moz-locale-dir(rtl)
+      - text-align: right !important
+  .urlbar-input[dir=ltr]:-moz-locale-dir(rtl)
+      - text-align: left !important
+  .urlbar-input[dir=rtl]:-moz-locale-dir(ltr)
+      - text-align: right !important
+  .urlbar:not(#searchbar-new)[searchmode] .searchmode-switcher-title
+      + display: inline-flex
+  .urlbar:not([focused])[domaindir=ltr] > .urlbar-input-container > .urlbar-input-box > #urlbar .urlbar-input
+      + direction: ltr
+      + unicode-bidi: embed
+  .urlbar:not([focused])[domaindir=ltr] > .urlbar-input-container > .urlbar-input-box > .urlbar-input
+      - direction: ltr
+      - unicode-bidi: embed
+  .urlbar:not([focused])[textoverflow=both] > .urlbar-input-container > .urlbar-input-box > #urlbar .urlbar-input
+      + mask-image: linear-gradient(to right, transparent, black 3ch, black calc(100% - 3ch), transparent)
+  .urlbar:not([focused])[textoverflow=both] > .urlbar-input-container > .urlbar-input-box > .urlbar-input
+      - mask-image: linear-gradient(to right, transparent, black 3ch, black calc(100% - 3ch), transparent)
+  .urlbar:not([focused])[textoverflow=left] > .urlbar-input-container > .urlbar-input-box > #urlbar .urlbar-input
+      + mask-image: linear-gradient(to right, transparent, black 3ch)
+  .urlbar:not([focused])[textoverflow=left] > .urlbar-input-container > .urlbar-input-box > .urlbar-input
+      - mask-image: linear-gradient(to right, transparent, black 3ch)
+  .urlbar:not([focused])[textoverflow=left][domaindir=rtl] > .urlbar-input-container > .urlbar-input-box > #urlbar .urlbar-input
+      + mask-image: linear-gradient(to right, transparent var(--urlbar-scheme-size), black calc(var(--urlbar-scheme-size) + 3ch))
+  .urlbar:not([focused])[textoverflow=left][domaindir=rtl] > .urlbar-input-container > .urlbar-input-box > .urlbar-input
+      - mask-image: linear-gradient(to right, transparent var(--urlbar-scheme-size), black calc(var(--urlbar-scheme-size) + 3ch))
+  .urlbar:not([focused])[textoverflow=right] > .urlbar-input-container > .urlbar-input-box > #urlbar .urlbar-input
+      + mask-image: linear-gradient(to left, transparent, black 3ch)
+  .urlbar:not([focused])[textoverflow=right] > .urlbar-input-container > .urlbar-input-box > .urlbar-input
+      - mask-image: linear-gradient(to left, transparent, black 3ch)
+  .urlbar[focused] .searchmode-switcher-chicklet
+      - background-color: var(--urlbar-box-focus-bgcolor)
+  .urlbar[searchmode] .searchmode-switcher
+      - border-end-end-radius: 0
+      - border-start-end-radius: 0
+      - margin-inline-end: 0
+  :host
+      + --urlbar-container-border-padding: calc(var(--urlbar-container-border-width) + var(--urlbar-container-padding))
+      + --urlbar-container-border-width: max(env(hairline), round(down, 1px, env(hairline)))
+      + --urlbar-container-min-width: 310px
+      + --urlbar-container-padding: round(up, 1px, env(hairline))
+      + --urlbar-margin-inline: 5px
+      + --urlbar-padding-block: 4px
+  :host[taskbartab]
+      + --urlbar-container-min-width: 275px
+  :root[lwt-toolbar-field-focus=dark] #urlbar[focused] .urlbar-addon-page-action[style*=.svg] > .urlbar-icon
+      - filter: grayscale(100%) brightness(20%) invert()
+  :root[lwt-toolbar-field=dark] #urlbar:not([focused]) .urlbar-addon-page-action[style*=.svg] > .urlbar-icon
+      - filter: grayscale(100%) brightness(20%) invert()
+  [@media (display-mode: picture-in-picture)] #page-action-buttons
+      + display: none
+  [@media (prefers-color-scheme: dark)] :root:not([lwtheme]) .urlbar-addon-page-action[style*=.svg] > .urlbar-icon
+      - filter: grayscale(100%) brightness(20%) invert()
+  [@media -moz-pref("browser.urlbar.searchModeSwitcher.featureGate") or -moz-pref("browser.urlbar.scotchBonnet.enableOverride")] .urlbar[searchmode] .searchmode-switcher-chicklet
+      - display: inline-flex
+  [@media -moz-pref("browser.urlbar.searchModeSwitcher.featureGate") or -moz-pref("browser.urlbar.scotchBonnet.enableOverride") @media not -moz-pref("browser.urlbar.unifiedSearchButton.always")] .searchmode-switcher
+      - background-color: var(--urlbar-box-bgcolor)
+  [@media -moz-pref("browser.urlbar.searchModeSwitcher.featureGate") or -moz-pref("browser.urlbar.scotchBonnet.enableOverride") @media not -moz-pref("browser.urlbar.unifiedSearchButton.always")] .searchmode-switcher-dropmarker
+      - margin-inline-start: var(--urlbar-searchmodeswitcher-inline-padding)
+  [@media -moz-pref("browser.urlbar.searchModeSwitcher.featureGate") or -moz-pref("browser.urlbar.scotchBonnet.enableOverride") @media not -moz-pref("browser.urlbar.unifiedSearchButton.always")] .urlbar:not([unifiedsearchbutton-available]) > .urlbar-input-container > .searchmode-switcher
+      - position: fixed
+      - top: -999px
+  [@media -moz-pref("extensions.webextensions.pageActionIconDarkModeFilter.enabled")] :root[lwt-toolbar-field-focus=dark] #urlbar[focused] .urlbar-addon-page-action[style*=.svg] > .urlbar-icon
+      + filter: grayscale(100%) brightness(20%) invert()
+  [@media -moz-pref("extensions.webextensions.pageActionIconDarkModeFilter.enabled")] :root[lwt-toolbar-field=dark] #urlbar:not([focused]) .urlbar-addon-page-action[style*=.svg] > .urlbar-icon
+      + filter: grayscale(100%) brightness(20%) invert()
+  [@media -moz-pref("extensions.webextensions.pageActionIconDarkModeFilter.enabled") @media (prefers-color-scheme: dark)] :root:not([lwtheme]) .urlbar-addon-page-action[style*=.svg] > .urlbar-icon
+      + filter: grayscale(100%) brightness(20%) invert()
+  [@media not -moz-pref("browser.urlbar.unifiedSearchButton.always")] .searchmode-switcher
+      + background-color: var(--urlbar-box-bgcolor)
+  [@media not -moz-pref("browser.urlbar.unifiedSearchButton.always")] .searchmode-switcher-dropmarker
+      + margin-inline-start: var(--urlbar-searchmodeswitcher-inline-padding)
+  [@media not -moz-pref("browser.urlbar.unifiedSearchButton.always")] .urlbar:not([unifiedsearchbutton-available]) > .urlbar-input-container > .searchmode-switcher
+      + position: fixed
+      + top: -999px
+=== browser/themes/shared/urlbar-variables.css (new file)  -0 +8
+=== browser/themes/shared/urlbarView.css  -4 +55
+  .urlbarView-row:not([selected], :hover) .urlbarView-row[nova] .urlbarView-bottom-separator
+      + display: none
+  .urlbarView-row:not([selected], :hover) .urlbarView-row[nova] .urlbarView-url
+      + display: none
+  .urlbarView-row[nova] .urlbarView-bottom-label
+      + text-wrap: nowrap
+  .urlbarView-row[nova] .urlbarView-bottom-separator::before
+      + color: var(--text-color-deemphasized)
+      + content: "·"
+      + margin: 0 0.4em
+  .urlbarView-row[nova] .urlbarView-row-body-bottom
+      + align-items: baseline
+      + display: flex
+      + flex-direction: row
+      + flex-wrap: nowrap
+      + min-width: 0
+  .urlbarView-row[nova] .urlbarView-subtitle-separator::before
+      + color: var(--text-color-deemphasized)
+      + content: "·"
+      + margin: 0 0.4em
+  .urlbarView-row[nova] .urlbarView-title
+      + font-weight: var(--font-weight-semibold)
+  .urlbarView-row[nova] .urlbarView-url
+      + color: inherit
+      + font-size: inherit
+      + line-height: inherit
+      + text-wrap: nowrap
+  .urlbarView-row[rich-suggestion] > .urlbarView-row-inner > .urlbarView-favicon[icon-size=38]
+      - flex-basis: 38px
+      - height: 38px
+      - width: 38px
+  .urlbarView-row[sponsored] .urlbarView-row[nova] .urlbarView-bottom-separator
+      + display: none
+  .urlbarView-row[sponsored] .urlbarView-row[nova] .urlbarView-url
+      + display: none
+  .urlbarView-row[type$=_adm_sponsored][icon-size=16] > .urlbarView-row-inner
+      - padding-block: 0
+  :host
+      + --urlbarview-action-button-background-color: color-mix(in srgb, var(--urlbarView-hover-background) 50%, transparent)
+      + --urlbarview-action-button-hover-background-color: var(--urlbarView-hover-background)
+      + --urlbarview-action-color: LinkText
+      + --urlbarview-action-slide-in-distance: 200px
+      + --urlbarview-favicon-margin-end: var(--urlbarView-icon-margin-end)
+      + --urlbarview-favicon-margin-start: var(--urlbarView-icon-margin-start)
+      + --urlbarview-favicon-width: 16px
+      + --urlbarview-highlight-background: SelectedItem
+      + --urlbarview-highlight-color: SelectedItemText
+      + --urlbarview-hover-background: var(--arrowpanel-dimmed)
+      + --urlbarview-icon-margin-end: calc(var(--urlbar-icon-padding) + var(--identity-box-margin-inline))
+      + --urlbarview-icon-margin-start: 0px
+      + --urlbarview-item-block-padding: 6px
+      + --urlbarview-item-inline-padding: var(--urlbar-icon-padding)
+      + --urlbarview-labeled-row-label-top: calc(-1.27em - 2px)
+      + --urlbarview-labeled-row-margin-top: calc(1.46em + 4px)
+      + --urlbarview-labeled-tip-margin-top-extra: 8px
+      + --urlbarview-result-button-background-opacity: 60%
+      + --urlbarview-result-button-hover-background-color: color-mix(in srgb, var(--toolbar-field-focus-color) var(--urlbarView-result-button-background-opacity), transparent)
+      + --urlbarview-result-button-hover-color: var(--toolbar-field-focus-background-color)
+      + --urlbarview-result-button-selected-background-color: color-mix(in srgb, var(--toolbar-field-focus-background-color) var(--urlbarView-result-button-background-opacity), transparent)
+      + --urlbarview-result-button-selected-color: var(--toolbar-field-focus-color)
+      + --urlbarview-result-button-size: 24px
+      + --urlbarview-results-padding: 7px
+      + --urlbarview-rich-suggestion-default-icon-size: 28px
+      + --urlbarview-row-gutter: 2px
+      + --urlbarview-secondary-text-color: color-mix(in srgb, currentColor 73%, transparent)
+      + --urlbarview-separator-color: color-mix(in srgb, currentColor 14%, transparent)
+      + --urlbarview-small-font-size: 0.85em
+      + --urlbarview-top-pick-large-icon-box-size: 52px
+  :host:-moz-locale-dir(rtl)
+      + --urlbarview-action-slide-in-distance: -200px
+  :host[lwtheme]
+      + --urlbarview-action-color: light-dark(rgb(91, 91, 102), rgb(191, 191, 201))
+      + --urlbarview-highlight-background: light-dark(rgb(0, 99, 255), rgb(0, 99, 225))
+      + --urlbarview-highlight-color: white
+=== browser/themes/windows/sanitizeDialog.css (removed file)  -3 +0
+=== toolkit/content/widgets/moz-badge/moz-badge.css  -2 +5
+  .moz-badge
+      + border: 1px solid var(--badge-border-color)
+      - border: 1px solid var(--border-color)
+      + color: var(--badge-text-color)
+      - color: var(--text-color)
+  :host([type=new]) .moz-badge
+      + background-color: var(--badge-background-color-filled)
+      + border-color: var(--badge-border-color-filled)
+      + color: var(--badge-text-color-filled)
+=== toolkit/content/widgets/moz-box-common.css  -8 +23
+  .button
+      + background-color: var(--box-button-background-color)
+      - background-color: var(--button-background-color-ghost)
+      + color: var(--box-button-text-color)
+      - color: var(--button-text-color-ghost)
+  .button:disabled
+      + background-color: var(--box-button-background-color-disabled)
+      - background-color: var(--button-background-color-ghost-disabled)
+      + color: var(--box-button-text-color-disabled)
+      - color: var(--button-text-color-ghost-disabled)
+  .button:hover
+      + background-color: var(--box-button-background-color-hover)
+      - background-color: var(--button-background-color-ghost-hover)
+      + color: var(--box-button-text-color-hover)
+      - color: var(--button-text-color-ghost-hover)
+  .button:hover:active:not(:disabled)
+      + background-color: var(--box-button-background-color-active)
+      - background-color: var(--button-background-color-ghost-active)
+      + color: var(--box-button-text-color-active)
+      - color: var(--button-text-color-ghost-active)
+  [@layer box-common] .button .icon:not(.nav-icon)
+      + fill: var(--box-icon-start-fill, var(--button-icon-fill))
+      + stroke: var(--box-icon-start-stroke, var(--button-icon-stroke))
+  [@layer box-common] :host
+      + --box-button-background-color-active: var(--button-background-color-menu-active)
+      + --box-button-background-color-disabled: var(--button-background-color-menu-disabled)
+      + --box-button-background-color-hover: var(--button-background-color-menu-hover)
+      + --box-button-background-color: var(--button-background-color-menu)
+      + --box-button-text-color-active: var(--button-text-color-menu-active)
+      + --box-button-text-color-disabled: var(--button-text-color-menu-disabled)
+      + --box-button-text-color-hover: var(--button-text-color-menu-hover)
+      + --box-button-text-color: var(--button-text-color-menu)
+      + --box-icon-stroke: var(--box-icon-fill)
+  [@layer box-common @media (prefers-contrast)] .button .icon
+      + --box-icon-fill: var(--button-icon-fill)
+      + --box-icon-start-fill: var(--box-icon-fill)
+      + --box-icon-start-stroke: var(--box-icon-stroke)
+      + --box-icon-stroke: var(--button-icon-stroke)
+=== toolkit/content/widgets/moz-box-item/moz-box-item.css  -2 +5
+  .handle
+      - fill: currentColor
+      + fill: var(--text-color)
+      + flex-shrink: 0
+  :host([layout$=-icon]) .text-content.has-icon.has-description
+      + grid-template-areas: "icon label" "icon description"
+  :host([layout=large-icon]) .text-content.has-icon.has-description
+      - grid-template-areas: "icon label" "icon description"
+  :host([layout=medium-icon])
+      + --box-icon-size: var(--icon-size-large)
+  :host([static])
+      + padding-inline-start: calc(var(--button-size-icon) + var(--space-small))
+=== toolkit/content/widgets/moz-reorderable-list/moz-reorderable-list.css  -2 +3
+  .indicator
+      - height: 2px
+      + height: var(--moz-reorderable-list-indicator-height)
+      - margin-block: -1px
+      + margin-block: calc(-1 * var(--moz-reorderable-list-indicator-height))
+  :host
+      + --moz-reorderable-list-indicator-height: 2px
+=== toolkit/content/widgets/moz-visual-picker/moz-visual-picker-item.css  -1 +8
+  .picker-item
+      + flex: 1
+  .picker-item .description
+      + color: var(--text-color-deemphasized)
+      + font-size: var(--font-size-small)
+      + margin: 0
+  .picker-item .label
+      - padding: var(--space-small)
+  .picker-item .label + .description
+      + margin-block-start: var(--space-xsmall)
+  .picker-item .text-content:has(.label, .description)
+      + padding: var(--space-small) var(--space-medium) var(--space-medium)
+      + text-align: center
+  :host
+      + display: flex
+=== toolkit/content/widgets/panel-list/panel-list.css  -5 +11
+  :host
+      + --panel-list-background-color: var(--background-color-box)
+      + --panel-list-border-color: var(--border-color-deemphasized)
+      + --panel-list-border-radius: var(--border-radius-small)
+      + --panel-list-box-shadow: var(--box-shadow-popup)
+      + --panel-list-color: var(--text-color)
+      - background-color: var(--background-color-box)
+      + background-color: var(--panel-list-background-color)
+      - border-radius: var(--border-radius-small)
+      + border-radius: var(--panel-list-border-radius)
+      - box-shadow: var(--box-shadow-popup)
+      + box-shadow: var(--panel-list-box-shadow)
+      + color: var(--panel-list-color)
+      - color: var(--text-color)
+      + display: block
+  :host(:not([inxulpanel]))
+      - border: 1px solid var(--border-color-deemphasized)
+      + border: 1px solid var(--panel-list-border-color)
+=== toolkit/themes/linux/global/richlistbox.css  -1 +1
+  richlistbox[disabled=true]
+      - color: GrayText
+  richlistbox[disabled]
+      + color: GrayText
+=== toolkit/themes/osx/global/button.css  -2 +2
+  button:where([default=true]:not(:-moz-window-inactive))
+      - color: -moz-mac-defaultbuttontext
+  button:where([default]:not(:-moz-window-inactive))
+      + color: -moz-mac-defaultbuttontext
+  button:where([disabled=true])
+      - color: GrayText
+  button:where([disabled])
+      + color: GrayText
+=== toolkit/themes/osx/global/richlistbox.css  -1 +1
+  richlistbox[disabled=true]
+      - color: GrayText
+  richlistbox[disabled]
+      + color: GrayText
+=== toolkit/themes/osx/global/wizard.css  -2 +2
+  :host([data-branded=true]) .wizard-header-icon
+      - height: 48px
+      + height: var(--size-image-small)
+      - width: 48px
+      + width: var(--size-image-small)
+=== toolkit/themes/shared/aboutNetError.css  -1 +2
+  [@media -moz-pref("security.certerrors.felt-privacy-v1")] .felt-privacy-container > .container
+      + width: 100%
+  [@media -moz-pref("security.certerrors.felt-privacy-v1")] net-error-card
+      - margin-top: 150px
+      + margin-top: calc(150px - var(--error-page-padding, 0px))
+=== toolkit/themes/shared/alert.css  -4 +2
+  #alertImage
+      - height: 80px
+      + height: var(--size-image-xlarge)
+      - max-height: 80px
+      - max-width: 80px
+      - width: 80px
+      + width: var(--size-image-xlarge)
+=== toolkit/themes/shared/checkbox.css  -2 +2
+  checkbox[disabled=true]:not([native]) > .checkbox-label-box
+      - opacity: 0.4
+  checkbox[disabled=true][native]
+      - color: GrayText
+  checkbox[disabled]:not([native]) > .checkbox-label-box
+      + opacity: 0.4
+  checkbox[disabled][native]
+      + color: GrayText
+=== toolkit/themes/shared/colorpicker-common.css  -8 +3
+  .spectrum-checker
+      - background-color: #eee
+      - background-image: linear-gradient(45deg, #ccc 25%, transparent 25%, transparent 75%, #ccc 75%, #ccc), linear-gradient(45deg, #ccc 25%, transparent 25%, transparent 75%, #ccc 75%, #ccc)
+      + background-image: repeating-conic-gradient(#ccc 0 25%, white 0 50%)
+      - background-position: 0 0, 6px 6px
+  .spectrum-color-preview
+      - background-color: #fff
+      + background-image: linear-gradient(var(--overlay-color)), repeating-conic-gradient(#ccc 0 25%, white 0 50%)
+      - background-image: linear-gradient(var(--overlay-color), var(--overlay-color)), linear-gradient(45deg, #ccc 25%, transparent 25%, transparent 75%, #ccc 75%), linear-gradient(45deg, #ccc 25%, transparent 25%, transparent 75%, #ccc 75%)
+      - background-position: 0 0, 6px 6px
+      + border: 1px solid color(srgb 0.5 0.5 0.5 / 0.5)
+      - border: 1px solid transparent
+  .spectrum-color-preview.high-luminance
+      - border-color: #ccc
+=== toolkit/themes/shared/design-system/dist/tokens-brand.css  -0 +2
+  [@layer tokens-foundation] :host(.anonymous-content-host)
+      + --table-header-text-color: light-dark(var(--color-white), var(--color-gray-100))
+  [@layer tokens-foundation] :root
+      + --table-header-text-color: light-dark(var(--color-white), var(--color-gray-100))
+=== toolkit/themes/shared/design-system/dist/tokens-platform.css  -2 +4
+  [@layer tokens-foundation] :host(.anonymous-content-host)
+      - --background-color-box-info: color-mix(in srgb, currentColor 20%, transparent)
+      + --background-color-box-info: color-mix(in srgb, currentColor 6%, transparent)
+      + --table-header-text-color: AccentColorText
+  [@layer tokens-foundation] :root
+      - --background-color-box-info: color-mix(in srgb, currentColor 20%, transparent)
+      + --background-color-box-info: color-mix(in srgb, currentColor 6%, transparent)
+      + --table-header-text-color: AccentColorText
+=== toolkit/themes/shared/design-system/dist/tokens-shared.css  -34 +186
+  [@layer tokens-forced-colors @media (forced-colors)] :host(.anonymous-content-host)
+      + --badge-background-color-filled: AccentColor
+      + --badge-background-color: Canvas
+      + --badge-border-color-filled: CanvasText
+      + --badge-text-color-filled: AccentColorText
+      + --badge-text-color: CanvasText
+      + --button-background-color-menu-active: var(--button-background-color-primary)
+      + --button-background-color-menu-hover: var(--button-background-color-primary)
+      + --button-text-color-menu-active: var(--button-text-color-primary)
+      + --button-text-color-menu-hover: var(--button-text-color-primary)
+      + --table-background-color: Canvas
+      + --table-border-color: CanvasText
+      + --table-header-background-color: AccentColor
+      + --table-header-text-color: AccentColorText
+  [@layer tokens-forced-colors @media (forced-colors)] :root
+      + --badge-background-color-filled: AccentColor
+      + --badge-background-color: Canvas
+      + --badge-border-color-filled: CanvasText
+      + --badge-text-color-filled: AccentColorText
+      + --badge-text-color: CanvasText
+      + --button-background-color-menu-active: var(--button-background-color-primary)
+      + --button-background-color-menu-hover: var(--button-background-color-primary)
+      + --button-text-color-menu-active: var(--button-text-color-primary)
+      + --button-text-color-menu-hover: var(--button-text-color-primary)
+      + --table-background-color: Canvas
+      + --table-border-color: CanvasText
+      + --table-header-background-color: AccentColor
+      + --table-header-text-color: AccentColorText
+  [@layer tokens-foundation] :host(.anonymous-content-host)
+      + --badge-background-color-filled: light-dark(var(--color-green-70), var(--color-green-40))
+      + --badge-background-color: transparent
+      + --badge-border-color-filled: light-dark(rgba(251, 251, 254, 0.4), rgba(21, 20, 26, 0.4))
+      + --badge-border-color: var(--border-color)
+      + --badge-text-color-filled: light-dark(var(--color-white), var(--color-gray-100))
+      + --badge-text-color: var(--text-color)
+      + --button-background-color-menu-active: var(--button-background-color-ghost-active)
+      + --button-background-color-menu-disabled: var(--button-background-color-ghost-disabled)
+      + --button-background-color-menu-hover: var(--button-background-color-ghost-hover)
+      + --button-background-color-menu: var(--button-background-color-ghost)
+      + --button-text-color-menu-active: var(--button-text-color-ghost-active)
+      + --button-text-color-menu-disabled: var(--button-text-color-ghost-disabled)
+      + --button-text-color-menu-hover: var(--button-text-color-ghost-hover)
+      + --button-text-color-menu: var(--button-text-color-ghost)
+      + --dimension-100: 100px
+      + --dimension-12: 12px
+      + --dimension-16: 16px
+      + --dimension-200: 200px
+      + --dimension-20: 20px
+      + --dimension-24: 24px
+      + --dimension-2: 2px
+      + --dimension-300: 300px
+      + --dimension-32: 32px
+      + --dimension-400: 400px
+      + --dimension-40: 40px
+      + --dimension-48: 48px
+      + --dimension-4: 4px
+      + --dimension-500: 500px
+      + --dimension-56: 56px
+      + --dimension-64: 64px
+      + --dimension-80: 80px
+      + --dimension-8: 8px
+      + --dimension-96: 96px
+      + --dimension-relative-0125: 0.125rem
+      + --dimension-relative-025: 0.25rem
+      + --dimension-relative-050: 0.5rem
+      + --dimension-relative-075: 0.75rem
+      + --dimension-relative-100: 1rem
+      + --dimension-relative-125: 1.25rem
+      + --dimension-relative-150: 1.5rem
+      + --dimension-relative-200: 2rem
+      + --dimension-relative-250: 2.5rem
+      + --dimension-relative-300: 3rem
+      + --dimension-relative-350: 3.5rem
+      + --dimension-relative-400: 4rem
+      + --dimension-relative-500: 5rem
+      + --dimension-relative-600: 6rem
+      + --icon-size-large: var(--dimension-24)
+      - --icon-size-large: var(--size-item-medium)
+      - --icon-size-medium: 20px
+      + --icon-size-medium: var(--dimension-20)
+      + --icon-size-small: var(--dimension-16)
+      - --icon-size-small: var(--size-item-small)
+      + --icon-size-xlarge: var(--dimension-32)
+      - --icon-size-xlarge: var(--size-item-large)
+      + --icon-size-xsmall: var(--dimension-12)
+      - --icon-size-xsmall: var(--size-item-xsmall)
+      + --size-image-large: var(--dimension-64)
+      + --size-image-medium: var(--dimension-56)
+      + --size-image-small: var(--dimension-48)
+      + --size-image-xlarge: var(--dimension-80)
+      + --size-image-xsmall: var(--dimension-40)
+      + --size-image-xxlarge: var(--dimension-96)
+      - --size-item-large: 32px
+      + --size-item-large: var(--dimension-32)
+      - --size-item-medium: 24px
+      + --size-item-medium: var(--dimension-24)
+      - --size-item-small: 16px
+      + --size-item-small: var(--dimension-16)
+      - --size-item-xlarge: 48px
+      + --size-item-xlarge: var(--dimension-48)
+      - --size-item-xsmall: 12px
+      + --size-item-xsmall: var(--dimension-12)
+      + --size-layout-large: var(--dimension-400)
+      + --size-layout-medium: var(--dimension-300)
+      + --size-layout-small: var(--dimension-200)
+      + --size-layout-xlarge: var(--dimension-500)
+      + --size-layout-xsmall: var(--dimension-100)
+      + --size-sidebar-narrow: 118px
+      + --size-sidebar: 280px
+      - --space-large: calc(4 * var(--space-xsmall))
+      + --space-large: var(--dimension-relative-100)
+      - --space-medium: calc(3 * var(--space-xsmall))
+      + --space-medium: var(--dimension-relative-075)
+      - --space-small: calc(2 * var(--space-xsmall))
+      + --space-small: var(--dimension-relative-050)
+      - --space-xlarge: calc(6 * var(--space-xsmall))
+      + --space-xlarge: var(--dimension-relative-150)
+      - --space-xsmall: 0.267rem
+      + --space-xsmall: var(--dimension-relative-025)
+      - --space-xxlarge: calc(8 * var(--space-xsmall))
+      + --space-xxlarge: var(--dimension-relative-200)
+      - --space-xxsmall: calc(0.5 * var(--space-xsmall))
+      + --space-xxsmall: var(--dimension-relative-0125)
+      + --table-background-color: light-dark(#f8f8fa, rgb(35, 34, 43))
+      + --table-border-color: color-mix(in srgb, currentColor 41%, transparent)
+      + --table-header-background-color: var(--color-accent-primary)
+  [@layer tokens-foundation] :root
+      + --badge-background-color-filled: light-dark(var(--color-green-70), var(--color-green-40))
+      + --badge-background-color: transparent
+      + --badge-border-color-filled: light-dark(rgba(251, 251, 254, 0.4), rgba(21, 20, 26, 0.4))
+      + --badge-border-color: var(--border-color)
+      + --badge-text-color-filled: light-dark(var(--color-white), var(--color-gray-100))
+      + --badge-text-color: var(--text-color)
+      + --button-background-color-menu-active: var(--button-background-color-ghost-active)
+      + --button-background-color-menu-disabled: var(--button-background-color-ghost-disabled)
+      + --button-background-color-menu-hover: var(--button-background-color-ghost-hover)
+      + --button-background-color-menu: var(--button-background-color-ghost)
+      + --button-text-color-menu-active: var(--button-text-color-ghost-active)
+      + --button-text-color-menu-disabled: var(--button-text-color-ghost-disabled)
+      + --button-text-color-menu-hover: var(--button-text-color-ghost-hover)
+      + --button-text-color-menu: var(--button-text-color-ghost)
+      + --dimension-100: 100px
+      + --dimension-12: 12px
+      + --dimension-16: 16px
+      + --dimension-200: 200px
+      + --dimension-20: 20px
+      + --dimension-24: 24px
+      + --dimension-2: 2px
+      + --dimension-300: 300px
+      + --dimension-32: 32px
+      + --dimension-400: 400px
+      + --dimension-40: 40px
+      + --dimension-48: 48px
+      + --dimension-4: 4px
+      + --dimension-500: 500px
+      + --dimension-56: 56px
+      + --dimension-64: 64px
+      + --dimension-80: 80px
+      + --dimension-8: 8px
+      + --dimension-96: 96px
+      + --dimension-relative-0125: 0.125rem
+      + --dimension-relative-025: 0.25rem
+      + --dimension-relative-050: 0.5rem
+      + --dimension-relative-075: 0.75rem
+      + --dimension-relative-100: 1rem
+      + --dimension-relative-125: 1.25rem
+      + --dimension-relative-150: 1.5rem
+      + --dimension-relative-200: 2rem
+      + --dimension-relative-250: 2.5rem
+      + --dimension-relative-300: 3rem
+      + --dimension-relative-350: 3.5rem
+      + --dimension-relative-400: 4rem
+      + --dimension-relative-500: 5rem
+      + --dimension-relative-600: 6rem
+      + --icon-size-large: var(--dimension-24)
+      - --icon-size-large: var(--size-item-medium)
+      - --icon-size-medium: 20px
+      + --icon-size-medium: var(--dimension-20)
+      + --icon-size-small: var(--dimension-16)
+      - --icon-size-small: var(--size-item-small)
+      + --icon-size-xlarge: var(--dimension-32)
+      - --icon-size-xlarge: var(--size-item-large)
+      + --icon-size-xsmall: var(--dimension-12)
+      - --icon-size-xsmall: var(--size-item-xsmall)
+      + --size-image-large: var(--dimension-64)
+      + --size-image-medium: var(--dimension-56)
+      + --size-image-small: var(--dimension-48)
+      + --size-image-xlarge: var(--dimension-80)
+      + --size-image-xsmall: var(--dimension-40)
+      + --size-image-xxlarge: var(--dimension-96)
+      - --size-item-large: 32px
+      + --size-item-large: var(--dimension-32)
+      - --size-item-medium: 24px
+      + --size-item-medium: var(--dimension-24)
+      - --size-item-small: 16px
+      + --size-item-small: var(--dimension-16)
+      - --size-item-xlarge: 48px
+      + --size-item-xlarge: var(--dimension-48)
+      - --size-item-xsmall: 12px
+      + --size-item-xsmall: var(--dimension-12)
+      + --size-layout-large: var(--dimension-400)
+      + --size-layout-medium: var(--dimension-300)
+      + --size-layout-small: var(--dimension-200)
+      + --size-layout-xlarge: var(--dimension-500)
+      + --size-layout-xsmall: var(--dimension-100)
+      + --size-sidebar-narrow: 118px
+      + --size-sidebar: 280px
+      - --space-large: calc(4 * var(--space-xsmall))
+      + --space-large: var(--dimension-relative-100)
+      - --space-medium: calc(3 * var(--space-xsmall))
+      + --space-medium: var(--dimension-relative-075)
+      - --space-small: calc(2 * var(--space-xsmall))
+      + --space-small: var(--dimension-relative-050)
+      - --space-xlarge: calc(6 * var(--space-xsmall))
+      + --space-xlarge: var(--dimension-relative-150)
+      - --space-xsmall: 0.267rem
+      + --space-xsmall: var(--dimension-relative-025)
+      - --space-xxlarge: calc(8 * var(--space-xsmall))
+      + --space-xxlarge: var(--dimension-relative-200)
+      - --space-xxsmall: calc(0.5 * var(--space-xsmall))
+      + --space-xxsmall: var(--dimension-relative-0125)
+      + --table-background-color: light-dark(#f8f8fa, rgb(35, 34, 43))
+      + --table-border-color: color-mix(in srgb, currentColor 41%, transparent)
+      + --table-header-background-color: var(--color-accent-primary)
+=== toolkit/themes/shared/design-system/src/panel.css (new file)  -0 +19
+=== toolkit/themes/shared/design-system/src/toolbar.css (new file)  -0 +59
+=== toolkit/themes/shared/error-pages.css  -2 +4
+  body
+      + --error-page-padding: 0px
+  [@media only screen and (max-height: 480px)] body
+      + --error-page-padding: 38px
+      - padding-bottom: 38px
+      + padding-bottom: var(--error-page-padding)
+      - padding-top: 38px
+      + padding-top: var(--error-page-padding)
+=== toolkit/themes/shared/findbar.css  -2 +2
+  .findbar-find-next[disabled=true] > .toolbarbutton-icon
+      - opacity: var(--toolbarbutton-disabled-opacity)
+  .findbar-find-next[disabled] > .toolbarbutton-icon
+      + opacity: var(--toolbarbutton-disabled-opacity)
+  .findbar-find-previous[disabled=true] > .toolbarbutton-icon
+      - opacity: var(--toolbarbutton-disabled-opacity)
+  .findbar-find-previous[disabled] > .toolbarbutton-icon
+      + opacity: var(--toolbarbutton-disabled-opacity)
+=== toolkit/themes/shared/global-shared.css  -35 +2
+  #ContentSelectDropdown menuitem[indented] > .menu-text
+      + padding-inline-start: 2em
+  .contentSelectDropdown-ingroup .menu-text
+      - padding-inline-start: 2em
+  :root
+      - --arrowpanel-background: Field
+      - --arrowpanel-border-color: ThreeDShadow
+      - --arrowpanel-border-radius: 8px
+      - --arrowpanel-color: FieldText
+      - --arrowpanel-dimmed-further: color-mix(in srgb, currentColor 30%, transparent)
+      - --arrowpanel-dimmed: color-mix(in srgb, currentColor 17%, transparent)
+      - --arrowpanel-menuitem-border-radius: 4px
+      - --arrowpanel-menuitem-margin-block: 0px
+      - --arrowpanel-menuitem-margin-inline: 8px
+      - --arrowpanel-menuitem-margin: var(--arrowpanel-menuitem-margin-block) var(--arrowpanel-menuitem-margin-inline)
+      - --arrowpanel-menuitem-padding-block: 8px
+      - --arrowpanel-menuitem-padding-inline: 8px
+      - --arrowpanel-menuitem-padding: var(--arrowpanel-menuitem-padding-block) var(--arrowpanel-menuitem-padding-inline)
+      - --arrowpanel-padding: 16px
+      - --arrowpanel-shadow-margin: 4px
+      - --toolbar-bgcolor: color-mix(in srgb, -moz-dialog 85%, white)
+      - --toolbar-color: -moz-dialogtext
+      - --toolbar-field-background-color: Field
+      - --toolbar-field-border-color: var(--input-border-color)
+      - --toolbar-field-color: FieldText
+      - --toolbar-field-focus-background-color: Field
+      - --toolbar-field-focus-border-color: color-mix(in srgb, var(--focus-outline-color) 50%, transparent)
+      - --toolbar-field-focus-color: FieldText
+      - --toolbarbutton-disabled-opacity: 0.4
+      - --toolbarbutton-icon-fill-attention-text: AccentColorText
+      - --toolbarbutton-icon-fill-attention: AccentColor
+      - --toolbarbutton-icon-fill: currentColor
+  :root[lwtheme]
+      - --toolbar-bgcolor: rgba(255, 255, 255, 0.4)
+      - --toolbar-color: var(--lwt-text-color, inherit)
+      - --toolbarbutton-icon-fill-attention-text-dark: rgb(28, 27, 34)
+      - --toolbarbutton-icon-fill-attention-text-light: rgb(240, 240, 244)
+      - --toolbarbutton-icon-fill-attention-text: light-dark(var(--toolbarbutton-icon-fill-attention-text-light), var(--toolbarbutton-icon-fill-attention-text-dark))
+      - --toolbarbutton-icon-fill-attention: light-dark(rgb(0, 97, 224), rgb(0, 221, 255))
+  xul|label[disabled=true]
+      - color: GrayText
+  xul|label[disabled]
+      + color: GrayText
+=== toolkit/themes/shared/in-content/common-shared.css  -67 +51
+  #categories
+      + width: var(--categories-width)
+      - width: var(--in-content-sidebar-width)
+  :host(.anonymous-content-host)
+      + --categories-width: var(--size-sidebar)
+      - --in-content-sidebar-width: 280px
+      - --in-content-table-background: light-dark(#f8f8fa, rgb(35, 34, 43))
+      - --in-content-table-border-color: var(--border-color)
+      - --in-content-table-header-background: var(--button-background-color-primary)
+      - --in-content-table-header-color: var(--button-text-color-primary)
+  :root
+      + --categories-width: var(--size-sidebar)
+      - --in-content-sidebar-width: 280px
+      - --in-content-table-background: light-dark(#f8f8fa, rgb(35, 34, 43))
+      - --in-content-table-border-color: var(--border-color)
+      - --in-content-table-header-background: var(--button-background-color-primary)
+      - --in-content-table-header-color: var(--button-text-color-primary)
+  button.text-link:is(:not([disabled=true]), :enabled):hover
+      - color: var(--link-color-hover)
+  button.text-link:is(:not([disabled=true]), :enabled):hover:active
+      - color: var(--link-color-active)
+      - text-decoration: none
+  button.text-link:is(:not([disabled]), :enabled):hover
+      + color: var(--link-color-hover)
+  button.text-link:is(:not([disabled]), :enabled):hover:active
+      + color: var(--link-color-active)
+      + text-decoration: none
+  xul|button.primary:not([disabled=true]):hover
+      - background-color: var(--button-background-color-primary-hover)
+      - border-color: var(--button-border-color-primary-hover)
+      - color: var(--button-text-color-primary-hover)
+  xul|button.primary:not([disabled=true]):hover:active
+      - background-color: var(--button-background-color-primary-active)
+      - border-color: var(--button-border-color-primary-active)
+      - color: var(--button-text-color-primary-active)
+  xul|button.primary:not([disabled]):hover
+      + background-color: var(--button-background-color-primary-hover)
+      + border-color: var(--button-border-color-primary-hover)
+      + color: var(--button-text-color-primary-hover)
+  xul|button.primary:not([disabled]):hover:active
+      + background-color: var(--button-background-color-primary-active)
+      + border-color: var(--button-border-color-primary-active)
+      + color: var(--button-text-color-primary-active)
+  xul|button:not([disabled=true]):hover
+      - background-color: var(--button-background-color-hover)
+      - border-color: var(--button-border-color-hover)
+      - color: var(--button-text-color-hover)
+  xul|button:not([disabled=true]):hover:active
+      - background-color: var(--button-background-color-active)
+      - border-color: var(--button-border-color-active)
+      - color: var(--button-text-color-active)
+  xul|button:not([disabled]):hover
+      + background-color: var(--button-background-color-hover)
+      + border-color: var(--button-border-color-hover)
+      + color: var(--button-text-color-hover)
+  xul|button:not([disabled]):hover:active
+      + background-color: var(--button-background-color-active)
+      + border-color: var(--button-border-color-active)
+      + color: var(--button-text-color-active)
+  xul|button[default]:not([disabled=true]):hover
+      - background-color: var(--button-background-color-primary-hover)
+      - border-color: var(--button-border-color-primary-hover)
+      - color: var(--button-text-color-primary-hover)
+  xul|button[default]:not([disabled=true]):hover:active
+      - background-color: var(--button-background-color-primary-active)
+      - border-color: var(--button-border-color-primary-active)
+      - color: var(--button-text-color-primary-active)
+  xul|button[default]:not([disabled]):hover
+      + background-color: var(--button-background-color-primary-hover)
+      + border-color: var(--button-border-color-primary-hover)
+      + color: var(--button-text-color-primary-hover)
+  xul|button[default]:not([disabled]):hover:active
+      + background-color: var(--button-background-color-primary-active)
+      + border-color: var(--button-border-color-primary-active)
+      + color: var(--button-text-color-primary-active)
+  xul|button[disabled=true]
+      - opacity: 0.4
+  xul|button[disabled]
+      + opacity: 0.4
+  xul|checkbox[disabled=true]
+      - color: inherit
+  xul|checkbox[disabled=true] > .checkbox-label-box
+      - opacity: 0.5
+  xul|checkbox[disabled]
+      + color: inherit
+  xul|checkbox[disabled] > .checkbox-label-box
+      + opacity: 0.5
+  xul|label[disabled=true]
+      - color: inherit
+      - opacity: 0.5
+  xul|label[disabled]
+      + color: inherit
+      + opacity: 0.5
+  xul|menulist > xul|menupopup > xul|menu:not([disabled=true])[_moz-menuactive=true]
+      - background-color: var(--background-color-list-item-hover)
+      - color: var(--text-color-list-item-hover)
+  xul|menulist > xul|menupopup > xul|menu:not([disabled=true])[selected=true]
+      - background-color: var(--color-accent-primary-selected)
+      - color: var(--text-color-accent-primary-selected)
+  xul|menulist > xul|menupopup > xul|menu:not([disabled])[_moz-menuactive=true]
+      + background-color: var(--background-color-list-item-hover)
+      + color: var(--text-color-list-item-hover)
+  xul|menulist > xul|menupopup > xul|menu:not([disabled])[selected]
+      + background-color: var(--color-accent-primary-selected)
+      + color: var(--text-color-accent-primary-selected)
+  xul|menulist > xul|menupopup > xul|menu[disabled=true]
+      - background-color: transparent
+      - color: #999
+  xul|menulist > xul|menupopup > xul|menu[disabled]
+      + background-color: transparent
+      + color: #999
+  xul|menulist > xul|menupopup > xul|menuitem:not([disabled=true])[_moz-menuactive=true]
+      - background-color: var(--background-color-list-item-hover)
+      - color: var(--text-color-list-item-hover)
+  xul|menulist > xul|menupopup > xul|menuitem:not([disabled=true])[selected=true]
+      - background-color: var(--color-accent-primary-selected)
+      - color: var(--text-color-accent-primary-selected)
+  xul|menulist > xul|menupopup > xul|menuitem:not([disabled])[_moz-menuactive=true]
+      + background-color: var(--background-color-list-item-hover)
+      + color: var(--text-color-list-item-hover)
+  xul|menulist > xul|menupopup > xul|menuitem:not([disabled])[selected]
+      + background-color: var(--color-accent-primary-selected)
+      + color: var(--text-color-accent-primary-selected)
+  xul|menulist > xul|menupopup > xul|menuitem[disabled=true]
+      - background-color: transparent
+      - color: #999
+  xul|menulist > xul|menupopup > xul|menuitem[disabled]
+      + background-color: transparent
+      + color: #999
+  xul|menulist:not([disabled=true]):hover
+      - background-color: var(--button-background-color-hover)
+      - border-color: var(--button-border-color-hover)
+      - color: var(--button-text-color-hover)
+  xul|menulist:not([disabled]):hover
+      + background-color: var(--button-background-color-hover)
+      + border-color: var(--button-border-color-hover)
+      + color: var(--button-text-color-hover)
+  xul|menulist[disabled=true]
+      - opacity: 0.4
+  xul|menulist[disabled]
+      + opacity: 0.4
+  xul|menulist[open=true]:not([disabled=true])
+      - background-color: var(--button-background-color-active)
+      - border-color: var(--button-border-color-active)
+      - color: var(--button-text-color-active)
+  xul|menulist[open=true]:not([disabled])
+      + background-color: var(--button-background-color-active)
+      + border-color: var(--button-border-color-active)
+      + color: var(--button-text-color-active)
+  xul|radio[disabled=true]
+      - color: inherit
+  xul|radio[disabled=true] > .radio-label-box
+      - opacity: 0.5
+  xul|radio[disabled]
+      + color: inherit
+  xul|radio[disabled] > .radio-label-box
+      + opacity: 0.5
+  [@media (forced-colors)] :host(.anonymous-content-host)
+      - --in-content-table-background: -moz-Dialog
+      - --in-content-table-border-color: ThreeDDarkShadow
+      - --in-content-table-header-background: -moz-Dialog
+      - --in-content-table-header-color: -moz-DialogText
+  [@media (forced-colors)] :root
+      - --in-content-table-background: -moz-Dialog
+      - --in-content-table-border-color: ThreeDDarkShadow
+      - --in-content-table-header-background: -moz-Dialog
+      - --in-content-table-header-color: -moz-DialogText
+  [@media (max-width: 830px)] :root
+      + --categories-width: var(--size-sidebar-narrow)
+      - --in-content-sidebar-width: 118px
+=== toolkit/themes/shared/in-content/info-pages.css  -8 +8
+  .action-box
+      - background-color: var(--in-content-table-background)
+      + background-color: var(--table-background-color)
+      - border: 1px solid var(--border-color)
+      + border: 1px solid var(--table-border-color)
+  table
+      - background-color: var(--in-content-table-background)
+      + background-color: var(--table-background-color)
+      - border: 1px solid var(--in-content-table-border-color)
+      + border: 1px solid var(--table-border-color)
+  td
+      - border: 1px solid var(--border-color)
+      + border: 1px solid var(--table-border-color)
+  th
+      - background-color: var(--in-content-table-header-background)
+      + background-color: var(--table-header-background-color)
+      - border: 1px solid var(--in-content-table-border-color)
+      + border: 1px solid var(--table-border-color)
+      - color: var(--in-content-table-header-color)
+      + color: var(--table-header-text-color)
+=== toolkit/themes/shared/menu.css  -40 +34
+  menu
+      + -moz-context-properties: fill
+      + fill: var(--menuitem-icon-fill)
+  menu:where([_moz-menuactive]:not([disabled=true]))
+      - background-color: -moz-menuhover
+      - color: -moz-menuhovertext
+  menu:where([_moz-menuactive]:not([disabled]))
+      + background-color: -moz-menuhover
+      + color: -moz-menuhovertext
+  menu:where([_moz-menuactive][disabled=true])
+      - background-color: -moz-menuhoverdisabled
+  menu:where([_moz-menuactive][disabled])
+      + background-color: -moz-menuhoverdisabled
+  menu:where([disabled=true])
+      - color: var(--text-color-disabled)
+      - text-shadow: none
+  menu:where([disabled])
+      + color: var(--text-color-disabled)
+      + text-shadow: none
+  menuitem
+      + -moz-context-properties: fill
+      + fill: var(--menuitem-icon-fill)
+  menuitem.badge-new::after
+      + background-color: var(--badge-background-color-filled)
+      - background-color: var(--badge-filled-background-color)
+      + border-color: var(--badge-border-color-filled)
+      - border-color: var(--badge-filled-border-color)
+      - color: var(--badge-filled-text-color)
+      + color: var(--badge-text-color-filled)
+  menuitem:where([_moz-menuactive]:not([disabled=true]))
+      - background-color: -moz-menuhover
+      - color: -moz-menuhovertext
+  menuitem:where([_moz-menuactive]:not([disabled]))
+      + background-color: -moz-menuhover
+      + color: -moz-menuhovertext
+  menuitem:where([_moz-menuactive][disabled=true])
+      - background-color: -moz-menuhoverdisabled
+  menuitem:where([_moz-menuactive][disabled])
+      + background-color: -moz-menuhoverdisabled
+  menuitem:where([disabled=true])
+      - color: var(--text-color-disabled)
+      - text-shadow: none
+  menuitem:where([disabled])
+      + color: var(--text-color-disabled)
+      + text-shadow: none
+  menupopup
+      - --badge-background-color: transparent
+      - --badge-border-color: currentColor
+      - --badge-filled-background-color: light-dark(var(--color-green-70), var(--color-green-40))
+      - --badge-filled-border-color: light-dark(rgba(251, 251, 254, 0.4), rgba(21, 20, 26, 0.4))
+      - --badge-filled-text-color: light-dark(var(--color-white), var(--color-gray-100))
+      - --badge-text-color: var(--text-color-deemphasized)
+      + --menuitem-icon-fill: currentColor
+  panel
+      - --badge-background-color: transparent
+      - --badge-border-color: currentColor
+      - --badge-filled-background-color: light-dark(var(--color-green-70), var(--color-green-40))
+      - --badge-filled-border-color: light-dark(rgba(251, 251, 254, 0.4), rgba(21, 20, 26, 0.4))
+      - --badge-filled-text-color: light-dark(var(--color-white), var(--color-gray-100))
+      - --badge-text-color: var(--text-color-deemphasized)
+  [@media (-moz-platform: linux)] menuitem:is([type=checkbox], [checked=true]) > .menu-icon
+      - -moz-default-appearance: checkbox
+      - appearance: auto
+      - visibility: inherit
+  [@media (-moz-platform: linux)] menuitem:is([type=checkbox], [checked]) > .menu-icon
+      + -moz-default-appearance: checkbox
+      + appearance: auto
+      + visibility: inherit
+  [@media (-moz-platform: macos)] menubar[native] menupopup
+      + --menuitem-icon-fill: black
+  [@media (-moz-platform: macos)] menupopup[needsgutter] > menuitem:is([checked=true], [selected=true])::before
+      - visibility: inherit
+  [@media (-moz-platform: macos)] menupopup[needsgutter] > menuitem:is([checked], [selected])::before
+      + visibility: inherit
+  [@media (-moz-platform: windows)] *|*:root[lwtheme] menubar > menu[_moz-menuactive]:not([disabled=true])
+      - background-color: SelectedItem
+      - color: SelectedItemText
+      - text-shadow: none
+  [@media (-moz-platform: windows)] *|*:root[lwtheme] menubar > menu[_moz-menuactive]:not([disabled])
+      + background-color: SelectedItem
+      + color: SelectedItemText
+      + text-shadow: none
+  [@media (-moz-platform: windows)] menubar > menu:not([disabled=true])
+      - color: inherit
+  [@media (-moz-platform: windows)] menubar > menu:not([disabled])
+      + color: inherit
+  [@media (-moz-platform: windows)] menubar > menu[_moz-menuactive]:not([disabled=true])
+      - color: -moz-menubarhovertext
+  [@media (-moz-platform: windows)] menubar > menu[_moz-menuactive]:not([disabled])
+      + color: -moz-menubarhovertext
+  [@media (-moz-platform: windows)] menuitem[checked=true] > .menu-icon
+      - -moz-context-properties: fill, fill-opacity
+      - content: url("chrome://global/skin/icons/menu-check.svg")
+      - fill-opacity: var(--menu-arrow-opacity)
+      - fill: currentColor
+      - visibility: inherit
+  [@media (-moz-platform: windows)] menuitem[checked] > .menu-icon
+      + -moz-context-properties: fill, fill-opacity
+      + content: url("chrome://global/skin/icons/menu-check.svg")
+      + fill-opacity: var(--menu-arrow-opacity)
+      + fill: currentColor
+      + visibility: inherit
+  [@media (-moz-platform: windows)] menulist > menupopup > menuitem[_moz-menuactive][disabled=true]
+      - color: GrayText
+  [@media (-moz-platform: windows)] menulist > menupopup > menuitem[_moz-menuactive][disabled]
+      + color: GrayText
+=== toolkit/themes/shared/menulist.css  -1 +1
+  :host([native][disabled=true])
+      - color: GrayText
+  :host([native][disabled])
+      + color: GrayText
+=== toolkit/themes/shared/popup.css  -4 +4
+  menupopup
+      - --panel-padding-block: 4px
+      + --panel-padding-block: var(--dimension-4)
+      - --panel-shadow-margin: 4px
+      + --panel-shadow-margin: var(--dimension-4)
+  panel
+      - --panel-padding-block: 4px
+      + --panel-padding-block: var(--dimension-4)
+      - --panel-shadow-margin: 4px
+      + --panel-shadow-margin: var(--dimension-4)
+=== toolkit/themes/shared/radio.css  -1 +1
+  radio[disabled=true]
+      - color: GrayText
+  radio[disabled]
+      + color: GrayText
+=== toolkit/themes/shared/splitter.css  -1 +1
+  splitter[disabled=true]
+      - cursor: default !important
+  splitter[disabled]
+      + cursor: default !important
+=== toolkit/themes/shared/toolbarbutton.css  -3 +3
+  toolbarbutton:where([disabled=true])
+      - color: GrayText
+      - text-shadow: none
+  toolbarbutton:where([disabled])
+      + color: GrayText
+      + text-shadow: none
+  [@media not (-moz-platform: macos)] toolbarbutton:where(:hover:active, [checked=true], [open=true])
+      - color: -moz-buttonactivetext
+  [@media not (-moz-platform: macos)] toolbarbutton:where(:hover:active, [checked], [open])
+      + color: -moz-buttonactivetext
+=== toolkit/themes/windows/global/button.css  -3 +3
+  button:where([disabled=true])
+      - background-color: -moz-buttondisabledface
+      - border-color: -moz-buttondisabledborder
+      - color: GrayText
+  button:where([disabled])
+      + background-color: -moz-buttondisabledface
+      + border-color: -moz-buttondisabledborder
+      + color: GrayText
+=== toolkit/themes/windows/global/global.css  -4 +4
+  #ContentSelectDropdown > menupopup > menucaption[disabled=true]
+      - color: GrayText
+  #ContentSelectDropdown > menupopup > menucaption[disabled]
+      + color: GrayText
+  #ContentSelectDropdown > menupopup > menuitem[_moz-menuactive=true][disabled=true]
+      - background-color: unset
+      - color: GrayText
+  #ContentSelectDropdown > menupopup > menuitem[_moz-menuactive=true][disabled]
+      + background-color: unset
+      + color: GrayText
+  #ContentSelectDropdown > menupopup > menuitem[indented] > .menu-text
+      + padding-inline-start: 20px
+  .contentSelectDropdown-ingroup > .menu-text
+      - padding-inline-start: 20px
+=== toolkit/themes/windows/global/in-content/common.css  -1 +1
+  xul|menulist[disabled=true]
+      - background-color: var(--button-background-color)
+  xul|menulist[disabled]
+      + background-color: var(--button-background-color)
+=== toolkit/themes/windows/global/richlistbox.css  -1 +1
+  richlistbox[disabled=true]
+      - color: GrayText
+  richlistbox[disabled]
+      + color: GrayText
+=== toolkit/themes/windows/global/wizard.css  -2 +2
+  :host([data-branded=true]) .wizard-header-icon
+      - height: 48px
+      + height: var(--size-image-small)
+      - width: 48px
+      + width: var(--size-image-small)

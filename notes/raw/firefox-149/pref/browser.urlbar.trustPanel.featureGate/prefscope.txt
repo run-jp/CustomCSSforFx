@@ -1,0 +1,23 @@
+# browser.urlbar.trustPanel.featureGate
+## files mentioning it (5)
+   browser/app/profile/firefox.js
+   browser/base/content/browser-siteProtections.js
+   browser/themes/shared/identity-block/identity-block.css
+   browser/themes/shared/urlbar-searchbar.css
+   browser/tools/mozscreenshots/controlCenter/browser_controlCenter.js
+## CSS, pref on: 13 identifiers, 10 used by CCSS
+   #identity-box                                 css/buttons/icons_custom_icons_fx88.css css/buttons/icons_custom_icons_fx88_colorized.css css/locationbar/ac_popup_megabar_compact_results.css css/locationbar/identitybox_colors.css …+9
+   #identity-icon-box                            css/locationbar/identitybox_padlock_icon_hidden.css css/locationbar/urlbar_background_color.css
+   #tracking-protection-icon-container           css/locationbar/icons_colorized.css css/locationbar/identitybox_colors.css css/locationbar/identitybox_padlock_icon_arrow.css css/locationbar/identitybox_padlock_icon_classic.css …+6
+   #trust-icon-container                         css/buttons/icons_custom_icons_fx88.css css/buttons/icons_custom_icons_fx88_colorized.css css/locationbar/identitybox_colors.css css/locationbar/identitybox_padlock_icon_arrow.css …+7
+   #trust-label                                  css/locationbar/identitybox_labels_hidden.css
+   #urlbar-label-box                             css/locationbar/identitybox_colors.css css/locationbar/identitybox_labels_hidden.css
+   .file                                         css/buttons/icons_custom_icons_fx88.css css/buttons/icons_custom_icons_fx88_colorized.css css/locationbar/identitybox_colors.css css/locationbar/identitybox_padlock_icon_arrow.css …+4
+   .secure                                       css/buttons/icons_custom_icons_fx88.css css/buttons/icons_custom_icons_fx88_colorized.css css/locationbar/identitybox_colors.css css/locationbar/identitybox_padlock_icon_arrow.css …+4
+   .urlbar-input-box                             css/locationbar/identitybox_colors.css
+   .urlbar-input-container                       css/buttons/icons_custom_icons_fx88.css css/buttons/icons_custom_icons_fx88_colorized.css css/locationbar/icons_colorized.css css/locationbar/identitybox_colors.css …+8
+## CSS, pref off: 0 identifiers, 0 used by CCSS
+## JS in those files: 0 identifiers, 0 used by CCSS
+## identifiers only on the pref-on side or in its JS that CCSS does not use (3):
+   .inactive .searchmode-switcher .warning
+
