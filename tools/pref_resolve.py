@@ -1,10 +1,13 @@
 # usage: pref_resolve.py <Firefox tree> <out tree> <pref>=on|off [<pref>=on|off ...]
 # Generalised nova_resolve.py: copies the tree and resolves CSS that branches on the
 # given boolean prefs, one pref after another:
-#  - @media blocks whose condition has -moz-pref("<pref>") are kept (condition replaced
-#    by `all`) when the polarity matches, dropped otherwise ("not -moz-pref(...)" = off).
-#    Other conditions in the same query are ignored.
-#  - @import ... -moz-pref("<pref>") with the wrong polarity drops the imported
+#  - in an @media condition that has -moz-pref("<pref>"), only that test is replaced by
+#    its value and the condition simplified (mediaq.py); the other tests stay. Decided
+#    true: kept as `@media all`; decided false: the block is dropped; otherwise kept with
+#    the rest of the condition, e.g. -moz-pref("p") or (not (-moz-platform: linux)) with
+#    p=off becomes `@media not (-moz-platform: linux)`. A condition mediaq.py cannot parse
+#    falls back to the pref's polarity alone, as before 2026-12-04 (printed as "unparsed").
+#  - @import ... -moz-pref("<pref>") whose condition is decided false drops the imported
 #    chrome://browser/skin/ or chrome://global/skin/ file from the copy.
 # Only CSS is resolved; JS that reads the prefs is left as is.
 # With --release instead of pref list, every pref used as -moz-pref("name") in the tree
@@ -14,10 +17,11 @@
 # default, the named prefs forced (e.g. --release sidebar.revamp=on).
 # Use prefdiff.py to find the prefs whose release default changed in a step.
 import os,re,shutil,sys
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from mediaq import substitute
 src,dst=sys.argv[1],sys.argv[2]
 args=sys.argv[3:]
 if '--release' in args:
-    sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
     rel,_=__import__('prefdiff_parse').parse(os.path.join(src,'browser/app/profile/firefox.js'))
     names=set()
     for d,_,fs in os.walk(src):
@@ -32,6 +36,13 @@ else:
     PREFS=[(a.split('=')[0],a.split('=')[1]=='on') for a in args]
 def polarity(cond,PREF):
     return not re.search(r'\bnot\s+'+re.escape(PREF),cond)
+def decide(cond,PREF,ON):
+    # True / False, or the condition left after replacing PREF by its value
+    r=substitute(cond,{PREF:ON})
+    if isinstance(r,str) and PREF in r:
+        print('unparsed:',' '.join(cond.split()))
+        return polarity(cond,PREF)==ON
+    return r
 def resolve(t,PREF,ON):
     out=[];i=0;n=len(t)
     while i<n:
@@ -48,7 +59,9 @@ def resolve(t,PREF,ON):
             elif t[m]=='}': depth-=1
             m+=1
         out.append(t[i:j])
-        if polarity(cond,PREF)==ON: out.append('@media all {'+resolve(t[k+1:m-1],PREF,ON)+'}')
+        r=decide(cond,PREF,ON)
+        if r is True: out.append('@media all {'+resolve(t[k+1:m-1],PREF,ON)+'}')
+        elif r is not False: out.append('@media '+r+' {'+resolve(t[k+1:m-1],PREF,ON)+'}')
         i=m
     return ''.join(out)
 if os.path.exists(dst): shutil.rmtree(dst)
@@ -62,7 +75,7 @@ for name,ON in PREFS:
             p=os.path.join(d,f); t=open(p,encoding='utf-8',errors='ignore').read()
             if PREF not in t: continue
             for m in re.finditer(r'@import\s+url\(["\']?([^"\')]+)["\']?\)\s*([^;]*);',t):
-                if PREF in m.group(2) and polarity(m.group(2),PREF)!=ON:
+                if PREF in m.group(2) and decide(m.group(2),PREF,ON) is False:
                     u=m.group(1)
                     for pre,rep in (('chrome://browser/skin/','browser/themes/shared/'),('chrome://global/skin/','toolkit/themes/shared/')):
                         if u.startswith(pre): drop.add(os.path.join(dst,rep+u[len(pre):]))
