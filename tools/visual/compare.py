@@ -1,0 +1,190 @@
+# Compares two capture sets from shoot.py scene by scene and writes a self-contained HTML report.
+#   python3 -I tools/visual/compare.py --a <work>\visual\fx142-upstream --b <work>\visual\fx142-master
+#       --out <work>\report\visual-fx142-upstream-vs-master
+# A pixel counts as changed when |dR|+|dG|+|dB| >= --tolerance (default 24).
+import argparse
+import html
+import json
+import os
+import shutil
+import sys
+
+from PIL import Image, ImageChops, ImageMath
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python -I leaves the script folder off sys.path
+import cases  # noqa: E402
+import vislib as V  # noqa: E402
+
+ap = argparse.ArgumentParser()
+ap.add_argument('--a', required=True, help='capture folder, the "before" side')
+ap.add_argument('--b', required=True, help='capture folder, the "after" side')
+ap.add_argument('--out', required=True, help='report folder (index.html + img/)')
+ap.add_argument('--label-a', default='')
+ap.add_argument('--label-b', default='')
+ap.add_argument('--tolerance', type=int, default=24)
+a = ap.parse_args()
+V.assert_outside_repo(a.out)
+
+
+def canvas(im, w, h):
+    """RGB on a black w x h canvas, and a mask of where the image is."""
+    c = Image.new('RGB', (w, h))
+    c.paste(im.convert('RGB'), (0, 0))
+    m = Image.new('L', (w, h))
+    m.paste(255, (0, 0, im.width, im.height))
+    return c, m
+
+
+def diff(pa, pb, pout, tol):
+    """Returns (changed, x0, y0, x1, y1, total); writes a diff image: B faded, changed pixels red."""
+    with Image.open(pa) as ia, Image.open(pb) as ib:
+        w, h = max(ia.width, ib.width), max(ia.height, ib.height)
+        ca, ma = canvas(ia, w, h)
+        cb, mb = canvas(ib, w, h)
+    r, g, b = ImageChops.difference(ca, cb).split()
+    over = ImageMath.lambda_eval(lambda e: ((e['r'] + e['g'] + e['b']) >= tol) * 255, r=r, g=g, b=b).convert('L')
+    mask = ImageChops.lighter(over, ImageChops.difference(ma, mb))  # also where only one image has pixels
+    n = mask.histogram()[255]
+    bbox = mask.getbbox()
+    base = ca.copy()
+    base.paste(cb, (0, 0), mb)
+    out = base.point(lambda v: 255 - (255 - v) // 4)
+    out.paste((255, 0, 0), (0, 0, w, h), mask)
+    out.save(pout)
+    x0, y0, x1, y1 = (bbox[0], bbox[1], bbox[2] - 1, bbox[3] - 1) if bbox else (w, h, -1, -1)
+    return n, x0, y0, x1, y1, w * h
+
+
+def crop(pa, pb, pout, x0, y0, x1, y1):
+    """Side-by-side zoomed crop of the changed area: A on the left, B on the right."""
+    with Image.open(pa) as ia, Image.open(pb) as ib:
+        pad = 24
+        W, H = max(ia.width, ib.width), max(ia.height, ib.height)
+        cx, cy = max(0, x0 - pad), max(0, y0 - pad)
+        cw, ch = min(W, x1 + pad) - cx, min(H, y1 + pad) - cy
+        s = max(1, min(3, 640 // max(cw, 1)))
+        if cw * s > 900:
+            s = 1
+        o = Image.new('RGB', (cw * s * 2 + 12, ch * s), (80, 80, 80))
+        for im, x in ((ia, 0), (ib, cw * s + 12)):
+            part = im.convert('RGBA').crop((cx, cy, cx + cw, cy + ch)).resize((cw * s, ch * s), Image.NEAREST)
+            o.paste(part, (x, 0), part)
+        o.save(pout)
+
+
+def meta(d, c):
+    p = os.path.join(d, c, 'case.json')
+    if os.path.exists(p):
+        with open(p, encoding='utf-8-sig') as f:
+            return json.load(f)
+    return None
+
+
+def e(s):
+    return html.escape(str(s)).replace("&#x27;", "&#39;")
+
+
+def pct(n, total):
+    v = round(100.0 * n / total, 3)
+    return str(int(v)) if v == int(v) else str(v)
+
+
+la = a.label_a or os.path.basename(os.path.normpath(a.a))
+lb = a.label_b or os.path.basename(os.path.normpath(a.b))
+img = os.path.join(a.out, 'img')
+os.makedirs(img, exist_ok=True)
+case_list = [c for c in cases.NAMES if os.path.isdir(os.path.join(a.a, c)) or os.path.isdir(os.path.join(a.b, c))]
+rows = []
+for c in case_list:
+    names = set()
+    for d in (a.a, a.b):
+        if os.path.isdir(os.path.join(d, c)):
+            names |= {f[:-4] for f in os.listdir(os.path.join(d, c)) if f.lower().endswith('.png')}
+    for s in sorted(names, key=str.lower):
+        pa, pb = os.path.join(a.a, c, f'{s}.png'), os.path.join(a.b, c, f'{s}.png')
+        rid = f'{c}--{s}'
+        r = dict(case=c, scene=s, id=rid, changed=-1, pct='0')
+        if os.path.exists(pa) and os.path.exists(pb):
+            shutil.copy(pa, os.path.join(img, f'{rid}-a.png'))
+            shutil.copy(pb, os.path.join(img, f'{rid}-b.png'))
+            dd = diff(pa, pb, os.path.join(img, f'{rid}-d.png'), a.tolerance)
+            r['changed'], r['pct'] = dd[0], pct(dd[0], dd[5])
+            if dd[0] > 0:
+                crop(pa, pb, os.path.join(img, f'{rid}-z.png'), *dd[1:5])
+            else:  # the page shows only A for an unchanged scene
+                os.remove(os.path.join(img, f'{rid}-d.png'))
+                os.remove(os.path.join(img, f'{rid}-b.png'))
+        rows.append(r)
+
+found = sorted({r['scene'] for r in rows}, key=str.lower)
+scene_order = ['toolbox', 'window', 'appmenu', 'urlbar', 'pagecontext', 'tabcontext', 'menubar', 'bmmenu', 'sidebar',
+               'about-preferences', 'about-addons']
+scenes = [s for s in scene_order if s in found] + [s for s in found if s not in scene_order]
+tol = a.tolerance
+h = [f"""<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>CCSS visual check: {e(la)} vs {e(lb)}</title>
+<style>
+body{{font:14px/1.5 system-ui,'Yu Gothic UI',sans-serif;margin:24px;color:#222;background:#fafafa}}
+h1{{font-size:20px}} h2{{font-size:16px;margin-top:32px;border-top:1px solid #ccc;padding-top:12px}}
+table{{border-collapse:collapse;background:#fff}} td,th{{border:1px solid #ccc;padding:4px 8px;text-align:center}}
+td.same{{color:#999}} td.diff{{background:#ffe1e1;font-weight:600}} td.miss{{background:#eee;color:#999}}
+td a{{color:inherit}} .why{{color:#555;font-size:13px;text-align:left;max-width:420px}}
+.pair{{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}} .pair figure{{margin:0}} .pair img,.zoom img{{width:100%;border:1px solid #bbb;background:#fff}}
+figcaption{{font-size:12px;color:#555}} .zoom img{{width:auto;max-width:100%}} .meta{{font-size:12px;color:#555}}
+.flip{{position:relative;display:inline-block;max-width:100%}} .flip img{{max-width:100%;border:1px solid #bbb}} .flip img.b{{position:absolute;left:0;top:0;opacity:0}} .flip:hover img.b{{opacity:1}}
+</style></head><body>
+<h1>CCSS 画面比較:A = {e(la)} / B = {e(lb)}</h1>
+<p class="meta">差分は 1 画素ごとに RGB の差の合計が {tol} 以上のものを数えています。赤い所が違う画素です。比較画像の上にマウスを置くと A → B に切り替わります。</p>
+<table><tr><th>ケース</th>
+"""]
+h += [f'<th>{e(s)}</th>' for s in scenes]
+h.append('<th>理由・設定</th></tr>')
+for c in case_list:
+    ma, mb = meta(a.a, c), meta(a.b, c)
+    h.append(f'<tr><th>{e(c)}</th>')
+    for s in scenes:
+        r = next((r for r in rows if r['case'] == c and r['scene'] == s), None)
+        if not r:
+            h.append('<td class="miss"></td>')
+        elif r['changed'] < 0:
+            h.append('<td class="miss">片方のみ</td>')
+        elif r['changed'] == 0:
+            h.append(f'<td class="same"><a href="#{r["id"]}">同じ</a></td>')
+        else:
+            h.append(f'<td class="diff"><a href="#{r["id"]}">{r["pct"]}%</a></td>')
+    why = (ma or mb or {}).get('why', '')
+    opts = ', '.join((ma or {}).get('options', []))
+    h.append(f'<td class="why">{e(why)}<br><small>{e(opts)}</small></td></tr>')
+h.append('</table>')
+m1 = next((m for m in (meta(a.a, c) for c in case_list) if m), None)
+m2 = next((m for m in (meta(a.b, c) for c in case_list) if m), None)
+if m1 and m2:
+    h.append(f'<p class="meta">A: Firefox {e(m1["firefox"])}, CCSS {e(m1["rev"])} ({e(m1["commit"])}), {e(m1["time"])}'
+             f'<br>B: Firefox {e(m2["firefox"])}, CCSS {e(m2["rev"])} ({e(m2["commit"])}), {e(m2["time"])}</p>')
+for c in case_list:
+    h.append(f'<h2>{e(c)}</h2>')
+    for r in (r for r in rows if r['case'] == c):
+        if r['changed'] < 0:
+            continue
+        i = r['id']
+        if r['changed'] == 0:
+            h.append(f'<details id="{i}"><summary>{e(r["scene"])}:同じ</summary><img src="img/{i}-a.png" style="max-width:100%"></details>')
+            continue
+        h.append(f"""
+<h3 id="{i}">{e(r['scene'])}:{r['changed']} 画素 ({r['pct']}%)</h3>
+<div class="zoom"><figure><img src="img/{i}-z.png"><figcaption>違う範囲の拡大(左 A、右 B)</figcaption></figure></div>
+<div class="pair">
+<figure><a href="img/{i}-a.png"><img src="img/{i}-a.png"></a><figcaption>A: {e(la)}</figcaption></figure>
+<figure><a href="img/{i}-b.png"><img src="img/{i}-b.png"></a><figcaption>B: {e(lb)}</figcaption></figure>
+<figure><a href="img/{i}-d.png"><img src="img/{i}-d.png"></a><figcaption>違う画素(赤)</figcaption></figure>
+</div>
+<p><span class="flip"><img src="img/{i}-a.png"><img class="b" src="img/{i}-b.png"></span></p>
+""")
+h.append('</body></html>')
+with open(os.path.join(a.out, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
+    f.write(''.join(h))
+changed = [r for r in rows if r['changed'] != 0]
+if changed:
+    print(f'{"case":<16} {"scene":<20} {"changed":>9} {"pct":>8}')
+    for r in changed:
+        print(f'{r["case"]:<16} {r["scene"]:<20} {r["changed"]:>9} {r["pct"]:>8}')
+print('report:', os.path.join(a.out, 'index.html'))

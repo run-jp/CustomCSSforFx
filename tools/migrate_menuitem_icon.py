@@ -7,7 +7,7 @@
 # (::-moz-tree-*) are skipped. Idempotent.
 # NOTE (checked on Firefox 143.0.4): this alone does not work. A relative url() in a custom
 # property is resolved against the sheet that uses var() (Firefox's menu.css), so the icons
-# disappear. Run tools/menuicon_content.ps1 afterwards: it turns each --menuitem-icon into a
+# disappear. Run tools/menuicon_content.py afterwards: it turns each --menuitem-icon into a
 # `content` rule on .menu-icon.
 import os,re,sys
 DECL=re.compile(r'(?P<indent>[ \t]*)list-style-image\s*:\s*(?P<val>url\([^;{}]*?\)\s*(?:!important)?)\s*;(?P<rest>[^\n]*)')

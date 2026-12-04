@@ -33,7 +33,7 @@ CSS の修正は `work` でコミットし、`master` に cherry-pick する(3.7
 
 1. **起点**:次の段 N → N+1 は、`master` の最新のタグ `firefox-N-<日付>` から始める(`git tag -l 'firefox-N-*' | sort | tail -1`)。台帳は `notes/pref-ledger.tsv` をそのまま引き継ぐ。
    - 始める前に `git diff master work -- current legacy` が空であることを見る。空でなければ、`master` にだけあるコミットを `work` に cherry-pick してから始める(149 の段で、146・147 の修正 2 本が `work` に入っていなかった)。`check-step.sh` も最初にこれを確かめ、`master` にだけある CSS のコミット(同じ中身が `work` にあるものは除く)があればエラーで止まる。
-   - やり直しのパッチなど、前に書いたパッチを今の master に当てるときは、その後で作ったルールに古い書き方が残っていないかを `grep` で見る(149 の段で、143 の `menuicon_content.ps1` が作ったルールに `[checked=true]` が残っていた)。
+   - やり直しのパッチなど、前に書いたパッチを今の master に当てるときは、その後で作ったルールに古い書き方が残っていないかを `grep` で見る(149 の段で、143 の `menuicon_content` が作ったルールに `[checked=true]` が残っていた)。
    - 最初の起点は、本家 master の最新(v4.7.5 の後の README 更新のみ、`14e12f0`)に README の非公式 fork 表記を足したもの。Firefox 141 向けの修正は v4.7.5 に入っているので、最初の段は **140 → 141**(v4.7.5 が 141 の変更を拾い切れているかを確かめる段)だった。
 2. **Firefox のソース**:`tools/fetch-trees.sh .work N N+1`。`browser/`・`toolkit/` の UI 系ファイル(css/js/mjs/xhtml/inc/html/xml、テスト除外)と `sparse-checkout.txt` の範囲を、版ごとに `.work/trees/<版>/` に書き出す。1 版約 3,300〜4,900 ファイル(158 で約 4,900)。2 版で十数秒。Nightly の様子を見たいときも、取得するのは正式版のタグ(`FIREFOX_<版>_0_RELEASE`)だけ。Nightly の既定は firefox.js の `#ifdef NIGHTLY_BUILD` 分岐から読む。
 3. **台帳の初期化**(最初の一度だけ。済んでいる):起点の版(140)の CSS で `-moz-pref()` に使われている pref のうち、正式版でまだ無効の UI 切り替えを台帳に載せた(3.2 の末尾)。以後は段ごとに `prefledger.py` の候補から追記する。
@@ -124,31 +124,32 @@ tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 
 
 1. 直した CCSS で `check-step.sh` を回し直し、直した項目が消えていることを見る。残った項目は、理由をメモに書く。
 2. 構文の確認:`node tools/syntaxcheck.js . firefox-N-<日付> HEAD`(前の段のタグ)。変えたファイルを Chromium で読み込み、ルール数が減っていないことを見る。
-3. 画面の比較(Windows の VM で Firefox を動かせるとき):3.5.1 の手順で、決まった設定の組み合わせごとに同じ画面を撮って比べる。操作中だけの見た目や、pref を切り替えたときの画面は 3.5.2 のスクリプトで撮る。
+3. 画面の比較(Windows の VM で Firefox を動かせるとき):3.5.1 の手順で、決まった設定の組み合わせごとに同じ画面を撮って比べる。操作中だけの見た目や、pref を切り替えたときの画面は 3.5.2 の `scene.py` で撮る。
 
 #### 3.5.1 画面の比較(`tools/visual/`)
 
-決まった設定の組み合わせ(ケース)ごとに、Firefox を新しいプロファイルで起動し、決まった画面を撮る。撮った 2 組を 1 画素ずつ比べ、違う所を赤で示した HTML の報告を作る。PowerShell だけで動く(Python は要らない)。
+決まった設定の組み合わせ(ケース)ごとに、Firefox を新しいプロファイルで起動し、決まった画面を撮る。撮った 2 組を 1 画素ずつ比べ、違う所を赤で示した HTML の報告を作る。Python 3 と Pillow で動く(`python -m pip install pillow`。Pillow の利用条件は MIT 系の MIT-CMU で、使うだけなら制約は無い)。PowerShell は使わない。
 
 前提(VM `C:\ClaudeCodeWork`):
 
 - Firefox を版ごとに `C:\ClaudeCodeWork\fx<版>\` に入れておく(自動更新は `distribution\policies.json` で止め、ブックマークツールバーに 90 個のブックマークを入れる)。
 - 画面の解像度・拡大率・Windows の配色は撮るたびに変えない。違う条件で撮った組どうしは比べない。
 - 撮っている間は VM の画面を触らない(実際のマウス操作で右クリックメニューを開き、画面をそのまま撮るため)。
+- コマンドはリポジトリの最上位で、Git Bash からでも PowerShell からでも呼べる(`python3` は 0 節 4 の置き換え。PowerShell からは `python`)。
 
 撮る(1 回 = 1 つの Firefox の版 × 1 つの CCSS のリビジョン。15 ケースで約 6 分):
 
 ```
-powershell -ExecutionPolicy Bypass -File tools\visual\Shoot.ps1 -Fx 142 -Rev master
-powershell -ExecutionPolicy Bypass -File tools\visual\Shoot.ps1 -Fx 142 -Rev 14e12f0 -Label upstream
+python3 -I tools/visual/shoot.py --fx 142 --rev master
+python3 -I tools/visual/shoot.py --fx 142 --rev 14e12f0 --label upstream
 ```
 
-結果は `C:\ClaudeCodeWork\visual\fx<版>-<ラベル>\<ケース>\<画面>.png` と、使った設定・版を書いた `case.json`。`-Cases default,menus` で一部だけ撮れる。
+結果は `C:\ClaudeCodeWork\visual\fx<版>-<ラベル>\<ケース>\<画面>.png` と、使った設定・版を書いた `case.json`。`--cases default,menus` で一部だけ撮れる。
 
 比べる:
 
 ```
-powershell -ExecutionPolicy Bypass -File tools\visual\Compare.ps1 -A C:\ClaudeCodeWork\visual\fx142-upstream -B C:\ClaudeCodeWork\visual\fx142-master -Out C:\ClaudeCodeWork\report\visual-fx142-upstream-vs-master
+python3 -I tools/visual/compare.py --a 'C:\ClaudeCodeWork\visual\fx142-upstream' --b 'C:\ClaudeCodeWork\visual\fx142-master' --out 'C:\ClaudeCodeWork\report\visual-fx142-upstream-vs-master'
 ```
 
 比べ方は二通り。
@@ -160,7 +161,7 @@ powershell -ExecutionPolicy Bypass -File tools\visual\Compare.ps1 -A C:\ClaudeCo
 
 Firefox の版をまたぐ比べ方では、Firefox 自身の変化(文言、アイコン、余白)もすべて出る。数字ではなく画像で判断する。崩れを見つけたら 3.4 に戻り、メモの「実機で確認してほしいこと」は、ここで確かめたものを「確認済み」に移す。
 
-ケース(`tools/visual/cases.psd1`):
+ケース(`tools/visual/cases.py`):
 
 | ケース | 設定 | 選んだ理由 |
 | --- | --- | --- |
@@ -209,31 +210,38 @@ Firefox の版をまたぐ比べ方では、Firefox 自身の変化(文言、ア
 
 同じ Firefox と同じリビジョンで 2 回撮って比べると、`about-addons` で文字の描き方が数千画素ぶん揺れることがある(Firefox 142 で確認。原因は未特定)。ほかの画面は「同じ」になる。手順やツールを変えたら、この「同じものを 2 回撮って比べる」を一度やり、揺れが増えていないことを確かめる。
 
-ツールの中身:`Shoot.ps1`(ケースごとに別のプロセスで `Shoot-Case.ps1` を呼ぶ。Marionette が止まっても全体は止まらない)、`Shoot-Case.ps1`(1 ケース)、`Compare.ps1`(比較と報告)、`lib.ps1`(Marionette の接続、画面の取り込み、CCSS の配置と `@import` の切り替え)。画面を足すときは `Shoot-Case.ps1` の `switch` に足し、`Compare.ps1` の `$sceneOrder` に並びを足す。
+ツールの中身:`shoot.py`(ケースごとに別のプロセスで `shoot_case.py` を呼ぶ。Marionette が止まっても全体は止まらない)、`shoot_case.py`(1 ケース)、`compare.py`(比較と報告)、`vislib.py`(Marionette の接続、画面の取り込み、実際のマウス・キー操作、CCSS の配置と `@import` の切り替え)、`cases.py`(ケース)。画面を足すときは `shoot_case.py` の `SCENES` に足し、`compare.py` の `scene_order` に並びを足す。
 
-#### 3.5.2 操作のシーン(`tools/visual/scenes/`)
+2026-12-04 に PowerShell 版から書き直した。同じ Firefox 150・同じリビジョンで両方の版で 15 ケースを撮り、`compare.py` で比べた。右クリックメニューを除く全画面が一致した(許容差 24。違いはウィンドウ下端の数画素で、色の差 1)。右クリックメニューは 1 画素ずれていた。右クリックする位置を、PowerShell の `[int]` と同じ偶数丸め(`round()`)にそろえて撮り直し、一致した。比較の報告(`compare.py`)は PowerShell 版と同じ画像・同じ数字を出し、`scene.py` のタブ列・タブのドラッグ・ページ内検索バーは画素単位で一致した。
 
-15 ケースの固定の撮影では写らないもの(ドラッグ中、新しい UI の pref を切り替えたとき、ページ内検索バーなど)は、個別のスクリプトで撮る。142・147 の段のタブのドラッグ、148 の新しい UI は、これで見つけた。どれも Firefox を `C:\ClaudeCodeWork\profiles\fx<版>` のプロファイルで起動し直し、`-Rev` の CCSS を入れ、Marionette で操作してから画面を撮る。PowerShell から呼ぶ。
+#### 3.5.2 操作のシーン(`tools/visual/scene.py`)
 
-| スクリプト | 撮るもの |
+15 ケースの固定の撮影では写らないもの(ドラッグ中、新しい UI の pref を切り替えたとき、ページ内検索バーなど)は、`scene.py` のコマンドで個別に撮る。142・147 の段のタブのドラッグ、148 の新しい UI は、これで見つけた。どれも Firefox を `C:\ClaudeCodeWork\profiles\fx<版>` のプロファイルで起動し直し(タブ 5 個、先頭 2 個をピン留め)、`--rev` の CCSS を `--enable` / `--disable` の設定で入れ、Marionette で操作してから画面を撮る。
+
+```
+python3 -I tools/visual/scene.py tabdrag --fx 150 --rev master --name drag-150
+python3 -I tools/visual/scene.py newui --fx 150 --rev master --name newui-on --new-ui
+python3 -I tools/visual/scene.py compose --out 'C:\ClaudeCodeWork\shots\drag.png' '149|C:\ClaudeCodeWork\shots\drag-149.png' '150|C:\ClaudeCodeWork\shots\drag-150.png|0,0,900,34|2'
+```
+
+| コマンド | 撮るもの |
 | --- | --- |
-| `Shot-TabDrag.ps1` | タブを実際のマウス操作でドラッグしている途中(`[dragtarget]`) |
-| `Shot-TabDragMulti.ps1` | 2 つ選んだタブのドラッグ(重ね表示、`multiselectStacking`) |
-| `Shot-Tabs.ps1` | ピン留めタブ・通常タブを選んだときのタブ列 |
-| `Shot-Theme.ps1` | 組み込みテーマに切り替えたツールバー |
-| `Shot-HdrTheme.ps1` | ヘッダー画像のあるテーマ(`hdrtheme/` を一時的なアドオンとして入れる。`:root[lwtheme-image]`) |
-| `Shot-NewUI.ps1` | 新検索バー・信頼パネル・新サイドバーの pref をまとめて true / false にし(Nimbus を止める)、HTTPS・HTTP のページとサイドバーを撮る。HTTP のページは `http://plain.test:8765/` を使うので、別に `python -m http.server 8765` などを動かしておく |
-| `Shot-UrlbarMenu.ps1` | URL バー候補の行と「…」ボタン(`-StripOld` で旧クラス名を外す) |
-| `Shot-Findbar.ps1` | ページ内検索バー |
-| `Shot-Addons.ps1` | about:addons のテーマ一覧 |
-| `Run-Case.ps1` | 任意の chrome の JS を実行してから、指定した範囲を撮る(新しいシーンを試すとき) |
+| `tabdrag` | タブを実際のマウス操作でドラッグしている途中(`[dragtarget]`)。`--multi` で 2 つ選んだタブのドラッグ(重ね表示、`multiselectStacking`) |
+| `tabs` | ピン留めタブ・通常タブを選んだときのタブ列 |
+| `theme` | 組み込みテーマ(`--theme` にアドオンの ID)に切り替えたツールバー。プロファイルはそのテーマのままになるので、撮った後に `--theme default-theme@mozilla.org` で戻す(戻さないと、後の撮影がそのテーマで写る) |
+| `hdrtheme` | ヘッダー画像のあるテーマ(`tools/visual/hdrtheme/` を一時的なアドオンとして入れる。`:root[lwtheme-image]`) |
+| `newui` | 新検索バー・信頼パネル・新サイドバーの pref をまとめて true(`--new-ui`)/ false にし(Nimbus を止める)、HTTPS・HTTP のページとサイドバーを撮る。HTTP のページは `http://plain.test:8765/` を使うので、別に `python -m http.server 8765` などを動かしておく |
+| `urlbarmenu` | URL バー候補の行と「…」ボタン(`--strip-old` で旧クラス名を外す) |
+| `findbar` | ページ内検索バー |
+| `addons` | about:addons のテーマ一覧 |
+| `run` | 任意の chrome の JS(`--js`)を実行してから、指定した範囲を撮る(新しいシーンを試すとき) |
+| `compose` | 撮った画像を、ラベルを付けて縦に並べた 1 枚にする(`ラベル\|パス[\|x,y,幅,高さ][\|倍率]`) |
 
-共通部品:`Start-Fx.ps1`(起動、タブ 5 個)、`Set-Ccss.ps1`(CCSS の配置と `@import` の切り替え)、`Marionette.ps1`、`Compose.ps1`(撮った画像を並べた 1 枚を作る)、`Common.ps1`(場所の設定)。
-
-- Firefox の版は `-Fx` で渡す。`-Fx` を持たないスクリプトは、環境変数 `CCSS_FX` を見る(無ければ 141)。
-- **撮った画像・プロファイル・比較の報告は、リポジトリに入れない。** 画像は `C:\ClaudeCodeWork\shots`(`CCSS_SHOTS` で変更可)に書く。出力先がリポジトリの中を指すと、`Common.ps1`・`Shoot.ps1`・`Compare.ps1` がエラーで止まる。`.gitignore` も `current/`・`legacy/` 以外の画像を無視する(例外は `hdrtheme/header.png`。撮影に使う試験用テーマの画像)。
+- Firefox の版は `--fx` で渡す(省くと環境変数 `CCSS_FX`)。各コマンドの引数は `scene.py <コマンド> -h` で見られる。
+- **撮った画像・プロファイル・比較の報告は、リポジトリに入れない。** 画像は `C:\ClaudeCodeWork\shots`(`CCSS_SHOTS` で変更可。作業フォルダーは `CCSS_WORK`)に書く。出力先がリポジトリの中を指すと、`scene.py`・`shoot.py`・`shoot_case.py`・`compare.py` がエラーで止まる。`.gitignore` も `current/`・`legacy/` 以外の画像を無視する(例外は `tools/visual/hdrtheme/header.png`。撮影に使う試験用テーマの画像)。
 - 撮ったものは、段のメモに、何をどの版・どのリビジョンで撮ったかと結果を文章で書く(画像はメモに入れない)。
-- 崩れを見つけたシーンは、15 ケースに入れられるものなら `cases.psd1` に足す。操作が要るものはここにスクリプトとして足す。
+- 崩れを見つけたシーンは、15 ケースに入れられるものなら `cases.py` に足す。操作が要るものは `scene.py` にコマンドとして足す。
+- ツールは Python で書く(PowerShell のスクリプトは足さない)。Windows の操作は `ctypes` で `user32` を呼び、画面の取り込みと画像の処理は Pillow を使う。
 
 ### 3.6 記録する
 
@@ -292,7 +300,7 @@ git diff master work -- current legacy    # 空であること
 - **要素の種類(タグ名)の入れ替え**:143 でメニューのアイコンが `<image>` から `<img class="menu-icon">` に替わり、`popup_compact_menus.css` の `:is(#context-back, …) image` が当たらなくなった(145 の段で修正)。チェックは `#id` と `.class` を見ていて、タグ名だけで指すセレクタ(`image`、`label`、`hbox` など)は拾わない。Firefox のマークアップでタグ名が替わったら、`git grep` でそのタグ名を使う CCSS のセレクタを探す。
 - **擬似要素で描く飾り**:142 で、折りたたんだタブグループの名前の下の線が `.tab-group-label-container::after` で描かれるようになり、`.tab-group-line` を隠す `default_tabs_no_tab_line.css` では消えなかった(145 の段で修正)。CCSS が隠している飾りと同じ見た目のものが、別の要素の `::before` / `::after` に増えていないかは、実機で見る。
 - **CCSS が借りている Firefox の変数の値の変化**:`urlbar_background_old_colors.css` は、昔の URL バーの枠の色として `--toolbar-field-border-color: var(--input-border-color)` と Firefox の変数を借りていた。150 で `--input-border-color` の値が別のトークン(明るい灰色)に変わり、枠の色が変わった。`vardiff.py` には出るが、識別子は消えていないので他のチェックには出ない(150 の段で、実機の画面の比較で気づいた)。今の `vardiff.py` は、こういう変数を `## borrowed` の節の先頭に、解決した値(実際の色)つきで出す。`release-vardiff.txt` の項目のうち、CCSS が自分の変数や Firefox の変数に `var(--…)` で代入しているものは、値が変わっても見た目を保ちたいのかを確かめ、保ちたいなら前の値を直接書く。
-- **カスタムプロパティに入れた相対 url()**:`--foo: url("../../image/x.png")` の相対パスは、`var(--foo)` を使う側のシート(Firefox 自身の CSS、`chrome://global/…`)を基準に解決される。CSS の文法としては正しく、機械チェックでも Chromium の構文チェックでも分からない。143 の `--menuitem-icon` で、アイコンが逆に消えた(`menuicon_content.ps1` で `content` に置き換えた)。CCSS の画像を指す値は、変数ではなく、使う要素に直接書く。
+- **カスタムプロパティに入れた相対 url()**:`--foo: url("../../image/x.png")` の相対パスは、`var(--foo)` を使う側のシート(Firefox 自身の CSS、`chrome://global/…`)を基準に解決される。CSS の文法としては正しく、機械チェックでも Chromium の構文チェックでも分からない。143 の `--menuitem-icon` で、アイコンが逆に消えた(`menuicon_content.py` で `content` に置き換えた)。CCSS の画像を指す値は、変数ではなく、使う要素に直接書く。
 
 ## 5. 事後検証
 
@@ -322,9 +330,9 @@ git diff master work -- current legacy    # 空であること
 | `triage.py` | 機械チェックの全項目に、メモで扱いを決めたかを確かめる(`--template` で表のひな形) |
 | `onlyin.py` | 台帳の pref を有効にしたときだけ出る項目を抜き出す |
 | `syntaxcheck.js` | 変えたファイルのルール数を Chromium で比べる |
-| `visual/Shoot.ps1` / `visual/Compare.ps1` | 設定の組み合わせごとに Firefox の画面を撮り、2 組を比べる(3.5.1。Windows の VM で使う) |
-| `visual/scenes/Shot-*.ps1` | 操作中・pref を切り替えたときの画面を個別に撮る(3.5.2。Windows の VM で使う) |
-| `migrate_menuitem_icon.py` / `rename_vars.py` / `pinned_tabs_container.py` | 一括書き換え(`migrate_menuitem_icon.py` の出力は相対 url() で効かないので、続けて `menuicon_content.ps1` で置き換える) |
-| `menuicon_content.ps1` | `--menuitem-icon` の宣言を `.menu-icon` の `content` のルールに置き換える(143。PowerShell) |
+| `visual/shoot.py` / `visual/compare.py` | 設定の組み合わせごとに Firefox の画面を撮り、2 組を比べる(3.5.1。Windows の VM で使う。Pillow が要る) |
+| `visual/scene.py` | 操作中・pref を切り替えたときの画面を個別に撮る(3.5.2。Windows の VM で使う。Pillow が要る) |
+| `migrate_menuitem_icon.py` / `rename_vars.py` / `pinned_tabs_container.py` | 一括書き換え(`migrate_menuitem_icon.py` の出力は相対 url() で効かないので、続けて `menuicon_content.py` で置き換える) |
+| `menuicon_content.py` | `--menuitem-icon` の宣言を `.menu-icon` の `content` のルールに置き換える(143) |
 | `deadcheck.py` | CCSS のセレクタ・変数のうち、Firefox のソースのどこにも無いもの(棚卸し用) |
 | `check-nova.sh` / `nova_resolve.py` | 試行で使った Nova 専用版(`check-pref.sh` / `pref_resolve.py` に置き換え) |

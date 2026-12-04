@@ -1,0 +1,359 @@
+# Scenes that the 15 fixed cases do not show: a tab mid-drag, the new-UI prefs switched, the find bar, ...
+# (procedure 3.5.2). Each command restarts Firefox <work>\fx<fx> with the profile <work>\profiles\fx<fx>,
+# puts CCSS from --rev in it (with --enable / --disable options), drives it through Marionette and
+# writes the screenshots to <work>\shots (CCSS_SHOTS), never inside the repository.
+#
+#   python3 -I tools/visual/scene.py tabdrag --fx 150 --rev master --name drag-150
+#   python3 -I tools/visual/scene.py newui --fx 150 --rev master --name newui-on --new-ui
+#   python3 -I tools/visual/scene.py compose --out x.png "149|a.png" "150|b.png|0,0,700,30|2"
+#
+# --fx defaults to the environment variable CCSS_FX. Run `scene.py <command> -h` for each command's options.
+import argparse
+import json
+import os
+import shutil
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python -I leaves the script folder off sys.path
+import vislib as V  # noqa: E402
+
+mn = None
+
+
+def out(name):
+    return os.path.join(V.SHOTS, name + '.png')
+
+
+def show(v):
+    print(json.dumps(v, ensure_ascii=False, indent=1) if isinstance(v, (dict, list)) else v, flush=True)
+
+
+def start(a, recv_timeout=30):
+    """Restart Firefox with CCSS from a.rev; 2 pinned tabs + 3 normal tabs; window 1300x760 at 0,0."""
+    global mn
+    prof = os.path.join(V.WORK, 'profiles', f'fx{a.fx}')
+    V.stop_fx()
+    time.sleep(1)
+    for line in V.install_ccss(a.rev, prof, enable=a.enable, disable=a.disable):
+        print(line)
+    print('rev:', V.short_rev(a.rev))
+    # start from a fresh session (no leftover tab groups or tab order)
+    for p in ('sessionstore.jsonlz4', 'sessionstore-backups'):
+        p = os.path.join(prof, p)
+        if os.path.isdir(p):
+            shutil.rmtree(p, ignore_errors=True)
+        elif os.path.exists(p):
+            os.remove(p)
+    V.start_fx(a.fx, prof)
+    mn = V.Marionette(tries=60, recv_timeout=recv_timeout)
+    time.sleep(3)
+    show(mn.js("""
+const urls = ["about:robots","about:mozilla","about:logo","about:license","about:credits"];
+while (g.tabs.length < 5) g.addTrustedTab(urls[g.tabs.length]);
+for (let i = 0; i < 2; i++) if (!g.tabs[i].pinned) g.pinTab(g.tabs[i]);
+w.moveTo(0, 0); w.resizeTo(1300, 760);
+w.focus();
+return {pinned: g.tabs.filter(t => t.pinned).length, tabs: g.tabs.length};
+"""))
+    V.hide_cursor()  # a tooltip under the mouse would show up in the capture
+    return prof
+
+
+# ---------------------------------------------------------------- commands
+def cmd_tabdrag(a):
+    """Press the mouse on tab --tab, move --dx px (a real OS drag), capture the tab strip mid-drag, then release.
+    With --multi the next tab is multiselected too (stacked drag)."""
+    start(a)
+    time.sleep(2)
+    sel = (f'g.selectedTab=g.tabs[{a.tab}]; g.addToMultiSelectedTabs(g.tabs[{a.tab + 1}]);' if a.multi
+           else 'g.selectedTab=g.tabs[1];')
+    x, y = mn.js(f"""w.focus(); {sel}
+const q=g.tabs[{a.tab}].getBoundingClientRect();
+return [Math.round(w.mozInnerScreenX+q.x+q.width/2), Math.round(w.mozInnerScreenY+q.y+q.height/2)];""")
+    V.cursor(x, y)
+    time.sleep(0.3)
+    V.mouse_down()
+    time.sleep(0.2)
+    steps = 12
+    for i in range(1, steps + 1):
+        V.cursor(x + int(a.dx * i / steps), y)
+        time.sleep(0.04)
+    time.sleep(0.6)
+    V.save_zoom(out(a.name), 0, 0, 900, 34, 2)
+    if a.probe:
+        show(mn.js(a.probe))
+    V.esc()
+    time.sleep(0.2)
+    V.mouse_up()
+    print(f'drag at {x},{y} dx {a.dx}')
+
+
+def cmd_tabs(a):
+    """The tab strip with a pinned tab selected (-sel0) and with a normal tab selected (-sel2), and a wider strip (-full)."""
+    start(a)
+    time.sleep(2)
+    for i in (0, 2):
+        mn.js(f'w.focus(); g.selectedTab=g.tabs[{i}]; return 1')
+        time.sleep(1)
+        V.save_zoom(out(f'{a.name}-sel{i}'), 0, 0, a.w, a.h)
+    V.save_rect(out(f'{a.name}-full'), 0, 0, 1310, 110)
+
+
+def cmd_theme(a):
+    """Switch to a built-in theme (--theme: an add-on id), then capture the toolbars.
+    The profile keeps that theme: switch back with --theme default-theme@mozilla.org."""
+    start(a, 20)
+    show(mn.js("""const {AddonManager}=ChromeUtils.importESModule('resource://gre/modules/AddonManager.sys.mjs');
+return (async()=>{ const a=await AddonManager.getAddonByID('@ID@'); await a.enable(); return a.id; })();""".replace('@ID@', a.theme)))
+    time.sleep(3)
+    V.save_zoom(out(a.name), 0, 0, 900, 100, 2)
+
+
+def cmd_hdrtheme(a):
+    """Install the test theme with a header image (hdrtheme/, theme_frame -> :root[lwtheme-image])
+    as a temporary add-on, then capture the tab strip."""
+    start(a, 20)
+    path = os.path.join(V.HERE, 'hdrtheme')
+    show(mn.js("""const {AddonManager}=ChromeUtils.importESModule('resource://gre/modules/AddonManager.sys.mjs');
+return (async()=>{
+  const a = await AddonManager.installTemporaryAddon(new FileUtils.File(@PATH@));
+  await sleep(2500);
+  g.selectedTab = g.tabs[2];
+  w.document.documentElement.removeAttribute('remotecontrol');
+  return {id: a.id, lwthemeImage: w.document.documentElement.getAttribute('lwtheme-image'), version: Services.appinfo.version};
+})();""".replace('@PATH@', json.dumps(path))))
+    time.sleep(2)
+    V.save_zoom(out(a.name), 0, 0, 900, 90, 2)
+
+
+NEWUI_PREFS = r'browser\.search\.widget\.new|trustPanel\.featureGate|"sidebar\.revamp"|sidebar\.verticalTabs|nimbus\.rollouts|optoutstudies|https_first|localDomains|suffixwhitelist'
+
+
+def cmd_newui(a):
+    """Fx148: new search bar (browser.search.widget.new), trust panel (browser.urlbar.trustPanel.featureGate),
+    revamped sidebar (sidebar.revamp). With --new-ui the three prefs are true, else false (Nimbus off).
+    Puts the search bar on the nav bar, shoots an https and an http page (toolbar area, zoomed) and the
+    history sidebar. The http page is http://plain.test:8765/: run `python -m http.server 8765` beside it."""
+    import re
+    prof = os.path.join(V.WORK, 'profiles', f'fx{a.fx}')
+    base = os.path.join(prof, 'user.base.js')
+    if not os.path.exists(base):
+        shutil.copy(os.path.join(prof, 'user.js'), base)
+    v = 'true' if a.new_ui else 'false'
+    extra = [f'user_pref("browser.search.widget.new", {v});',
+             f'user_pref("browser.urlbar.trustPanel.featureGate", {v});',
+             f'user_pref("sidebar.revamp", {v});',
+             'user_pref("sidebar.verticalTabs", false);',
+             'user_pref("nimbus.rollouts.enabled", false);',
+             'user_pref("dom.security.https_first", false);',
+             'user_pref("network.dns.localDomains", "plain.test");',
+             'user_pref("browser.fixup.domainsuffixwhitelist.test", true);',
+             'user_pref("dom.security.https_first_schemeless", false);',
+             'user_pref("app.shield.optoutstudies.enabled", false);']
+    with open(base, encoding='utf-8-sig') as f:
+        lines = [ln for ln in f.read().splitlines() if not re.search(NEWUI_PREFS, ln)]
+    with open(os.path.join(prof, 'user.js'), 'w', encoding='utf-8') as f:
+        f.write('\n'.join(lines + extra) + '\n')
+    start(a)
+    time.sleep(2)
+    probe = """const d = w.document; w.focus();
+const cs = (sel, props) => { const e = d.querySelector(sel); if (!e) return null; const s = w.getComputedStyle(e); const r = e.getBoundingClientRect();
+  const o = { cls: e.className, disp: s.display, w: Math.round(r.width), h: Math.round(r.height) }; for (const p of props) o[p] = s.getPropertyValue(p); return o; };
+return {
+  v: Services.appinfo.version,
+  prefs: ["browser.search.widget.new", "browser.urlbar.trustPanel.featureGate", "sidebar.revamp"].map(p => p + "=" + Services.prefs.getBoolPref(p, null)),
+  searchbar: cs("#searchbar", ["background-color"]),
+  searchbarNew: cs("#searchbar-new", ["font-size", "border-radius"]),
+  searchbarNewBg: cs("#searchbar-new > .urlbar-background", ["background-color", "border-top-width", "border-top-color", "border-radius"]),
+  searchbarNewGo: cs("#searchbar-new .urlbar-go-button", ["visibility"]),
+  identityIcon: cs("#identity-icon", ["list-style-image"]),
+  trust: cs("#trust-icon-container", ["list-style-image", "background-image", "color", "fill"]),
+  trustIcon: cs("#trust-icon", ["list-style-image", "background-image", "content", "fill"]),
+  sidebarMain: cs("#sidebar-main", ["background-color", "color"]),
+  sidebarBox: cs("#sidebar-box", ["background-color", "color", "--sidebar-background-color"]),
+};"""
+    mn.js("""w.CustomizableUI.addWidgetToArea("search-container", "nav-bar");
+g.selectedTab = g.tabs[2];
+g.loadURI(Services.io.newURI("https://example.com/"), { triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal() });
+return true;""")
+    time.sleep(5)
+    print('--- https')
+    show(mn.js(probe))
+    V.save_zoom(out(f'{a.name}-https'), 0, 0, 1300, 130, 2)
+    mn.js("""g.fixupAndLoadURIString("http://plain.test:8765/", { triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal() });
+return true;""")
+    time.sleep(5)
+    print('--- http')
+    show(mn.js("""const d = w.document; const e = d.querySelector("#trust-icon-container"); const i = d.querySelector("#identity-box");
+return { trust: e && e.className, identity: i && i.className, url: g.currentURI.spec };"""))
+    V.save_zoom(out(f'{a.name}-http'), 0, 0, 1300, 130, 2)
+    mn.js('return (async () => { await w.SidebarController.show("viewHistorySidebar"); return true; })();')
+    time.sleep(3)
+    print('--- sidebar')
+    show(mn.js(probe))
+    V.save_rect(out(f'{a.name}-sidebar'), 0, 0, 1300, 760)
+
+
+def cmd_urlbarmenu(a):
+    """Fx142: open the URL bar results, select a row and capture the popup (the result's "..." menu button).
+    --strip-old removes the old class .urlbarView-button-menu, as a later Firefox that adds only the new name would."""
+    start(a)
+    time.sleep(2)
+    js = """return (async () => {
+w.focus();
+w.gURLBar.focus(); w.gURLBar.search(@Q@);
+for (let i=0;i<50 && !(w.gURLBar.view.isOpen && w.document.querySelectorAll('.urlbarView-row:not([hidden])').length>@ROW@);i++) await sleep(100);
+if (@STRIP@) for (const b of w.document.querySelectorAll('.urlbarView-button-result-menu')) b.classList.remove('urlbarView-button-menu');
+w.gURLBar.view.selectedRowIndex = @ROW@;
+await sleep(300);
+const row=w.document.querySelectorAll('.urlbarView-row:not([hidden])')[@ROW@];
+const b=row.querySelector('.urlbarView-button-result-menu');
+const rr=x=>{const q=x.getBoundingClientRect(); return [q.x,q.y,q.width,q.height].map(Math.round).join(',')};
+const cs=w.getComputedStyle(b);
+// which element is on top at the centre of the button
+const q=b.getBoundingClientRect(); const top=w.document.elementFromPoint(q.x+q.width/2, q.y+q.height/2);
+return {cls:b.className, z:cs.zIndex, pos:cs.position, row:rr(row), btn:rr(b), top: top && (top.className||top.localName), sx:w.mozInnerScreenX, sy:w.mozInnerScreenY};
+})();"""
+    try:
+        show(mn.js(js.replace('@Q@', json.dumps(a.query)).replace('@ROW@', str(a.row))
+                   .replace('@STRIP@', 'true' if a.strip_old else 'false')))
+    except V.JsError as e:  # e.g. no such row, or the row has no menu button: capture what is there anyway
+        print('JS error:', e)
+    time.sleep(1)
+    V.save_rect(out(a.name), 0, 0, 1310, 420)
+
+
+def cmd_findbar(a):
+    """Open the find bar on about:license with a search term, capture the window."""
+    start(a, 20)
+    time.sleep(2)
+    show(mn.js("""w.focus();
+g.selectedTab = g.tabs[3];
+return (async () => { const fb = await g.getFindBar(); fb.open(); fb._findField.value = "license"; fb.onFindAgainCommand(false);
+  return { v: Services.appinfo.version, hidden: fb.hidden, h: fb.getBoundingClientRect().height, top: fb.getBoundingClientRect().top }; })();"""))
+    time.sleep(2)
+    V.save_rect(out(a.name), 0, 0, 1300, 760)
+
+
+def cmd_addons(a):
+    """Open about:addons on the theme list (built-in themes = add-on cards), capture the window."""
+    start(a, 20)
+    time.sleep(2)
+    show(mn.js("""w.focus();
+g.selectedTab = g.addTrustedTab("about:addons");
+return (async () => {
+  await sleep(2500);
+  const cw = g.selectedBrowser.contentWindow;
+  await cw.loadView("addons://list/theme");
+  await sleep(2500);
+  const c = cw.document.querySelector(".list > .addon");
+  const s = c && cw.getComputedStyle(c);
+  return { v: Services.appinfo.version, cards: cw.document.querySelectorAll(".list > .addon").length, addonCards: cw.document.querySelectorAll("addon-card").length,
+           parent: cw.document.querySelector("addon-card")?.parentElement?.className, inner: cw.document.querySelector("addon-card .addon")?.className,
+           border: s && (s.borderBottomWidth + " " + s.borderBottomStyle + " " + s.borderBottomColor),
+           borderColorVar: cw.getComputedStyle(cw.document.documentElement).getPropertyValue("--border-color") };
+})();"""))
+    time.sleep(1)
+    V.save_rect(out(a.name), 0, 0, 1300, 760)
+
+
+def cmd_run(a):
+    """Run any chrome JS (w = browser window, g = gBrowser, sleep(ms)), then capture a screen rectangle
+    (for trying a new scene)."""
+    start(a)
+    time.sleep(2)
+    show(mn.js('w.focus();\n' + a.js))
+    time.sleep(a.wait)
+    V.save_zoom(out(a.name), a.x, a.y, a.w, a.h, a.scale)
+
+
+def cmd_compose(a):
+    """One image with several captures stacked, each under its label.
+    Item: "label|path[|x,y,w,h][|scale]" (the rectangle crops the capture; scale enlarges it)."""
+    from PIL import Image, ImageDraw, ImageFont
+    V.assert_outside_repo(a.out)
+    parts = []
+    for it in a.items:
+        f = it.split('|')
+        label, path = f[0], f[1]
+        rect = [int(v) for v in f[2].split(',')] if len(f) > 2 and f[2] else None
+        s = int(f[3]) if len(f) > 3 else 1
+        with Image.open(path) as src:
+            im = src.convert('RGB')
+        if rect:
+            x, y, w, h = rect
+            im = im.crop((x, y, x + w, y + h))
+        if s != 1:
+            im = im.resize((im.width * s, im.height * s), Image.NEAREST)
+        parts.append((label, im))
+    label_h, pad = 34, 10
+    W = max(im.width for _, im in parts) + 2 * pad
+    H = pad + sum(label_h + im.height + pad for _, im in parts)
+    o = Image.new('RGB', (W, H), 'white')
+    d = ImageDraw.Draw(o)
+    try:
+        font = ImageFont.truetype(r'C:\Windows\Fonts\YuGothB.ttc', 17)
+    except OSError:
+        font = ImageFont.load_default()
+    y = pad
+    for label, im in parts:
+        d.text((pad, y + 5), label, fill='black', font=font)
+        y += label_h
+        o.paste(im, (pad, y))
+        d.rectangle((pad - 1, y - 1, pad + im.width, y + im.height), outline=(192, 192, 192))
+        y += im.height + pad
+    o.save(a.out)
+    print(a.out)
+
+
+# ---------------------------------------------------------------- arguments
+ap = argparse.ArgumentParser(description='Capture a scene the fixed cases do not show (procedure 3.5.2).')
+sub = ap.add_subparsers(dest='cmd', required=True)
+
+
+def command(name, fn, ff=True):
+    p = sub.add_parser(name, help=fn.__doc__.split('\n')[0], description=fn.__doc__)
+    p.set_defaults(fn=fn)
+    if ff:
+        p.add_argument('--fx', default=os.environ.get('CCSS_FX'), required=not os.environ.get('CCSS_FX'),
+                       help='Firefox version: <work>\\fx<fx>\\firefox.exe (default: CCSS_FX)')
+        p.add_argument('--rev', default='master', help='CCSS revision (default: master)')
+        p.add_argument('--name', required=True, help='file name of the capture (in <work>\\shots, without .png)')
+        p.add_argument('--enable', nargs='*', default=[], help='options to turn on (file names without .css)')
+        p.add_argument('--disable', nargs='*', default=[], help='options to turn off')
+    return p
+
+
+p = command('tabdrag', cmd_tabdrag)
+p.add_argument('--tab', type=int, default=3)
+p.add_argument('--dx', type=int, default=-60)
+p.add_argument('--multi', action='store_true')
+p.add_argument('--probe', default='', help='chrome JS to run mid-drag; its result is printed')
+p = command('tabs', cmd_tabs)
+p.add_argument('--w', type=int, default=700)
+p.add_argument('--h', type=int, default=30)
+p = command('theme', cmd_theme)
+p.add_argument('--theme', required=True, help='e.g. firefox-compact-dark@mozilla.org')
+command('hdrtheme', cmd_hdrtheme)
+p = command('newui', cmd_newui)
+p.add_argument('--new-ui', action='store_true')
+p = command('urlbarmenu', cmd_urlbarmenu)
+p.add_argument('--query', default='rather-long')
+p.add_argument('--row', type=int, default=2)
+p.add_argument('--strip-old', action='store_true')
+command('findbar', cmd_findbar)
+command('addons', cmd_addons)
+p = command('run', cmd_run)
+p.add_argument('--js', default='return 1')
+for k, v in (('x', 0), ('y', 0), ('w', 700), ('h', 30), ('scale', 3), ('wait', 1)):
+    p.add_argument('--' + k, type=int, default=v)
+p = command('compose', cmd_compose, ff=False)
+p.add_argument('--out', required=True)
+p.add_argument('items', nargs='+')
+
+a = ap.parse_args()
+if a.cmd != 'compose':
+    V.assert_outside_repo(V.SHOTS)
+    os.makedirs(V.SHOTS, exist_ok=True)
+a.fn(a)

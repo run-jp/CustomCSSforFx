@@ -1,0 +1,242 @@
+# Shared helpers for the visual check (Windows VM only): places, Marionette client (chrome
+# context), screen capture, real mouse/keyboard input, CCSS install, stopping Firefox.
+# Standard library + ctypes + Pillow. Imported by shoot.py, shoot_case.py, compare.py, scene.py.
+import ctypes
+import json
+import os
+import re
+import shutil
+import socket
+import subprocess
+import tarfile
+import tempfile
+import time
+
+from PIL import Image, ImageGrab
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
+# WORK: the VM work folder with fx<version>\ (Firefox builds) and profiles\
+WORK = os.environ.get('CCSS_WORK') or r'C:\ClaudeCodeWork'
+# SHOTS: where scene.py writes screenshots
+SHOTS = os.environ.get('CCSS_SHOTS') or os.path.join(WORK, 'shots')
+
+
+def assert_outside_repo(path):
+    """Screenshots, profiles and reports never go inside the repository (procedure 3.5.1)."""
+    full = os.path.normcase(os.path.abspath(path)).rstrip('\\/') + os.sep
+    repo = os.path.normcase(REPO).rstrip('\\/') + os.sep
+    if full.startswith(repo):
+        raise SystemExit(f'output folder {path} is inside the repository ({REPO}); '
+                         'screenshots and reports must stay outside it')
+
+
+def git():
+    g = shutil.which('git')
+    if g:
+        return g
+    for p in (r'C:\Program Files\Git\cmd\git.exe', r'C:\Program Files\Git\bin\git.exe'):
+        if os.path.exists(p):
+            return p
+    raise SystemExit('git not found')
+
+
+def short_rev(rev):
+    return subprocess.run([git(), '-C', REPO, 'rev-parse', '--short', rev], check=True,
+                          capture_output=True, text=True).stdout.strip()
+
+
+# ---------------------------------------------------------------- input (user32)
+user32 = ctypes.windll.user32
+MOUSE_LEFTDOWN, MOUSE_LEFTUP, MOUSE_RIGHTDOWN, MOUSE_RIGHTUP = 2, 4, 8, 16
+
+
+def cursor(x, y):
+    user32.SetCursorPos(int(x), int(y))
+
+
+def mouse_down():
+    user32.mouse_event(MOUSE_LEFTDOWN, 0, 0, 0, None)
+
+
+def mouse_up():
+    user32.mouse_event(MOUSE_LEFTUP, 0, 0, 0, None)
+
+
+def right_click(x, y):
+    cursor(x, y)
+    time.sleep(0.15)
+    user32.mouse_event(MOUSE_RIGHTDOWN, 0, 0, 0, None)
+    time.sleep(0.06)
+    user32.mouse_event(MOUSE_RIGHTUP, 0, 0, 0, None)
+
+
+def esc():
+    user32.keybd_event(0x1B, 0, 0, None)
+    user32.keybd_event(0x1B, 0, 2, None)
+
+
+def hide_cursor():
+    cursor(2500, 1590)
+
+
+# ---------------------------------------------------------------- capture
+def grab(x, y, w, h):
+    """The screen rectangle (screen pixels) as an RGB image. Same GDI copy as the old
+    .NET CopyFromScreen (no CAPTUREBLT)."""
+    return ImageGrab.grab(bbox=(int(x), int(y), int(x) + int(w), int(y) + int(h)))
+
+
+def save_rect(path, x, y, w, h):
+    grab(x, y, w, h).save(path)
+
+
+def save_zoom(path, x, y, w, h, scale=3):
+    im = grab(x, y, w, h)
+    if scale != 1:
+        im = im.resize((im.width * scale, im.height * scale), Image.NEAREST)
+    im.save(path)
+
+
+# ---------------------------------------------------------------- Marionette
+PRELUDE = ("const w=Services.wm.getMostRecentWindow('navigator:browser'); const g=w.gBrowser; "
+           "const sleep=ms=>new Promise(r=>w.setTimeout(r,ms));\n")
+
+
+class JsError(Exception):
+    pass
+
+
+class Marionette:
+    """Minimal Marionette client in the chrome context.
+    js(script) runs chrome JS with `w` (browser window), `g` (gBrowser) and `sleep(ms)` defined;
+    the script may return a promise. raw(script) runs it without those."""
+
+    def __init__(self, port=2828, tries=90, script_timeout=90000, recv_timeout=100):
+        self.id = 0
+        for _ in range(tries):
+            try:
+                self.s = socket.create_connection(('127.0.0.1', port), timeout=30)
+                self._read()
+                r = self.send('WebDriver:NewSession', {'capabilities': {}})
+                if 'sessionId' not in json.dumps(r):
+                    raise OSError(f'no session: {r}')
+                self.send('Marionette:SetContext', {'value': 'chrome'})
+                if script_timeout:
+                    self.send('WebDriver:SetTimeouts', {'script': script_timeout})
+                self.s.settimeout(recv_timeout)
+                return
+            except (OSError, ValueError):
+                try:
+                    self.s.close()
+                except Exception:
+                    pass
+                time.sleep(1)
+        raise SystemExit('could not connect to marionette')
+
+    def timeout(self, sec):
+        self.s.settimeout(sec)
+
+    def _read(self):
+        n = b''
+        while True:
+            c = self.s.recv(1)
+            if not c:
+                raise OSError('marionette EOF')
+            if c == b':':
+                break
+            n += c
+        n = int(n)
+        buf = b''
+        while len(buf) < n:
+            part = self.s.recv(n - len(buf))
+            if not part:
+                raise OSError('marionette EOF')
+            buf += part
+        return json.loads(buf.decode('utf-8'))
+
+    def send(self, cmd, params):
+        self.id += 1
+        data = json.dumps([0, self.id, cmd, params], separators=(',', ':')).encode('utf-8')
+        self.s.sendall(str(len(data)).encode('ascii') + b':' + data)
+        return self._read()
+
+    def raw(self, script):
+        r = self.send('WebDriver:ExecuteScript', {'script': script, 'args': []})
+        if r[2]:
+            raise JsError(r[2].get('message', r[2]))
+        return (r[3] or {}).get('value')
+
+    def js(self, script):
+        return self.raw(PRELUDE + script)
+
+
+# ---------------------------------------------------------------- CCSS install
+def _opt_path(n):
+    # 'name' -> css/<any folder>/name.css; 'folder/name' -> css/folder/name.css; 'config/name' -> config/name.css
+    if n.startswith('config/'):
+        return re.escape(n)
+    if '/' in n:
+        return 'css/' + re.escape(n)
+    return 'css/[^"]*/' + re.escape(n)
+
+
+def install_ccss(rev, profile, enable=(), disable=(), disable_all=False):
+    """Exports current/ of the repository at `rev` into <profile>\\chrome and toggles @import lines
+    of userChrome.css. Returns the log lines."""
+    chrome = os.path.join(profile, 'chrome')
+    if os.path.exists(chrome):
+        shutil.rmtree(chrome)
+    os.makedirs(profile, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='ccss-vis-') as tmp:
+        tar = os.path.join(tmp, 'c.tar')
+        subprocess.run([git(), '-C', REPO, 'archive', '--format=tar', '-o', tar, rev, 'current'], check=True)
+        with tarfile.open(tar) as t:
+            t.extractall(tmp, filter='data')
+        shutil.move(os.path.join(tmp, 'current'), chrome)
+    uc = os.path.join(chrome, 'userChrome.css')
+    with open(uc, encoding='utf-8-sig', newline='') as f:
+        text = f.read()
+    log = []
+    if disable_all:
+        pat = re.compile(r'(?m)^(@import "\./css/[^"]*\.css";)')
+        log.append(f'disable all: {len(pat.findall(text))}')
+        text = pat.sub(r'/* \1', text)
+    for n in disable:
+        pat = re.compile(r'(?m)^(@import "\./' + _opt_path(n) + r'\.css";)')
+        if not pat.search(text):
+            raise SystemExit(f'option not found or already off: {n}')
+        text = pat.sub(r'/* \1', text)
+        log.append(f'disable {n}')
+    for n in enable:
+        pat = re.compile(r'/\* ?(@import "\./' + _opt_path(n) + r'\.css";)')
+        if not pat.search(text):
+            raise SystemExit(f'option not found or already on: {n}')
+        text = pat.sub(r'\1', text)
+        log.append(f'enable {n}')
+    with open(uc, 'w', encoding='utf-8', newline='') as f:
+        f.write(text)
+    return log
+
+
+# ---------------------------------------------------------------- Firefox process
+def fx_running():
+    r = subprocess.run(['tasklist', '/FI', 'IMAGENAME eq firefox.exe', '/NH'],
+                       capture_output=True, text=True, errors='replace')
+    return 'firefox.exe' in r.stdout.lower()
+
+
+def stop_fx():
+    subprocess.run(['taskkill', '/F', '/IM', 'firefox.exe'], capture_output=True)
+    for _ in range(50):
+        if not fx_running():
+            break
+        time.sleep(0.2)
+    time.sleep(0.5)
+
+
+def start_fx(fx, profile):
+    exe = os.path.join(WORK, f'fx{fx}', 'firefox.exe')
+    if not os.path.exists(exe):
+        raise SystemExit(f'no Firefox at {exe}')
+    return subprocess.Popen([exe, '-profile', profile, '-no-remote', '-marionette', '-remote-allow-system-access'])

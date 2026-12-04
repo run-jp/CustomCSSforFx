@@ -1,0 +1,310 @@
+# One case: fresh profile + CCSS at --rev with the case's options, start Firefox --fx, capture every scene.
+# Output: <out-dir>\<scene>.png, <out-dir>\case.json. Run through shoot.py (one process per case).
+import argparse
+import json
+import os
+import shutil
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python -I leaves the script folder off sys.path
+import cases  # noqa: E402
+import vislib as V  # noqa: E402
+
+ap = argparse.ArgumentParser()
+ap.add_argument('--case', required=True)
+ap.add_argument('--rev', required=True)
+ap.add_argument('--fx', required=True)
+ap.add_argument('--out-dir', required=True)
+a = ap.parse_args()
+
+V.assert_outside_repo(a.out_dir)
+d = cases.get(a.case)
+scenes = cases.scenes_of(d)
+os.makedirs(a.out_dir, exist_ok=True)
+prof = os.path.join(V.WORK, 'profiles', f'vis-fx{a.fx}')
+V.stop_fx()
+if os.path.exists(prof):
+    shutil.rmtree(prof)
+os.makedirs(prof)
+shutil.copy(os.path.join(V.HERE, 'user.js'), os.path.join(prof, 'user.js'))
+# the theme is chosen before the first start (switching it in a running window left the bookmarks toolbar half drawn)
+if d.get('theme'):
+    with open(os.path.join(prof, 'user.js'), 'a', encoding='utf-8') as f:
+        f.write(f'\nuser_pref("extensions.activeThemeID", "{d["theme"]}");\n')
+log = V.install_ccss(a.rev, prof, enable=d.get('enable', []), disable=d.get('disable', []),
+                     disable_all=d.get('disable_all', False))
+print('\n'.join(log), flush=True)
+
+tabs = d.get('tabs', 5)
+menubar = 'true' if d.get('menubar') else 'false'
+
+# Bookmarks from distribution\policies.json arrive a while after startup, in no fixed order, and
+# one more can still arrive at the next start. In both starts: wait until the toolbar stops changing,
+# then sort it by title (Bookmark 1, 2, ...).
+BM_SORT = r"""
+  const {PlacesUtils} = ChromeUtils.importESModule('resource://gre/modules/PlacesUtils.sys.mjs');
+  const BM = PlacesUtils.bookmarks;
+  let kids = [], same = 0, last = -1;
+  for (let i = 0; i < 60 && same < 6; i++) {
+    kids = (await PlacesUtils.promiseBookmarksTree(BM.toolbarGuid)).children || [];
+    same = (kids.length > 0 && kids.length == last) ? same + 1 : 0;
+    last = kids.length; await sleep(500);
+  }
+  const key = t => (t || '').replace(/\d+/g, d => d.padStart(6, '0'));
+  kids.sort((a, b) => key(a.title) < key(b.title) ? -1 : key(a.title) > key(b.title) ? 1 : 0);
+  if (kids.length) await BM.reorder(BM.toolbarGuid, kids.map(k => k.guid));
+"""
+
+# 1st start: put the data in the profile (history, bookmark order), then quit cleanly.
+# Capturing in the same session gave a half-drawn bookmarks toolbar now and then.
+V.start_fx(a.fx, prof)
+mn = V.Marionette()
+prep = mn.js(r"""
+return (async () => {
+  for (let i = 0; i < 100 && !w.gBrowserInit?.delayedStartupFinished; i++) await sleep(100);
+@BMSORT@
+  // history for the address bar results (fixed titles and urls)
+  const pages = [];
+  for (let i = 1; i <= 8; i++) pages.push({url: 'https://example.org/visual-check/page-' + i, title: 'Visual check page ' + i + ' - a rather long title to see how the row cuts it', visits: [{date: new Date(Date.now() - i * 3600e3)}]});
+  await PlacesUtils.history.insertMany(pages);
+  return {bookmarks: kids.length};
+})();
+""".replace('@BMSORT@', BM_SORT))
+print('prep:', json.dumps(prep), flush=True)
+try:
+    mn.js('w.setTimeout(() => Services.startup.quit(Ci.nsIAppStartup.eAttemptQuit), 200); return 1')
+except Exception:
+    pass
+for _ in range(100):
+    if not V.fx_running():
+        break
+    time.sleep(0.2)
+V.stop_fx()
+
+# 2nd start: lay out the window and capture.
+V.start_fx(a.fx, prof)
+mn = V.Marionette()
+setup = mn.js(r"""
+return (async () => {
+  for (let i = 0; i < 100 && !w.gBrowserInit?.delayedStartupFinished; i++) await sleep(100);
+@BMSORT@
+  w.moveTo(0, 0); w.resizeTo(1300, 760);
+  // (not about:robots, about:credits or about:rights: their tab icons are animated)
+  const urls = ['about:mozilla','about:logo','about:license','about:about','about:buildconfig'];
+  const first = g.tabs[0];
+  for (let i = 0; i < @TABS@; i++) g.addTrustedTab(urls[i % urls.length]);
+  g.removeTab(first);
+  for (let i = 0; i < 2; i++) g.pinTab(g.tabs[i]);
+  g.selectedTab = g.tabs[2];
+  w.setToolbarVisibility(w.document.getElementById('toolbar-menubar'), @MENUBAR@, false);
+  // Marionette stripes the address bar while under remote control; drop that so CCSS colors show
+  w.document.documentElement.removeAttribute('remotecontrol');
+  const items = w.document.getElementById('PlacesToolbarItems');
+  for (let i = 0; i < 50 && items.children.length < kids.length; i++) await sleep(100);
+  await sleep(2500);
+  const {AddonManager} = ChromeUtils.importESModule('resource://gre/modules/AddonManager.sys.mjs');
+  const theme = (await AddonManager.getAddonsByTypes(['theme'])).filter(a => a.isActive).map(a => a.id).join();
+  return {bookmarks: items.children.length, theme, dpr: w.devicePixelRatio, tabs: g.tabs.length, version: Services.appinfo.version};
+})();
+""".replace('@BMSORT@', BM_SORT).replace('@TABS@', str(tabs)).replace('@MENUBAR@', menubar))
+print('setup:', json.dumps(setup), flush=True)
+dpr = float(setup['dpr'])
+
+
+def win_rect():
+    r = mn.js('return [w.screenX, w.screenY, w.outerWidth, w.outerHeight, '
+              'w.document.getElementById("navigator-toolbox").getBoundingClientRect().bottom, w.mozInnerScreenY - w.screenY];')
+    return dict(x=round(r[0] * dpr), y=round(r[1] * dpr), w=round(r[2] * dpr), h=round(r[3] * dpr),
+                toolbox=round((r[4] + r[5]) * dpr))
+
+
+def shot(scene):
+    # a feature callout, if one shows up anyway, would cover the tab strip
+    mn.js('w.document.querySelectorAll("#feature-callout").forEach(e => e.remove()); return 1')
+    V.hide_cursor()
+    time.sleep(0.7)
+    r = win_rect()
+    p = os.path.join(a.out_dir, f'{scene}.png')
+    h = min(r['h'], r['toolbox'] + 4) if scene == 'toolbox' else r['h']
+    V.save_rect(p, r['x'], r['y'], r['w'], h)
+
+
+def screen_point(expr):
+    # round(), not int(): same as the [int] cast of the PowerShell version (round half to even); a 1 px move shifts the whole menu
+    # expr: JS returning an element; gives its centre in screen pixels
+    r = mn.js(f'const e=({expr}); const q=e.getBoundingClientRect(); '
+              'return [w.mozInnerScreenX+q.x+q.width/2, w.mozInnerScreenY+q.y+q.height/2];')
+    return round(r[0] * dpr), round(r[1] * dpr)
+
+
+def popup_wait(menu_id):
+    return mn.js('return (async()=>{ const m=w.document.getElementById("' + menu_id + '"); '
+                 'for (let i=0;i<50 && m.state!="open";i++) await sleep(100); return m.state; })();')
+
+
+MENUBAR_OFF = "w.setToolbarVisibility(w.document.getElementById('toolbar-menubar'), " + menubar + ", false);"
+
+
+def scene_appmenu(s):
+    mn.js('return (async()=>{ w.PanelUI.show(); for (let i=0;i<50 && w.PanelUI.panel.state!="open";i++) await sleep(100); return w.PanelUI.panel.state; })();')
+    shot(s)
+    mn.js('w.PanelUI.hide(); return 1')
+
+
+def scene_urlbar(s):
+    mn.js(r"""
+return (async()=>{
+  w.gURLBar.focus(); w.gURLBar.search('visual');
+  for (let i=0;i<50 && !(w.gURLBar.view.isOpen && w.document.querySelectorAll('.urlbarView-row:not([hidden])').length>3);i++) await sleep(100);
+  // results arrive in more than one batch: wait for the query to finish and the row count to settle
+  try { await w.gURLBar.lastQueryContextPromise; } catch (e) {}
+  let n = -1;
+  for (let i=0;i<30;i++) { const m = w.document.querySelectorAll('.urlbarView-row:not([hidden])').length; if (m == n) break; n = m; await sleep(250); }
+  w.gURLBar.view.selectedRowIndex = 1; await sleep(300); return 1; })();
+""")
+    shot(s)
+    mn.js('w.gURLBar.view.close(); w.gURLBar.handleRevert(); g.selectedBrowser.focus(); return 1')
+
+
+def scene_pagecontext(s):
+    x, y = screen_point('g.selectedBrowser')
+    V.right_click(x - 300, y - 100)
+    popup_wait('contentAreaContextMenu')
+    shot(s)
+    mn.js('w.document.getElementById("contentAreaContextMenu").hidePopup(); return 1')
+
+
+def scene_tabcontext(s):
+    x, y = screen_point('g.tabs[3]')
+    V.right_click(x, y)
+    popup_wait('tabContextMenu')
+    shot(s)
+    mn.js('w.document.getElementById("tabContextMenu").hidePopup(); return 1')
+
+
+def open_menubar_menu(menu_id, extra_wait):
+    mn.js(r"""
+return (async()=>{
+  w.setToolbarVisibility(w.document.getElementById('toolbar-menubar'), true, false); await sleep(400);
+  const m = w.document.getElementById('@ID@'); m.openMenu(true);
+  for (let i=0;i<50 && m.menupopup.state!='open';i++) await sleep(100);
+  @WAIT@return 1; })();
+""".replace('@ID@', menu_id).replace('@WAIT@', f'await sleep({extra_wait}); ' if extra_wait else ''))
+
+
+def scene_menubar(s):
+    open_menubar_menu('view-menu', 0)
+    shot(s)
+    mn.js("w.document.getElementById('view-menu').openMenu(false); " + MENUBAR_OFF + " return 1")
+
+
+def scene_bmmenu(s):
+    # the Bookmarks menu from the menu bar: folder and item icons (Firefox 143 moved menu icons to .menu-icon)
+    open_menubar_menu('bookmarksMenu', 500)
+    shot(s)
+    mn.js("w.document.getElementById('bookmarksMenu').openMenu(false); " + MENUBAR_OFF + " return 1")
+
+
+def scene_appmenusub(s):
+    # subviews of the app menu (the hamburger panel): bookmarks, history, more tools
+    for name, button in (('appmenu-bookmarks', 'appMenu-bookmarks-button'), ('appmenu-history', 'appMenu-history-button'),
+                         ('appmenu-moretools', 'appMenu-more-button2')):
+        mn.js(r"""
+return (async()=>{
+  w.PanelUI.show(); for (let i=0;i<50 && w.PanelUI.panel.state!='open';i++) await sleep(100);
+  await sleep(300); w.document.getElementById('@BTN@').click(); await sleep(1200); return 1; })();
+""".replace('@BTN@', button))
+        shot(name)
+        mn.js('return (async()=>{ w.PanelUI.hide(); await sleep(500); return 1; })();')
+
+
+def scene_bmfolders(s):
+    # a folder (with a subfolder, items and a separator) at the start of the bookmarks toolbar:
+    # its toolbar button, its drop-down, and the Bookmarks menu > Bookmarks Toolbar submenu. Removed afterwards.
+    mn.js(r"""
+return (async()=>{
+  const {PlacesUtils} = ChromeUtils.importESModule('resource://gre/modules/PlacesUtils.sys.mjs');
+  const BM = PlacesUtils.bookmarks;
+  const f = await BM.insert({parentGuid: BM.toolbarGuid, index: 0, type: BM.TYPE_FOLDER, title: 'Folder A'});
+  const s = await BM.insert({parentGuid: f.guid, type: BM.TYPE_FOLDER, title: 'Subfolder'});
+  await BM.insert({parentGuid: s.guid, url: 'https://example.org/visual-check/inner', title: 'Inner item'});
+  await BM.insert({parentGuid: f.guid, url: 'https://example.org/visual-check/b', title: 'Item B'});
+  await BM.insert({parentGuid: f.guid, type: BM.TYPE_SEPARATOR});
+  await BM.insert({parentGuid: f.guid, url: 'https://example.org/visual-check/c', title: 'Item C'});
+  w._bmfolder = f.guid;
+  await sleep(1500);
+  const b = w.document.querySelector('#PlacesToolbarItems > toolbarbutton[container]');
+  b.open = true; for (let i=0;i<50 && b.menupopup?.state!='open';i++) await sleep(100);
+  await sleep(500); return 1; })();
+""")
+    shot('bmfolder-toolbar')
+    mn.js(r"""
+return (async()=>{
+  w.document.querySelector('#PlacesToolbarItems > toolbarbutton[container]').open = false; await sleep(400);
+  w.setToolbarVisibility(w.document.getElementById('toolbar-menubar'), true, false); await sleep(400);
+  const m = w.document.getElementById('bookmarksMenu'); m.openMenu(true);
+  for (let i=0;i<50 && m.menupopup.state!='open';i++) await sleep(100);
+  await sleep(400);
+  const t = w.document.getElementById('bookmarksToolbarFolderMenu'); t.openMenu(true);
+  for (let i=0;i<50 && t.menupopup.state!='open';i++) await sleep(100);
+  await sleep(600); return 1; })();
+""")
+    shot('bmmenu-toolbarsub')
+    mn.js(r"""
+return (async()=>{
+  w.document.getElementById('bookmarksMenu').openMenu(false);
+  @MENUBAR_OFF@
+  const {PlacesUtils} = ChromeUtils.importESModule('resource://gre/modules/PlacesUtils.sys.mjs');
+  await PlacesUtils.bookmarks.remove(w._bmfolder); await sleep(800); return 1; })();
+""".replace('@MENUBAR_OFF@', MENUBAR_OFF))
+
+
+def scene_sidebar(s):
+    mn.js(r"""
+return (async()=>{
+  await w.SidebarController.show('viewBookmarksSidebar');
+  const f = await g.getFindBar(); f.open(); f._findField.value = 'robot';
+  await sleep(800); g.selectedBrowser.focus(); // no caret in the captures
+  await sleep(400); return 1; })();
+""")
+    shot(s)
+    mn.js('return (async()=>{ w.SidebarController.hide(); (await g.getFindBar()).close(true); await sleep(300); return 1; })();')
+
+
+def scene_aboutpages(s):
+    for pg in ('preferences', 'addons'):
+        mn.js("return (async()=>{ g.selectedTab = g.addTrustedTab('about:" + pg + "'); await sleep(4000); return 1; })();")
+        shot(f'about-{pg}')
+        mn.js('g.removeTab(g.selectedTab); return 1')
+
+
+SCENES = {
+    'toolbox': shot, 'window': shot, 'appmenu': scene_appmenu, 'urlbar': scene_urlbar,
+    'pagecontext': scene_pagecontext, 'tabcontext': scene_tabcontext, 'menubar': scene_menubar,
+    'bmmenu': scene_bmmenu, 'appmenusub': scene_appmenusub, 'bmfolders': scene_bmfolders,
+    'sidebar': scene_sidebar, 'aboutpages': scene_aboutpages,
+}
+
+done, failed = [], []
+for scene in scenes:
+    try:
+        mn.js('w.focus(); g.selectedTab = g.tabs[2]; return 1')
+        if scene not in SCENES:
+            raise ValueError(f'unknown scene {scene}')
+        SCENES[scene](scene)
+        done.append(scene)
+    except Exception as e:  # one broken scene must not stop the others
+        print(f'scene {scene} failed: {e}', flush=True)
+        failed.append(scene)
+        try:
+            V.esc()
+        except Exception:
+            pass
+
+meta = dict(case=a.case, why=d['why'], rev=a.rev, commit=V.short_rev(a.rev), firefox=setup['version'], options=log,
+            scenes=done, failed=failed, time=time.strftime('%Y-%m-%dT%H:%M:%S'))
+with open(os.path.join(a.out_dir, 'case.json'), 'w', encoding='utf-8') as f:
+    json.dump(meta, f, ensure_ascii=False, indent=2)
+V.stop_fx()
+print(f'case {a.case} done: {len(done)} scenes, failed: {",".join(failed)}', flush=True)
