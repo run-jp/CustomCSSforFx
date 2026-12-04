@@ -369,8 +369,8 @@
   fill: currentColor;
   list-style-image: url("chrome://global/content/aboutconfig/toggle.svg");
 }
-:is(#appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"]:not([checked=true]) > image.toolbarbutton-icon) > .menu-icon,
-:is(#appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"]:not([checked=true]) > image.toolbarbutton-icon).menu-icon {
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"]:not([checked]) > image.toolbarbutton-icon) > .menu-icon,
+:is(#appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"]:not([checked]) > image.toolbarbutton-icon).menu-icon {
   content: url("chrome://global/content/aboutconfig/toggle.svg");
 }
 
