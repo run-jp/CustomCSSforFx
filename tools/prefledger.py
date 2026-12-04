@@ -9,7 +9,8 @@
 #       nightly-on   new UI is the default on Nightly only: write additive rules now
 #       release-flip the release default became true in this step: check, nothing new
 #       release-on   already on everywhere
-#       old-gone     the pref (or every "off" branch) disappeared: clean up old-UI rules
+#       old-gone     no UI file mentions the pref any more: clean up old-UI rules
+#       unresolved   no default could be read but UI files still mention it: check by hand
 #       off          not on anywhere yet
 #       absent       not in this version yet
 #  2. candidates to add to the ledger: boolean prefs that turned true (release or
@@ -61,7 +62,11 @@ def main():
     for row in led:
         p=row[0]; ra,na,_,_,fa=info(p,A); rb,nb,on,off,fb=info(p,B)
         if fa==0 and fb==0: ph='absent'
-        elif fb==0 or (rb is None and nb is None and on+off==0): ph='old-gone'
+        elif fb==0: ph='old-gone'
+        # no default could be read (no firefox.js line, an unparsable #if, a non-boolean
+        # value) while UI files still mention the pref: unknown, not gone (review,
+        # 2026-12-04: it said old-gone, which the procedure takes as "remove old-UI rules")
+        elif not isinstance(rb,bool) and not isinstance(nb,bool) and on+off==0: ph='unresolved (no default read; check by hand)'
         elif rb is True and ra is not True: ph='release-flip'
         elif rb is True: ph='release-on' + (' (no off branch left in CSS)' if off==0 and on==0 else '')
         elif nb is True: ph='nightly-on'
