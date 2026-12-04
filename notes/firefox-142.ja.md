@@ -48,9 +48,9 @@
 2026-12-03、Windows 11 の Firefox 142.0.1 で、master(2e70798)と本家 14e12f0 を比べた。2〜4 は master と本家で CSS が同じなので、Firefox 141.0.3 と 142.0.1 で master を比べた。
 
 1. 「…」ボタン:142.0.1 ではボタンに旧名と新名の両方が付くので、master も本家も `z-index: 1` が効き、ボタンが URL の文字より上にある。旧名をボタンから外して(旧名が消えた後の Firefox を想定して)比べると、本家ではボタンの位置で URL の欄が上になり(`z-index: auto`)、master ではボタンが上のまま。
-2. タブのドラッグ:`classic_squared_tabs.css`、`classic_squared_tabs_australized.css`、CCSS のタブ外観なしでは、141 と変わらない。**`default_tabs_photon.css` と `default_tabs_photon_alt.css` では、ドラッグ中のタブの高さが 28px から 24px に縮み、上に寄って見える**(141 では縮まない)。ドラッグ中のタブが `position: absolute` になり、まわりの高さに合わせて伸びなくなったため。ドラッグ中のタブに `min-height: var(--tab-min-height)` を指定すると 28px に戻ることは確かめた。パッチはまだ作っていない。
+2. タブのドラッグ:`classic_squared_tabs.css`、`classic_squared_tabs_australized.css`、CCSS のタブ外観なしでは、141 と変わらない。**`default_tabs_photon.css` と `default_tabs_photon_alt.css` では、ドラッグ中のタブの高さが 28px から 24px に縮み、上に寄って見える**(141 では縮まない)。ドラッグ中のタブが `position: absolute` になり、まわりの高さに合わせて伸びなくなったため。ドラッグ中のタブに `min-height: var(--tab-min-height)` を指定すると 28px に戻ることは確かめた。パッチはまだ作っていない。(145 の段で修正。`notes/firefox-145.ja.md`)
 3. 組み込みテーマ:Light / Dark とも、URL バー内のボタンの背景の色は 141 と同じ(画素の値で比べた)。
-4. タブグループ:142 では、折りたたんだグループの名前と、隠れたタブ数(「+1」)の下に線が出る。`default_tabs_no_tab_line.css` を入れても出る。141 では、折りたたんだグループの名前の下に線は無い。Firefox 側の変化で、このモジュールはもともとタブの下の線だけを隠すもの。
+4. タブグループ:142 では、折りたたんだグループの名前と、隠れたタブ数(「+1」)の下に線が出る。`default_tabs_no_tab_line.css` を入れても出る。141 では、折りたたんだグループの名前の下に線は無い。Firefox 側の変化で、このモジュールはもともとタブの下の線だけを隠すもの。(145 の段で、この線も隠すように修正)
 
 ## 手順への反映
 

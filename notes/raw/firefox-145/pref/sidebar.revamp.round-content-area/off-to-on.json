@@ -1,0 +1,2895 @@
+{
+ "ids_removed": {
+  "EmbedTestShim": [
+   "browser/extensions/webcompat/data/shims.js"
+  ],
+  "LiveTestShim": [
+   "browser/extensions/webcompat/data/shims.js"
+  ],
+  "MochitestShim": [
+   "browser/extensions/webcompat/data/shims.js"
+  ],
+  "MochitestShim2": [
+   "browser/extensions/webcompat/data/shims.js"
+  ],
+  "MochitestShim3": [
+   "browser/extensions/webcompat/data/shims.js"
+  ],
+  "MochitestShim4": [
+   "browser/extensions/webcompat/data/shims.js"
+  ],
+  "MochitestShim5": [
+   "browser/extensions/webcompat/data/shims.js"
+  ],
+  "MochitestShim6": [
+   "browser/extensions/webcompat/data/shims.js"
+  ],
+  "about-inference-category-http-inference": [
+   "toolkit/components/aboutinference/content/aboutInference.html"
+  ],
+  "about-translations-detect": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "about-translations-results-placeholder": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "about-translations-textarea": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "addressAutofill": [
+   "toolkit/components/formautofill/FormAutofillPreferences.sys.mjs"
+  ],
+  "addressAutofillLearnMore": [
+   "toolkit/components/formautofill/FormAutofillPreferences.sys.mjs"
+  ],
+  "always-check-default": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "appmenu-create-profile": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "appmenu-manage-profiles": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "backup-file-creation-device": [
+   "browser/components/backup/content/archive.template.html"
+  ],
+  "backup-file-last-backed-up": [
+   "browser/components/backup/content/archive.template.html"
+  ],
+  "browsingProtectionGroup": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "category-http-inference": [
+   "toolkit/components/aboutinference/content/aboutInference.html"
+  ],
+  "certEnableThirdPartyToggleBox": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "certs-devices": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "certs-enable-ocsp": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "certs-header": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "certs-thirdparty-toggle": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "certs-view": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "choose-download-folder-title": [
+   "browser/components/preferences/main.js"
+  ],
+  "commentActionsButton": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "commentActionsDeleteButton": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "commentActionsEditButton": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "commentActionsMenu": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "commentCloseButton": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "commentManagerTextView": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "content-blocking-cross-site-tracking-cookies-plus-isolate": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "contentProcessCountDisabledDescription": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "contentProcessCountEnabledDescription": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "creation-device": [
+   "browser/components/backup/content/archive.template.html"
+  ],
+  "creditCardAutofill": [
+   "toolkit/components/formautofill/FormAutofillPreferences.sys.mjs"
+  ],
+  "creditCardAutofillLearnMore": [
+   "toolkit/components/formautofill/FormAutofillPreferences.sys.mjs"
+  ],
+  "creditCardReauthenticate": [
+   "toolkit/components/formautofill/FormAutofillPreferences.sys.mjs"
+  ],
+  "creditCardReauthenticateLearnMore": [
+   "toolkit/components/formautofill/FormAutofillPreferences.sys.mjs"
+  ],
+  "defaultBrowserBox": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "deleteOnCloseNote": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "disable-backup-encryption-description": [
+   "browser/components/backup/content/disable-backup-encryption.mjs"
+  ],
+  "download-always-ask-where": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "download-choose-folder": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "download-header": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "download-private-browsing-delete": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "download-save-where": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "enable-backup-encryption-create-password-label": [
+   "browser/components/backup/content/password-validation-inputs.mjs"
+  ],
+  "enable-backup-encryption-description": [
+   "browser/components/backup/content/enable-backup-encryption.mjs"
+  ],
+  "enableOCSP": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "enableSafeBrowsingLearnMore": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "encryption-state": [
+   "browser/components/backup/content/archive.template.html"
+  ],
+  "formAutofillGroup": [
+   "toolkit/components/formautofill/FormAutofillPreferences.sys.mjs"
+  ],
+  "http-inference": [
+   "toolkit/components/aboutinference/content/aboutInference.html"
+  ],
+  "httpsOnlyBox": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "httpsOnlyDescription": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "httpsOnlyLearnMore": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "httpsonly-description3": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "httpsonly-learn-more2": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "httpsonly-radio-disabled3": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "httpsonly-radio-enabled": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "httpsonly-radio-enabled-pbm": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "is-default": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "is-not-default": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "isDefaultLabel": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "isNotDefaultLabel": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "keepRow": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "language-from": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "language-swap": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "language-to": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "last-backed-up": [
+   "browser/components/backup/content/archive.template.html"
+  ],
+  "limitContentProcess": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "media-hdcp-22-compatible": [
+   "toolkit/content/aboutSupport.xhtml"
+  ],
+  "messageBar": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "network-proxy-connection-settings": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "password-rules-common-description": [
+   "browser/components/backup/content/password-rules-tooltip.mjs"
+  ],
+  "password-rules-disclaimer": [
+   "browser/components/backup/content/password-rules-tooltip.mjs"
+  ],
+  "pdfjs-editor-edit-comment-actions-button": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "pdfjs-editor-edit-comment-actions-button-label": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "pdfjs-editor-edit-comment-actions-delete-button-label": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "pdfjs-editor-edit-comment-actions-edit-button-label": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "pdfjs-editor-edit-comment-close-button": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "pdfjs-editor-edit-comment-close-button-label": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "pdfjs-editor-edit-comment-manager-cancel-button": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "pdfjs-editor-edit-comment-manager-save-button": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "pdfjs-editor-edit-comment-manager-text-input": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "performance-allow-hw-accel": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "performance-limit-content-process-blocked-desc": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "performance-limit-content-process-enabled-desc": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "performance-limit-content-process-option": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "performance-settings-learn-more": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "performance-use-recommended-settings-checkbox": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "performance-use-recommended-settings-desc": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "performanceSettings": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "preferences-web-appearance-choice-input-auto": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "preferences-web-appearance-choice-input-dark": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "preferences-web-appearance-choice-input-light": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "preferences-web-appearance-choice-tooltip-auto": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "preferences-web-appearance-choice-tooltip-dark": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "preferences-web-appearance-choice-tooltip-light": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "preferences-web-appearance-footer": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "preferences-web-appearance-override-warning3": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "report-broken-site-panel-intro": [
+   "browser/components/reportbrokensite/content/reportBrokenSitePanel.inc.xhtml"
+  ],
+  "restore-from-backup-error-incorrect-password": [
+   "browser/components/backup/content/restore-from-backup.mjs"
+  ],
+  "restore-from-backup-incorrect-password-support-link": [
+   "browser/components/backup/content/restore-from-backup.mjs"
+  ],
+  "saveTo": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "saveWhere": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "security-block-downloads": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "security-block-uncommon-software": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "security-enable-safe-browsing": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "security-enable-safe-browsing-link": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "set-as-my-default-browser": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "setDefaultPane": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "settings-data-toggle-encryption-description": [
+   "browser/components/backup/content/backup-settings.mjs"
+  ],
+  "siteDataLearnMoreLink": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "sitedata-clear": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "sitedata-cookies-exceptions": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "sitedata-delete-on-close": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "sitedata-delete-on-close-private-browsing2": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "sitedata-learn-more": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "sitedata-option-block-cross-site-cookies": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "sitedata-settings": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "startup-restore-windows-and-tabs": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "text-action-comment-selection": [
+   "browser/base/content/browser-context.inc"
+  ],
+  "totalSiteDataSize": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "translation-from": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "translation-info": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "translation-info-message": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "translation-results-placeholder": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "translation-to": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "translation-to-blank": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "turn-on-scheduled-backups-cancel-button": [
+   "browser/components/backup/content/turn-on-scheduled-backups.mjs"
+  ],
+  "turn-on-scheduled-backups-confirm-button": [
+   "browser/components/backup/content/turn-on-scheduled-backups.mjs"
+  ],
+  "turn-on-scheduled-backups-encryption-description": [
+   "browser/components/backup/content/turn-on-scheduled-backups.mjs"
+  ],
+  "turn-on-scheduled-backups-header": [
+   "browser/components/backup/content/turn-on-scheduled-backups.mjs"
+  ],
+  "turn-on-scheduled-backups-location-label": [
+   "browser/components/backup/content/turn-on-scheduled-backups.mjs"
+  ],
+  "webAppearanceSettings": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "windows-launch-on-login": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "windows-launch-on-login-disabled": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "windows-launch-on-login-profile-disabled": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "windowsAutostartLink": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "windowsLaunchOnLoginBox": [
+   "browser/components/preferences/main.inc.xhtml"
+  ]
+ },
+ "ids_added": {
+  "AW_BACKUP_RESTORE_EMBEDDED_BACKUP_FOUND": [
+   "browser/components/aboutwelcome/modules/AboutWelcomeDefaults.sys.mjs"
+  ],
+  "AW_BACKUP_RESTORE_EMBEDDED_NO_BACKUP_FOUND": [
+   "browser/components/aboutwelcome/modules/AboutWelcomeDefaults.sys.mjs"
+  ],
+  "BACKUP_CONFIRMATION_SCREEN_EASY": [
+   "browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs",
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "BACKUP_CONFIRMATION_SCREEN_ENCRYPTED": [
+   "browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs",
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "BROWSER_BACKUP_OPTIN_SPOTLIGHT": [
+   "browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs"
+  ],
+  "FX_BACKUP_ENCRYPTION": [
+   "browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs",
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "RESTORE_FROM_BACKUP": [
+   "browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs"
+  ],
+  "RESTORE_FROM_BACKUP_NEED_DEFAULT": [
+   "browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs"
+  ],
+  "RESTORE_FROM_BACKUP_NEED_DEFAULT_NEED_PIN": [
+   "browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs"
+  ],
+  "RESTORE_FROM_BACKUP_NEED_DEFAULT_NEED_PIN_SCREEN": [
+   "browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs"
+  ],
+  "RESTORE_FROM_BACKUP_NEED_DEFAULT_SCREEN": [
+   "browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs"
+  ],
+  "RESTORE_FROM_BACKUP_NEED_PIN": [
+   "browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs"
+  ],
+  "RESTORE_FROM_BACKUP_NEED_PIN_SCREEN": [
+   "browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs"
+  ],
+  "RESTORE_FROM_BACKUP_SCREEN": [
+   "browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs"
+  ],
+  "SCREEN_2": [
+   "browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs",
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "SCREEN_3A": [
+   "browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs",
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "SCREEN_3B": [
+   "browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs",
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "TEST_ADDRESS_BAR_MESSAGING_OPEN_NEW_TAB_TIP_SAVE_STEP_GOOGLE": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "TEST_ADDRESS_BAR_MESSAGING_OPEN_NEW_TAB_TRY_NEW_WAY_GOOGLE": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "TEST_BACKUP_SPOTLIGHT": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "TIP_SAVE_STEP_SCREEN_GOOGLE": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "TRY_NEW_WAY_SCREEN_GOOGLE": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "about-glean-enable-new-features-promo": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "about-glean-ping-list-optgroup-built-in": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "about-glean-ping-list-optgroup-custom": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "about-translations-description": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "about-translations-detect-default": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "about-translations-detect-language-option": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "about-translations-empty-section": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "about-translations-h1": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "about-translations-input-placeholder": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "about-translations-input-section": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "about-translations-language-load-error-button": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "about-translations-language-load-error-message": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "about-translations-learn-more-link": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "about-translations-logo": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "about-translations-logo-and-h1": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "about-translations-main-user-interface": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "about-translations-result-placeholder": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "about-translations-source-select": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "about-translations-source-textarea": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "about-translations-swap-langauges-icon": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "about-translations-swap-languages-button": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "about-translations-target-select": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "about-translations-target-textarea": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "about-translations-unsupported-info-button": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "about-translations-unsupported-info-message": [
+   "toolkit/components/translations/content/about-translations.html"
+  ],
+  "accept-opt-in": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "all": [
+   "browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs",
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "appUpdateStatus": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "autofill-addresses-title": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "autofill-payment-methods-title": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "backup": [
+   "browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs",
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "backup-file-creation-date-and-device": [
+   "browser/components/backup/content/restore-from-backup.mjs"
+  ],
+  "backup-file-creation-date-label": [
+   "browser/components/backup/content/archive.template.html"
+  ],
+  "backup-file-creation-date-value": [
+   "browser/components/backup/content/archive.template.html"
+  ],
+  "backup-file-creation-device-label": [
+   "browser/components/backup/content/archive.template.html"
+  ],
+  "backup-file-encryption-state-label": [
+   "browser/components/backup/content/archive.template.html"
+  ],
+  "backup-file-other-browser-restore-step-3": [
+   "browser/components/backup/content/archive.template.html"
+  ],
+  "backup-file-other-browser-restore-step-4": [
+   "browser/components/backup/content/archive.template.html"
+  ],
+  "backup-file-path-label": [
+   "browser/components/backup/content/archive.template.html"
+  ],
+  "backup-file-path-value": [
+   "browser/components/backup/content/archive.template.html"
+  ],
+  "backup-generic-error-link": [
+   "browser/components/backup/content/restore-from-backup.mjs"
+  ],
+  "backup-generic-file-error": [
+   "browser/components/backup/content/restore-from-backup.mjs"
+  ],
+  "backup-incorrect-password-support-link": [
+   "browser/components/backup/content/restore-from-backup.mjs"
+  ],
+  "backup-service-error-incorrect-password": [
+   "browser/components/backup/content/restore-from-backup.mjs"
+  ],
+  "backupCategory": [
+   "browser/components/preferences/sync.inc.xhtml"
+  ],
+  "blockUncommonDownloads": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "blockUnwantedDownloads": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "browserDownloadFolderList": [
+   "browser/components/preferences/main.js"
+  ],
+  "builtin-pings": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "certificateButtonGroup": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "chevron-button": [
+   "toolkit/content/widgets/moz-button/moz-button.mjs"
+  ],
+  "clearOnCloseCache": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "clearOnCloseCookies": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "clearOnCloseStorage": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "commentManagerTitle": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "commentPopup": [
+   "toolkit/components/pdfjs/content/web/viewer-geckoview.mjs",
+   "toolkit/components/pdfjs/content/web/viewer.mjs"
+  ],
+  "containersPane": [
+   "browser/components/preferences/main.js"
+  ],
+  "containersPlaceholder": [
+   "browser/components/preferences/main.js"
+  ],
+  "content-blocking-isolate-cross-site-cookies": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "cookieBehavior": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "create-backup-error": [
+   "browser/components/backup/content/backup-settings.mjs"
+  ],
+  "create-backup-error-learn-more-link": [
+   "browser/components/backup/content/backup-settings.mjs"
+  ],
+  "creation-date-value": [
+   "browser/components/backup/content/archive.template.html"
+  ],
+  "creation-device-value": [
+   "browser/components/backup/content/archive.template.html"
+  ],
+  "custom-pings": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "dataBackupSection": [
+   "browser/components/preferences/sync.inc.xhtml"
+  ],
+  "deleteOnCloseInfo": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "disable-backup-encryption-description2": [
+   "browser/components/backup/content/disable-backup-encryption.mjs"
+  ],
+  "disableOpenCertManager": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "disableOpenDeviceManager": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "dismiss": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "easy": [
+   "browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs",
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "editorComment": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "editorCommentButton": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "editorCommentParamsToolbar": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "editorCommentsSidebar": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "editorCommentsSidebarCloseButton": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "editorCommentsSidebarCount": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "editorCommentsSidebarHeader": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "editorCommentsSidebarList": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "editorCommentsSidebarListContainer": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "editorCommentsSidebarResizer": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "editorCommentsSidebarTitle": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "enable-new-features": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "enableDeletePrivate": [
+   "browser/components/preferences/main.js"
+  ],
+  "enableSafeBrowsingMalware": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "enableSafeBrowsingPhishing": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "encryption-state-value": [
+   "browser/components/backup/content/archive.template.html"
+  ],
+  "etpStrictEnabled": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "footer-separator": [
+   "browser/base/content/browser-profiles.js"
+  ],
+  "genai-smart-assist-sidebar-title": [
+   "browser/components/genai/content/smart-assist.mjs"
+  ],
+  "genai-smart-assist-title": [
+   "browser/components/genai/smartAssistPage.html"
+  ],
+  "historyModeCustom": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "httpsFirstEnabled": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "httpsFirstEnabledPBM": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "httpsOnlyEnabled": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "httpsOnlyEnabledPBM": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "launchOnLoginApproved": [
+   "browser/components/preferences/main.js"
+  ],
+  "main-button": [
+   "toolkit/content/widgets/moz-button/moz-button.mjs"
+  ],
+  "malwareTable": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "manageDataSettingsGroup": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "messaging-new-tab-subtitle-tip-save-step-google": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "messaging-new-tab-subtitle-try-new-way-google": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "messaging-new-tab-title-tip-save-step": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "messaging-new-tab-title-try-new-way": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "messaging-no-thanks-label": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "messaging-try-it-label": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "moz-button-more-options": [
+   "toolkit/content/widgets/moz-button/moz-button.mjs"
+  ],
+  "newtab-weather-menu-detect-my-location": [
+   "browser/extensions/newtab/content-src/lib/link-menu-options.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "open-external-link-next-to-active-tab": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "openAppLinksNextToActiveTab": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "pdfjs-editor-comment-button": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "pdfjs-editor-comment-button-label": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "pdfjs-editor-comments-sidebar-close-button": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "pdfjs-editor-comments-sidebar-close-button-label": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "pdfjs-editor-comments-sidebar-title": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "pdfjs-editor-edit-comment-dialog-cancel-button": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "pdfjs-editor-edit-comment-dialog-save-button-when-adding": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "pdfjs-editor-edit-comment-dialog-text-input": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "pdfjs-editor-edit-comment-dialog-title-when-adding": [
+   "toolkit/components/pdfjs/content/web/viewer.html"
+  ],
+  "privacyCard": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "privateBrowsingAutostart": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "promo": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "reject-opt-in": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "report-broken-site-panel-blocked-trackers-description": [
+   "browser/components/reportbrokensite/content/reportBrokenSitePanel.inc.xhtml"
+  ],
+  "report-broken-site-panel-blocked-trackers-label": [
+   "browser/components/reportbrokensite/content/reportBrokenSitePanel.inc.xhtml"
+  ],
+  "report-broken-site-panel-description": [
+   "browser/components/reportbrokensite/content/reportBrokenSitePanel.inc.xhtml"
+  ],
+  "report-broken-site-panel-intro-text": [
+   "browser/components/reportbrokensite/content/reportBrokenSitePanel.inc.xhtml"
+  ],
+  "report-broken-site-panel-learn-more-link": [
+   "browser/components/reportbrokensite/content/reportBrokenSitePanel.inc.xhtml"
+  ],
+  "report-broken-site-popup-blocked-trackers-checkbox": [
+   "browser/components/reportbrokensite/content/reportBrokenSitePanel.inc.xhtml"
+  ],
+  "report-broken-site-popup-intro": [
+   "browser/components/reportbrokensite/content/reportBrokenSitePanel.inc.xhtml"
+  ],
+  "report-broken-site-popup-learn-more-link": [
+   "browser/components/reportbrokensite/content/reportBrokenSitePanel.inc.xhtml"
+  ],
+  "requireOSAuthForPayments": [
+   "toolkit/components/formautofill/FormAutofillPreferences.sys.mjs"
+  ],
+  "reset": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "restore-from-backup-backup-found-info": [
+   "browser/components/backup/content/restore-from-backup.mjs"
+  ],
+  "restored-from-backup-error-subtitle": [
+   "browser/components/backup/content/restore-from-backup.mjs"
+  ],
+  "sanitizeOnShutdown": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "saveAndFillAddresses": [
+   "toolkit/components/formautofill/FormAutofillPreferences.sys.mjs"
+  ],
+  "saveAndFillPayments": [
+   "toolkit/components/formautofill/FormAutofillPreferences.sys.mjs"
+  ],
+  "savedAddressesButton": [
+   "toolkit/components/formautofill/FormAutofillPreferences.sys.mjs"
+  ],
+  "savedPaymentsButton": [
+   "toolkit/components/formautofill/FormAutofillPreferences.sys.mjs"
+  ],
+  "search-tooltip-container": [
+   "browser/components/preferences/searchResults.inc.xhtml"
+  ],
+  "secondary_button": [
+   "browser/components/aboutwelcome/content/aboutwelcome.bundle.js"
+  ],
+  "securityWarningsGroup": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "settings-sensitive-data-encryption-description": [
+   "browser/components/backup/content/backup-settings.mjs",
+   "browser/components/backup/content/enable-backup-encryption.mjs",
+   "browser/components/backup/content/turn-on-scheduled-backups.mjs"
+  ],
+  "siteDataSize": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "sitedata-option-block-cross-site-cookies2": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "smart-assist-wrapper": [
+   "browser/components/genai/smartAssist.html"
+  ],
+  "strictEnabled": [
+   "browser/components/preferences/widgets/security-privacy/security-privacy-card/security-privacy-card.mjs"
+  ],
+  "tab-group-preview-name": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "tabgroup-panel-content": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "text-action-comment-selection-1": [
+   "browser/base/content/browser-context.inc"
+  ],
+  "trackerCount": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "trustpanel-description-enabled-insecure": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-header-enabled-insecure": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-popup-security-httpsonlymode": [
+   "browser/components/controlcenter/content/securityInformation.inc.xhtml"
+  ],
+  "trustpanel-popup-security-httpsonlymode-info": [
+   "browser/components/controlcenter/content/securityInformation.inc.xhtml"
+  ],
+  "trustpanel-popup-security-httpsonlymode-menulist": [
+   "browser/components/controlcenter/content/securityInformation.inc.xhtml"
+  ],
+  "trustpanel-popup-security-menulist-off-item": [
+   "browser/components/controlcenter/content/securityInformation.inc.xhtml"
+  ],
+  "unified-extensions-discover-extensions": [
+   "browser/base/content/browser-addons.js"
+  ],
+  "unified-extensions-empty-state": [
+   "browser/components/customizableui/content/panelUI.inc.xhtml"
+  ],
+  "urlbar-result-yelp-realtime-group-label": [
+   "browser/components/urlbar/private/YelpRealtimeSuggestions.sys.mjs"
+  ],
+  "urlbar-result-yelp-realtime-popularity": [
+   "browser/components/urlbar/private/YelpRealtimeSuggestions.sys.mjs"
+  ],
+  "warning-bar": [
+   "toolkit/mozapps/handling/content/permissionDialog.xhtml"
+  ],
+  "warningActiveMixedContent": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "warningAllowFingerprinters": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "warningCRLite": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "warningCT": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "warningCertificatePinning": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "warningContentResourceURI": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "warningDoH": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "warningECH": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "warningExtensionInstall": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "warningFileURIOrigin": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "warningInnerHTMLltgt": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "warningPasswordManager": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "warningPopupBlocker": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "warningPrivelegedConstraint": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "warningProcessSandbox": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "warningProxyAutodetection": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "warningSafeBrowsing": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "warningTLSMax": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "warningTLSMin": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "warningTest": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "warningThirdPartyCookies": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "warningTopLevelDataURI": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "warningWorkerMIME": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "windowsLaunchOnLoginEnabled": [
+   "browser/components/preferences/main.js"
+  ],
+  "zoomPlaceholder": [
+   "browser/components/preferences/main.js"
+  ]
+ },
+ "cssids_removed": {
+  "commentActionsButton": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "commentCloseButton": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "commentManagerSaveButton": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "commentManagerTextView": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "downloadFolder": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "for_firefox": [
+   "browser/extensions/webcompat/injections/css/bug1899937-plus.nhk.jp-hide-unsupported.css"
+  ],
+  "isDefaultLabel": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "isDefaultPane": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "isNotDefaultLabel": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "isNotDefaultPane": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "language-to": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "safe-mode-box": [
+   "toolkit/themes/shared/aboutSupport.css"
+  ],
+  "saveTo": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "saveWhere": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "tabgroup-preview-panel": [
+   "browser/themes/shared/tabbrowser/tab-hover-preview.css"
+  ],
+  "text-zoom-override-warning": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "unsupportedDiv": [
+   "browser/extensions/webcompat/injections/css/bug1819678-nppes.cms.hhs.gov-unsupported-banner.css"
+  ],
+  "web-appearance-chooser": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "web-appearance-override-warning": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "websiteAppearanceGroup": [
+   "browser/themes/shared/preferences/preferences.css"
+  ]
+ },
+ "cssids_added": {
+  "about-translations-empty-section": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "about-translations-h1": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "about-translations-header": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "about-translations-input-section": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "about-translations-logo": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "about-translations-logo-and-h1": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "about-translations-main-user-interface": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "about-translations-source-select": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "about-translations-swap-languages-button": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "about-translations-target-select": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "about-translations-target-textarea": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "backup-file-path-value": [
+   "browser/components/backup/content/archive.css"
+  ],
+  "backup-filepicker-button": [
+   "browser/components/backup/content/restore-from-backup.css"
+  ],
+  "backup-filepicker-label": [
+   "browser/components/backup/content/restore-from-backup.css"
+  ],
+  "backup-location-label": [
+   "browser/components/backup/content/turn-on-scheduled-backups.css"
+  ],
+  "backup-password-error": [
+   "browser/components/backup/content/restore-from-backup.css"
+  ],
+  "backup-turn-on-scheduled-cancel-button": [
+   "browser/components/backup/content/turn-on-scheduled-backups.css"
+  ],
+  "backup-turn-on-scheduled-confirm-button": [
+   "browser/components/backup/content/turn-on-scheduled-backups.css"
+  ],
+  "backup-turn-on-scheduled-description": [
+   "browser/components/backup/content/turn-on-scheduled-backups.css"
+  ],
+  "chevron-button": [
+   "toolkit/content/widgets/moz-button/moz-button.css"
+  ],
+  "editorCommentButton": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "editorCommentsSidebar": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "editorCommentsSidebarCloseButton": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "editorCommentsSidebarCount": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "editorCommentsSidebarHeader": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "editorCommentsSidebarList": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "editorCommentsSidebarListContainer": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "editorCommentsSidebarTitle": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "main-button": [
+   "toolkit/content/widgets/moz-button/moz-button.css"
+  ],
+  "new-password-span": [
+   "browser/components/backup/content/password-validation-inputs.css"
+  ],
+  "password-entry-controls": [
+   "browser/components/backup/content/restore-from-backup.css"
+  ],
+  "repeat-password-span": [
+   "browser/components/backup/content/password-validation-inputs.css"
+  ],
+  "restore-from-backup-backup-found-info": [
+   "browser/components/backup/content/restore-from-backup.css"
+  ],
+  "restore-from-backup-confirm-button": [
+   "browser/components/backup/content/restore-from-backup.css"
+  ],
+  "restore-from-backup-no-backup-file-link": [
+   "browser/components/backup/content/restore-from-backup.css"
+  ],
+  "search-tooltip-container": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "tabgroup-panel-content": [
+   "browser/themes/shared/tabbrowser/tab-hover-preview.css"
+  ],
+  "unified-extensions-discover-extensions": [
+   "browser/themes/shared/addons/unified-extensions.css"
+  ],
+  "unified-extensions-empty-state": [
+   "browser/themes/shared/addons/unified-extensions.css"
+  ],
+  "unified-extensions-manage-extensions": [
+   "browser/themes/shared/addons/unified-extensions.css"
+  ],
+  "unsupported-browser": [
+   "browser/extensions/webcompat/injections/css/bug1873166-nsandi.com-hide-unsupported-message.css"
+  ],
+  "warning-bar": [
+   "toolkit/mozapps/handling/content/handler.css"
+  ],
+  "webAppearanceGroup": [
+   "browser/themes/shared/preferences/preferences.css"
+  ]
+ },
+ "classes_removed": {
+  "about-translations-contents": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "about-translations-header": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "about-translations-info": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "about-translations-info-icon": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "about-translations-info-message": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "about-translations-input": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "about-translations-input-end": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "about-translations-input-results": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "about-translations-input-results-blank": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "about-translations-input-start": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "about-translations-input-textarea": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "card__img": [
+   "browser/extensions/webcompat/injections/css/bug1892898-investopedia.com-fix-card-height.css"
+  ],
+  "chickletShown": [
+   "browser/themes/shared/identity-block/identity-block.css"
+  ],
+  "insecure": [
+   "browser/themes/shared/identity-block/identity-block.css"
+  ],
+  "is-default": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "language-swap-icon": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "profiles-tab": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "urlbarView-dynamic-market-root": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "urlbarView-market-description": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "urlbarView-market-description-bottom": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "urlbarView-market-description-separator": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "urlbarView-market-description-top": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "urlbarView-market-image": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "urlbarView-market-image-container": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "urlbarView-market-item": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "visibility": [
+   "browser/extensions/webcompat/injections/css/bug1948047-lovers.cacaushow.com.br-nudge-login-popup-onscreen.css"
+  ],
+  "web-appearance-choice": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "web-appearance-choice-footer": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "web-appearance-choice-image-container": [
+   "browser/themes/shared/preferences/preferences.css"
+  ]
+ },
+ "classes_added": {
+  "about-translations-message-bar": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "about-translations-select": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "about-translations-textarea": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "alert-bullet": [
+   "browser/components/preferences/widgets/security-privacy/security-privacy-card/security-privacy-card.css"
+  ],
+  "appearance-chooser-item": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "boxes": [
+   "toolkit/content/aboutGlean.css"
+  ],
+  "check-bullet": [
+   "browser/components/preferences/widgets/security-privacy/security-privacy-card/security-privacy-card.css"
+  ],
+  "commentCount": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "commentPopup": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "commentPopupButtons": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "commentPopupDelete": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "commentPopupEdit": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "commentPopupText": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "commentPopupTime": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "commentPopupTop": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "confirmation-checklist-container": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css"
+  ],
+  "confirmation-checklist-icon-wrapper": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css"
+  ],
+  "confirmation-checklist-item": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css"
+  ],
+  "confirmation-checklist-section": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css"
+  ],
+  "confirmation-checklist-subtext": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css"
+  ],
+  "confirmation-checklist-text": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css"
+  ],
+  "detailView": [
+   "toolkit/components/pdfjs/content/web/viewer-geckoview.css",
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "dragging": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "editorAnnotation": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "embedded-backup-restore-container": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css"
+  ],
+  "events": [
+   "toolkit/content/aboutGlean.css"
+  ],
+  "hermespjm-projektuebersicht-cell-verantwortlicher": [
+   "browser/extensions/webcompat/injections/css/bug1974686-hermes_admin_ch.css"
+  ],
+  "hermespjm-projektuebersicht-row": [
+   "browser/extensions/webcompat/injections/css/bug1974686-hermes_admin_ch.css"
+  ],
+  "image-item": [
+   "toolkit/content/widgets/moz-visual-picker/moz-visual-picker-item.css"
+  ],
+  "log-entries": [
+   "browser/components/genai/content/smart-assist.css"
+  ],
+  "log-entry": [
+   "browser/components/genai/content/smart-assist.css"
+  ],
+  "log-header": [
+   "browser/components/genai/content/smart-assist.css"
+  ],
+  "log-title": [
+   "browser/components/genai/content/smart-assist.css"
+  ],
+  "noComments": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "only-trustpanel": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "resizing": [
+   "toolkit/components/pdfjs/content/web/viewer-geckoview.css",
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "rule-description": [
+   "browser/components/backup/content/password-rules-tooltip.css"
+  ],
+  "scrollbar-inner": [
+   "browser/extensions/webcompat/injections/css/bug1944518-app.powerbi.com-webkit-scrollbar-css-fixes.css"
+  ],
+  "select2-container--default": [
+   "browser/extensions/webcompat/injections/css/bug1936429-diadora.com-fix-doubled-scrollbars.css"
+  ],
+  "select2-results": [
+   "browser/extensions/webcompat/injections/css/bug1936429-diadora.com-fix-doubled-scrollbars.css"
+  ],
+  "select2-results__options": [
+   "browser/extensions/webcompat/injections/css/bug1936429-diadora.com-fix-doubled-scrollbars.css"
+  ],
+  "sidebarComment": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "sidebarCommentText": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "sidebarResizer": [
+   "toolkit/components/pdfjs/content/web/viewer-geckoview.css",
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "split-view-panel": [
+   "browser/themes/shared/tabbrowser/content-area.css",
+   "toolkit/content/xul.css"
+  ],
+  "split-view-splitter": [
+   "browser/themes/shared/tabbrowser/content-area.css",
+   "toolkit/content/xul.css"
+  ],
+  "staticWeatherInfo": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "status-bullet": [
+   "browser/components/preferences/widgets/security-privacy/security-privacy-card/security-privacy-card.css"
+  ],
+  "status-bullet-container": [
+   "browser/components/preferences/widgets/security-privacy/security-privacy-card/security-privacy-card.css"
+  ],
+  "status-container": [
+   "browser/components/preferences/widgets/security-privacy/security-privacy-card/security-privacy-card.css"
+  ],
+  "status-image": [
+   "browser/components/preferences/widgets/security-privacy/security-privacy-card/security-privacy-card.css"
+  ],
+  "status-label-holder": [
+   "browser/components/preferences/widgets/security-privacy/security-privacy-card/security-privacy-card.css"
+  ],
+  "support-page": [
+   "toolkit/content/widgets/moz-box-item/moz-box-item.css"
+  ],
+  "throbber-bullet": [
+   "browser/components/preferences/widgets/security-privacy/security-privacy-card/security-privacy-card.css"
+  ],
+  "tick": [
+   "toolkit/content/aboutGlean.css"
+  ],
+  "tile-list-container": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css"
+  ],
+  "tile-list-icon-wrapper": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css"
+  ],
+  "tile-list-item": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css"
+  ],
+  "tile-list-text": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css"
+  ],
+  "urlbarView-realtime-description": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "urlbarView-realtime-description-bottom": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "urlbarView-realtime-description-separator": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "urlbarView-realtime-description-top": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "urlbarView-realtime-image": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "urlbarView-realtime-image-container": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "urlbarView-realtime-item": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "urlbarView-realtime-root": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "urlbarView-yelpRealtime-description-business-hours": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "urlbarView-yelpRealtime-description-popularity-star": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "urlbarView-yelpRealtime-title": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "w-mc": [
+   "browser/extensions/webcompat/injections/css/bug1973976-iweather.gov.vn-fix-narrow-interface.css"
+  ],
+  "weatherOptIn": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "weatherOptInContent": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "weatherOptInImg": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ]
+ },
+ "vardefs_removed": {
+  "--AT-box-background": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "--AT-box-border-color": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "--AT-box-info-background": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "--AT-page-margin": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "--AT-select-arrow-inset": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "--comment-actions-button-icon": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--comment-text-input-bg": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--comment-text-input-border": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--comment-text-input-fg": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--default-dialog-bg-color": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--dialog-base-color": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--market-down-color": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "--market-up-color": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "--menu-bg-color": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--menu-button-border-color": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--menu-button-focus-outline-color": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--menuitem-bg-color": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--menuitem-fg-color": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--menuitem-hover-bg-color": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--menuitem-hover-fg-color": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--urlbar-icon-border-radius": [
+   "browser/themes/shared/browser-shared.css"
+  ]
+ },
+ "vardefs_added": {
+  "--AT-content-max": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "--AT-content-width": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "--AT-viewport-padding": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "--arrowscrollbox-scrollicon-active-background-color": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "--arrowscrollbox-scrollicon-background-color": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "--arrowscrollbox-scrollicon-border-radius": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "--arrowscrollbox-scrollicon-hover-background-color": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "--arrowscrollbox-scrollicon-padding": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "--arrowscrollbox-scrollicon-transition": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "--box-label-font-weight": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "--button-background-color-destructive-selected": [
+   "toolkit/themes/shared/design-system/tokens-shared.css"
+  ],
+  "--button-background-color-ghost-selected": [
+   "toolkit/themes/shared/design-system/tokens-shared.css"
+  ],
+  "--button-background-color-primary-selected": [
+   "toolkit/themes/shared/design-system/tokens-shared.css"
+  ],
+  "--button-background-color-selected": [
+   "toolkit/themes/shared/design-system/tokens-shared.css"
+  ],
+  "--button-border-color-destructive-selected": [
+   "toolkit/themes/shared/design-system/tokens-shared.css"
+  ],
+  "--button-border-color-ghost-selected": [
+   "toolkit/themes/shared/design-system/tokens-shared.css"
+  ],
+  "--button-border-color-primary-selected": [
+   "toolkit/themes/shared/design-system/tokens-shared.css"
+  ],
+  "--button-border-color-selected": [
+   "toolkit/themes/shared/design-system/tokens-shared.css"
+  ],
+  "--button-comment-active-bg": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--button-comment-active-border": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--button-comment-active-color": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--button-comment-bg": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--button-comment-border": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--button-comment-color": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--button-comment-hover-bg": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--button-comment-hover-color": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--button-text-color-destructive-selected": [
+   "toolkit/themes/shared/design-system/tokens-shared.css"
+  ],
+  "--button-text-color-ghost-selected": [
+   "toolkit/themes/shared/design-system/tokens-shared.css"
+  ],
+  "--button-text-color-primary-selected": [
+   "toolkit/themes/shared/design-system/tokens-shared.css"
+  ],
+  "--button-text-color-selected": [
+   "toolkit/themes/shared/design-system/tokens-shared.css"
+  ],
+  "--comment-active-bg-color": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--comment-active-brightness": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--comment-active-filter": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--comment-bg-color": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--comment-border-color": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--comment-count-bg-color": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--comment-date-fg-color": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--comment-fg-color": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--comment-hover-bg-color": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--comment-hover-brightness": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--comment-hover-filter": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--comment-indicator-active-fg-color": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--comment-indicator-active-filter": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--comment-indicator-focus-fg-color": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--comment-indicator-hover-fg-color": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--comment-indicator-hover-filter": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--comment-indicator-selected-fg-color": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--comment-popup-delete-button-icon": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--comment-popup-edit-button-icon": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--comment-shadow": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--connection-globe-icon-size": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "--connection-rings-extra-space-x": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "--connection-rings-extra-space-y": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "--font-size-heading": [
+   "browser/components/backup/content/turn-on-scheduled-backups.css"
+  ],
+  "--font-size-label": [
+   "browser/components/backup/content/turn-on-scheduled-backups.css"
+  ],
+  "--font-size-sub-heading": [
+   "browser/components/backup/content/turn-on-scheduled-backups.css"
+  ],
+  "--font-size-xxxlarge": [
+   "toolkit/themes/shared/design-system/tokens-brand.css",
+   "toolkit/themes/shared/design-system/tokens-platform.css"
+  ],
+  "--font-weight-heading": [
+   "browser/components/backup/content/turn-on-scheduled-backups.css"
+  ],
+  "--font-weight-label": [
+   "browser/components/backup/content/turn-on-scheduled-backups.css"
+  ],
+  "--gap-button-group": [
+   "browser/components/backup/content/turn-on-scheduled-backups.css"
+  ],
+  "--green-status-color": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "--margin-block-start-file-picker": [
+   "browser/components/backup/content/turn-on-scheduled-backups.css"
+  ],
+  "--message-assistant-bg-dark": [
+   "browser/components/genai/content/smart-assist.css"
+  ],
+  "--message-assistant-bg-light": [
+   "browser/components/genai/content/smart-assist.css"
+  ],
+  "--message-user-bg-dark": [
+   "browser/components/genai/content/smart-assist.css"
+  ],
+  "--message-user-bg-light": [
+   "browser/components/genai/content/smart-assist.css"
+  ],
+  "--padding-block-wrapper": [
+   "browser/components/backup/content/turn-on-scheduled-backups.css"
+  ],
+  "--panel-min-width": [
+   "browser/themes/shared/tabbrowser/content-area.css"
+  ],
+  "--picker-backup-flair-background": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css"
+  ],
+  "--picker-backup-flair-color": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css"
+  ],
+  "--red-status-color": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "--resizer-hover-bg-color": [
+   "toolkit/components/pdfjs/content/web/viewer-geckoview.css",
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--resizer-width": [
+   "toolkit/components/pdfjs/content/web/viewer-geckoview.css",
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--sidebar-bg-color": [
+   "toolkit/components/pdfjs/content/web/viewer-geckoview.css",
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--sidebar-border-radius": [
+   "toolkit/components/pdfjs/content/web/viewer-geckoview.css",
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--sidebar-box-shadow": [
+   "toolkit/components/pdfjs/content/web/viewer-geckoview.css",
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--sidebar-max-width": [
+   "toolkit/components/pdfjs/content/web/viewer-geckoview.css",
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--sidebar-min-width": [
+   "toolkit/components/pdfjs/content/web/viewer-geckoview.css",
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--sidebar-padding": [
+   "toolkit/components/pdfjs/content/web/viewer-geckoview.css",
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--star-size": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "--tab-group-label-highlight-radius": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "--toolbarButton-editorComment-icon": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--urlbar-inner-border-radius": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "--visual-picker-item-border-radius-inner": [
+   "toolkit/content/widgets/moz-visual-picker/moz-visual-picker-item.css"
+  ]
+ },
+ "words_gone": [
+  "--AT-box-background",
+  "--AT-box-border-color",
+  "--AT-box-info-background",
+  "--AT-page-margin",
+  "--AT-select-arrow-inset",
+  "--comment-actions-button-icon",
+  "--comment-text-input-bg",
+  "--comment-text-input-border",
+  "--comment-text-input-fg",
+  "--default-dialog-bg-color",
+  "--dialog-base-color",
+  "--market-down-color",
+  "--market-up-color",
+  "--menu-bg-color",
+  "--menu-button-border-color",
+  "--menu-button-focus-outline-color",
+  "--menuitem-bg-color",
+  "--menuitem-fg-color",
+  "--menuitem-hover-bg-color",
+  "--menuitem-hover-fg-color",
+  "--urlbar-icon-border-radius",
+  "A-W",
+  "AllPages",
+  "AllPages_addObserver",
+  "AllPages_observe",
+  "AllPages_register",
+  "AllPages_unregister",
+  "AppearanceChooser",
+  "BFF",
+  "C-N",
+  "C-W",
+  "C-aa",
+  "C-h",
+  "C-pa",
+  "COLORWAY_IDS",
+  "ClearOnClose",
+  "D-12",
+  "D-20",
+  "D-24",
+  "DEBOUNCE_RUN_COUNT",
+  "DEFAULT_SYMBOL_SERVER_URI",
+  "DOWNLOADS",
+  "EXCEPTION_NAMES",
+  "EXPAND_ON_HOVER_DEBOUNCE_RATE_MS",
+  "Electrolysis",
+  "Eligible",
+  "Featch",
+  "FindIfABackupFileExists",
+  "GLAM",
+  "GetMenuMaskImage",
+  "Grey",
+  "HCR_add",
+  "HCR_addRequestBody",
+  "HCR_buildRequest",
+  "HCR_buildRequestV4",
+  "HCR_fillTableStatesBase64",
+  "HCR_find",
+  "HCR_handleItem",
+  "HCR_handleResponse",
+  "HCR_handleResponseV4",
+  "HCR_handleTable",
+  "HCR_notify",
+  "HCR_notifyFailure",
+  "HCR_notifySuccess",
+  "HCR_observe",
+  "HCR_onDataAvailable",
+  "HCR_onStartRequest",
+  "HCR_onStopRequest",
+  "HCR_openChannel",
+  "HC_complete",
+  "HC_observe",
+  "HttpInference",
+  "J-16",
+  "J-32",
+  "J-4",
+  "J-8",
+  "JSON-ish",
+  "JSON_GRAMMAR",
+  "Local_Storage",
+  "M-1",
+  "M-ja",
+  "M-s",
+  "MARKS",
+  "MRColorways",
+  "MochitestShim3",
+  "MochitestShim4",
+  "MochitestShim5",
+  "MochitestShim6",
+  "Newly",
+  "OBSERVER_TOPICS",
+  "Overlay_Extensions",
+  "POCKET",
+  "POCKET_INACTIVE_TIME",
+  "POCKET_UPDATE_TIME",
+  "PREF_CONTENT_APPEARANCE",
+  "PREF_NEWTAB_ENABLED",
+  "PREF_POCKET_LATEST_SINCE",
+  "PREF_SYMBOL_SERVER_URI",
+  "PictureInPictureEvent",
+  "PictureInPictureWindow",
+  "Pocket-ed",
+  "Possibilities",
+  "Premium",
+  "Q-N",
+  "Q-W",
+  "Queing",
+  "R-1",
+  "RECOVERY_ERROR_L10N_IDS",
+  "REGISTERED_EVENTS",
+  "RemoteSecuritySettings",
+  "RemoteSecuritySettingsInit",
+  "SUPPORTED_LOCALES",
+  "Seamonkey",
+  "SignedIn",
+  "SymbolicationRequest",
+  "SymbolicationRequest_fetchSymbols",
+  "SymbolicationRequest_handleSymbolResponse",
+  "T-1",
+  "T-2",
+  "TS__createTag",
+  "TS__getItemIdForTaggedURI",
+  "TS__getTaggedItemIdsIfUnbookmarkedURI",
+  "TS__removeTagIfEmpty",
+  "TS_getItemIdForTag",
+  "TS_tagURI",
+  "Ta-12",
+  "Ta-140",
+  "Ta-144",
+  "Ta-148",
+  "Ta-152",
+  "Ta-16",
+  "Ta-4",
+  "Ta-8",
+  "TranslationsUI",
+  "UpdateHasUpgraded",
+  "V-1",
+  "V-2",
+  "V-3",
+  "V-4",
+  "V-5",
+  "V-6",
+  "V-7",
+  "V-l",
+  "W-1",
+  "W-s",
+  "WEATHER_SOURCE_ERROR_CONTEXT_MENU_OPTIONS",
+  "X-Accept",
+  "X-Error",
+  "X-ca",
+  "X-u",
+  "XUL_School",
+  "Y-4",
+  "Y-_",
+  "Z-1",
+  "Z-ba",
+  "Z-i",
+  "Z-n",
+  "_-b",
+  "_-n",
+  "_-q",
+  "_-s",
+  "_291_200",
+  "_ActionChecklist__WEBPACK_IMPORTED_MODULE_7__",
+  "_EmbeddedBrowser__WEBPACK_IMPORTED_MODULE_8__",
+  "_backoffs",
+  "_completer",
+  "_connectionTimeInterval",
+  "_currentRequest",
+  "_dialogWidth",
+  "_downloadDisplayToken",
+  "_filteredOperationIndexes",
+  "_formatContents",
+  "_hasCommon",
+  "_indexToFolder",
+  "_initSafeBrowsing",
+  "_initThirdPartyCertsToggle",
+  "_isValueDark",
+  "_l10nFileSource",
+  "_lib_aboutwelcome_utils_mjs__WEBPACK_IMPORTED_MODULE_9__",
+  "_nextGethashTimeMs",
+  "_onSanitizePrefChangeSyncClearOnClose",
+  "_ongoingRequests",
+  "_pendingRequests",
+  "_pocketLastLatest",
+  "_pocketLastUpdated",
+  "_prevTheme",
+  "_resetCleaningPrefs",
+  "_response",
+  "_savedPocketStories",
+  "_tabDropIndicator",
+  "_test_reinit",
+  "_timeString",
+  "_updateOptions",
+  "_updateWarning",
+  "a-3",
+  "a10376e4",
+  "aDurations",
+  "aExceptPage",
+  "aForceNewEntry",
+  "aa-",
+  "about-inference-category-http-inference",
+  "about-telemetry-error-fetching-symbols",
+  "about-translations-contents",
+  "about-translations-detect-lang",
+  "about-translations-engine-error",
+  "about-translations-info",
+  "about-translations-info-icon",
+  "about-translations-info-message",
+  "about-translations-input",
+  "about-translations-input-end",
+  "about-translations-input-results",
+  "about-translations-input-results-blank",
+  "about-translations-input-start",
+  "about-translations-input-textarea",
+  "about-translations-language-load-error",
+  "about-translations-no-support",
+  "about-translations-results-placeholder",
+  "accelerationPref",
+  "accessToken",
+  "actionInfo",
+  "actionPart",
+  "addEligibilityListeners",
+  "addNimbusMetadataPrefs",
+  "addRecentTags",
+  "addRequestBody",
+  "addSignInStateObserver",
+  "addTags",
+  "addTagsToItem",
+  "addTagsToURL",
+  "addVPNAddonObserver",
+  "addressAutofill",
+  "addressAutofillCheckbox",
+  "addressAutofillCheckboxGroup",
+  "addressAutofillCheckboxLabel",
+  "addressAutofillLearnMore",
+  "adminContent",
+  "adn",
+  "ajax",
+  "allDisabled",
+  "allPages",
+  "allowInteractionData",
+  "allowListRecord",
+  "alwaysCheck",
+  "alwaysCheckPref",
+  "ancestorOrigins",
+  "app-root",
+  "archiveItem",
+  "arent",
+  "autofill-addresses-checkbox",
+  "autofill-card-address",
+  "autofill-payment-methods-checkbox-message",
+  "autofill-payment-methods-checkbox-submessage",
+  "autofill-reauth-payment-methods-checkbox",
+  "autofill-saved-addresses-button",
+  "autofill-saved-payment-methods-button",
+  "awating",
+  "b-i",
+  "b-p",
+  "b-t",
+  "b4b4b6",
+  "backup-file-creation-device",
+  "backup-file-encryption-state-encrypted",
+  "backup-file-encryption-state-not-encrypted",
+  "backup-file-last-backed-up",
+  "backupGroup",
+  "baseAPIUrl",
+  "bergamotWasmArrayBufferPromise",
+  "bffApi",
+  "bffRecentSaves",
+  "bjson",
+  "blockDownloadsPref",
+  "blockUncommonPref",
+  "blockUnwantedPref",
+  "bottom_separator_1_",
+  "bottom_separator_2_",
+  "browser_all_files_referenced",
+  "browsingProtectionGroup",
+  "buildContentProcessCountMenuList",
+  "buildRequestV4",
+  "bypassLegacyFlow",
+  "bypassTOUFlow",
+  "c-140",
+  "c-148",
+  "c-15361",
+  "c-h",
+  "c-k",
+  "ca-P",
+  "ca-s",
+  "cacaushow",
+  "cachePref",
+  "cachedRecentTags",
+  "canConfigureThirdPartyCerts",
+  "canUploadBypassLegacyAndTOU",
+  "canUploadLegacy",
+  "canUploadTOU",
+  "card__img",
+  "cartlow",
+  "category-http-inference",
+  "certEnableThirdPartyToggleBox",
+  "certs-enable-ocsp",
+  "certs-header",
+  "changeLightness",
+  "changedContainerId",
+  "checkIfAnyCacheExpired",
+  "chicklet",
+  "choose-download-folder-title",
+  "chooseFolderTask",
+  "chrome-script",
+  "clearUserData",
+  "closeMenu",
+  "closestGroupIndex",
+  "cloudstorage",
+  "cms",
+  "collectively",
+  "colorValue",
+  "comment-actionsButton",
+  "commentActionsButton",
+  "commentActionsDeleteButton",
+  "commentActionsEditButton",
+  "commentActionsMenu",
+  "commentCloseButton",
+  "commentColor",
+  "commentManagerTextView",
+  "commonConstants",
+  "communications",
+  "completelyBlockCookies",
+  "complexOption",
+  "complexValue",
+  "condition-filter",
+  "considerable",
+  "content-blocking-cross-site-tracking-cookies-plus-isolate",
+  "contentProcessCountDisabledDescription",
+  "contentProcessCountEnabledDescription",
+  "control-one-button",
+  "controlInstances",
+  "cookieName",
+  "cookiePref",
+  "copyDependenciesFromIncrementalOperation",
+  "creation-device",
+  "creditCardAutofill",
+  "creditCardAutofillCheckbox",
+  "creditCardAutofillCheckboxGroup",
+  "creditCardAutofillCheckboxLabel",
+  "creditCardAutofillLearnMore",
+  "creditCardReauthenticate",
+  "creditCardReauthenticateLearnMore",
+  "creditCardsAutofillDescription",
+  "custom-control-label",
+  "custom-wp-highlight",
+  "d-j",
+  "d-u",
+  "d5ff7a89d72c869766af0e0",
+  "db-l",
+  "de4a085d",
+  "deactivatedAt",
+  "defDownloads",
+  "default-browser",
+  "defaultBrowserBox",
+  "defaultPerformancePref",
+  "defaultProcessCount",
+  "deleteItem",
+  "deleteMenuItem",
+  "deleteOnCloseBox",
+  "deleteOnCloseCheckbox",
+  "deletePrivateCheckbox",
+  "detailType",
+  "detectOption",
+  "detectOptionIsSelected",
+  "disable-backup-encryption-description",
+  "disableUI",
+  "dispatchError",
+  "displayDownloadDirPref",
+  "displayDownloadDirPrefTask",
+  "dnld",
+  "download-choose-folder",
+  "download-header",
+  "download-save-where",
+  "downloadDirPref",
+  "duringChangeEvent",
+  "e-H",
+  "e-l",
+  "e-x",
+  "e88c401e1b1f2242d9e441c4",
+  "e9ea0",
+  "editMenuItem",
+  "elementToCompare",
+  "emailButton",
+  "emailConstants",
+  "embed-test-shim",
+  "embodied",
+  "enable-backup-encryption-description",
+  "enableOCSP",
+  "enableSafeBrowsingLearnMore",
+  "enable_fips",
+  "enable_pq_dtls",
+  "encryption-state",
+  "errorThrown",
+  "existingTag",
+  "expectJSON",
+  "experimenting",
+  "experiments_empty",
+  "experiments_success",
+  "exportDataProps",
+  "f-140",
+  "f-144",
+  "f-148",
+  "f-152",
+  "f-260",
+  "f-264",
+  "f-268",
+  "fetchElement",
+  "fetchSavedPocketItems",
+  "fetchSymbols",
+  "ffff98",
+  "filteredIndexes",
+  "filteredOperationIndexes",
+  "firefox-backup-2024",
+  "firstCertCommonName",
+  "firstXRefStmPos",
+  "fixDims",
+  "flypeach",
+  "for_firefox",
+  "formAutofillGroupBoxLabel",
+  "formAutofillGroupBoxLabelHeading",
+  "frame-ancestor",
+  "frame-script",
+  "fromLang",
+  "fromLangs",
+  "fromLangsToRemove",
+  "fsv1",
+  "ftv1",
+  "fx_new_tab",
+  "g-256",
+  "g-c",
+  "g-q",
+  "g-r",
+  "gCookieFirstPartyIsolate",
+  "genAiPageAssist",
+  "getArticleInfo",
+  "getBergamotWasmArrayBuffer",
+  "getControlInstance",
+  "getCookiesFromPocket",
+  "getItemPreview",
+  "getMobileDownload",
+  "getNextFocusableElement",
+  "getPremiumStatus",
+  "getPrevFocusableElement",
+  "getRecentTags",
+  "getRecentlyPocketed",
+  "getRecoveryErrorL10nId",
+  "getRuleStateConstants",
+  "getRuntimeWasmFilename",
+  "getSuggestedTags",
+  "getSuggestedTagsForItem",
+  "getSuggestedTagsForURL",
+  "getTags",
+  "glamExperiment",
+  "groupIndex",
+  "h-140",
+  "h-144",
+  "h-148",
+  "h-152",
+  "h-29",
+  "h-c",
+  "h-s",
+  "h-z",
+  "ha-eb",
+  "handleFindIfABackupFileExists",
+  "handlePromptInput",
+  "handleResponseV4",
+  "handleSymbolResponse",
+  "hasCommon",
+  "hasFromPivot",
+  "hasHdcp22Plus",
+  "hasInvalidCondition",
+  "hasPendingBBox",
+  "hasProxyPass",
+  "hasToPivot",
+  "has_hdcp22_plus",
+  "heading-font",
+  "heightPercent",
+  "hhs",
+  "hideElement",
+  "ho2",
+  "http-inference",
+  "httpsFirstOnPBMPref",
+  "httpsFirstOnPref",
+  "httpsOnlyBox",
+  "httpsOnlyDescription",
+  "httpsOnlyLearnMore",
+  "httpsOnlyOnPBMPref",
+  "httpsOnlyOnPref",
+  "httpsonly",
+  "httpsonly-description3",
+  "httpsonly-learn-more2",
+  "i-256",
+  "i-3",
+  "i-8",
+  "i-N",
+  "i-X",
+  "i-e",
+  "i-k",
+  "i-l",
+  "i-r",
+  "ia-s",
+  "identifyLanguage",
+  "ignoredOtherPlatform",
+  "initDeleteOnCloseBox",
+  "initHttpsOnly",
+  "initNonTechnicalPrivacySection",
+  "initalize",
+  "investopedia",
+  "is-default",
+  "is-not-default",
+  "isDefaultLabel",
+  "isDisable",
+  "isEntitled",
+  "isHDCP22Compatible",
+  "isInFlatpak",
+  "isNotDefaultLabel",
+  "isPremiumUser",
+  "isSourceLanguageValidAsTargetLanguage",
+  "isTableNameV4",
+  "isTargetLanguageValidAsSourceLanguage",
+  "isTopPlacesSite",
+  "isTranslationEngineSupported",
+  "isUserLoggedIn",
+  "isV4",
+  "iv_unary_dp_in_request",
+  "j-X",
+  "j-b",
+  "j-c",
+  "j-e",
+  "j-k",
+  "j-o",
+  "j-u",
+  "ja-M",
+  "k-",
+  "k-2",
+  "k-3",
+  "k-5",
+  "k-8",
+  "k-9",
+  "k-b",
+  "k-q",
+  "kDefaultFingerprintingProtections",
+  "kNimbusMetadataPrefs",
+  "keepAspectRatio",
+  "keyboardListener",
+  "l-65536",
+  "l-D",
+  "l-E",
+  "l-H",
+  "l-e",
+  "l-r",
+  "l-v",
+  "labelForObserver",
+  "labelForQuery",
+  "lanauges",
+  "language-from",
+  "language-swap",
+  "language-swap-icon",
+  "language-to",
+  "languageSwap",
+  "last-backed-up",
+  "lastBackedUpNode",
+  "lastPair",
+  "lastSessionId",
+  "lastXRefStreamPos",
+  "latestSince",
+  "launchOnLoginCheckbox",
+  "lengthConstants",
+  "lightenColor",
+  "limitContentProcess",
+  "links-changed",
+  "live-test-shim",
+  "livetest",
+  "loadingError",
+  "locale_lang",
+  "loggedOutVariant",
+  "loginExpr",
+  "m-N",
+  "m-ca",
+  "m-l",
+  "m-pa",
+  "ma-s",
+  "main-context-menu-visual-search",
+  "makeMenu",
+  "maxOutputTokens",
+  "max_tokens",
+  "maybeCreateNewTranslator",
+  "maybeFetchLocalBergamotWasmArrayBuffer",
+  "maybeUpdateDetectedLanguage",
+  "media-hdcp-22-compatible",
+  "menuAC",
+  "mergedRecentTags",
+  "merinoLcation",
+  "messageToTranslate",
+  "mochitest-shim-1",
+  "mochitest-shim-2",
+  "mochitest-shim-3",
+  "monkeyPatchRemoteSettingsClient",
+  "myaccount",
+  "n-c",
+  "n-i",
+  "n-m",
+  "neverUsed",
+  "newL",
+  "newPending",
+  "newRecentTags",
+  "newSourceLanguage",
+  "newSrc",
+  "newTargetLanguage",
+  "newTrg",
+  "nextTranslationId",
+  "nhk",
+  "non-exception-throwing",
+  "non-parent-process",
+  "notHost",
+  "notifyContent",
+  "nppes",
+  "o-15360",
+  "o-4",
+  "o-H",
+  "o-N",
+  "o-j",
+  "o-m",
+  "o-n",
+  "o-q",
+  "oAuthConsumerKey",
+  "oAuthConsumerKeyBff",
+  "oa-112",
+  "oa-128",
+  "oa-144",
+  "oa-16",
+  "oa-160",
+  "oa-176",
+  "oa-208",
+  "oa-240",
+  "oa-256",
+  "oa-304",
+  "oa-32",
+  "oa-48",
+  "oa-528",
+  "oa-560",
+  "oa-80",
+  "oa-8320",
+  "oa-96",
+  "offlineAppsPref",
+  "onAllowList",
+  "onBrowserRestoreSessionChange",
+  "onCollapseToggle",
+  "onDeletePrivateChanged",
+  "onStream",
+  "onWindowsLaunchOnLoginChange",
+  "operatorGroups",
+  "oppositeOpacity",
+  "optionsFallback",
+  "outerDependencies",
+  "overflow-clip-box-block",
+  "p-o",
+  "p-q",
+  "pa-1",
+  "pa-ka",
+  "paged",
+  "pane-privacy-autofill-header",
+  "parsedTags",
+  "password-rules-a11y-success",
+  "password-rules-a11y-warning",
+  "password-rules-common-description",
+  "password-rules-disclaimer",
+  "password-strength",
+  "password-support-link",
+  "pdfjs-editor-edit-comment-actions-button",
+  "pdfjs-editor-edit-comment-actions-button-label",
+  "pdfjs-editor-edit-comment-actions-delete-button-label",
+  "pdfjs-editor-edit-comment-actions-edit-button-label",
+  "pdfjs-editor-edit-comment-close-button",
+  "pdfjs-editor-edit-comment-close-button-label",
+  "pdfjs-editor-edit-comment-manager-cancel-button",
+  "pdfjs-editor-edit-comment-manager-save-button",
+  "pdfjs-editor-edit-comment-manager-text-input",
+  "performance-default-content-process-count",
+  "performance-limit-content-process-blocked-desc",
+  "performance-limit-content-process-enabled-desc",
+  "performance-limit-content-process-option",
+  "performance-settings-learn-more",
+  "performance-use-recommended-settings-desc",
+  "performanceSettings",
+  "pictureInPictureElement",
+  "pktApi",
+  "platformValue",
+  "plattforms",
+  "pocketCookies",
+  "pocketSecondsAgo",
+  "pocketSiteHost",
+  "prefFragment",
+  "preferences-web-appearance-choice-input-auto",
+  "preferences-web-appearance-choice-input-dark",
+  "preferences-web-appearance-choice-input-light",
+  "preferences-web-appearance-choice-tooltip-auto",
+  "preferences-web-appearance-choice-tooltip-dark",
+  "preferences-web-appearance-choice-tooltip-light",
+  "preferences-web-appearance-footer",
+  "premium",
+  "premiumStatus",
+  "premium_status",
+  "preserveBbox",
+  "process-script",
+  "processCountPref",
+  "profiles-tab",
+  "promiseBlobAsOctets",
+  "proxyPass",
+  "q-H",
+  "q-N",
+  "q-w",
+  "r-C",
+  "r-j",
+  "radio-value",
+  "re-building",
+  "readEnableOCSP",
+  "readUseDownloadDir",
+  "reauth-credit-card-autofill",
+  "reauthCheckbox",
+  "reauthCheckboxGroup",
+  "reauthLearnMore",
+  "recent-saves",
+  "recentTags",
+  "recordNestedDependencies",
+  "recordRemoteSettingsSync",
+  "recordedGroups",
+  "recover-from-backup",
+  "redesignEnabled",
+  "relative-height",
+  "remote-page",
+  "remoteSettingsSync",
+  "removeEligibilityListeners",
+  "removeSignInStateObserver",
+  "removeSplitView",
+  "removeVPNAddonObserver",
+  "renderActionsButton",
+  "renderAdmin",
+  "renderListItem",
+  "requestData",
+  "requestJSON",
+  "requestPictureInPicture",
+  "resolved_title",
+  "resolved_url",
+  "restore-from-backup-error-corrupt-file",
+  "restore-from-backup-error-incorrect-password",
+  "restore-from-backup-error-recovery-failed",
+  "restore-from-backup-error-unsupported-application",
+  "restore-from-backup-error-unsupported-version",
+  "restore-from-backup-error-went-wrong",
+  "restore-from-backup-incorrect-password-support-link",
+  "resultsPlaceholder",
+  "runHttpInference",
+  "s-144",
+  "s-152",
+  "s-l",
+  "safeBrowsingMalwarePref",
+  "safeBrowsingPhishingPref",
+  "sanitizeSourceLangTagAsTargetLangTag",
+  "sanitizeTargetLangTagAsSourceLangTag",
+  "saveTo",
+  "saveWhere",
+  "savedAddressesBtn",
+  "savedAddressesBtnWrapper",
+  "savedCreditCardsBtn",
+  "savedCreditCardsBtnWrapper",
+  "secure_experiments_empty",
+  "secure_experiments_success",
+  "security-enable-safe-browsing-link",
+  "sendAction",
+  "sendActions",
+  "sendData",
+  "serializedCookies",
+  "server-sent",
+  "setAsReady",
+  "setAspectRatio",
+  "setBodyClass",
+  "setDefaultPane",
+  "setDetectOptionTextContent",
+  "setMessageToTranslate",
+  "setOperatorGroups",
+  "setResultPlaceholderTextContent",
+  "setSourceLanguage",
+  "setTargetLanguage",
+  "settings-data-toggle-encryption-description",
+  "setupDropdowns",
+  "setupLanguageSwapButton",
+  "setupSpocsCacheUpdateTime",
+  "setupTextarea",
+  "shims_test_3",
+  "showCookieExceptions",
+  "showHo2",
+  "showHome",
+  "showSiteDataLoading",
+  "showSiteDataSettings",
+  "show_ffx_mobile_prompt",
+  "simpleOption",
+  "siteDataLearnMoreLink",
+  "sitedata",
+  "sitedata-clear",
+  "sitedata-delete-on-close-private-browsing2",
+  "sitedata-option-block-cross-site-cookies",
+  "sitedata-settings",
+  "sitedata-total-size",
+  "sourceLangTag",
+  "ssr",
+  "startTimerIfUnset",
+  "statues",
+  "streamGenerateContent",
+  "supportLinkHref",
+  "surgically",
+  "symbolRequest",
+  "symbolServerURI",
+  "symbolicate",
+  "symbolicated",
+  "symbolicationUrl",
+  "syncFromHttpsOnlyPref",
+  "syncSanitizationPrefsWithDeleteOnClose",
+  "syncToHttpsOnlyPref",
+  "t-W",
+  "t-t",
+  "tabObserver",
+  "tagsFromSettings",
+  "tagsJSON",
+  "tags_add",
+  "tagslist",
+  "targetLangTag",
+  "task-type-completed",
+  "terms_and_conditions",
+  "test_ExperimentManager_prefs",
+  "test_prefFlips",
+  "text-action-comment-selection",
+  "textDirective",
+  "textDirectiveTarget",
+  "textParam",
+  "textView",
+  "themeIsExpired",
+  "themes-link",
+  "time_added",
+  "toEnable",
+  "toLang",
+  "toLangs",
+  "toLangsToRemove",
+  "todo-backup",
+  "toggleSiteData",
+  "tooLong",
+  "top_separator_",
+  "totalSiteDataSizeLabel",
+  "trackertest",
+  "translatingMessage",
+  "translation-from",
+  "translation-info",
+  "translation-info-message",
+  "translation-results-placeholder",
+  "translation-to",
+  "translation-to-blank",
+  "translationFrom",
+  "translationInfo",
+  "translationInfoMessage",
+  "translationResultsPlaceholder",
+  "translationTo",
+  "translationToBlank",
+  "translationToValue",
+  "translations-models",
+  "translations-wasm",
+  "translationsState",
+  "translator-ready",
+  "translatorPromise",
+  "trust-icon-active",
+  "trust-icon-disabled",
+  "trust-icon-insecure",
+  "trust-icon-warning",
+  "trustpanel-description-enabled",
+  "turn-on-scheduled-backups-encryption-description",
+  "type-checking",
+  "tza",
+  "u-b",
+  "u-w",
+  "u202a",
+  "u202b",
+  "u202d",
+  "ua-1",
+  "ua-2",
+  "undefining",
+  "unsupportedDiv",
+  "updateBrowserStartupUI",
+  "updateCollapsedAriaAttributes",
+  "updateDefaultPerformanceSettingsPref",
+  "updateDropdownLanguages",
+  "updateEligibility",
+  "updateEntitlement",
+  "updateFromURL",
+  "updateHardwareAcceleration",
+  "updateHasUpgradedStatus",
+  "updateHttpContext",
+  "updateLanguageSwapButton",
+  "updateMessageDirections",
+  "updateNonTechnicalPrivacySectionVisibility",
+  "updateOnLanguageChange",
+  "updatePages",
+  "updatePanelContents",
+  "updatePerformanceSettingsBox",
+  "updateSetDefaultBrowser",
+  "updateSignInStatus",
+  "updateTotalDataSizeLabel",
+  "updateTranslation",
+  "urlbarView-dynamic-market-root",
+  "urlbarView-market-description",
+  "urlbarView-market-description-bottom",
+  "urlbarView-market-description-separator",
+  "urlbarView-market-description-top",
+  "urlbarView-market-image",
+  "urlbarView-market-image-container",
+  "urlbarView-market-item",
+  "useBFF",
+  "useLaplace",
+  "usedTags",
+  "userDownloadsDirectory",
+  "v-S",
+  "v5Lists",
+  "variant_a",
+  "variant_b",
+  "variant_c",
+  "virtualized",
+  "vodafone",
+  "w-4",
+  "w-g",
+  "w-l",
+  "w-z",
+  "wa-b",
+  "web-appearance",
+  "web-appearance-choice",
+  "web-appearance-choice-footer",
+  "web-appearance-choice-image-container",
+  "webAppearanceSettings",
+  "websiteAppearanceGroup",
+  "windows-launch-on-login-profile-disabled",
+  "windowsAutostartLink",
+  "windowsLaunchOnLoginBox",
+  "writeEnableOCSP",
+  "x-12",
+  "x-140",
+  "x-144",
+  "x-148",
+  "x-152",
+  "x-16",
+  "x-2",
+  "x-8",
+  "x-c",
+  "xa-wa",
+  "ya-b",
+  "ya-i",
+  "z-1",
+  "z-C",
+  "z-W",
+  "z-k"
+ ],
+ "ccss_hits": {}
+}

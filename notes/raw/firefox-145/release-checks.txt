@@ -1,0 +1,14 @@
+## identifiers that vanished entirely (ccss_hits)
+## #id / .class gone as that kind (word may survive)
+## var() used by CCSS whose definition is gone
+## variables CCSS overrides that Firefox stopped reading
+## [attr="true"] selectors vs toggleAttribute
+checked value-uses 60->58 toggleAttribute 3->3  CCSS files 2
+disabled value-uses 171->168 toggleAttribute 7->7  CCSS files 29
+## #id/.class newly hidden by Firefox's own CSS (display: none)
+#unified-extensions-manage-extensions 2 ['css/buttons/unified_extensions_button_popup_icons_only.css', 'css/buttons/unified_extensions_button_popup_icons_only_horizontal.css']
+    hidden by browser/themes/shared/addons/unified-extensions.css: #unified-extensions-discover-extensions + toolbarseparator + #unified-extensions-manage-extensions
+## layout declarations (position/overflow/display/contain/box-sizing) changed for #id/.class CCSS uses
+.sidebar 1 ['css/aboutnewtab/dark_appearance.css']
+   + box-sizing: border-box
+   + position: absolute

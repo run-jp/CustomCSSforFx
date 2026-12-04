@@ -1,0 +1,1784 @@
+=== browser/components/aboutwelcome/content/aboutwelcome.css  -69 +157
+  .onboardingContainer
+      + --picker-backup-flair-background: color-mix(in srgb, var(--color-accent-primary) 20%, transparent)
+      + --picker-backup-flair-color: var(--color-accent-primary)
+  .onboardingContainer #content-tiles-container
+      - --tiles-container-border-radius: 8px
+      + --tiles-container-border-radius: var(--border-radius-medium)
+  .onboardingContainer #content-tiles-container .content-tile .multi-select-container.picker .checkbox-container
+      - border-radius: 100px
+      + border-radius: var(--border-radius-circle)
+  .onboardingContainer #content-tiles-container .content-tile .multi-select-container.picker .checkbox-container .picker-icon
+      - border-radius: 100%
+      + border-radius: var(--border-radius-circle)
+  .onboardingContainer .additional-cta.slim
+      + padding: 0
+  .onboardingContainer .confirmation-checklist-section
+      + align-items: center
+      + display: flex
+      + flex-direction: column
+      + margin: 10px auto
+  .onboardingContainer .confirmation-checklist-section .confirmation-checklist-container
+      + display: flex
+      + flex-direction: column
+      + gap: 8px
+  .onboardingContainer .confirmation-checklist-section .confirmation-checklist-container .confirmation-checklist-icon-wrapper
+      + display: flex
+  .onboardingContainer .confirmation-checklist-section .confirmation-checklist-container .confirmation-checklist-item
+      + display: flex
+      + flex-direction: column
+      + margin-inline-start: 20px
+  .onboardingContainer .confirmation-checklist-section .confirmation-checklist-container .confirmation-checklist-item:last-child
+      + margin-block-end: 8px
+  .onboardingContainer .confirmation-checklist-section .confirmation-checklist-container .confirmation-checklist-subtext
+      + font-size: 14px
+      + margin-inline-start: 26px
+      + text-align: start
+  .onboardingContainer .confirmation-checklist-section .confirmation-checklist-container .confirmation-checklist-text
+      + font-weight: 500
+      + margin-inline-start: 8px
+  .onboardingContainer .dialog-initial turn-on-scheduled-backups::part(form)
+      + transition-delay: 0.9s
+  .onboardingContainer .main-content
+      - border-radius: 20px
+      + border-radius: var(--border-radius-large)
+  .onboardingContainer .primary.slim
+      + padding: 0
+  .onboardingContainer .rtamo-theme-icon
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+  .onboardingContainer .screen-1 .yellow-circle
+      - border-radius: 50%
+      + border-radius: var(--border-radius-circle)
+  .onboardingContainer .screen-2 .yellow-circle
+      - border-radius: 50%
+      + border-radius: var(--border-radius-circle)
+  .onboardingContainer .screen[pos=center].addons-picker .addon-container
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .onboardingContainer .screen[pos=center].addons-picker .loader
+      - border-radius: 50%
+      + border-radius: var(--border-radius-circle)
+  .onboardingContainer .screen[pos=center].addons-picker .main-content
+      - border-radius: 8px
+      + border-radius: var(--border-radius-medium)
+  .onboardingContainer .screen[pos=center].with-video .main-content
+      - border-radius: 8px
+      + border-radius: var(--border-radius-medium)
+  .onboardingContainer .screen[pos=split] .section-main .main-content
+      - border-radius: 0 8px 8px 0
+      + border-radius: 0 var(--border-radius-medium) var(--border-radius-medium) 0
+  .onboardingContainer .screen[pos=split] .section-main .main-content .action-buttons .loader
+      - border-radius: 50%
+      + border-radius: var(--border-radius-circle)
+  .onboardingContainer .screen[pos=split] .section-main .main-content:dir(rtl)
+      - border-radius: 8px 0 0 8px
+      + border-radius: var(--border-radius-medium) 0 0 var(--border-radius-medium)
+  .onboardingContainer .screen[pos=split] .section-secondary
+      - border-radius: 8px 0 0 8px
+      + border-radius: var(--border-radius-medium) 0 0 var(--border-radius-medium)
+  .onboardingContainer .screen[pos=split] .section-secondary:dir(rtl)
+      - border-radius: 0 8px 8px 0
+      + border-radius: 0 var(--border-radius-medium) var(--border-radius-medium) 0
+  .onboardingContainer .screen[pos=split]:where(:not([fullscreen]))::before
+      - border-radius: 8px
+      + border-radius: var(--border-radius-medium)
+  .onboardingContainer .screen[pos=split]:where([no-rdm=true])[reverse-split] .section-main
+      - border-radius: 8px 0 0 8px
+      + border-radius: var(--border-radius-medium) 0 0 var(--border-radius-medium)
+  .onboardingContainer .screen[pos=split]:where([no-rdm=true])[reverse-split] .section-main:dir(rtl)
+      - border-radius: 0 8px 8px 0
+      + border-radius: 0 var(--border-radius-medium) var(--border-radius-medium) 0
+  .onboardingContainer .screen[pos=split]:where([no-rdm=true])[reverse-split] .section-secondary
+      - border-radius: 0 8px 8px 0
+      + border-radius: 0 var(--border-radius-medium) var(--border-radius-medium) 0
+  .onboardingContainer .screen[pos=split]:where([no-rdm=true])[reverse-split] .section-secondary:dir(rtl)
+      - border-radius: 8px 0 0 8px
+      + border-radius: var(--border-radius-medium) 0 0 var(--border-radius-medium)
+  .onboardingContainer .screen[pos=split][fullscreen] .addons-picker-container .addon-container
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .onboardingContainer .screen[pos=split][fullscreen] .addons-picker-container .loader
+      - border-radius: 50%
+      + border-radius: var(--border-radius-circle)
+  .onboardingContainer .secondary.slim
+      + padding: 0
+  .onboardingContainer .steps .indicator
+      - border-radius: 5px
+      + border-radius: var(--border-radius-small)
+  .onboardingContainer .submenu-button.slim
+      + padding: 0
+  .onboardingContainer .tiles-container.info:focus
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .onboardingContainer .tiles-container.info:hover
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .onboardingContainer .tiles-single-select-section
+      + outline: none
+  .onboardingContainer .tiles-single-select-section .select-item
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+      + transition: var(--transition)
+  .onboardingContainer .tiles-single-select-section .select-item .icon
+      - border-radius: 5px
+      + border-radius: var(--border-radius-small)
+  .onboardingContainer .tiles-single-select-section .select-item.backup
+      + cursor: default
+      + padding-top: 0
+      + width: 225.5px
+  .onboardingContainer .tiles-single-select-section .select-item.backup:has(.selected)
+      + border: 1px solid var(--color-accent-primary)
+  .onboardingContainer .tiles-single-select-section .select-item.backup:hover
+      + background-color: transparent
+  .onboardingContainer .tiles-single-select-section.single-select .select-item
+      + border: 1px solid var(--single-select-border-color)
+      - border: 2px solid var(--single-select-border-color)
+  .onboardingContainer .tiles-single-select-section.single-select .select-item .flair
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .onboardingContainer .tiles-single-select-section.single-select .select-item .flair.centered
+      + background-color: var(--button-background-color-primary)
+      + border-radius: 8px 8px 0 0
+      + box-sizing: border-box
+      + line-height: 0.75
+      + position: relative
+      + right: unset
+      + top: -6px
+      + width: 100%
+  .onboardingContainer .tiles-single-select-section.single-select .select-item .flair.centered.backup
+      + background-color: var(--picker-backup-flair-background)
+      + border-radius: 10px 10px 0 0
+      + color: var(--picker-backup-flair-color)
+  .onboardingContainer .tiles-single-select-section.single-select .select-item .flair.centered.backup.spacer
+      + background-color: transparent
+  .onboardingContainer .tiles-single-select-section.single-select .select-item .flair.spacer
+      + background-color: transparent
+  .onboardingContainer .tiles-single-select-section.single-select .select-item .tile-list-container
+      + display: flex
+      + flex-direction: column
+      + margin-inline-start: 20px
+  .onboardingContainer .tiles-single-select-section.single-select .select-item .tile-list-container .tile-list-icon-wrapper
+      + padding-block-start: 6px
+  .onboardingContainer .tiles-single-select-section.single-select .select-item .tile-list-container .tile-list-item
+      + display: flex
+  .onboardingContainer .tiles-single-select-section.single-select .select-item .tile-list-container .tile-list-item:last-child
+      + margin-block-end: 8px
+  .onboardingContainer .tiles-single-select-section.single-select .select-item .tile-list-container .tile-list-text
+      + margin-inline-end: 20px
+      + margin-inline-start: 8px
+      + text-align: start
+  .onboardingContainer .tiles-single-select-section.single-select .select-item:has(.selected)
+      + border: 1px solid var(--button-background-color-primary)
+      - border: 3px solid var(--button-background-color-primary)
+  .onboardingContainer .tiles-single-select-section.theme .select-item
+      + border: 1px solid var(--single-select-border-color)
+      - border: 2px solid var(--single-select-border-color)
+  .onboardingContainer .tiles-single-select-section.theme .select-item .flair
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .onboardingContainer .tiles-single-select-section.theme .select-item .flair.centered
+      + background-color: var(--button-background-color-primary)
+      + border-radius: 8px 8px 0 0
+      + box-sizing: border-box
+      + line-height: 0.75
+      + position: relative
+      + right: unset
+      + top: -6px
+      + width: 100%
+  .onboardingContainer .tiles-single-select-section.theme .select-item .flair.centered.backup
+      + background-color: var(--picker-backup-flair-background)
+      + border-radius: 10px 10px 0 0
+      + color: var(--picker-backup-flair-color)
+  .onboardingContainer .tiles-single-select-section.theme .select-item .flair.centered.backup.spacer
+      + background-color: transparent
+  .onboardingContainer .tiles-single-select-section.theme .select-item .flair.spacer
+      + background-color: transparent
+  .onboardingContainer .tiles-single-select-section.theme .select-item .tile-list-container
+      + display: flex
+      + flex-direction: column
+      + margin-inline-start: 20px
+  .onboardingContainer .tiles-single-select-section.theme .select-item .tile-list-container .tile-list-icon-wrapper
+      + padding-block-start: 6px
+  .onboardingContainer .tiles-single-select-section.theme .select-item .tile-list-container .tile-list-item
+      + display: flex
+  .onboardingContainer .tiles-single-select-section.theme .select-item .tile-list-container .tile-list-item:last-child
+      + margin-block-end: 8px
+  .onboardingContainer .tiles-single-select-section.theme .select-item .tile-list-container .tile-list-text
+      + margin-inline-end: 20px
+      + margin-inline-start: 8px
+      + text-align: start
+  .onboardingContainer .tiles-single-select-section.theme .select-item:has(.selected)
+      + border: 1px solid var(--button-background-color-primary)
+      - border: 3px solid var(--button-background-color-primary)
+  .onboardingContainer .tiles-single-select-section:active
+      - border-radius: 8px
+      + border-radius: var(--border-radius-medium)
+  .onboardingContainer .tiles-single-select-section:focus-within
+      - border-radius: 8px
+      + border-radius: var(--border-radius-medium)
+  .onboardingContainer .tiles-single-select-section:hover
+      - border-radius: 8px
+      + border-radius: var(--border-radius-medium)
+  .onboardingContainer turn-on-scheduled-backups::part(form)
+      + border-radius: var(--border-radius-medium)
+      + border: 1px solid var(--border-color)
+      + margin-block: 0 24px
+      + padding: 24px 30px
+      + transition: var(--transition)
+  .onboardingContainer.transition-in .screen turn-on-scheduled-backups::part(form)
+      + opacity: 0
+      + translate: 0 calc(-1 * var(--translate))
+  .onboardingContainer.transition-out .screen:not(.dialog-last) turn-on-scheduled-backups::part(form)
+      + opacity: 0
+      + transition-delay: 0.2s
+      + translate: 0 var(--translate)
+  .onboardingContainer:has(.embedded-backup-restore-container) .screen[pos=split][fullscreen] .section-main .main-content .welcome-text
+      + margin-block: 15px 22px
+  .onboardingContainer:has(.embedded-backup-restore-container) .screen[pos=split][fullscreen] .section-main .main-content .welcome-text h1
+      + max-width: 300px
+  .onboardingContainer:has(.embedded-backup-restore-container) .screen[pos=split][fullscreen] .section-main .main-content .welcome-text h2
+      + max-width: 300px
+  [narrow] .onboardingContainer .screen[pos=split]:where(:not([no-rdm])) .section-main .main-content
+      - border-radius: 0 0 8px 8px
+      + border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium)
+  [narrow] .onboardingContainer .screen[pos=split]:where(:not([no-rdm])) .section-main:dir(rtl) .main-content
+      - border-radius: 0 0 8px 8px
+      + border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium)
+  [narrow] .onboardingContainer .screen[pos=split]:where(:not([no-rdm])) .section-main[hide-secondary-section=responsive] .main-content
+      - border-radius: 8px
+      + border-radius: var(--border-radius-medium)
+  [narrow] .onboardingContainer .screen[pos=split]:where(:not([no-rdm])) .section-main[hide-secondary-section=responsive] .main-content:dir(rtl)
+      - border-radius: 8px
+      + border-radius: var(--border-radius-medium)
+  [narrow] .onboardingContainer .screen[pos=split]:where(:not([no-rdm])) .section-secondary
+      - border-radius: 8px 8px 0 0
+      + border-radius: var(--border-radius-medium) var(--border-radius-medium) 0 0
+  [narrow] .onboardingContainer .screen[pos=split]:where(:not([no-rdm])) .section-secondary:dir(rtl)
+      - border-radius: 8px 8px 0 0
+      + border-radius: var(--border-radius-medium) var(--border-radius-medium) 0 0
+  [narrow] .onboardingContainer .screen[pos=split]:where(:not([no-rdm]))[reverse-split] .section-main
+      - border-radius: 0 0 8px 8px
+      + border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium)
+  [narrow] .onboardingContainer .screen[pos=split]:where(:not([no-rdm]))[reverse-split] .section-main:dir(rtl)
+      - border-radius: 0 0 8px 8px
+      + border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium)
+  [narrow] .onboardingContainer .screen[pos=split]:where(:not([no-rdm]))[reverse-split] .section-secondary
+      - border-radius: 8px 8px 0 0
+      + border-radius: var(--border-radius-medium) var(--border-radius-medium) 0 0
+  [narrow] .onboardingContainer .screen[pos=split]:where(:not([no-rdm]))[reverse-split] .section-secondary:dir(rtl)
+      - border-radius: 8px 8px 0 0
+      + border-radius: var(--border-radius-medium) var(--border-radius-medium) 0 0
+  [narrow] .onboardingContainer .screen[pos=split][no-rdm][reverse-split] .section-main
+      - border-radius: 8px 0 0 8px
+      + border-radius: var(--border-radius-medium) 0 0 var(--border-radius-medium)
+  [narrow] .onboardingContainer .screen[pos=split][no-rdm][reverse-split] .section-main:dir(rtl)
+      - border-radius: 0 8px 8px 0
+      + border-radius: 0 var(--border-radius-medium) var(--border-radius-medium) 0
+  [narrow] .onboardingContainer .screen[pos=split][no-rdm][reverse-split] .section-secondary
+      - border-radius: 0 8px 8px 0
+      + border-radius: 0 var(--border-radius-medium) var(--border-radius-medium) 0
+  [narrow] .onboardingContainer .screen[pos=split][no-rdm][reverse-split] .section-secondary:dir(rtl)
+      - border-radius: 8px 0 0 8px
+      + border-radius: var(--border-radius-medium) 0 0 var(--border-radius-medium)
+  [@media only screen and (width <= 800px)] .onboardingContainer .screen[pos=split]:where(:not([no-rdm])) .section-main .main-content
+      - border-radius: 0 0 8px 8px
+      + border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium)
+  [@media only screen and (width <= 800px)] .onboardingContainer .screen[pos=split]:where(:not([no-rdm])) .section-main:dir(rtl) .main-content
+      - border-radius: 0 0 8px 8px
+      + border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium)
+  [@media only screen and (width <= 800px)] .onboardingContainer .screen[pos=split]:where(:not([no-rdm])) .section-main[hide-secondary-section=responsive] .main-content
+      - border-radius: 8px
+      + border-radius: var(--border-radius-medium)
+  [@media only screen and (width <= 800px)] .onboardingContainer .screen[pos=split]:where(:not([no-rdm])) .section-main[hide-secondary-section=responsive] .main-content:dir(rtl)
+      - border-radius: 8px
+      + border-radius: var(--border-radius-medium)
+  [@media only screen and (width <= 800px)] .onboardingContainer .screen[pos=split]:where(:not([no-rdm])) .section-secondary
+      - border-radius: 8px 8px 0 0
+      + border-radius: var(--border-radius-medium) var(--border-radius-medium) 0 0
+  [@media only screen and (width <= 800px)] .onboardingContainer .screen[pos=split]:where(:not([no-rdm])) .section-secondary:dir(rtl)
+      - border-radius: 8px 8px 0 0
+      + border-radius: var(--border-radius-medium) var(--border-radius-medium) 0 0
+  [@media only screen and (width <= 800px)] .onboardingContainer .screen[pos=split]:where(:not([no-rdm]))[reverse-split] .section-main
+      - border-radius: 0 0 8px 8px
+      + border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium)
+  [@media only screen and (width <= 800px)] .onboardingContainer .screen[pos=split]:where(:not([no-rdm]))[reverse-split] .section-main:dir(rtl)
+      - border-radius: 0 0 8px 8px
+      + border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium)
+  [@media only screen and (width <= 800px)] .onboardingContainer .screen[pos=split]:where(:not([no-rdm]))[reverse-split] .section-secondary
+      - border-radius: 8px 8px 0 0
+      + border-radius: var(--border-radius-medium) var(--border-radius-medium) 0 0
+  [@media only screen and (width <= 800px)] .onboardingContainer .screen[pos=split]:where(:not([no-rdm]))[reverse-split] .section-secondary:dir(rtl)
+      - border-radius: 8px 8px 0 0
+      + border-radius: var(--border-radius-medium) var(--border-radius-medium) 0 0
+  [@media only screen and (width <= 800px)] .onboardingContainer .screen[pos=split][no-rdm][reverse-split] .section-main
+      - border-radius: 8px 0 0 8px
+      + border-radius: var(--border-radius-medium) 0 0 var(--border-radius-medium)
+  [@media only screen and (width <= 800px)] .onboardingContainer .screen[pos=split][no-rdm][reverse-split] .section-main:dir(rtl)
+      - border-radius: 0 8px 8px 0
+      + border-radius: 0 var(--border-radius-medium) var(--border-radius-medium) 0
+  [@media only screen and (width <= 800px)] .onboardingContainer .screen[pos=split][no-rdm][reverse-split] .section-secondary
+      - border-radius: 0 8px 8px 0
+      + border-radius: 0 var(--border-radius-medium) var(--border-radius-medium) 0
+  [@media only screen and (width <= 800px)] .onboardingContainer .screen[pos=split][no-rdm][reverse-split] .section-secondary:dir(rtl)
+      - border-radius: 8px 0 0 8px
+      + border-radius: var(--border-radius-medium) 0 0 var(--border-radius-medium)
+  [@media only screen and (width >= 800px)] .onboardingContainer .screen[pos=split][reverse-split] .section-main
+      - border-radius: 8px 0 0 8px
+      + border-radius: var(--border-radius-medium) 0 0 var(--border-radius-medium)
+  [@media only screen and (width >= 800px)] .onboardingContainer .screen[pos=split][reverse-split] .section-main:dir(rtl)
+      - border-radius: 0 8px 8px 0
+      + border-radius: 0 var(--border-radius-medium) var(--border-radius-medium) 0
+  [@media only screen and (width >= 800px)] .onboardingContainer .screen[pos=split][reverse-split] .section-secondary
+      - border-radius: 0 8px 8px 0
+      + border-radius: 0 var(--border-radius-medium) var(--border-radius-medium) 0
+  [@media only screen and (width >= 800px)] .onboardingContainer .screen[pos=split][reverse-split] .section-secondary:dir(rtl)
+      - border-radius: 8px 0 0 8px
+      + border-radius: var(--border-radius-medium) 0 0 var(--border-radius-medium)
+=== browser/components/backup/content/archive.css  -16 +39
+  #backup-file-path-value
+      + background-color: #f9f9fb
+      + border-radius: 4px
+      + border: 1px solid #cfcfd8
+      + clear: inline-start
+      + margin-block: 0.5rem
+      + padding: 0.5rem
+  a
+      - color: #0060df
+      + color: #285ed7
+  a.button-link
+      + border-radius: 4px
+      - border-radius: var(--border-radius-small)
+      + font-size: 13px
+      - font-size: inherit
+      + margin-inline-start: 0.75rem
+      - margin-inline-start: 18px
+      + padding: 0.5rem 1rem
+      - padding: calc(2 * 0.267rem) calc(4 * 0.267rem)
+  body
+      + color: #15141a
+      - font-size: 14px
+      + font-size: 15px
+      - justify-content: center
+      + justify-content: safe center
+      + width: 28.5rem
+      - width: 28rem
+  dd
+      + float: inline-start
+      + margin-inline: 0
+  dl
+      + border-radius: 8px
+      + border: 1px solid #cfcfd8
+      + font-size: 14px
+      + margin-block: 0.75rem
+      + padding: 0.5rem 1rem
+  dl > *
+      + margin-block: 0.25rem
+  dt
+      + clear: inline-start
+      + float: inline-start
+      + font-weight: 600
+      + margin-inline-end: 0.25rem
+  h1
+      + font-weight: 600
+      + margin-block: 1rem
+  h2
+      + font-size: 15px
+      + font-weight: 400
+  hr
+      - border-color: #f0f0f4
+      - border-style: solid
+      - border-width: 1px 0 0 0
+      - margin: 0
+  img
+      + margin-block-end: 0.75rem
+  ol
+      + font-size: 17px
+      + font-weight: 600
+      + list-style-position: inside
+      + margin-block: 0.75rem
+      + padding-inline-start: 0
+  ol > li
+      - margin-block: 1.5rem
+      + margin-block: 1rem
+  strong
+      + font-weight: 600
+  ul
+      - padding-inline-start: 0
+  ul > li
+      - list-style-type: none
+      - margin-block: 0.35rem
+=== browser/components/backup/content/password-rules-tooltip.css  -11 +16
+  #password-rules-header
+      + font-size: 14px
+      - font-size: 1rem
+      + font-weight: 600
+  #password-rules-wrapper .warning
+      + -moz-context-properties: fill, stroke
+      + color: var(--icon-color-critical)
+      + fill: var(--icon-color-critical)
+      + list-style-image: url(chrome://global/skin/icons/warning.svg)
+      + padding: 0
+      + stroke: var(--icon-color-critical)
+  #password-rules-wrapper .warning span
+      + position: relative
+      + top: -3px
+  #password-rules-wrapper li
+      - align-items: start
+      - display: flex
+      - gap: 0.5rem
+      + padding-left: 6px
+  #password-rules-wrapper li:last-child
+      + margin-block-end: 0.5rem
+      + margin-block-start: 0.5rem
+      - margin-block-start: 1rem
+  #password-rules-wrapper ul
+      + list-style-position: inside
+      - list-style: none
+      + text-align: left
+  .icon
+      - -moz-context-properties: fill, stroke
+      - fill: currentColor
+      - stroke: currentColor
+  .rule-description
+      + font-size: 12px
+  .success
+      - color: var(--icon-color-success)
+  .warning
+      - color: var(--icon-color-warning)
+=== browser/components/backup/content/password-validation-inputs.css  -0 +6
+  :host([embedded-fx-backup-opt-in]) #new-password-span
+      + font-size: var(--font-size-sub-heading)
+      + font-weight: var(--font-weight-heading)
+      + text-align: start
+  :host([embedded-fx-backup-opt-in]) #repeat-password-span
+      + font-size: var(--font-size-sub-heading)
+      + font-weight: var(--font-weight-heading)
+      + text-align: start
+=== browser/components/backup/content/restore-from-backup.css  -0 +29
+  #restore-from-backup-wrapper #backup-filepicker-controls #backup-filepicker-button
+      + margin-block: var(--space-xsmall)
+  #restore-from-backup-wrapper #backup-filepicker-controls #backup-filepicker-input:is(textarea)
+      + background-position: var(--space-small) var(--space-small)
+      + background-size: var(--icon-size)
+      + overflow: hidden
+      + resize: none
+  #restore-from-backup-wrapper #backup-filepicker-controls #backup-filepicker-input:is(textarea):dir(rtl)
+      + background-position: calc(100% - var(--space-small)) var(--space-small)
+  #restore-from-backup-wrapper #backup-filepicker-controls #backup-filepicker-label
+      + font-weight: var(--label-font-weight, normal)
+      + text-align: start
+  #restore-from-backup-wrapper #backup-filepicker-controls #restore-from-backup-backup-found-info
+      + color: var(--text-color-deemphasized)
+      + font-size: var(--font-size-small)
+      + margin-top: var(--space-xsmall)
+      + text-align: start
+  #restore-from-backup-wrapper #backup-filepicker-controls #restore-from-backup-no-backup-file-link
+      + text-align: start
+  #restore-from-backup-wrapper #backup-password > #backup-password-description
+      + text-align: start
+  #restore-from-backup-wrapper #backup-password > #backup-password-error
+      + text-align: start
+  #restore-from-backup-wrapper #backup-password > #backup-password-label
+      + text-align: start
+  #restore-from-backup-wrapper #backup-password > #backup-password-label > input
+      + font-weight: var(--label-font-weight, normal)
+      + margin-block: var(--space-xsmall)
+  #restore-from-backup-wrapper .field-error
+      + margin-block-start: var(--space-xsmall)
+  :host([aboutwelcomeembedded]) #restore-from-backup-wrapper #backup-filepicker
+      + max-width: 400px
+  :host([aboutwelcomeembedded]) #restore-from-backup-wrapper #backup-filepicker-controls #backup-filepicker
+      + align-items: flex-end
+  :host([aboutwelcomeembedded]) #restore-from-backup-wrapper #password-entry-controls
+      + max-width: 400px
+  :host([aboutwelcomeembedded]) #restore-from-backup-wrapper #restore-from-backup-button-group
+      + justify-content: flex-start
+  :host([aboutwelcomeembedded]) #restore-from-backup-wrapper .field-error
+      + text-align: start
+  [@media (800px < width <= 960px)] :host([aboutwelcomeembedded]) #restore-from-backup-wrapper #backup-filepicker-controls #backup-filepicker
+      + align-items: flex-start
+      + flex-direction: column
+  [@media (800px < width <= 960px)] :host([aboutwelcomeembedded]) #restore-from-backup-wrapper #backup-filepicker-controls #backup-filepicker-input:is(textarea)
+      + flex: 1 1 auto
+  [@media (width <= 800px)] :host([aboutwelcomeembedded]) #restore-from-backup-wrapper #restore-from-backup-button-group
+      + justify-content: center
+  [@media (width <= 800px)] :host([aboutwelcomeembedded]) #restore-from-backup-wrapper #restore-from-backup-confirm-button
+      + min-width: 240px
+=== browser/components/backup/content/turn-on-scheduled-backups.css  -0 +30
+  :host
+      + --font-size-heading: 17px
+      + --font-size-label: 14px
+      + --font-size-sub-heading: 15px
+      + --font-weight-heading: var(--font-weight-bold, 600)
+      + --font-weight-label: var(--font-weight, normal)
+      + --gap-button-group: 12px
+      + --margin-block-start-file-picker: 18px
+      + --padding-block-wrapper: 20px
+  :host([embedded-fx-backup-opt-in]) #backup-turn-on-scheduled-wrapper
+      + margin-inline: auto
+      + padding-block: var(--padding-block-wrapper)
+      + width: 500px
+  :host([embedded-fx-backup-opt-in]) #backup-turn-on-scheduled-wrapper #backup-location-controls #backup-location-filepicker
+      + margin-block-start: var(--margin-block-start-file-picker)
+  :host([embedded-fx-backup-opt-in]) #backup-turn-on-scheduled-wrapper #backup-location-label
+      + font-size: var(--font-size-label)
+      + font-weight: var(--font-weight-label)
+      + text-align: start
+  :host([embedded-fx-backup-opt-in]) #backup-turn-on-scheduled-wrapper #backup-turn-on-scheduled-header
+      + font-size: var(--font-size-heading)
+      + font-weight: var(--font-weight-heading)
+      + text-align: start
+  :host([embedded-fx-backup-opt-in]:not([hide-buttons])) #backup-turn-on-scheduled-wrapper #backup-turn-on-scheduled-button-group
+      + align-items: center
+      + display: flex
+      + flex-direction: column-reverse
+      + gap: var(--gap-button-group)
+  :host([embedded-fx-backup-opt-in]:not([hide-buttons])) #backup-turn-on-scheduled-wrapper #backup-turn-on-scheduled-button-group #backup-turn-on-scheduled-confirm-button
+      + margin: 0
+  :host([hide-buttons]) #backup-turn-on-scheduled-wrapper #backup-turn-on-scheduled-button-group
+      + display: none
+  :host([hide-file-path-chooser]) #backup-turn-on-scheduled-wrapper #backup-location-controls
+      + display: none
+  :host([hide-file-path-chooser]) #backup-turn-on-scheduled-wrapper #backup-turn-on-scheduled-header
+      + display: none
+  :host([hide-file-path-chooser]) #backup-turn-on-scheduled-wrapper #sensitive-data-controls #sensitive-data-checkbox
+      + display: none
+  :host([hide-headers]) #backup-turn-on-scheduled-description
+      + display: none
+  :host([hide-password-input]) #backup-turn-on-scheduled-wrapper #sensitive-data-controls
+      + display: none
+  :host([hide-secondary-button]) #backup-turn-on-scheduled-wrapper #backup-turn-on-scheduled-cancel-button
+      + display: none
+=== browser/components/contextualidentity/content/usercontext.css  -2 +2
+  #tabbrowser-tabs[orient=vertical] .tabbrowser-tab[usercontextid] > .tab-stack > .tab-background > .tab-context-line
+      - margin: 3px 0
+      + margin: calc(var(--tab-border-radius) / 2) 0
+  .tabbrowser-tab[usercontextid] > .tab-stack > .tab-background > .tab-context-line
+      - margin: -3px 2px 0
+      + margin: 0 calc(var(--tab-border-radius) / 2)
+=== browser/components/firefoxview/card-container.css  -3 +3
+  .card-container-header
+      - border-radius: 1px
+      + border-radius: var(--border-radius-xsmall)
+  .view-all-link
+      - border-radius: 1px
+      + border-radius: var(--border-radius-xsmall)
+  ::slotted([slot=footer]:not([hidden]))
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+=== browser/components/firefoxview/view-syncedtabs.css  -1 +1
+  .show-all-link
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+=== browser/components/genai/content/page-assist.css  -2 +1
+  #input.find-input
+      + --input-background-icon: url(chrome://global/skin/icons/search-glass.svg)
+  .prompt-textarea
+      - columns: 3
+      - width: 100%
+=== browser/components/genai/content/smart-assist.css (new file)  -0 +35
+=== browser/components/ipprotection/content/ipprotection-content.css  -3 +10
+  #animation-rings
+      + background-position-x: calc(-100px + var(--connection-globe-icon-size) + var(--space-large) - var(--connection-rings-extra-space-x))
+      - background-position-x: calc(-100px + var(--icon-size-xlarge) + var(--space-large) - 15px)
+      + background-position-y: calc(-100px + var(--connection-globe-icon-size) + var(--space-large) - var(--connection-rings-extra-space-y))
+      - background-position-y: calc(-100px + var(--icon-size-xlarge) + var(--space-large) - 13px)
+  #animation-rings:dir(rtl)
+      + --connection-rings-extra-space-x: 4.5px
+      + background-position-x: calc(100% + var(--connection-globe-icon-size) + var(--space-large) + var(--connection-rings-extra-space-x))
+      - background-position-x: calc(100% + var(--icon-size-xlarge) + var(--space-large) + 28px)
+  #location-wrapper
+      + --box-label-font-weight: var(--font-weight-bold)
+  #status-card
+      + --box-icon-size: var(--connection-globe-icon-size)
+      + --box-label-font-weight: var(--font-weight-bold)
+  :host
+      + --connection-globe-icon-size: 48px
+      + --connection-rings-extra-space-x: 23px
+      + --connection-rings-extra-space-y: 23px
+=== browser/components/preferences/widgets/security-privacy/security-privacy-card/security-privacy-card.css (new file)  -0 +38
+=== browser/components/preferences/widgets/setting-group/setting-group.css  -2 +2
+  setting-group
+      - display: flex
+      - flex-direction: column
+  setting-group:not([hidden])
+      + display: flex
+      + flex-direction: column
+=== browser/components/sidebar/sidebar-main.css  -1 +1
+  .buttons-wrapper
+      + justify-content: space-between
+  [@media -moz-pref("sidebar.verticalTabs")] :host
+      - --button-border-radius: var(--border-radius-medium)
+=== browser/themes/osx/browser.css  -2 +2
+  #editBMPanel_folderTree
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+  #editBMPanel_tagsSelector
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+=== browser/themes/osx/customizableui/panelUI.css  -1 +1
+  .panel-button
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+=== browser/themes/osx/places/organizer.css  -6 +6
+  #placesToolbar::after
+      - -moz-default-appearance: -moz-window-titlebar
+      - appearance: auto
+      - content: ""
+      - inset: 0
+      - position: absolute
+      - z-index: -1
+  [@media not (-moz-mac-tahoe-theme)] #placesToolbar::after
+      + -moz-default-appearance: -moz-window-titlebar
+      + appearance: auto
+      + content: ""
+      + inset: 0
+      + position: absolute
+      + z-index: -1
+=== browser/themes/shared/UITour.css  -1 +1
+  #UITourTooltipButtons > button:not(.button-link)
+      - border-radius: 3px
+      + border-radius: var(--border-radius-xsmall)
+=== browser/themes/shared/aboutTabCrashed.css  -1 +1
+  #reportBox
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+=== browser/themes/shared/addons/unified-extensions.css  -0 +8
+  #unified-extensions-discover-extensions
+      + width: auto
+  #unified-extensions-discover-extensions + toolbarseparator
+      + display: none
+  #unified-extensions-discover-extensions + toolbarseparator + #unified-extensions-manage-extensions
+      + display: none
+  #unified-extensions-empty-state > description
+      + margin: var(--arrowpanel-menuitem-margin)
+      + padding: var(--arrowpanel-menuitem-padding)
+  #unified-extensions-empty-state > h2
+      + color: inherit
+      + font-weight: var(--font-weight-bold)
+  #unified-extensions-empty-state > img
+      + align-self: center
+=== browser/themes/shared/browser-shared.css  -6 +6
+  #cfr-notification-header-image:hover
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+  #contextual-feature-recommendation-notification[data-notification-bucket=CFR_MILESTONE_MESSAGE] .popup-notification-primary-button
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+  #contextual-feature-recommendation-notification[data-notification-bucket=CFR_MILESTONE_MESSAGE] .popup-notification-secondary-button
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+  #sharing-warning-proceed-to-tab
+      - border-radius: 5px
+      + border-radius: var(--border-radius-small)
+  :root
+      - --toolbarbutton-border-radius: 4px
+      + --toolbarbutton-border-radius: var(--button-border-radius)
+      - --urlbar-icon-border-radius: calc(var(--toolbarbutton-border-radius) - 1px)
+      + --urlbar-inner-border-radius: calc(var(--toolbarbutton-border-radius) - 1px)
+=== browser/themes/shared/controlcenter/panel.css  -3 +10
+  #protections-popup-not-blocking-section-why
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+  #trustpanel-popup .only-trustpanel
+      + visibility: visible
+  #trustpanel-popup-host
+      + white-space: nowrap
+  .identity-popup-security-connection description
+      + padding-inline-start: 8px
+  .only-trustpanel
+      + visibility: hidden
+  .permission-popup-permission-remove-button
+      - border-radius: var(--border-radius-small)
+      + border-radius: var(--button-border-radius)
+      - border-width: 0
+      + border: var(--button-border)
+  .permission-popup-permission-remove-button:hover
+      + border-color: var(--button-border-color-hover)
+  .permission-popup-permission-remove-button:hover:active
+      + border-color: var(--button-border-color-active)
+  .trustpanel-blocker-section[hidden] + toolbarseparator
+      + display: none
+=== browser/themes/shared/customizableui/panelUI-shared.css  -9 +13
+  #PanelUI-panic-view-button
+      - border-radius: var(--border-radius-small)
+      + border-radius: var(--button-border-radius)
+  #PanelUI-profiles .panel-header + toolbarseparator
+      - display: none
+  #appMenu-fullscreen-button2 > .toolbarbutton-icon
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+  #appMenu-zoomReset-button2 > .toolbarbutton-text
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+  #panic-button-success-closebutton
+      - border-radius: var(--border-radius-small)
+      + border-radius: var(--button-border-radius)
+  .PanelUI-fxa-signin-button
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+  .PanelUI-profiler-button
+      - border-radius: var(--border-radius-small)
+      + border-radius: var(--button-border-radius)
+  .PanelUI-remotetabs-button
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+  .panel-info-button
+      + border-radius: var(--button-border-radius)
+      - border-radius: var(--toolbarbutton-border-radius)
+  .report-broken-site-view vbox > checkbox
+      + margin-block-start: var(--space-large)
+  .report-broken-site-view vbox > p
+      + color: var(--text-color-deemphasized)
+      + font-size: 0.9em
+      + line-height: 1.2em
+      + margin-inline-start: calc(var(--space-medium) + var(--checkbox-size))
+=== browser/themes/shared/downloads/progressmeter.css  -2 +2
+  .downloadProgress
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+  .downloadProgress::-moz-progress-bar
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+=== browser/themes/shared/formautofill-notification.css  -1 +1
+  .address-capture-notification .address-capture-icon-button:focus-visible
+      - border-radius: 1px
+      + border-radius: var(--border-radius-xsmall)
+=== browser/themes/shared/identity-block/identity-block.css  -5 +6
+  #identity-box[pageproxystate=valid]:is(.notSecureText, .chromeUI, .extensionPage) > .identity-box-button
+      - border-radius: var(--urlbar-icon-border-radius)
+      + border-radius: var(--urlbar-inner-border-radius)
+  #tracking-protection-icon-container
+      - border-radius: var(--urlbar-icon-border-radius)
+      + border-radius: var(--urlbar-inner-border-radius)
+  #urlbar-label-box
+      - border-radius: var(--urlbar-icon-border-radius)
+      + border-radius: var(--urlbar-inner-border-radius)
+  .identity-box-button
+      - border-radius: var(--urlbar-icon-border-radius)
+      + border-radius: var(--urlbar-inner-border-radius)
+  [@media -moz-pref("browser.urlbar.trustPanel.featureGate")] #trust-icon-container
+      - border-radius: var(--urlbar-icon-border-radius)
+      + border-radius: var(--urlbar-inner-border-radius)
+  [@media -moz-pref("browser.urlbar.trustPanel.featureGate")] #trust-icon-container.file
+      + list-style-image: url(chrome://global/skin/icons/page-portrait.svg)
+=== browser/themes/shared/migration/migration-wizard.css  -0 +5
+  panel-item.selected
+      + background-color: var(--button-background-color-active)
+      + color: var(--button-text-color-active)
+  [@media (forced-colors)] panel-item.selected::part(button)
+      + border-block: 1px solid ButtonText
+  [@media (forced-colors)] panel-item:not(.selected)::part(button):hover
+      + color: SelectedItem
+      + fill: SelectedItemText
+=== browser/themes/shared/notification-icons.css  -3 +3
+  #notification-popup-box
+      - border-radius: var(--urlbar-icon-border-radius)
+      + border-radius: var(--urlbar-inner-border-radius)
+  .blocked-permission-icon:focus-visible
+      - border-radius: 1px
+      + border-radius: var(--border-radius-xsmall)
+  .notification-anchor-icon:focus-visible
+      - border-radius: var(--urlbar-icon-border-radius)
+      + border-radius: var(--urlbar-inner-border-radius)
+=== browser/themes/shared/pageInfo.css  -9 +10
+  html|input
+      + outline-offset: var(--focus-outline-offset)
+      - padding: 0
+      + padding: 0 var(--space-small)
+  [@media (-moz-platform: macos)] #topBar::after
+      - -moz-default-appearance: -moz-window-titlebar
+      - appearance: auto
+      - content: ""
+      - inset: 0
+      - position: absolute
+      - z-index: -1
+  [@media (-moz-platform: macos)] #viewGroup > radio
+      - border-radius: 3px
+      + border-radius: var(--border-radius-xsmall)
+  [@media (-moz-platform: macos)] #viewGroup > toolbarbutton
+      - border-radius: 3px
+      + border-radius: var(--border-radius-xsmall)
+  [@media (-moz-platform: macos) @media not (-moz-mac-tahoe-theme)] #topBar::after
+      + -moz-default-appearance: -moz-window-titlebar
+      + appearance: auto
+      + content: ""
+      + inset: 0
+      + position: absolute
+      + z-index: -1
+=== browser/themes/shared/places/editBookmarkPanel.css  -6 +20
+  #editBMPanel_newFolderButton
+      - border-radius: var(--border-radius-small)
+      + border-radius: var(--button-border-radius)
+      - border: 0
+      + border: var(--button-border)
+  #editBMPanel_newFolderButton:hover
+      + border-color: var(--button-border-color-hover)
+      + color: var(--button-text-color-hover)
+  #editBMPanel_newFolderButton:hover:active
+      + border-color: var(--button-border-color-active)
+      + color: var(--button-text-color-active)
+  #editBookmarkPanel .expander-down
+      - border-radius: var(--border-radius-small)
+      + border-radius: var(--button-border-radius)
+      + border: var(--button-border)
+  #editBookmarkPanel .expander-down:hover
+      + border-color: var(--button-border-color-hover)
+      + color: var(--button-text-color-hover)
+  #editBookmarkPanel .expander-down:hover:active
+      + background-color: var(--button-background-color-active)
+      - background-color: var(--button-background-color-hover)
+      + border-color: var(--button-border-color-active)
+      + color: var(--button-text-color-active)
+  #editBookmarkPanel .expander-up
+      - border-radius: var(--border-radius-small)
+      + border-radius: var(--button-border-radius)
+      + border: var(--button-border)
+  #editBookmarkPanel .expander-up:hover
+      + border-color: var(--button-border-color-hover)
+      + color: var(--button-text-color-hover)
+  #editBookmarkPanel .expander-up:hover:active
+      + background-color: var(--button-background-color-active)
+      - background-color: var(--button-background-color-hover)
+      + border-color: var(--button-border-color-active)
+      + color: var(--button-text-color-active)
+=== browser/themes/shared/places/sidebar.css  -1 +1
+  [@media (-moz-platform: windows)] #viewButton
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+=== browser/themes/shared/preferences/preferences.css  -46 +18
+  #downloadFolder
+      - background-position: center left 8px
+      - background-repeat: no-repeat
+      - background-size: 16px
+      - flex: 1
+      - margin-block: 4px
+      - margin-inline-start: 0
+      - padding-inline-start: 30px
+  #downloadFolder:-moz-locale-dir(rtl)
+      - background-position-x: right 8px
+  #isDefaultLabel
+      - font-weight: var(--font-weight-bold)
+  #isNotDefaultLabel
+      - font-weight: var(--font-weight-bold)
+  #saveTo
+      - margin-inline-end: 1em
+  #saveWhere
+      - align-items: center
+  #search-tooltip-container
+      + position: relative
+      + top: 0
+  #text-zoom-override-warning
+      - margin: var(--space-medium) 0
+  #web-appearance-chooser
+      - display: flex
+      - gap: var(--space-large)
+      - justify-content: space-between
+      - margin: var(--space-medium) 0
+  #web-appearance-override-warning
+      - margin: var(--space-medium) 0
+  #web-appearance-override-warning:not([hidden])
+      - display: flex
+  #webAppearanceGroup .description-deemphasized
+      + margin-block-end: var(--space-large)
+  #websiteAppearanceGroup
+      - display: block
+  .appearance-chooser-item
+      + flex: 1
+  .appearance-chooser-item::part(image)
+      + border-radius: var(--border-radius-small)
+      + border: var(--border-width) solid var(--border-color)
+      + box-shadow: var(--box-shadow-card)
+      + margin-block: var(--space-medium)
+      + width: 54px
+  .appearance-chooser-item:dir(rtl)::part(image)
+      + transform: scaleX(-1)
+  .fxaMobilePromo
+      + margin-bottom: var(--space-xxlarge)
+  .is-default > #isNotDefaultPane
+      - visibility: hidden
+  .page-header
+      + align-items: center
+      + gap: var(--space-small)
+  .page-header > h2
+      + margin: 0
+  .page-header > moz-button:first-of-type:dir(rtl)
+      + scale: -1 1
+  .page-header:not([hidden])
+      + display: flex
+  .search-tooltip
+      + z-index: 1
+  .spotlight
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+  .web-appearance-choice
+      - background-color: var(--background-color-box)
+      - border-radius: var(--border-radius-small)
+      - border: 1px solid var(--in-content-box-border-color)
+      - color: var(--text-color)
+      - overflow: clip
+      - width: 100%
+  .web-appearance-choice img
+      - border-radius: var(--border-radius-small)
+      - border: 1px solid var(--in-content-box-border-color)
+      - box-shadow: 0 0 2px 0 rgba(0, 0, 0, 0.2)
+      - content: url("chrome://browser/content/preferences/web-appearance-light.svg")
+      - display: block
+      - margin: 0 auto
+      - transform: scaleX(1)
+  .web-appearance-choice img:-moz-locale-dir(rtl)
+      - transform: scaleX(-1)
+  .web-appearance-choice-footer
+      - border-top: 1px solid var(--in-content-box-border-color)
+      - display: flex
+      - overflow-wrap: anywhere
+      - padding: 4px 8px
+  .web-appearance-choice-image-container
+      - background-color: var(--button-background-color)
+      - padding: var(--space-medium) 0
+  .web-appearance-choice.dark img
+      - content: url("chrome://browser/content/preferences/web-appearance-dark.svg")
+  .web-appearance-choice:hover > .web-appearance-choice-image-container
+      - background-color: var(--button-background-color-hover)
+  .web-appearance-choice:hover:active > .web-appearance-choice-image-container
+      - background-color: var(--button-background-color-active)
+  :not(.is-default) > #isDefaultPane
+      - visibility: hidden
+=== browser/themes/shared/preferences/privacy.css  -1 +1
+  .arrowhead
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+=== browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css  -10 +10
+  .info
+      - border-radius: 6px
+      + border-radius: var(--border-radius-small)
+  .promo-visible
+      - border-radius: 6px
+      + border-radius: var(--border-radius-small)
+  .search-handoff-button
+      - border-radius: 3px
+      + border-radius: var(--border-radius-xsmall)
+  .search-handoff-button:active
+      - border-radius: 3px
+      + border-radius: var(--border-radius-xsmall)
+  .search-handoff-button:enabled:hover:active
+      - border-radius: 3px
+      + border-radius: var(--border-radius-xsmall)
+  [@media -moz-pref("browser.privatebrowsing.felt-privacy-v1")] .info
+      - border-radius: 6px
+      + border-radius: var(--border-radius-small)
+  [@media -moz-pref("browser.privatebrowsing.felt-privacy-v1")] .search-handoff-button
+      - border-radius: 6px
+      + border-radius: var(--border-radius-small)
+  [@media -moz-pref("browser.privatebrowsing.felt-privacy-v1")] .search-handoff-button:active
+      - border-radius: 6px
+      + border-radius: var(--border-radius-small)
+  [@media -moz-pref("browser.privatebrowsing.felt-privacy-v1")] .search-handoff-button:enabled:hover:active
+      - border-radius: 6px
+      + border-radius: var(--border-radius-small)
+  [@media -moz-pref("browser.privatebrowsing.felt-privacy-v1")] .search-handoff-button:hover:not(.focused)
+      - border-radius: 6px
+      + border-radius: var(--border-radius-small)
+=== browser/themes/shared/sanitizeDialog_v2.css  -1 +1
+  #sanitizeEverythingWarningBox
+      - border-radius: 5px
+      + border-radius: var(--border-radius-small)
+=== browser/themes/shared/syncedtabs/sidebar.css  -1 +1
+  .deck .button
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+=== browser/themes/shared/tabbrowser/content-area.css  -0 +19
+  #tabbrowser-tabpanels
+      + display: flex
+  #tabbrowser-tabpanels[splitview]
+      + --panel-min-width: 140px
+  #tabbrowser-tabpanels[splitview] .browserStack
+      + border-radius: var(--border-radius-medium)
+      + overflow: clip
+  #tabbrowser-tabpanels[splitview] .split-view-panel
+      + flex: 1
+      + margin: var(--space-xsmall)
+      + max-width: calc(100% - var(--panel-min-width))
+      + min-width: var(--panel-min-width)
+      + position: static
+  #tabbrowser-tabpanels[splitview] .split-view-panel[column=0]
+      + margin-inline-end: 0
+      + order: 0
+  #tabbrowser-tabpanels[splitview] .split-view-panel[column=1]
+      + margin-inline-start: 0
+      + order: 2
+  #tabbrowser-tabpanels[splitview] .split-view-panel[width]
+      + flex: none
+  #tabbrowser-tabpanels[splitview] .split-view-splitter
+      + flex: none
+      + order: 1
+  .browserSidebarContainer
+      + inset: 0
+      + position: absolute
+  .deck-selected > .browserContainer > #tabbrowser-tabpanels[splitview] .browserStack
+      + outline: var(--focus-outline)
+=== browser/themes/shared/tabbrowser/ctrlTab.css  -1 +1
+  .ctrlTab-favicon[src]
+      - border-radius: 6px
+      + border-radius: var(--border-radius-small)
+=== browser/themes/shared/tabbrowser/fullscreen-and-pointerlock.css  -0 +1
+  .pointerlockfswarning
+      + color-scheme: dark
+=== browser/themes/shared/tabbrowser/tab-hover-preview.css  -1 +1
+  #tabgroup-panel-content > toolbarbutton.active-tab
+      + font-weight: var(--font-weight-bold)
+  #tabgroup-preview-panel > menuitem.active-tab
+      - font-weight: var(--font-weight-bold)
+=== browser/themes/shared/tabbrowser/tabs.css  -58 +48
+  #navigator-toolbox:not(:hover) #pinned-tabs-container:not([highlight])::part(scrollbutton-down)
+      + --arrowscrollbox-scrollicon-transition: 1s background-color ease-out
+      - transition: 1s background-color ease-out
+  #navigator-toolbox:not(:hover) #tabbrowser-arrowscrollbox:not([highlight])::part(scrollbutton-down)
+      + --arrowscrollbox-scrollicon-transition: 1s background-color ease-out
+      - transition: 1s background-color ease-out
+  #pinned-tabs-container::part(scrollbutton-down)
+      + --arrowscrollbox-scrollicon-active-background-color: var(--toolbarbutton-active-background)
+      + --arrowscrollbox-scrollicon-border-radius: var(--tab-border-radius)
+      + --arrowscrollbox-scrollicon-hover-background-color: var(--toolbarbutton-hover-background)
+      + --arrowscrollbox-scrollicon-padding: var(--toolbarbutton-inner-padding) 2px
+      - background-clip: padding-box
+      - border-radius: calc(var(--tab-border-radius) + 4px)
+      - border: 4px solid transparent
+      + padding: 0 4px
+  #pinned-tabs-container::part(scrollbutton-up)
+      + --arrowscrollbox-scrollicon-active-background-color: var(--toolbarbutton-active-background)
+      + --arrowscrollbox-scrollicon-border-radius: var(--tab-border-radius)
+      + --arrowscrollbox-scrollicon-hover-background-color: var(--toolbarbutton-hover-background)
+      + --arrowscrollbox-scrollicon-padding: var(--toolbarbutton-inner-padding) 2px
+      - background-clip: padding-box
+      - border-radius: calc(var(--tab-border-radius) + 4px)
+      - border: 4px solid transparent
+      + padding: 0 4px
+  #pinned-tabs-container:not([scrolledtoend])::part(scrollbutton-down):hover
+      - background-color: var(--toolbarbutton-hover-background)
+      - color: inherit
+  #pinned-tabs-container:not([scrolledtoend])::part(scrollbutton-down):hover:active
+      - background-color: var(--toolbarbutton-active-background)
+      - color: inherit
+  #pinned-tabs-container:not([scrolledtostart])::part(scrollbutton-up):hover
+      - background-color: var(--toolbarbutton-hover-background)
+      - color: inherit
+  #pinned-tabs-container:not([scrolledtostart])::part(scrollbutton-up):hover:active
+      - background-color: var(--toolbarbutton-active-background)
+      - color: inherit
+  #pinned-tabs-container[highlight]::part(scrollbutton-down)
+      + --arrowscrollbox-scrollicon-background-color: SelectedItem
+      - background-color: SelectedItem
+  #pinned-tabs-container[orient=vertical] .tab-background
+      - border-radius: var(--border-radius-medium)
+  #pinned-tabs-container[orient=vertical] .tabbrowser-tab:not(:hover) > .tab-stack > .tab-background:not([selected], [multiselected])
+      + background-color: color-mix(in srgb, currentColor 7%, transparent)
+  #tabbrowser-arrowscrollbox::part(scrollbutton-down)
+      + --arrowscrollbox-scrollicon-active-background-color: var(--toolbarbutton-active-background)
+      + --arrowscrollbox-scrollicon-border-radius: var(--tab-border-radius)
+      + --arrowscrollbox-scrollicon-hover-background-color: var(--toolbarbutton-hover-background)
+      + --arrowscrollbox-scrollicon-padding: var(--toolbarbutton-inner-padding) 2px
+      - background-clip: padding-box
+      - border-radius: calc(var(--tab-border-radius) + 4px)
+      - border: 4px solid transparent
+      + padding: 0 4px
+  #tabbrowser-arrowscrollbox::part(scrollbutton-up)
+      + --arrowscrollbox-scrollicon-active-background-color: var(--toolbarbutton-active-background)
+      + --arrowscrollbox-scrollicon-border-radius: var(--tab-border-radius)
+      + --arrowscrollbox-scrollicon-hover-background-color: var(--toolbarbutton-hover-background)
+      + --arrowscrollbox-scrollicon-padding: var(--toolbarbutton-inner-padding) 2px
+      - background-clip: padding-box
+      - border-radius: calc(var(--tab-border-radius) + 4px)
+      - border: 4px solid transparent
+      + padding: 0 4px
+  #tabbrowser-arrowscrollbox:not([scrolledtoend])::part(scrollbutton-down):hover
+      - background-color: var(--toolbarbutton-hover-background)
+      - color: inherit
+  #tabbrowser-arrowscrollbox:not([scrolledtoend])::part(scrollbutton-down):hover:active
+      - background-color: var(--toolbarbutton-active-background)
+      - color: inherit
+  #tabbrowser-arrowscrollbox:not([scrolledtostart])::part(scrollbutton-up):hover
+      - background-color: var(--toolbarbutton-hover-background)
+      - color: inherit
+  #tabbrowser-arrowscrollbox:not([scrolledtostart])::part(scrollbutton-up):hover:active
+      - background-color: var(--toolbarbutton-active-background)
+      - color: inherit
+  #tabbrowser-arrowscrollbox[highlight]::part(scrollbutton-down)
+      + --arrowscrollbox-scrollicon-background-color: SelectedItem
+      - background-color: SelectedItem
+  #tabbrowser-arrowscrollbox[orient=vertical] > #tabbrowser-arrowscrollbox-periphery > #tabs-newtab-button
+      - border-radius: var(--border-radius-medium)
+      + border-radius: var(--tab-border-radius)
+  #tabbrowser-tabs .tab-split-view-container
+      + border-radius: var(--tab-border-radius)
+  #tabbrowser-tabs[movingtab]:not([movingtab-group], [movingtab-ungroup]) .tabbrowser-tab:is(:active, [multiselected]) > .tab-stack > .tab-background > .tab-group-line
+      - border-radius: 1px
+      + border-radius: var(--border-radius-xsmall)
+  #tabbrowser-tabs[orient=horizontal]
+      + --tab-group-label-highlight-radius: 2px
+  #tabbrowser-tabs[orient=horizontal] tab-group[collapsed] > .tabbrowser-tab:not([visuallyselected])
+      - max-width: 0 !important
+      - min-width: 0 !important
+      - overflow-clip-margin: 0
+      - padding: 0
+  #tabbrowser-tabs[orient=horizontal] tab-group[collapsed] > .tabbrowser-tab:not([visuallyselected], [multiselected])
+      + max-width: 0 !important
+      + min-width: 0 !important
+      + overflow-clip-margin: 0
+      + padding: 0
+  #tabbrowser-tabs[orient=horizontal] tab-group[collapsed]:not([movingtabgroup]) .tab-group-label-hover-highlight:hover
+      - box-shadow: 0 0 0 2px var(--tab-hover-background-color)
+  #tabbrowser-tabs[orient=horizontal] tab-group[previewpanelactive] .tab-group-label-hover-highlight
+      - box-shadow: 0 0 0 2px var(--tab-hover-background-color)
+  #tabbrowser-tabs[orient=vertical]
+      + --tab-group-label-highlight-radius: 4px
+  #tabbrowser-tabs[orient=vertical] #tabbrowser-tabs .tab-split-view-container
+      - border-radius: var(--border-radius-large)
+      + border-radius: var(--tab-border-radius)
+  #tabbrowser-tabs[orient=vertical] .tab-background
+      - border-radius: var(--border-radius-medium)
+  #tabbrowser-tabs[orient=vertical] tab-group[collapsed] > .tabbrowser-tab:not([visuallyselected])
+      - display: none
+  #tabbrowser-tabs[orient=vertical] tab-group[collapsed] > .tabbrowser-tab:not([visuallyselected], [multiselected])
+      + display: none
+  #tabbrowser-tabs[orient=vertical] tab-group[collapsed]:not([movingtabgroup]) .tab-group-label-hover-highlight:hover
+      - box-shadow: 0 0 0 3px var(--tab-hover-background-color)
+  #tabbrowser-tabs[orient=vertical] tab-group[previewpanelactive] .tab-group-label-hover-highlight
+      - box-shadow: 0 0 0 3px var(--tab-hover-background-color)
+  #tabbrowser-tabs[orient=vertical][expanded] tab-group[collapsed]:not([movingtabgroup]) .tab-group-label-hover-highlight:hover
+      - box-shadow: 0 0 0 4px var(--tab-hover-background-color)
+  #tabbrowser-tabs[orient=vertical][expanded] tab-group[previewpanelactive] .tab-group-label-hover-highlight
+      - box-shadow: 0 0 0 4px var(--tab-hover-background-color)
+  #vertical-tabs-newtab-button
+      - border-radius: var(--border-radius-medium)
+      + border-radius: var(--tab-border-radius)
+  .tab-close-button
+      + border-radius: calc(var(--tab-border-radius) - 3px)
+      - border-radius: var(--tab-border-radius)
+  .tab-group-label
+      + border-radius: calc(var(--tab-border-radius) - 2px)
+      - border-radius: var(--tab-border-radius)
+  .tab-icon-image.profiles-tab
+      - fill: var(--toolbar-bgcolor)
+      - stroke: var(--toolbar-color)
+  .tabbrowser-tab:not(:hover) > .tab-stack > #pinned-tabs-container[orient=vertical] .tab-background:not([selected], [multiselected])
+      - background-color: color-mix(in srgb, currentColor 7%, transparent)
+  :root
+      - --tab-border-radius: 4px
+      + --tab-border-radius: var(--toolbarbutton-border-radius)
+  tab-group:not([collapsed]) > .tabbrowser-tab:last-of-type > .tab-stack > .tab-background > #tabbrowser-tabs[orient=horizontal] .tab-group-line
+      - inset-inline-end: 0
+      + inset-inline-end: calc(var(--tab-border-radius) / 2)
+  tab-group[collapsed] .tab-group-label-hover-highlight
+      - border-radius: 2px
+      + border-radius: calc(var(--tab-border-radius) - var(--tab-group-label-highlight-radius))
+  tab-group[collapsed]:not([hasmultipletabs]) #tabbrowser-tabs[orient=horizontal] .tab-group-line
+      - inset-inline-end: 0
+      + inset-inline-end: calc(var(--tab-border-radius) / 2)
+  tab-group[collapsed]:not([movingtabgroup]) .tab-group-label-hover-highlight:hover
+      + box-shadow: 0 0 0 var(--tab-group-label-highlight-radius) var(--tab-hover-background-color)
+  tab-group[previewpanelactive] .tab-group-label-hover-highlight
+      + box-shadow: 0 0 0 var(--tab-group-label-highlight-radius) var(--tab-hover-background-color)
+  tab-split-view-wrapper:not([hasactivetab]) #tabbrowser-tabs .tab-split-view-container
+      + outline-offset: var(--tab-outline-offset)
+      + outline: var(--tab-outline)
+  tab-split-view-wrapper:not([hasactivetab]) #tabbrowser-tabs .tab-split-view-container .tabbrowser-tab .tab-background
+      + outline-color: transparent
+=== browser/themes/shared/urlbar-dynamic-results.css  -1 +1
+  .urlbarView-dynamic-weather-currentConditions
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+=== browser/themes/shared/urlbar-searchbar.css  -16 +15
+  #cfr-label-container
+      - border-radius: var(--urlbar-icon-border-radius)
+      + border-radius: var(--urlbar-inner-border-radius)
+  #searchbar:focus-within
+      - box-shadow: 0 1px 3px rgba(0, 0, 0, 0.23)
+      - outline-offset: var(--focus-outline-inset)
+  #urlbar-scheme
+      + border-radius: 0
+  #urlbar-search-mode-indicator
+      - border-radius: var(--urlbar-icon-border-radius)
+      + border-radius: var(--urlbar-inner-border-radius)
+  #urlbar-search-mode-indicator-close
+      - border-radius: var(--urlbar-icon-border-radius)
+      + border-radius: var(--urlbar-inner-border-radius)
+  #urlbar-zoom-button
+      - border-radius: var(--urlbar-icon-border-radius)
+      + border-radius: var(--urlbar-inner-border-radius)
+  .search-go-button
+      - border-radius: var(--urlbar-icon-border-radius)
+      + border-radius: var(--urlbar-inner-border-radius)
+  .searchbar-textbox
+      + border-radius: 0
+  .searchmode-switcher
+      - border-radius: var(--urlbar-icon-border-radius)
+      + border-radius: var(--urlbar-inner-border-radius)
+  .searchmode-switcher-chicklet
+      - border-end-end-radius: var(--urlbar-icon-border-radius)
+      + border-end-end-radius: var(--urlbar-inner-border-radius)
+  .searchmode-switcher-close
+      - border-radius: var(--urlbar-icon-border-radius)
+      + border-radius: var(--urlbar-inner-border-radius)
+  .searchmode-switcher-icon
+      - border-radius: var(--urlbar-icon-border-radius)
+  .urlbar-go-button
+      - border-radius: var(--urlbar-icon-border-radius)
+      + border-radius: var(--urlbar-inner-border-radius)
+  .urlbar-input
+      + border-radius: 0
+  .urlbar-page-action
+      - border-radius: var(--urlbar-icon-border-radius)
+      + border-radius: var(--urlbar-inner-border-radius)
+  .urlbar-revert-button
+      - border-radius: var(--urlbar-icon-border-radius)
+      + border-radius: var(--urlbar-inner-border-radius)
+  [focused] > .urlbar-background
+      - box-shadow: 0 1px 3px rgba(0, 0, 0, 0.23)
+  [focused]:not([suppress-focus-border]) > .urlbar-background
+      - outline-offset: var(--focus-outline-inset)
+  [open] > .urlbar-background
+      + border-radius: calc(var(--toolbarbutton-border-radius) + 2px)
+=== browser/themes/shared/urlbarView.css  -63 +85
+  .urlbarView
+      - border-inline: 1px solid transparent
+      - margin-inline: calc(5px + var(--urlbar-container-padding))
+      + margin-inline: var(--urlbarView-results-padding)
+      - width: calc(100% - 2 * (5px + var(--urlbar-container-padding)))
+      + width: calc(100% - 2 * var(--urlbarView-results-padding))
+  .urlbarView-button:where(:not(:empty):not(.urlbarView-button-result-menu))
+      - border-radius: var(--toolbarbutton-border-radius)
+      + border-radius: var(--urlbar-inner-border-radius)
+  .urlbarView-market-item
+      - --market-down-color: light-dark(var(--color-red-70), var(--color-red-40))
+      - --market-image-bg-color: var(--urlbar-box-focus-bgcolor)
+      - --market-image-down-bg-color: light-dark(var(--color-red-0), var(--color-red-90))
+      - --market-image-up-bg-color: light-dark(var(--color-green-0), var(--color-green-90))
+      - --market-up-color: light-dark(var(--color-green-60), var(--color-green-20))
+      - align-items: center
+      - border-radius: calc(var(--urlbarView-row-gutter) + var(--toolbarbutton-border-radius))
+      - display: flex
+      - margin-inline-end: var(--space-small)
+      - padding-inline-end: var(--space-large)
+      - padding: var(--urlbarView-item-inline-padding)
+  .urlbarView-market-item > .urlbarView-market-description
+      - display: flex
+      - flex-direction: column
+      - grid-row-gap: var(--space-xsmall)
+      - text-align: start
+  .urlbarView-market-item > .urlbarView-market-description > .urlbarView-market-description-bottom
+      - font-size: var(--urlbarView-small-font-size)
+  .urlbarView-market-item > .urlbarView-market-description > .urlbarView-market-description-bottom > .urlbarView-market-description-separator
+      - margin-inline: var(--space-xsmall)
+  .urlbarView-market-item > .urlbarView-market-description > .urlbarView-market-description-bottom > .urlbarView-market-last-price
+      - font-variant-caps: small-caps
+      - text-transform: lowercase
+  .urlbarView-market-item > .urlbarView-market-description > .urlbarView-market-description-bottom > .urlbarView-market-todays-change-perc
+      - font-weight: var(--font-weight-bold)
+  .urlbarView-market-item > .urlbarView-market-description > .urlbarView-market-description-top > .urlbarView-market-description-separator
+      - margin-inline: var(--space-xsmall)
+  .urlbarView-market-item > .urlbarView-market-description > .urlbarView-market-description-top > .urlbarView-market-name
+      - font-weight: var(--font-weight-bold)
+  .urlbarView-market-item > .urlbarView-market-image-container
+      - -moz-context-properties: fill, fill-opacity
+      - align-items: center
+      - background-color: var(--market-image-bg-color)
+      - border-radius: var(--border-radius-small)
+      - border: 1px solid transparent
+      - display: flex
+      - fill-opacity: var(--urlbar-icon-fill-opacity)
+      - fill: currentColor
+      - height: var(--urlbarView-top-pick-large-icon-box-size)
+      - justify-content: center
+      - margin-inline-end: var(--space-medium)
+      - width: var(--urlbarView-top-pick-large-icon-box-size)
+  .urlbarView-market-item > .urlbarView-market-image-container > .urlbarView-market-image
+      - height: auto
+      - max-height: 36px
+      - width: 36px
+  .urlbarView-market-item > .urlbarView-market-image-container[is-arrow]
+      - border-color: color-mix(in srgb, currentColor 10%, transparent)
+  .urlbarView-market-item > .urlbarView-market-image-container[is-arrow] > .urlbarView-market-image
+      - height: 20px
+      - width: 20px
+  .urlbarView-market-item[change=down] > .urlbarView-market-item > .urlbarView-market-image-container[is-arrow]
+      - background-color: var(--market-image-down-bg-color)
+      - border-color: color-mix(in srgb, var(--market-down-color) 10%, transparent)
+      - fill: var(--market-down-color)
+  .urlbarView-market-item[change=up] > .urlbarView-market-item > .urlbarView-market-image-container[is-arrow]
+      - background-color: var(--market-image-up-bg-color)
+      - border-color: color-mix(in srgb, var(--market-up-color) 10%, transparent)
+      - fill: var(--market-up-color)
+  .urlbarView-market-item[selected]
+      - background-color: var(--urlbarView-highlight-background)
+      - color: var(--urlbarView-highlight-color)
+  .urlbarView-realtime-item[change=down] > .urlbarView-row[dynamicType=market] > .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-image-container[is-arrow]
+      + background-color: var(--market-image-down-bg-color)
+      + border-color: color-mix(in srgb, var(--red-status-color) 10%, transparent)
+      + fill: var(--red-status-color)
+  .urlbarView-realtime-item[change=up] > .urlbarView-row[dynamicType=market] > .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-image-container[is-arrow]
+      + background-color: var(--market-image-up-bg-color)
+      + border-color: color-mix(in srgb, var(--green-status-color) 10%, transparent)
+      + fill: var(--green-status-color)
+  .urlbarView-realtime-root
+      + --green-status-color: light-dark(var(--color-green-60), var(--color-green-20))
+      + --red-status-color: light-dark(var(--color-red-70), var(--color-red-40))
+      + padding: 0
+  .urlbarView-realtime-root > .urlbarView-realtime-item
+      + align-items: center
+      + border-radius: calc(var(--urlbarView-row-gutter) + var(--toolbarbutton-border-radius))
+      + display: flex
+      + margin-inline-end: var(--space-small)
+      + padding-inline-end: var(--space-large)
+      + padding: var(--urlbarView-item-inline-padding)
+  .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-description
+      + display: flex
+      + flex-direction: column
+      + grid-row-gap: var(--space-xsmall)
+      + text-align: start
+  .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-description > .urlbarView-realtime-description-bottom
+      + align-items: center
+      + color: var(--urlbarView-secondary-text-color)
+      + display: flex
+      + font-size: var(--urlbarView-small-font-size)
+  .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-description > .urlbarView-realtime-description-bottom > .urlbarView-realtime-description-separator::before
+      + content: "·"
+      + display: inline
+      + margin-inline: var(--space-xsmall)
+  .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-description > .urlbarView-realtime-description-top > .urlbarView-realtime-description-separator::before
+      + content: "·"
+      + display: inline
+      + margin-inline: var(--space-xsmall)
+  .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-image-container
+      + -moz-context-properties: fill, fill-opacity
+      + align-items: center
+      + background-color: var(--market-image-bg-color)
+      + border-radius: var(--border-radius-small)
+      + border: 1px solid transparent
+      + display: flex
+      + fill-opacity: var(--urlbar-icon-fill-opacity)
+      + fill: currentColor
+      + height: var(--urlbarView-top-pick-large-icon-box-size)
+      + justify-content: center
+      + margin-inline-end: var(--space-medium)
+      + width: var(--urlbarView-top-pick-large-icon-box-size)
+  .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-image-container > .urlbarView-realtime-image
+      + height: auto
+      + max-height: 36px
+      + width: 36px
+  .urlbarView-realtime-root > .urlbarView-realtime-item[selected]
+      + background-color: var(--urlbarView-highlight-background)
+      + color: var(--urlbarView-highlight-color)
+  .urlbarView-realtime-root:not([selectable]) > .urlbarView-realtime-root > .urlbarView-realtime-item:not([selected]):hover
+      + background-color: var(--urlbarView-hover-background)
+  .urlbarView-results
+      + padding-block: calc(var(--urlbarView-results-padding) - var(--urlbarView-row-gutter))
+      - padding-block: var(--urlbarView-results-padding)
+  .urlbarView-row
+      - border-radius: calc(var(--urlbarView-row-gutter) + var(--toolbarbutton-border-radius))
+      + border-radius: calc(var(--urlbarView-row-gutter) + var(--urlbar-inner-border-radius))
+  .urlbarView-row:not([selected]) > .urlbarView-realtime-root > .urlbarView-realtime-item[change=down]:not([selected]) > .urlbarView-row[dynamicType=market] > .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-description > .urlbarView-realtime-description-bottom > .urlbarView-market-todays-change-perc
+      + color: var(--red-status-color)
+  .urlbarView-row:not([selected]) > .urlbarView-realtime-root > .urlbarView-realtime-item[change=up]:not([selected]) > .urlbarView-row[dynamicType=market] > .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-description > .urlbarView-realtime-description-bottom > .urlbarView-market-todays-change-perc
+      + color: var(--green-status-color)
+  .urlbarView-row:not([selected]) > .urlbarView-realtime-root > .urlbarView-realtime-item[state=closed]:not([selected]) > .urlbarView-realtime-description > .urlbarView-row[dynamicType=yelpRealtime] > .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-description > .urlbarView-realtime-description-bottom > .urlbarView-yelpRealtime-description-business-hours > span
+      + color: var(--red-status-color)
+  .urlbarView-row:not([selected]) > .urlbarView-realtime-root > .urlbarView-realtime-item[state=open]:not([selected]) > .urlbarView-realtime-description > .urlbarView-row[dynamicType=yelpRealtime] > .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-description > .urlbarView-realtime-description-bottom > .urlbarView-yelpRealtime-description-business-hours > span
+      + color: var(--green-status-color)
+  .urlbarView-row[dynamicType=market] > .urlbarView-dynamic-market-root:not([selectable]) > .urlbarView-market-item:not([selected]):hover
+      - background-color: var(--urlbarView-hover-background)
+  .urlbarView-row[dynamicType=market] > .urlbarView-realtime-root > .urlbarView-realtime-item
+      + --market-image-bg-color: var(--urlbar-box-focus-bgcolor)
+      + --market-image-down-bg-color: light-dark(var(--color-red-0), var(--color-red-90))
+      + --market-image-up-bg-color: light-dark(var(--color-green-0), var(--color-green-90))
+  .urlbarView-row[dynamicType=market] > .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-description > .urlbarView-realtime-description-bottom > .urlbarView-market-last-price
+      + font-variant-caps: small-caps
+      + text-transform: lowercase
+  .urlbarView-row[dynamicType=market] > .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-description > .urlbarView-realtime-description-bottom > .urlbarView-market-todays-change-perc
+      + font-weight: var(--font-weight-bold)
+  .urlbarView-row[dynamicType=market] > .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-description > .urlbarView-realtime-description-top > .urlbarView-market-name
+      + font-weight: var(--font-weight-bold)
+  .urlbarView-row[dynamicType=market] > .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-image-container[is-arrow]
+      + border-color: color-mix(in srgb, currentColor 10%, transparent)
+  .urlbarView-row[dynamicType=market] > .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-image-container[is-arrow] > .urlbarView-realtime-image
+      + height: 20px
+      + width: 20px
+  .urlbarView-row[dynamicType=market] > .urlbarView-row-inner
+      - padding: 0
+  .urlbarView-row[dynamicType=market]:not([selected]) > .urlbarView-row-inner > .urlbarView-market-item:not([selected]) > .urlbarView-market-description > .urlbarView-market-item > .urlbarView-market-description > .urlbarView-market-description-bottom
+      - color: var(--urlbarView-secondary-text-color)
+  .urlbarView-row[dynamicType=market]:not([selected]) > .urlbarView-row-inner > .urlbarView-market-item[change=down]:not([selected]) > .urlbarView-market-item > .urlbarView-market-description > .urlbarView-market-description-bottom > .urlbarView-market-todays-change-perc
+      - color: var(--market-down-color)
+  .urlbarView-row[dynamicType=market]:not([selected]) > .urlbarView-row-inner > .urlbarView-market-item[change=up]:not([selected]) > .urlbarView-market-item > .urlbarView-market-description > .urlbarView-market-description-bottom > .urlbarView-market-todays-change-perc
+      - color: var(--market-up-color)
+  .urlbarView-row[dynamicType=yelpRealtime] > .urlbarView-realtime-root > .urlbarView-realtime-item
+      + --star-size: 12px
+  .urlbarView-row[dynamicType=yelpRealtime] > .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-description > .urlbarView-realtime-description-bottom > .urlbarView-yelpRealtime-description-popularity-star
+      + -moz-context-properties: fill
+      + background-image: url("chrome://global/skin/icons/rating-star.svg")
+      + background-position: center
+      + background-repeat: no-repeat
+      + background-size: var(--star-size) var(--star-size)
+      + display: inline-block
+      + fill: var(--icon-color)
+      + height: var(--star-size)
+      + margin-inline-end: 0.3ch
+      + width: var(--star-size)
+  .urlbarView-row[dynamicType=yelpRealtime] > .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-description > .urlbarView-realtime-description-top > .urlbarView-yelpRealtime-title
+      + font-weight: var(--font-weight-bold)
+  .urlbarView-row[dynamicType=yelpRealtime] > .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-image-container > .urlbarView-realtime-image
+      + flex-basis: 52px
+      + height: 52px
+      + width: 52px
+  .urlbarView-row[rich-suggestion] > .urlbarView-row-inner > .urlbarView-favicon[icon-size=52]
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+  .urlbarView-row[type$=_amo][icon-size=24] > .urlbarView-row-inner > .urlbarView-favicon
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+  .urlbarView-splitbutton-dropmarker
+      - border-radius: var(--toolbarbutton-border-radius)
+      + border-radius: var(--urlbar-inner-border-radius)
+  :root
+      - --urlbarview-results-padding: 4px
+      + --urlbarview-results-padding: 7px
+=== browser/themes/shared/webRTC-indicator.css  -3 +3
+  .control-icon
+      - border-radius: 5px
+      + border-radius: var(--border-radius-small)
+  .stop-button
+      - border-radius: 5px
+      + border-radius: var(--border-radius-small)
+  :root
+      - border-radius: 5px
+      + border-radius: var(--border-radius-small)
+=== toolkit/content/widgets/menupopup.css  -0 +1
+  :host(.in-menulist) arrowscrollbox::part(scrollbox)
+      + border: 0
+=== toolkit/content/widgets/moz-box-common.css  -0 +1
+  [@layer box-common] .label
+      + font-weight: var(--box-label-font-weight)
+=== toolkit/content/widgets/moz-box-item/moz-box-item.css  -0 +10
+  .description + .support-page
+      + font-size: var(--font-size-small)
+  .text-content.has-support-page
+      + display: flex
+  .text-content.has-support-page .description
+      + display: inline
+  .text-content.has-support-page .label-wrapper
+      + align-items: center
+      + display: flex
+      + gap: var(--space-small)
+      + width: 100%
+  .text-content.has-support-page .label-wrapper .support-page
+      + margin-inline-start: var(--space-xsmall)
+  .text-content.has-support-page .support-page
+      + display: inline
+  .text-content.has-support-page.has-description
+      + flex-wrap: wrap
+=== toolkit/content/widgets/moz-button/moz-button.css  -0 +23
+  :host([type=split])
+      + display: flex
+      + gap: var(--space-xxsmall)
+      + justify-content: flex-start
+  :host([type=split]) #chevron-button
+      + padding-inline-start: 0
+  :host([type=split]) #chevron-button .button-background
+      + border-end-start-radius: 0
+      + border-start-start-radius: 0
+  :host([type=split]) #main-button
+      + padding-inline-end: 0
+  :host([type=split]) #main-button .button-background
+      + border-end-end-radius: 0
+      + border-start-end-radius: 0
+  :host([type=split]) .button-background
+      + height: 100%
+  :host([type=split]) button
+      + min-width: fit-content
+  button:is([aria-expanded=true], [aria-pressed=true]):not(:hover, :disabled) > .button-background
+      + background-color: var(--button-background-color-selected)
+      + border-color: var(--button-border-color-selected)
+      + color: var(--button-text-color-selected)
+  button:is([aria-expanded=true], [aria-pressed=true]):not(:hover, :disabled) > .button-background[type ~ =ghost]
+      + background-color: var(--button-background-color-ghost-selected)
+      + border-color: var(--button-border-color-ghost-selected)
+      + color: var(--button-text-color-ghost-selected)
+  button:is([aria-expanded=true], [aria-pressed=true]):not(:hover, :disabled) > .button-background[type=destructive]
+      + background-color: var(--button-background-color-destructive-selected)
+      + border-color: var(--button-border-color-destructive-selected)
+      + color: var(--button-text-color-destructive-selected)
+  button:is([aria-expanded=true], [aria-pressed=true]):not(:hover, :disabled) > .button-background[type=primary]
+      + background-color: var(--button-background-color-primary-selected)
+      + border-color: var(--button-border-color-primary-selected)
+      + color: var(--button-text-color-primary-selected)
+=== toolkit/content/widgets/moz-fieldset/moz-fieldset.css  -1 +3
+  #description
+      + color: var(--text-color-deemphasized)
+  #inputs
+      - margin-top: var(--space-small)
+  :host([headinglevel]) :is(legend, #description) ~ #inputs
+      + margin-top: var(--space-large)
+  :is(legend, #description) ~ #inputs
+      + margin-top: var(--space-small)
+=== toolkit/content/widgets/moz-input-common.css  -1 +1
+  [@layer input-common] :host(:not(:state(has-label)))
+      - display: inline-block
+  [@layer input-common] :host(:not([hidden], :state(has-label), [inputlayout=block]))
+      + display: inline-block
+=== toolkit/content/widgets/moz-input-folder/moz-input-folder.css  -0 +1
+  :host
+      + --input-text-icon-size: var(--icon-size)
+=== toolkit/content/widgets/moz-input-text/moz-input-text.css  -1 +1
+  :host
+      + --input-text-border-radius: var(--border-radius-medium)
+      - --input-text-border-radius: var(--border-radius-small)
+=== toolkit/content/widgets/moz-promo/moz-promo.css  -1 +7
+  .container
+      + align-items: center
+      + min-height: 56px
+  .image-container
+      + align-self: stretch
+  .message
+      + align-items: center
+      + display: flex
+  .message:has(slot:has-slotted)
+      + gap: var(--space-small)
+  .text-container
+      - padding: var(--space-large)
+      + padding: var(--space-medium)
+=== toolkit/content/widgets/moz-visual-picker/moz-visual-picker-item.css  -1 +12
+  .image-item
+      + align-items: center
+      + background-color: var(--background-color-box)
+      + display: flex
+      + flex-direction: column
+      + justify-content: center
+  .image-item:hover
+      + background-color: var(--button-background-color-hover)
+  .image-item:hover:active
+      + background-color: var(--button-background-color-active)
+  .picker-item
+      + --visual-picker-item-border-radius-inner: calc(var(--visual-picker-item-border-radius) - var(--visual-picker-item-border-width))
+      + overflow: hidden
+  .picker-item ::slotted(:first-child)
+      - --visual-picker-item-child-border-radius: calc(var(--visual-picker-item-border-radius) - var(--visual-picker-item-border-width))
+      + --visual-picker-item-child-border-radius: var(--visual-picker-item-border-radius-inner)
+  .picker-item img
+      + display: block
+      + width: 100%
+=== toolkit/themes/mobile/global/aboutSupport.css  -2 +0
+  #profile-row
+      - display: none
+  #reset-box
+      - display: none
+=== toolkit/themes/shared/aboutReader.css  -13 +13
+  .color-scheme-buttons > label
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+  .hover-label
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+  .moz-reader-content .wp-caption
+      - border-radius: 5px
+      + border-radius: var(--border-radius-small)
+  .moz-reader-content blockquote
+      - border-radius: 5px
+      + border-radius: var(--border-radius-small)
+  .moz-reader-content code
+      - border-radius: 5px
+      + border-radius: var(--border-radius-small)
+  .moz-reader-content figure
+      - border-radius: 5px
+      + border-radius: var(--border-radius-small)
+  .moz-reader-content li
+      - border-radius: 5px
+      + border-radius: var(--border-radius-small)
+  .moz-reader-content ol
+      - border-radius: 5px
+      + border-radius: var(--border-radius-small)
+  .moz-reader-content p
+      - border-radius: 5px
+      + border-radius: var(--border-radius-small)
+  .moz-reader-content pre
+      - border-radius: 5px
+      + border-radius: var(--border-radius-small)
+  .moz-reader-content ul
+      - border-radius: 5px
+      + border-radius: var(--border-radius-small)
+  .toolbar
+      - border-radius: 6px
+      + border-radius: var(--border-radius-small)
+  a
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+=== toolkit/themes/shared/aboutServiceWorkers.css  -1 +1
+  .warningMessage
+      - border-radius: 10px
+      + border-radius: var(--border-radius-medium)
+=== toolkit/themes/shared/aboutSupport.css  -3 +0
+  #reset-box
+      - display: none
+  #safe-mode-box
+      - display: none
+  .hidden
+      - display: none
+=== toolkit/themes/shared/alert.css  -2 +2
+  [@media (-moz-platform: macos)] #alertBox
+      - border-radius: 1px
+      + border-radius: var(--border-radius-xsmall)
+  [@media (-moz-platform: windows)] #alertBox
+      - border-radius: 1px
+      + border-radius: var(--border-radius-xsmall)
+=== toolkit/themes/shared/arrowscrollbox.css  -0 +6
+  :active > toolbarbutton:not([disabled]):hover > .toolbarbutton-icon
+      + background-color: var(--arrowscrollbox-scrollicon-active-background-color, transparent)
+  toolbarbutton > .toolbarbutton-icon
+      + background-color: var(--arrowscrollbox-scrollicon-background-color, transparent)
+      + border-radius: var(--arrowscrollbox-scrollicon-border-radius, 0)
+      + padding: var(--arrowscrollbox-scrollicon-padding, 0)
+      + transition: var(--arrowscrollbox-scrollicon-transition, none)
+  toolbarbutton:not([disabled]):hover > .toolbarbutton-icon
+      + background-color: var(--arrowscrollbox-scrollicon-hover-background-color, transparent)
+=== toolkit/themes/shared/design-system/tokens-brand.css  -0 +2
+  [@layer tokens-foundation] :host(.anonymous-content-host)
+      + --font-size-xxxlarge: 2.2rem
+  [@layer tokens-foundation] :root
+      + --font-size-xxxlarge: 2.2rem
+=== toolkit/themes/shared/design-system/tokens-platform.css  -0 +2
+  [@layer tokens-foundation] :host(.anonymous-content-host)
+      + --font-size-xxxlarge: unset
+  [@layer tokens-foundation] :root
+      + --font-size-xxxlarge: unset
+=== toolkit/themes/shared/design-system/tokens-shared.css  -2 +26
+  [@layer tokens-foundation] :host(.anonymous-content-host)
+      + --button-background-color-destructive-selected: var(--button-background-color-destructive-active)
+      + --button-background-color-ghost-selected: var(--button-background-color-ghost-active)
+      + --button-background-color-primary-selected: var(--button-background-color-primary-active)
+      + --button-background-color-selected: var(--button-background-color-active)
+      + --button-border-color-destructive-selected: var(--button-border-color-destructive-active)
+      + --button-border-color-ghost-selected: var(--button-border-color-ghost-active)
+      + --button-border-color-primary-selected: var(--button-border-color-primary-active)
+      + --button-border-color-selected: var(--button-border-color-active)
+      + --button-border-radius: var(--border-radius-medium)
+      - --button-border-radius: var(--border-radius-small)
+      + --button-text-color-destructive-selected: var(--button-text-color-destructive-active)
+      + --button-text-color-ghost-selected: var(--button-text-color-ghost-active)
+      + --button-text-color-primary-selected: var(--button-text-color-primary-active)
+      + --button-text-color-selected: var(--button-text-color-active)
+  [@layer tokens-foundation] :root
+      + --button-background-color-destructive-selected: var(--button-background-color-destructive-active)
+      + --button-background-color-ghost-selected: var(--button-background-color-ghost-active)
+      + --button-background-color-primary-selected: var(--button-background-color-primary-active)
+      + --button-background-color-selected: var(--button-background-color-active)
+      + --button-border-color-destructive-selected: var(--button-border-color-destructive-active)
+      + --button-border-color-ghost-selected: var(--button-border-color-ghost-active)
+      + --button-border-color-primary-selected: var(--button-border-color-primary-active)
+      + --button-border-color-selected: var(--button-border-color-active)
+      + --button-border-radius: var(--border-radius-medium)
+      - --button-border-radius: var(--border-radius-small)
+      + --button-text-color-destructive-selected: var(--button-text-color-destructive-active)
+      + --button-text-color-ghost-selected: var(--button-text-color-ghost-active)
+      + --button-text-color-primary-selected: var(--button-text-color-primary-active)
+      + --button-text-color-selected: var(--button-text-color-active)
+=== toolkit/themes/shared/dirListing/dirListing.css  -1 +1
+  body
+      - border-radius: 10px
+      + border-radius: var(--border-radius-medium)
+=== toolkit/themes/shared/global-shared.css  -7 +7
+  .footer-button
+      - border-radius: var(--border-radius-small)
+      + border-radius: var(--button-border-radius)
+  .text-link:focus-visible
+      - border-radius: 1px
+      + border-radius: var(--border-radius-xsmall)
+  ::part(support-link):focus-visible
+      - border-radius: 1px
+      + border-radius: var(--border-radius-xsmall)
+  a:focus-visible
+      - border-radius: 1px
+      + border-radius: var(--border-radius-xsmall)
+  html|input:where(:not([type="radio" i], [type="checkbox" i], [type="range" i]))
+      + border-radius: var(--border-radius-medium)
+      - border-radius: var(--border-radius-small)
+  html|select:where(:not([size], [multiple]))
+      - border-radius: var(--border-radius-small)
+      + border-radius: var(--button-border-radius)
+  html|textarea
+      + border-radius: var(--border-radius-medium)
+      - border-radius: var(--border-radius-small)
+=== toolkit/themes/shared/in-content/common-shared.css  -7 +7
+  .message-bar-content > .message-bar-button
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+  button
+      - border-radius: var(--border-radius-small)
+      + border-radius: var(--button-border-radius)
+  html|input:where([type=email], [type=tel], [type=text], [type=password], [type=url], [type=number])
+      + border-radius: var(--border-radius-medium)
+      - border-radius: var(--border-radius-small)
+  html|input[type=color]
+      - border-radius: var(--border-radius-small)
+      + border-radius: var(--button-border-radius)
+  html|select
+      - border-radius: var(--border-radius-small)
+      + border-radius: var(--button-border-radius)
+  html|textarea
+      + border-radius: var(--border-radius-medium)
+      - border-radius: var(--border-radius-small)
+  xul|menulist
+      - border-radius: var(--border-radius-small)
+      + border-radius: var(--button-border-radius)
+=== toolkit/themes/shared/in-content/info-pages.css  -2 +2
+  .title
+      - font-size: 2.2rem
+      + font-size: var(--font-size-xxxlarge)
+  .title-text
+      - font-size: 2.2rem
+      + font-size: var(--font-size-xxxlarge)
+=== toolkit/themes/shared/menu.css  -3 +2
+  .menupopup-arrowscrollbox::part(scrollbox)
+      - overflow-clip-box-block: content-box
+  .menupopup-arrowscrollbox:not([scrolledtoend])::part(scrollbox)
+      + border-bottom: 16px solid transparent
+      - padding-bottom: 16px
+  .menupopup-arrowscrollbox:not([scrolledtostart])::part(scrollbox)
+      + border-top: 16px solid transparent
+      - padding-top: 16px
+=== toolkit/themes/shared/menulist.css  -1 +1
+  :host(:not([native]))
+      - border-radius: var(--border-radius-small)
+      + border-radius: var(--button-border-radius)
+=== toolkit/themes/shared/pictureinpicture/player.css  -8 +8
+  #audio-scrubber
+      - border-radius: 10px
+      + border-radius: var(--border-radius-medium)
+  #audio-scrubber::-moz-range-progress
+      - border-radius: 10px
+      + border-radius: var(--border-radius-medium)
+  #audio-scrubber::-moz-range-track
+      - border-radius: 10px
+      + border-radius: var(--border-radius-medium)
+  #scrubber
+      - border-radius: 10px
+      + border-radius: var(--border-radius-medium)
+  #scrubber::-moz-range-progress
+      - border-radius: 10px
+      + border-radius: var(--border-radius-medium)
+  #scrubber::-moz-range-thumb
+      - border-radius: 14px
+      + border-radius: var(--border-radius-large)
+  #scrubber::-moz-range-track
+      - border-radius: 10px
+      + border-radius: var(--border-radius-medium)
+  .slider
+      - border-radius: 13px
+      + border-radius: var(--border-radius-large)
+=== toolkit/themes/shared/toolbarbutton.css  -1 +1
+  .toolbarbutton-badge
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
+=== toolkit/themes/shared/tree/tree.css  -1 +1
+  html|input.tree-input
+      - border-radius: 2px
+      + border-radius: var(--border-radius-xsmall)
