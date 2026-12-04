@@ -58,7 +58,7 @@ tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 
 | 2 | `jshiddencheck.py --prefs` | 既定が変わった pref を読む JS が隠す要素(例:157 の `#sidebar-header`) |
 | 3 | `pref_resolve.py --release` + `check.sh` | 正式版の既定に解決した 2 版の比較(下表の全チェック) |
 | 4 | `vardiff.py` | CCSS が使う・上書きする CSS 変数の値の変化。Firefox の中の `var()` をたどって解決した値でも比べる。CCSS が読むだけの変数(borrowed、CCSS の見た目がそのまま変わる)を先に、CCSS も値を入れる変数(overridden)を後に出す |
-| 4b | `cssdiff.py` | Firefox の CSS の変化(入れ子を展開し、書式の違いを除いたもの)。ルールの順序だけが変わって、同じファイル・セレクター・プロパティで勝つ値が変わったものは `~` で出す。3.3 で読む |
+| 4b | `cssdiff.py` | Firefox の CSS の変化(入れ子を展開し、書式の違いを除いたもの)。ルールの順序だけが変わって、同じファイル・条件・セレクター・プロパティで勝つ値が変わったものは `~` で出す。`@media all`(`pref_resolve.py` が真と決まった条件に書く)は条件なしとして扱う。`@import` と `@layer` の並びが変わったファイルは、前後の並びを出す(カスケード全体は計算しない)。3.3 で読む |
 | 5 | `prefledger.py` | 台帳の pref の段階(下記)と、台帳に載せる候補 |
 | 6 | `check-pref.sh`(段階が nightly-on / release-flip の pref ごと) | その pref を有効にした同士、無効にした同士、無効 → 有効の比較 |
 | 7 | `prefscope.py` | 台帳の pref が切り替える部分と、そこに当たっている CCSS のファイル |
@@ -150,7 +150,7 @@ python3 -I tools/visual/shoot.py --fx 142 --rev 14e12f0 --label upstream
 
 結果は `C:\ClaudeCodeWork\visual\fx<版>-<ラベル>\<ケース>\<画面>.png` と、使った設定・版・その回に書いた画像の一覧を書いた `case.json`。`--cases default,menus` で一部だけ撮れる。
 
-出力先は 1 回ごとに分ける。中身のある出力先は使わずに止まる(`--label` を変えるか、消してよければ `--replace`)。前の回の画像が残っていると、今回撮れなかった画面を前の画像で「同じ」と比べてしまうため(2026-12-04 のレビューの指摘)。撮れなかったケース(`case.json` が無い、失敗した画面がある)は 1 回撮り直し、それでも撮れなければ最後に一覧を出して終了コード 1 で終わる。`compare.py` はそのケースを比べず「撮影失敗」と表に出し、終了コード 1 で終わる。撮り直してから比べる。比べる撮影先が無いときと、両方にある画面が一つも無い(比べた画像が 0 組の)ときも、0 以外で終わる。`--replace` で消すのは、`shoot.py` 自身が作った出力先(`.shoot-run` がある)だけ。`shoot_case.py` は何も消さず、中身のある `--out-dir` は断る。メニューを開く画面(アプリメニューとその中の画面、ページ・タブのコンテキストメニュー、メニューバー、ブックマークのメニュー・フォルダー)は、メニューが開いた(`state` が `open`)のを確かめてから撮り(アプリメニューの中の画面は、そのサブビューに切り替わって表示されたことまで確かめる)、開かなければその画面を失敗にする。閉じる処理とブックマークの片付けは、失敗したときも行う(2026-12-05 のレビューで、メニューが開かないまま撮った画像が成功として通ることが分かって直した)。撮り直しのときは、`shoot.py` が今回の回のケースのフォルダーを空にしてから呼ぶ。
+出力先は 1 回ごとに分ける。中身のある出力先は使わずに止まる(`--label` を変えるか、消してよければ `--replace`)。前の回の画像が残っていると、今回撮れなかった画面を前の画像で「同じ」と比べてしまうため(2026-12-04 のレビューの指摘)。`shoot.py` は、最後の試行の終了コード・タイムアウト・`case.json` を合わせて成否を決める。`case.json` を書いたあとに 0 以外で終わった回は失敗とし、その `case.json` を `case.json.rejected` に変えて `compare.py` が比べないようにする(2026-12-05 のレビューの指摘)。撮れなかったケース(`case.json` が無い、失敗した画面がある)は 1 回撮り直し、それでも撮れなければ最後に一覧を出して終了コード 1 で終わる。`compare.py` はそのケースを比べず「撮影失敗」と表に出し、終了コード 1 で終わる。撮り直してから比べる。比べる撮影先が無いときと、両方にある画面が一つも無い(比べた画像が 0 組の)ときも、0 以外で終わる。`--replace` で消すのは、`shoot.py` 自身が作った出力先(`.shoot-run` がある)だけ。`shoot_case.py` は何も消さず、中身のある `--out-dir` は断る。メニューを開く画面(アプリメニューとその中の画面、ページ・タブのコンテキストメニュー、メニューバー、ブックマークのメニュー・フォルダー)は、メニューが開いた(`state` が `open`)のを確かめてから撮り(アプリメニューの中の画面は、そのサブビューに切り替わって表示されたことまで確かめる)、開かなければその画面を失敗にする。閉じる処理とブックマークの片付けは、失敗したときも行う(2026-12-05 のレビューで、メニューが開かないまま撮った画像が成功として通ることが分かって直した)。撮り直しのときは、`shoot.py` が今回の回のケースのフォルダーを空にしてから呼ぶ。
 
 比べる:
 
@@ -327,15 +327,15 @@ git diff master work -- current    # 空であること
 | `check.sh` | 2 つのツリーの比較(識別子・変数・属性・非表示・レイアウト) |
 | `prefdiff.py` / `prefdiff_parse.py` | firefox.js の既定値の変化。`#if` の条件は、正式版(`NIGHTLY_BUILD`・`EARLY_BETA_OR_EARLIER` が無い)と Nightly で評価する(否定・`&&`・`||` も)。プラットフォームの記号だけで決まる分岐は両方に入れ、解釈できない条件の下の pref は、その条件を読む必要があった版にだけ入れない(もう片方で決まった値は残す)(2026-12-04 のレビューまでは、`NIGHTLY_BUILD` が条件に出てくるだけで Nightly 向けと見なし、`#if !defined(NIGHTLY_BUILD)` を逆に読んでいた) |
 | `prefledger.py` | 台帳の pref の段階と候補 |
-| `prefscope.py` | pref が切り替える部分と、当たっている CCSS |
-| `pref_resolve.py` / `mediaq.py` | CSS の `-moz-pref()` 分岐を解決したツリーを作る。条件のうち pref の部分だけを値に置き換えて簡単にし、ほかの条件(`-moz-platform` など)は残す(`mediaq.py`。2026-12-04 までは pref だけで `@media` のブロック全体を残すか消すかを決めていて、`-moz-pref("sidebar.revamp") or (not (-moz-platform: linux))` のように別の条件で効くブロックまで消していた) |
+| `prefscope.py` | pref が切り替える部分と、当たっている CCSS。`@media` の条件は `mediaq.py` で pref を真・偽にして評価し、on だけ・off だけ・どちらでも(ほかの条件しだい)に分ける。ほかの条件にも左右されるブロックは、その条件を一覧に出す(旧 UI のルールを片付ける前に読む)。2026-12-05 のレビューで、`not ((prefers-contrast) or -moz-pref(...))` を on 側に入れていたことが分かって直した |
+| `pref_resolve.py` / `mediaq.py` | CSS の `-moz-pref()` 分岐を解決したツリーを作る。出力先を先に消すので、入力と同じ・入力を含む・入力の中にある出力先は(実パスで比べて)断る。条件のうち pref の部分だけを値に置き換えて簡単にし、ほかの条件(`-moz-platform` など)は残す(`mediaq.py`。2026-12-04 までは pref だけで `@media` のブロック全体を残すか消すかを決めていて、`-moz-pref("sidebar.revamp") or (not (-moz-platform: linux))` のように別の条件で効くブロックまで消していた) |
 | `jshiddencheck.py` | JS が隠す要素 |
 | `hiddencheck.py` / `propdiff.py` | Firefox 自身の CSS による非表示、レイアウトの変化 |
 | `uidiff.py` / `kindcheck.py` / `vardefcheck.py` / `varusecheck.py` / `attrcheck.py` / `vardiff.py` | 識別子・変数・属性のチェック |
 | `cssdiff.py` | 書式の違いを除いた CSS の差分 |
 | `refcheck.py` | CCSS の `@import`・`url()` のうち、指すファイルが無いもの(コメントで無効にした選択肢も見る。`check-step.sh` が `refcheck.txt` に書き、`triage.py` が `refs` として仕分けに入れる) |
 | `triage.py` | 機械チェックの全項目に、メモで扱いを決めたかを確かめる(`--template` で表のひな形) |
-| `onlyin.py` | 台帳の pref を有効にしたときだけ出る項目を抜き出す(変数の差分 `pref/<名前>/{on,off-to-on}-vardiff.txt` は、`triage.py` が `release-vardiff.txt` と違う項目を `pref:<名前>:<on|off-to-on>-vardiff` として拾う。JS が隠す要素 `pref/<名前>/jshidden.txt` も、正式版の `jshidden.txt` に無い行を `pref:<名前>:jshidden` として拾う。2026-12-05 のレビューで、Nightly で有効な pref が隠すボタンが仕分け表に入らないことが分かって足した) |
+| `onlyin.py` | 台帳の pref ごとの比較(on→on・off→off・off→on)にだけ出る項目を `pref/<名前>/only-{on,off,off-to-on}.txt` に抜き出す。項目は、行頭の行(セレクター・変数)とその下の字下げした行のまとまりで比べ、正式版の比較に同じまとまりが無ければまとまりごと出す(2026-12-05 のレビューで、正式版にも同じセレクターがあると増えた詳細行だけが残り、`triage.py` が拾えないことが分かって直した。off→off もこのとき足した)。変数の差分 `pref/<名前>/{on,off,off-to-on}-vardiff.txt` は、`triage.py` が `release-vardiff.txt` と違う項目を `pref:<名前>:<on|off|off-to-on>-vardiff` として拾う。JS が隠す要素 `pref/<名前>/jshidden.txt` も、正式版の `jshidden.txt` に無い行を `pref:<名前>:jshidden` として拾う。2026-12-05 のレビューで、Nightly で有効な pref が隠すボタンが仕分け表に入らないことが分かって足した) |
 | `syntaxcheck.js` | 変えたファイルのルール数を Chromium で比べる |
 | `visual/shoot.py` / `visual/compare.py` | 設定の組み合わせごとに Firefox の画面を撮り、2 組を比べる(3.5.1。Windows の VM で使う。Pillow が要る) |
 | `visual/scene.py` | 操作中・pref を切り替えたときの画面を個別に撮る(3.5.2。Windows の VM で使う。Pillow が要る) |
