@@ -4,8 +4,9 @@
 
 
 /* tab close - always visible*/
+/* inherit, not visible: Fx147+ hides the tabs stacked under a dragged multi-selection with visibility: hidden */
 :is(#TabsToolbar,#vertical-tabs) #tabbrowser-tabs .tabbrowser-tab:not([pinned]) .tab-close-button {
-  visibility: visible !important;
+  visibility: inherit !important;
   display: block !important;
 }
 :is(#TabsToolbar,#vertical-tabs) #tabbrowser-tabs .tabbrowser-tab:not([pinned])[faviconized="true"] .tab-close-button {
