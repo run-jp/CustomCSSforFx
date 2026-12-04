@@ -20,7 +20,7 @@ H=$(cd "$(dirname "$0")" && pwd); a=$1; b=$2; c=$3; o=$4; l=$5
 # cherry-picks do not count. Set CCSS_ALLOW_DRIFT=1 only to run on purpose against old CSS.
 R=$(cd "$H/.." && pwd)
 if [ -z "$CCSS_ALLOW_DRIFT" ] && git -C "$R" rev-parse -q --verify master >/dev/null && git -C "$R" rev-parse -q --verify work >/dev/null; then
-  drift=$(git -C "$R" log --oneline --cherry-pick --right-only --no-merges work...master -- current legacy)
+  drift=$(git -C "$R" log --oneline --cherry-pick --right-only --no-merges work...master -- current)
   if [ -n "$drift" ]; then
     echo "error: master has CSS commits that work does not (procedure 2.1). Merge or cherry-pick them into work first:" >&2
     echo "$drift" >&2; exit 3

@@ -10,7 +10,7 @@
 
 | 場所 | 中身 |
 | --- | --- |
-| `current/`、`legacy/` ほか | CSS 本体(`master` と同じ) |
+| `current/` ほか | CSS 本体(`master` と同じ) |
 | `docs/agent-procedure.ja.md` | この手順書 |
 | `tools/` | チェック用・一括書き換え用のスクリプト |
 | `notes/pref-ledger.tsv` | pref の台帳 |
@@ -27,12 +27,12 @@ CSS の修正は `work` でコミットし、`master` に cherry-pick する(3.7
 4. **パッチは足す形で書く。** 新 UI 向けのルールは新 UI にしかない要素を対象にするので、旧 UI のときは何にも当たらない。旧と新で同じ部品なら `:is(旧, 新)` で両方に当てる。旧 UI 向けのルールは、旧 UI のコードが消えた段で片付ける。
    - CCSS 側で `@media -moz-pref()` を使って新旧を分けることはできる。2026-12-04、Firefox 150.0.3 の userChrome.css で、`-moz-pref("…")` と `not -moz-pref("…")` が起動時の値どおりに効き、起動中に pref を切り替えても追従することを確かめた(独自の pref と `sidebar.revamp` で)。使うのは、新旧で同じ要素の値だけを変えたいとき(Nova の寸法など)に限り、要素で分けられるときは今までどおり足す形で書く。userContent.css ではまだ確かめていない。
 5. **master に入れるのは CSS の修正だけ。** 解析メモ・生データ・ツールは `work` ブランチにだけ置く。CSS の修正コミットには CSS 以外のファイルを混ぜない(そのまま `master` に cherry-pick できるように)。
-6. **対象は `current/` 以下の全モジュール。** `legacy/` は対象外。
+6. **対象は `current/` 以下の全モジュール。** Firefox 60〜127 向けの `legacy/` と、128〜139 向けの版別ファイル(`*_fx128-*.css`)は 2026-12-04 に消した。古い版向けのファイルや案内は足さない。
 
 ## 2. 準備
 
 1. **起点**:次の段 N → N+1 は、`master` の最新のタグ `firefox-N-<日付>` から始める(`git tag -l 'firefox-N-*' | sort | tail -1`)。台帳は `notes/pref-ledger.tsv` をそのまま引き継ぐ。
-   - 始める前に `git diff master work -- current legacy` が空であることを見る。空でなければ、`master` にだけあるコミットを `work` に cherry-pick してから始める(149 の段で、146・147 の修正 2 本が `work` に入っていなかった)。`check-step.sh` も最初にこれを確かめ、`master` にだけある CSS のコミット(同じ中身が `work` にあるものは除く)があればエラーで止まる。
+   - 始める前に `git diff master work -- current` が空であることを見る。空でなければ、`master` にだけあるコミットを `work` に cherry-pick してから始める(149 の段で、146・147 の修正 2 本が `work` に入っていなかった)。`check-step.sh` も最初にこれを確かめ、`master` にだけある CSS のコミット(同じ中身が `work` にあるものは除く)があればエラーで止まる。
    - やり直しのパッチなど、前に書いたパッチを今の master に当てるときは、その後で作ったルールに古い書き方が残っていないかを `grep` で見る(149 の段で、143 の `menuicon_content` が作ったルールに `[checked=true]` が残っていた)。
    - 最初の起点は、本家 master の最新(v4.7.5 の後の README 更新のみ、`14e12f0`)に README の非公式 fork 表記を足したもの。Firefox 141 向けの修正は v4.7.5 に入っているので、最初の段は **140 → 141**(v4.7.5 が 141 の変更を拾い切れているかを確かめる段)だった。
 2. **Firefox のソース**:`tools/fetch-trees.sh .work N N+1`。`browser/`・`toolkit/` の UI 系ファイル(css/js/mjs/xhtml/inc/html/xml、テスト除外)と `sparse-checkout.txt` の範囲を、版ごとに `.work/trees/<版>/` に書き出す。1 版約 3,300〜4,900 ファイル(158 で約 4,900)。2 版で十数秒。Nightly の様子を見たいときも、取得するのは正式版のタグ(`FIREFOX_<版>_0_RELEASE`)だけ。Nightly の既定は firefox.js の `#ifdef NIGHTLY_BUILD` 分岐から読む。
@@ -239,7 +239,7 @@ python3 -I tools/visual/scene.py compose --out 'C:\ClaudeCodeWork\shots\drag.png
 | `compose` | 撮った画像を、ラベルを付けて縦に並べた 1 枚にする(`ラベル\|パス[\|x,y,幅,高さ][\|倍率]`) |
 
 - Firefox の版は `--fx` で渡す(省くと環境変数 `CCSS_FX`)。各コマンドの引数は `scene.py <コマンド> -h` で見られる。
-- **撮った画像・プロファイル・比較の報告は、リポジトリに入れない。** 画像は `C:\ClaudeCodeWork\shots`(`CCSS_SHOTS` で変更可。作業フォルダーは `CCSS_WORK`)に書く。出力先がリポジトリの中を指すと、`scene.py`・`shoot.py`・`shoot_case.py`・`compare.py` がエラーで止まる。`.gitignore` も `current/`・`legacy/` 以外の画像を無視する(例外は `tools/visual/hdrtheme/header.png`。撮影に使う試験用テーマの画像)。
+- **撮った画像・プロファイル・比較の報告は、リポジトリに入れない。** 画像は `C:\ClaudeCodeWork\shots`(`CCSS_SHOTS` で変更可。作業フォルダーは `CCSS_WORK`)に書く。出力先がリポジトリの中を指すと、`scene.py`・`shoot.py`・`shoot_case.py`・`compare.py` がエラーで止まる。`.gitignore` も `current/` 以外の画像を無視する(例外は `tools/visual/hdrtheme/header.png`。撮影に使う試験用テーマの画像)。
 - 撮ったものは、段のメモに、何をどの版・どのリビジョンで撮ったかと結果を文章で書く(画像はメモに入れない)。
 - 崩れを見つけたシーンは、15 ケースに入れられるものなら `cases.py` に足す。操作が要るものは `scene.py` にコマンドとして足す。
 - ツールは Python で書く(PowerShell のスクリプトは足さない)。Windows の操作は `ctypes` で `user32` を呼び、画面の取り込みと画像の処理は Pillow を使う。
@@ -273,7 +273,7 @@ git cherry-pick <1 の CSS コミット>...
 git tag -a firefox-N+1-$(date -u +%F) -m "Firefox N+1"   # 修正が 0 本の段もタグは打つ
 git switch work
 git merge --no-edit master                # 中身は同じなので衝突しない
-git diff master work -- current legacy    # 空であること
+git diff master work -- current    # 空であること
 ```
 
 `work` を `master` に丸ごとマージしない(`docs/`・`tools/`・`notes/` が master に入ってしまう)。push とタグの push は、頼まれたときだけ行う。
