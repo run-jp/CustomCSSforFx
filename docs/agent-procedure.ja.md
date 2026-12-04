@@ -149,7 +149,7 @@ python3 -I tools/visual/shoot.py --fx 142 --rev 14e12f0 --label upstream
 
 結果は `C:\ClaudeCodeWork\visual\fx<版>-<ラベル>\<ケース>\<画面>.png` と、使った設定・版・その回に書いた画像の一覧を書いた `case.json`。`--cases default,menus` で一部だけ撮れる。
 
-出力先は 1 回ごとに分ける。中身のある出力先は使わずに止まる(`--label` を変えるか、消してよければ `--replace`)。前の回の画像が残っていると、今回撮れなかった画面を前の画像で「同じ」と比べてしまうため(2026-12-04 のレビューの指摘)。撮れなかったケース(`case.json` が無い、失敗した画面がある)は 1 回撮り直し、それでも撮れなければ最後に一覧を出して終了コード 1 で終わる。`compare.py` はそのケースを比べず「撮影失敗」と表に出し、終了コード 1 で終わる。撮り直してから比べる。`--replace` で消すのは、`shoot.py` 自身が作った出力先(`.shoot-run` がある)だけ。`shoot_case.py` は何も消さず、中身のある `--out-dir` は断る。撮り直しのときは、`shoot.py` が今回の回のケースのフォルダーを空にしてから呼ぶ。
+出力先は 1 回ごとに分ける。中身のある出力先は使わずに止まる(`--label` を変えるか、消してよければ `--replace`)。前の回の画像が残っていると、今回撮れなかった画面を前の画像で「同じ」と比べてしまうため(2026-12-04 のレビューの指摘)。撮れなかったケース(`case.json` が無い、失敗した画面がある)は 1 回撮り直し、それでも撮れなければ最後に一覧を出して終了コード 1 で終わる。`compare.py` はそのケースを比べず「撮影失敗」と表に出し、終了コード 1 で終わる。撮り直してから比べる。比べる撮影先が無いときと、両方にある画面が一つも無い(比べた画像が 0 組の)ときも、0 以外で終わる。`--replace` で消すのは、`shoot.py` 自身が作った出力先(`.shoot-run` がある)だけ。`shoot_case.py` は何も消さず、中身のある `--out-dir` は断る。撮り直しのときは、`shoot.py` が今回の回のケースのフォルダーを空にしてから呼ぶ。
 
 比べる:
 
@@ -324,7 +324,7 @@ git diff master work -- current    # 空であること
 | `check-release.sh` | 正式版の既定に解決して比較 |
 | `check-pref.sh` | 台帳の pref 一つを有効・無効にして比較 |
 | `check.sh` | 2 つのツリーの比較(識別子・変数・属性・非表示・レイアウト) |
-| `prefdiff.py` / `prefdiff_parse.py` | firefox.js の既定値の変化 |
+| `prefdiff.py` / `prefdiff_parse.py` | firefox.js の既定値の変化。`#if` の条件は、正式版(`NIGHTLY_BUILD`・`EARLY_BETA_OR_EARLIER` が無い)と Nightly で評価する(否定・`&&`・`||` も)。プラットフォームの記号だけで決まる分岐は両方に入れ、解釈できない条件の下の pref はどちらにも入れない(2026-12-04 のレビューまでは、`NIGHTLY_BUILD` が条件に出てくるだけで Nightly 向けと見なし、`#if !defined(NIGHTLY_BUILD)` を逆に読んでいた) |
 | `prefledger.py` | 台帳の pref の段階と候補 |
 | `prefscope.py` | pref が切り替える部分と、当たっている CCSS |
 | `pref_resolve.py` / `mediaq.py` | CSS の `-moz-pref()` 分岐を解決したツリーを作る。条件のうち pref の部分だけを値に置き換えて簡単にし、ほかの条件(`-moz-platform` など)は残す(`mediaq.py`。2026-12-04 までは pref だけで `@media` のブロック全体を残すか消すかを決めていて、`-moz-pref("sidebar.revamp") or (not (-moz-platform: linux))` のように別の条件で効くブロックまで消していた) |
@@ -334,7 +334,7 @@ git diff master work -- current    # 空であること
 | `cssdiff.py` | 書式の違いを除いた CSS の差分 |
 | `refcheck.py` | CCSS の `@import`・`url()` のうち、指すファイルが無いもの(コメントで無効にした選択肢も見る。`check-step.sh` が `refcheck.txt` に書き、`triage.py` が `refs` として仕分けに入れる) |
 | `triage.py` | 機械チェックの全項目に、メモで扱いを決めたかを確かめる(`--template` で表のひな形) |
-| `onlyin.py` | 台帳の pref を有効にしたときだけ出る項目を抜き出す |
+| `onlyin.py` | 台帳の pref を有効にしたときだけ出る項目を抜き出す(変数の差分 `pref/<名前>/{on,off-to-on}-vardiff.txt` は、`triage.py` が `release-vardiff.txt` と違う項目を `pref:<名前>:<on|off-to-on>-vardiff` として拾う) |
 | `syntaxcheck.js` | 変えたファイルのルール数を Chromium で比べる |
 | `visual/shoot.py` / `visual/compare.py` | 設定の組み合わせごとに Firefox の画面を撮り、2 組を比べる(3.5.1。Windows の VM で使う。Pillow が要る) |
 | `visual/scene.py` | 操作中・pref を切り替えたときの画面を個別に撮る(3.5.2。Windows の VM で使う。Pillow が要る) |
