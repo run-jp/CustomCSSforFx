@@ -1,0 +1,35 @@
+## identifiers that vanished entirely (ccss_hits)
+  #connection-icon 7 ['css/locationbar/identitybox_colors.css', 'css/locationbar/identitybox_padlock_icon_arrow.css', 'css/locationbar/identitybox_padlock_icon_classic.css', 'css/locationbar/identitybox_padlock_icon_classic2.css']
+  #panelMenu_bookmarksToolbar 1 ['css/generalui/bookmark_icons_colorized.css']
+  --in-content-page-background 1 ['css/aboutpreferences/preferences_alternative_appearance.css']
+  --in-content-page-color 1 ['css/aboutpreferences/preferences_alternative_appearance.css']
+  --tab-overflow-pinned-tabs-width 1 ['css/tabs/default_tabs_photon.css']
+## #id / .class gone as that kind (word may survive)
+#urlbar-background 7 ['css/buttons/custom_backforward_connected_to_location_bar.css', 'css/locationbar/megabar_expanding_breakout_disabled.css', 'css/locationbar/megabar_expanding_breakout_disabled_fx128-132.css', 'css/locationbar/urlbar_background_color.css', 'css/locationbar/urlbar_background_color_dark.css']
+## var() used by CCSS whose definition is gone
+--in-content-page-background (also defined in CCSS) 1 ['css/aboutpreferences/preferences_alternative_appearance.css']
+--in-content-page-color  1 ['css/aboutpreferences/preferences_alternative_appearance.css']
+--tab-overflow-pinned-tabs-width  1 ['css/tabs/default_tabs_photon.css']
+## variables CCSS overrides that Firefox stopped reading
+--in-content-button-background-hover 1 ['css/aboutaddons/addons_manager_alternative_appearance.css']
+--in-content-button-text-color-hover 1 ['css/aboutaddons/addons_manager_alternative_appearance.css']
+--in-content-page-background 2 ['css/aboutaddons/addons_manager_alternative_appearance.css', 'css/aboutaddons/addons_manager_alternative_appearance_aero.css']
+## [attr="true"] selectors vs toggleAttribute
+autohide value-uses 6->0 toggleAttribute 0->0  CCSS files 11
+checked value-uses 59->59 toggleAttribute 2->3  CCSS files 2
+collapsed value-uses 10->0 toggleAttribute 1->1  CCSS files 1
+hidden value-uses 22->17 toggleAttribute 3->6  CCSS files 7
+## #id/.class newly hidden by Firefox's own CSS (display: none)
+.panel-header 2 ['css/buttons/unified_extensions_button_popup_icons_only.css', 'css/buttons/unified_extensions_button_popup_icons_only_horizontal.css']
+    hidden by browser/themes/shared/customizableui/panelUI-shared.css: #PanelUI-ipprotection .panel-header
+## layout declarations (position/overflow/display/contain/box-sizing) changed for #id/.class CCSS uses
+.dialogBox 3 ['css/aboutpreferences/preferences_alternative_appearance.css', 'css/aboutpreferences/preferences_alternative_appearance_aero.css', 'css/aboutpreferences/preferences_alternative_appearance_v2.css']
+   + overflow: hidden
+.menu-icon 6 ['css/generalui/bookmark_icons_colorized.css', 'css/generalui/context_bfrsb_icons_colorized.css', 'css/generalui/context_bfrsb_labels_with_icons.css']
+   + box-sizing: border-box
+.panel-header 2 ['css/buttons/unified_extensions_button_popup_icons_only.css', 'css/buttons/unified_extensions_button_popup_icons_only_horizontal.css']
+   + display: none
+.search-container 2 ['css/aboutpreferences/preferences_alternative_appearance.css', 'css/aboutpreferences/preferences_alternative_appearance_v2.css']
+   + box-sizing: border-box
+.urlbarView-row-inner 10 ['css/locationbar/ac_popup_item_title_visible_on_hover_only.css', 'css/locationbar/ac_popup_megabar_compact_results.css', 'css/locationbar/ac_popup_megabar_result_separator.css']
+   + display: flex

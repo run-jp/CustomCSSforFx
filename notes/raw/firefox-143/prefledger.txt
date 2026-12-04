@@ -1,0 +1,21 @@
+## ledger prefs (release old->new, Nightly old->new, CSS on/off blocks, UI files)
+  sidebar.revamp                                rel False->False  ngt False->False  css 7/8  files 21->21  => off
+      new sidebar (#sidebar-main launcher, sidebar-panel-header; JS hides #sidebar-header). added fx141
+  sidebar.revamp.round-content-area             rel False->False  ngt True->True  css 1/0  files 1->1  => nightly-on
+      rounded content area next to the revamped sidebar. added fx141
+  browser.profiles.enabled                      rel False->False  ngt True->True  css 0/0  files 1->1  => nightly-on
+      profile manager UI (app menu, about:profiles). added fx141
+  browser.privatebrowsing.felt-privacy-v1       rel False->False  ngt False->False  css 5/0  files 4->4  => off
+      new private browsing UI. added fx141
+  security.certerrors.felt-privacy-v1           rel False->False  ngt False->False  css 1/0  files 2->2  => off
+      new certificate error pages. added fx141
+  browser.theme.native-theme                    rel False->False  ngt False->False  css 3/0  files 3->3  => off
+      native (system) theme styling. added fx141
+  browser.urlbar.trustPanel.featureGate         rel False->False  ngt False->False  css 2/0  files 1->2  => off
+      trust panel: #trust-icon-container replaces #identity-icon-box / #tracking-protection-icon-container. added fx142
+## candidates (not in the ledger)
+  browser.newtabpage.sponsor-protection.enabled rel None->True  ngt None->True  css 0/0  UI files 1
+  browser.search.widget.new                     rel None->None  ngt None->None  css 1/0  UI files 1
+  browser.tabs.groups.hoverPreview.enabled      rel None->False  ngt None->True  css 0/0  UI files 1
+  browser.tabs.groups.smart.enabled             rel False->True  ngt True->True  css 0/0  UI files 2
+  messaging-system.profile.singleProfileMessaging.disable rel None->True  ngt None->True  css 0/0  UI files 2
