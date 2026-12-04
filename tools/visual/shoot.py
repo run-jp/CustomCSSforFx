@@ -65,6 +65,10 @@ def result(c):
 
 bad = {}
 for c in todo:
+    # the last attempt decides, from its exit code, whether it timed out and case.json
+    # together: a child that wrote case.json and then exited non-zero, or timed out, is not a
+    # success (review, 2026-12-05: two exits with code 7 after case.json returned 0)
+    status = 'not run'
     for attempt in (1, 2):
         logp = os.path.join(out, f'{c}.log')
         cd = os.path.join(out, c)
@@ -75,21 +79,29 @@ for c in todo:
                                   '--case', c, '--rev', a.rev, '--fx', a.fx, '--out-dir', cd],
                                  stdout=lo, stderr=le, env=env, creationflags=subprocess.CREATE_NO_WINDOW)
             try:
-                p.wait(a.timeout)
+                rc = p.wait(a.timeout)
             except subprocess.TimeoutExpired:
                 p.kill()
+                p.wait()
                 V.stop_fx()
                 print(f'[{c}] timed out (try {attempt})', flush=True)
+                status = f'timed out after {a.timeout} s'
                 continue
         lines = open(logp, encoding='utf-8', errors='replace').read().splitlines()
         last = lines[-1] if lines else ''
         print(f'[{c}] {last}', flush=True)
-        if re.match(r'case .* done', last) and result(c) is None:
+        status = result(c) or (f'shoot_case.py exit code {rc}' if rc else None)
+        if not rc and re.match(r'case .* done', last) and status is None:
             break
+        if status is None:
+            status = 'no "case ... done" line in the log'
         print('\n'.join(open(logp + '.err', encoding='utf-8', errors='replace').read().splitlines()[-5:]), flush=True)
-    r = result(c)
-    if r:
-        bad[c] = r
+    if status:
+        bad[c] = status
+        # a case.json that looks complete from a run that failed must not pass compare.py
+        cj = os.path.join(out, c, 'case.json')
+        if os.path.exists(cj) and result(c) is None:
+            os.replace(cj, cj + '.rejected')
 V.stop_fx()
 print(f'done in {int(time.time() - start)} s -> {out}')
 if bad:
