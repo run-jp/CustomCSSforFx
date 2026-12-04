@@ -61,7 +61,7 @@ for c in todo:
         logp = os.path.join(out, f'{c}.log')
         with open(logp, 'w', encoding='utf-8') as lo, open(logp + '.err', 'w', encoding='utf-8') as le:
             p = subprocess.Popen([sys.executable, '-I', '-u', os.path.join(V.HERE, 'shoot_case.py'),
-                                  '--case', c, '--rev', a.rev, '--fx', a.fx, '--out-dir', os.path.join(out, c)],
+                                  '--case', c, '--rev', a.rev, '--fx', a.fx, '--out-dir', os.path.join(out, c), '--replace'],
                                  stdout=lo, stderr=le, env=env, creationflags=subprocess.CREATE_NO_WINDOW)
             try:
                 p.wait(a.timeout)

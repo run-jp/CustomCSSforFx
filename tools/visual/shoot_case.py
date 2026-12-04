@@ -16,6 +16,7 @@ ap.add_argument('--case', required=True)
 ap.add_argument('--rev', required=True)
 ap.add_argument('--fx', required=True)
 ap.add_argument('--out-dir', required=True)
+ap.add_argument('--replace', action='store_true', help='delete a non-empty --out-dir that holds an earlier capture of a case')
 a = ap.parse_args()
 
 V.assert_outside_repo(a.out_dir)
@@ -24,9 +25,17 @@ scenes = cases.scenes_of(d)
 # Start from an empty folder: a PNG left from an earlier run must never stand in for a scene
 # that fails now (compare.py would show the old image as "the same"). case.json is written
 # last and lists the files this run wrote; without it the case counts as failed.
-if os.path.exists(a.out_dir):
+# A non-empty folder is refused, not emptied, unless --replace: run on its own with a saved
+# capture folder (or its parent) as --out-dir, emptying it would delete unrelated files
+# (review, 2026-12-04). shoot.py gives --replace only for the case folder of its own run.
+if os.path.isdir(a.out_dir) and os.listdir(a.out_dir):
+    if not a.replace:
+        raise SystemExit(f'{a.out_dir} exists and is not empty: give an empty or new folder, or --replace')
+    if not os.path.isfile(os.path.join(a.out_dir, 'case.json')) and \
+            any(not (f.endswith('.png') or f.endswith('.json')) for f in os.listdir(a.out_dir)):
+        raise SystemExit(f'{a.out_dir} does not look like a case folder (only *.png and case.json); not deleting it')
     shutil.rmtree(a.out_dir)
-os.makedirs(a.out_dir)
+os.makedirs(a.out_dir, exist_ok=True)
 written = []
 prof = os.path.join(V.WORK, 'profiles', f'vis-fx{a.fx}')
 V.stop_fx()
