@@ -3,8 +3,9 @@
 #   python3 -I tools/visual/shoot.py --fx 150 --rev 14e12f0 --label upstream --cases default,dark
 # Output: <work>\visual\fx<fx>-<label>\<case>\<scene>.png + case.json (never inside the repository).
 # Each case runs in its own process (a hung Marionette call cannot stall the whole run).
-# One output folder per run: an existing, non-empty folder is refused unless --replace
-# (which deletes it first), so no image from an earlier run is left to be compared.
+# One output folder per run: an existing, non-empty folder is refused unless --replace,
+# which deletes it only when shoot.py made it (.shoot-run), so no image from an earlier run
+# is left to be compared.
 # A case counts as captured only when its case.json exists and lists no failed scene;
 # otherwise it is retried once, and the run ends with exit code 1 and the list of failures.
 import argparse
@@ -36,11 +37,18 @@ V.assert_outside_repo(out)
 todo = [c for c in a.cases.split(',') if c] or cases.NAMES
 for c in todo:
     cases.get(c)
+# .shoot-run marks a folder shoot.py made for a run; --replace deletes only such a folder,
+# never one given by mistake (a saved set's parent, a folder of other files).
+MARK = '.shoot-run'
 if os.path.isdir(out) and os.listdir(out):
     if not a.replace:
         raise SystemExit(f'{out} exists and is not empty: give another --label / --out, or --replace to delete it')
+    if not os.path.isfile(os.path.join(out, MARK)):
+        raise SystemExit(f'{out} was not made by shoot.py (no {MARK}); not deleting it')
     shutil.rmtree(out)
 os.makedirs(out, exist_ok=True)
+with open(os.path.join(out, MARK), 'w', encoding='utf-8') as f:
+    f.write(f'{a.fx} {a.rev}\n')
 start = time.time()
 env = dict(os.environ, PYTHONIOENCODING='utf-8')
 
@@ -59,9 +67,12 @@ bad = {}
 for c in todo:
     for attempt in (1, 2):
         logp = os.path.join(out, f'{c}.log')
+        cd = os.path.join(out, c)
+        if os.path.exists(cd):  # this run's own case folder, from the failed attempt
+            shutil.rmtree(cd)
         with open(logp, 'w', encoding='utf-8') as lo, open(logp + '.err', 'w', encoding='utf-8') as le:
             p = subprocess.Popen([sys.executable, '-I', '-u', os.path.join(V.HERE, 'shoot_case.py'),
-                                  '--case', c, '--rev', a.rev, '--fx', a.fx, '--out-dir', os.path.join(out, c), '--replace'],
+                                  '--case', c, '--rev', a.rev, '--fx', a.fx, '--out-dir', cd],
                                  stdout=lo, stderr=le, env=env, creationflags=subprocess.CREATE_NO_WINDOW)
             try:
                 p.wait(a.timeout)
