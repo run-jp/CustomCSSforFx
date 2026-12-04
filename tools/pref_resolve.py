@@ -92,6 +92,14 @@ for d,_,fs in os.walk(dst):
             if known_in(m.group(3)) and decide(m.group(3)) is False: dead.setdefault(q,p)
             else: live.add(q)
         if known_in(t): open(p,'w',encoding='utf-8').write(resolve(t))
+ROOT=os.path.normcase(os.path.realpath(dst))
+def inside(q):
+    # only a .css file of the copy itself may be removed: a relative url can point
+    # outside it (../../..), and a link inside the copy can lead out of it (review, 2026-12-04)
+    r=os.path.normcase(os.path.realpath(q))
+    return r.endswith('.css') and os.path.isfile(r) and os.path.commonpath([ROOT,r])==ROOT
 for q in sorted(dead):
     if q in live: print('kept (also imported without a false condition)',os.path.relpath(q,dst).replace(os.sep,"/"))
-    elif os.path.exists(q): os.remove(q); print('dropped',os.path.relpath(q,dst).replace(os.sep,"/"))
+    elif not os.path.exists(q): continue
+    elif not inside(q): print('not removed (outside the copy or not a .css file)',q)
+    else: os.remove(q); print('dropped',os.path.relpath(q,dst).replace(os.sep,"/"))
