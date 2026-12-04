@@ -1,5 +1,5 @@
-# usage: triage.py <check-step out dir> <notes/firefox-NNN.ja.md>
-#        triage.py --template <check-step out dir>
+# usage: triage.py <check-step out dir> [<more out dirs>...] <notes/firefox-NNN.ja.md>
+#        triage.py --template <check-step out dir> [<more out dirs>...]
 # Every item the machine checks print must get a recorded decision in the step memo
 # (procedure 3.6), so that no item is skipped silently (150: --input-border-color was in
 # release-vardiff.txt, in the redo's raw data too, and was read past twice).
@@ -10,6 +10,12 @@
 # <decision> is one of DECISIONS. --template prints the rows to paste and fill in.
 # Without --template, lists items that have no row (exit 1) and rows whose decision is
 # not one of DECISIONS.
+# Every out dir is read together with its subdirectories that hold a check-step run of
+# their own (release-checks.txt), such as on-master/ from the rerun on the fixed CSS, so an
+# item that only the rerun prints needs a row too (a review on 2026-12-04: 150's
+# on-master/ printed --border-color-interactive, which the first run did not). Give a rerun
+# kept elsewhere (e.g. .work/out/firefox-NNN-on-master) as one more out dir. An item that
+# several runs print needs one row.
 import os,re,sys,glob
 DECISIONS=('パッチ','誤検出','影響なし','実機で確認','判断が要る')
 HEAD='## 機械チェックの仕分け'
@@ -26,7 +32,23 @@ def items(path,label):
         lab=label if label!='vardiff' else 'vardiff:'+sec.split()[0] if sec else 'vardiff'
         if (key,lab) not in out: out.append((key,lab))
     return out
-def collect(o):
+def runs(dirs):
+    out=[]
+    for o in dirs:
+        if not os.path.isdir(o): print('not a directory: %s'%o,file=sys.stderr); sys.exit(2)
+        out.append(o)
+        for s in sorted(os.listdir(o)):
+            if os.path.isfile(os.path.join(o,s,'release-checks.txt')): out.append(os.path.join(o,s))
+    if not any(os.path.isfile(os.path.join(o,'release-checks.txt')) for o in out):
+        print('no release-checks.txt in %s: not check-step.sh output'%' '.join(dirs),file=sys.stderr); sys.exit(2)
+    return out
+def collect(dirs):
+    r=[]
+    for o in runs(dirs):
+        for x in collect1(o):
+            if x not in r: r.append(x)
+    return r
+def collect1(o):
     r=items(os.path.join(o,'release-checks.txt'),'checks')
     r+=items(os.path.join(o,'release-vardiff.txt'),'vardiff')
     r+=items(os.path.join(o,'jshidden.txt'),'jshidden')
@@ -47,12 +69,14 @@ def rows(md):
             c=[x.strip() for x in line.strip().strip('|').split('|')]
             if len(c)>=3: out.append((c[0].strip('`'),c[1],c[2]))
     return out
+if len(sys.argv)<3: sys.exit('usage: triage.py [--template] <out dir> [<more out dirs>...] [<memo.md>]')
 if sys.argv[1]=='--template':
+    it=collect(sys.argv[2:])
     print(HEAD+'\n\n| 項目 | 出どころ | 扱い | メモ |\n| --- | --- | --- | --- |')
-    for k,l in collect(sys.argv[2]): print('| `%s` | %s |  |  |'%(k,l))
+    for k,l in it: print('| `%s` | %s |  |  |'%(k,l))
     sys.exit(0)
-it=collect(sys.argv[1]); rs=rows(sys.argv[2])
-if rs is None: print('no "%s" section in %s'%(HEAD,sys.argv[2])); sys.exit(1)
+it=collect(sys.argv[1:-1]); rs=rows(sys.argv[-1])
+if rs is None: print('no "%s" section in %s'%(HEAD,sys.argv[-1])); sys.exit(1)
 have={(k,l):d for k,l,d in rs}
 miss=[(k,l) for k,l in it if (k,l) not in have]
 bad=[(k,l,d) for k,l,d in rs if not any(d.startswith(x) for x in DECISIONS)]
