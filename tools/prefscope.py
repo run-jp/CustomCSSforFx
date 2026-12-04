@@ -16,7 +16,7 @@
 import os,re,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from hiddencheck import strip_comments,split
-from mediaq import substitute
+from mediaq import substitute,pref_names
 EXT=('.css','.js','.mjs','.xhtml','.inc','.html','.xml','.ftl')
 WIN=40
 IDENT=re.compile(r'([#.])(-?[A-Za-z_][\w-]*)')
@@ -48,7 +48,7 @@ def sides(t,pref):
     key='-moz-pref("%s")'%pref
     found={}
     for mid,chain,sels in rule_entries(t):
-        if mid is None or not any(key in c for c in chain): continue
+        if mid is None or not any(pref in pref_names(c) for c in chain): continue
         found.setdefault(mid,(chain,set()))[1].update(sels)
     for mid,(chain,sels) in found.items():
         ids=idents(sels)
@@ -56,9 +56,9 @@ def sides(t,pref):
         for v in (True,False):
             parts=[substitute(c,{key:v}) for c in chain]
             r[v]=False if any(x is False for x in parts) else ' and '.join(x for x in parts if isinstance(x,str)) or True
-        if any(isinstance(x,str) and key in x for x in r.values()):
-            inner=[c for c in chain if key in c][-1]
-            yield ('off' if re.search(r'\bnot\s+'+re.escape(key),inner) else 'on'),ids,'unparsed: '+' / '.join(c.strip() for c in chain)
+        if any(isinstance(x,str) and pref in pref_names(x) for x in r.values()):
+            inner=[c for c in chain if pref in pref_names(c)][-1]
+            yield ('off' if re.search(r'''\bnot\s+-moz-pref\(\s*["']'''+re.escape(pref),inner) else 'on'),ids,'unparsed: '+' / '.join(c.strip() for c in chain)
             continue
         note='; '.join('%s: %s'%('on' if v else 'off',x) for v,x in r.items() if isinstance(x,str))
         side={(True,True):'both',(True,False):'on',(False,True):'off',(False,False):'never'}[(r[True] is not False,r[False] is not False)]
@@ -112,10 +112,22 @@ def top_blocks(t):
             i=j;start=j;continue
         if c in ';}': start=i+1
         i+=1
+# functional pseudo-classes whose argument is a selector list: their #ids and .classes count
+# (review, 2026-12-05: ':is(#nav-bar, .panel)' gave no identifier, as every (...) was dropped)
+SEL_FUNCS=('is','where','not','has','matches','-moz-any','host','host-context','slotted')
+INNER=re.compile(r'([\w-]*)\(([^()]*)\)')
+def unwrap(s):
+    s=re.sub(r'\[[^\]]*\]|"[^"]*"|\'[^\']*\'','',s)
+    while True:
+        n=INNER.sub(lambda m:' '+m.group(2)+' ' if m.group(1).lower() in SEL_FUNCS
+                    else ' '+m.group(2).split(' of ',1)[1]+' ' if m.group(1).lower() in ('nth-child','nth-last-child') and ' of ' in m.group(2)
+                    else '',s)
+        if n==s: return s
+        s=n
 def idents(sels):
     out=set()
     for s in sels:
-        for kind,name in IDENT.findall(re.sub(r'\([^()]*\)|\[[^\]]*\]|"[^"]*"','',s)):
+        for kind,name in IDENT.findall(unwrap(s)):
             if not re.fullmatch(r'\d.*',name): out.add(kind+name)
     return out
 def ccss_idents(root):
