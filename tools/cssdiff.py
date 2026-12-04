@@ -70,6 +70,19 @@ def norm_decl(d):
     v=re.sub(r'\s*,\s*',', ',v); v=re.sub(r'\(\s+','(',v); v=re.sub(r'\s+\)',')',v)
     v=v.replace("'",'"')
     return k.strip().lower()+': '+v
+def winners(rs):
+    # the declaration that wins per (at-rule context, selector, property) within one file:
+    # the last one, except that !important beats any plain one. Comparing sets of
+    # declarations misses a change of order alone (review, 2026-12-05: swapping two rules
+    # for #nav-bar with display: flex and display: block changed the result and printed nothing)
+    w={}
+    for at,s,d in rs:
+        if d=='(keyframes)': continue
+        k,v=d.split(': ',1)
+        imp='!important' in v.replace(' ','')
+        old=w.get((at,s,k))
+        if old is None or imp or not old[1]: w[(at,s,k)]=(d,imp)
+    return {key:d for key,(d,_) in w.items()}
 def collect(root,paths):
     out={}
     for p in paths:
@@ -78,21 +91,26 @@ def collect(root,paths):
         for f in files:
             if not os.path.exists(f): continue
             r=os.path.relpath(f,root).replace(os.sep,"/")
-            out[r]=set(rules(strip_comments(open(f,encoding='utf-8',errors='ignore').read())))
+            out[r]=list(rules(strip_comments(open(f,encoding='utf-8',errors='ignore').read())))
     return out
 def main():
     a,b=sys.argv[1],sys.argv[2]; paths=sys.argv[3:] or DEFAULT
     A=collect(a,paths); B=collect(b,paths)
     for f in sorted(set(A)|set(B)):
-        ra=A.get(f,set()); rb=B.get(f,set())
-        if ra==rb: continue
+        ra=set(A.get(f,[])); rb=set(B.get(f,[]))
+        wa=winners(A.get(f,[])); wb=winners(B.get(f,[]))
+        # winner changed although both declarations are in both versions: order alone
+        order=[(key,wa[key],wb[key]) for key in set(wa)&set(wb)
+               if wa[key]!=wb[key] and (key[0],key[1],wb[key]) in ra and (key[0],key[1],wa[key]) in rb]
+        if ra==rb and not order: continue
         tag=' (new file)' if f not in A else ' (removed file)' if f not in B else ''
         rem=ra-rb; add=rb-ra
-        print(f'=== {f}{tag}  -{len(rem)} +{len(add)}')
+        print(f'=== {f}{tag}  -{len(rem)} +{len(add)}'+(f' ~{len(order)}' if order else ''))
         if tag: continue
         by={}
         for at,s,d in rem: by.setdefault((at,s),[]).append('- '+d)
         for at,s,d in add: by.setdefault((at,s),[]).append('+ '+d)
+        for (at,s,_),da,db in order: by.setdefault((at,s),[]).append('~ '+db+'   (was '+da.split(': ',1)[1]+'; order changed)')
         for (at,s),ds in sorted(by.items()):
             print('  '+(f'[{at}] ' if at else '')+s)
             for d in sorted(ds,key=lambda x:(x[2:],x[0])): print('      '+d)
