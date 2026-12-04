@@ -59,7 +59,7 @@
 
 パッチ 1 が画面を変えないのは、同梱の既定で有効な `megabar_expanding_breakout_disabled.css` が、候補を開いたときの URL バーの下の角を先に 0 にしているため。Marionette で `getComputedStyle` を見て確かめた:`focused` の値は空、`megabar_expanding_breakout_disabled` を外すと、149 のタグでは下の角が 13.3px のまま、パッチ 1 では 0px。
 
-パッチ 2 は `run-setup`(Run さんの設定)の URL バーの枠で見つけた。149 では枠が `#8a8a8a`、150 では `#7a7a85` になっていた(暗いツールバーの上。明るいツールバーではもっと薄くなる)。`default` ケースでは枠が描かれない状態なので変わらなかった。
+パッチ 2 は `run-setup`(実際に使われている設定)の URL バーの枠で見つけた。149 では枠が `#8a8a8a`、150 では `#7a7a85` になっていた(暗いツールバーの上。明るいツールバーではもっと薄くなる)。`default` ケースでは枠が描かれない状態なので変わらなかった。
 
 149 → 150 の Firefox 側の変化(Firefox だけで撮った `scratch-bare` でも同じものを確かめた):
 

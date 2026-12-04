@@ -32,7 +32,7 @@
        Why = 'Address bar and its result list: Firefox rebuilds this part often (megabar, new result rows).' }
     @{ Name = 'sidebar-bars'; Enable = @('sidebar_header_icons_colorized', 'sidebar_items_compact', 'findbar_on_top', 'addonbar_move_bookmarks_toolbar_to_bottom', 'bookmarks_toolbar_multiple_lines'); Scenes = @('Core')
        Why = 'Sidebar, find bar on top and the bookmarks toolbar moved to the bottom: the content-area layout files.' }
-    # Options that change the look a lot, taken from Run's own setup (2026-12-04)
+    # Options that change the look a lot, taken from a real-world setup (2026-12-04)
     @{ Name = 'winclassic'; Disable = @('buttons_on_navbar_classic_appearance'); Enable = @('buttons_on_navbar_windows_classic_theme_appearance', 'icons_custom_icons_fx45'); Scenes = @('Core', 'bmmenu', 'appmenusub', 'bmfolders')
        Why = 'Windows Classic style toolbar buttons with the Firefox 4.5-era icon set: redraws every toolbar button.' }
     @{ Name = 'transparent'; Disable = @('config/color_variables'); Enable = @('config/color_variables_transparent', 'top_toolbar_colors_tabs_on_top', 'default_tabs_with_colors'); Scenes = @('Core')
@@ -50,6 +50,6 @@
          'urlbar_icons_aero_appearance', 'starbutton_popup_preview_image_hidden', 'starbutton_alternative_icon_v2',
          'megabar_expanding_breakout_disabled', 'urlbar_background_old_colors', 'ac_popup_megabar_url_and_title_50percent_width',
          'ac_popup_megabar_compact_results', 'ac_popup_megabar_search_engines_hidden')
-       Why = "Run's own option set (only the shipped options, not the personal CSS at the end), with the menu bar shown." }
+       Why = "A real-world option set (only the shipped options, not the personal CSS at the end), with the menu bar shown." }
   )
 }
