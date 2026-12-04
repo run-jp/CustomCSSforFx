@@ -36,6 +36,7 @@ CSS の修正は `work` でコミットし、`master` に cherry-pick する(3.7
 2. **Firefox のソース**:`tools/fetch-trees.sh .work N N+1`。`browser/`・`toolkit/` の UI 系ファイル(css/js/mjs/xhtml/inc/html/xml、テスト除外)と `sparse-checkout.txt` の範囲を、版ごとに `.work/trees/<版>/` に書き出す。1 版約 3,300〜4,900 ファイル(158 で約 4,900)。2 版で十数秒。Nightly の様子を見たいときも、取得するのは正式版のタグ(`FIREFOX_<版>_0_RELEASE`)だけ。Nightly の既定は firefox.js の `#ifdef NIGHTLY_BUILD` 分岐から読む。
 3. **台帳の初期化**(最初の一度だけ。済んでいる):起点の版(140)の CSS で `-moz-pref()` に使われている pref のうち、正式版でまだ無効の UI 切り替えを台帳に載せた(3.2 の末尾)。以後は段ごとに `prefledger.py` の候補から追記する。
    - 書式は `<pref>\t<メモ>`。メモには「何が何に置き換わるか」と、載せた段を書く。
+4. **Windows の VM で回すとき**:Git Bash から `tools/*.sh` を使う。`python3` は Microsoft Store の案内に化けるので、Windows 版 Python(3.13)を `python3` の名前で呼べるようにする(`~/bin/python3` に `python.exe -X utf8 "$@" | tr -d '\r'` を書く。UTF-8 と LF で出力させ、Linux で回したときと同じ出力にするため)。2026-12-04 の 143 の段で、やり直しのときの生データと同じ出力になることを確かめた。
 
 ## 3. 1 段の手順(N → N+1)
 

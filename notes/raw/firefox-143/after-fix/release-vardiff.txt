@@ -1,0 +1,33 @@
+--background-color-canvas  [3 CCSS files]
+   - 
+   + #25003e | #42414d | #a4000f
+--focus-outline-color  [2 CCSS files]
+   - 
+   + var(--in-content-item-selected-text)
+--in-content-box-border-color  [1 CCSS files]
+   - var(--in-content-button-border-color)
+   + var(--button-border-color)
+--in-content-button-background-hover  [1 CCSS files]
+   - #5a0002 | SelectedItem | color-mix(in srgb, currentColor 14%, transparent) | color-mix(in srgb, currentColor 30%, transparent) | rgba(12, 12, 13, 0.1) | var(--fxview-element-background-hover)
+   + 
+--in-content-button-text-color-hover  [1 CCSS files]
+   - SelectedItemText | var(--fxview-text-color-hover) | var(--in-content-item-selected-text) | var(--in-content-text-color)
+   + 
+--in-content-page-background  [3 CCSS files]
+   - #25003e | #42414d | #a4000f | var(--background-color-canvas)
+   + 
+--in-content-page-color  [1 CCSS files]
+   - CanvasText | light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) | rgb(21, 20, 26) | rgb(251, 251, 254) | white
+   + 
+--menuitem-icon  [5 CCSS files]
+   - 
+   + normal | url("chrome://browser/skin/back.svg") | url("chrome://browser/skin/back.svg") !important | url("chrome://browser/skin/bookmark-hollow.svg") | url("chrome://browser/skin/bookmark.svg") | url("chrome://browser/skin/customizableui/density-compact.svg") | url("chrome://browser/skin/customizable
+--panel-color  [1 CCSS files]
+   - var(--in-content-text-color)
+   + var(--text-color)
+--tab-overflow-pinned-tabs-width  [1 CCSS files]
+   - 0px
+   + 
+--text-color  [1 CCSS files]
+   - 
+   + rgb(21, 20, 26) | rgb(251, 251, 254) | white
