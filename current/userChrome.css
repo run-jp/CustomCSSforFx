@@ -1,7 +1,7 @@
 /*===============================================================================
   Firefox userChrome.css tweaks: main file
   
-  Custom CSS for Firefox 140+ (128 ESR - 139 compatible with corresponding settings) 
+  Custom CSS for Firefox 140+
   Current version: 4.7.5
 
   Based on 'Classic Theme Restorer' & 'Classic Toolbar Buttons' add-ons CSS code 
@@ -574,12 +574,10 @@
 
    [!] Note: 'alt' works with multi-tab lines option up to Fx 132.
    [!] Note: might require overriding url bars 'selection color' --> see corresponding area
-   [!] tabs_below_navigation_toolbar_fx128-132.css for Firefox 128-132
    [!] only use one option at a time
 */
 
-/* @import "./css/tabs/tabs_below_navigation_toolbar.css"; /**/ /* for Firefox 133+ */
-/* @import "./css/tabs/tabs_below_navigation_toolbar_fx128-132.css"; /**/ /* for Firefox 128-132 */
+/* @import "./css/tabs/tabs_below_navigation_toolbar.css"; /**/
 
 
 /* Alternative for multi-lined tabs (Possible glitches with inactive menubar!)
@@ -593,13 +591,9 @@
 
 
 /* Move tabs to a higher position 
-   [!] not compatible to 'tabs toolbar - multiple tab lines' option up to Fx132, works with Fx133+
-   [!] _fx128-132.css is for Firefox 128-132 only
-   [!] only use one option at a time
 */
 
 /* @import "./css/tabs/tabs_below_navigation_toolbar_higher_navbar_position.css"; /**/
-/* @import "./css/tabs/tabs_below_navigation_toolbar_higher_navbar_position_fx128-132.css"; /**/
 
 
 
@@ -608,12 +602,9 @@
    ----------------------------------------
   
    [!] not compatible to 'tabs toolbar - multiple tab lines' option
-   [!] only use one option at a time
-   [!] tabs_below_main_content_fx128-132.css for Firefox 128-132 only
 */
 
-/* @import "./css/tabs/tabs_below_main_content.css"; /**/ /* for Firefox 133+ */
-/* @import "./css/tabs/tabs_below_main_content_fx128-132.css"; /**/ /* for Firefox 128-132 */
+/* @import "./css/tabs/tabs_below_main_content.css"; /**/
 
 
 /* --------------------------------------------------------------------------------
@@ -640,15 +631,11 @@
    [!] BUG: dragging tabs does not work with multi lined tabs
    [!] not compatible with 'tabs toolbar - below main content' option
    [!] not compatible with 'newtab button always_visible' option
-   [!] Fx 133+: compatible with tabs_below_navigation_toolbar.css
-   [!] Fx 128-132: only compatible with tabs_below_navigation_toolbar_alt.css
-   [!] Fx 128-140: *_fx128-140.css settings are for Firefox 128-132 only
+   [!] compatible with tabs_below_navigation_toolbar.css
 */
 
 /* @import "./css/tabs/tabs_multiple_lines.css"; /**/
-/* @import "./css/tabs/tabs_multiple_lines_fx128-140.css"; /**/
 /* @import "./css/tabs/tabs_multiple_lines_force_newtab_button_visibility.css"; /**/
-/* @import "./css/tabs/tabs_multiple_lines_force_newtab_button_visibility_fx128-140.css"; /**/
 
 
 /* ---------------------------------
@@ -804,11 +791,7 @@
 /* @import "./css/generalui/popup_compact_menus_squared.css"; /**/
 /* @import "./css/generalui/popup_menus_menu_background.css"; /**/
 
-/*
-   [!] only use one option at a time
-*/
-/* @import "./css/generalui/popup_menus_space_before_label_fx128-139.css"; /**/ /* for Fx 128-139 */
-/* @import "./css/generalui/popup_menus_space_before_label.css"; /**/ /* for Fx 140+  */
+/* @import "./css/generalui/popup_menus_space_before_label.css"; /**/
 
 /* ---------------------------
    Other context menu settings
@@ -861,7 +844,6 @@
 */
 
 /* @import "./css/generalui/sidebar_show_on_hover.css"; /**/
-/* @import "./css/generalui/sidebar_show_on_hover_fx128.css"; /**/ /* Fx 128-135*/
 /* @import "./css/generalui/sidebar_width_unrestricted.css"; /**/
 
 /* -------------------
@@ -959,11 +941,9 @@
    [!] move 'Bookmarks Toolbar Items' to navigation bar to get a top toolbar with bookmarks
    [!] not compatible to 'bookmarks toolbar - multiple lines' option
    [!] not compatible to 'bookmarks toolbar autohide' option
-   [!] addonbar_move_bookmarks_toolbar_to_bottom_fx128-fx132.css is for Firefox 128 ESR
 */
 
 /* @import "./css/toolbars/addonbar_move_bookmarks_toolbar_to_bottom.css"; /**/
-/* @import "./css/toolbars/addonbar_move_bookmarks_toolbar_to_bottom_fx128-fx132.css"; /**/
 /* @import "./css/toolbars/addonbar_move_bookmarks_toolbar_to_bottom_tabs_on_bottom_compatibility.css"; /**/
 /* @import "./css/toolbars/addonbar_status_in_addonbar.css"; /**/
 /* @import "./css/toolbars/addonbar_fullscreen_autohide.css"; /**/
@@ -1052,11 +1032,9 @@
    ----------------------------------------------------
 
    [!] "Bookmarks Toolbar Items" element has to be moved to navigation toolbar in customizing mode
-   [!] additional_bookmarks_toolbar_below_navbar_fx128-132.css is for Firefox 128 ESR
 */
 
 /* @import "./css/toolbars/additional_bookmarks_toolbar_below_navbar.css"; /**/
-/* @import "./css/toolbars/additional_bookmarks_toolbar_below_navbar_fx128-fx132.css"; /**/
 
    
 /* ------------------------------------------
@@ -1225,13 +1203,9 @@
    Megabar expanding_breakout_disabled
    -------------------------------------
    
-   [!] only use one option at a time
-   [!] megabar_expanding_breakout_disabled_fx128-fx132 is for Firefox 128-132.
-   
 */
 
 @import "./css/locationbar/megabar_expanding_breakout_disabled.css"; /**/
-/* @import "./css/locationbar/megabar_expanding_breakout_disabled_fx128-132.css"; /**/
 
 
 /* -------------------------------------
