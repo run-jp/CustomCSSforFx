@@ -2,3 +2,10 @@
 /.work/
 __pycache__/
 node_modules/
+# 撮影した画像はリポジトリに入れない(tools/visual の出力は C:\ClaudeCodeWork 側に書く。手順書 3.5.1)
+*.png
+*.jpg
+*.bmp
+!/current/**
+!/legacy/**
+!/tools/visual/scenes/hdrtheme/header.png

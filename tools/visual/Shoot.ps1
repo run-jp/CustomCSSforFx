@@ -13,6 +13,9 @@ $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot\lib.ps1"
 if (-not $Label) { $Label = $Rev -replace '[^\w.-]', '_' }
 if (-not $Out) { $Out = Join-Path $Root "visual\fx$Fx-$Label" }
+# screenshots and reports are never written inside the repository (procedure 3.5.1)
+$repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path.TrimEnd('\') + '\'
+if (([IO.Path]::GetFullPath($Out).TrimEnd('\') + '\').StartsWith($repoRoot, [StringComparison]::OrdinalIgnoreCase)) { throw "-Out $Out is inside the repository; write screenshots and reports outside it" }
 $all = (Import-PowerShellDataFile "$PSScriptRoot\cases.psd1").Cases.Name
 $Cases = @($Cases | ForEach-Object { $_ -split ',' } | Where-Object { $_ })  # -File passes "a,b" as one string
 if (-not $Cases) { $Cases = $all }

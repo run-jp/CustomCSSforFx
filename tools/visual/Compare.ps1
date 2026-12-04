@@ -7,6 +7,9 @@
 )
 # Compares two capture sets scene by scene and writes a self-contained HTML report.
 $ErrorActionPreference = 'Stop'
+# screenshots and reports are never written inside the repository (procedure 3.5.1)
+$repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path.TrimEnd('\') + '\'
+if (([IO.Path]::GetFullPath($Out).TrimEnd('\') + '\').StartsWith($repoRoot, [StringComparison]::OrdinalIgnoreCase)) { throw "-Out $Out is inside the repository; write screenshots and reports outside it" }
 Add-Type -AssemblyName System.Drawing
 if (-not ('VisDiff' -as [type])) {
   Add-Type -ReferencedAssemblies System.Drawing @'

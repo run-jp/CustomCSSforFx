@@ -1,0 +1,4 @@
+{ "manifest_version": 2, "name": "CCSS header test", "version": "1.0",
+  "browser_specific_settings": {"gecko": {"id": "ccss-header-test@example.org"}},
+  "theme": { "images": {"theme_frame": "header.png"},
+    "colors": {"frame": "#3a3f5a", "tab_background_text": "#ffffff", "toolbar": "#e8e8f0", "toolbar_text": "#111111", "tab_line": "#ff8800"} } }
