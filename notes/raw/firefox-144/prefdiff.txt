@@ -1,0 +1,34 @@
+## release default changed
+  about.glean.redesign.enabled: (none) -> false
+  browser.backup.scheduled.minimum-time-between-backups-seconds: 3600 -> 86400
+  browser.contextual-services.contextId.rotation-in-days: 30 -> 15
+  browser.download.loglevel: "Error" -> (none)
+  browser.ml.chat.page: false -> true
+  browser.newtabpage.activity-stream.discoverystream.merino-provider.enabled: true -> (none)
+  browser.newtabpage.activity-stream.discoverystream.onboardingExperience.dismissed: false -> (none)
+  browser.newtabpage.activity-stream.discoverystream.onboardingExperience.enabled: false -> (none)
+  browser.newtabpage.activity-stream.discoverystream.publisherFavicon.enabled: false -> true
+  browser.newtabpage.activity-stream.discoverystream.refinedCardsLayout.enabled: false -> true
+  browser.newtabpage.activity-stream.discoverystream.region-bff-config: "US,DE,CA,GB,IE,CH,AT,BE,IN,FR,IT,ES" -> (none)
+  browser.newtabpage.activity-stream.discoverystream.reportAds.enabled: false -> true
+  browser.newtabpage.activity-stream.discoverystream.spocMessageVariant: "" -> (none)
+  browser.newtabpage.activity-stream.newtabWallpapers.customWallpaper.theme: (none) -> ""
+  browser.privatebrowsing.vpnpromourl: "https://vpn.mozilla.org/?utm_source=firefox-browser&utm_medium=firefox-%CHANNEL%-browser&utm_campaign=private-browsing-vpn-link" -> (none)
+  browser.search.suggest.ohttp.enabled: (none) -> true
+  browser.search.suggest.ohttp.featureGate: (none) -> false
+  browser.tabs.dragDrop.pinInteractionCue.delayMS: (none) -> 500
+  browser.urlbar.allowSearchSuggestionsForSimpleOrigins: (none) -> true
+  browser.urlbar.suggest.yelpRealtime: (none) -> true
+  browser.urlbar.yelpRealtime.featureGate: (none) -> false
+  browser.urlbar.yelpRealtime.minKeywordLength: (none) -> 0
+  devtools.anti-tracking.enabled: (none) -> false
+  toolkit.rust-components.logging.crates: (none) -> ""
+  toolkit.rust-components.logging.internal-level: (none) -> "Warn"
+## Nightly/early-beta default changed (release unchanged)
+  browser.download.loglevel: "Error" -> (none)
+  browser.newtabpage.activity-stream.discoverystream.merino-provider.enabled: true -> (none)
+  browser.newtabpage.activity-stream.discoverystream.onboardingExperience.dismissed: false -> (none)
+  browser.newtabpage.activity-stream.discoverystream.onboardingExperience.enabled: false -> (none)
+  browser.newtabpage.activity-stream.discoverystream.region-bff-config: "US,DE,CA,GB,IE,CH,AT,BE,IN,FR,IT,ES" -> (none)
+  browser.newtabpage.activity-stream.discoverystream.spocMessageVariant: "" -> (none)
+  browser.privatebrowsing.vpnpromourl: "https://vpn.mozilla.org/?utm_source=firefox-browser&utm_medium=firefox-%CHANNEL%-browser&utm_campaign=private-browsing-vpn-link" -> (none)

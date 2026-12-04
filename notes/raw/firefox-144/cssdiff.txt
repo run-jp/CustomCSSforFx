@@ -1,0 +1,1124 @@
+=== browser/components/aboutlogins/content/components/fxaccounts-button.css  -1 +1
+  .fxaccount-avatar
+      - border-radius: 1000px
+      + border-radius: var(--border-radius-circle)
+=== browser/components/aboutlogins/content/components/login-alert.css  -1 +1
+  :host(login-alert)
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+=== browser/components/aboutlogins/content/components/login-message-popup.css  -1 +1
+  :host .arrow-box
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+=== browser/components/aboutlogins/content/components/menu-button.css  -1 +1
+  .menu
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+=== browser/components/aboutwelcome/content/aboutwelcome.css  -8 +21
+  .onboardingContainer .screen[pos=split] .secondary-buttons-top-container .secondary-cta.top
+      + inset-inline-end: 0
+      + padding-top: 0
+      + position: relative
+      + top: 0
+  .onboardingContainer .secondary-buttons-top-container
+      + display: flex
+      + flex-direction: row-reverse
+      + height: auto
+      + inset-inline-end: 10px
+      + position: fixed
+      + top: 10px
+      + width: auto
+  .onboardingContainer .secondary-buttons-top-container .secondary-cta.top
+      + padding-top: 0
+      + position: relative
+  [@media only screen and (height <= 650px) and (width <= 620px)] .onboardingContainer .screen[pos=split] .section-main .secondary-buttons-top-container
+      + inset-inline-end: 0
+      + padding: 0
+      + position: absolute
+      + top: 0
+  [@media only screen and (height <= 650px) and (width <= 620px)] .onboardingContainer .screen[pos=split] .section-main .secondary-cta.top
+      - inset-inline-end: 0
+      - padding: 0
+      - position: absolute
+      - top: 0
+  [@media only screen and (height <= 650px) and (width <= 620px)] [narrow] .onboardingContainer .screen[pos=split] .section-main .secondary-buttons-top-container
+      + inset-inline-end: 0
+      + padding: 0
+      + position: absolute
+      + top: 0
+  [@media only screen and (height <= 650px) and (width <= 620px)] [narrow] .onboardingContainer .screen[pos=split] .section-main .secondary-cta.top
+      - inset-inline-end: 0
+      - padding: 0
+      - position: absolute
+      - top: 0
+=== browser/components/asrouter/content/components/ASRouterAdmin/ASRouterAdmin.css  -1 +1
+  .asrouter-admin .helpLink
+      + background: var(--background-color-box-info)
+      - background: var(--in-content-box-info-background)
+=== browser/components/backup/content/archive.css  -1 +1
+  a.button-link
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+=== browser/components/backup/content/backup-settings.css  -4 +6
+  .backups-control
+      + column-gap: var(--space-large)
+      - grid-gap: 0 12px
+      - grid-template-areas: "header button" "description ."
+      - grid-template-columns: 1fr auto
+      + grid-template-columns: 1fr auto auto
+      - grid-template-rows: auto auto
+      + row-gap: var(--space-xsmall)
+  .backups-control [id$=description]
+      + grid-column: 1 / -1
+  .backups-control moz-button
+      + justify-self: end
+  .backups-control moz-button:last-of-type
+      + grid-column: 3
+=== browser/components/backup/content/restore-from-backup.css  -1 +3
+  #restore-from-backup-wrapper #backup-password-input[aria-invalid=true]
+      + border-color: var(--outline-color-error)
+  #restore-from-backup-wrapper #restore-from-backup-content > #restore-from-backup-description
+      - width: 400px
+  #restore-from-backup-wrapper .field-error
+      + color: var(--text-color-error)
+      + font-size: var(--font-size-small)
+=== browser/components/backup/content/turn-on-scheduled-backups.css  -1 +1
+  #backup-turn-on-scheduled-wrapper #passwords
+      - margin-inline-start: var(--margin-inline-start-checkbox-content)
+      + margin-inline: var(--margin-inline-start-checkbox-content)
+=== browser/components/firefoxview/card-container.css  -4 +4
+  .card-container
+      - border-radius: 8px
+      + border-radius: var(--border-radius-medium)
+  .card-container::details-content
+      - display: contents
+  .card-container[open]::details-content
+      + display: contents
+  .chevron-icon
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  details.empty-state
+      - border-radius: 8px
+      + border-radius: var(--border-radius-medium)
+=== browser/components/firefoxview/fxview-tab-row.css  -2 +2
+  .fxview-tab-row-main
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  :host
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+=== browser/components/firefoxview/history.css  -1 +1
+  dialog
+      - border-radius: 8px
+      + border-radius: var(--border-radius-medium)
+=== browser/components/firefoxview/opentabs-tab-row.css  -1 +1
+  .fxview-tab-row-favicon-wrapper.pinned .fxview-tab-row-pinned-media-button
+      - border-radius: 100%
+      + border-radius: var(--border-radius-circle)
+=== browser/components/firefoxview/view-syncedtabs.css  -1 +1
+  .blackbox
+      - border-radius: 8px
+      + border-radius: var(--border-radius-medium)
+=== browser/components/genai/chat.css  -21 +1
+  #multi-stage-message-root .content-tile
+      + width: 100%
+  #multi-stage-message-root .inline-image
+      - background-image: url(assets/shortcuts-static.svg)
+      - background-repeat: no-repeat
+      - background-size: contain
+  #multi-stage-message-root .inline-image > img
+      - visibility: hidden
+  #multi-stage-message-root .text > div
+      - color: var(--text-color-deemphasized)
+      - font-weight: normal
+      - margin: -3px
+      - overflow-y: hidden
+      - padding: 3px
+  #multi-stage-message-root .text li
+      - -moz-context-properties: fill
+      - background-position: 0 50%
+      - background-repeat: no-repeat
+      - fill: currentColor
+      - margin-block: var(--space-small)
+      - padding-inline-start: 24px
+  #multi-stage-message-root .text li[data-l10n-id*=analyze]
+      - background-image: url(chrome://global/skin/icons/eye.svg)
+  #multi-stage-message-root .text li[data-l10n-id*=generate]
+      - background-image: url(chrome://global/skin/icons/edit-outline.svg)
+  #multi-stage-message-root .text li[data-l10n-id*=price]
+      - background-image: url(chrome://browser/skin/price.svg)
+  #multi-stage-message-root .text li[data-l10n-id*=switch]
+      - background-image: url(chrome://global/skin/icons/arrows-updown.svg)
+  #multi-stage-message-root .text ul
+      - margin: 0
+      - padding: 0
+=== browser/components/genai/content/model-optin.css  -1 +1
+  .optin-wrapper
+      - border-radius: 8px
+      + border-radius: var(--border-radius-medium)
+=== browser/components/genai/content/page-assist.css (new file)  -0 +4
+=== browser/components/preferences/widgets/nav-notice/nav-notice.css (new file)  -0 +17
+=== browser/components/preferences/widgets/setting-control/setting-control.css (new file)  -0 +1
+=== browser/components/profiles/content/delete-profile-card.css  -1 +1
+  .data-list
+      + background-color: var(--background-color-box-info)
+      - background-color: var(--in-content-box-info-background)
+=== browser/components/profiles/content/edit-profile-card.css  -5 +0
+  #header-avatar
+      - -moz-context-properties: fill, stroke
+      - border-radius: var(--border-radius-circle)
+      - border: var(--card-border)
+      - height: var(--header-avatar-size)
+      - width: var(--header-avatar-size)
+=== browser/components/profiles/content/profile-avatar-selector.css  -1 +1
+  .mover-target .mover
+      - border-radius: 50%
+      + border-radius: var(--border-radius-circle)
+=== browser/components/profiles/content/profiles-pages.css  -1 +3
+  #header-avatar
+      + border: var(--card-border)
+  #more-themes
+      + width: fit-content
+  :root
+      + background-color: var(--newtab-background-color, var(--background-color-canvas))
+  body
+      - background-color: var(--newtab-background-color, var(--background-color-canvas))
+=== browser/components/protections/content/protections.css  -14 +14
+  #get-proxy-extension-link
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  #get-vpn-link
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  #manage-protections
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  #private-window-message
+      + background-color: var(--background-color-box-info)
+      - background-color: var(--in-content-box-info-background)
+  #sign-up-for-monitor-link
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  #vpn-banner-link
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .block
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .graph-bar.empty
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .monitor-block
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .monitor-breaches-link-wrapper
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .monitor-partial-breaches-link-wrapper
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .progress-bar
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .progress-bar::-moz-progress-bar
+      - border-radius: 0 4px 4px 0
+      + border-radius: 0 var(--border-radius-small) var(--border-radius-small) 0
+  .tab-content
+      + background-color: var(--background-color-box-info)
+      - background-color: var(--in-content-box-info-background)
+=== browser/components/screenshots/overlay/overlay.css  -24 +5
+  #buttons-container
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  #face-container .face-line-color
+      + fill: #fff
+  #face-container .face-pupil-color
+      + fill: #000
+  #selection-size
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .eye
+      - background-color: #fff
+      - border-radius: 100%
+      - height: 14px
+      - inset-inline-start: 16px
+      - overflow: hidden
+      - position: absolute
+      - top: 19px
+      - width: 10px
+  .eyeball
+      - background-color: #000
+      - border-radius: 50%
+      - height: 6px
+      - inset-inline-start: 2px
+      - position: absolute
+      - top: 4px
+      - width: 6px
+      - z-index: var(--screenshots-high-layer)
+  .face
+      - background-image: url("chrome://browser/content/screenshots/icon-welcome-face-without-eyes.svg")
+      - height: 64px
+      - width: 64px
+  .left
+      - margin-inline-start: 0
+  .mover
+      - border-radius: 50%
+      + border-radius: var(--border-radius-circle)
+  .right
+      - margin-inline-start: 20px
+=== browser/components/sidebar/sidebar-main.css  -4 +13
+  .actions-list
+      - flex-shrink: 0
+  .actions-list.overflow-button
+      + flex-shrink: 0
+  .buttons-wrapper
+      + display: flex
+      + flex-direction: column
+      + flex-shrink: 0
+      + min-height: calc(var(--button-min-height) + (var(--space-small) * 2))
+      + overflow: hidden
+  .tools-and-extensions
+      - align-self: start
+      - width: 100%
+  :host(:not([sidebar-ongoing-animations])) :host([expanded]) .tools-and-extensions[orientation=horizontal][overflowing=true]
+      - padding-block: 0
+  :host([expanded]) .buttons-wrapper
+      + align-items: flex-end
+      + flex-direction: row
+  :host([expanded]) .tools-and-extensions[orientation=horizontal][overflowing=true]
+      + flex-wrap: nowrap
+      + padding-inline-end: 0
+  [hidden]
+      + display: none !important
+  [@media -moz-pref("sidebar.visibility", "expand-on-hover")] :host(:not([expanded])) .buttons-wrapper
+      + grid-template-rows: 1fr
+      + padding-block-end: var(--space-small)
+=== browser/components/sidebar/sidebar-panel-header.css  -7 +9
+  .sidebar-panel-header
+      - -moz-context-properties: fill
+      - align-items: center
+      - display: flex
+      - fill: currentColor
+      - font-size: 15px
+      - justify-content: space-between
+  .sidebar-panel-header h4
+      - margin-block: var(--space-large)
+  .sidebar-panel-heading
+      + -moz-context-properties: fill
+      + align-items: center
+      + display: flex
+      + fill: currentColor
+      + font-size: 15px
+      + justify-content: space-between
+  .sidebar-panel-heading > h4
+      + margin-block: var(--space-large)
+  :host
+      + margin-block-start: calc(var(--space-large) * -1)
+      + padding-block: var(--space-large)
+=== browser/components/sidebar/sidebar.css  -1 +9
+  .sidebar-panel
+      + display: flex
+      + flex-direction: column
+  .sidebar-panel .sidebar-panel-scrollable-content
+      + height: 100%
+      + overflow-y: auto
+      + padding: var(--space-xsmall)
+  .sidebar-panel > moz-input-search
+      - display: block
+  .sidebar-panel moz-input-search
+      + display: block
+  fxview-empty-state.synced-tabs::part(container)
+      + margin-block-start: 0
+  moz-card:first-of-type
+      + margin-block-start: 0
+  moz-input-search
+      + width: 100%
+=== browser/components/webrtc/content/webrtc-preview/webrtc-preview.css  -3 +4
+  video
+      + height: 5em
+      - height: auto
+      - max-height: 250px
+      - min-height: 10em
+  video.active
+      + height: auto
+      + max-height: 250px
+      + min-height: 10em
+=== browser/themes/linux/browser.css  -2 +1
+  .titlebar-button > .toolbarbutton-icon
+      - border-radius: 100%
+      + border-radius: var(--border-radius-circle)
+  [@media -moz-pref("browser.urlbar.experimental.expandTextOnFocus")] #urlbar[breakout-extend]
+      - font-size: 1.14em
+=== browser/themes/osx/browser.css  -1 +0
+  [@media -moz-pref("browser.urlbar.experimental.expandTextOnFocus")] #urlbar[breakout-extend]
+      - font-size: 1.36em
+=== browser/themes/osx/places/organizer.css  -1 +1
+  #placesToolbar
+      + padding: 4px 4px 3px
+      - padding: calc(env(-moz-mac-titlebar-height) + 4px) 4px 3px
+=== browser/themes/shared/UITour.css  -1 +1
+  #UITourHighlight.rounded-highlight
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+=== browser/themes/shared/aboutTabCrashed.css  -1 +1
+  #reportBox
+      + background-color: var(--background-color-box-info)
+      - background-color: var(--in-content-box-info-background)
+=== browser/themes/shared/autocomplete.css  -0 +3
+  [@media (forced-colors)] .autocomplete-richlistitem[selected]:not(:active)
+      + background-color: ButtonFace
+      + box-shadow: inset 0 0 0 3px CanvasText
+      + color: ButtonText
+=== browser/themes/shared/browser-shared.css  -6 +8
+  :root
+      + --window-controls-size: 138px
+      + --window-min-width-increase-for-vertical-tabs: calc(var(--window-controls-size) + 23px)
+      + --window-min-width: 500px
+  :root:not([chromehidden ~ =toolbar])
+      - min-width: 450px
+      + min-width: var(--window-min-width)
+  :root[customtitlebar] .browser-titlebar #urlbar:popover-open
+      - transition: opacity var(--inactive-window-transition)
+      - will-change: opacity
+  :root[customtitlebar] .browser-titlebar #urlbar:popover-open:-moz-window-inactive
+      - opacity: var(--inactive-titlebar-opacity)
+  :root[customtitlebar] .browser-titlebar .urlbar:popover-open
+      + transition: opacity var(--inactive-window-transition)
+      + will-change: opacity
+  :root[customtitlebar] .browser-titlebar .urlbar:popover-open:-moz-window-inactive
+      + opacity: var(--inactive-titlebar-opacity)
+  [@media -moz-pref("sidebar.verticalTabs")] :root:not([chromehidden ~ =toolbar])[contentanalysisactive]
+      - min-width: 768px
+      + min-width: calc(var(--window-min-width) + var(--window-min-width-increase-for-vertical-tabs) + 36px)
+  [@media -moz-pref("sidebar.verticalTabs") @media (-moz-platform: macos)] :root:not([chromehidden ~ =toolbar])[contentanalysisactive]
+      - min-width: 706px
+=== browser/themes/shared/controlcenter/panel.css  -41 +48
+  #blocked-popup-indicator-item
+      + display: block
+  #blocked-popup-indicator-item > label
+      + display: block
+  #identity-popup:not([mixedcontent]) .identity-popup-connection-not-secure
+      - font-weight: bold
+  #identity-popup[ciphers=weak] .identity-popup-security-connection
+      - -moz-context-properties: fill, fill-opacity
+      - list-style-image: url(chrome://global/skin/icons/security-warning.svg)
+  #identity-popup[ciphers=weak] [when-ciphers ~ =weak]
+      - display: revert
+  #identity-popup[connection=associated] .identity-popup-security-connection
+      - list-style-image: url(chrome://global/skin/icons/info.svg)
+  #identity-popup[connection=associated] [when-connection ~ =associated]
+      - display: revert
+  #identity-popup[connection=cert-error-page] .identity-popup-security-connection
+      - fill: unset
+      - list-style-image: url(chrome://global/skin/icons/security-warning.svg)
+  #identity-popup[connection=cert-error-page] [when-connection ~ =cert-error-page]
+      - display: revert
+  #identity-popup[connection=chrome] .identity-popup-security-connection
+      - list-style-image: url(chrome://branding/content/icon48.png)
+  #identity-popup[connection=chrome] [when-connection ~ =chrome]
+      - display: revert
+  #identity-popup[connection=extension] .identity-popup-security-connection
+      - list-style-image: url(chrome://mozapps/skin/extensions/extension.svg)
+  #identity-popup[connection=extension] [when-connection ~ =extension]
+      - display: revert
+  #identity-popup[connection=file] .identity-popup-security-connection
+      - list-style-image: url(chrome://global/skin/icons/page-portrait.svg)
+  #identity-popup[connection=file] [when-connection ~ =file]
+      - display: revert
+  #identity-popup[connection=https-only-error-page] [when-connection ~ =https-only-error-page]
+      - display: revert
+  #identity-popup[connection=net-error-page] .identity-popup-security-connection
+      - fill: unset
+      - list-style-image: url(chrome://global/skin/icons/info.svg)
+  #identity-popup[connection=net-error-page] [when-connection ~ =net-error-page]
+      - display: revert
+  #identity-popup[connection=not-secure] [when-connection ~ =not-secure]
+      - display: revert
+  #identity-popup[connection=secure-cert-user-overridden] .identity-popup-security-connection
+      - fill: unset
+      - list-style-image: url(chrome://global/skin/icons/security-warning.svg)
+  #identity-popup[connection=secure-cert-user-overridden] [when-connection ~ =secure-cert-user-overridden]
+      - display: revert
+  #identity-popup[connection=secure-ev] [when-connection ~ =secure-ev]
+      - display: revert
+  #identity-popup[connection=secure] [when-connection ~ =secure]
+      - display: revert
+  #identity-popup[connection^=secure] .identity-popup-security-connection
+      - list-style-image: url(chrome://global/skin/icons/security.svg)
+  #identity-popup[customroot=true] [when-customroot=true]
+      - display: revert
+  #identity-popup[httpsonlystatus=exception] [when-httpsonlystatus ~ =exception]
+      - display: revert
+  #identity-popup[httpsonlystatus=failed-sub] [when-httpsonlystatus ~ =failed-sub]
+      - display: revert
+  #identity-popup[httpsonlystatus=failed-top] [when-httpsonlystatus ~ =failed-top]
+      - display: revert
+  #identity-popup[httpsonlystatus=upgraded] [when-httpsonlystatus ~ =upgraded]
+      - display: revert
+  #identity-popup[mixedcontent ~ =active-blocked]:not([mixedcontent ~ =passive-loaded]) [when-mixedcontent=active-blocked]
+      - display: revert
+  #identity-popup[mixedcontent ~ =active-blocked][mixedcontent ~ =passive-loaded] [when-mixedcontent ~ =active-blocked][when-mixedcontent ~ =passive-loaded]
+      - display: revert
+  #identity-popup[mixedcontent ~ =active-loaded] .identity-popup-connection-not-secure
+      - font-weight: bold
+  #identity-popup[mixedcontent ~ =active-loaded] [when-mixedcontent=active-loaded]
+      - display: revert
+  #identity-popup[mixedcontent ~ =active-loaded][isbroken] .identity-popup-security-connection
+      - list-style-image: url(chrome://browser/skin/controlcenter/mcb-disabled.svg)
+  #identity-popup[mixedcontent ~ =passive-loaded]:not([mixedcontent ~ =active-loaded]) [when-mixedcontent=passive-loaded]
+      - display: revert
+  #identity-popup[mixedcontent ~ =passive-loaded][isbroken] .identity-popup-security-connection
+      - -moz-context-properties: fill, fill-opacity
+      - list-style-image: url(chrome://global/skin/icons/security-warning.svg)
+  #trustpanel-connection-icon
+      + align-self: center
+      + margin-inline-end: var(--space-xsmall)
+  #trustpanel-popup-icon
+      + margin-inline-end: var(--space-xsmall)
+  #trustpanel-siteinfo-icon
+      + align-self: center
+      + margin-inline-end: var(--space-xsmall)
+  .permission-popup-permission-remove-button
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .site-information-popup:not([mixedcontent]) .identity-popup-connection-not-secure
+      + font-weight: bold
+  .site-information-popup[ciphers=weak] .identity-popup-security-connection
+      + -moz-context-properties: fill, fill-opacity
+      + list-style-image: url(chrome://global/skin/icons/security-warning.svg)
+  .site-information-popup[ciphers=weak] [when-ciphers ~ =weak]
+      + display: revert
+  .site-information-popup[connection=associated] .identity-popup-security-connection
+      + list-style-image: url(chrome://global/skin/icons/info.svg)
+  .site-information-popup[connection=associated] [when-connection ~ =associated]
+      + display: revert
+  .site-information-popup[connection=cert-error-page] .identity-popup-security-connection
+      + fill: unset
+      + list-style-image: url(chrome://global/skin/icons/security-warning.svg)
+  .site-information-popup[connection=cert-error-page] [when-connection ~ =cert-error-page]
+      + display: revert
+  .site-information-popup[connection=chrome] .identity-popup-security-connection
+      + list-style-image: url(chrome://branding/content/icon48.png)
+  .site-information-popup[connection=chrome] [when-connection ~ =chrome]
+      + display: revert
+  .site-information-popup[connection=extension] .identity-popup-security-connection
+      + list-style-image: url(chrome://mozapps/skin/extensions/extension.svg)
+  .site-information-popup[connection=extension] [when-connection ~ =extension]
+      + display: revert
+  .site-information-popup[connection=file] .identity-popup-security-connection
+      + list-style-image: url(chrome://global/skin/icons/page-portrait.svg)
+  .site-information-popup[connection=file] [when-connection ~ =file]
+      + display: revert
+  .site-information-popup[connection=https-only-error-page] [when-connection ~ =https-only-error-page]
+      + display: revert
+  .site-information-popup[connection=net-error-page] .identity-popup-security-connection
+      + fill: unset
+      + list-style-image: url(chrome://global/skin/icons/info.svg)
+  .site-information-popup[connection=net-error-page] [when-connection ~ =net-error-page]
+      + display: revert
+  .site-information-popup[connection=not-secure] [when-connection ~ =not-secure]
+      + display: revert
+  .site-information-popup[connection=secure-cert-user-overridden] .identity-popup-security-connection
+      + fill: unset
+      + list-style-image: url(chrome://global/skin/icons/security-warning.svg)
+  .site-information-popup[connection=secure-cert-user-overridden] [when-connection ~ =secure-cert-user-overridden]
+      + display: revert
+  .site-information-popup[connection=secure-ev] [when-connection ~ =secure-ev]
+      + display: revert
+  .site-information-popup[connection=secure] [when-connection ~ =secure]
+      + display: revert
+  .site-information-popup[connection^=secure] .identity-popup-security-connection
+      + list-style-image: url(chrome://global/skin/icons/security.svg)
+  .site-information-popup[customroot=true] [when-customroot=true]
+      + display: revert
+  .site-information-popup[httpsonlystatus=exception] [when-httpsonlystatus ~ =exception]
+      + display: revert
+  .site-information-popup[httpsonlystatus=failed-sub] [when-httpsonlystatus ~ =failed-sub]
+      + display: revert
+  .site-information-popup[httpsonlystatus=failed-top] [when-httpsonlystatus ~ =failed-top]
+      + display: revert
+  .site-information-popup[httpsonlystatus=upgraded] [when-httpsonlystatus ~ =upgraded]
+      + display: revert
+  .site-information-popup[mixedcontent ~ =active-blocked]:not([mixedcontent ~ =passive-loaded]) [when-mixedcontent=active-blocked]
+      + display: revert
+  .site-information-popup[mixedcontent ~ =active-blocked][mixedcontent ~ =passive-loaded] [when-mixedcontent ~ =active-blocked][when-mixedcontent ~ =passive-loaded]
+      + display: revert
+  .site-information-popup[mixedcontent ~ =active-loaded] .identity-popup-connection-not-secure
+      + font-weight: bold
+  .site-information-popup[mixedcontent ~ =active-loaded] [when-mixedcontent=active-loaded]
+      + display: revert
+  .site-information-popup[mixedcontent ~ =active-loaded][isbroken] .identity-popup-security-connection
+      + list-style-image: url(chrome://browser/skin/controlcenter/mcb-disabled.svg)
+  .site-information-popup[mixedcontent ~ =passive-loaded]:not([mixedcontent ~ =active-loaded]) [when-mixedcontent=passive-loaded]
+      + display: revert
+  .site-information-popup[mixedcontent ~ =passive-loaded][isbroken] .identity-popup-security-connection
+      + -moz-context-properties: fill, fill-opacity
+      + list-style-image: url(chrome://global/skin/icons/security-warning.svg)
+  :where(#protections-popup, #identity-popup) :is(description, label)
+      - margin: 0
+  :where(#trustpanel-popup, #protections-popup, #identity-popup) :is(description, label)
+      + margin: 0
+=== browser/themes/shared/customizableui/customizeMode.css  -1 +1
+  .customization-uidensity-menuitem
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+=== browser/themes/shared/customizableui/panelUI-shared.css  -8 +8
+  #PanelUI-panic-view-button
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  #appMenu-zoomEnlarge-button2 > .toolbarbutton-icon
+      - border-radius: 50%
+      + border-radius: var(--border-radius-circle)
+  #appMenu-zoomReduce-button2 > .toolbarbutton-icon
+      - border-radius: 50%
+      + border-radius: var(--border-radius-circle)
+  #panic-button-success-closebutton
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .PanelUI-profiler-button
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .subviewradio
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .subviewradio > .radio-check
+      - border-radius: 50%
+      + border-radius: var(--border-radius-circle)
+  :root[fxastatus=signedin] #fxa-avatar-image
+      - border-radius: 50%
+      + border-radius: var(--border-radius-circle)
+=== browser/themes/shared/downloads/allDownloadsView.inc.css  -1 +1
+  .downloadButton > .button-box
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+=== browser/themes/shared/downloads/downloads.inc.css  -3 +3
+  #downloadsListBox > richlistitem
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .downloadButton
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .downloadMainArea
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+=== browser/themes/shared/downloads/indicator.css  -2 +2
+  #downloads-button > .toolbarbutton-badge-stack > #downloads-indicator-progress-outer
+      - border-radius: 50%
+      + border-radius: var(--border-radius-circle)
+  #downloads-indicator-progress-inner
+      - border-radius: 50%
+      + border-radius: var(--border-radius-circle)
+=== browser/themes/shared/formautofill-notification.css  -1 +1
+  .address-capture-notification .address-capture-icon-button
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+=== browser/themes/shared/identity-credential-notification.css  -1 +1
+  .identity-credential-list-item
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+=== browser/themes/shared/migration/migration-wizard.css  -1 +1
+  .loading-block
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+=== browser/themes/shared/pageInfo.css  -1 +0
+  [@media (-moz-platform: macos)] #topBar
+      - padding-top: env(-moz-mac-titlebar-height)
+=== browser/themes/shared/places/editBookmark.css  -2 +2
+  #editBMPanel_folderTree
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  #editBMPanel_tagsSelector
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+=== browser/themes/shared/places/editBookmarkPanel.css  -3 +3
+  #editBMPanel_newFolderButton
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  #editBookmarkPanel .expander-down
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  #editBookmarkPanel .expander-up
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+=== browser/themes/shared/places/sidebar.css  -1 +1
+  #viewButton
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+=== browser/themes/shared/preferences/containers-dialog.css  -1 +1
+  .radio-buttons > radio
+      - border-radius: 50%
+      + border-radius: var(--border-radius-circle)
+=== browser/themes/shared/preferences/preferences.css  -11 +11
+  #translations-manage-install-list
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .dialogBox
+      - border-radius: 8px
+      + border-radius: var(--border-radius-medium)
+  .fxaProfileImage
+      - border-radius: 50%
+      + border-radius: var(--border-radius-circle)
+  .info-box-container
+      + background-color: var(--background-color-box-info)
+      - background-color: var(--in-content-box-info-background)
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .qr-code-box-image
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .qr-code-box:not([hidden=true])
+      + background-color: var(--background-color-box-info)
+      - background-color: var(--in-content-box-info-background)
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .web-appearance-choice
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .web-appearance-choice img
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  html|dialog
+      - border-radius: 8px
+      + border-radius: var(--border-radius-medium)
+=== browser/themes/shared/preferences/privacy.css  -0 +2
+  .content-blocking-exceptions
+      + border-top: 1px solid var(--border-color)
+      + padding-top: 18px
+=== browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css  -1 +1
+  [@media -moz-pref("browser.privatebrowsing.felt-privacy-v1")] .info-border
+      - border-radius: 8px
+      + border-radius: var(--border-radius-medium)
+=== browser/themes/shared/search/searchbar.css  -1 +1
+  [@media (-moz-platform: macos)] #PopupSearchAutoComplete
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+=== browser/themes/shared/tabbrowser/content-area.css  -1 +1
+  .dialogBox:not(.spotlightBox)
+      - border-radius: 8px
+      + border-radius: var(--border-radius-medium)
+=== browser/themes/shared/tabbrowser/fullscreen-and-pointerlock.css  -1 +1
+  .pointerlockfswarning
+      - border-radius: 8px
+      + border-radius: var(--border-radius-medium)
+=== browser/themes/shared/tabbrowser/tab-hover-preview.css  -0 +1
+  #tabgroup-preview-panel > menuitem.active-tab
+      + font-weight: var(--font-weight-bold)
+=== browser/themes/shared/tabbrowser/tabs.css  -7 +43
+  #pinned-tabs-container[orient=horizontal]
+      - max-width: 60vw
+      + max-width: max(80px, calc(100vw - var(--window-controls-size) - 300px))
+  #tabbrowser-arrowscrollbox[orient=horizontal]
+      - min-width: 20vw
+  #tabbrowser-tabs .tab-split-view-container
+      + display: grid
+      + grid-template-columns: 50% 50%
+      + margin-inline: var(--space-small)
+      + padding: var(--space-xsmall)
+      + width: 100%
+  #tabbrowser-tabs .tab-split-view-container > .tabbrowser-tab
+      + padding-block: 0 !important
+  #tabbrowser-tabs .tab-split-view-container > .tabbrowser-tab .tab-background
+      + margin-block: 0
+      + margin-inline: var(--space-xxsmall)
+  #tabbrowser-tabs .tab-split-view-container > .tabbrowser-tab .tab-content
+      + padding-inline: var(--space-medium)
+  #tabbrowser-tabs .tab-split-view-container > .tabbrowser-tab:first-child .tab-background
+      + margin-inline-end: 0
+  #tabbrowser-tabs .tab-split-view-container > .tabbrowser-tab:last-child .tab-background
+      + margin-inline-start: 0
+  #tabbrowser-tabs .tab-split-view-container > .tabbrowser-tab:last-child .tab-content
+      + padding-inline-start: var(--space-medium)
+  #tabbrowser-tabs:not([expanded]) #tabbrowser-tabs[orient=vertical] .tab-group-label
+      - margin-inline: calc(var(--tab-inner-inline-margin) + (var(--tab-collapsed-background-width) - 24px) / 2)
+  #tabbrowser-tabs[orient=horizontal] tab-group[collapsed] .tab-group-label-hover-highlight
+      + padding-block: 4px
+  #tabbrowser-tabs[orient=horizontal] tab-group[collapsed]:not([movingtabgroup]) .tab-group-label-hover-highlight:hover
+      + box-shadow: 0 0 0 2px var(--tab-hover-background-color)
+  #tabbrowser-tabs[orient=horizontal] tab-group[previewpanelactive] .tab-group-label-hover-highlight
+      + box-shadow: 0 0 0 2px var(--tab-hover-background-color)
+  #tabbrowser-tabs[orient=vertical] #tabbrowser-tabs .tab-split-view-container
+      + border-radius: var(--border-radius-large)
+      + gap: var(--space-xsmall)
+  #tabbrowser-tabs[orient=vertical] tab-group[collapsed]:not([movingtabgroup]) .tab-group-label-hover-highlight:hover
+      + box-shadow: 0 0 0 3px var(--tab-hover-background-color)
+  #tabbrowser-tabs[orient=vertical] tab-group[previewpanelactive] .tab-group-label-hover-highlight
+      + box-shadow: 0 0 0 3px var(--tab-hover-background-color)
+  #tabbrowser-tabs[orient=vertical]:not([expanded]) .tab-group-label-hover-highlight
+      + margin-inline: calc(var(--tab-inner-inline-margin) + (var(--tab-collapsed-background-width) - 24px) / 2)
+  #tabbrowser-tabs[orient=vertical][expanded] tab-group[collapsed] .tab-group-label-hover-highlight
+      + margin-inline-end: var(--space-medium)
+  #tabbrowser-tabs[orient=vertical][expanded] tab-group[collapsed]:not([movingtabgroup]) .tab-group-label-hover-highlight:hover
+      + box-shadow: 0 0 0 4px var(--tab-hover-background-color)
+  #tabbrowser-tabs[orient=vertical][expanded] tab-group[previewpanelactive] .tab-group-label-hover-highlight
+      + box-shadow: 0 0 0 4px var(--tab-hover-background-color)
+  #vertical-tabs[visible]
+      + container-name: vertical-tabs-container
+      + container-type: inline-size
+  tab-group[collapsed] .tab-group-label-hover-highlight
+      + border-radius: 2px
+  tab-group[collapsed] > .tab-group-label-container .tab-group-label
+      + background-color: light-dark(var(--tab-group-color-pale), var(--tab-group-color))
+      + color: light-dark(var(--tab-group-color), var(--tab-group-color-pale))
+      + outline-offset: -1px
+      + outline: 1px solid light-dark(var(--tab-group-color), var(--tab-group-color-pale))
+  tab-group[collapsed] > .tab-group-label-container > .tab-group-label
+      - background-color: light-dark(var(--tab-group-color-pale), var(--tab-group-color))
+      - color: light-dark(var(--tab-group-color), var(--tab-group-color-pale))
+      - outline-offset: -1px
+      - outline: 1px solid light-dark(var(--tab-group-color), var(--tab-group-color-pale))
+  tab-group[collapsed]:not([movingtabgroup]) .tab-group-label-hover-highlight:hover
+      + background-color: var(--tab-hover-background-color)
+  tab-group[previewpanelactive] .tab-group-label-hover-highlight
+      + background-color: var(--tab-hover-background-color)
+  tab-split-view-wrapper:not([hasactivetab]) #tabbrowser-tabs .tab-split-view-container .tabbrowser-tab:hover .tab-background
+      + background-color: transparent
+      + outline-color: transparent
+  tab-split-view-wrapper:not([hasactivetab]) #tabbrowser-tabs .tab-split-view-container > .tabbrowser-tab:first-child
+      + border-block-end: transparent
+  tab-split-view-wrapper:not([hasactivetab]) #tabbrowser-tabs .tab-split-view-container:hover
+      + background-color: var(--tab-hover-background-color)
+      + outline-color: var(--tab-hover-outline-color)
+  tab-split-view-wrapper:not([hasactivetab]) tab-split-view-wrapper:not([hasactivetab]) #tabbrowser-tabs .tab-split-view-container .tabbrowser-tab:last-child
+      + border-inline-start: 1px solid var(--toolbarbutton-icon-fill)
+  tab-split-view-wrapper[hasactivetab] > #tabbrowser-tabs .tab-split-view-container
+      + background-color: var(--tab-hover-background-color)
+  [@container vertical-tabs-container (max-width: 210px)] tab-split-view-wrapper:not([hasactivetab]) > #tabbrowser-tabs[orient=vertical] #tabbrowser-tabs .tab-split-view-container .tabbrowser-tab:first-child
+      + border-block-end: 1px solid var(--toolbarbutton-icon-fill)
+      + border-inline-end: transparent
+  [@container vertical-tabs-container (max-width: 210px)] tab-split-view-wrapper:not([hasactivetab]) > #tabbrowser-tabs[orient=vertical] #tabbrowser-tabs .tab-split-view-container .tabbrowser-tab:last-child
+      + border-inline-start: transparent !important
+=== browser/themes/shared/toolbarbuttons.css  -6 +9
+  #TabsToolbar
+      - --toolbarbutton-inner-padding: calc((var(--tab-min-height) - 16px) / 2)
+  .toolbarbutton-combined-buttons-dropmarker
+      + -moz-context-properties: fill
+      + appearance: none
+      + fill: currentColor
+      + list-style-image: url("chrome://global/skin/icons/arrow-down-12.svg")
+  :root:where([uidensity=compact])
+      + --bookmark-block-padding: 1px
+      + --toolbarbutton-inner-padding: 6px
+  :root:where([uidensity=touch])
+      + --bookmark-block-padding: 7px
+      + --toolbarbutton-inner-padding: 9px
+  :root[uidensity=compact]
+      - --bookmark-block-padding: 1px
+      - --toolbarbutton-inner-padding: 6px
+      - --toolbarbutton-outer-padding: 3px
+  :root[uidensity=touch]
+      - --bookmark-block-padding: 7px
+      - --toolbarbutton-inner-padding: 9px
+  [@media (width <= 800px)] :root:where([uidensity=touch])
+      + --toolbarbutton-inner-padding: 8px
+=== browser/themes/shared/translations/panel.css  -2 +2
+  #full-page-translations-panel-error
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  #full-page-translations-panel-translate-hint-action
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+=== browser/themes/shared/urlbar-searchbar.css  -18 +6
+  #search-container
+      - margin-inline: var(--urlbar-margin-inline)
+      - padding-block: var(--urlbar-padding-block)
+  #searchbar-new
+      - display: none
+  #translations-button-locale
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  #urlbar-container
+      - margin-inline: var(--urlbar-margin-inline)
+      - padding-block: var(--urlbar-padding-block)
+  #urlbar-container[breakout]
+      - min-height: var(--urlbar-container-height)
+  .urlbar-container
+      + margin-inline: var(--urlbar-margin-inline)
+      + padding-block: var(--urlbar-padding-block)
+  .urlbar-container[breakout]
+      + min-height: var(--urlbar-container-height)
+  :root[uidensity=touch] #search-container
+      - padding-block: 5px
+  :root[uidensity=touch] #urlbar-container
+      - padding-block: 5px
+  :root[uidensity=touch] .urlbar-container
+      + padding-block: 5px
+  [@media (max-width: 550px)] #nav-bar[downloadsbuttonshown] #urlbar-container
+      - width: calc(176px + 24px + 2 * var(--toolbarbutton-inner-padding))
+  [@media (max-width: 550px)] #nav-bar[downloadsbuttonshown][unifiedextensionsbuttonshown] #urlbar-container
+      - width: 176px
+  [@media (max-width: 550px)] #nav-bar[unifiedextensionsbuttonshown] #urlbar-container
+      - width: calc(176px + 24px + 2 * var(--toolbarbutton-inner-padding))
+  [@media (max-width: 550px)] #urlbar-container
+      - width: calc(176px + 2 * (24px + 2 * var(--toolbarbutton-inner-padding)))
+  [@media (max-width: 770px)] #nav-bar:is([downloadsbuttonshown], [unifiedextensionsbuttonshown]) #urlbar-container
+      - width: calc(240px + 24px + 2 * var(--toolbarbutton-inner-padding))
+  [@media (max-width: 770px)] #nav-bar[downloadsbuttonshown][unifiedextensionsbuttonshown] #urlbar-container
+      - width: 240px
+  [@media (max-width: 770px)] #urlbar-container
+      - width: calc(240px + 2 * (24px + 2 * var(--toolbarbutton-inner-padding)))
+  [@media (max-width: 770px)] :root[customizing] #urlbar-container
+      - width: 245px
+  [@media -moz-pref("browser.search.widget.new")] #searchbar-new
+      - display: flex
+  [@media not -moz-pref("browser.search.widget.new")] #searchbar-new
+      + display: none
+=== browser/themes/shared/urlbarView.css  -4 +4
+  .urlbarView-button
+      - border-radius: 100%
+      + border-radius: var(--border-radius-circle)
+  .urlbarView-results[actionmode] > .urlbarView-row
+      + display: inline-flex
+  .urlbarView-results[actionmode] > .urlbarView-row[dynamicType=actions]
+      - display: inline-flex
+  .urlbarView-tag
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  [@media -moz-pref("browser.urlbar.showDebuggingIcons")] .urlbarView-row[type] > .urlbarView-row-inner > .urlbarView-no-wrap > .urlbarView-type-icon::before
+      - border-radius: 50%
+      + border-radius: var(--border-radius-circle)
+=== browser/themes/shared/webRTC-indicator.css  -1 +1
+  [@media (-moz-platform: macos)] #minimize
+      - border-radius: 1000px
+      + border-radius: var(--border-radius-circle)
+=== browser/themes/windows/browser.css  -1 +0
+  [@media -moz-pref("browser.urlbar.experimental.expandTextOnFocus")] #urlbar[breakout-extend]
+      - font-size: 1.25em
+=== browser/themes/windows/places/organizer.css  -3 +3
+  #placesMenu > menu
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .expander-down
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .expander-up
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+=== toolkit/content/widgets/moz-box-common.css  -2 +3
+  .button
+      + box-sizing: border-box
+      + width: 100%
+  [@layer box-common] :host
+      - --box-border-width-end: var(--box-border-width)
+      - border-block-end: var(--box-border-width-end) solid var(--box-border-color)
+      + border-block-end: var(--box-border-width-end, var(--box-border-width)) solid var(--box-border-color)
+=== toolkit/content/widgets/moz-box-group/moz-box-group.css  -3 +3
+  ::slotted(*:not(.first))
+      + --box-border-radius-start: 0
+  ::slotted(*:not(.last))
+      + --box-border-radius-end: 0
+      + --box-border-width-end: 0
+  ::slotted(*:not(:first-child))
+      - --box-border-radius-start: 0
+  ::slotted(*:not(:last-child))
+      - --box-border-radius-end: 0
+      - --box-border-width-end: 0
+=== toolkit/content/widgets/moz-box-item/moz-box-item.css  -0 +1
+  .actions:has( > slot:not(:has-slotted))
+      + display: none
+=== toolkit/content/widgets/moz-promo/moz-promo.css  -2 +1
+  :host
+      - --promo-background-color: light-dark(#f5f5f5, var(--color-gray-80))
+      - --promo-heading-text-color: var(--color-violet-80)
+      + --promo-heading-text-color: var(--promo-message-text-color)
+=== toolkit/content/widgets/moz-toggle/moz-toggle.css  -1 +1
+  [@media not (forced-colors)] :host(:state(disabled)) .toggle-button
+      + opacity: 0.4
+  [@media not (forced-colors)] :host([disabled]) .toggle-button
+      - opacity: 0.4
+=== toolkit/content/widgets/panel-list/panel-item.css  -1 +1
+  :host([badged]) button::after
+      - border-radius: 50%
+      + border-radius: var(--border-radius-circle)
+=== toolkit/content/widgets/panel-list/panel-list.css  -1 +1
+  :host
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+=== toolkit/themes/shared/aboutNetError.css  -2 +2
+  #certificateErrorDebugInformation
+      + background-color: var(--background-color-box-info) !important
+      - background-color: var(--in-content-box-info-background) !important
+  .trr-message-container
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+=== toolkit/themes/shared/aboutReader.css  -4 +2
+  .color-scheme-buttons > input:first-child + label
+      - margin-inline-start: 10px
+  .color-scheme-buttons > label:last-child
+      - margin-inline-end: 10px
+  .dropdown .dropdown-popup
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .toolbar-button
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+=== toolkit/themes/shared/close-icon.css  -1 +1
+  .close-icon
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+=== toolkit/themes/shared/datetimeinputpickers.css  -5 +10
+  #date-picker
+      + min-width: 0
+  #datetime-picker
+      + display: flex
+      + gap: 1em
+  #time-picker
+      + min-width: 0
+  .calendar-container > table
+      + border-spacing: inherit
+      + display: flex
+      + flex-direction: column
+  .calendar-container > table:not([hidden])
+      - border-spacing: inherit
+      - display: flex
+      - flex-direction: column
+  .month-year-view
+      + display: flex
+      + justify-content: center
+  .month-year-view:not([hidden])
+      - display: flex
+      - justify-content: center
+  [hidden]
+      + display: none !important
+=== toolkit/themes/shared/design-system/tokens-brand.css  -0 +2
+  [@layer tokens-foundation] :host(.anonymous-content-host)
+      + --background-color-box-info: light-dark(var(--color-gray-20), var(--color-gray-80))
+  [@layer tokens-foundation] :root
+      + --background-color-box-info: light-dark(var(--color-gray-20), var(--color-gray-80))
+=== toolkit/themes/shared/design-system/tokens-platform.css  -2 +4
+  [@layer tokens-foundation] :host(.anonymous-content-host)
+      + --background-color-box-info: color-mix(in srgb, currentColor 20%, transparent)
+      + --table-row-background-color-alternate: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.05))
+      - --table-row-background-color-alternate: light-dark(rgba(0, 0, 0, 5%), rgba(255, 255, 255, 5%))
+  [@layer tokens-foundation] :root
+      + --background-color-box-info: color-mix(in srgb, currentColor 20%, transparent)
+      + --table-row-background-color-alternate: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.05))
+      - --table-row-background-color-alternate: light-dark(rgba(0, 0, 0, 5%), rgba(255, 255, 255, 5%))
+=== toolkit/themes/shared/design-system/tokens-shared.css  -2 +8
+  [@layer tokens-foundation] :host(.anonymous-content-host)
+      - --border-radius-large: 12px
+      + --border-radius-large: 16px
+      + --border-radius-xsmall: 2px
+      + --promo-background-color: var(--background-color-box-info)
+  [@layer tokens-foundation] :root
+      - --border-radius-large: 12px
+      + --border-radius-large: 16px
+      + --border-radius-xsmall: 2px
+      + --promo-background-color: var(--background-color-box-info)
+  [@layer tokens-prefers-contrast @media (prefers-contrast)] :host(.anonymous-content-host)
+      + --background-color-box-info: var(--background-color-canvas)
+  [@layer tokens-prefers-contrast @media (prefers-contrast)] :root
+      + --background-color-box-info: var(--background-color-canvas)
+=== toolkit/themes/shared/findbar.css  -3 +3
+  .findbar-find-next
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .findbar-find-previous
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .findbar-textbox
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+=== toolkit/themes/shared/in-content/common-shared.css  -23 +19
+  #categories > .category
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .card
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .message-bar
+      + background-color: var(--background-color-box-info)
+      - background-color: var(--in-content-box-info-background)
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .sidebar-footer-link
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .text-link:focus-visible
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  ::part(support-link):focus-visible
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  :host(.anonymous-content-host)
+      - --in-content-box-info-background: light-dark(#f0f0f4, rgba(249, 249, 250, 0.15))
+  :root
+      - --in-content-box-info-background: light-dark(#f0f0f4, rgba(249, 249, 250, 0.15))
+  button
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  html|a:focus-visible
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  html|input:where([type=email], [type=tel], [type=text], [type=password], [type=url], [type=number])
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  html|input[type=color]
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  html|select
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  html|select[size][multiple]
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  html|textarea
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  xul|listheader
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  xul|menulist
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  xul|richlistbox
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  xul|tree
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  [@media (forced-colors)] :host(.anonymous-content-host)
+      - --in-content-box-info-background: var(--background-color-box)
+  [@media (forced-colors)] :root
+      - --in-content-box-info-background: var(--background-color-box)
+  [@media (forced-colors)] xul|treechildren::-moz-tree-row(selected)
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+=== toolkit/themes/shared/in-content/info-pages.css  -2 +2
+  .action-box
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  table
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+=== toolkit/themes/shared/menulist.css  -1 +1
+  :host(:not([native]))
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+=== toolkit/themes/shared/pictureinpicture/player.css  -7 +7
+  #audio-scrubber::-moz-range-thumb
+      - border-radius: 8px
+      + border-radius: var(--border-radius-medium)
+  .box
+      - border-radius: 8px
+      + border-radius: var(--border-radius-medium)
+  .control-button
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .control-item:focus-visible::after
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .control-item:hover::after
+      - border-radius: 4px
+      + border-radius: var(--border-radius-small)
+  .font-size-selection-radio > input[type=radio]
+      - border-radius: 50%
+      + border-radius: var(--border-radius-circle)
+  .slider::before
+      - border-radius: 50%
+      + border-radius: var(--border-radius-circle)
+=== toolkit/themes/shared/toolbarbutton.css  -4 +0
+  .toolbarbutton-combined-buttons-dropmarker
+      - -moz-context-properties: fill
+      - appearance: none
+      - fill: currentColor
+      - list-style-image: url("chrome://global/skin/icons/arrow-down-12.svg")
