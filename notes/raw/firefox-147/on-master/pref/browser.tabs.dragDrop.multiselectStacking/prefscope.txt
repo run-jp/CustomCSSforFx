@@ -1,0 +1,12 @@
+# browser.tabs.dragDrop.multiselectStacking
+## files mentioning it (3)
+   browser/app/profile/firefox.js
+   browser/components/tabbrowser/content/tabs.js
+   browser/themes/shared/tabbrowser/tabs.css
+## CSS, pref on: 0 identifiers, 0 used by CCSS
+## CSS, pref off: 0 identifiers, 0 used by CCSS
+## JS in those files: 3 identifiers, 1 used by CCSS
+   #new-tab-button                               css/buttons/icons_colorized.css css/buttons/icons_custom_icons.css css/buttons/icons_custom_icons_crystal.css css/buttons/icons_custom_icons_firebird.css …+22
+## identifiers only on the pref-on side or in its JS that CCSS does not use (2):
+   #new-tab-button-popup #vertical-tabs-newtab-button
+

@@ -1,0 +1,38 @@
+## release default changed
+  browser.aiwindow.enabled: (none) -> false
+  browser.contextual-services.contextId.rotation-in-days: 7 -> 3
+  browser.ipProtection.optedOut: (none) -> false
+  browser.ml.chat.shortcut.onboardingMouseoverCount: (none) -> 0
+  browser.newtabpage.activity-stream.discoverystream.imageProxy.enabled: (none) -> false
+  browser.newtabpage.activity-stream.discoverystream.spoc-topsites-positions: "2" -> (none)
+  browser.newtabpage.activity-stream.discoverystream.spocTopsitesAdTypes: "" -> (none)
+  browser.newtabpage.activity-stream.discoverystream.spocTopsitesPlacement.enabled: true -> (none)
+  browser.newtabpage.activity-stream.discoverystream.spocTopsitesZoneIds: "" -> (none)
+  browser.search.suggest.ohttp.enabled: true -> (none)
+  browser.search.suggest.ohttp.featureGate: false -> (none)
+  browser.tabs.dragDrop.multiselectStacking: false -> true
+  browser.topsites.contile.sov.enabled: true -> (none)
+  browser.translations.quickAction.enabled: (none) -> false
+  browser.urlbar.quicksuggest.dataCollection.enabled: false, sticky -> (none)
+  dap.ohttp.hpke: (none) -> "https://dap-09-3.api.divviup.org/ohttp-configs"
+  dap.ohttp.relayURL: (none) -> "https://mozilla-ohttp-dap.mozilla.fastly-edge.com/"
+  first-startup.category-tasks-enabled: (none) -> true
+  identity.fxaccounts.migrateToDevEdition: false -> (none)
+  identity.fxaccounts.oauth.enabled: true -> (none)
+  network.lna.prompt.timeout: (none) -> 300000
+  network.trr_ui.fallback_was_checked: (none) -> true
+  places.semanticHistory.supportedRegions: (none) -> "[[\"AU\",[\"en-*\"]],[\"CA\",[\"en-*\"]],[\"GB\",[\"en-*\"]],[\"IE\",[\"en-*\"]],[\"NZ\",[\"en-*\"]],[\"PH\",[\"en-*\"]],[\"US\",[\"en-*\"]]]"
+  privacy.trackingprotection.harmfuladdon.enabled: (none) -> true
+  services.sync.prefs.sync.privacy.trackingprotection.harmfuladdon.enabled: (none) -> true
+  widget.support-xdg-config: (none) -> true, locked
+## Nightly/early-beta default changed (release unchanged)
+  browser.newtabpage.activity-stream.discoverystream.spoc-topsites-positions: "2" -> (none)
+  browser.newtabpage.activity-stream.discoverystream.spocTopsitesAdTypes: "" -> (none)
+  browser.newtabpage.activity-stream.discoverystream.spocTopsitesPlacement.enabled: true -> (none)
+  browser.newtabpage.activity-stream.discoverystream.spocTopsitesZoneIds: "" -> (none)
+  browser.search.suggest.ohttp.enabled: true -> (none)
+  browser.search.suggest.ohttp.featureGate: false -> (none)
+  browser.topsites.contile.sov.enabled: true -> (none)
+  browser.urlbar.quicksuggest.dataCollection.enabled: false, sticky -> (none)
+  identity.fxaccounts.migrateToDevEdition: false -> (none)
+  identity.fxaccounts.oauth.enabled: true -> (none)

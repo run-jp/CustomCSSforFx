@@ -1,0 +1,1792 @@
+{
+ "ids_removed": {
+  "DESKTOP_TO_MOBILE_ADOPTION_SIGNED_INTO_ACCOUNT_EU": [
+   "browser/components/asrouter/modules/FeatureCalloutMessages.sys.mjs"
+  ],
+  "DESKTOP_TO_MOBILE_ADOPTION_SIGNED_INTO_ACCOUNT_NON_EU": [
+   "browser/components/asrouter/modules/FeatureCalloutMessages.sys.mjs"
+  ],
+  "PanelUI-ipprotection-settings": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "RECOMMEND_BOOKMARKS_TOOLBAR": [
+   "browser/components/asrouter/modules/FeatureCalloutMessages.sys.mjs"
+  ],
+  "RECOMMEND_BOOKMARKS_TOOLBAR_1": [
+   "browser/components/asrouter/modules/FeatureCalloutMessages.sys.mjs"
+  ],
+  "RECOMMEND_BOOKMARKS_TOOLBAR_2A_ACCEPT": [
+   "browser/components/asrouter/modules/FeatureCalloutMessages.sys.mjs"
+  ],
+  "RECOMMEND_BOOKMARKS_TOOLBAR_2B_DECLINE": [
+   "browser/components/asrouter/modules/FeatureCalloutMessages.sys.mjs"
+  ],
+  "addonInstallBox": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "appMenu-fxa-menu-message": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "ask-on-close-multiple-tabs": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "autoplayPermissionsLabel": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "autoplaySettingsRow": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "browser-containers-enabled": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "browser-containers-learn-more": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "browser-containers-settings": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "browserContainersExtensionContent": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "browserPrivateEngineSelection": [
+   "browser/components/preferences/search.inc.xhtml"
+  ],
+  "cameraPermissionsLabel": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "cameraSettingsRow": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "clearDataBox": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "ctrl-tab-recently-used-order": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "dataMigration": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "defaultEngine": [
+   "browser/components/preferences/search.inc.xhtml"
+  ],
+  "disableContainersExtension": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "formAutofillGroupBox": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "fxa-menu-send-tab-to-device": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "fxviewtabrow-send-tab": [
+   "browser/components/firefoxview/opentabs.mjs"
+  ],
+  "genai-header-options-button": [
+   "browser/components/genai/chat.html"
+  ],
+  "history-clear-button": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "history-clear-on-close-option": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "history-clear-on-close-settings": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "history-dontremember-description": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "history-private-browsing-permanent": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "history-remember-browser-option": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "history-remember-description": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "history-remember-label": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "history-remember-option-all": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "history-remember-option-custom": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "history-remember-option-never": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "history-remember-search-option": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "historyButtons": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "historyCustomPane": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "historyDontRememberPane": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "historyModeLabel": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "historyPane": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "historyRememberPane": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "ipprotection-message-generic-error": [
+   "browser/components/ipprotection/content/ipprotection-message-bar.mjs"
+  ],
+  "localHostPermissionsLabel": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "localHostSettingsRow": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "localNetworkPermissionsLabel": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "localNetworkSettingsRow": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "locationPermissionsLabel": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "locationSettingsRow": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "main-context-menu-send-to-device": [
+   "browser/base/content/browser-context.inc"
+  ],
+  "manage-profiles": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "microphonePermissionsLabel": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "microphoneSettingsRow": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "newtab-trending-searches-dismiss": [
+   "browser/extensions/newtab/content-src/lib/link-menu-options.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "newtab-trending-searches-learn-more": [
+   "browser/extensions/newtab/content-src/lib/link-menu-options.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "notificationPermissionsLabel": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "notificationPermissionsLearnMore": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "notificationSettingsRow": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "notificationsDoNotDisturbBox": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "open-external-link-next-to-active-tab": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "open-new-link-as-tabs": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "pane-experimental-description3": [
+   "browser/components/preferences/experimental.inc.xhtml"
+  ],
+  "permissions-addon-exceptions": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "permissions-addon-install-warning": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "permissions-autoplay": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "permissions-autoplay-settings": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "permissions-block-popups-exceptions-button": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "permissions-block-popups2": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "permissions-camera": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "permissions-camera-settings": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "permissions-header": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "permissions-local-network": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "permissions-local-network-settings": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "permissions-localhost": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "permissions-localhost-settings": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "permissions-location": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "permissions-location-settings": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "permissions-microphone": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "permissions-microphone-settings": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "permissions-notification": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "permissions-notification-link": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "permissions-notification-settings": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "permissions-speaker": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "permissions-speaker-settings": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "permissions-xr": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "permissions-xr-settings": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "play-drm-content": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "play-drm-content-learn-more": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "preferences-data-migration-button": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "preferences-data-migration-description": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "preferences-data-migration-header": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "preferences-manage-profiles-button": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "preferences-manage-profiles-description": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "preferences-manage-profiles-learn-more": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "preferences-profiles-header": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "privateBrowsingAutostart": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "profile-management-learn-more": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "search-engine-default-desc-2": [
+   "browser/components/preferences/search.inc.xhtml"
+  ],
+  "search-engine-default-header": [
+   "browser/components/preferences/search.inc.xhtml"
+  ],
+  "search-engine-default-private-desc-2": [
+   "browser/components/preferences/search.inc.xhtml"
+  ],
+  "search-separate-default-engine": [
+   "browser/components/preferences/search.inc.xhtml"
+  ],
+  "search-show-search-term-option-2": [
+   "browser/components/preferences/search.inc.xhtml"
+  ],
+  "searchbar-go-button": [
+   "browser/base/content/navigator-toolbox.inc.xhtml"
+  ],
+  "searchbar-results": [
+   "browser/base/content/navigator-toolbox.inc.xhtml"
+  ],
+  "searchbar-searchmode-switcher": [
+   "browser/base/content/navigator-toolbox.inc.xhtml"
+  ],
+  "settings-tabs-show-group-and-tab-suggestions": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "settings-tabs-show-image-in-preview": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "show-tabs-in-taskbar": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "speakerPermissionsLabel": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "speakerSettingsRow": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "switch-to-new-tabs": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "tab-context-move-tab-to-group": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "tab-context-send-tabs-to-device": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "tabs-group-header": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "trending-search-section": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "trending-search-toggle": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "trending-searches": [
+   "browser/components/preferences/home.inc.xhtml",
+   "browser/extensions/newtab/lib/AboutPreferences.sys.mjs"
+  ],
+  "warn-on-open-many-tabs": [
+   "browser/components/preferences/main.inc.xhtml"
+  ],
+  "xrPermissionsLabel": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "xrSettingsRow": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ]
+ },
+ "ids_added": {
+  "PanelUI-fxa-menu-sendtab-separator": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "PanelUI-ipprotection-site-settings": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "PanelUI-ipprotection-site-settings-content": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "add-payment-button": [
+   "browser/components/preferences/main.js"
+  ],
+  "addPrimaryPassword": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "additionalProtectionsGroup": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "addressesGroupBox": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "ai-window-box": [
+   "browser/base/content/browser-box.inc.xhtml"
+  ],
+  "ai-window-splitter": [
+   "browser/base/content/browser-box.inc.xhtml"
+  ],
+  "ai-window-wrapper": [
+   "browser/components/aiwindow/ui/aiChatContent.html"
+  ],
+  "appMenu-menu-message": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "appMenu-new-ai-window-button": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "appMenu-new-classic-window-button": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "appmenuitem-new-ai-window": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "appmenuitem-new-classic-window": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "browserProfilesGroupPane": [
+   "browser/components/preferences/main.js"
+  ],
+  "cautionMessage": [
+   "browser/components/customkeys/content/customkeys.html"
+  ],
+  "changePrimaryPassword": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "contentBlockingCategory": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "context-sep-sendpagetodevice": [
+   "browser/base/content/browser-context.inc"
+  ],
+  "context_addNote": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "context_editNote": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "context_moveSplitViewToNewGroup": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "context_sendTabToDeviceSeparator": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "context_ungroupSplitView": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "copyProfile": [
+   "browser/components/preferences/main.js"
+  ],
+  "copyProfileBox": [
+   "browser/components/preferences/main.js"
+  ],
+  "copyProfileError": [
+   "browser/components/preferences/main.js"
+  ],
+  "copyProfileHeader": [
+   "browser/components/preferences/main.js"
+  ],
+  "copyProfileSelect": [
+   "browser/components/preferences/main.js"
+  ],
+  "customkeys-caution-message": [
+   "browser/components/customkeys/content/customkeys.html"
+  ],
+  "customkeys-reset-all": [
+   "browser/components/customkeys/content/customkeys.html"
+  ],
+  "customkeys-search": [
+   "browser/components/customkeys/content/customkeys.html"
+  ],
+  "customkeys-title": [
+   "browser/components/customkeys/content/customkeys.html"
+  ],
+  "defaultEngineNormal": [
+   "browser/components/preferences/main.js"
+  ],
+  "dohAdvancedButton": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "dohCustomProvider": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "dohDefaultURL": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "dohDisableHeuristics": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "dohFallbackIfCustom": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "dohMode": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "dohModeBoxItem": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "dohProviderSelect": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "dohRadioCustom": [
+   "browser/components/preferences/main.js"
+  ],
+  "dohRadioDefault": [
+   "browser/components/preferences/main.js"
+  ],
+  "dohRadioGroup": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "dohRadioOff": [
+   "browser/components/preferences/main.js"
+  ],
+  "dohStatusBox": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "dohURL": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "enabledLNA": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "enabledSpeakerControl": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "etpAllowListBaselineEnabled": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "etpAllowListConvenienceEnabled": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "etpBannerEl": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "etpCustomizeButton": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "etpLevelCustom": [
+   "browser/components/preferences/main.js"
+  ],
+  "etpLevelStandard": [
+   "browser/components/preferences/main.js"
+  ],
+  "etpLevelStrict": [
+   "browser/components/preferences/main.js"
+  ],
+  "etpLevelWarning": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "etpManageExceptionsButton": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "etpStatusAdvancedButton": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "etpStatusBoxGroup": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "etpStatusItem": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "fillUsernameAndPasswords": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "foo": [
+   "browser/components/urlbar/UrlbarUtils.sys.mjs"
+  ],
+  "formFillEnabled": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "fp-neterror-coop-coep-intro": [
+   "toolkit/content/net-error-card.mjs"
+  ],
+  "fp-neterror-offline-intro": [
+   "toolkit/content/net-error-card.mjs"
+  ],
+  "fxa-menu-send-to-device": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "fxviewtabrow-send-to-device": [
+   "browser/components/firefoxview/opentabs.mjs"
+  ],
+  "genai-header-settings-button": [
+   "browser/components/genai/chat.html"
+  ],
+  "hide-all-widgets-button": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "historyEnabled": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "ipprotection-site-settings-title": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "key_reload2": [
+   "browser/base/content/browser-sets.inc"
+  ],
+  "key_reload_skip_cache2": [
+   "browser/base/content/browser-sets.inc"
+  ],
+  "lists": [
+   "browser/components/preferences/home.js",
+   "browser/components/preferences/main.js"
+  ],
+  "listsEnabled": [
+   "browser/components/preferences/home.js"
+  ],
+  "main-context-menu-send-to-device-2": [
+   "browser/base/content/browser-context.inc"
+  ],
+  "managePasswordExceptions": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "manageProfiles": [
+   "browser/components/preferences/main.js"
+  ],
+  "manageSavedPasswords": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "menu-file-new-ai-window": [
+   "browser/base/content/browser-menubar.inc"
+  ],
+  "menu-file-new-classic-window": [
+   "browser/base/content/browser-menubar.inc"
+  ],
+  "menu_newAIWindow": [
+   "browser/base/content/browser-menubar.inc"
+  ],
+  "menu_newClassicWindow": [
+   "browser/base/content/browser-menubar.inc"
+  ],
+  "neterror-title-text": [
+   "toolkit/content/net-error-card.mjs"
+  ],
+  "pane-experimental-description4": [
+   "browser/components/preferences/experimental.inc.xhtml"
+  ],
+  "payment-item": [
+   "browser/components/preferences/main.js",
+   "toolkit/components/formautofill/FormAutofillPreferences.sys.mjs"
+  ],
+  "payments-list": [
+   "browser/components/preferences/main.js"
+  ],
+  "payments-list-header": [
+   "browser/components/preferences/main.js",
+   "toolkit/components/formautofill/FormAutofillPreferences.sys.mjs"
+  ],
+  "payments-remove-payment-prompt-cancel-button": [
+   "browser/components/preferences/main.js"
+  ],
+  "payments-remove-payment-prompt-confirm-button": [
+   "browser/components/preferences/main.js"
+  ],
+  "payments-remove-payment-prompt-title": [
+   "browser/components/preferences/main.js"
+  ],
+  "paymentsGroupBox": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "permissionBox": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "permissions": [
+   "browser/components/preferences/main.js"
+  ],
+  "permissions-header2": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "pictureInPictureEnableWhenSwitchingTabs": [
+   "browser/components/preferences/main.js"
+  ],
+  "primaryPasswordNotSet": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "primaryPasswordSet": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "privacyUserContextUI": [
+   "browser/components/preferences/main.js"
+  ],
+  "profileList": [
+   "browser/components/preferences/main.js"
+  ],
+  "profilesPane": [
+   "browser/components/preferences/main.js"
+  ],
+  "profilesSettings": [
+   "browser/components/preferences/main.js"
+  ],
+  "protectionsDashboardLink": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "recentActivity": [
+   "browser/components/preferences/home.js",
+   "browser/components/preferences/main.js"
+  ],
+  "recentActivityBookmarks": [
+   "browser/components/preferences/home.js",
+   "browser/components/preferences/main.js"
+  ],
+  "recentActivityDownloads": [
+   "browser/components/preferences/home.js",
+   "browser/components/preferences/main.js"
+  ],
+  "recentActivityRows": [
+   "browser/components/preferences/home.js",
+   "browser/components/preferences/main.js"
+  ],
+  "recentActivityVisited": [
+   "browser/components/preferences/home.js",
+   "browser/components/preferences/main.js"
+  ],
+  "report-broken-site-panel-preview-button": [
+   "browser/components/reportbrokensite/content/reportBrokenSitePanel.inc.xhtml"
+  ],
+  "report-broken-site-panel-preview-header": [
+   "browser/components/reportbrokensite/content/reportBrokenSitePanel.inc.xhtml"
+  ],
+  "report-broken-site-panel-preview-items": [
+   "browser/components/reportbrokensite/content/reportBrokenSitePanel.inc.xhtml"
+  ],
+  "report-broken-site-popup-blocked-trackers": [
+   "browser/components/reportbrokensite/content/reportBrokenSitePanel.inc.xhtml"
+  ],
+  "report-broken-site-popup-preview-button": [
+   "browser/components/reportbrokensite/content/reportBrokenSitePanel.inc.xhtml"
+  ],
+  "report-broken-site-popup-preview-cancel-button": [
+   "browser/components/reportbrokensite/content/reportBrokenSitePanel.inc.xhtml"
+  ],
+  "report-broken-site-popup-preview-send-button": [
+   "browser/components/reportbrokensite/content/reportBrokenSitePanel.inc.xhtml"
+  ],
+  "report-broken-site-popup-previewView": [
+   "browser/components/reportbrokensite/content/reportBrokenSitePanel.inc.xhtml"
+  ],
+  "requireOSAuthForPasswords": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "resetAll": [
+   "browser/components/customkeys/content/customkeys.html"
+  ],
+  "resistFingerprinting": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "resistFingerprintingPBM": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "rfpWarning": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "scotchBonnetEnabled": [
+   "browser/components/preferences/search.js"
+  ],
+  "sectionTopstories": [
+   "browser/components/preferences/home.js"
+  ],
+  "separatePrivateDefaultUI": [
+   "browser/components/preferences/search.js"
+  ],
+  "shortcuts": [
+   "browser/components/preferences/home.js",
+   "browser/components/preferences/main.js"
+  ],
+  "shortcutsRows": [
+   "browser/components/preferences/home.js",
+   "browser/components/preferences/main.js"
+  ],
+  "showSearchTermsFeatureGate": [
+   "browser/components/preferences/search.js"
+  ],
+  "showWeather": [
+   "browser/components/preferences/home.js"
+  ],
+  "smartTabGroups": [
+   "browser/components/preferences/main.js"
+  ],
+  "split-view-button": [
+   "browser/base/content/navigator-toolbox.inc.xhtml"
+  ],
+  "split-view-button-icon": [
+   "browser/base/content/navigator-toolbox.inc.xhtml"
+  ],
+  "split-view-menu": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "split-view-menuitem-close-both-tabs": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "split-view-menuitem-reverse-tabs": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "split-view-menuitem-separate-tabs": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "splitViewCmd_closeTabs": [
+   "browser/base/content/browser-sets.inc"
+  ],
+  "splitViewCmd_reverseTabs": [
+   "browser/base/content/browser-sets.inc"
+  ],
+  "splitViewCmd_separateTabs": [
+   "browser/base/content/browser-sets.inc"
+  ],
+  "splitViewCommands": [
+   "browser/base/content/browser-sets.inc"
+  ],
+  "sponsoredShortcuts": [
+   "browser/components/preferences/home.js",
+   "browser/components/preferences/main.js"
+  ],
+  "sponsoredStories": [
+   "browser/components/preferences/home.js",
+   "browser/components/preferences/main.js"
+  ],
+  "statusPrimaryPassword": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "stories": [
+   "browser/components/preferences/home.js",
+   "browser/components/preferences/main.js"
+  ],
+  "suggestStrongPasswords": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "supportFirefox": [
+   "browser/components/preferences/home.js",
+   "browser/components/preferences/main.js"
+  ],
+  "supportFirefoxPromo": [
+   "browser/components/preferences/home.js",
+   "browser/components/preferences/main.js"
+  ],
+  "sync-syncing-across-devices-empty-state": [
+   "browser/components/preferences/widgets/sync-engine-list/sync-engines-list.mjs"
+  ],
+  "sync-syncing-across-devices-heading-2": [
+   "browser/components/preferences/widgets/sync-engine-list/sync-engines-list.mjs"
+  ],
+  "systemTopstories": [
+   "browser/components/preferences/home.js"
+  ],
+  "tab-context-add-note": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "tab-context-edit-note": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "tab-context-move-split-view-to-new-group": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "tab-context-send-to-device": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "tab-note-default-actions": [
+   "browser/components/tabbrowser/content/tabnote-menu.js"
+  ],
+  "tab-note-editor-button-cancel": [
+   "browser/components/tabbrowser/content/tabnote-menu.js"
+  ],
+  "tab-note-editor-button-save": [
+   "browser/components/tabbrowser/content/tabnote-menu.js"
+  ],
+  "tab-note-editor-text-field": [
+   "browser/components/tabbrowser/content/tabnote-menu.js"
+  ],
+  "tab-note-editor-title": [
+   "browser/components/tabbrowser/content/tabnote-menu.js"
+  ],
+  "tab-note-menu": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "tab-note-text": [
+   "browser/components/tabbrowser/content/tabnote-menu.js"
+  ],
+  "tabHoverPreview": [
+   "browser/components/preferences/main.js"
+  ],
+  "tabNotePanel": [
+   "browser/components/tabbrowser/content/tabnote-menu.js"
+  ],
+  "table": [
+   "browser/components/customkeys/content/customkeys.html"
+  ],
+  "tabsClosing": [
+   "browser/components/preferences/main.js"
+  ],
+  "tabsInteraction": [
+   "browser/components/preferences/main.js"
+  ],
+  "tabsOpening": [
+   "browser/components/preferences/main.js"
+  ],
+  "timer": [
+   "browser/components/preferences/home.js",
+   "browser/components/preferences/main.js"
+  ],
+  "timerEnabled": [
+   "browser/components/preferences/home.js"
+  ],
+  "toggle-widgets-size-button": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "topsitesEnabled": [
+   "browser/components/preferences/home.js"
+  ],
+  "trustpanel-smartblock-section": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "trustpanel-smartblock-toggle-container": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "tryAgainButton": [
+   "toolkit/content/net-error-card.mjs"
+  ],
+  "turnOffPrimaryPassword": [
+   "browser/components/preferences/main.js"
+  ],
+  "urlbar-result-aria-group-": [
+   "browser/components/urlbar/private/RealtimeSuggestProvider.sys.mjs"
+  ],
+  "urlbar-split-view-button": [
+   "browser/base/content/navigator-toolbox.inc.xhtml",
+   "browser/components/tabbrowser/content/split-view-footer.js"
+  ],
+  "usePrimaryPassword": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "webSearch": [
+   "browser/components/preferences/home.js",
+   "browser/components/preferences/main.js"
+  ],
+  "widgets": [
+   "browser/components/preferences/home.js",
+   "browser/components/preferences/main.js"
+  ],
+  "widgetsEnabled": [
+   "browser/components/preferences/home.js"
+  ]
+ },
+ "cssids_removed": {
+  "appMenu-fxa-menu-message": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "browserContainersExtensionContent": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "dataMigration": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "defaultEngine": [
+   "browser/themes/shared/preferences/search.css"
+  ],
+  "newtab-search-text": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ]
+ },
+ "cssids_added": {
+  "ai-window-splitter": [
+   "browser/themes/shared/aiWindowSidebar.css"
+  ],
+  "appMenu-menu-message": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "app_description": [
+   "browser/extensions/webcompat/injections/css/1998361_doctolib.de-hide-app-recommendation.css"
+  ],
+  "browserContainersbox": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "choose-folder-button": [
+   "toolkit/content/widgets/moz-input-folder/moz-input-folder.css"
+  ],
+  "defaultEngineNormal": [
+   "browser/themes/shared/preferences/search.css"
+  ],
+  "dohProviderSelect": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "etpBannerEl": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "etpLevelWarning": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "experimentalCategory-reset": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "report-broken-site-panel-preview-items": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "report-broken-site-popup-blocked-trackers": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "report-broken-site-popup-preview-button": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "report-broken-site-popup-send-more-info-link": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "split-view-button": [
+   "browser/themes/shared/urlbar-searchbar.css"
+  ],
+  "split-view-button-icon": [
+   "browser/themes/shared/urlbar-searchbar.css"
+  ],
+  "statusPrimaryPassword": [
+   "browser/themes/shared/preferences/privacy.css"
+  ],
+  "tab-note-text": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "trustpanel-smartblock-section": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "trustpanel-smartblock-toggle-container": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ]
+ },
+ "classes_removed": {
+  "classic-callout": [
+   "browser/extensions/webcompat/injections/css/1994571-chick-fil-a.com-fix-icon-heights.css"
+  ],
+  "close-open-trending-searches": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "hover-only": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "no-handoff": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "trending-icon": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "trending-icon-wrapper": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "trending-info-wrapper": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "trending-search-item": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "trending-searches-context-menu": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "trending-searches-context-menu-wrapper": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "trending-searches-icon": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "trending-searches-list": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "trending-searches-list-item": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "trending-searches-list-items": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "trending-searches-list-view": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "trending-searches-list-view-header": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "trending-searches-pill-wrapper": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "trending-searches-title": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "trending-searches-title-wrapper": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ]
+ },
+ "classes_added": {
+  "MuiDrawer-root": [
+   "browser/extensions/webcompat/injections/css/1998361_doctolib.de-hide-app-recommendation.css"
+  ],
+  "ai-window-right-sidebar": [
+   "browser/themes/shared/aiWindowSidebar.css"
+  ],
+  "assigned": [
+   "browser/components/customkeys/content/customkeys.css"
+  ],
+  "change": [
+   "browser/components/customkeys/content/customkeys.css"
+  ],
+  "clear": [
+   "browser/components/customkeys/content/customkeys.css"
+  ],
+  "customized": [
+   "browser/components/customkeys/content/customkeys.css"
+  ],
+  "editing": [
+   "browser/components/customkeys/content/customkeys.css"
+  ],
+  "engines-list-container": [
+   "browser/components/preferences/widgets/sync-engine-list/sync-engines-list.css"
+  ],
+  "engines-list-wrapper": [
+   "browser/components/preferences/widgets/sync-engine-list/sync-engines-list.css"
+  ],
+  "entry": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "fixed_th1st": [
+   "browser/extensions/webcompat/injections/css/2000558-www.jal.co.jp-hide-app-recommendation.css"
+  ],
+  "newLabel": [
+   "browser/components/customkeys/content/customkeys.css"
+  ],
+  "panel-trigger": [
+   "toolkit/content/widgets/moz-select/moz-select.css"
+  ],
+  "qelp-step": [
+   "browser/extensions/webcompat/injections/css/1999770-configuraraparelhos.claro.com.br-fix-missing-text.css"
+  ],
+  "range-selector": [
+   "browser/extensions/webcompat/injections/css/bug1978572-store.renishaw.com-fix-range-sliders.css"
+  ],
+  "reset": [
+   "browser/components/customkeys/content/customkeys.css"
+  ],
+  "step-card": [
+   "browser/extensions/webcompat/injections/css/1999770-configuraraparelhos.claro.com.br-fix-missing-text.css"
+  ],
+  "sync-engine": [
+   "browser/components/preferences/widgets/sync-engine-list/sync-engines-list.css"
+  ],
+  "tab-note-editor-panel": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "tab-note-icon": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "tab-note-icon-overlay": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "text-content-wrapper": [
+   "browser/extensions/webcompat/injections/css/1999770-configuraraparelhos.claro.com.br-fix-missing-text.css"
+  ],
+  "widgets-section-container": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "widgets-title-container": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ]
+ },
+ "vardefs_removed": {
+  "--in-content-border-color": [
+   "toolkit/themes/shared/in-content/common-shared.css"
+  ],
+  "--in-content-box-border-color": [
+   "toolkit/themes/shared/in-content/common-shared.css"
+  ]
+ },
+ "vardefs_added": {
+  "--AT-page-padding-block-end": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "--AT-page-padding-block-start": [
+   "toolkit/components/translations/content/about-translations.css"
+  ],
+  "--ai-window-sidebar-width-default": [
+   "browser/themes/shared/aiWindowSidebar.css"
+  ],
+  "--border-color-selected": [
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--dialog-backdrop-color": [
+   "browser/themes/shared/tabbrowser/content-area.css"
+  ],
+  "--newtab-card-grid-layout-width": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "--promo-image-position": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "--select-max-width": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "--sidebar-backdrop-filter": [
+   "toolkit/components/pdfjs/content/web/viewer-geckoview.css",
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--tab-min-width-extra-icons": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "--tab-min-width-uidensity": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "--urlbar-container-border-padding": [
+   "browser/themes/shared/urlbar-searchbar.css"
+  ],
+  "--urlbar-container-border-width": [
+   "browser/themes/shared/urlbar-searchbar.css"
+  ],
+  "--widgets-card-width": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "--widgets-grid-gap": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "--widgets-max-cols": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ]
+ },
+ "words_gone": [
+  "--in-content-border-color",
+  "--in-content-box-border-color",
+  "ACTIVITY_STREAM_DEFAULT_FRECENCY",
+  "AboutConfigPrefsAPI",
+  "BROWSER_URLBAR_PLACEHOLDERNAME",
+  "BROWSING",
+  "CONTAINER_METHODS",
+  "CardSections_PREF_SEARCH_ENGINE",
+  "CardSections_PREF_TRENDING_SEARCH",
+  "CardSections_PREF_TRENDING_SEARCH_SYSTEM",
+  "CardSections_PREF_TRENDING_SEARCH_VARIANT",
+  "Compat",
+  "DEFAULT_FORM_HISTORY_NAME",
+  "DESKTOP_TO_MOBILE_ADOPTION_SIGNED_INTO_ACCOUNT_EU",
+  "DESKTOP_TO_MOBILE_ADOPTION_SIGNED_INTO_ACCOUNT_NON_EU",
+  "DefaultEngineDropDown",
+  "EVENT_STATS_PERIOD_MS",
+  "Edition",
+  "FRECENCY_THRESHOLD",
+  "Force-disable",
+  "FxAMenuMessage",
+  "INPUT_METHODS",
+  "LABELED_METRIC",
+  "LOCAL_FAVICON_SCHEMES",
+  "MAX_OHTTP_FAILURES_BEFORE_FALLBACK",
+  "MIN_DURATION_FOR_FALLBACK_MS",
+  "NIMBUS_VARIABLE_CONTILE_SOV_ENABLED",
+  "NimbusHelper",
+  "PREF_REFINED_CARDS_LAYOUT",
+  "PREF_SEARCH_ENGINE",
+  "PREF_SHOULD_INITIALIZE",
+  "PREF_SHOW_TRENDING_SEARCH",
+  "PREF_SHOW_TRENDING_SEARCH_SYSTEM",
+  "PREF_TRENDING_SEARCH",
+  "PREF_TRENDING_SEARCH_DEFAULT",
+  "PREF_TRENDING_SEARCH_SYSTEM",
+  "PREF_TRENDING_SEARCH_VARIANT",
+  "PREF_TRENDING_VARIANT",
+  "PREF_USER_TOPSITES",
+  "PanelUI-ipprotection-settings",
+  "PayPal",
+  "Pinterest",
+  "PreferenceConfigInfo",
+  "PreferenceSettingDepsMap",
+  "PreferenceSettingGetter",
+  "PreferenceSettingSetter",
+  "PreferenceSettingVisibleFunction",
+  "PreferencesSettingConfigControlAttributes",
+  "PreferencesSettingConfigDisabledFunction",
+  "PreferencesSettingConfigNestedControlOption",
+  "PreferencesSettingConfigNestedElementOption",
+  "PreferencesSettingConfigOnUserClickFunction",
+  "PreferencesSettingConfigSetupFunction",
+  "PreferencesSettingConfigTeardownFunction",
+  "PreferencesSettingGetControlConfigFunction",
+  "PreferencesSettingOnUserChangeFunction",
+  "ProxyResetHelper",
+  "RECOMMEND_BOOKMARKS_TOOLBAR",
+  "RECOMMEND_BOOKMARKS_TOOLBAR_1",
+  "RECOMMEND_BOOKMARKS_TOOLBAR_2A_ACCEPT",
+  "RECOMMEND_BOOKMARKS_TOOLBAR_2B_DECLINE",
+  "RPMGetInnerMostURI",
+  "SETTINGS_CONFIG",
+  "SettingNestedElementOption",
+  "Shorten",
+  "SignedOut",
+  "TEXT_FRAGMENTS_SHOW_CONTEXT_MENU",
+  "TRAINHOP_PREF_RANDOM_CONTENT_PROBABILITY_MICRO",
+  "TRENDING_SEARCH",
+  "TRENDING_SEARCH_CONTEXT_MENU_OPTIONS",
+  "TRENDING_SEARCH_DISMISS",
+  "TRENDING_SEARCH_IMPRESSION",
+  "TRENDING_SEARCH_LEARN_MORE",
+  "TRENDING_SEARCH_SUGGESTION_OPEN",
+  "TRENDING_SEARCH_TOGGLE_COLLAPSE",
+  "TRENDING_SEARCH_UPDATE",
+  "TRENDING_SEARCH_UPDATE_TIME",
+  "TikTok",
+  "Trending",
+  "TrendingSearch",
+  "TrendingSearchDismiss",
+  "TrendingSearchFeed",
+  "TrendingSearchLearnMore",
+  "TrendingSearches",
+  "Tuns",
+  "UserValue",
+  "VPNAddonHelper",
+  "Variant",
+  "Want",
+  "WinXP",
+  "Zoid",
+  "ZoneAwarePromise",
+  "_archiveEnabled",
+  "_checkHistoryValues",
+  "_cleanupObs",
+  "_compositionClosedPopup",
+  "_compositionState",
+  "_engineDropDown",
+  "_engineDropDownPrivate",
+  "_hasUpdates",
+  "_initDefaultEngines",
+  "_initShowSearchTermsCheckbox",
+  "_inputFieldEvents",
+  "_lastCheckState",
+  "_lastMode",
+  "_mouseOverFocus",
+  "_observeExtensionSettingChanged",
+  "_ohttpLastFailureTimeMs",
+  "_onBrowserSeparateDefaultEngineChange",
+  "_on_unload",
+  "_restoreEnabled",
+  "_separatePrivateDefaultEnabledPref",
+  "_separatePrivateDefaultPref",
+  "_trackMouseOver",
+  "_updatePrivateEngineDisplayBoxes",
+  "_updateSanitizeSettingsButton",
+  "a2680bca",
+  "aPrefs",
+  "aSearchBar",
+  "abortedRequests",
+  "about-glean-labeled-metric-warning",
+  "accuradio",
+  "addForAddOn",
+  "addonInstallBox",
+  "addressFieldSet",
+  "ammended",
+  "appMenu-fxa-menu-message",
+  "arrow-",
+  "assertZonePatched",
+  "attributionService",
+  "autoplayPermissionsLabel",
+  "autoplaySettingsRow",
+  "balamii",
+  "bookmarks-toolbar-callout-1-primary-button-label",
+  "bookmarks-toolbar-callout-1-secondary-button-label",
+  "bookmarks-toolbar-callout-1-subtitle",
+  "bookmarks-toolbar-callout-1-title",
+  "bookmarks-toolbar-callout-2a-primary-button-label",
+  "bookmarks-toolbar-callout-2a-secondary-button-label",
+  "bookmarks-toolbar-callout-2a-subtitle",
+  "bookmarks-toolbar-callout-2a-title",
+  "bookmarks-toolbar-callout-2b-primary-button-label",
+  "bookmarks-toolbar-callout-2b-secondary-button-label",
+  "bookmarks-toolbar-callout-2b-subtitle",
+  "bookmarks-toolbar-callout-2b-title",
+  "bookmarks-toolbar-dark",
+  "bookmarks-toolbar-light",
+  "brokenSiteReportBrowserInfo",
+  "brokenSiteReportBrowserInfoApp",
+  "brokenSiteReportBrowserInfoGraphics",
+  "brokenSiteReportBrowserInfoPrefs",
+  "brokenSiteReportBrowserInfoSecurity",
+  "brokenSiteReportBrowserInfoSystem",
+  "brokenSiteReportTabInfo",
+  "brokenSiteReportTabInfoAntitracking",
+  "brokenSiteReportTabInfoFrameworks",
+  "browser-containers-learn-more",
+  "browserContainersExtensionContent",
+  "browserContainersGroup",
+  "cameraPermissionsLabel",
+  "cameraSettingsRow",
+  "cardPreviewEnabledPref",
+  "checkBounds",
+  "checkBrowserContainers",
+  "checkRect",
+  "checkState",
+  "chick-fil-a",
+  "chosenPartners",
+  "cinemix",
+  "classic-callout",
+  "clearDataBox",
+  "close-open-trending-searches",
+  "closestGroupbox",
+  "constructFxAMessage",
+  "containersCheckbox",
+  "contamination",
+  "contextMenuHost",
+  "copyLinkSeparator",
+  "countermail",
+  "cozi",
+  "create_text_fragment",
+  "ctrlTab_mouseOverFocus",
+  "dapTelemetrySender",
+  "dapTelemetrySenderInternal",
+  "dataMigration",
+  "debugLoggingPrefPromise",
+  "dependentControl",
+  "dependentControlId",
+  "dependentControls",
+  "desktop-to-mobile-banner",
+  "desktop-to-mobile-eu-QR",
+  "desktop-to-mobile-headline",
+  "desktop-to-mobile-non-eu-QR",
+  "desktop-to-mobile-qr-code-alt",
+  "desktop-to-mobile-subtitle",
+  "devicesJson",
+  "disableContainersExtension",
+  "disabledPrefValue",
+  "documentchannel",
+  "dotOrigin",
+  "double-star-icon",
+  "downloadOptions",
+  "drag-drop-bookmark-dark",
+  "drag-drop-bookmark-light",
+  "driversJson",
+  "dublab",
+  "eNewlinesStripSurroundingWhitespace",
+  "eclectic24",
+  "emeUIEnabled",
+  "engineStore",
+  "enginesList",
+  "ensurePrivacyMicroControlUncheckedWhenDisabled",
+  "errorstate",
+  "excludeArgsFromCacheKey",
+  "existing-user-tou-update",
+  "existingEnrollment",
+  "expiredLastFailure",
+  "externalLinkOpenOverride",
+  "eyebuydirect",
+  "failedRequests",
+  "featuresJson",
+  "fetchHelper",
+  "fetchRemoteNormalHTTP",
+  "fetchRemoteObliviousHTTP",
+  "finalUserAgent",
+  "fip",
+  "firstSpocPosition",
+  "fixups",
+  "formAutofillFragment",
+  "formAutofillGroup",
+  "formAutofillGroupBox",
+  "formHistoryName",
+  "formHistoryParam",
+  "fxa-menu-message",
+  "fxa-menu-send-tab-to-device",
+  "fxviewtabrow-send-tab",
+  "gAntitracking",
+  "gBrowserInfo",
+  "gCookiesRejectWhenInvalid",
+  "gFrameworks",
+  "gGraphics",
+  "gSystem",
+  "gTabInfo",
+  "genai-header-options-button",
+  "getBoolPrefSync",
+  "getIconUrl",
+  "gmx",
+  "google_suggest",
+  "google_suggest_params",
+  "groupSimilarities",
+  "handleContextMenuShow",
+  "handleContextMenuUpdate",
+  "handleLinkOpen",
+  "handleResultKeyDown",
+  "handleSearchTelemetry",
+  "handleTrendingSearchUserEvent",
+  "hasOHTTPPrefs",
+  "history-dontremember-description",
+  "history-remember-description",
+  "history-remember-label",
+  "historyModeLabel",
+  "historyRememberPane",
+  "home-prefs-trending-search-description",
+  "home-prefs-trending-search-header",
+  "hover-only",
+  "icloud",
+  "iheart",
+  "immdiately",
+  "initAutoStartPrivateBrowsingReverter",
+  "initBrowserContainers",
+  "initializeHistoryMode",
+  "is143_144",
+  "is145AndUp",
+  "isFrecencyDecaying",
+  "isGoogle",
+  "isLNADisabled",
+  "isPunycode",
+  "isTrendingDefaultPref",
+  "isTrendingShowPref",
+  "jango",
+  "jslink",
+  "kalender",
+  "kcrw",
+  "kemenkeu",
+  "kexp",
+  "kolabnow",
+  "launcher-splitter",
+  "layoutExperiment",
+  "live365",
+  "loadTrendingSearch",
+  "loading-burst",
+  "localHostPermissionsLabel",
+  "localHostSettingsRow",
+  "localNetworkPermissionsLabel",
+  "localNetworkSettingsRow",
+  "locationPermissionsLabel",
+  "locationSettingsRow",
+  "loggingPrefPromise",
+  "login__container",
+  "mailfence",
+  "main-context-menu-send-to-device",
+  "mainOrdinal",
+  "manage-profiles",
+  "maxBounds",
+  "mayHaveTrendingSearch",
+  "maybeShowThumbsCheckbox",
+  "messagesByKey",
+  "micro-management",
+  "microControlHandler",
+  "microphonePermissionsLabel",
+  "microphoneSettingsRow",
+  "migrateToDevEdition",
+  "migration-enable",
+  "monitorsJson",
+  "moveTabToGroup",
+  "moz_places_afterupdate_frecency_trigger",
+  "mrec",
+  "navigator-bs",
+  "network-error",
+  "newlineHandling",
+  "newtab-custom-trending-search-toggle",
+  "newtab-custom-widget-trending-search-toggle",
+  "newtab-trending-searches-",
+  "newtab-trending-searches-dismiss",
+  "newtab-trending-searches-learn-more",
+  "newtab-trending-searches-title",
+  "nextElementInOrder",
+  "ng-star-inserted",
+  "no_op",
+  "no_suggestions",
+  "nonAsciiFormAction",
+  "nonAsciiOrigin",
+  "notificationPermissionsLabel",
+  "notificationPermissionsLearnMore",
+  "notificationSettingsRow",
+  "nsIEditor",
+  "nts",
+  "oHTTPEngineId",
+  "ohttpFailedRequestCount",
+  "ohttpFeatureGateEnabled",
+  "on-aftercustomization",
+  "onArrowClick",
+  "onContextMenuClick",
+  "onContextMenuKeyDown",
+  "onMigrationButtonCommand",
+  "onsyncfrompreference",
+  "optimistically",
+  "optionIconSrc",
+  "optionIconSrcMap",
+  "optionLabel",
+  "pandora",
+  "pane-experimental-description3",
+  "parent-controlled",
+  "perform_injections",
+  "permissions-addon-exceptions",
+  "permissions-addon-install-warning",
+  "permissions-autoplay",
+  "permissions-autoplay-settings",
+  "permissions-block-popups",
+  "permissions-block-popups-exceptions-button",
+  "permissions-camera",
+  "permissions-camera-settings",
+  "permissions-header",
+  "permissions-local-network",
+  "permissions-local-network-settings",
+  "permissions-localhost",
+  "permissions-localhost-settings",
+  "permissions-location",
+  "permissions-location-settings",
+  "permissions-microphone",
+  "permissions-microphone-settings",
+  "permissions-notification",
+  "permissions-notification-link",
+  "permissions-notification-settings",
+  "permissions-speaker",
+  "permissions-speaker-settings",
+  "permissions-xr",
+  "permissions-xr-settings",
+  "play-drm-content-learn-more",
+  "poisitions",
+  "possiblyRedactedNewTabPing",
+  "posteo",
+  "power1051",
+  "preferenceId",
+  "preferences-data-migration-description",
+  "preferences-data-migration-header",
+  "preferences-manage-profiles-description",
+  "preferences-manage-profiles-learn-more",
+  "preferences-profiles-header",
+  "prefsForKeepingHistory",
+  "privateBrowsingAutostart",
+  "privateBrowsingPref",
+  "proceedButton",
+  "profile-management-learn-more",
+  "promiseBlobAsDataURL",
+  "promiseImage",
+  "promiseRemoved",
+  "proxyManager",
+  "quora",
+  "radioguide",
+  "rankings",
+  "re-migration",
+  "re-targeted",
+  "readBackupErrorPref",
+  "readBrowserContainersCheckbox",
+  "readExternalLinkNextToActiveTab",
+  "readLinkTarget",
+  "readWarnAddonInstall",
+  "recommend-bookmarks-toolbar",
+  "recordIncompatibleFormats",
+  "recordMigrationFailure",
+  "recordPreferencesTelemetry",
+  "red-colored",
+  "redefines",
+  "refinedCards",
+  "rejectWhenInvalid",
+  "relocalized",
+  "requestCounter",
+  "request_counter",
+  "resultRef",
+  "reverter",
+  "runbox",
+  "rustIncompatibleLoginFormat",
+  "rustMigrationFailure",
+  "sakti",
+  "sanitizeOnShutdownPref",
+  "search-engine-default-desc-2",
+  "search-engine-default-header",
+  "search-engine-default-private-desc-2",
+  "search-separate-default-engine",
+  "searchSuggestionsOhttp",
+  "searchbar-go-button",
+  "searchbar-results",
+  "searchbar-searchmode-switcher",
+  "searchengine-menuitem",
+  "seb",
+  "separateDefault",
+  "separateEnabled",
+  "setDateTimePickerState",
+  "setDeferredTaskIntervalForTests",
+  "setUpLocalNetworkAccessPermissionUI",
+  "shouldShowTrendingSearch",
+  "shouldUseFeltPrivacyRefresh",
+  "show-fewer-bookmarks-recommendations",
+  "showAddressUI",
+  "showAlertNotification",
+  "showContainerSettings",
+  "showCreditCardUI",
+  "showSponsoredTopsites",
+  "showTopsites",
+  "siriusxm",
+  "smartTabGroupFeatureEnabled",
+  "sohoradiolondon",
+  "sovAllocation",
+  "soverin",
+  "speakerPermissionsLabel",
+  "speakerSettingsRow",
+  "specialPrefs",
+  "splitterOrdinal",
+  "spoc-topsites-positions",
+  "spocTopsitesAdTypes",
+  "spocTopsitesPlacement",
+  "spocTopsitesPlacementData",
+  "spocTopsitesPlacementEnabled",
+  "spocTopsitesPositions",
+  "spocTopsitesZoneIds",
+  "stackfield",
+  "successfulRequests",
+  "suggestOhttpEnabled",
+  "suggestionPromise",
+  "sync-to-mobile-button-label",
+  "tab-context-send-tabs-to-device",
+  "tabGroupSuggestionsCheckbox",
+  "tabs-group-header",
+  "termsOfUse",
+  "thumbsCheckbox",
+  "titan",
+  "titleSimilarities",
+  "toggleDoNotDisturbNotifications",
+  "topSitesContileSovEnabled",
+  "trending-icon",
+  "trending-icon-wrapper",
+  "trending-info-wrapper",
+  "trending-search-item",
+  "trending-search-section",
+  "trending-search-toggle",
+  "trending-searches",
+  "trending-searches-context-menu",
+  "trending-searches-context-menu-wrapper",
+  "trending-searches-icon",
+  "trending-searches-list",
+  "trending-searches-list-item",
+  "trending-searches-list-items",
+  "trending-searches-list-view",
+  "trending-searches-list-view-header",
+  "trending-searches-new-tab",
+  "trending-searches-pill-wrapper",
+  "trending-searches-title",
+  "trending-searches-title-wrapper",
+  "trendingEnabled",
+  "trendingSearch",
+  "trendingSearchDismiss",
+  "trendingSearchEnabled",
+  "trendingSearchImpression",
+  "trendingSearchSuggestionOpen",
+  "trendingSearchVariant",
+  "trendingVariant",
+  "trendingsearchfeed",
+  "tumblr",
+  "tunein",
+  "tuta",
+  "updateArchiveAndRestoreState",
+  "updateAutostart",
+  "updateCheckboxHidden",
+  "updateHistoryModePane",
+  "updateHistoryModePrefs",
+  "updatePrivacyMicroControls",
+  "urlbarinput",
+  "useTopsitesPlacement",
+  "usedOHTTP",
+  "usernameLineBreak",
+  "vintagefm",
+  "visibleControls",
+  "waving-fox",
+  "wavingFox",
+  "worldwidefm",
+  "writeExternalLinkNextToActiveTab",
+  "writeLinkTarget",
+  "xrPermissionsLabel",
+  "xrSettingsRow",
+  "zeeg",
+  "zoho",
+  "zoid-paypal-buttons-"
+ ],
+ "ccss_hits": {
+  "--in-content-box-border-color": [
+   "css/aboutaddons/addons_manager_alternative_appearance.css"
+  ]
+ }
+}

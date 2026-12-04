@@ -1,0 +1,28 @@
+wrote redo/raw/fx147: prefdiff jshidden release-checks release-vardiff prefledger prefscope, pref/<name>/
+## ledger prefs (release old->new, Nightly old->new, CSS on/off blocks, UI files)
+  sidebar.revamp                                rel False->False  ngt False->False  css 8/8  files 21->21  => off
+      new sidebar (#sidebar-main launcher, sidebar-panel-header; JS hides #sidebar-header). added fx141
+  sidebar.revamp.round-content-area             rel False->False  ngt True->True  css 2/0  files 1->1  => nightly-on
+      rounded content area next to the revamped sidebar. added fx141
+  browser.profiles.enabled                      rel False->False  ngt True->True  css 0/0  files 2->2  => nightly-on
+      profile manager UI (app menu, about:profiles). added fx141
+  browser.privatebrowsing.felt-privacy-v1       rel False->False  ngt False->False  css 5/0  files 4->4  => off
+      new private browsing UI. added fx141
+  security.certerrors.felt-privacy-v1           rel False->False  ngt False->False  css 1/0  files 2->2  => off
+      new certificate error pages. added fx141
+  browser.theme.native-theme                    rel None->None  ngt None->None  css 0/0  files 0->0  => absent
+      native (system) theme styling. added fx141
+  browser.urlbar.trustPanel.featureGate         rel False->False  ngt False->False  css 3/0  files 2->3  => off
+      trust panel: #trust-icon-container replaces #identity-icon-box / #tracking-protection-icon-container. added fx142
+  browser.search.widget.new                     rel False->False  ngt False->False  css 1/1  files 2->6  => off
+      new search bar: <moz-urlbar id="searchbar-new"> replaces #searchbar (hidden). added fx143
+## candidates (not in the ledger)
+  browser.tabs.dragDrop.multiselectStacking     rel False->True  ngt True->True  css 1/0  UI files 2
+  browser.tabs.notes.enabled                    rel False->False  ngt True->True  css 1/0  UI files 4
+  browser.translations.quickAction.enabled      rel None->False  ngt None->True  css 0/0  UI files 1
+  network.trr_ui.fallback_was_checked           rel None->True  ngt None->True  css 0/0  UI files 1
+  privacy.trackingprotection.harmfuladdon.enabled rel None->True  ngt None->True  css 0/0  UI files 1
+
+real	2m49.341s
+user	2m21.842s
+sys	0m20.648s

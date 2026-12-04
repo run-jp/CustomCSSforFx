@@ -1,0 +1,12 @@
+--border-color  [1 CCSS files]
+   - 
+   + var(--button-border-color)
+--button-border-color-ghost  [1 CCSS files]
+   - var(--color-accent-primary)
+   + var(--border-color-selected)
+--in-content-box-border-color  [1 CCSS files]
+   - -moz-DialogText | color-mix(in srgb, currentColor 41%, transparent) | var(--button-border-color)
+   + 
+--urlbar-container-padding  [1 CCSS files]
+   - 1px
+   + round(up, 1px, env(hairline))

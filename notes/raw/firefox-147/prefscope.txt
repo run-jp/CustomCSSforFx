@@ -1,0 +1,121 @@
+# sidebar.revamp
+## files mentioning it (23)
+   browser/app/profile/firefox.js
+   browser/base/content/browser-sets.js
+   browser/base/content/webext-panels.css
+   browser/base/content/webext-panels.js
+   browser/components/ProfileDataUpgrader.sys.mjs
+   browser/components/aboutwelcome/content/aboutwelcome.bundle.js
+   browser/components/asrouter/modules/FeatureCalloutMessages.sys.mjs
+   browser/components/customizableui/CustomizableUI.sys.mjs
+   browser/components/customizableui/CustomizableWidgets.sys.mjs
+   browser/components/customizableui/ToolbarContextMenu.sys.mjs
+   browser/components/genai/GenAI.sys.mjs
+   browser/components/genai/chat.css
+   browser/components/genai/chat.js
+   browser/components/preferences/main.inc.xhtml
+   browser/components/preferences/main.js
+   browser/components/sidebar/SidebarManager.sys.mjs
+   browser/components/sidebar/browser-sidebar.js
+   browser/themes/shared/browser-colors.css
+   browser/themes/shared/places/sidebar.css
+   browser/themes/shared/sidebar.css
+   browser/themes/shared/tabbrowser/content-area.css
+   browser/themes/shared/toolbarbutton-icons.css
+   toolkit/components/messaging-system/lib/SpecialMessageActions.sys.mjs
+## CSS, pref on: 2 identifiers, 1 used by CCSS
+   #tabbrowser-tabbox                            css/generalui/sidebar_show_on_hover_fx128.css
+## CSS, pref off: 1 identifiers, 1 used by CCSS
+   #sidebar-box                                  css/generalui/sidebar_header_icons_colorized.css css/generalui/sidebar_header_lwtheme.css css/generalui/sidebar_show_on_hover.css css/generalui/sidebar_show_on_hover_fx128.css …+1
+## JS in those files: 13 identifiers, 4 used by CCSS
+   #browser                                      css/tabs/tabs_below_main_content.css css/tabs/tabs_below_main_content_fx128-132.css css/toolbars/addonbar_move_bookmarks_toolbar_to_bottom.css css/toolbars/addonbar_move_bookmarks_toolbar_to_bottom_fx128-fx132.css
+   #sidebar-header                               css/generalui/sidebar_appearance_dark.css css/generalui/sidebar_appearance_dark_v2.css css/generalui/sidebar_appearance_grey.css css/generalui/sidebar_appearance_grey_v2.css …+4
+   #sidebar-main                                 css/generalui/sidebar_show_on_hover.css
+   #tabbrowser-tabbox                            css/generalui/sidebar_show_on_hover_fx128.css
+## identifiers only on the pref-on side or in its JS that CCSS does not use (10):
+   #customizationMenuSeparator #mainKeyset #sidebar-splitter #sidebar-switcher-megalist #sidebarRevampSeparator #toolbar-context-customize-sidebar #toolbar-context-toggle-vertical-tabs #webext-panels-browser .customize-context-moveToPanel .customize-context-removeFromToolbar
+
+# sidebar.revamp.round-content-area
+## files mentioning it (2)
+   browser/app/profile/firefox.js
+   browser/themes/shared/tabbrowser/content-area.css
+## CSS, pref on: 1 identifiers, 1 used by CCSS
+   #tabbrowser-tabbox                            css/generalui/sidebar_show_on_hover_fx128.css
+## CSS, pref off: 0 identifiers, 0 used by CCSS
+## JS in those files: 0 identifiers, 0 used by CCSS
+## identifiers only on the pref-on side or in its JS that CCSS does not use (0):
+   
+
+# browser.profiles.enabled
+## files mentioning it (3)
+   browser/app/profile/firefox.js
+   browser/components/asrouter/modules/ASRouterTargeting.sys.mjs
+   browser/components/profiles/SelectableProfileService.sys.mjs
+## CSS, pref on: 0 identifiers, 0 used by CCSS
+## CSS, pref off: 0 identifiers, 0 used by CCSS
+## JS in those files: 0 identifiers, 0 used by CCSS
+## identifiers only on the pref-on side or in its JS that CCSS does not use (0):
+   
+
+# browser.privatebrowsing.felt-privacy-v1
+## files mentioning it (6)
+   browser/app/profile/firefox.js
+   browser/base/content/browser.js
+   browser/components/privatebrowsing/content/aboutPrivateBrowsing.js
+   browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css
+   browser/themes/shared/tabbrowser/content-area.css
+   toolkit/modules/RemotePageAccessManager.sys.mjs
+## CSS, pref on: 13 identifiers, 0 used by CCSS
+## CSS, pref off: 0 identifiers, 0 used by CCSS
+## JS in those files: 4 identifiers, 0 used by CCSS
+## identifiers only on the pref-on side or in its JS that CCSS does not use (14):
+   #info-body #info-title #private-browsing-myths .below-search .fake-caret .fake-textbox .focused .info .info-border .private .promo .promo-visible .search-handoff-button .search-inner-wrapper
+
+# security.certerrors.felt-privacy-v1
+## files mentioning it (4)
+   browser/app/profile/firefox.js
+   toolkit/content/net-error-card.mjs
+   toolkit/modules/RemotePageAccessManager.sys.mjs
+   toolkit/themes/shared/aboutNetError.css
+## CSS, pref on: 4 identifiers, 0 used by CCSS
+## CSS, pref off: 0 identifiers, 0 used by CCSS
+## JS in those files: 0 identifiers, 0 used by CCSS
+## identifiers only on the pref-on side or in its JS that CCSS does not use (4):
+   #viewCertificate .felt-privacy-body .felt-privacy-container .img-container
+
+# browser.urlbar.trustPanel.featureGate
+## files mentioning it (4)
+   browser/app/profile/firefox.js
+   browser/base/content/browser-siteProtections.js
+   browser/themes/shared/identity-block/identity-block.css
+   browser/themes/shared/urlbar-searchbar.css
+## CSS, pref on: 13 identifiers, 6 used by CCSS
+   #identity-box                                 css/buttons/icons_custom_icons_fx88.css css/buttons/icons_custom_icons_fx88_colorized.css css/locationbar/ac_popup_megabar_compact_results.css css/locationbar/identitybox_colors.css …+9
+   #identity-icon-box                            css/locationbar/identitybox_padlock_icon_hidden.css css/locationbar/urlbar_background_color.css
+   #tracking-protection-icon-container           css/locationbar/icons_colorized.css css/locationbar/identitybox_colors.css css/locationbar/identitybox_padlock_icon_arrow.css css/locationbar/identitybox_padlock_icon_classic.css …+6
+   #urlbar-label-box                             css/locationbar/identitybox_colors.css css/locationbar/identitybox_labels_hidden.css
+   .urlbar-input-box                             css/locationbar/identitybox_colors.css
+   .urlbar-input-container                       css/buttons/icons_custom_icons_fx88.css css/buttons/icons_custom_icons_fx88_colorized.css css/locationbar/icons_colorized.css css/locationbar/identitybox_colors.css …+8
+## CSS, pref off: 0 identifiers, 0 used by CCSS
+## JS in those files: 0 identifiers, 0 used by CCSS
+## identifiers only on the pref-on side or in its JS that CCSS does not use (7):
+   #trust-icon-container #trust-label .file .inactive .searchmode-switcher .secure .warning
+
+# browser.search.widget.new
+## files mentioning it (7)
+   browser/app/profile/firefox.js
+   browser/base/content/browser-init.js
+   browser/components/search/SearchUIUtils.sys.mjs
+   browser/components/search/content/searchbar.js
+   browser/components/urlbar/UrlbarPrefs.sys.mjs
+   browser/components/urlbar/content/UrlbarInput.mjs
+   browser/themes/shared/urlbar-searchbar.css
+## CSS, pref on: 1 identifiers, 1 used by CCSS
+   #searchbar                                    css/generalui/increase_ui_font_size.css css/generalui/searchbar_go_button_hidden.css css/locationbar/compact_mode_reduce_fontsize.css css/locationbar/icons_colorized.css …+9
+## CSS, pref off: 1 identifiers, 0 used by CCSS
+## JS in those files: 8 identifiers, 2 used by CCSS
+   #toolbar-menubar                              config/color_variables_aeroglass.css config/color_variables_transparent.css css/appbutton/appbutton_in_titlebar.css css/appbutton/appbutton_in_titlebar_icon_only.css …+29
+   .searchbar-textbox                            css/generalui/increase_ui_font_size.css css/generalui/searchbar_go_button_hidden.css css/locationbar/compact_mode_reduce_fontsize.css css/locationbar/urlbar_background_color_dark.css …+1
+## identifiers only on the pref-on side or in its JS that CCSS does not use (6):
+   #documentDirection-separator #documentDirection-swap #helpSafeMode #searchbar-new #textfieldDirection-separator #textfieldDirection-swap
+
