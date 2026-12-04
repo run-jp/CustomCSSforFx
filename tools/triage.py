@@ -64,7 +64,26 @@ def collect1(o):
     for f in sorted(glob.glob(os.path.join(o,'pref','*','only-*.txt'))):
         p=os.path.basename(os.path.dirname(f)); m=os.path.basename(f)[5:-4]
         r+=items(f,'pref:%s:%s'%(p,m))
+    # variables that change differently with a ledger pref on (Nightly-only UI, early opt-in):
+    # every variable of pref/<name>/{on,off-to-on}-vardiff.txt whose entry is not the same
+    # in release-vardiff.txt (review, 2026-12-04: a change only in on-vardiff.txt passed)
+    base=blocks(os.path.join(o,'release-vardiff.txt'))
+    for p in sorted(os.listdir(os.path.join(o,'pref'))) if os.path.isdir(os.path.join(o,'pref')) else []:
+        for m in ('on','off-to-on'):
+            for k,b in blocks(os.path.join(o,'pref',p,m+'-vardiff.txt')).items():
+                lab='pref:%s:%s-vardiff'%(p,m)
+                if base.get(k)!=b and (k,lab) not in r: r.append((k,lab))
     return r
+def blocks(path):
+    # vardiff.py output: an unindented "--name  [...]" line, then its indented value lines
+    out={}; key=None
+    if not os.path.exists(path): return out
+    for line in open(path,encoding='utf-8',errors='ignore'):
+        line=line.rstrip('\n')
+        if not line.strip() or line.startswith('## '): continue
+        if not line.startswith(' '): key=line.split()[0]; out[key]=[line]
+        elif key: out[key].append(line)
+    return {k:'\n'.join(v) for k,v in out.items()}
 def rows(md):
     t=open(md,encoding='utf-8').read()
     i=t.find(HEAD)
