@@ -10,7 +10,7 @@ def walk(root):
         for f in fs:
             if f.endswith(EXT):
                 p=os.path.join(d,f)
-                try: yield os.path.relpath(p,root), open(p,encoding='utf-8',errors='ignore').read()
+                try: yield os.path.relpath(p,root).replace(os.sep,"/"), open(p,encoding='utf-8',errors='ignore').read()
                 except: pass
 ID_RE=re.compile(r'''\bid\s*[=:]\s*["']([A-Za-z][\w-]*)["']''')
 CSSID=re.compile(r'#([A-Za-z_][\w-]*)')

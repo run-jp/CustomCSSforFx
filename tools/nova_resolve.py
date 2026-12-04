@@ -46,4 +46,4 @@ for d,_,fs in os.walk(dst):
                     if u.startswith(pre): drop.add(os.path.join(dst,rep+u[len(pre):]))
         open(p,'w',encoding='utf-8').write(resolve(t))
 for p in drop:
-    if os.path.exists(p): os.remove(p); print('dropped',os.path.relpath(p,dst))
+    if os.path.exists(p): os.remove(p); print('dropped',os.path.relpath(p,dst).replace(os.sep,"/"))

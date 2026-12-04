@@ -34,7 +34,7 @@ if __name__=='__main__':
         for f in fs:
             if f.endswith('.css'):
                 p=os.path.join(d,f); t=strip_comments(open(p,encoding='utf-8',errors='ignore').read())
-                for m in set(re.findall(r'[#.][A-Za-z_][\w-]*',t)): used.setdefault(m,set()).add(os.path.relpath(p,sys.argv[3]))
+                for m in set(re.findall(r'[#.][A-Za-z_][\w-]*',t)): used.setdefault(m,set()).add(os.path.relpath(p,sys.argv[3]).replace(os.sep,"/"))
     for k in sorted(set(a)|set(b)):
         if k not in used or a.get(k,set())==b.get(k,set()): continue
         if k not in a or k not in b: continue  # vanished/new identifiers are uidiff's job

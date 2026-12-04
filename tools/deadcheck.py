@@ -31,4 +31,4 @@ for p in seen:
     toks.update(v for v in re.findall(r'var\((--[\w-]+)',t))
     defined=set(re.findall(r'(--[\w-]+)\s*:',t))
     missing=sorted(x for x in toks if x not in words and x not in defined)
-    if missing: print(os.path.relpath(p,ccss)+':', ' '.join(missing))
+    if missing: print(os.path.relpath(p,ccss).replace(os.sep,"/")+':', ' '.join(missing))

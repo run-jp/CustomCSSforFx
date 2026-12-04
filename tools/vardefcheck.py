@@ -8,6 +8,6 @@ for r,_,fs in os.walk(sys.argv[2]):
         if not f.endswith('.css'): continue
         p=os.path.join(r,f); t=re.sub(r'/\*.*?\*/','',open(p,encoding='utf-8',errors='ignore').read(),flags=re.S)
         ccdef.update(re.findall(r'(--[\w-]+)\s*:',t))
-        for v in re.findall(r'var\((--[\w-]+)',t): use.setdefault(v,set()).add(os.path.relpath(p,sys.argv[2]))
+        for v in re.findall(r'var\((--[\w-]+)',t): use.setdefault(v,set()).add(os.path.relpath(p,sys.argv[2]).replace(os.sep,"/"))
 for v in sorted(rem & set(use)):
     print(v, '(also defined in CCSS)' if v in ccdef else '', len(use[v]), sorted(use[v])[:5])

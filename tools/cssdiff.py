@@ -77,7 +77,7 @@ def collect(root,paths):
         files=[full] if os.path.isfile(full) else [os.path.join(d,f) for d,_,fs in os.walk(full) for f in fs if f.endswith('.css') and not re.search(r'/tests?/',d)]
         for f in files:
             if not os.path.exists(f): continue
-            r=os.path.relpath(f,root)
+            r=os.path.relpath(f,root).replace(os.sep,"/")
             out[r]=set(rules(strip_comments(open(f,encoding='utf-8',errors='ignore').read())))
     return out
 def main():

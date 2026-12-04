@@ -17,6 +17,6 @@ for r,_,fs in os.walk(sys.argv[3]):
             p=os.path.join(r,f); t=re.sub(r'/\*.*?\*/','',open(p,encoding='utf-8',errors='ignore').read(),flags=re.S)
             ccuse=set(re.findall(r'var\(\s*(--[\w-]+)',t))
             for v in re.findall(r'(--[\w-]+)\s*:',t):
-                if v not in ccuse: ccdef.setdefault(v,set()).add(os.path.relpath(p,sys.argv[3]))
+                if v not in ccuse: ccdef.setdefault(v,set()).add(os.path.relpath(p,sys.argv[3]).replace(os.sep,"/"))
 for v in sorted((old-new)&set(ccdef)):
     print(v, len(ccdef[v]), sorted(ccdef[v])[:6])

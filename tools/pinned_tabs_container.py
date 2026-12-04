@@ -17,5 +17,5 @@ for d,_,fs in os.walk(sys.argv[1]):
             if 'pinnedtabs' in l or ':is(#tabbrowser-arrowscrollbox' in l: continue
             new=PAT.sub(':is(#tabbrowser-arrowscrollbox, #pinned-tabs-container)',l)
             if new!=l: L[i]=new; c+=1
-        if c: open(p,'w',encoding='utf-8').write('\n'.join(L)); print(c,os.path.relpath(p,sys.argv[1])); n+=c
+        if c: open(p,'w',encoding='utf-8').write('\n'.join(L)); print(c,os.path.relpath(p,sys.argv[1]).replace(os.sep,"/")); n+=c
 print('total',n)

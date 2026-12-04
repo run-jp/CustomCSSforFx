@@ -15,9 +15,9 @@ for r,_,fs in os.walk(sys.argv[2]):
         for blk in re.findall(r'([^{}]+)\{',t):
             if ':' in blk and ';' in blk: blk=blk.split(';')[-1]
             for m in re.findall(r'#([A-Za-z_][\w-]*)',blk):
-                if m in ids and m not in gone: hits.setdefault('#'+m,set()).add(os.path.relpath(p,sys.argv[2]))
+                if m in ids and m not in gone: hits.setdefault('#'+m,set()).add(os.path.relpath(p,sys.argv[2]).replace(os.sep,"/"))
             for m in re.findall(r'(?<![\w-])\.([A-Za-z_][\w-]*)',blk):
-                if m in cls and m not in gone: hits.setdefault('.'+m,set()).add(os.path.relpath(p,sys.argv[2]))
+                if m in cls and m not in gone: hits.setdefault('.'+m,set()).add(os.path.relpath(p,sys.argv[2]).replace(os.sep,"/"))
 if len(sys.argv)>3:
     cand={k[1:] for k in hits if k[0]=='#'}; alive=set()
     for d,_,fs in os.walk(sys.argv[3]):

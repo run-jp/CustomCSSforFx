@@ -20,7 +20,7 @@ def collect(root):
             for m in PAT.finditer(open(p,encoding='utf-8',errors='ignore').read()):
                 v=(m.group(2) or m.group(3) or '').strip()
                 if v in ('false',', false'): continue
-                res.setdefault('#'+m.group(1),set()).add(os.path.relpath(p,root)+': '+re.sub(r'\s+',' ',m.group(0))[:110])
+                res.setdefault('#'+m.group(1),set()).add(os.path.relpath(p,root).replace(os.sep,"/")+': '+re.sub(r'\s+',' ',m.group(0))[:110])
     return res
 if __name__=='__main__':
     a=collect(sys.argv[1]); b=collect(sys.argv[2])
@@ -30,7 +30,7 @@ if __name__=='__main__':
         for f in fs:
             if f.endswith('.css'):
                 p=os.path.join(d,f); t=re.sub(r'/\*.*?\*/','',open(p,encoding='utf-8',errors='ignore').read(),flags=re.S)
-                for m in set(re.findall(r'#[A-Za-z_][\w-]*',t)): used.setdefault(m,set()).add(os.path.relpath(p,sys.argv[3]))
+                for m in set(re.findall(r'#[A-Za-z_][\w-]*',t)): used.setdefault(m,set()).add(os.path.relpath(p,sys.argv[3]).replace(os.sep,"/"))
     for k in sorted(b):
         new=b[k]-a.get(k,set())
         if k in used and new:
@@ -48,4 +48,4 @@ if __name__=='__main__':
                 for m in PAT.finditer(src):
                     k='#'+m.group(1)
                     if k in used:
-                        print(k,len(used[k]),sorted(used[k])[:3],'<-',os.path.relpath(p,sys.argv[2]),'('+','.join(hit)+'):',re.sub(r'\s+',' ',m.group(0))[:80])
+                        print(k,len(used[k]),sorted(used[k])[:3],'<-',os.path.relpath(p,sys.argv[2]).replace(os.sep,"/"),'('+','.join(hit)+'):',re.sub(r'\s+',' ',m.group(0))[:80])

@@ -33,7 +33,7 @@ def load(tree):
         if re.search(r'/tests?(/|$)',d): continue
         for f in fs:
             if not f.endswith(('.css','.js','.mjs','.xhtml','.inc','.html')): continue
-            p=os.path.join(d,f); r=os.path.relpath(p,tree)
+            p=os.path.join(d,f); r=os.path.relpath(p,tree).replace(os.sep,"/")
             if not r.startswith(UI): continue
             t=open(p,encoding='utf-8',errors='ignore').read(); text[r]=t
             if f.endswith('.css'): css[r]=strip_comments(t)

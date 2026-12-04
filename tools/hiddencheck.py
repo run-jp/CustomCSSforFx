@@ -77,7 +77,7 @@ def hidden(root):
                 if not re.search(r'(^|;|\s)display\s*:\s*none\b',decl): continue
                 for s in sels:
                     last=re.split(r'[\s>+~]+',s.strip())[-1]
-                    if re.fullmatch(r'[#.][\w-]+',last): res.setdefault(last,set()).add(os.path.relpath(p,root)+': '+re.sub(r'\s+',' ',s.strip())[:120])
+                    if re.fullmatch(r'[#.][\w-]+',last): res.setdefault(last,set()).add(os.path.relpath(p,root).replace(os.sep,"/")+': '+re.sub(r'\s+',' ',s.strip())[:120])
     return res
 if __name__=='__main__':
     a=hidden(sys.argv[1]); b=hidden(sys.argv[2])
@@ -86,7 +86,7 @@ if __name__=='__main__':
         for f in fs:
             if f.endswith('.css'):
                 p=os.path.join(d,f); t=strip_comments(open(p,encoding='utf-8',errors='ignore').read())
-                for m in set(re.findall(r'[#.][A-Za-z_][\w-]*',t)): used.setdefault(m,set()).add(os.path.relpath(p,sys.argv[3]))
+                for m in set(re.findall(r'[#.][A-Za-z_][\w-]*',t)): used.setdefault(m,set()).add(os.path.relpath(p,sys.argv[3]).replace(os.sep,"/"))
     for k in sorted(set(b)-set(a)):
         if k in used:
             u=sorted(used[k]); print(k,len(u),u[:4]); [print('    hidden by',x) for x in sorted(b[k])[:3]]

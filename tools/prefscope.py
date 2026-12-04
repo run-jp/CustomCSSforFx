@@ -55,7 +55,7 @@ def ccss_idents(root):
             for head in re.findall(r'([^{};]+)\{',t):
                 if head.strip().startswith('@'): continue
                 for kind,name in IDENT.findall(re.sub(r'\[[^\]]*\]|"[^"]*"','',head)):
-                    use.setdefault(kind+name,set()).add(os.path.relpath(p,root))
+                    use.setdefault(kind+name,set()).add(os.path.relpath(p,root).replace(os.sep,"/"))
     return use
 def main():
     tree,ccss,prefs=sys.argv[1],sys.argv[2],sys.argv[3:]
@@ -65,7 +65,7 @@ def main():
         if re.search(r'/tests?(/|$)',d): continue
         for f in fs:
             if f.endswith(EXT):
-                p=os.path.join(d,f); files[os.path.relpath(p,tree)]=open(p,encoding='utf-8',errors='ignore').read()
+                p=os.path.join(d,f); files[os.path.relpath(p,tree).replace(os.sep,"/")]=open(p,encoding='utf-8',errors='ignore').read()
     for pref in prefs:
         print('#',pref)
         hit=sorted(r for r,t in files.items() if pref in t)
