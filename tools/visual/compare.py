@@ -28,6 +28,9 @@ ap.add_argument('--label-b', default='')
 ap.add_argument('--tolerance', type=int, default=24)
 a = ap.parse_args()
 V.assert_outside_repo(a.out)
+for side in (a.a, a.b):
+    if not os.path.isdir(side):
+        raise SystemExit(f'no capture folder: {side}')
 
 
 def canvas(im, w, h):
@@ -232,4 +235,8 @@ if problems:
     print('capture failures (not compared; shown as 撮影失敗 in the report):')
     for (c, s), pr in problems.items():
         print(f'  {c} {s}: {pr}')
+    sys.exit(1)
+pairs = sum(1 for r in rows if r['changed'] >= 0)
+if not pairs:  # no case or no scene that both sides captured (review, 2026-12-04)
+    print('nothing compared: the two sets have no case/scene in common')
     sys.exit(1)
