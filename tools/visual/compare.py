@@ -125,9 +125,21 @@ la = a.label_a or os.path.basename(os.path.normpath(a.a))
 lb = a.label_b or os.path.basename(os.path.normpath(a.b))
 img = os.path.join(a.out, 'img')
 os.makedirs(img, exist_ok=True)
-case_list = [c for c in cases.NAMES if os.path.isdir(os.path.join(a.a, c)) or os.path.isdir(os.path.join(a.b, c))]
 rows = []
 problems = {}  # (case, 'A' or 'B') -> text
+# a case shoot.py planned (planned.json) but left no folder for, because it stopped before
+# it, is a capture failure, not "one side only" (review, 2026-12-05). Cases left out with
+# --cases are not planned.
+planned = set()
+for side, d in (('A', a.a), ('B', a.b)):
+    pl, bad = V.read_planned(d)
+    if bad:
+        problems[('(set)', side)] = bad
+    for c in pl or []:
+        planned.add(c)
+        if not os.path.isdir(os.path.join(d, c)):
+            problems[(c, side)] = '予定していたケースが撮れていない(撮影が途中で止まった)'
+case_list = [c for c in cases.NAMES if os.path.isdir(os.path.join(a.a, c)) or os.path.isdir(os.path.join(a.b, c)) or c in planned]
 for c in case_list:
     fa, pra = captured(a.a, c)
     fb, prb = captured(a.b, c)

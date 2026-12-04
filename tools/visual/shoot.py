@@ -49,6 +49,12 @@ if os.path.isdir(out) and os.listdir(out):
 os.makedirs(out, exist_ok=True)
 with open(os.path.join(out, MARK), 'w', encoding='utf-8') as f:
     f.write(f'{a.fx} {a.rev}\n')
+# the cases this run is to shoot, written before the first one: compare.py tells a case left
+# out on purpose (--cases) from one the run never reached (review, 2026-12-05: a run stopped
+# after one of two cases compared as "one side only" with exit code 0)
+with open(os.path.join(out, V.PLANNED + '.tmp'), 'w', encoding='utf-8') as f:
+    json.dump({'cases': todo, 'fx': a.fx, 'rev': a.rev}, f, ensure_ascii=False, indent=2)
+os.replace(os.path.join(out, V.PLANNED + '.tmp'), os.path.join(out, V.PLANNED))
 start = time.time()
 env = dict(os.environ, PYTHONIOENCODING='utf-8')
 

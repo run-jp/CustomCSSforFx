@@ -48,6 +48,24 @@ def short_rev(rev):
 
 # ---------------------------------------------------------------- case.json
 CASE_STR = ('case', 'why', 'rev', 'commit', 'firefox', 'time')
+PLANNED = 'planned.json'  # the cases shoot.py was asked to shoot, written at its start
+
+
+def read_planned(d):
+    """(list of case names, None), (None, None) for a set without planned.json (made before
+    2026-12-05), or (None, what is wrong)"""
+    p = os.path.join(d, PLANNED)
+    if not os.path.exists(p):
+        return None, None
+    try:
+        with open(p, encoding='utf-8-sig') as f:
+            m = json.load(f)
+    except (OSError, ValueError) as e:
+        return None, f'{PLANNED} unreadable ({type(e).__name__})'
+    v = m.get('cases') if isinstance(m, dict) else None
+    if not isinstance(v, list) or not all(isinstance(x, str) for x in v):
+        return None, f'{PLANNED}: "cases" is not a list of strings'
+    return v, None
 CASE_LIST = ('scenes', 'failed', 'options')
 
 
