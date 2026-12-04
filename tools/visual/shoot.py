@@ -58,8 +58,15 @@ def result(c):
     p = os.path.join(out, c, 'case.json')
     if not os.path.exists(p):
         return 'no case.json'
-    with open(p, encoding='utf-8') as f:
-        m = json.load(f)
+    # a case.json that cannot be read is this case's failure, not the end of the whole run
+    # (review, 2026-12-05: a half-written one stopped shoot.py with a JSONDecodeError)
+    try:
+        with open(p, encoding='utf-8') as f:
+            m = json.load(f)
+        if not isinstance(m, dict) or not isinstance(m.get('failed', []), list):
+            raise ValueError('not a case.json object')
+    except (OSError, ValueError) as e:
+        return f'case.json unreadable ({type(e).__name__})'
     return f'failed scenes: {",".join(m["failed"])}' if m.get('failed') else None
 
 

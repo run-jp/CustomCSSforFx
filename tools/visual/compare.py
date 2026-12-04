@@ -82,8 +82,13 @@ def crop(pa, pb, pout, x0, y0, x1, y1):
 def meta(d, c):
     p = os.path.join(d, c, 'case.json')
     if os.path.exists(p):
-        with open(p, encoding='utf-8-sig') as f:
-            return json.load(f)
+        # an unreadable case.json is that case's capture failure (review, 2026-12-05)
+        try:
+            with open(p, encoding='utf-8-sig') as f:
+                m = json.load(f)
+        except (OSError, ValueError):
+            return None
+        return m if isinstance(m, dict) else None
     return None
 
 
@@ -93,6 +98,8 @@ def captured(d, c):
     if not os.path.isdir(cd):
         return None, None
     m = meta(d, c)
+    if m is None and os.path.exists(os.path.join(cd, 'case.json')):
+        return set(), 'case.json が読めない(書きかけ・壊れている)'
     if m is None:
         return set(), 'case.json なし(撮影が途中で止まった)'
     if 'files' in m:

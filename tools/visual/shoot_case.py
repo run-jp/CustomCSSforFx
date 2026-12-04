@@ -358,7 +358,11 @@ for scene in scenes:
 
 meta = dict(case=a.case, why=d['why'], rev=a.rev, commit=V.short_rev(a.rev), firefox=setup['version'], options=log,
             scenes=done, failed=failed, files=written, time=time.strftime('%Y-%m-%dT%H:%M:%S'))
-with open(os.path.join(a.out_dir, 'case.json'), 'w', encoding='utf-8') as f:
+# written to a temporary name and then renamed, so that a run stopped while writing leaves no
+# half-written case.json (review, 2026-12-05: shoot.py stopped on a JSONDecodeError)
+cj = os.path.join(a.out_dir, 'case.json')
+with open(cj + '.tmp', 'w', encoding='utf-8') as f:
     json.dump(meta, f, ensure_ascii=False, indent=2)
+os.replace(cj + '.tmp', cj)
 V.stop_fx()
 print(f'case {a.case} done: {len(done)} scenes, failed: {",".join(failed)}', flush=True)
