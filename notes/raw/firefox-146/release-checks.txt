@@ -1,0 +1,18 @@
+## identifiers that vanished entirely (ccss_hits)
+## #id / .class gone as that kind (word may survive)
+## var() used by CCSS whose definition is gone
+## variables CCSS overrides that Firefox stopped reading
+## [attr="true"] selectors vs toggleAttribute
+lwtheme-image value-uses 1->0 toggleAttribute 0->1  CCSS files 4
+## #id/.class newly hidden by Firefox's own CSS (display: none)
+.tabbrowser-tab 49 ['config/custom_tab_color_settings.css', 'config/custom_tab_text_settings.css', 'css/generalui/close_icon_firefox3.css', 'css/generalui/close_icon_gchrome.css']
+    hidden by browser/themes/shared/tabbrowser/tabs.css: #tabbrowser-tabs[orient="vertical"] tab-group > tab-split-view-wrapper > .tabbrowser-tab
+.urlbarView-button-result-menu 2 ['css/locationbar/ac_popup_megabar_title_and_url_50percent_width.css', 'css/locationbar/ac_popup_megabar_url_only.css']
+    hidden by browser/themes/shared/urlbarView.css: .urlbarView-button-result-menu
+## layout declarations (position/overflow/display/contain/box-sizing) changed for #id/.class CCSS uses
+.panel-header 2 ['css/buttons/unified_extensions_button_popup_icons_only.css', 'css/buttons/unified_extensions_button_popup_icons_only_horizontal.css']
+   - display: none
+.search-wrapper 1 ['css/aboutnewtab/dark_appearance.css']
+   + display: flex
+.tabbrowser-tab 49 ['config/custom_tab_color_settings.css', 'config/custom_tab_text_settings.css', 'css/generalui/close_icon_firefox3.css']
+   + overflow: visible

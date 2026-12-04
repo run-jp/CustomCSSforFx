@@ -1,0 +1,36 @@
+--arrowpanel-background  [1 CCSS files]
+   - 
+   + light-dark(white, rgb(66, 65, 77))
+--arrowpanel-color  [1 CCSS files]
+   - 
+   + light-dark(black, rgb(251, 251, 254))
+--chrome-content-separator-color  [1 CCSS files]
+   - 
+   + light-dark(rgb(204, 204, 204), hsl(240, 5%, 5%))
+--focus-outline-color  [2 CCSS files]
+   - var(--in-content-item-selected-text)
+   + var(--text-color-accent-primary-selected)
+--link-color  [1 CCSS files]
+   - 
+   + light-dark(rgb(0, 97, 224), rgb(0, 221, 255))
+--tab-min-height  [12 CCSS files]
+   - 
+   + 32px
+--tab-selected-bgcolor  [4 CCSS files]
+   - 
+   + color-mix(in srgb, -moz-dialog 75%, white) | light-dark(rgb(255, 255, 255), rgba(106, 106, 120, 0.7))
+--toolbar-bgcolor  [16 CCSS files]
+   - 
+   + light-dark(#f9f9fb, rgb(43, 42, 51))
+--toolbar-color  [3 CCSS files]
+   - 
+   + light-dark(rgb(21, 20, 26), rgb(251, 251, 254))
+--toolbar-field-color  [2 CCSS files]
+   - 
+   + light-dark(rgb(21, 20, 26), rgb(251, 251, 254))
+--toolbar-field-focus-background-color  [2 CCSS files]
+   - 
+   + light-dark(white, rgb(66, 65, 77))
+--toolbar-field-focus-color  [2 CCSS files]
+   - 
+   + light-dark(black, rgb(251, 251, 254))

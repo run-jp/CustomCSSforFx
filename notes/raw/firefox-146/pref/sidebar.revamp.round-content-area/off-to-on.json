@@ -1,0 +1,1518 @@
+{
+ "ids_removed": {
+  "addressbar-firefox-suggest-data-collection": [
+   "browser/components/preferences/privacy.inc.xhtml",
+   "browser/components/preferences/search.inc.xhtml"
+  ],
+  "addressbar-locbar-engines-option": [
+   "browser/components/preferences/search.inc.xhtml"
+  ],
+  "addressbar-locbar-suggest-nonsponsored-desc": [
+   "browser/components/preferences/search.inc.xhtml"
+  ],
+  "addressbar-locbar-suggest-nonsponsored-option": [
+   "browser/components/preferences/search.inc.xhtml"
+  ],
+  "addressbar-suggest": [
+   "browser/components/preferences/search.inc.xhtml"
+  ],
+  "animation-rings": [
+   "browser/components/ipprotection/content/ipprotection-content.mjs"
+  ],
+  "appmenu-other-protection-header": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "colors-background": [
+   "browser/components/preferences/dialogs/colors.xhtml"
+  ],
+  "colors-text-header": [
+   "browser/components/preferences/dialogs/colors.xhtml"
+  ],
+  "colors-unvisited-links": [
+   "browser/components/preferences/dialogs/colors.xhtml"
+  ],
+  "colors-visited-links": [
+   "browser/components/preferences/dialogs/colors.xhtml"
+  ],
+  "context-keywordfield": [
+   "browser/base/content/browser-context.inc"
+  ],
+  "dataBackupSection": [
+   "browser/components/preferences/sync.inc.xhtml"
+  ],
+  "firefoxSuggestDataCollectionPrivacyToggle": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "firefoxSuggestDataCollectionSearchToggle": [
+   "browser/components/preferences/search.inc.xhtml"
+  ],
+  "firefoxSuggestNonsponsored": [
+   "browser/components/preferences/search.inc.xhtml"
+  ],
+  "flag-wrapper": [
+   "browser/components/ipprotection/content/ipprotection-flag.mjs"
+  ],
+  "ipprotection-header-title": [
+   "browser/components/ipprotection/content/ipprotection-header.mjs"
+  ],
+  "ipprotection-header-title-and-badge": [
+   "browser/components/ipprotection/content/ipprotection-header.mjs"
+  ],
+  "ipprotection-header-wrapper": [
+   "browser/components/ipprotection/content/ipprotection-header.mjs"
+  ],
+  "ipprotection-help-button": [
+   "browser/components/ipprotection/content/ipprotection-header.mjs"
+  ],
+  "link-preview-setup": [
+   "browser/components/genai/content/link-preview-card.mjs"
+  ],
+  "link-preview-setup-faster-next-time": [
+   "browser/components/genai/content/link-preview-card.mjs"
+  ],
+  "list-feed-title": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "location-icon": [
+   "browser/components/ipprotection/content/ipprotection-flag.mjs"
+  ],
+  "location-name": [
+   "browser/components/ipprotection/content/ipprotection-flag.mjs"
+  ],
+  "location-wrapper": [
+   "browser/components/ipprotection/content/ipprotection-content.mjs"
+  ],
+  "main-context-menu-keyword": [
+   "browser/base/content/browser-context.inc"
+  ],
+  "newtab-menu-about-fakespot": [
+   "browser/extensions/newtab/content-src/lib/link-menu-options.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "restored-from-backup-error-subtitle": [
+   "browser/components/backup/content/restore-from-backup.mjs"
+  ],
+  "select-translations-panel-beta-icon": [
+   "browser/components/translations/content/selectTranslationsPanel.inc.xhtml"
+  ],
+  "select-translations-panel-beta-icon-wrapper": [
+   "browser/components/translations/content/selectTranslationsPanel.inc.xhtml"
+  ],
+  "settings-data-backup-toggle": [
+   "browser/components/backup/content/backup-settings.mjs"
+  ],
+  "status-card-animation": [
+   "browser/components/ipprotection/content/ipprotection-content.mjs"
+  ],
+  "thepreviewimage": [
+   "browser/base/content/pageinfo/pageInfo.js",
+   "browser/base/content/pageinfo/pageInfo.xhtml"
+  ],
+  "turn-on-scheduled-backups-location-default-folder": [
+   "browser/components/backup/content/turn-on-scheduled-backups.mjs"
+  ]
+ },
+ "ids_added": {
+  "ArtstationLogin": [
+   "browser/extensions/webcompat/data/shims.js"
+  ],
+  "CambridgeDictionaryLogin": [
+   "browser/extensions/webcompat/data/shims.js"
+  ],
+  "PanelUI-ipprotection-content": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "PanelUI-ipprotection-header": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "about-glean-metrics-table-settings-button": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "about-glean-metrics-table-settings-category-general": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "about-glean-metrics-table-settings-category-visualizations": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "about-glean-metrics-table-settings-category-visualizations-histogram": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "about-glean-metrics-table-settings-category-visualizations-timeline": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "about-glean-metrics-table-settings-hide-empty-value-rows": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "about-glean-metrics-table-settings-histograms-box-padding": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "about-glean-metrics-table-settings-histograms-chart-max": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "about-glean-metrics-table-settings-histograms-chart-padding": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "about-glean-metrics-table-settings-histograms-left-padding": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "about-glean-metrics-table-settings-histograms-scaled-max": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "about-glean-metrics-table-settings-timelines-chart-padding": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "about-glean-metrics-table-settings-timelines-circle-radius": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "about-glean-metrics-table-settings-timelines-height": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "about-glean-metrics-table-settings-timelines-vertical-line-x-offset": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "about-glean-metrics-table-settings-timelines-vertical-line-y-offset": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "about-glean-metrics-table-settings-timelines-width": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "about-glean-metrics-table-settings-title": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "about-glean-metrics-table-settings-visualization-example": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "acceptLanguages": [
+   "browser/components/preferences/dialogs/languages.js"
+  ],
+  "addressbar-firefox-suggest-online": [
+   "browser/components/preferences/search.inc.xhtml"
+  ],
+  "addressbar-locbar-engines-option-1": [
+   "browser/components/preferences/search.inc.xhtml"
+  ],
+  "addressbar-locbar-suggest-all-option": [
+   "browser/components/preferences/search.inc.xhtml"
+  ],
+  "addressbar-locbar-suggest-all-option-desc": [
+   "browser/components/preferences/search.inc.xhtml"
+  ],
+  "addressbar-suggest-1": [
+   "browser/components/preferences/search.inc.xhtml"
+  ],
+  "appmenu-other-protection-header2": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "back-nav-button-title": [
+   "toolkit/content/widgets/moz-page-header/moz-page-header.mjs"
+  ],
+  "backup-file-restore-file-validation-error": [
+   "browser/components/backup/content/restore-from-backup.mjs"
+  ],
+  "backup-in-progress-message": [
+   "browser/components/backup/content/backup-settings.mjs"
+  ],
+  "button1": [
+   "toolkit/content/widgets/moz-box-group/moz-box-group.stories.mjs"
+  ],
+  "button2": [
+   "toolkit/content/widgets/moz-box-group/moz-box-group.stories.mjs"
+  ],
+  "certErrorBodyTitle": [
+   "toolkit/content/net-error-card.mjs"
+  ],
+  "certErrorIntro": [
+   "toolkit/content/net-error-card.mjs"
+  ],
+  "colors-links-unvisited": [
+   "browser/components/preferences/dialogs/colors.xhtml"
+  ],
+  "colors-links-visited": [
+   "browser/components/preferences/dialogs/colors.xhtml"
+  ],
+  "colors-text": [
+   "browser/components/preferences/dialogs/colors.xhtml"
+  ],
+  "colors-text-background": [
+   "browser/components/preferences/dialogs/colors.xhtml"
+  ],
+  "context_moveTabToSplitView": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "context_separateSplitView": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "copied-profile-page-header": [
+   "browser/components/profiles/content/edit-profile-card.mjs"
+  ],
+  "copied-profile-page-header-description": [
+   "browser/components/profiles/content/edit-profile-card.mjs"
+  ],
+  "custom-colors": [
+   "browser/components/preferences/dialogs/colors.xhtml"
+  ],
+  "dataIPProtectionGroup": [
+   "browser/components/preferences/privacy.inc.xhtml"
+  ],
+  "desktop-shortcut-section": [
+   "browser/components/profiles/content/edit-profile-card.mjs"
+  ],
+  "desktop-shortcut-toggle": [
+   "browser/components/profiles/content/edit-profile-card.mjs"
+  ],
+  "edit-profile-page-desktop-shortcut-header": [
+   "browser/components/profiles/content/edit-profile-card.mjs"
+  ],
+  "edit-profile-page-desktop-shortcut-toggle": [
+   "browser/components/profiles/content/edit-profile-card.mjs"
+  ],
+  "exampleWrapped": [
+   "toolkit/content/widgets/moz-box-group/moz-box-group.stories.mjs"
+  ],
+  "extension-controlled-enable-2": [
+   "browser/components/preferences/widgets/setting-control/setting-control.mjs"
+  ],
+  "firefoxSuggestAll": [
+   "browser/components/preferences/search.inc.xhtml"
+  ],
+  "firefoxSuggestOnlineBox": [
+   "browser/components/preferences/search.inc.xhtml"
+  ],
+  "firefoxSuggestOnlineEnabledLearnMore": [
+   "browser/components/preferences/search.inc.xhtml"
+  ],
+  "firefoxSuggestOnlineEnabledToggle": [
+   "browser/components/preferences/search.inc.xhtml"
+  ],
+  "forced-colors-theme-notice": [
+   "toolkit/mozapps/extensions/content/aboutaddons.html"
+  ],
+  "fp-certerror-transparency-intro": [
+   "toolkit/content/net-error-card.mjs"
+  ],
+  "fp-neterror-connection-intro": [
+   "toolkit/content/net-error-card.mjs"
+  ],
+  "fp-why-site-dangerous": [
+   "toolkit/content/net-error-card.mjs"
+  ],
+  "ipProtectionAdditionalLinks": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "ipProtectionAutoStart": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "ipProtectionAutoStartCheckbox": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "ipProtectionAutoStartFeatureEnabled": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "ipProtectionAutoStartPrivateCheckbox": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "ipProtectionExceptionAllListButton": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "ipProtectionExceptionRadioAll": [
+   "browser/components/preferences/main.js"
+  ],
+  "ipProtectionExceptionRadioSelect": [
+   "browser/components/preferences/main.js"
+  ],
+  "ipProtectionExceptionSelectListButton": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "ipProtectionExceptionsMode": [
+   "browser/components/preferences/main.js",
+   "browser/components/preferences/privacy.js"
+  ],
+  "ipProtectionSiteExceptionsFeatureEnabled": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "ipProtectionSupportLink": [
+   "browser/components/preferences/main.js"
+  ],
+  "ipProtectionUpgradeLink": [
+   "browser/components/preferences/main.js"
+  ],
+  "ipProtectionVisible": [
+   "browser/components/preferences/privacy.js"
+  ],
+  "ipprotection-connection-time": [
+   "browser/components/ipprotection/content/ipprotection-status-card.mjs"
+  ],
+  "ipprotection-header-content": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "ipprotection-site-settings-control": [
+   "browser/components/ipprotection/content/ipprotection-site-settings-control.mjs"
+  ],
+  "ipprotection-title": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "link1": [
+   "toolkit/content/widgets/moz-box-group/moz-box-group.stories.mjs"
+  ],
+  "location-label": [
+   "browser/components/ipprotection/content/ipprotection-status-card.mjs"
+  ],
+  "mediaBrowser": [
+   "browser/base/content/pageinfo/pageInfo.xhtml"
+  ],
+  "metrics-table-header": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "metrics-table-settings": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "metrics-table-settings-button": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "metrics-table-settings-histogram-example": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "metrics-table-settings-timeline-example": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "moveTabSeparator": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "moz-message-bar-message-slot": [
+   "toolkit/content/widgets/moz-message-bar/moz-message-bar.stories.mjs"
+  ],
+  "profiles-copy-profile-button": [
+   "browser/base/content/browser-profiles.js"
+  ],
+  "repeat-password-error": [
+   "browser/components/backup/content/password-validation-inputs.mjs"
+  ],
+  "restore-from-backup-filepicker-input": [
+   "browser/components/backup/content/restore-from-backup.mjs"
+  ],
+  "restricted-go-back-button": [
+   "toolkit/content/aboutRestricted/aboutRestricted.html"
+  ],
+  "restricted-page-explain-what": [
+   "toolkit/content/aboutRestricted/aboutRestricted.html"
+  ],
+  "restricted-page-explain-why": [
+   "toolkit/content/aboutRestricted/aboutRestricted.html"
+  ],
+  "restricted-page-heading": [
+   "toolkit/content/aboutRestricted/aboutRestricted.html"
+  ],
+  "restricted-page-title": [
+   "toolkit/content/aboutRestricted/aboutRestricted.html"
+  ],
+  "settings-data-backup-in-progress-message": [
+   "browser/components/backup/content/backup-settings.mjs"
+  ],
+  "settings-data-backup-trigger-button": [
+   "browser/components/backup/content/backup-settings.mjs"
+  ],
+  "settings-hide-empty-value-rows": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "settings-histograms-box-padding": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "settings-histograms-chart-max": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "settings-histograms-chart-padding": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "settings-histograms-left-padding": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "settings-histograms-scaled-max": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "settings-timelines-chart-padding": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "settings-timelines-circle-radius": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "settings-timelines-height": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "settings-timelines-vertical-line-x-offset": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "settings-timelines-vertical-line-y-offset": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "settings-timelines-width": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "site-settings": [
+   "browser/components/ipprotection/content/ipprotection-status-card.mjs"
+  ],
+  "site-settings-label": [
+   "browser/components/ipprotection/content/ipprotection-site-settings-control.mjs"
+  ],
+  "slotted-button": [
+   "toolkit/content/widgets/moz-box-group/moz-box-group.stories.mjs"
+  ],
+  "slotted-button-start": [
+   "toolkit/content/widgets/moz-box-group/moz-box-group.stories.mjs"
+  ],
+  "slotted-icon-button": [
+   "toolkit/content/widgets/moz-box-group/moz-box-group.stories.mjs"
+  ],
+  "slotted-icon-button-start": [
+   "toolkit/content/widgets/moz-box-group/moz-box-group.stories.mjs"
+  ],
+  "slotted-toggle": [
+   "toolkit/content/widgets/moz-box-group/moz-box-group.stories.mjs"
+  ],
+  "sync-device-name-change-2": [
+   "browser/components/preferences/widgets/sync-device-name/sync-device-name.mjs"
+  ],
+  "sync-device-name-input": [
+   "browser/components/preferences/widgets/sync-device-name/sync-device-name.mjs"
+  ],
+  "tab-context-separate-split-view": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "time": [
+   "browser/components/ipprotection/content/ipprotection-status-card.mjs"
+  ],
+  "time-picker-label": [
+   "toolkit/content/datetimepicker.xhtml"
+  ],
+  "trust-label": [
+   "browser/base/content/navigator-toolbox.inc.xhtml"
+  ],
+  "trustpanel-popup-host-wrapper": [
+   "browser/components/controlcenter/content/trustPanel.inc.xhtml"
+  ],
+  "urlbar-result-flight-status-airport": [
+   "browser/components/urlbar/private/FlightStatusSuggestions.sys.mjs"
+  ],
+  "urlbar-result-flight-status-flight-number-with-airline": [
+   "browser/components/urlbar/private/FlightStatusSuggestions.sys.mjs"
+  ],
+  "urlbar-result-flight-status-time-left": [
+   "browser/components/urlbar/private/FlightStatusSuggestions.sys.mjs"
+  ],
+  "urlbar-result-menu-button": [
+   "browser/components/urlbar/UrlbarView.sys.mjs"
+  ],
+  "urlbar-result-menu-button-feedback": [
+   "browser/components/urlbar/UrlbarView.sys.mjs"
+  ],
+  "urlbar-result-sports-game-date-with-time": [
+   "browser/components/urlbar/private/SportsSuggestions.sys.mjs"
+  ],
+  "urlbar-result-sports-status-final": [
+   "browser/components/urlbar/private/SportsSuggestions.sys.mjs"
+  ],
+  "urlbar-result-sports-status-live": [
+   "browser/components/urlbar/private/SportsSuggestions.sys.mjs"
+  ],
+  "urlbar-result-sports-team-names": [
+   "browser/components/urlbar/private/SportsSuggestions.sys.mjs"
+  ],
+  "urlbar-trust-icon-notsecure-label": [
+   "browser/base/content/navigator-toolbox.inc.xhtml",
+   "browser/components/tabbrowser/content/split-view-footer.js"
+  ],
+  "vpn-details": [
+   "browser/components/ipprotection/content/ipprotection-status-card.mjs"
+  ],
+  "web-search": [
+   "browser/components/preferences/home.inc.xhtml",
+   "browser/extensions/newtab/lib/AboutPreferences.sys.mjs"
+  ],
+  "whatCanYouDo": [
+   "toolkit/content/net-error-card.mjs"
+  ]
+ },
+ "cssids_removed": {
+  "PanelUI-ipprotection-header": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "animation-rings": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "firefoxSuggestDataCollectionPrivacyToggle": [
+   "browser/themes/shared/preferences/privacy.css"
+  ],
+  "firefoxSuggestDataCollectionSearchToggle": [
+   "browser/themes/shared/preferences/privacy.css"
+  ],
+  "flag-wrapper": [
+   "browser/components/ipprotection/content/ipprotection-flag.css"
+  ],
+  "ipprotection-header-title-and-badge": [
+   "browser/components/ipprotection/content/ipprotection-header.css"
+  ],
+  "ipprotection-header-wrapper": [
+   "browser/components/ipprotection/content/ipprotection-header.css"
+  ],
+  "ipprotection-help-button": [
+   "browser/components/ipprotection/content/ipprotection-header.css"
+  ],
+  "location-icon": [
+   "browser/components/ipprotection/content/ipprotection-flag.css"
+  ],
+  "location-wrapper": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "openSearchEnginePreferences": [
+   "browser/themes/shared/preferences/privacy.css"
+  ],
+  "status-card-animation": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "thepreviewimage": [
+   "browser/base/content/pageinfo/pageInfo.css"
+  ]
+ },
+ "cssids_added": {
+  "background-blur": [
+   "browser/extensions/webcompat/injections/css/1992923-godotfest.com-fix-blur-effects.css"
+  ],
+  "buttonUpdateBrowser": [
+   "browser/extensions/webcompat/injections/css/bug1913668-workbench.researchallofus.org-hide-browser-warning.css"
+  ],
+  "cart-main": [
+   "browser/extensions/webcompat/injections/css/1729435_milkbarstore.com-fix-cart-quantity-counts.css"
+  ],
+  "custom-colors": [
+   "browser/components/preferences/dialogs/colors.css"
+  ],
+  "ipprotection-experiment-badge": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "ipprotection-header-button": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "mediaBrowser": [
+   "browser/base/content/pageinfo/pageInfo.css"
+  ],
+  "menu-blur": [
+   "browser/extensions/webcompat/injections/css/1992923-godotfest.com-fix-blur-effects.css"
+  ],
+  "metrics-table-header": [
+   "toolkit/content/aboutGlean.css"
+  ],
+  "metrics-table-settings": [
+   "toolkit/content/aboutGlean.css"
+  ],
+  "metrics-table-settings-timeline-example": [
+   "toolkit/content/aboutGlean.css"
+  ],
+  "profiles-copy-profile-button": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "site-settings": [
+   "browser/components/ipprotection/content/ipprotection-status-card.css"
+  ],
+  "site-settings-label": [
+   "browser/components/ipprotection/content/ipprotection-site-settings-control.css"
+  ],
+  "tabbrowser": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "theimagecontainer": [
+   "browser/base/content/pageinfo/pageInfo.css"
+  ],
+  "trustpanel-popup-host-wrapper": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ]
+ },
+ "classes_removed": {
+  "context-menu-wrapper": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "dropdown-wrapper": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "ds-chevron-link": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "ds-dismiss": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "ds-dismiss-button": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "ds-dismiss-ds-text-promo": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "ds-signup": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "ds-signup-content": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "ds-text-promo": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "fakespot": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "fakespot-cta": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "fakespot-desc": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "fakespot-dropdown": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "fakespot-footer": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "fakespot-heading": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "hero-dell-media": [
+   "browser/extensions/webcompat/injections/css/bug1975951-www.dell.com-reveal-product-images.css"
+  ],
+  "icon-mail": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "list-feed": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "list-feed-card": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "list-feed-content": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "list-feed-inner-wrapper": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "list-feed-title": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "list-product": [
+   "browser/extensions/webcompat/injections/css/bug1959132-www.samsung.com-column-size-fix.css"
+  ],
+  "media-gallery-mfe": [
+   "browser/extensions/webcompat/injections/css/bug1975951-www.dell.com-reveal-product-images.css"
+  ],
+  "mo_ver2": [
+   "browser/extensions/webcompat/injections/css/bug1959132-www.samsung.com-column-size-fix.css"
+  ],
+  "pf-prd-cardlist": [
+   "browser/extensions/webcompat/injections/css/bug1959132-www.samsung.com-column-size-fix.css"
+  ],
+  "t396": [
+   "browser/extensions/webcompat/injections/css/bug1836103-autostar-novoross.ru-make-map-taller.css"
+  ],
+  "tab-split-view-container": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "tn-atom": [
+   "browser/extensions/webcompat/injections/css/bug1836103-autostar-novoross.ru-make-map-taller.css"
+  ],
+  "translations-panel-beta": [
+   "browser/themes/shared/translations/panel.css"
+  ],
+  "translations-panel-beta-icon": [
+   "browser/themes/shared/translations/panel.css"
+  ],
+  "urlbar-searchmode-switcher": [
+   "browser/themes/shared/urlbar-searchbar.css"
+  ],
+  "urlbarView-realtime-description-separator": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "widgets-scroll-message": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ]
+ },
+ "classes_added": {
+  "allign_location": [
+   "browser/extensions/webcompat/injections/css/1981995_www.mygeha.com-fix-location-layout.css"
+  ],
+  "backdrop-blur": [
+   "browser/extensions/webcompat/injections/css/1992923-godotfest.com-fix-blur-effects.css"
+  ],
+  "backdrop-blur-2xl": [
+   "browser/extensions/webcompat/injections/css/1992923-godotfest.com-fix-blur-effects.css"
+  ],
+  "backdrop-blur-sm": [
+   "browser/extensions/webcompat/injections/css/1992923-godotfest.com-fix-blur-effects.css"
+  ],
+  "chart-display": [
+   "toolkit/content/aboutGlean.css"
+  ],
+  "classic-callout": [
+   "browser/extensions/webcompat/injections/css/1994571-chick-fil-a.com-fix-icon-heights.css"
+  ],
+  "color-container": [
+   "browser/components/preferences/dialogs/colors.css"
+  ],
+  "color-picker": [
+   "browser/components/preferences/dialogs/colors.css"
+  ],
+  "customize-menu-animate-wrapper": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "exception-enabled": [
+   "browser/components/ipprotection/content/ipprotection-site-settings-control.css"
+  ],
+  "items": [
+   "browser/extensions/webcompat/injections/css/1729435_milkbarstore.com-fix-cart-quantity-counts.css"
+  ],
+  "moz-button-subviewbutton-nav": [
+   "browser/themes/shared/controlcenter/panel.css"
+  ],
+  "next": [
+   "toolkit/themes/shared/datetimeinputpickers.css"
+  ],
+  "pdpImgContainer": [
+   "browser/extensions/webcompat/injections/css/1993452-www.lee.in-fix-product-image-hovering.css",
+   "browser/extensions/webcompat/injections/css/1993453-www.dockers.in-fix-product-image-hovering.css",
+   "browser/extensions/webcompat/injections/css/1993454-www.wrangler.in-fix-product-image-hovering.css"
+  ],
+  "placeholder-container": [
+   "browser/components/preferences/widgets/placeholder-message/placeholder-message.css"
+  ],
+  "plain-text-doc": [
+   "toolkit/themes/shared/aboutReader.css"
+  ],
+  "prev": [
+   "toolkit/themes/shared/datetimeinputpickers.css"
+  ],
+  "quantity-wrapper": [
+   "browser/extensions/webcompat/injections/css/1729435_milkbarstore.com-fix-cart-quantity-counts.css"
+  ],
+  "reenable-extensions-message-bar": [
+   "browser/components/preferences/widgets/setting-control/setting-control.css"
+  ],
+  "scroll-container": [
+   "toolkit/content/widgets/moz-box-group/moz-box-group.css"
+  ],
+  "scroll-pane": [
+   "browser/extensions/webcompat/injections/css/1729435_milkbarstore.com-fix-cart-quantity-counts.css"
+  ],
+  "site-settings": [
+   "browser/components/ipprotection/content/ipprotection-site-settings-control.css"
+  ],
+  "split-view-icon": [
+   "browser/themes/shared/tabbrowser/content-area.css"
+  ],
+  "split-view-security-warning": [
+   "browser/themes/shared/tabbrowser/content-area.css"
+  ],
+  "split-view-uri": [
+   "browser/themes/shared/tabbrowser/content-area.css"
+  ],
+  "support-link": [
+   "browser/components/preferences/widgets/placeholder-message/placeholder-message.css",
+   "toolkit/content/widgets/moz-page-header/moz-page-header.css"
+  ],
+  "talk-card__bg": [
+   "browser/extensions/webcompat/injections/css/1992923-godotfest.com-fix-blur-effects.css"
+  ],
+  "urlbarView-flightStatus-status": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "urlbarView-flightStatus-time": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "urlbarView-realtime-description-separator-dash": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "urlbarView-realtime-description-separator-dot": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "urlbarView-sports-scheduled-date-chiclet-day": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "urlbarView-sports-scheduled-date-chiclet-month": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "urlbarView-sports-score": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "urlbarView-sports-status": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "urlbarView-sports-team-names": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "vertical-flex": [
+   "toolkit/content/aboutGlean.css"
+  ],
+  "zoomEffect": [
+   "browser/extensions/webcompat/injections/css/1993452-www.lee.in-fix-product-image-hovering.css",
+   "browser/extensions/webcompat/injections/css/1993453-www.dockers.in-fix-product-image-hovering.css",
+   "browser/extensions/webcompat/injections/css/1993454-www.wrangler.in-fix-product-image-hovering.css"
+  ]
+ },
+ "vardefs_removed": {
+  "--box-border-width-end": [
+   "toolkit/content/widgets/moz-box-group/moz-box-group.css"
+  ],
+  "--button-collapsed-width": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "--button-full-width": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "--connection-globe-icon-size": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "--connection-rings-extra-space-x": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "--connection-rings-extra-space-y": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "--connection-shield-color": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "--connection-shield-off-background-color": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "--connection-shield-on-background-color": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "--font-weight-heading": [
+   "browser/components/backup/content/turn-on-scheduled-backups.css"
+  ],
+  "--in-content-item-selected": [
+   "toolkit/themes/shared/in-content/common-shared.css"
+  ],
+  "--in-content-item-selected-text": [
+   "toolkit/themes/shared/in-content/common-shared.css"
+  ],
+  "--label-shift-by-value": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "--shield-bgcolor": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ],
+  "--status-card-connected-background-color": [
+   "browser/components/ipprotection/content/ipprotection-content.css"
+  ]
+ },
+ "vardefs_added": {
+  "--airline-fallback-icon-color": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "--box-border-block-end": [
+   "toolkit/content/widgets/moz-box-group/moz-box-group.css"
+  ],
+  "--box-border-block-start": [
+   "toolkit/content/widgets/moz-box-group/moz-box-group.css"
+  ],
+  "--box-border-inline-end": [
+   "toolkit/content/widgets/moz-box-group/moz-box-group.css"
+  ],
+  "--box-border-inline-start": [
+   "toolkit/content/widgets/moz-box-group/moz-box-group.css"
+  ],
+  "--box-group-border": [
+   "browser/components/ipprotection/content/ipprotection-site-settings-control.css",
+   "browser/components/ipprotection/content/ipprotection-status-card.css",
+   "toolkit/content/widgets/moz-box-group/moz-box-group.css"
+  ],
+  "--box-group-border-radius-inner": [
+   "toolkit/content/widgets/moz-box-group/moz-box-group.css"
+  ],
+  "--color-accent-primary-selected": [
+   "toolkit/themes/shared/design-system/tokens-brand.css",
+   "toolkit/themes/shared/design-system/tokens-platform.css",
+   "toolkit/themes/shared/design-system/tokens-shared.css"
+  ],
+  "--font-weight-semibold": [
+   "toolkit/themes/shared/design-system/tokens-shared.css"
+  ],
+  "--menuitem-max-width": [
+   "toolkit/themes/shared/menu.css"
+  ],
+  "--tab-max-width": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "--tab-width-transition": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "--text-color-accent-primary-selected": [
+   "toolkit/themes/shared/design-system/tokens-brand.css",
+   "toolkit/themes/shared/design-system/tokens-platform.css",
+   "toolkit/themes/shared/design-system/tokens-shared.css"
+  ],
+  "--tw-backdrop-blur": [
+   "browser/extensions/webcompat/injections/css/1992923-godotfest.com-fix-blur-effects.css"
+  ],
+  "--violet-bg-color": [
+   "browser/themes/shared/urlbarView.css"
+  ],
+  "--violet-fg-color": [
+   "browser/themes/shared/urlbarView.css"
+  ]
+ },
+ "words_gone": [
+  "--box-border-width-end",
+  "--button-collapsed-width",
+  "--button-full-width",
+  "--connection-globe-icon-size",
+  "--connection-rings-extra-space-x",
+  "--connection-rings-extra-space-y",
+  "--connection-shield-color",
+  "--connection-shield-off-background-color",
+  "--connection-shield-on-background-color",
+  "--font-weight-heading",
+  "--in-content-item-selected",
+  "--in-content-item-selected-text",
+  "--label-shift-by-value",
+  "--shield-bgcolor",
+  "--status-card-connected-background-color",
+  "AboutFakespot",
+  "AccountResetHelper",
+  "BackwardsSyncError",
+  "CREATED",
+  "CREATING",
+  "Content-Language",
+  "CurrentColor",
+  "D2DEnabled",
+  "DOC_TEXT_TO_IDENTIFY_LENGTH",
+  "DSDismiss",
+  "DSSignup",
+  "DSTextPromo",
+  "DU_getURIHost",
+  "Direct2D",
+  "ENROLLING",
+  "EXCLUSIONS_PREF",
+  "EligibilityHelper",
+  "FAKESPOT_CATEGORY",
+  "FAKESPOT_CLICK",
+  "FAKESPOT_CTA_CLICK",
+  "FAKESPOT_DISMISS",
+  "FLAGS",
+  "FakespotDismiss",
+  "GetSimpleBookmarksQueryFolder",
+  "GetStatus",
+  "Gift",
+  "Holiday",
+  "IDLING",
+  "IPAddress",
+  "IPProtectionFlagElement",
+  "IPProtectionHeaderElement",
+  "IdentifyLanguage",
+  "InvalidLastModifiedError",
+  "LOCALE_CONTEXTUAL_CONTENT_CONFIG",
+  "ListFeed",
+  "ListFeed_PREF_CONTEXTUAL_CONTENT_SELECTED_FEED",
+  "METHOD",
+  "MozAppearance",
+  "N_MATCHES",
+  "OPEN_ABOUT_FAKESPOT",
+  "OVERRIDE_PREF",
+  "PREF_CONTEXTUAL_CONTENT_ENABLED",
+  "PREF_CONTEXTUAL_CONTENT_FAKESPOT_CATEGORY",
+  "PREF_CONTEXTUAL_CONTENT_FAKESPOT_CTA_COPY",
+  "PREF_CONTEXTUAL_CONTENT_FAKESPOT_CTA_URL",
+  "PREF_CONTEXTUAL_CONTENT_FAKESPOT_FOOTER",
+  "PREF_CONTEXTUAL_CONTENT_FEEDS",
+  "PREF_CONTEXTUAL_CONTENT_LISTFEED_TITLE",
+  "PREF_CONTEXTUAL_CONTENT_SELECTED_FEED",
+  "PREF_FAKESPOT_CATEGROY",
+  "PREF_FAKESPOT_CTA_COPY",
+  "PREF_FAKESPOT_CTA_URL",
+  "PREF_FAKESPOT_ENABLED",
+  "PREF_FAKESPOT_FOOTER",
+  "PREF_FEEDS_SECTION_TOPSTORIES",
+  "PREF_LISTFEED_TITLE",
+  "PREF_LIST_FEED_ENABLED",
+  "PREF_LIST_FEED_SELECTED_FEED",
+  "PUIU_checkURLSecurity",
+  "REGION_CONTEXTUAL_CONTENT_CONFIG",
+  "ReportLangTags",
+  "SIGNIN_URL",
+  "SIGNUP_CONTEXT_MENU_OPTIONS",
+  "STRIP_ON_SHARE_CAN_DISABLE",
+  "STUN",
+  "SearchFieldBookmarkData",
+  "ShowHelpPage",
+  "Signup",
+  "SubFilter",
+  "TBR",
+  "TBRFeeds",
+  "TELEMETRY_STATE_FILENAME",
+  "TELEMETRY_STATE_FOLDER",
+  "TURN",
+  "TextPromo",
+  "Unversioned",
+  "XULBrowserElement",
+  "XXXdholbert",
+  "__ellipsis",
+  "_addFilteredQueryMatch",
+  "_addMatch",
+  "_addPrefObservers",
+  "_appendStatusPanel",
+  "_behavior",
+  "_canDownloadClipboardURL",
+  "_checkIfFirstTokenIsKeyword",
+  "_counts",
+  "_deferringTimeout",
+  "_determineToolbarAndContentTheme",
+  "_downloadURLFromClipboard",
+  "_ellipsis",
+  "_emptySearchDefaultBehavior",
+  "_ensureFirefoxSuggestPrefsMigrated",
+  "_eventsQueue",
+  "_fadeTimer",
+  "_filterOnHost",
+  "_findEngineAliasOrRestrictKeyword",
+  "_firstTokenIsKeyword",
+  "_formatScheme",
+  "_formatSearchAlias",
+  "_formatURL",
+  "_formattingApplied",
+  "_getInsertIndexForMatch",
+  "_getSiteSpecificSetting",
+  "_getUrlMetaData",
+  "_heuristicToken",
+  "_iconSrc",
+  "_inGetUrlMetaData",
+  "_inPrivateWindow",
+  "_keywordFilteredSearchString",
+  "_lastQuery",
+  "_leadingRestrictionToken",
+  "_makeGroups",
+  "_matchBehavior",
+  "_maxResults",
+  "_maybeRestyleSearchMatch",
+  "_migrateFirefoxSuggestPrefsTo_",
+  "_migrateFirefoxSuggestPrefsTo_1",
+  "_migrateFirefoxSuggestPrefsTo_2",
+  "_migrateFirefoxSuggestPrefsTo_3",
+  "_notifyDelaysCount",
+  "_notifyTimer",
+  "_onResultRow",
+  "_orderHint",
+  "_originalSearchString",
+  "_prohibitAutoFill",
+  "_recordGlean",
+  "_recordSearchEngagementTelemetry",
+  "_removeSearchAliasFormat",
+  "_removeURLFormat",
+  "_resizeInstance",
+  "_resizeThrottleTimeout",
+  "_saveSiteSpecificSetting",
+  "_searchMode",
+  "_searchModeEngine",
+  "_searchQuery",
+  "_searchTokens",
+  "_selectedResult",
+  "_showRules",
+  "_startLegacyQuery",
+  "_startSearch",
+  "_suggestionPrefQuery",
+  "_switchToTabQuery",
+  "_that_",
+  "_tooltipFocus",
+  "_trimmedOriginalSearchString",
+  "_updateFirefoxSuggestToggle",
+  "_updateInstance",
+  "_usedPlaceIds",
+  "_usedURLs",
+  "_userContextId",
+  "_values",
+  "a18d7a",
+  "aColorScheme",
+  "aHasDarkTheme",
+  "aIsDarkTheme",
+  "aTheme",
+  "adbe_pkcs7_detached",
+  "adbe_pkcs7_sha1",
+  "adbe_x509_rsa_sha1",
+  "addExclusion",
+  "addKeywordForSearchField",
+  "addKeywordTitleAutoFill",
+  "addPickerListeners",
+  "addRowButtons",
+  "addon-install-error-soft-blocked",
+  "addressbar-firefox-suggest-data-collection",
+  "addressbar-header-firefox-suggest",
+  "addressbar-locbar-engines-option",
+  "addressbar-locbar-suggest-nonsponsored-desc",
+  "addressbar-locbar-suggest-nonsponsored-option",
+  "addressbar-suggest",
+  "addressbar-suggest-firefox-suggest",
+  "aliasRefresh",
+  "allowWithSite",
+  "alongwith",
+  "alwaysappendaccesskeys",
+  "animateExpandedPinnedTabMove",
+  "animateTabMove",
+  "animation-rings",
+  "animationEl",
+  "animationRingsTemplate",
+  "apidev",
+  "apparent",
+  "appmenu-other-protection-header",
+  "archiveDestPath",
+  "autostar-novoross",
+  "axisbank",
+  "backup-service-error-went-wrong",
+  "backupDisabledReason",
+  "backupGroupHeaderEl",
+  "backupStatus",
+  "backupTriggerL10nID",
+  "betaIcon",
+  "canDisable",
+  "canExcludeDomain",
+  "canNotStrip",
+  "canNotStripTextFragmentParams",
+  "changeMode",
+  "changelog",
+  "checkOverridePref",
+  "checkWithinPinnedContainerBounds",
+  "clearDragOverGroupingTimer",
+  "collectSignatureCertificates",
+  "collectedSignatureCertificates",
+  "colorSchemeValue",
+  "colors-background",
+  "colors-text-header",
+  "colors-unvisited-links",
+  "colors-visited-links",
+  "contentTilesContainer",
+  "context-keywordfield",
+  "context-menu-wrapper",
+  "contextualContent",
+  "contextualContentEnabled",
+  "controlChildren",
+  "cooldown",
+  "copy-pasting",
+  "createFlowId",
+  "currentMoveTimestamp",
+  "currentPointerIds",
+  "currentPointerType",
+  "d2dEnabled",
+  "dataBackupGroupEl",
+  "dataBackupSection",
+  "dataBackupSectionEl",
+  "default-",
+  "default-brnch",
+  "defaultCategoryName",
+  "defaultCategoryTitle",
+  "defaultParentDirPath",
+  "dell",
+  "details-notification-soft-blocked",
+  "detectLanguageFromDocument",
+  "dieseldispatch",
+  "direct2DEnabled",
+  "direct2DEnabledMessage",
+  "direct2d",
+  "disableTRR",
+  "displayDirectoryPath",
+  "documentElementLang",
+  "domainsuffixwhitelist",
+  "dotsTimeout",
+  "download-utils-done-file-scheme",
+  "download-utils-done-scheme",
+  "draft-wkumari-dnsop-internal-00",
+  "dragOverGroupingTimer",
+  "dragToPinPromoCard",
+  "dropdown-wrapper",
+  "ds-chevron-link",
+  "ds-dismiss",
+  "ds-dismiss-button",
+  "ds-dismiss-ds-text-promo",
+  "ds-signup",
+  "ds-signup-content",
+  "ds-text-promo",
+  "dutifully",
+  "edgecases",
+  "engineAliasRefresh",
+  "engineStatuses",
+  "ensureInferenceEngineIsReady",
+  "ensureNimbusProfileId",
+  "entitled",
+  "escapeNameValuePair",
+  "etsi_cades_detached",
+  "etsi_rfc3161",
+  "eventTelemetryCategory",
+  "experimentBadgeEl",
+  "extensions-warning-safe-mode2",
+  "extraClasses",
+  "extraMargin",
+  "fadeDelay",
+  "failedCertChain",
+  "fakespot-categories",
+  "fakespot-cta",
+  "fakespot-desc",
+  "fakespot-dropdown",
+  "fakespot-footer",
+  "fakespot-heading",
+  "fakespotAboutClick",
+  "fakespotCategory",
+  "fakespotClassName",
+  "fakespotClick",
+  "fakespotCtaClick",
+  "fakespotDismiss",
+  "fakespotEnabled",
+  "fakespotProductImpression",
+  "fallbackFolderPath",
+  "feedTitle",
+  "fetchLocationByIP",
+  "fileOverview",
+  "firefoxSuggestDataCollectionPrivacyToggle",
+  "firefoxSuggestDataCollectionSearchToggle",
+  "firefoxSuggestNonsponsored",
+  "flag-wrapper",
+  "flod",
+  "fluentBaseId",
+  "folderCount",
+  "footerCopy",
+  "formURI",
+  "full-height",
+  "fullList",
+  "gecko_strings",
+  "getDragTarget",
+  "getDropIndex",
+  "getEntitlement",
+  "getExceptionPref",
+  "getFailedCertChain",
+  "getFlagIcon",
+  "getItemArgs",
+  "getModePref",
+  "getOrCreateFlowId",
+  "getSVG",
+  "getSearchFieldBookmarkData",
+  "getViewUpdateForValues",
+  "globe",
+  "handleBackupEvent",
+  "handleClickHelpButton",
+  "handleCtaClick",
+  "handleListfeedStrings",
+  "handleTooltipBlur",
+  "handleTooltipFocus",
+  "hasBeginTime",
+  "hasDomain",
+  "hasEndTime",
+  "hasMultipleValues",
+  "hasSearchTerms",
+  "hasURI",
+  "hasValidLocation",
+  "headerCopy",
+  "helpButtonEl",
+  "hero-dell-media",
+  "homeDirPath",
+  "iceConnectionState",
+  "icecandidateerror",
+  "iceconnectionstatechange",
+  "identifiedLangTag",
+  "imageContainer",
+  "initDefaultPrefs",
+  "inner-most",
+  "inserter",
+  "insertseparatorbeforeaccesskeys",
+  "ipData",
+  "ipLocation",
+  "ipprotection-connection-off",
+  "ipprotection-connection-on",
+  "ipprotection-flag",
+  "ipprotection-header",
+  "ipprotection-header-title",
+  "ipprotection-header-title-and-badge",
+  "ipprotection-header-wrapper",
+  "isAudio",
+  "isBackupUIEnabled",
+  "isContainerVerticalPinnedGrid",
+  "isEnrolled",
+  "isFakespot",
+  "isFolderShortcutQueryString",
+  "isHTMLElementHidden",
+  "isListCard",
+  "isMajor143",
+  "isProtocolAllowed",
+  "isTargetAKeywordField",
+  "isURLEncoded",
+  "isUserWeatherEnabled",
+  "iso8601Regex",
+  "kDark",
+  "kLight",
+  "kSystem",
+  "langGroupPref",
+  "languagePref",
+  "lastValidTime",
+  "link-preview-setup",
+  "link-preview-setup-faster-next-time",
+  "list-card-",
+  "list-card-placeholder",
+  "list-feed",
+  "list-feed-card",
+  "list-feed-content",
+  "list-feed-inner-wrapper",
+  "list-feed-title",
+  "list-product",
+  "listCardClassName",
+  "listFeed",
+  "listFeedEnabled",
+  "listFeedRecs",
+  "listFeedSelectedFeed",
+  "listFeedTitle",
+  "listfeed",
+  "load-balancer",
+  "loadExceptions",
+  "loadExclusions",
+  "loadOrErrorListener",
+  "location-icon",
+  "locationDescription",
+  "locationDescriptionTemplate",
+  "locationsAPIguide",
+  "main-context-menu-keyword",
+  "maxTabsPerRow",
+  "maybeEnroll",
+  "media-gallery-mfe",
+  "mergeObjects",
+  "mis-arranges",
+  "mo_ver2",
+  "modePrefVal",
+  "more-from-moz-solo-title",
+  "moveTogetherSelectedTabs",
+  "native-theme",
+  "need_to_know",
+  "newMode",
+  "newPrefString",
+  "newtab-dismiss-button-tooltip",
+  "newtab-menu-about-fakespot",
+  "newtab-widget-keep-scrolling",
+  "nextAnimationFrame",
+  "nimbusOptInDisplayed",
+  "nimbusOptInUserChoice",
+  "nimbusStaticWeather",
+  "noAncestorsAdded",
+  "nsIEvent",
+  "offHover",
+  "offerings",
+  "oldImage",
+  "oldResultType",
+  "onAttributionClear",
+  "onKeywordField",
+  "onSignatureCertificates",
+  "onboardingCooldownPeriodMs",
+  "openSearchEnginePreferences",
+  "optInPrompt",
+  "origRTCPeerConnection",
+  "originHost",
+  "otherIntersector",
+  "overlappingIntersectors",
+  "passwords_do_not_match_l10n_message",
+  "path2d",
+  "pathTemplate",
+  "pdfjs-editor-edit-comment-button",
+  "pdfjsDigitalSignature",
+  "pf-container",
+  "pf-prd-cardlist",
+  "popupElements",
+  "prefNameAlwaysAppendAccessKey",
+  "prefNameInsertSeparator",
+  "prefSuggestDataCollection",
+  "prefSuggestNonsponsored",
+  "prevNode",
+  "prevTitle",
+  "product_id",
+  "promiseworker",
+  "queryIdentifyLanguage",
+  "quickSuggestDataCollectionEnabled",
+  "quickSuggestNonSponsoredEnabled",
+  "reactivation",
+  "recommendedStoriesEnabled",
+  "redactPingFor143",
+  "reflexive",
+  "regionSupported",
+  "registerStatusObservers",
+  "registerUAOverrides",
+  "removeExclusion",
+  "removePickerListeners",
+  "renderListFeed",
+  "reproduced",
+  "resetAccount",
+  "resetGroupTarget",
+  "resetTabsAfterDrop",
+  "resolveExistingArchiveDestFolderPath",
+  "restored-from-backup-error-subtitle",
+  "restored-from-backup-success-no-checklist-subtitle",
+  "resultsRequested",
+  "rfc2606",
+  "rfc6762",
+  "select-translations-panel-beta-icon",
+  "select-translations-panel-beta-icon-wrapper",
+  "selectedFakespotFeed",
+  "selectedFeed",
+  "selectedFeedPref",
+  "selectedFeedResponse",
+  "setCapture",
+  "setDragOverGroupColor",
+  "setIsDraggingTabGroup",
+  "setSelectedFakespotFeed",
+  "settings-data-backup-in-progress-button",
+  "settings-data-backup-toggle",
+  "shouldFetchTBRFeed",
+  "shouldShowAddKeyword",
+  "showAnimation",
+  "showCharacterEncoding",
+  "showContextualContent",
+  "signatureCertificates",
+  "span-1",
+  "span-2",
+  "staticDataEnabled",
+  "status-card-animation",
+  "subFilter",
+  "subdivideNodeIntoBlocks",
+  "suggestQuicksuggest",
+  "synchonize",
+  "t396",
+  "tab-split-view-container",
+  "tabDropIndicator",
+  "tampering",
+  "test_quicksuggest_offlineDefault",
+  "textPromo",
+  "themeValue",
+  "thepreviewimage",
+  "timeSinceLastOnboarding",
+  "timesArray",
+  "tn-atom",
+  "toggleTBRFeed",
+  "toolbarTheme",
+  "translations-panel-beta",
+  "translations-panel-beta-icon",
+  "transvision",
+  "triangles",
+  "triggerDragOverGrouping",
+  "triggeringPrinStr",
+  "unified-extensions-item-messagebar-softblocked",
+  "unified-extensions-mb-blocklist-warning-multiple",
+  "unified-extensions-mb-blocklist-warning-single",
+  "unloadExceptions",
+  "unregisterStatusObservers",
+  "unregisterUAOverrides",
+  "updateBackupUIVisibility",
+  "updateExclusionPref",
+  "updateModePref",
+  "updateTabStylesOnDrag",
+  "updateUserEngineButtonVisibility",
+  "urlbarBindings",
+  "urlbarDeferred",
+  "urlbarView-realtime-description-separator",
+  "userChoice",
+  "userData",
+  "variant-stack",
+  "w_what-setting-is-opt-in",
+  "webkitSpeechRecognition",
+  "whitelists",
+  "widgets-scroll-message"
+ ],
+ "ccss_hits": {}
+}

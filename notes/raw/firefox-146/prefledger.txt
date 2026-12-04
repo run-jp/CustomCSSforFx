@@ -1,0 +1,20 @@
+## ledger prefs (release old->new, Nightly old->new, CSS on/off blocks, UI files)
+  sidebar.revamp                                rel False->False  ngt False->False  css 7/8  files 21->21  => off
+      new sidebar (#sidebar-main launcher, sidebar-panel-header; JS hides #sidebar-header). added fx141
+  sidebar.revamp.round-content-area             rel False->False  ngt True->True  css 1/0  files 1->1  => nightly-on
+      rounded content area next to the revamped sidebar. added fx141
+  browser.profiles.enabled                      rel False->False  ngt True->True  css 0/0  files 2->2  => nightly-on
+      profile manager UI (app menu, about:profiles). added fx141
+  browser.privatebrowsing.felt-privacy-v1       rel False->False  ngt False->False  css 5/0  files 4->4  => off
+      new private browsing UI. added fx141
+  security.certerrors.felt-privacy-v1           rel False->False  ngt False->False  css 1/0  files 2->2  => off
+      new certificate error pages. added fx141
+  browser.theme.native-theme                    rel False->None  ngt False->None  css 0/0  files 3->0  => old-gone
+      native (system) theme styling. added fx141
+  browser.urlbar.trustPanel.featureGate         rel False->False  ngt False->False  css 2/0  files 2->2  => off
+      trust panel: #trust-icon-container replaces #identity-icon-box / #tracking-protection-icon-container. added fx142
+  browser.search.widget.new                     rel None->False  ngt None->False  css 1/1  files 2->2  => off
+      new search bar: <moz-urlbar id="searchbar-new"> replaces #searchbar (hidden). added fx143
+## candidates (not in the ledger)
+  browser.ml.linkPreview.enabled                rel False->True  ngt False->True  css 0/0  UI files 3
+  browser.tabs.dragDrop.multiselectStacking     rel None->False  ngt None->True  css 1/0  UI files 2

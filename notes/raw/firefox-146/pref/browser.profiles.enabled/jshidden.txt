@@ -1,0 +1,4 @@
+#category-experimental 1 ['css/aboutpreferences/category_nightlyexperiments_hidden.css']
+     browser/components/preferences/preferences.js: getElementById("category-experimental").hidden = Services.prefs.getBoolPref(
+     browser/components/preferences/preferences.js: getElementById("category-experimental").hidden = true
+## hides in JS files that mention: browser.profiles.enabled
