@@ -19,7 +19,7 @@
 # Use prefdiff.py to find the prefs whose release default changed in a step.
 import os,re,shutil,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from mediaq import substitute
+from mediaq import substitute,pref_names
 src,dst=sys.argv[1],sys.argv[2]
 # the output is deleted first: refuse an output that is the input, holds it or lies inside
 # it, by real path (review, 2026-12-05: the same path for both went to rmtree)
@@ -33,18 +33,17 @@ if '--release' in args:
     for d,_,fs in os.walk(src):
         for f in fs:
             if f.endswith('.css'):
-                names|=set(re.findall(r'-moz-pref\("([^"$]+)"\)',open(os.path.join(d,f),encoding='utf-8',errors='ignore').read()))
+                names|=pref_names(open(os.path.join(d,f),encoding='utf-8',errors='ignore').read())
     PREFS=sorted((k,rel[k].split(',')[0].strip()=='true') for k in names if k in rel and rel[k].split(',')[0].strip() in ('true','false'))
     over=dict((a.split('=')[0],a.split('=')[1]=='on') for a in args if a!='--release')
     PREFS=[(k,over.pop(k,v)) for k,v in PREFS]+sorted(over.items())
     print('resolving',len(PREFS),'prefs:',' '.join(k+('=on' if v else '=off') for k,v in PREFS))
 else:
     PREFS=[(a.split('=')[0],a.split('=')[1]=='on') for a in args]
-PREFRX=re.compile(r'''-moz-pref\(\s*["']([^"']+)["']\s*\)''')
 KNOWN=dict(PREFS)
 TESTS={'-moz-pref("%s")'%k:v for k,v in PREFS}
 def known_in(cond):
-    return any(n in KNOWN for n in PREFRX.findall(cond))
+    return any(n in KNOWN for n in pref_names(cond))
 def decide(cond):
     # True / False, or the condition left after replacing every known pref by its value.
     # A condition mediaq.py cannot parse is kept as it is.

@@ -10,6 +10,16 @@
 # Anything it cannot parse is returned unchanged (as text), so the block is kept as is.
 import re
 
+# -moz-pref("name") as substitute() reads it: spaces inside the parentheses, either quote.
+# Every tool that pulls pref names out of CSS uses this, so that the names found and the
+# conditions resolved agree (review, 2026-12-05: -moz-pref( "x" ) was resolved when given
+# by hand but not found by pref_resolve.py --release).
+PREF_RE = re.compile(r'''-moz-pref\(\s*["']([^"']+)["']\s*\)''')
+
+
+def pref_names(text):
+    return set(PREF_RE.findall(text))
+
 KEYWORDS = ('and', 'or', 'not', 'only')
 
 

@@ -21,6 +21,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from prefdiff_parse import parse
 from prefscope import blocks
 from hiddencheck import strip_comments
+from mediaq import pref_names
 UI=('browser/base/','browser/themes/','toolkit/themes/','browser/components/','toolkit/content/')
 def load(tree):
     rel,ngt=parse(os.path.join(tree,'browser/app/profile/firefox.js'))
@@ -39,7 +40,7 @@ def load(tree):
             t=open(p,encoding='utf-8',errors='ignore').read(); text[r]=t
             if f.endswith('.css'): css[r]=strip_comments(t)
     mozpref=set()
-    for t in css.values(): mozpref|=set(re.findall(r'-moz-pref\("([^"$]+)"\)',t))
+    for t in css.values(): mozpref|=pref_names(t)
     return rel,ngt,css,text,mozpref
 def b(v):
     if v is None: return None
