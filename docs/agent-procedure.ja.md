@@ -32,7 +32,7 @@ CSS の修正は `work` でコミットし、`master` に cherry-pick する(3.7
 ## 2. 準備
 
 1. **起点**:次の段 N → N+1 は、`master` の最新のタグ `firefox-N-<日付>` から始める(`git tag -l 'firefox-N-*' | sort | tail -1`)。台帳は `notes/pref-ledger.tsv` をそのまま引き継ぐ。
-   - 始める前に `git diff master work -- current legacy` が空であることを見る。空でなければ、`master` にだけあるコミットを `work` に cherry-pick してから始める(149 の段で、146・147 の修正 2 本が `work` に入っていなかった)。
+   - 始める前に `git diff master work -- current legacy` が空であることを見る。空でなければ、`master` にだけあるコミットを `work` に cherry-pick してから始める(149 の段で、146・147 の修正 2 本が `work` に入っていなかった)。`check-step.sh` も最初にこれを確かめ、`master` にだけある CSS のコミット(同じ中身が `work` にあるものは除く)があればエラーで止まる。
    - やり直しのパッチなど、前に書いたパッチを今の master に当てるときは、その後で作ったルールに古い書き方が残っていないかを `grep` で見る(149 の段で、143 の `menuicon_content.ps1` が作ったルールに `[checked=true]` が残っていた)。
    - 最初の起点は、本家 master の最新(v4.7.5 の後の README 更新のみ、`14e12f0`)に README の非公式 fork 表記を足したもの。Firefox 141 向けの修正は v4.7.5 に入っているので、最初の段は **140 → 141**(v4.7.5 が 141 の変更を拾い切れているかを確かめる段)だった。
 2. **Firefox のソース**:`tools/fetch-trees.sh .work N N+1`。`browser/`・`toolkit/` の UI 系ファイル(css/js/mjs/xhtml/inc/html/xml、テスト除外)と `sparse-checkout.txt` の範囲を、版ごとに `.work/trees/<版>/` に書き出す。1 版約 3,300〜4,900 ファイル(158 で約 4,900)。2 版で十数秒。Nightly の様子を見たいときも、取得するのは正式版のタグ(`FIREFOX_<版>_0_RELEASE`)だけ。Nightly の既定は firefox.js の `#ifdef NIGHTLY_BUILD` 分岐から読む。
@@ -55,7 +55,7 @@ tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 
 | 1 | `prefdiff.py` | firefox.js の既定値の変化(正式版、Nightly 先行を分けて) |
 | 2 | `jshiddencheck.py --prefs` | 既定が変わった pref を読む JS が隠す要素(例:157 の `#sidebar-header`) |
 | 3 | `pref_resolve.py --release` + `check.sh` | 正式版の既定に解決した 2 版の比較(下表の全チェック) |
-| 4 | `vardiff.py` | CCSS が使う・上書きする CSS 変数の値の変化 |
+| 4 | `vardiff.py` | CCSS が使う・上書きする CSS 変数の値の変化。Firefox の中の `var()` をたどって解決した値でも比べる。CCSS が読むだけの変数(borrowed、CCSS の見た目がそのまま変わる)を先に、CCSS も値を入れる変数(overridden)を後に出す |
 | 4b | `cssdiff.py` | Firefox の CSS の変化(入れ子を展開し、書式の違いを除いたもの)。3.3 で読む |
 | 5 | `prefledger.py` | 台帳の pref の段階(下記)と、台帳に載せる候補 |
 | 6 | `check-pref.sh`(段階が nightly-on / release-flip の pref ごと) | その pref を有効にした同士、無効にした同士、無効 → 有効の比較 |
@@ -220,6 +220,7 @@ Firefox の版をまたぐ比べ方では、Firefox 自身の変化(文言、ア
 3. 見つかった変更と対応(パッチで直した / 直さない理由)
 4. 実機で確認してほしいこと(Windows の VM で Firefox を動かせるときは、ここに挙げた項目はすべて VM で確かめてから報告し、結果を「確認済み」として書く。利用者に確認を頼むのは、VM では確かめられないものだけ。2026-12-04 からの決まり)
 5. 誤検出だったもの
+6. 機械チェックの仕分け(`## 機械チェックの仕分け`):`check-step.sh` が書く `triage-template.md` の表を貼り、全項目の「扱い」を `パッチ` / `誤検出` / `影響なし` / `実機で確認` / `判断が要る` のどれかで埋め、メモに理由を一言書く。`python3 -I tools/triage.py .work/out/firefox-NNN notes/firefox-NNN.ja.md` が 0 で終わる(埋めていない項目が無い)ことを確かめてからコミットする。直した CSS で回し直した出力(`on-master/` など)で増えた項目も同じ表に足す。150 の段で、`release-vardiff.txt` に出ていた `--input-border-color` を読み飛ばした(やり直しのときと合わせて 2 回)ことから足した。
 
 生データ(`.work/out/firefox-NNN/` の中身)は `notes/raw/firefox-NNN/` に写してコミットする。台帳を更新したら `notes/pref-ledger.tsv` も同じコミットに入れる。
 
@@ -266,7 +267,7 @@ git diff master work -- current legacy    # 空であること
 - **Firefox の値を写したパッチ**:155 の `findbar_on_top.css` は、Firefox の `.browserContainer` のグリッドの定義を写している。以後の段で `content-area.css` の `grid-template-*` が変わったら、パッチも合わせる。
 - **要素の種類(タグ名)の入れ替え**:143 でメニューのアイコンが `<image>` から `<img class="menu-icon">` に替わり、`popup_compact_menus.css` の `:is(#context-back, …) image` が当たらなくなった(145 の段で修正)。チェックは `#id` と `.class` を見ていて、タグ名だけで指すセレクタ(`image`、`label`、`hbox` など)は拾わない。Firefox のマークアップでタグ名が替わったら、`git grep` でそのタグ名を使う CCSS のセレクタを探す。
 - **擬似要素で描く飾り**:142 で、折りたたんだタブグループの名前の下の線が `.tab-group-label-container::after` で描かれるようになり、`.tab-group-line` を隠す `default_tabs_no_tab_line.css` では消えなかった(145 の段で修正)。CCSS が隠している飾りと同じ見た目のものが、別の要素の `::before` / `::after` に増えていないかは、実機で見る。
-- **CCSS が借りている Firefox の変数の値の変化**:`urlbar_background_old_colors.css` は、昔の URL バーの枠の色として `--toolbar-field-border-color: var(--input-border-color)` と Firefox の変数を借りていた。150 で `--input-border-color` の値が別のトークン(明るい灰色)に変わり、枠の色が変わった。`vardiff.py` には出るが、識別子は消えていないので他のチェックには出ない(150 の段で、実機の画面の比較で気づいた)。`release-vardiff.txt` の項目のうち、CCSS が自分の変数や Firefox の変数に `var(--…)` で代入しているものは、値が変わっても見た目を保ちたいのかを確かめ、保ちたいなら前の値を直接書く。
+- **CCSS が借りている Firefox の変数の値の変化**:`urlbar_background_old_colors.css` は、昔の URL バーの枠の色として `--toolbar-field-border-color: var(--input-border-color)` と Firefox の変数を借りていた。150 で `--input-border-color` の値が別のトークン(明るい灰色)に変わり、枠の色が変わった。`vardiff.py` には出るが、識別子は消えていないので他のチェックには出ない(150 の段で、実機の画面の比較で気づいた)。今の `vardiff.py` は、こういう変数を `## borrowed` の節の先頭に、解決した値(実際の色)つきで出す。`release-vardiff.txt` の項目のうち、CCSS が自分の変数や Firefox の変数に `var(--…)` で代入しているものは、値が変わっても見た目を保ちたいのかを確かめ、保ちたいなら前の値を直接書く。
 - **カスタムプロパティに入れた相対 url()**:`--foo: url("../../image/x.png")` の相対パスは、`var(--foo)` を使う側のシート(Firefox 自身の CSS、`chrome://global/…`)を基準に解決される。CSS の文法としては正しく、機械チェックでも Chromium の構文チェックでも分からない。143 の `--menuitem-icon` で、アイコンが逆に消えた(`menuicon_content.ps1` で `content` に置き換えた)。CCSS の画像を指す値は、変数ではなく、使う要素に直接書く。
 
 ## 5. 事後検証
@@ -294,6 +295,7 @@ git diff master work -- current legacy    # 空であること
 | `hiddencheck.py` / `propdiff.py` | Firefox 自身の CSS による非表示、レイアウトの変化 |
 | `uidiff.py` / `kindcheck.py` / `vardefcheck.py` / `varusecheck.py` / `attrcheck.py` / `vardiff.py` | 識別子・変数・属性のチェック |
 | `cssdiff.py` | 書式の違いを除いた CSS の差分 |
+| `triage.py` | 機械チェックの全項目に、メモで扱いを決めたかを確かめる(`--template` で表のひな形) |
 | `onlyin.py` | 台帳の pref を有効にしたときだけ出る項目を抜き出す |
 | `syntaxcheck.js` | 変えたファイルのルール数を Chromium で比べる |
 | `visual/Shoot.ps1` / `visual/Compare.ps1` | 設定の組み合わせごとに Firefox の画面を撮り、2 組を比べる(3.5.1。Windows の VM で使う) |
