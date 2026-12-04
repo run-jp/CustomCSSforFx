@@ -30,5 +30,24 @@
        Why = 'Address bar and its result list: Firefox rebuilds this part often (megabar, new result rows).' }
     @{ Name = 'sidebar-bars'; Enable = @('sidebar_header_icons_colorized', 'sidebar_items_compact', 'findbar_on_top', 'addonbar_move_bookmarks_toolbar_to_bottom', 'bookmarks_toolbar_multiple_lines'); Scenes = @('Core')
        Why = 'Sidebar, find bar on top and the bookmarks toolbar moved to the bottom: the content-area layout files.' }
+    # Options that change the look a lot, taken from Run's own setup (2026-12-04)
+    @{ Name = 'winclassic'; Disable = @('buttons_on_navbar_classic_appearance'); Enable = @('buttons_on_navbar_windows_classic_theme_appearance', 'icons_custom_icons_fx45'); Scenes = @('Core')
+       Why = 'Windows Classic style toolbar buttons with the Firefox 4.5-era icon set: redraws every toolbar button.' }
+    @{ Name = 'transparent'; Disable = @('config/color_variables'); Enable = @('config/color_variables_transparent', 'top_toolbar_colors_tabs_on_top', 'default_tabs_with_colors'); Scenes = @('Core')
+       Why = 'Semi-transparent color preset with colored top toolbars and tabs: the color variables reach most of the UI.' }
+    @{ Name = 'run-setup'; DisableAll = $true; Menubar = $true; Scenes = @('Core')
+       Disable = @('config/color_variables')
+       Enable = @('config/color_variables_transparent', 'icons_custom_icons_fx45', 'buttons_on_navbar_windows_classic_theme_appearance',
+         'whatnew_button_always_hidden', 'firefox_view_button_hidden', 'appbutton_hidden', 'classic_squared_tabs', 'default_tabs_with_colors',
+         'tabs_below_navigation_toolbar', 'missing_tab_favicon_restored_default', 'tab_close_always_visible', 'tab_audio_icon_colorized',
+         'tab_icon_colors', 'tab_maxwidth', 'bookmark_icons_colorized', 'increase_ui_font_size', 'flex_space_on_navbar_replace_with_separator',
+         'statusbar_color', 'notification_old_size', 'popup_compact_menus', 'popup_animation_fade_time_reduced', 'findbar_close_at_findbars_start',
+         'close_icon_windows10redv2', 'searchbar_glassplus_indicator_hidden', 'searchbar_go_button_hidden', 'top_toolbar_colors_tabs_on_top',
+         'general_toolbar_colors', 'compact_mode_reduce_fontsize', 'identitybox_colors', 'identitybox_replace_search_icon_with_globe',
+         'identitybox_padlock_icon_modern', 'locationbar/icons_colorized', 'reader_alternative_icon', 'tracking_protection_alternative_icon',
+         'urlbar_icons_aero_appearance', 'starbutton_popup_preview_image_hidden', 'starbutton_alternative_icon_v2',
+         'megabar_expanding_breakout_disabled', 'urlbar_background_old_colors', 'ac_popup_megabar_url_and_title_50percent_width',
+         'ac_popup_megabar_compact_results', 'ac_popup_megabar_search_engines_hidden')
+       Why = "Run's own option set (only the shipped options, not the personal CSS at the end), with the menu bar shown." }
   )
 }

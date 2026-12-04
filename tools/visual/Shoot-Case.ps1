@@ -32,6 +32,23 @@ $tabs = if ($def.Tabs) { $def.Tabs } else { 5 }
 $menubar = if ($def.Menubar) { 'true' } else { 'false' }
 $fxArgs = '-profile', $prof, '-no-remote', '-marionette', '-remote-allow-system-access'
 
+# Bookmarks from distribution\policies.json arrive a while after startup, in no fixed order, and
+# one more can still arrive at the next start. In both starts: wait until the toolbar stops changing,
+# then sort it by title (Bookmark 1, 2, ...).
+$bmSort = @"
+  const {PlacesUtils} = ChromeUtils.importESModule('resource://gre/modules/PlacesUtils.sys.mjs');
+  const BM = PlacesUtils.bookmarks;
+  let kids = [], same = 0, last = -1;
+  for (let i = 0; i < 60 && same < 6; i++) {
+    kids = (await PlacesUtils.promiseBookmarksTree(BM.toolbarGuid)).children || [];
+    same = (kids.length > 0 && kids.length == last) ? same + 1 : 0;
+    last = kids.length; await sleep(500);
+  }
+  const key = t => (t || '').replace(/\d+/g, d => d.padStart(6, '0'));
+  kids.sort((a, b) => key(a.title) < key(b.title) ? -1 : key(a.title) > key(b.title) ? 1 : 0);
+  if (kids.length) await BM.reorder(BM.toolbarGuid, kids.map(k => k.guid));
+"@
+
 # 1st start: put the data in the profile (history, bookmark order), then quit cleanly.
 # Capturing in the same session gave a half-drawn bookmarks toolbar now and then.
 Start-Process (Join-Path $fxDir 'firefox.exe') -ArgumentList $fxArgs
@@ -39,26 +56,15 @@ Connect-Mn
 $prep = Invoke-Js @"
 return (async () => {
   for (let i = 0; i < 100 && !w.gBrowserInit?.delayedStartupFinished; i++) await sleep(100);
+$bmSort
   // history for the address bar results (fixed titles and urls)
-  const {PlacesUtils} = ChromeUtils.importESModule('resource://gre/modules/PlacesUtils.sys.mjs');
   const pages = [];
   for (let i = 1; i <= 8; i++) pages.push({url: 'https://example.org/visual-check/page-' + i, title: 'Visual check page ' + i + ' - a rather long title to see how the row cuts it', visits: [{date: new Date(Date.now() - i * 3600e3)}]});
   await PlacesUtils.history.insertMany(pages);
-  // bookmarks from distribution\policies.json arrive a little after startup, in no fixed order:
-  // wait until the count stops changing, then sort the toolbar by title (Bookmark 1, 2, ...)
-  const BM = PlacesUtils.bookmarks;
-  let kids = [], last = -1;
-  for (let i = 0; i < 60; i++) {
-    kids = (await PlacesUtils.promiseBookmarksTree(BM.toolbarGuid)).children || [];
-    if (kids.length > 0 && kids.length == last) break;
-    last = kids.length; await sleep(500);
-  }
-  const key = t => (t || '').replace(/\d+/g, d => d.padStart(6, '0'));
-  kids.sort((a, b) => key(a.title) < key(b.title) ? -1 : key(a.title) > key(b.title) ? 1 : 0);
-  if (kids.length) await BM.reorder(BM.toolbarGuid, kids.map(k => k.guid));
   return {bookmarks: kids.length};
 })();
 "@
+"prep: $($prep | ConvertTo-Json -Compress)" | Out-Host
 try { $null = Invoke-Js 'w.setTimeout(() => Services.startup.quit(Ci.nsIAppStartup.eAttemptQuit), 200); return 1' } catch {}
 for ($i = 0; $i -lt 100 -and (Get-Process firefox -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Milliseconds 200 }
 Stop-Fx
@@ -69,9 +75,10 @@ Connect-Mn
 $setup = Invoke-Js @"
 return (async () => {
   for (let i = 0; i < 100 && !w.gBrowserInit?.delayedStartupFinished; i++) await sleep(100);
+$bmSort
   w.moveTo(0, 0); w.resizeTo(1300, 760);
-  // (not about:robots or about:credits: their tab icons are animated)
-  const urls = ['about:mozilla','about:rights','about:license','about:about','about:logo','about:buildconfig'];
+  // (not about:robots, about:credits or about:rights: their tab icons are animated)
+  const urls = ['about:mozilla','about:logo','about:license','about:about','about:buildconfig'];
   const first = g.tabs[0];
   for (let i = 0; i < $tabs; i++) g.addTrustedTab(urls[i % urls.length]);
   g.removeTab(first);
@@ -81,7 +88,7 @@ return (async () => {
   // Marionette stripes the address bar while under remote control; drop that so CCSS colors show
   w.document.documentElement.removeAttribute('remotecontrol');
   const items = w.document.getElementById('PlacesToolbarItems');
-  for (let i = 0; i < 50 && items.children.length < $($prep.bookmarks); i++) await sleep(100);
+  for (let i = 0; i < 50 && items.children.length < kids.length; i++) await sleep(100);
   await sleep(2500);
   const {AddonManager} = ChromeUtils.importESModule('resource://gre/modules/AddonManager.sys.mjs');
   const theme = (await AddonManager.getAddonsByTypes(['theme'])).filter(a => a.isActive).map(a => a.id).join();

@@ -28,6 +28,8 @@ function Connect-Mn([int]$Port = 2828, [int]$Tries = 90) {
       $r = Send-Mn 'WebDriver:NewSession' @{ capabilities = @{} }
       if ($r -notmatch 'sessionId') { throw "no session: $r" }
       $null = Send-Mn 'Marionette:SetContext' @{ value = 'chrome' }
+      $null = Send-Mn 'WebDriver:SetTimeouts' @{ script = 90000 }
+      $script:mnClient.ReceiveTimeout = 100000
       return
     } catch { try { $script:mnClient.Close() } catch {}; Start-Sleep -Milliseconds 1000 }
   }
@@ -88,15 +90,20 @@ function Install-Ccss([string]$Repo, [string]$Rev, [string]$ProfileDir, [string[
     $log += "disable all: $([regex]::Matches($text, $pat).Count)"
     $text = [regex]::Replace($text, $pat, '/* $1')
   }
-  function Get-Path($n) { if ($n.Contains('/')) { [regex]::Escape($n) } else { '[^"]*/' + [regex]::Escape($n) } }
+  # 'name' -> css/<any folder>/name.css; 'folder/name' -> css/folder/name.css; 'config/name' -> config/name.css
+  function Get-Path($n) {
+    if ($n -like 'config/*') { [regex]::Escape($n) }
+    elseif ($n.Contains('/')) { 'css/' + [regex]::Escape($n) }
+    else { 'css/[^"]*/' + [regex]::Escape($n) }
+  }
   foreach ($n in $Disable) {
-    $pat = '(?m)^(@import "\./css/' + (Get-Path $n) + '\.css";)'
+    $pat = '(?m)^(@import "\./' + (Get-Path $n) + '\.css";)'
     $c = [regex]::Matches($text, $pat).Count
     if ($c -eq 0) { throw "option not found or already off: $n" }
     $text = [regex]::Replace($text, $pat, '/* $1'); $log += "disable $n"
   }
   foreach ($n in $Enable) {
-    $pat = '/\* ?(@import "\./css/' + (Get-Path $n) + '\.css";)'
+    $pat = '/\* ?(@import "\./' + (Get-Path $n) + '\.css";)'
     $c = [regex]::Matches($text, $pat).Count
     if ($c -eq 0) { throw "option not found or already on: $n" }
     $text = [regex]::Replace($text, $pat, '$1'); $log += "enable $n"
