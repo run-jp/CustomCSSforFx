@@ -25,87 +25,100 @@
   --tab-min-height_mlt: var(--tab-min-height,32px); /* set own value here, if used without configuration files */
 }
 
-#tabbrowser-tabs[orient="horizontal"]{
-  min-height: unset !important;
-  padding-inline-start: 0px !important;
-  margin-top: 1px !important;
-  flex-wrap: wrap;
-  overflow-y: auto;
-  overflow-x: hidden;
-  max-height: calc(var(--tab-min-height_mlt) * var(--tabs-lines));
-  scrollbar-color: currentColor transparent;
-  scrollbar-width: thin;
+/* Vertical tabs (sidebar.verticalTabs): none of the rules below apply, so switching to
+   vertical tabs with this option on leaves the vertical tab list as Firefox draws it. */
+
+@media not -moz-pref("sidebar.verticalTabs") {
+
+  #tabbrowser-tabs[orient="horizontal"]{
+    min-height: unset !important;
+    padding-inline-start: 0px !important;
+    margin-top: 1px !important;
+    flex-wrap: wrap;
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: calc(var(--tab-min-height_mlt) * var(--tabs-lines));
+    scrollbar-color: currentColor transparent;
+    scrollbar-width: thin;
+  }
+
 }
 
 @-moz-document url(chrome://browser/content/browser.xhtml){
-  /* No rule for the tab strip's scroll buttons and overflow indicators: with several
-     tab lines the arrowscrollboxes never overflow, and Firefox itself collapses them
-     (visibility: collapse) then. Hiding #scrollbutton-up/-down by id also hid the
-     scroll buttons of long bookmark menus (upstream issue #786), and ::part() rules
-     on the tab strip are ignored in userChrome.css. */
+  @media not -moz-pref("sidebar.verticalTabs") {
+    /* No rule for the tab strip's scroll buttons and overflow indicators: with several
+       tab lines the arrowscrollboxes never overflow, and Firefox itself collapses them
+       (visibility: collapse) then. Hiding #scrollbutton-up/-down by id also hid the
+       scroll buttons of long bookmark menus (upstream issue #786), and ::part() rules
+       on the tab strip are ignored in userChrome.css. */
 
-  #pinned-tabs-container[orient="horizontal"],
-  #tabbrowser-arrowscrollbox[orient="horizontal"],
-  scrollbox[part][orient="horizontal"] > slot,
-  scrollbox[part="scrollbox"][orient="horizontal"]{
-    display: contents !important;
-	contain: none !important;
+    #pinned-tabs-container[orient="horizontal"],
+    #tabbrowser-arrowscrollbox[orient="horizontal"],
+    scrollbox[part][orient="horizontal"] > slot,
+    scrollbox[part="scrollbox"][orient="horizontal"]{
+      display: contents !important;
+  	contain: none !important;
+    }
   }
 }
 
-.scrollbox-clip[orient="horizontal"],
-#tabbrowser-arrowscrollbox{
-  overflow: -moz-hidden-unscrollable;
-  display: block;
-  --scrollbutton-display-model: none;
-}
+@media not -moz-pref("sidebar.verticalTabs") {
 
-.tabbrowser-tab{
-  height: var(--tab-min-height_mlt);
-}
+  .scrollbox-clip[orient="horizontal"],
+  #tabbrowser-arrowscrollbox{
+    overflow: -moz-hidden-unscrollable;
+    display: block;
+    --scrollbutton-display-model: none;
+  }
 
-:is(.tabs-newtab-button,#tabs-newtab-button) {
-  height: var(--tab-min-height_mlt) !important;
-}
+  .tabbrowser-tab{
+    height: var(--tab-min-height_mlt);
+  }
 
-/*
-#tabbrowser-tabs .tabbrowser-tab[pinned]{
-  position: static !important;
-  margin-inline-start: 0px !important;
-}*/
+  :is(.tabs-newtab-button,#tabs-newtab-button) {
+    height: var(--tab-min-height_mlt) !important;
+  }
 
-.tabbrowser-tab[fadein]:not([pinned]) {
-  flex-grow: 1;
-  min-width: var(--tab_min_width_mlt) !important;
-  max-width: var(--tab_max_width_mlt) !important;
-}
+  /*
+  #tabbrowser-tabs .tabbrowser-tab[pinned]{
+    position: static !important;
+    margin-inline-start: 0px !important;
+  }*/
 
-.tabbrowser-tab > stack{
-  width: 100%;
-  height: 100%;
-}
+  .tabbrowser-tab[fadein]:not([pinned]) {
+    flex-grow: 1;
+    min-width: var(--tab_min_width_mlt) !important;
+    max-width: var(--tab_max_width_mlt) !important;
+  }
 
-#alltabs-button,
-:root:not([customizing]) #TabsToolbar #new-tab-button,
-#tabbrowser-arrowscrollbox > spacer,
-.tabbrowser-tab::after{ 
-  display: none !important;
-}
+  .tabbrowser-tab > stack{
+    width: 100%;
+    height: 100%;
+  }
 
-.tab-background {
-  margin-block: unset !important;
-}
+  #alltabs-button,
+  :root:not([customizing]) #TabsToolbar #new-tab-button,
+  #tabbrowser-arrowscrollbox > spacer,
+  .tabbrowser-tab::after{ 
+    display: none !important;
+  }
 
-box.scrollbox-clip[orient="horizontal"] {
-  display: inline !important;
-}
+  .tab-background {
+    margin-block: unset !important;
+  }
 
-.tab-label-container {
-  height: unset !important;
-}
+  box.scrollbox-clip[orient="horizontal"] {
+    display: inline !important;
+  }
 
-/* Fx 133+ */
-#tabbrowser-tabs[orient="horizontal"] .tab-background,
-#tabbrowser-tabs[orient="horizontal"] {
-  min-height: unset !important;
+  .tab-label-container {
+    height: unset !important;
+  }
+
+  /* Fx 133+ */
+  #tabbrowser-tabs[orient="horizontal"] .tab-background,
+  #tabbrowser-tabs[orient="horizontal"] {
+    min-height: unset !important;
+  }
+
 }
