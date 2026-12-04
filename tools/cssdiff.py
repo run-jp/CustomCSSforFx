@@ -23,7 +23,11 @@ def rules(t,parents=('',),at=''):
             body=t[i+1:j-1]
             if head.startswith('@'):
                 if re.match(r'@(media|supports|layer|-moz-document|container)',head):
-                    yield from rules(body,parents,(at+' '+norm_ws(head)).strip())
+                    # '@media all' (pref_resolve.py writes it for a condition decided true)
+                    # is no condition: its rules compete with unconditional ones; outer
+                    # conditions stay (review, 2026-12-05)
+                    h=norm_ws(head)
+                    yield from rules(body,parents,at if h.lower()=='@media all' else (at+' '+h).strip())
                 elif head.startswith('@keyframes'): yield (at,norm_ws(head),'(keyframes)')
             else:
                 sels=[]
@@ -91,22 +95,36 @@ def collect(root,paths):
         for f in files:
             if not os.path.exists(f): continue
             r=os.path.relpath(f,root).replace(os.sep,"/")
-            out[r]=list(rules(strip_comments(open(f,encoding='utf-8',errors='ignore').read())))
+            t=strip_comments(open(f,encoding='utf-8',errors='ignore').read())
+            out[r]=(list(rules(t)),statements(t))
+    return out
+def statements(t):
+    # @import and @layer in the order they appear (statements, and the names of @layer
+    # blocks): their order changes the cascade, which the rule comparison does not see
+    # (review, 2026-12-05). Only the order is reported; the cascade is not computed.
+    out=[]
+    for m in re.finditer(r'@import\b[^;{}]*;|@layer\b[^;{}]*[;{]',t):
+        s=norm_ws(m.group(0).rstrip(';{'))
+        out.append(s+(' {...}' if m.group(0).endswith('{') else ';'))
     return out
 def main():
     a,b=sys.argv[1],sys.argv[2]; paths=sys.argv[3:] or DEFAULT
     A=collect(a,paths); B=collect(b,paths)
     for f in sorted(set(A)|set(B)):
-        ra=set(A.get(f,[])); rb=set(B.get(f,[]))
-        wa=winners(A.get(f,[])); wb=winners(B.get(f,[]))
+        (la,sa),(lb,sb)=A.get(f,([],[])),B.get(f,([],[]))
+        ra=set(la); rb=set(lb); wa=winners(la); wb=winners(lb)
         # winner changed although both declarations are in both versions: order alone
         order=[(key,wa[key],wb[key]) for key in set(wa)&set(wb)
                if wa[key]!=wb[key] and (key[0],key[1],wb[key]) in ra and (key[0],key[1],wa[key]) in rb]
-        if ra==rb and not order: continue
+        if ra==rb and not order and sa==sb: continue
         tag=' (new file)' if f not in A else ' (removed file)' if f not in B else ''
         rem=ra-rb; add=rb-ra
         print(f'=== {f}{tag}  -{len(rem)} +{len(add)}'+(f' ~{len(order)}' if order else ''))
         if tag: continue
+        if sa!=sb:
+            print('  @import / @layer (in order)')
+            for s in sa: print('      was '+s)
+            for s in sb: print('      now '+s)
         by={}
         for at,s,d in rem: by.setdefault((at,s),[]).append('- '+d)
         for at,s,d in add: by.setdefault((at,s),[]).append('+ '+d)
