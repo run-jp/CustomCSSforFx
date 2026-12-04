@@ -266,6 +266,7 @@ git diff master work -- current legacy    # 空であること
 - **Firefox の値を写したパッチ**:155 の `findbar_on_top.css` は、Firefox の `.browserContainer` のグリッドの定義を写している。以後の段で `content-area.css` の `grid-template-*` が変わったら、パッチも合わせる。
 - **要素の種類(タグ名)の入れ替え**:143 でメニューのアイコンが `<image>` から `<img class="menu-icon">` に替わり、`popup_compact_menus.css` の `:is(#context-back, …) image` が当たらなくなった(145 の段で修正)。チェックは `#id` と `.class` を見ていて、タグ名だけで指すセレクタ(`image`、`label`、`hbox` など)は拾わない。Firefox のマークアップでタグ名が替わったら、`git grep` でそのタグ名を使う CCSS のセレクタを探す。
 - **擬似要素で描く飾り**:142 で、折りたたんだタブグループの名前の下の線が `.tab-group-label-container::after` で描かれるようになり、`.tab-group-line` を隠す `default_tabs_no_tab_line.css` では消えなかった(145 の段で修正)。CCSS が隠している飾りと同じ見た目のものが、別の要素の `::before` / `::after` に増えていないかは、実機で見る。
+- **CCSS が借りている Firefox の変数の値の変化**:`urlbar_background_old_colors.css` は、昔の URL バーの枠の色として `--toolbar-field-border-color: var(--input-border-color)` と Firefox の変数を借りていた。150 で `--input-border-color` の値が別のトークン(明るい灰色)に変わり、枠の色が変わった。`vardiff.py` には出るが、識別子は消えていないので他のチェックには出ない(150 の段で、実機の画面の比較で気づいた)。`release-vardiff.txt` の項目のうち、CCSS が自分の変数や Firefox の変数に `var(--…)` で代入しているものは、値が変わっても見た目を保ちたいのかを確かめ、保ちたいなら前の値を直接書く。
 - **カスタムプロパティに入れた相対 url()**:`--foo: url("../../image/x.png")` の相対パスは、`var(--foo)` を使う側のシート(Firefox 自身の CSS、`chrome://global/…`)を基準に解決される。CSS の文法としては正しく、機械チェックでも Chromium の構文チェックでも分からない。143 の `--menuitem-icon` で、アイコンが逆に消えた(`menuicon_content.ps1` で `content` に置き換えた)。CCSS の画像を指す値は、変数ではなく、使う要素に直接書く。
 
 ## 5. 事後検証
