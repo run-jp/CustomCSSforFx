@@ -12,10 +12,16 @@ from prefdiff_parse import parse,UNRESOLVED
 ar,ae=parse(sys.argv[1]+'/browser/app/profile/firefox.js'); ua=set(UNRESOLVED)
 br,be=parse(sys.argv[2]+'/browser/app/profile/firefox.js'); ub=set(UNRESOLVED)
 def val(d,u,k,build): return d[k] if k in d else '(unresolved)' if (k,build) in u else '(none)'
-def show(title,a,b,build):
+def show(title,a,b,build,keep=lambda k:True):
+    # keep filters the keys, so that values and unresolved states go through the same test
+    # (review, 2026-12-05: a pref whose release default changed was left out of the Nightly
+    # values but came back from the unresolved ones, printed as '(unresolved) -> (none)')
     print('##',title)
-    for k in sorted(set(a)|set(b)|{k for k,n in ua^ub if n==build}):
+    for k in sorted(set(a)|set(b)|{k for k,n in ua|ub if n==build}):
+        if not keep(k): continue
         x,y=val(a,ua,k,build),val(b,ub,k,build)
         if x!=y: print(f'  {k}: {x} -> {y}')
 show('release default changed',ar,br,'release')
-show('Nightly/early-beta default changed (release unchanged)',{k:v for k,v in ae.items() if ar.get(k)==br.get(k) or k not in br},{k:v for k,v in be.items() if ar.get(k)==br.get(k) or k not in br},'nightly')
+# Nightly: only prefs whose release state did not change (or that release does not have)
+show('Nightly/early-beta default changed (release unchanged)',ae,be,'nightly',
+     lambda k:val(ar,ua,k,'release')==val(br,ub,k,'release') or (k not in br and (k,'release') not in ub))
