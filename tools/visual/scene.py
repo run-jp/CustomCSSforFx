@@ -210,10 +210,37 @@ def cmd_newui(a):
         finally:
             srv.shutdown()
             srv.server_close()
+            newui_restore(a)
+
+
+NEWUI_SHOTS = ('https', 'http', 'sidebar')
+
+
+def newui_restore(a):
+    """Put the scene profile back as newui found it, also when newui failed (review, 2026-12-05:
+    sidebar.revamp=true and Nimbus off stayed for the next scenes). user.js comes back from
+    user.base.js, and the prefs newui set are taken out of prefs.js too, where Firefox kept them."""
+    import re
+    prof = os.path.join(V.WORK, 'profiles', f'fx{a.fx}')
+    base = os.path.join(prof, 'user.base.js')
+    V.stop_fx()
+    if os.path.exists(base):
+        shutil.copy(base, os.path.join(prof, 'user.js'))
+    pj = os.path.join(prof, 'prefs.js')
+    if os.path.exists(pj):
+        with open(pj, encoding='utf-8-sig') as f:
+            lines = f.read().splitlines()
+        with open(pj, 'w', encoding='utf-8') as f:
+            f.write('\n'.join(ln for ln in lines if not re.search(NEWUI_PREFS, ln)) + '\n')
 
 
 def newui(a):
     import re
+    # no images of an earlier run under this name: a run that fails half way must not leave a set
+    # of new and old images (review, 2026-12-05)
+    for k in NEWUI_SHOTS:
+        if os.path.exists(out(f'{a.name}-{k}')):
+            os.remove(out(f'{a.name}-{k}'))
     prof = os.path.join(V.WORK, 'profiles', f'fx{a.fx}')
     base = os.path.join(prof, 'user.base.js')
     if not os.path.exists(base):
@@ -390,6 +417,18 @@ def cmd_compose(a):
     print(a.out)
 
 
+def cmd_reset(a):
+    """Make the scene profile <work>\\profiles\\fx<fx> anew, with only tools/visual/user.js in it: run it
+    before the next scenes when one left a theme, prefs or add-ons behind (review, 2026-12-05)."""
+    prof = os.path.join(V.WORK, 'profiles', f'fx{a.fx}')
+    V.stop_fx()
+    if os.path.isdir(prof):
+        shutil.rmtree(prof)
+    os.makedirs(prof)
+    shutil.copy(os.path.join(V.HERE, 'user.js'), os.path.join(prof, 'user.js'))
+    print('made anew:', prof)
+
+
 # ---------------------------------------------------------------- arguments
 ap = argparse.ArgumentParser(description='Capture a scene the fixed cases do not show. See docs/agent-procedure.ja.md, the section on checking operations and settings.')
 sub = ap.add_subparsers(dest='cmd', required=True)
@@ -434,12 +473,15 @@ p = command('run', cmd_run)
 p.add_argument('--js', default='return 1')
 for k, v in (('x', 0), ('y', 0), ('w', 700), ('h', 30), ('scale', 3), ('wait', 1)):
     p.add_argument('--' + k, type=int, default=v)
+p = command('reset', cmd_reset, ff=False)
+p.add_argument('--fx', default=os.environ.get('CCSS_FX'), required=not os.environ.get('CCSS_FX'),
+               help='Firefox version: the profile <work>\\profiles\\fx<fx> (default: CCSS_FX)')
 p = command('compose', cmd_compose, ff=False)
 p.add_argument('--out', required=True)
 p.add_argument('items', nargs='+')
 
 a = ap.parse_args()
-if a.cmd != 'compose':
+if a.cmd not in ('compose', 'reset'):
     V.assert_outside_repo(V.SHOTS)
     os.makedirs(V.SHOTS, exist_ok=True)
 a.fn(a)
