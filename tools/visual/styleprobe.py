@@ -99,6 +99,11 @@ return (async () => {
 def probe(a):
     import vislib as V
     V.assert_outside_repo(a.out)
+    # a failed probe must not leave the JSON of an earlier run for compare to read (review,
+    # 2026-12-05: a start failure left it, and compare read it and exited 0)
+    for f in (a.out, a.out + '.tmp'):
+        if os.path.exists(f):
+            os.remove(f)
     prof = os.path.join(V.WORK, 'profiles', f'probe-fx{a.fx}')
     V.stop_fx()
     if os.path.exists(prof):

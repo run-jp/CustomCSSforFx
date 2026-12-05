@@ -6,6 +6,7 @@
 # no case.json, or with failed scenes, is marked as failed ("撮影失敗") instead of compared
 # against whatever PNG is in the folder; the run then ends with exit code 1. Older capture
 # sets whose case.json has no file list are trusted only when no scene failed.
+# A scene that only one side captured also ends the run with exit code 1 (since 2026-12-05).
 import argparse
 import html
 import json
@@ -250,6 +251,15 @@ if problems:
     print('capture failures (not compared; shown as 撮影失敗 in the report):')
     for (c, s), pr in problems.items():
         print(f'  {c} {s}: {pr}')
+    sys.exit(1)
+# a scene that only one side captured, though neither side reports a failure, is not
+# compared either: the check is incomplete (review, 2026-12-05: it ended with 0 when another
+# scene could be compared)
+one_side = [r for r in rows if r['changed'] < 0 and not r.get('failed')]
+if one_side:
+    print('scenes captured on one side only (not compared):')
+    for r in one_side:
+        print(f'  {r["case"]} {r["scene"]}')
     sys.exit(1)
 pairs = sum(1 for r in rows if r['changed'] >= 0)
 if not pairs:  # no case or no scene that both sides captured (review, 2026-12-04)
