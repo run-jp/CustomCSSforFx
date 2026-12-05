@@ -100,4 +100,4 @@
 
 ## 後から見つかった回帰(2026-12-05)
 
-styleprobe の遡り実行で、buttons ケースの戻るボタンが Sidebars ボタンの後で大きくなる回帰が見つかり、直した。詳しくは `styleprobe-backrun-2026-12-05.ja.md`。
+styleprobe の遡り実行で、buttons ケースの戻るボタンが Sidebars ボタンの後で大きくなる回帰が見つかり、直した。詳しくは `firefox-150.ja.md` の「タグの後の遡り実行」。

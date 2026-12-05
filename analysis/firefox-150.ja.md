@@ -91,3 +91,18 @@
 (生データは `analysis/raw/firefox-150/`。`check-step.log` は 2026-12-04 に 149 → 150 で回した `check-step.sh` の画面出力。`on-master/` はパッチ 2 本込みの CSS で回し直した結果)
 
 - 手順書 4 節に「CCSS が昔の見た目を戻すために借りている Firefox の変数」を足した。`release-vardiff.txt` には `--input-border-color [2 CCSS files]` と出ていたが、値の変化は「改名」でも「消えた」でもないので、読み飛ばしやすい。CCSS が Firefox の変数を自分の変数に代入しているところ(`--x: var(--firefox-var)`)は、値の変化を見る。
+
+## タグの後の遡り実行(2026-12-05)
+
+150 のタグの後、en-US の Firefox 140〜150 で、各版のタグの CSS と一つ前の版のタグの CSS を styleprobe で測り直した(default ケース、22 本)。版をまたぐ比較と同じ版での CSS の比較を行い、出た差を各版の作業メモと照らした。
+
+- 記録に無い回帰が 1 つあり、直した(下記)。
+- 141 のタイトルバーのボタン、143 の `#urlbar-background`、147 の `moz-urlbar` と移動ボタン、148 の新しいサイドバーは、各版のメモに記録済み。
+- 記録に無かったが影響しない差:150 の `#navigator-toolbox` の `position`(relative → static)、148 の画像の `overflow: clip`。どちらも関係するケースを撮影し、大きさや位置が変わらないことを確かめた。`.textbox-input` の差は about:addons の CSS でだけ使われる。150 のタグ → master は、消したオプションの識別子が無くなっただけ。
+
+### 直した回帰:Sidebars ボタンの後の戻るボタン(buttons ケース)
+
+- **原因**:Fx148 から、ナビゲーションツールバーの先頭に Sidebars ボタン(`#sidebar-button`)が既定で置かれる。`browser-shared.css` は先頭のボタンにだけ開始側の余白(`--toolbar-start-end-padding`)を付けるので、2 番目になった戻るボタンはこの余白を失う。`custom_backforward_connected_to_location_bar.css` は戻るボタンのアイコンを `width: 100%` にしているため、丸が 47px から 53px に広がり、ナビゲーションツールバーが 83px から 89px に伸びた。
+- **直し**:`#sidebar-button:first-child + #back-button` に、先頭のときと同じ開始側の余白を付けた。
+- **確認**(Fx150):ナビゲーションツールバー 83px、戻るボタンのアイコン 47px で、147 と同じ。default、buttons、urlbar、winclassic、my-local-setup の 5 ケースを直しの前後で撮り比べ、差は buttons だけだった。
+- 次の対応タグに入れる。
