@@ -4,6 +4,30 @@
 
 
 @-moz-document url(about:newtab), url(about:home) {
+  /* current New Tab page: the colors come from variables, also inside the search box's shadow DOM;
+     a dark color-scheme makes Firefox's light-dark() colors and the Field colors dark */
+  :root {
+	color-scheme: dark !important;
+	--newtab-background-color: #323234 !important;
+	--newtab-background-color-secondary: #2c2c2c !important;
+	--newtab-background-card: #2c2c2c !important;
+	--newtab-text-primary-color: #D1D1D1 !important;
+	--newtab-text-secondary-text: #C4C4C4 !important;
+	--newtab-wordmark-color: #D1D1D1 !important;
+	--newtab-element-hover-color: #444444 !important;
+	--newtab-element-active-color: #323234 !important;
+	--newtab-element-secondary-color: color-mix(in srgb, currentColor 10%, transparent) !important;
+	--newtab-element-secondary-hover-color: color-mix(in srgb, currentColor 17%, transparent) !important;
+	--newtab-element-secondary-active-color: color-mix(in srgb, currentColor 30%, transparent) !important;
+	--newtab-primary-element-text-color: #2b2a33 !important;
+	--icon-color: #C4C4C4 !important;
+  }
+  content-search-handoff-ui {
+	--content-search-handoff-ui-background-color: #474749 !important;
+	--content-search-handoff-ui-color: #FFF !important;
+	--content-search-handoff-ui-fill: #C4C4C4 !important;
+	--content-search-handoff-ui-caret-color: #FFF !important;
+  }
   body {
 	background-color: #323234 !important;
 	color: #D1D1D1 !important;
