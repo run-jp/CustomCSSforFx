@@ -266,16 +266,6 @@
 	  width: unset !important;
 	}
 
-	.list > .addon {
-	  margin: unset !important;
-	}
-
-	.list > .addon,
-	.list > .addon:hover {
-	  box-shadow: unset !important;
-	  border-bottom: 1px solid var(--in-content-box-border-color, var(--border-color)) !important;
-	}
-
 	.sidebar-footer-button .text-link {
 	  margin-inline-start: 0 !important;
 	}
