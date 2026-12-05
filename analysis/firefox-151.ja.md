@@ -152,6 +152,7 @@ Firefox 側の変化(150 と 151 を CustomCSSforFx なしで撮った `scratch-
 - **直し**:表示名の代わりに、Firefox と同じ `selectedGuid` 属性(`toolbar_____`、`menu________`、`unfiled_____`)でメニューリスト自身に `list-style-image` を指定した。Shadow DOM の中のアイコンに継承される。表示名を使わないので、言語に依存しない。
 - **確認**(Windows 11 実機、Firefox 151.0.4 en-US と ja):パネルを開いて「保存場所」を切り替え、Shadow DOM のアイコンの計算済みの `list-style-image` を測った。直す前は 3 つとも `folder-item.png`、直した後は `bookmarksToolbar.png`、`bookmarksMenu.png`、`unsortedBookmarks.png`。普通のフォルダーは前後とも `folder-item.png`。ドロップダウンの項目のアイコンは前後で同じ。画面でもアイコンが替わったことを確かめた。`node tools/syntaxcheck.js . master <修正>`:ルール数 40 → 40。
 - このパネルは起動直後のウィンドウに無いので、固定の画面の比較と styleprobe には入らない。変えたのはメニューリストのセレクターだけ。
+- この直しを入れた master にタグ `firefox-151-2026-12-06` を付け、151 のリリースをこのタグと ZIP に差し替えた。`firefox-151-2026-12-05` は動かしていない(同じ UTC の日付のタグが既にあったため、翌日の日付にした)。
 
 ## 未観測の範囲
 
