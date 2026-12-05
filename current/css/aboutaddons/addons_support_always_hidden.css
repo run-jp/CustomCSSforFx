@@ -7,7 +7,9 @@
 	url-prefix(chrome://mozapps/content/extensions/aboutaddons.html),
 	url-prefix(chrome://mozapps/content/extensions/aboutaddons.xhtml) {
 
-	#help-button {
+	#help-button,
+	/* Fx 153+ */
+	categories-box moz-page-nav-button[support-page="addons-help"] {
 	  display: none !important;
 	}
 
