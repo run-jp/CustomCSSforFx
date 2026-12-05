@@ -24,7 +24,7 @@ The work is done with the help of AI. AI is used to track what changed in Firefo
 
 ## Download
 
-Get this fork from its **[Releases](https://github.com/run-jp/CustomCSSforFx/releases)**.
+Get this fork from its **[Releases](https://github.com/run-jp/CustomCSSforFx/releases)**. Download the asset named `custom_css_for_fx_<Firefox version>-<date>.zip` (not "Source code") and extract its contents into the `chrome` folder of your Firefox profile.
 
 ## About this fork
 
