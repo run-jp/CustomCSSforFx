@@ -143,19 +143,22 @@ NEWUI_PREFS = r'browser\.search\.widget\.new|trustPanel\.featureGate|"sidebar\.r
 
 
 def load_page(url, fixup=False):
-    """Load url in the selected tab and wait until it has loaded; SystemExit if it did not or an
-    error page (about:neterror, about:certerror, ...) came instead (review, 2026-12-05: newui
-    shot an http connection error as if the page were there)."""
+    """Load url in the selected tab and wait until it has loaded, an error page (about:neterror,
+    about:certerror, ...) came instead, or 20 s passed; SystemExit unless url loaded (review,
+    2026-12-05: newui shot an http connection error as if the page were there; then any about:
+    page ended the wait, so the about:logo shown before the load failed it)."""
     how = 'fixupAndLoadURIString(@URL@, ' if fixup else 'loadURI(Services.io.newURI(@URL@), '
     r = mn.js(("""return (async () => {
   const want = @URL@;
+  const ERR = ['about:neterror', 'about:certerror', 'about:blocked', 'about:httpsonlyerror', 'about:tabcrashed'];
   g.@HOW@{ triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal() });
   const b = g.selectedBrowser;
   let i = 0;
   for (; i < 200; i++) {
     await sleep(100);
     const doc = b.documentURI ? b.documentURI.spec : '';
-    if (!b.webProgress.isLoadingDocument && (doc == want || doc.startsWith('about:'))) break;
+    // the page asked for, or an error page in its place; not the about: page shown before it
+    if (!b.webProgress.isLoadingDocument && (doc == want || ERR.some(e => doc.startsWith(e)))) break;
   }
   return { url: g.currentURI.spec, doc: b.documentURI ? b.documentURI.spec : '', loading: b.webProgress.isLoadingDocument };
 })();""").replace('@HOW@', how).replace('@URL@', json.dumps(url)))
