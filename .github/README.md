@@ -38,7 +38,8 @@ AI tracks Firefox UI changes, identifies which parts of CustomCSSforFx they affe
 2. Enable custom CSS in Firefox: see [Unlock custom CSS usage](../README.md#unlock-custom-css-usage) in the original README.
 3. Find your Firefox profile folder: see [Where to find Firefox profile folder](../README.md#where-to-find-firefox-profile-folder-the-correct-location-for-user-styles) in the original README.
 4. Extract the contents of the zip into the `chrome` folder of your Firefox profile.
-5. Restart Firefox.
+5. Choose your options in `userChrome.css` and `userContent.css`: see [How to use custom user styles?](../README.md#how-to-use-custom-user-styles) in the original README.
+6. Restart Firefox.
 
 ### Update
 
