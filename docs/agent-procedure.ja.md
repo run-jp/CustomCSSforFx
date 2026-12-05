@@ -112,7 +112,7 @@ Windows 11 実機に Python 3.13 と Pillow（`python -m pip install pillow`）�
 
 確認は英語版（en-US）を主にします。利用者の多くは英語版で、表示名で要素を選ぶルール（`[label="Bookmarks Toolbar"]` など）や文字の長さによる収まりは、日本語版では確かめられません。英語版は `fx<バージョン>-en/` に置き、ツールには `--fx <バージョン>-en` と渡します（`scene.py` には `profiles/fx<バージョン>-en/` に `tools/visual/user.js` を置いたプロファイルが要ります）。日本語版は文字の収まりを見たいケースに絞って使います。149・150 では、英語版と日本語版で 149 → 150 の差分が同じだったことを確かめています。
 
-以下は Git Bash の例です。先に `CCSS_WORK`、前回タグの `base_rev`、修正コミットの `fix_rev` を設定し、Firefox のバージョンとケースを対象に合わせます。
+以下は Git Bash の例です。先に `CCSS_WORK`、前回タグの `base_rev`、修正コミットの `fix_rev`（CSS 修正がなければ空のまま。A → B の比較だけを行う）を設定し、Firefox のバージョンとケースを対象に合わせます。
 
 ```bash
 run="$CCSS_WORK/run-$(date -u +%Y%m%dT%H%M%SZ)"
@@ -120,9 +120,11 @@ cases=default,dark,tabs-below
 ( set -e
 python3 -I tools/visual/shoot.py --fx 149-en --rev "$base_rev" --cases "$cases" --out "$run/capture-a"
 python3 -I tools/visual/shoot.py --fx 150-en --rev "$base_rev" --cases "$cases" --out "$run/capture-b"
-python3 -I tools/visual/shoot.py --fx 150-en --rev "$fix_rev" --cases "$cases" --out "$run/capture-c"
 python3 -I tools/visual/compare.py --a "$run/capture-a" --b "$run/capture-b" --out "$run/report-ab"
+if [ -n "$fix_rev" ]; then
+python3 -I tools/visual/shoot.py --fx 150-en --rev "$fix_rev" --cases "$cases" --out "$run/capture-c"
 python3 -I tools/visual/compare.py --a "$run/capture-b" --b "$run/capture-c" --out "$run/report-bc"
+fi
 )
 ```
 
@@ -144,8 +146,8 @@ python3 -I tools/visual/compare.py --a "$run/capture-b" --b "$run/capture-c" --o
 `tools/visual/scene.py` では、タブのドラッグ（`tabdrag`、複数選択は `--multi`）、タブ列（`tabs`）、テーマ（`theme`、`hdrtheme`）、新 UI（`newui`）、アドレスバー候補のメニュー（`urlbarmenu`）、ページ内検索（`findbar`）、アドオン（`addons`）を撮影できます。`run` で撮影前に任意のブラウザ UI 用 JavaScript を実行でき、`compose` で撮影結果を並べられます。
 
 ```bash
-python3 -I tools/visual/scene.py tabdrag --fx 150-en --rev "$fix_rev" --name drag-c
-python3 -I tools/visual/scene.py newui --fx 150-en --rev "$fix_rev" --name newui-c --new-ui
+python3 -I tools/visual/scene.py tabdrag --fx 150-en --rev "${fix_rev:-$base_rev}" --name drag-c
+python3 -I tools/visual/scene.py newui --fx 150-en --rev "${fix_rev:-$base_rev}" --name newui-c --new-ui
 ```
 
 必要に応じて `--enable` / `--disable` でオプションを切り替えます。各コマンドの引数は `scene.py <コマンド> -h` で確認できます。`newui` が使うテスト用 HTTP サーバーは `python -m http.server 8765` などで用意します。個別撮影ではバージョンごとの撮影用プロファイルを使うため、テーマや設定を変えた後は次の撮影前に意図した状態へ戻します。
@@ -159,9 +161,11 @@ run="$CCSS_WORK/run-$(date -u +%Y%m%dT%H%M%SZ)"; mkdir -p "$run"
 ( set -e
 python3 -I tools/visual/styleprobe.py probe --fx 149-en --rev "$base_rev" --ccss --case default --out "$run/probe-a.json"
 python3 -I tools/visual/styleprobe.py probe --fx 150-en --rev "$base_rev" --ccss --case default --out "$run/probe-b.json"
-python3 -I tools/visual/styleprobe.py probe --fx 150-en --rev "$fix_rev" --ccss --case default --out "$run/probe-c.json"
 python3 -I tools/visual/styleprobe.py compare "$run/probe-a.json" "$run/probe-b.json"
+if [ -n "$fix_rev" ]; then
+python3 -I tools/visual/styleprobe.py probe --fx 150-en --rev "$fix_rev" --ccss --case default --out "$run/probe-c.json"
 python3 -I tools/visual/styleprobe.py compare "$run/probe-b.json" "$run/probe-c.json"
+fi
 )
 ```
 
