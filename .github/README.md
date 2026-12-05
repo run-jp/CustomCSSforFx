@@ -31,6 +31,8 @@ For a first install, see [Unlock custom CSS usage](../README.md#unlock-custom-cs
 
 When updating, back up your `chrome` folder first. After extracting the new files, reapply your option changes and copy over any custom CSS you added directly to the bundled files.
 
+Restart Firefox after installing or updating.
+
 ## About this fork
 
 - This is an **unofficial, personal fork** of [Aris-t2/CustomCSSforFx](https://github.com/Aris-t2/CustomCSSforFx). It is not affiliated with or endorsed by the original author.
