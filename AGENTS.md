@@ -12,8 +12,8 @@
 | `master` | 利用者向けの配布ブランチ。検証を終えた CSS の修正コミットだけを cherry-pick する |
 | `current/` | 保守する CSS モジュール一式 |
 | `tools/` | 解析、検証、一括書き換え用のスクリプト |
-| `notes/pref-ledger.tsv` | Firefox の UI を切り替える設定の台帳 |
-| `notes/` | バージョンごとの作業メモと静的チェックの生データ |
+| `analysis/pref-ledger.tsv` | Firefox の UI を切り替える設定の台帳 |
+| `analysis/` | バージョンごとの作業メモと静的チェックの生データ |
 | `.work/` | Firefox のソースと解析時の出力。Git の管理外 |
 
 ## Firefox を更新するとき

@@ -88,6 +88,6 @@
 
 ## 手順への反映
 
-(生データは `notes/raw/firefox-150/`。`check-step.log` は 2026-12-04 に 149 → 150 で回した `check-step.sh` の画面出力。`on-master/` はパッチ 2 本込みの CSS で回し直した結果)
+(生データは `analysis/raw/firefox-150/`。`check-step.log` は 2026-12-04 に 149 → 150 で回した `check-step.sh` の画面出力。`on-master/` はパッチ 2 本込みの CSS で回し直した結果)
 
 - 手順書 4 節に「CCSS が昔の見た目を戻すために借りている Firefox の変数」を足した。`release-vardiff.txt` には `--input-border-color [2 CCSS files]` と出ていたが、値の変化は「改名」でも「消えた」でもないので、読み飛ばしやすい。CCSS が Firefox の変数を自分の変数に代入しているところ(`--x: var(--firefox-var)`)は、値の変化を見る。

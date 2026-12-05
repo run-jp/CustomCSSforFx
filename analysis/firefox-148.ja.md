@@ -94,6 +94,6 @@
 
 ## 手順への反映
 
-(生データは `notes/raw/firefox-148/`。`check-step.log` はやり直しのときの `check-step.sh` の画面出力。`on-master/` は今の master の CSS(パッチ 4 本込み)で 2026-12-04 に回し直した結果)
+(生データは `analysis/raw/firefox-148/`。`check-step.log` はやり直しのときの `check-step.sh` の画面出力。`on-master/` は今の master の CSS(パッチ 4 本込み)で 2026-12-04 に回し直した結果)
 
 - 手順書 4 節の Nimbus の項に、148 の新しいサイドバーの例と、画面の比較の撮影用プロファイルも Nimbus のロールアウトを受けること(版をまたぐ比較では、ロールアウトの有無も Firefox 側の変化として出る)を足した。

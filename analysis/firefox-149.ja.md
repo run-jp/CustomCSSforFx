@@ -82,7 +82,7 @@
 
 ## 手順への反映
 
-(生データは `notes/raw/firefox-149/`。`check-step.log` はやり直しのときの `check-step.sh` の画面出力。`on-master/` は今の master の CSS(パッチ 2 本込み)で 2026-12-04 に回し直した結果)
+(生データは `analysis/raw/firefox-149/`。`check-step.log` はやり直しのときの `check-step.sh` の画面出力。`on-master/` は今の master の CSS(パッチ 2 本込み)で 2026-12-04 に回し直した結果)
 
 - 手順書 2 節の準備に、段の初めに `work` と `master` の CSS が同じかを見ることを足した。
 - やり直しのパッチを今の master に当てるときは、143 の `menuicon_content.ps1` のように、やり直しの後で作ったルールに古い書き方が残っていないかを `grep` で見る(今回は `[checked=true]` が 2 行残っていた)。

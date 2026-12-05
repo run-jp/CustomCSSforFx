@@ -49,6 +49,6 @@
 
 ## 手順への反映
 
-(生データは `notes/raw/firefox-144/`。`check-step.log` は `check-step.sh` の画面出力)
+(生データは `analysis/raw/firefox-144/`。`check-step.log` は `check-step.sh` の画面出力)
 
 - `on-master/` は、今の master の CSS(143 のパッチ 3 のあと)で 2026-12-04 に `check-step.sh` を回し直した結果。やり直しのときの出力との違いは、`release-checks.txt` のレイアウトの項目(`.urlbarView-row` の `display`)が 1 件増えたことだけ。この項目はやり直しの後にツールに足したもの。

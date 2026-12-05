@@ -32,7 +32,7 @@
 
 ## 4. 準備
 
-1. `work` ブランチ に切り替え、対象バージョンの直前の対応タグと台帳 `notes/pref-ledger.tsv` を確認する。タグの例は `firefox-149-2026-12-04`。最初の 140 → 141 の作業では、`Aris-t2/CustomCSSforFx` のコミット `14e12f0` が起点だった。
+1. `work` ブランチ に切り替え、対象バージョンの直前の対応タグと台帳 `analysis/pref-ledger.tsv` を確認する。タグの例は `firefox-149-2026-12-04`。最初の 140 → 141 の作業では、`Aris-t2/CustomCSSforFx` のコミット `14e12f0` が起点だった。
 2. `git diff master work -- current` で CSS の差を確認する。着手時に差がある場合は来歴を確認し、`master` ブランチ にだけ入っている CSS 修正を `work` ブランチ に cherry-pick する。中断からの再開時は、作業中の修正と区別する。過去のパッチを当て直す場合は、後から追加されたルールにも古い書き方が残っていないか調べる。
 3. リポジトリのルートで `tools/fetch-trees.sh .work N N+1` を実行する。N と N+1 は実際のバージョン番号に置き換える。Firefox のソースは `.work/trees/<バージョン>/` に展開される。正式版タグを取得し、Nightly の既定設定は `firefox.js` のビルド条件から調べる。
 
@@ -43,7 +43,7 @@
 ### 5.1 静的チェックを実行する
 
 ```bash
-tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 notes/pref-ledger.tsv
+tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 analysis/pref-ledger.tsv
 ```
 
 終了コードが 0 で、`wrote …` が表示され、出力先に `check-step.done` があることを確認します。実行開始時には `check-step.started` が作られ、前回の完了マーカーと、その回の出力先にある前回結果が取り除かれます。修正前後の結果を保存するには、別の出力先で実行します。
@@ -166,7 +166,7 @@ python3 -I tools/visual/styleprobe.py compare "$CCSS_WORK/probe-b.json" "$CCSS_W
 
 ### 5.6 記録する
 
-`notes/firefox-NNN.ja.md` に次の内容を書きます。静的チェックの生データは `notes/raw/firefox-NNN/` に写し（`check-step.done` も含める。これがないと `triage.py` で再検証できない。Firefox 141〜150 の生データには含まれておらず、当時の記録として扱う）、台帳を更新した場合は同じ記録用コミットに含めます。
+`analysis/firefox-NNN.ja.md` に次の内容を書きます。静的チェックの生データは `analysis/raw/firefox-NNN/` に写し（`check-step.done` も含める。これがないと `triage.py` で再検証できない。Firefox 141〜150 の生データには含まれておらず、当時の記録として扱う）、台帳を更新した場合は同じ記録用コミットに含めます。
 
 1. **結論**。対応完了か保留か、主な修正と本数、判断が必要な項目。
 2. **設定と影響**。台帳の状態と、修正した項目・修正不要と判断した項目の理由。
@@ -174,7 +174,7 @@ python3 -I tools/visual/styleprobe.py compare "$CCSS_WORK/probe-b.json" "$CCSS_W
 4. **機械チェックの仕分け**。`## 機械チェックの仕分け` 見出しに `triage-template.md` の表を置き、各項目の扱いを `パッチ`、`誤検出`、`影響なし`、`実機で確認`、`判断が要る` のいずれかにして理由を書く。同じ識別子が異なる検出元に出た場合は、検出元ごとに記録する。
 
 ```bash
-python3 -I tools/triage.py .work/out/firefox-NNN notes/firefox-NNN.ja.md
+python3 -I tools/triage.py .work/out/firefox-NNN analysis/firefox-NNN.ja.md
 ```
 
 修正後の出力を別の場所に置いた場合は、メモの引数の前に出力先を追加します。配下にある再実行の出力は自動で対象になります。初回と修正後の全項目を仕分け、終了コードが 0 であることを確かめます。

@@ -68,8 +68,8 @@
 
 ## 手順への反映
 
-(生データは `notes/raw/firefox-143/`。`check-step.log` は `check-step.sh` の画面出力)
+(生データは `analysis/raw/firefox-143/`。`check-step.log` は `check-step.sh` の画面出力)
 
 - **カスタムプロパティに入れた相対 url()**:機械チェックでも構文チェックでも分からず、実機でだけ分かった。手順書 4 に加え、`migrate_menuitem_icon.py` に注意書きを足した。
-- **直した CSS での機械チェック**:VM に Python 3.13 を入れ、`check-step.sh` を回し直した(結果は `notes/raw/firefox-143/after-fix/`)。まず 142 の状態の CSS で回し、やり直しのときの生データと同じ出力になることを確かめた(台帳の行が増えた分を除く)。そのためにツールのパスの区切りを `/` にそろえた。直した CSS では、`[autohide="true"]`・`[collapsed="true"]` の項目が消えた。残る `#urlbar-background`、`--in-content-*`、`--tab-overflow-pinned-tabs-width` は、旧名を残して新名を足した所なので、出たままでよい。
+- **直した CSS での機械チェック**:VM に Python 3.13 を入れ、`check-step.sh` を回し直した(結果は `analysis/raw/firefox-143/after-fix/`)。まず 142 の状態の CSS で回し、やり直しのときの生データと同じ出力になることを確かめた(台帳の行が増えた分を除く)。そのためにツールのパスの区切りを `/` にそろえた。直した CSS では、`[autohide="true"]`・`[collapsed="true"]` の項目が消えた。残る `#urlbar-background`、`--in-content-*`、`--tab-overflow-pinned-tabs-width` は、旧名を残して新名を足した所なので、出たままでよい。
 - `syntaxcheck.js` は Node が無いので回していない。代わりに 15 ケースの画面の比較と、Firefox が読み込んだルールで確かめた。書き換えのスクリプトは、Python を入れる前に書いたので PowerShell(`tools/menuicon_content.ps1`)。

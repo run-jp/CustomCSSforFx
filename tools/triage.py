@@ -1,4 +1,4 @@
-# usage: triage.py <check-step out dir> [<more out dirs>...] <notes/firefox-NNN.ja.md>
+# usage: triage.py <check-step out dir> [<more out dirs>...] <analysis/firefox-NNN.ja.md>
 #        triage.py --template <check-step out dir> [<more out dirs>...]
 # Every item the machine checks print must get a recorded decision in the step memo
 # (procedure 3.6), so that no item is skipped silently (150: --input-border-color was in

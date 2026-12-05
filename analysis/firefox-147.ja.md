@@ -67,7 +67,7 @@
 
 ## 手順への反映
 
-(生データは `notes/raw/firefox-147/`。`check-step.log` はやり直しのときの `check-step.sh` の画面出力。`on-master/` は今の master の CSS(パッチ 1・2 込み)と、`multiselectStacking` を足した台帳で 2026-12-04 に回し直した結果)
+(生データは `analysis/raw/firefox-147/`。`check-step.log` はやり直しのときの `check-step.sh` の画面出力。`on-master/` は今の master の CSS(パッチ 1・2 込み)と、`multiselectStacking` を足した台帳で 2026-12-04 に回し直した結果)
 
 - 台帳に `browser.tabs.dragDrop.multiselectStacking` を足した。
 - 手順書 4 節に「Firefox が親要素を `visibility: hidden` で隠す所で、CCSS が子に `visibility: visible` を強制していると透ける」を足した。操作中だけの見た目でもあるので、固定の比較では撮れない。

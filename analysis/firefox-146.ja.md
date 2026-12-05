@@ -63,6 +63,6 @@
 
 ## 手順への反映
 
-(生データは `notes/raw/firefox-146/`。`check-step.log` はやり直しのときの `check-step.sh` の画面出力。`on-master/` は今の master の CSS(パッチ込み)で 2026-12-04 に回し直した結果)
+(生データは `analysis/raw/firefox-146/`。`check-step.log` はやり直しのときの `check-step.sh` の画面出力。`on-master/` は今の master の CSS(パッチ込み)で 2026-12-04 に回し直した結果)
 
 - 固定の比較に、≡ メニューの中の画面(`appmenusub`)とブックマークフォルダーの画面(`bmfolders`)を足した(手順書 3.5.1 の表)。143 のメニューのアイコンの変化は、ブックマークメニュー以外にも出る所があったのに撮っていなかった。

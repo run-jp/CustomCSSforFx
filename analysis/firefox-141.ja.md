@@ -67,7 +67,7 @@ Firefox 141 では、userChrome.css(ユーザースタイルシート)に書い�
 
 ## 手順への反映
 
-(生データは `notes/raw/firefox-141/`。`check-step.log` は `check-step.sh` の画面出力)
+(生データは `analysis/raw/firefox-141/`。`check-step.log` は `check-step.sh` の画面出力)
 
 - **書式だけの差分が多すぎて読めない**:141 では CSS 全体が整形し直された。→ `cssdiff.py`(入れ子を展開し、書式を揃えてから比べる)を作り、`check-step.sh` に入れた。
 - **要素の移動は機械チェックで出ない**:ピン留めタブの親が変わったことは、識別子がどれも残るので出ない。マークアップ(`navigator-toolbox.inc.xhtml` など)の差分を読む工程で見つけた。手順書 3.3 のとおり、この工程は省けない。
