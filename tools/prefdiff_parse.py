@@ -8,9 +8,10 @@
 # otherwise it is listed in UNRESOLVED (since 2026-12-05; before, the branch written last
 # won, so '#ifdef XP_WIN true' / '#else false' read as false). Before 2026-12-04 a condition counted as "Nightly" whenever it named
 # NIGHTLY_BUILD, so `#if !defined(NIGHTLY_BUILD)` was read the wrong way round (review).
-# A condition that cannot be parsed leaves the prefs under it out of the result of the
-# build that had to read it, and UNRESOLVED names them as (pref, build); the other build
-# keeps its value when it was decided without that condition.
+# A line under a condition that cannot be parsed may or may not apply, in the build that
+# has to read that condition: the pref is unresolved there unless a later line that surely
+# applies sets it (an unconditional pref() after the #if). The other build keeps its value
+# when it was decided without that condition. UNRESOLVED names (pref, build).
 import re
 
 ENVS = {
@@ -151,17 +152,21 @@ def parse(path):
                 UNRESOLVED.append((k, name))
                 continue
             ends = set()
-            try:
-                for bits in range(2 ** len(unknown)):
-                    e = dict(env, **{s: bool(bits >> i & 1) for i, s in enumerate(unknown)})
-                    val = _UNSET
-                    for branches, v in ws:
-                        if all(_active(c, el, e) for c, el in branches):
-                            val = v
-                    ends.add(val)
-            except _Bad:
-                UNRESOLVED.append((k, name))
-                continue
+            for bits in range(2 ** len(unknown)):
+                e = dict(env, **{s: bool(bits >> i & 1) for i, s in enumerate(unknown)})
+                # the values the pref may hold so far. A line under a condition that cannot
+                # be parsed may or may not apply: its value joins the possible ones. A line
+                # that surely applies replaces them all, so an unconditional pref() after an
+                # unparsable #if still decides the value (review, 2026-12-05: it stayed
+                # unresolved in both builds)
+                now = {_UNSET}
+                for branches, v in ws:
+                    a = _applies(branches, e)
+                    if a is True:
+                        now = {v}
+                    elif a is None:
+                        now = now | {v}
+                ends |= now
             if len(ends) == 1 and _UNSET not in ends:
                 res[name][k] = ends.pop()
             elif ends != {_UNSET}:
@@ -170,6 +175,19 @@ def parse(path):
 
 
 _UNSET = object()
+
+
+def _applies(branches, env):
+    # True / False, or None when it depends on a condition that cannot be parsed. A branch
+    # that is surely not taken decides False even if another one cannot be parsed.
+    unknown = False
+    for c, el in branches:
+        try:
+            if not _active(c, el, env):
+                return False
+        except _Bad:
+            unknown = True
+    return None if unknown else True
 
 
 def _active(conds, is_else, env):
@@ -233,6 +251,14 @@ pref("j", true);
 #endif
 #ifdef XP_MACOSX
 pref("k", 1);
+#endif
+#if FOO ==
+pref("l", false);
+#endif
+pref("l", true);
+pref("m", true);
+#if BAR ==
+pref("m", false);
 #endif
 '''
     fd, p = tempfile.mkstemp(suffix='.js')
