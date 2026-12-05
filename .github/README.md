@@ -23,6 +23,13 @@ AI tracks Firefox UI changes, identifies which parts of CustomCSSforFx they affe
 - **No timely updates.** Fixes for a new Firefox release may take time, and some releases may never be covered.
 - **No technical support.** No help with CSS questions or troubleshooting.
 
+## About this fork
+
+- This is an **unofficial, personal fork** of [Aris-t2/CustomCSSforFx](https://github.com/Aris-t2/CustomCSSforFx). It is not affiliated with or endorsed by the original author.
+- It is provided **as is, with no warranty of any kind**. Use it at your own risk.
+- The license is unchanged: dual-licensed under the GPLv3 and MPL 2.0 (see [LICENSE-GPL-v3](../LICENSE-GPL-v3) and [LICENSE-MPL-v2](../LICENSE-MPL-v2)).
+- All credit for CustomCSSforFx goes to its original author and contributors.
+
 ## Install
 
 ### First install
@@ -42,13 +49,6 @@ AI tracks Firefox UI changes, identifies which parts of CustomCSSforFx they affe
 5. Reapply your option changes.
 6. Copy over any custom CSS you added directly to the bundled files.
 7. Restart Firefox.
-
-## About this fork
-
-- This is an **unofficial, personal fork** of [Aris-t2/CustomCSSforFx](https://github.com/Aris-t2/CustomCSSforFx). It is not affiliated with or endorsed by the original author.
-- It is provided **as is, with no warranty of any kind**. Use it at your own risk.
-- The license is unchanged: dual-licensed under the GPLv3 and MPL 2.0 (see [LICENSE-GPL-v3](../LICENSE-GPL-v3) and [LICENSE-MPL-v2](../LICENSE-MPL-v2)).
-- All credit for CustomCSSforFx goes to its original author and contributors.
 
 ## Feedback
 
