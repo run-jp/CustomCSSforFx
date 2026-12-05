@@ -10,7 +10,7 @@
 	  padding-inline-end: 0px !important;
 	}
 
- 	#preferences-stack,.sticky-container,
+ 	#preferences-stack,.sticky-container,#search-container,
 	page,
 	.dialogBox .groupbox-title {
 	  appearance: none !important;
@@ -50,7 +50,8 @@
 	}
 	
 	.sticky-container,
-	.search-container  {
+	.search-container,
+	#search-container  {
 	  width: 100% !important;
 	  margin-inline: 0px !important;
 	  padding-inline: 0px !important;
@@ -87,11 +88,27 @@
 	#categories .category {
 	  transition-duration: unset !important;
 	}
+
+	/* Fx 151+: the categories are moz-page-nav-button elements, styled in their
+	   shadow DOM through these variables (their icons can no longer be replaced) */
+	#categories > moz-page-nav-button {
+	  --page-nav-button-background-color-selected: #c1d2ee !important;
+	  --page-nav-button-indicator-color: black !important;
+	  --page-nav-button-indicator-width: 0px !important;
+	  --page-nav-button-background-color: transparent !important;
+	  --page-nav-button-background-color-hover: #e0e8f6 !important;
+	  --page-nav-button-text-color-hover: black !important;
+	  --page-nav-button-text-color: black !important;
+	}
 	
 	@media (-moz-toolbar-prefers-color-scheme: dark), (prefers-color-scheme: dark) {
 
 		#categories .category:not([selected]):not(:hover){
 		  color: white !important;
+		}
+
+		#categories > moz-page-nav-button {
+		  --page-nav-button-text-color: white !important;
 		}
 	}
 	
