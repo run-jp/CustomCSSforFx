@@ -70,15 +70,25 @@ def runs(dirs,need_done):
     return out
 BASE=('release-checks.txt','release-vardiff.txt','jshidden.txt','refcheck.txt','prefledger.txt')
 def need(o):
-    # files of one run that collect1() reads; per ledger pref, those of each mode check-pref.sh ran
+    # files of one run that collect1() reads. The ledger prefs check-step.sh ran check-pref.sh
+    # for are read from prefledger.txt, as check-step.sh picks them (=> nightly-on or
+    # release-flip), not from the pref/ folders that are there (review, 2026-12-05: removing a
+    # pref's folder, or its on outputs, passed); check-pref.sh writes every mode
     r=list(BASE)
-    pd=os.path.join(o,'pref')
-    for p in sorted(os.listdir(pd)) if os.path.isdir(pd) else []:
+    lp=os.path.join(o,'prefledger.txt')
+    for p in ledger_prefs(lp) if os.path.isfile(lp) else []:
         r.append(os.path.join('pref',p,'jshidden.txt'))
         for m in ('on','off','off-to-on'):
-            if os.path.isfile(os.path.join(pd,p,m+'-checks.txt')):
-                r+=[os.path.join('pref',p,'only-%s.txt'%m),os.path.join('pref',p,m+'-vardiff.txt')]
+            r+=[os.path.join('pref',p,'only-%s.txt'%m),os.path.join('pref',p,m+'-vardiff.txt')]
     return r
+def ledger_prefs(path):
+    # the awk of check-step.sh: lines of the '## ledger' section with '=> nightly-on' or '=> release-flip'
+    out=[]; s=False
+    for line in open(path,encoding='utf-8',errors='ignore'):
+        if line.startswith('## ledger'): s=True; continue
+        if line.startswith('##'): s=False
+        if s and re.search(r'=> (nightly-on|release-flip)',line): out.append(line.split()[0])
+    return out
 def collect(dirs,need_done=True):
     r=[]
     for o in runs(dirs,need_done):
