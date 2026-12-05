@@ -189,6 +189,18 @@
 	  right: 20px !important;
 	}
 	
+	/* Fx 153+: the theme enable button is a moz-button; hide its own button inside the box */
+	addon-card .addon.card moz-button.theme-enable-button {
+	  overflow: hidden !important;
+	  padding: 0 !important;
+	  --button-border: none !important;
+	  --button-font-size: 0px !important;
+	  --button-font-size-small: 0px !important;
+	  box-sizing: border-box !important;
+	  color: var(--button-text-color) !important;
+	  --button-border-radius: 0px !important;
+	}
+
 	addon-card .addon.card .theme-enable-button:hover {
 	  cursor: pointer !important;
 	  opacity: 1.0 !important;
