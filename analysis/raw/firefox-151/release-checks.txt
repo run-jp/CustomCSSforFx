@@ -1,0 +1,32 @@
+## identifiers that vanished entirely (ccss_hits)
+  .sticky-inner-container 1 ['css/aboutpreferences/preferences_alternative_appearance.css']
+## #id / .class gone as that kind (word may survive)
+#urlbar-go-button 2 ['css/buttons/icons_colorized.css', 'css/locationbar/go_button_in_location_bar_hidden.css']
+#urlbar-searchmode-switcher 1 ['css/locationbar/urlbar_searchmode_switcher_hidden.css']
+.navigation 1 ['css/aboutpreferences/preferences_alternative_appearance_aero.css']
+## var() used by CCSS whose definition is gone
+## variables CCSS overrides that Firefox stopped reading
+--arrowpanel-background 1 ['css/generalui/popup_menus_menu_background.css']
+--arrowpanel-border-radius 1 ['css/generalui/popup_compact_menus_squared.css']
+--arrowpanel-color 1 ['css/generalui/popup_menus_menu_background.css']
+--arrowpanel-menuitem-margin 1 ['css/generalui/popup_compact_menus.css']
+--arrowpanel-menuitem-padding 1 ['css/generalui/popup_compact_menus.css']
+## [attr="true"] selectors vs toggleAttribute
+_moz-menuactive value-uses 8->7 toggleAttribute 0->0  CCSS files 3
+hidden value-uses 21->20 toggleAttribute 8->8  CCSS files 7
+## #id/.class newly hidden by Firefox's own CSS (display: none)
+#sidebar-button 22 ['css/buttons/custom_backforward_connected_to_location_bar.css', 'css/buttons/icons_colorized.css', 'css/buttons/icons_custom_icons.css', 'css/buttons/icons_custom_icons_crystal.css']
+    hidden by browser/themes/shared/browser-shared.css: :root[ai-window][aiwindow-immersive-view][aiwindow-has-nav-forward] #sidebar-button
+.search-one-offs 4 ['css/generalui/searchbar_popup_engines_hidden.css', 'css/locationbar/ac_popup_megabar_compact_results.css', 'css/locationbar/ac_popup_megabar_search_engines_hidden.css', 'css/locationbar/urlbar_border_roundness.css']
+    hidden by browser/themes/shared/smartbar.css: .smartbar .search-one-offs
+## layout declarations (position/overflow/display/contain/box-sizing) changed for #id/.class CCSS uses
+#categories 9 ['css/aboutaddons/addons_manager_alternative_appearance.css', 'css/aboutaddons/addons_manager_alternative_appearance_compact_categories.css', 'css/aboutaddons/availableupdates_category_always_visible.css']
+   - display: none
+   - overflow: visible
+.meta 2 ['css/aboutlogins/aboutlogins_alternative_appearance.css', 'css/aboutlogins/aboutlogins_alternative_appearance_aero.css']
+   + display: contents
+.search-wrapper 1 ['css/aboutnewtab/dark_appearance.css']
+   + display: grid
+.urlbar-input-container 11 ['css/buttons/icons_custom_icons_fx88.css', 'css/buttons/icons_custom_icons_fx88_colorized.css', 'css/locationbar/icons_colorized.css']
+   + box-sizing: border-box
+   + display: flex
