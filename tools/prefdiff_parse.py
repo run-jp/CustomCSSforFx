@@ -3,8 +3,10 @@
 # The #if / #ifdef / #ifndef / #elif / #else conditions are evaluated for a release build
 # (NIGHTLY_BUILD and EARLY_BETA_OR_EARLIER undefined, RELEASE_OR_BETA defined) and for a
 # Nightly build (the reverse), with !, &&, || and parentheses. Other symbols (platforms,
-# MOZ_* features) are unknown: a branch that depends only on them applies to both builds,
-# as before. Before 2026-12-04 a condition counted as "Nightly" whenever it named
+# MOZ_* features) are unknown: a pref is evaluated for every true/false combination of the
+# ones its branches name, and has a default only when all combinations give the same value;
+# otherwise it is listed in UNRESOLVED (since 2026-12-05; before, the branch written last
+# won, so '#ifdef XP_WIN true' / '#else false' read as false). Before 2026-12-04 a condition counted as "Nightly" whenever it named
 # NIGHTLY_BUILD, so `#if !defined(NIGHTLY_BUILD)` was read the wrong way round (review).
 # A condition that cannot be parsed leaves the prefs under it out of the result of the
 # build that had to read it, and UNRESOLVED names them as (pref, build); the other build
@@ -103,6 +105,15 @@ def evaluate(expr, env):
 def parse(path):
     del UNRESOLVED[:]
     res = {'release': {}, 'nightly': {}}
+    # Every pref(...) line is kept with the #if branches it sits in. Afterwards each pref is
+    # evaluated per build for every true/false combination of the symbols the build does not
+    # know (XP_WIN, MOZ_WIDGET_GTK, MOZ_* ...) that its branches name: the last line that
+    # applies wins. When every combination ends with the same value, that is the default;
+    # when they differ (or some combination sets nothing), the default depends on the
+    # platform or a feature, and the pref is left out of the result and listed in UNRESOLVED,
+    # instead of taking whichever branch came last (review, 2026-12-05: '#ifdef XP_WIN true' /
+    # '#ifndef XP_WIN false' gave on or off by the order they were written in).
+    writes = {}  # pref -> [(branches, value)]; branches: ((conditions, else?), ...)
     stack = []  # per #if: {'conds': [condition of each branch so far], 'else': bool}
     for line in open(path, encoding='utf-8', errors='replace'):
         s = line.strip()
@@ -124,28 +135,51 @@ def parse(path):
         m = re.match(r'(?:sticky_)?pref\("([^"]+)",\s*(.*?)\);', s)
         if not m:
             continue
-        k, v = m.group(1), m.group(2)
+        writes.setdefault(m.group(1), []).append(
+            (tuple((tuple(f['conds']), f['else']) for f in stack), m.group(2)))
+    for k, ws in writes.items():
+        syms = set()
+        for branches, _ in ws:
+            for conds, _ in branches:
+                for c in conds:
+                    syms |= set(re.findall(r'[A-Za-z_]\w*', re.sub(r'//.*|/\*.*?\*/', ' ', c))) - {'defined'}
         # each build on its own: a condition that only one build has to read (an #elif after
         # a branch the other build already took) leaves the other build's value (review, 2026-12-04)
         for name, env in ENVS.items():
+            unknown = sorted(syms - set(env))
+            if len(unknown) > 10:  # too many to try; never seen in firefox.js
+                UNRESOLVED.append((k, name))
+                continue
+            ends = set()
             try:
-                if all(_active(f, env) for f in stack):
-                    res[name][k] = v
+                for bits in range(2 ** len(unknown)):
+                    e = dict(env, **{s: bool(bits >> i & 1) for i, s in enumerate(unknown)})
+                    val = _UNSET
+                    for branches, v in ws:
+                        if all(_active(c, el, e) for c, el in branches):
+                            val = v
+                    ends.add(val)
             except _Bad:
-                if (k, name) not in UNRESOLVED:
-                    UNRESOLVED.append((k, name))
-                res[name].pop(k, None)
+                UNRESOLVED.append((k, name))
+                continue
+            if len(ends) == 1 and _UNSET not in ends:
+                res[name][k] = ends.pop()
+            elif ends != {_UNSET}:
+                UNRESOLVED.append((k, name))
     return res['release'], res['nightly']
 
 
-def _active(frame, env):
-    # the current branch applies unless it is decided false, or an earlier branch of the
-    # same #if is decided true; a branch that is unknown here (platform symbols) applies
-    conds = frame['conds']
-    prior = conds if frame['else'] else conds[:-1]
-    if any(evaluate(c, env) is True for c in prior):
-        return False
-    return frame['else'] or evaluate(conds[-1], env) is not False
+_UNSET = object()
+
+
+def _active(conds, is_else, env):
+    # whether the last branch of an #if (conditions of its branches so far) is taken. Earlier
+    # conditions are read in order and only until one is true, so a condition after the branch
+    # the build takes is never read (an unparsable #elif there does not matter)
+    for c in (conds if is_else else conds[:-1]):
+        if evaluate(c, env):
+            return False
+    return True if is_else else bool(evaluate(conds[-1], env))
 
 
 if __name__ == '__main__':
@@ -181,6 +215,24 @@ pref("g", true);
 pref("g", 1);
 #else
 pref("g", false);
+#endif
+#ifdef XP_WIN
+pref("h", true);
+#else
+pref("h", true);
+#endif
+#ifdef XP_WIN
+pref("i", true);
+#endif
+#ifndef XP_WIN
+pref("i", false);
+#endif
+pref("j", false);
+#if defined(MOZ_WIDGET_GTK)
+pref("j", true);
+#endif
+#ifdef XP_MACOSX
+pref("k", 1);
 #endif
 '''
     fd, p = tempfile.mkstemp(suffix='.js')
