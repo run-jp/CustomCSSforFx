@@ -23,7 +23,7 @@ AI tracks Firefox UI changes, identifies which parts of CustomCSSforFx they affe
 - **No timely updates.** Fixes for a new Firefox release may take time, and some releases may never be covered.
 - **No technical support.** No help with CSS questions or troubleshooting.
 
-## Download
+## Install
 
 ### First install
 
