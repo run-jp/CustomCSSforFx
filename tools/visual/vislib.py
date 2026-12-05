@@ -17,7 +17,10 @@ from PIL import Image, ImageGrab
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 # WORK: the work folder with fx<version>\ (Firefox builds) and profiles\
-WORK = os.environ.get('CCSS_WORK') or r'C:\ClaudeCodeWork'
+# (no default: the repository names no local path, 2026-12-05)
+WORK = os.environ.get('CCSS_WORK') or ''
+if not WORK:
+    raise SystemExit('set CCSS_WORK to the work folder outside the repository')
 # SHOTS: where scene.py writes screenshots
 SHOTS = os.environ.get('CCSS_SHOTS') or os.path.join(WORK, 'shots')
 

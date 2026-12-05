@@ -1,8 +1,8 @@
-# Firefox のソースと check-step.sh の出力(docs/agent-procedure.ja.md の 0 節)
+# Firefox のソースと check-step.sh の出力(docs/agent-procedure.ja.md の「準備」)
 /.work/
 __pycache__/
 node_modules/
-# 撮影した画像はリポジトリに入れない(tools/visual の出力は C:\ClaudeCodeWork 側に書く。手順書 3.5.1)
+# 撮影した画像はリポジトリに入れない(tools/visual の出力は CCSS_WORK の作業フォルダーに書く。手順書の「画面の比較」)
 *.png
 *.jpg
 *.bmp
