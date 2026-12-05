@@ -180,6 +180,13 @@ def cmd_newui(a):
     import http.server
     import tempfile
     import threading
+    import urllib.parse
+
+    # the https shot must show an https page (review, 2026-12-05: an http URL was accepted)
+    u = urllib.parse.urlsplit(a.https_url)
+    if u.scheme != 'https' or not u.hostname:
+        raise SystemExit(f'--https-url must be an https:// URL: {a.https_url}')
+    a.https_url = u.geturl()  # scheme in lower case, as load_page() compares it with what loaded
 
     class Server(http.server.ThreadingHTTPServer):
         # on Windows SO_REUSEADDR lets a second server bind a port in use: refuse that instead
