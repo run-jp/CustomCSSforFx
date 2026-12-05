@@ -561,7 +561,7 @@
 
 :root[lwtheme]:not([lwtheme-image]) #tabbrowser-tabs:not([movingtab]) > :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) > .tabbrowser-tab > .tab-stack > .tab-background:is([selected],[multiselected]),
 :root[lwtheme]:not([lwtheme-image]) #tabbrowser-tabs:not([movingtab]) > :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) .tabbrowser-tab > .tab-stack > .tab-background:is([selected],[multiselected]) {
-  background-image: var(--toolbar-bgimage) !important;
+  background-image: none !important; /* Firefox no longer sets --toolbar-bgimage */
 }
 
 /* restore border between navigation toolbar and tabs toolbar */
