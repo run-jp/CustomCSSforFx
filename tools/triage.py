@@ -10,11 +10,11 @@
 # <decision> is one of DECISIONS. --template prints the rows to paste and fill in.
 # Without --template, lists items that have no row (exit 1) and rows whose decision is
 # not one of DECISIONS.
-# Every out dir is read together with its subdirectories that hold a check-step run of
+# Every out dir is read together with its direct subdirectories (one level only) that hold a check-step run of
 # their own (release-checks.txt), such as on-master/ from the rerun on the fixed CSS, so an
 # item that only the rerun prints needs a row too (a review on 2026-12-04: 150's
 # on-master/ printed --border-color-interactive, which the first run did not). Give a rerun
-# kept elsewhere (e.g. .work/out/firefox-NNN-on-master) as one more out dir. An item that
+# kept elsewhere or deeper (e.g. .work/out/firefox-NNN-on-master) as one more out dir. An item that
 # several runs print needs one row.
 import os,re,sys,glob
 DECISIONS=('パッチ','誤検出','影響なし','実機で確認','判断が要る')
