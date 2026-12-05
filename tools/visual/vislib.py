@@ -296,6 +296,27 @@ with open(POLICIES, encoding='utf-8') as _f:
     BOOKMARKS = len(json.load(_f)['policies']['Bookmarks'])
 
 
+# Bookmarks from distribution\policies.json arrive a while after startup, in no fixed order, and
+# the last one can arrive only at the next start (2026-12-05: 89 of 90 in the 1st start). So the
+# 1st start waits until the toolbar stops changing, the 2nd start waits for all of them (setup
+# in shoot_case.py fails the case if they are not there); both then sort it by title (Bookmark 1,
+# 2, ...). scene.py waits until stable too. Chrome JS for Marionette.js(); @UNTIL@ is the condition
+# to keep waiting, e.g. 'same < 6'. Leaves `kids` (the toolbar's bookmarks) defined.
+BM_SORT = r"""
+  const {PlacesUtils} = ChromeUtils.importESModule('resource://gre/modules/PlacesUtils.sys.mjs');
+  const BM = PlacesUtils.bookmarks;
+  let kids = [];
+  for (let i = 0, same = 0, last = -1; i < 120 && @UNTIL@; i++) {
+    kids = (await PlacesUtils.promiseBookmarksTree(BM.toolbarGuid)).children || [];
+    same = (kids.length > 0 && kids.length == last) ? same + 1 : 0; last = kids.length;
+    if (@UNTIL@) await sleep(500);
+  }
+  const key = t => (t || '').replace(/\d+/g, d => d.padStart(6, '0'));
+  kids.sort((a, b) => key(a.title) < key(b.title) ? -1 : key(a.title) > key(b.title) ? 1 : 0);
+  if (kids.length) await BM.reorder(BM.toolbarGuid, kids.map(k => k.guid));
+"""
+
+
 def start_fx(fx, profile):
     exe = os.path.join(WORK, f'fx{fx}', 'firefox.exe')
     if not os.path.exists(exe):

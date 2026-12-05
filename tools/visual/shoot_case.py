@@ -48,25 +48,8 @@ print('\n'.join(log), flush=True)
 tabs = d.get('tabs', 5)
 menubar = 'true' if d.get('menubar') else 'false'
 
-# Bookmarks from distribution\policies.json arrive a while after startup, in no fixed order, and
-# the last one can arrive only at the next start (2026-12-05: 89 of 90 in the 1st start). So the
-# 1st start waits until the toolbar stops changing, the 2nd start waits for all of them (setup
-# below fails the case if they are not there); both then sort it by title (Bookmark 1, 2, ...).
-BM_SORT = r"""
-  const {PlacesUtils} = ChromeUtils.importESModule('resource://gre/modules/PlacesUtils.sys.mjs');
-  const BM = PlacesUtils.bookmarks;
-  let kids = [];
-  for (let i = 0, same = 0, last = -1; i < 120 && @UNTIL@; i++) {
-    kids = (await PlacesUtils.promiseBookmarksTree(BM.toolbarGuid)).children || [];
-    same = (kids.length > 0 && kids.length == last) ? same + 1 : 0; last = kids.length;
-    if (@UNTIL@) await sleep(500);
-  }
-  const key = t => (t || '').replace(/\d+/g, d => d.padStart(6, '0'));
-  kids.sort((a, b) => key(a.title) < key(b.title) ? -1 : key(a.title) > key(b.title) ? 1 : 0);
-  if (kids.length) await BM.reorder(BM.toolbarGuid, kids.map(k => k.guid));
-"""
-BM_STABLE = BM_SORT.replace('@UNTIL@', 'same < 6')
-BM_ALL = BM_SORT.replace('@UNTIL@', f'kids.length < {V.BOOKMARKS}')
+BM_STABLE = V.BM_SORT.replace('@UNTIL@', 'same < 6')
+BM_ALL = V.BM_SORT.replace('@UNTIL@', f'kids.length < {V.BOOKMARKS}')
 
 # 1st start: put the data in the profile (history, bookmark order), then quit cleanly.
 # Capturing in the same session gave a half-drawn bookmarks toolbar now and then.

@@ -48,6 +48,20 @@ def start(a, recv_timeout=30):
     V.start_fx(a.fx, prof)
     mn = V.Marionette(tries=60, recv_timeout=recv_timeout)
     time.sleep(3)
+    # the bookmarks of policies.json come in no fixed order: sort them as shoot_case.py does, so
+    # that two captures show the same toolbar (2026-12-05: 3, 4, 2, 5, ... in one of them)
+    r = mn.js(("""return (async () => {
+@BMSORT@
+  const items = w.document.getElementById('PlacesToolbarItems');
+  for (let i = 0; i < 50 && items && items.children.length < kids.length; i++) await sleep(100);
+  await sleep(500);
+  return {bookmarks: kids.length, first: items ? [...items.children].slice(0, 3).map(e => e.label) : null};
+})();""").replace('@BMSORT@', V.BM_SORT.replace('@UNTIL@', f'kids.length < {V.BOOKMARKS}')))
+    show(r)
+    if r['bookmarks'] != V.BOOKMARKS:
+        V.stop_fx()
+        raise SystemExit(f"bookmarks toolbar not ready: {r['bookmarks']} of {V.BOOKMARKS} bookmarks "
+                         f"(run scene.py reset --fx {a.fx})")
     show(mn.js("""
 const urls = ["about:robots","about:mozilla","about:logo","about:license","about:credits"];
 while (g.tabs.length < 5) g.addTrustedTab(urls[g.tabs.length]);
@@ -426,7 +440,25 @@ def cmd_reset(a):
         shutil.rmtree(prof)
     os.makedirs(prof)
     shutil.copy(os.path.join(V.HERE, 'user.js'), os.path.join(prof, 'user.js'))
-    print('made anew:', prof)
+    # one start to take in the bookmarks of policies.json: the last one arrives only at the next
+    # start, and start() above needs all of them
+    V.start_fx(a.fx, prof)
+    mn = V.Marionette(tries=60)
+    n = mn.js("""return (async () => {
+  for (let i = 0; i < 100 && !w.gBrowserInit?.delayedStartupFinished; i++) await sleep(100);
+@BMSORT@
+  return kids.length;
+})();""".replace('@BMSORT@', V.BM_SORT.replace('@UNTIL@', 'same < 6')))
+    try:
+        mn.js('w.setTimeout(() => Services.startup.quit(Ci.nsIAppStartup.eAttemptQuit), 200); return 1')
+    except Exception:
+        pass
+    for _ in range(100):
+        if not V.fx_running():
+            break
+        time.sleep(0.2)
+    V.stop_fx()
+    print('made anew:', prof, f'({n} bookmarks in the first start)')
 
 
 # ---------------------------------------------------------------- arguments
