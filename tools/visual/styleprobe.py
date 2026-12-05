@@ -29,6 +29,9 @@ LAYOUT_PROPS = ['display', 'position', 'visibility', 'float', 'overflow-x', 'ove
                 'box-sizing', 'flex-direction', 'flex-wrap', 'order', 'z-index', 'contain',
                 '-moz-box-ordinal-group', 'grid-template-columns', 'grid-template-rows']
 PER_SEL = 3
+# the bookmarks toolbar keeps changing after startup (its items, the overflow chevron, even its
+# height): two probes of the same build differed there, so compare lists them apart
+TIMING = {'#PlacesChevron', '#PlacesToolbarItems', '#PlacesToolbar'}
 
 
 def identifiers(chrome):
@@ -138,7 +141,7 @@ def compare(a):
         print('warning: the two probes differ in CCSS or case')
     print(f"# {A['version']} ({'CCSS ' + A['commit'] if A['ccss'] else 'no CCSS'})"
           f" -> {B['version']} ({'CCSS ' + B['commit'] if B['ccss'] else 'no CCSS'})")
-    sec = {'gone': [], 'new': [], 'shown': [], 'hidden': [], 'changed': []}
+    sec = {'gone': [], 'new': [], 'shown': [], 'hidden': [], 'changed': [], 'timing': []}
     for s in sorted(set(A['ids']) | set(B['ids'])):
         x, y = A['ids'].get(s), B['ids'].get(s)
         if not x or not y or 'error' in x or 'error' in y:
@@ -162,10 +165,11 @@ def compare(a):
             if a.sizes and ex['size'] != ey['size']:
                 d.append(f"size: {ex['size']} -> {ey['size']}")
             if d and (ex['visible'] or ey['visible']):
-                sec['changed'].append(tag + '\n      ' + '\n      '.join(d))
+                sec['timing' if s in TIMING else 'changed'].append(tag + '\n      ' + '\n      '.join(d))
     titles = {'gone': 'no longer in the browser window', 'new': 'now in the browser window',
               'shown': 'now rendered', 'hidden': 'no longer rendered',
-              'changed': 'computed layout values changed (rendered on at least one side)'}
+              'changed': 'computed layout values changed (rendered on at least one side)',
+              'timing': 'changed, but these differ from run to run (bookmarks toolbar); probe again to tell'}
     for k, t in titles.items():
         print(f'## {t}: {len(sec[k])}')
         for line in sec[k]:
