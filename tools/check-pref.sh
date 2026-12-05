@@ -1,6 +1,6 @@
 #!/bin/bash
 # usage: check-pref.sh <old Firefox tree> <new Firefox tree> <CCSS current/> <out dir> <pref>
-# Generalised check-nova.sh for one UI pref from the ledger (prefledger.py). Both trees
+# One UI pref from the ledger (prefledger.py). Both trees
 # are resolved to their release defaults with only <pref> forced (pref_resolve.py
 # --release <pref>=on|off), then check.sh / vardiff.py compare
 #   on  -> on   what users with the new UI see change in this step (Nightly users,

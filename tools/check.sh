@@ -1,7 +1,7 @@
 #!/bin/bash
 # usage: check.sh <old Firefox tree> <new Firefox tree> <CCSS current/> <out.json>
 # Runs all machine checks for one step. For Fx157+ also compare Nova-resolved trees
-# (nova_resolve.py) as well as the raw trees.
+# (pref_resolve.py) as well as the raw trees.
 H=$(cd "$(dirname "$0")" && pwd); . "$H/checklib.sh"; a=$1; b=$2; c=$3; o=$4
 [ $# -eq 4 ] || { echo "usage: $0 <old tree> <new tree> <CCSS current/> <out.json>" >&2; exit 2; }
 need_tree "$a" "$b"; need_ccss "$c"

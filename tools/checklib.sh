@@ -1,4 +1,4 @@
-# Sourced by check-step.sh, check-release.sh, check-pref.sh, check-nova.sh and check.sh.
+# Sourced by check-step.sh, check-release.sh, check-pref.sh and check.sh.
 # Any failing command stops the script with a non-zero exit, so a broken run never ends
 # in "wrote ..." with empty or partial outputs (a review on 2026-12-04 found check-step.sh
 # exiting 0 with an empty triage table when given a tree that did not exist).

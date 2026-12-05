@@ -378,7 +378,6 @@ python3 -I tools/visual/styleprobe.py compare <N の json> <N+1 の json> [--siz
 | `migrate_menuitem_icon.py` / `rename_vars.py` / `pinned_tabs_container.py` | 一括書き換え(`migrate_menuitem_icon.py` の出力は相対 url() で効かないので、続けて `menuicon_content.py` で置き換える) |
 | `menuicon_content.py` | `--menuitem-icon` の宣言を `.menu-icon` の `content` のルールに置き換える(143) |
 | `deadcheck.py` | CCSS のセレクタ・変数のうち、Firefox のソースのどこにも無いもの(棚卸し用) |
-| `check-nova.sh` / `nova_resolve.py` | 試行で使った Nova 専用版(`check-pref.sh` / `pref_resolve.py` に置き換え。`nova_resolve.py` は今は `pref_resolve.py` を呼ぶだけ) |
 | `checklib.sh` | `check-*.sh` と `check.sh` が読み込む共通部分。途中のコマンドが失敗したら止めて 0 以外で終わる(`set -eo pipefail`)。渡されたツリーと CCSS のフォルダーを先に確かめる |
 
 ## 付録:静的なツールの既知の限界

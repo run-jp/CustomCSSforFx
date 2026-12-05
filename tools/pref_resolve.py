@@ -1,5 +1,5 @@
 # usage: pref_resolve.py <Firefox tree> <out tree> <pref>=on|off [<pref>=on|off ...]
-# Generalised nova_resolve.py: copies the tree and resolves CSS that branches on the
+# Copies the tree and resolves CSS that branches on the
 # given boolean prefs, all at once (a condition such as `-moz-pref("a") or -moz-pref("b")`
 # is decided from both values):
 #  - in an @media condition that has -moz-pref("<pref>"), only that test is replaced by
