@@ -43,9 +43,12 @@
   text-shadow: 1px 1px 1px var(--general_toolbar_text_shadow, inherit) !important;
 }
 
-/* findbar */
-:root:not([lwtheme]) :is(.browserContainer,#viewSource) :is(findbar,#FindToolbar) {
-  background: var(--general_toolbar_color_toolbars, inherit) !important;
+/* findbar: like the toolbars above, keep the light colours away from dark themes
+   (the built-in dark theme no longer sets [lwtheme]) */
+@media not (-moz-toolbar-prefers-color-scheme: dark), not (prefers-color-scheme: dark) {
+	:root:not([lwtheme]) :is(.browserContainer,#viewSource) :is(findbar,#FindToolbar) {
+	  background: var(--general_toolbar_color_toolbars, inherit) !important;
+	}
 }
 
 :root:not([lwtheme])[style*='--lwt-header-image'] :is(.browserContainer,#viewSource) :is(findbar,#FindToolbar) {
