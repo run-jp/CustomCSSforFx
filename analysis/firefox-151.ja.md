@@ -143,6 +143,16 @@ Firefox 側の変化(150 と 151 を CustomCSSforFx なしで撮った `scratch-
 | `--chrome-content-separator-color` | pref:sidebar.revamp:off-to-on-vardiff | 影響なし | vardiff:borrowed と同じ |
 | `--urlbarView-second-line-indent` | pref:sidebar.revamp:off-to-on-vardiff | 影響なし | vardiff:borrowed と同じ |
 
+## タグの後の修正(2026-12-06)
+
+### ブックマークの編集パネルの「保存場所」のアイコン
+
+- **崩れ**:`bookmark_icons_colorized.css`(同梱の `userChrome.css` で既定で有効)で、ブックマークの追加・編集パネルの「保存場所」の欄に、「ブックマークツールバー」「ブックマークメニュー」「他のブックマーク」を選んでも、いつも黄色いフォルダーのアイコンが出ていた。ドロップダウンの中の項目のアイコンは正しかった。150 の段の遡り実行で見つけ、手順書 6 章に書いただけで直していなかった。
+- **原因**:モジュールは `#editBMPanel_folderMenuList[label="Bookmarks Toolbar"] .menulist-icon` のように、表示名と `.menulist-icon` で選んでいた。`.menulist-icon` はメニューリストの Shadow DOM の `image[part=icon]` に移っていて、どの言語でも当たらない。一方、同じモジュールの `.folder-icon { list-style-image: …folder-item.png !important }` がメニューリスト自身(`class="folder-icon"`)に当たり、Firefox の `#editBMPanel_folderMenuList[selectedGuid="toolbar_____"]` の `!important` に勝っていた。
+- **直し**:表示名の代わりに、Firefox と同じ `selectedGuid` 属性(`toolbar_____`、`menu________`、`unfiled_____`)でメニューリスト自身に `list-style-image` を指定した。Shadow DOM の中のアイコンに継承される。表示名を使わないので、言語に依存しない。
+- **確認**(Windows 11 実機、Firefox 151.0.4 en-US と ja):パネルを開いて「保存場所」を切り替え、Shadow DOM のアイコンの計算済みの `list-style-image` を測った。直す前は 3 つとも `folder-item.png`、直した後は `bookmarksToolbar.png`、`bookmarksMenu.png`、`unsortedBookmarks.png`。普通のフォルダーは前後とも `folder-item.png`。ドロップダウンの項目のアイコンは前後で同じ。画面でもアイコンが替わったことを確かめた。`node tools/syntaxcheck.js . master <修正>`:ルール数 40 → 40。
+- このパネルは起動直後のウィンドウに無いので、固定の画面の比較と styleprobe には入らない。変えたのはメニューリストのセレクターだけ。
+
 ## 未観測の範囲
 
 - 設定画面のサブダイアログや、ほかのページ(プライバシー、検索など)は撮っていない。151 で変わったのは左の一覧と検索欄の周りで、パッチ 3 もそこだけを扱う。
