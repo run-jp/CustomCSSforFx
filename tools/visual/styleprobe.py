@@ -28,6 +28,9 @@ LAYOUT_PROPS = ['display', 'position', 'visibility', 'float', 'overflow-x', 'ove
                 'box-sizing', 'flex-direction', 'flex-wrap', 'order', 'z-index', 'contain',
                 '-moz-box-ordinal-group', 'grid-template-columns', 'grid-template-rows']
 PER_SEL = 3
+# the bookmarks toolbar keeps changing after startup (its items, the overflow chevron, even its
+# height): two probes of the same build differed there, so compare lists them apart
+TIMING = {'#PlacesChevron', '#PlacesToolbarItems', '#PlacesToolbar'}
 
 
 def identifiers(chrome):
@@ -54,11 +57,16 @@ return (async () => {
   w.document.documentElement.removeAttribute('remotecontrol');
   // the bookmarks of distribution\policies.json arrive a while after startup; the chevron
   // (#PlacesChevron) is collapsed until they overflow the toolbar. Wait until it stops changing.
-  const items = w.document.getElementById('PlacesToolbarItems');
+  // Counting the toolbar's own items stopped too early (6 of 90 once): wait until the bookmark
+  // data stops changing, as shoot_case.py does, then until the toolbar shows that many.
+  const {PlacesUtils} = ChromeUtils.importESModule('resource://gre/modules/PlacesUtils.sys.mjs');
+  let want = 0;
   for (let i = 0, same = 0, last = -1; i < 60 && same < 6; i++) {
-    const n = items ? items.children.length : 0;
-    same = (n > 0 && n == last) ? same + 1 : 0; last = n; await sleep(500);
+    want = ((await PlacesUtils.promiseBookmarksTree(PlacesUtils.bookmarks.toolbarGuid)).children || []).length;
+    same = (want > 0 && want == last) ? same + 1 : 0; last = want; await sleep(500);
   }
+  const items = w.document.getElementById('PlacesToolbarItems');
+  for (let i = 0; items && i < 80 && items.children.length < want; i++) await sleep(250);
   // the chevron is shown or collapsed by a timer after the toolbar overflows: wait for it too
   const chev = w.document.getElementById('PlacesChevron');
   for (let i = 0, same = 0, last = ''; chev && i < 40 && same < 6; i++) {
@@ -145,7 +153,7 @@ def compare(a):
     old_ids, new_ids = old['ids'], new['ids']
     old_keys, new_keys = set(old_ids), set(new_ids)
     sec = {'only_a': sorted(old_keys - new_keys), 'only_b': sorted(new_keys - old_keys),
-           'errors': [], 'gone': [], 'new': [], 'counts': [], 'shown': [], 'hidden': [], 'changed': []}
+           'errors': [], 'gone': [], 'new': [], 'counts': [], 'shown': [], 'hidden': [], 'changed': [], 'timing': []}
     compared = 0
     pairs = 0
     for s in sorted(old_keys & new_keys):
@@ -177,7 +185,7 @@ def compare(a):
             if a.sizes and ex['size'] != ey['size']:
                 d.append(f"size: {ex['size']} -> {ey['size']}")
             if d and (ex['visible'] or ey['visible']):
-                sec['changed'].append(tag + '\n      ' + '\n      '.join(d))
+                sec['timing' if s in TIMING else 'changed'].append(tag + '\n      ' + '\n      '.join(d))
     print(f"Compared identifiers: {compared} of {len(old_keys | new_keys)} distinct identifiers "
           f"({len(old_keys & new_keys)} recorded on both sides); element pairs: {pairs}")
     titles = {'only_a': 'identifier recorded only in A', 'only_b': 'identifier recorded only in B',
@@ -185,7 +193,8 @@ def compare(a):
               'gone': 'no longer in the browser window', 'new': 'now in the browser window',
               'counts': 'match count changed',
               'shown': 'now rendered', 'hidden': 'no longer rendered',
-              'changed': 'computed layout values changed (rendered on at least one side)'}
+              'changed': 'computed layout values changed (rendered on at least one side)',
+              'timing': 'changed, but these differ from run to run (bookmarks toolbar); probe again to tell'}
     for k, t in titles.items():
         print(f'## {t}: {len(sec[k])}')
         for line in sec[k]:

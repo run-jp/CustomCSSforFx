@@ -85,7 +85,7 @@ CSS は `cssdiff.txt`、マークアップはソースの差分を読みます�
 修正は **正式版で崩れた箇所**、**新 UI 向けの追加**、**不要になった旧 UI の整理**に分け、種類ごとに CSS のコミットを作ります。
 
 - 新 UI 固有の要素を対象にする。新旧で同じ部品を扱うなら `:is(旧, 新)` を使える。同じ要素の値だけを切り替える場合は `@media -moz-pref()` を検討する。使用先のスタイルシートで実動作を確かめる（`userChrome.css` で確認実績あり）。
-- Shadow DOM の内部は、利用できる `::part()` を使う。対象に届く手段がなければ、作業メモに残す。
+- Shadow DOM の内部には、`userChrome.css` からは届かない。ユーザースタイルシートでは `::part()` と `:host()` も無視される（Firefox 141 で、`!important` を付けても効かないことを確認）。内部の部品が外側の要素から継承する値（`color`、`list-style-image` など）は外側に指定して届く場合がある。届かないものは作業メモに残す。
 - 変数名の変更には `var(--新しい名前, var(--古い名前))` などを使う。値のない属性は `[attr]` で指定する。
 - 一括変更は既存のスクリプトを使う。追加したスクリプトは `tools/` に残し、CSS と別のコミットにする。
 
@@ -108,15 +108,17 @@ CSS は `cssdiff.txt`、マークアップはソースの差分を読みます�
 
 #### 5.5.1 画面の比較
 
-Windows 11 実機に Python 3.13 と Pillow（`python -m pip install pillow`）を用意します。環境変数 `CCSS_WORK` にリポジトリ外の作業フォルダーを指定します。比較する Firefox を `fx<バージョン>/firefox.exe` の構成でそこに配置し、自動更新の停止とブックマークツールバー用のテストデータ（90 件）は各バージョンの `distribution/policies.json` でそろえます。実機確認ツールは起動中の Firefox を終了するため、作業中の Firefox は事前に閉じます。撮影中はマウスやキーボードを操作しません。
+Windows 11 実機に Python 3.13 と Pillow（`python -m pip install pillow`）を用意します。環境変数 `CCSS_WORK` にリポジトリ外の作業フォルダーを指定します。比較する Firefox を `fx<バージョン>/firefox.exe` の構成でそこに配置し（英語版は `fx<バージョン>-en/`。下記）、自動更新の停止とブックマークツールバー用のテストデータ（90 件）は各バージョンの `distribution/policies.json` でそろえます。実機確認ツールは起動中の Firefox を終了するため、作業中の Firefox は事前に閉じます。撮影中はマウスやキーボードを操作しません。
+
+確認は英語版（en-US）を主にします。利用者の多くは英語版で、表示名で要素を選ぶルール（`[label="Bookmarks Toolbar"]` など）や文字の長さによる収まりは、日本語版では確かめられません。英語版は `fx<バージョン>-en/` に置き、ツールには `--fx <バージョン>-en` と渡します（`scene.py` には `profiles/fx<バージョン>-en/` に `tools/visual/user.js` を置いたプロファイルが要ります）。日本語版は文字の収まりを見たいケースに絞って使います。149・150 では、英語版と日本語版で 149 → 150 の差分が同じだったことを確かめています。
 
 以下は Git Bash の例です。先に `CCSS_WORK`、前回タグの `base_rev`、修正コミットの `fix_rev` を設定し、Firefox のバージョンとケースを対象に合わせます。
 
 ```bash
 cases=default,dark,tabs-below
-python3 -I tools/visual/shoot.py --fx 149 --rev "$base_rev" --cases "$cases" --out "$CCSS_WORK/capture-a"
-python3 -I tools/visual/shoot.py --fx 150 --rev "$base_rev" --cases "$cases" --out "$CCSS_WORK/capture-b"
-python3 -I tools/visual/shoot.py --fx 150 --rev "$fix_rev" --cases "$cases" --out "$CCSS_WORK/capture-c"
+python3 -I tools/visual/shoot.py --fx 149-en --rev "$base_rev" --cases "$cases" --out "$CCSS_WORK/capture-a"
+python3 -I tools/visual/shoot.py --fx 150-en --rev "$base_rev" --cases "$cases" --out "$CCSS_WORK/capture-b"
+python3 -I tools/visual/shoot.py --fx 150-en --rev "$fix_rev" --cases "$cases" --out "$CCSS_WORK/capture-c"
 python3 -I tools/visual/compare.py --a "$CCSS_WORK/capture-a" --b "$CCSS_WORK/capture-b" --out "$CCSS_WORK/report-ab"
 python3 -I tools/visual/compare.py --a "$CCSS_WORK/capture-b" --b "$CCSS_WORK/capture-c" --out "$CCSS_WORK/report-bc"
 ```
@@ -137,8 +139,8 @@ python3 -I tools/visual/compare.py --a "$CCSS_WORK/capture-b" --b "$CCSS_WORK/ca
 `tools/visual/scene.py` では、タブのドラッグ（`tabdrag`、複数選択は `--multi`）、タブ列（`tabs`）、テーマ（`theme`、`hdrtheme`）、新 UI（`newui`）、アドレスバー候補のメニュー（`urlbarmenu`）、ページ内検索（`findbar`）、アドオン（`addons`）を撮影できます。`run` で撮影前に任意のブラウザ UI 用 JavaScript を実行でき、`compose` で撮影結果を並べられます。
 
 ```bash
-python3 -I tools/visual/scene.py tabdrag --fx 150 --rev "$fix_rev" --name drag-c
-python3 -I tools/visual/scene.py newui --fx 150 --rev "$fix_rev" --name newui-c --new-ui
+python3 -I tools/visual/scene.py tabdrag --fx 150-en --rev "$fix_rev" --name drag-c
+python3 -I tools/visual/scene.py newui --fx 150-en --rev "$fix_rev" --name newui-c --new-ui
 ```
 
 必要に応じて `--enable` / `--disable` でオプションを切り替えます。各コマンドの引数は `scene.py <コマンド> -h` で確認できます。`newui` が使うテスト用 HTTP サーバーは `python -m http.server 8765` などで用意します。個別撮影ではバージョンごとの撮影用プロファイルを使うため、テーマや設定を変えた後は次の撮影前に意図した状態へ戻します。
@@ -148,16 +150,16 @@ python3 -I tools/visual/scene.py newui --fx 150 --rev "$fix_rev" --name newui-c 
 `tools/visual/styleprobe.py` は、指定したリビジョンの CSS に出てくる ID とクラスを手がかりに、起動直後のブラウザウィンドウを調べます。識別子ごとに一致する要素数を記録し、DOM 順の先頭 3 要素について、タグ名、表示状態、レイアウトの計算済みスタイル、サイズを取得します。
 
 ```bash
-python3 -I tools/visual/styleprobe.py probe --fx 149 --rev "$base_rev" --ccss --case default --out "$CCSS_WORK/probe-a.json"
-python3 -I tools/visual/styleprobe.py probe --fx 150 --rev "$base_rev" --ccss --case default --out "$CCSS_WORK/probe-b.json"
-python3 -I tools/visual/styleprobe.py probe --fx 150 --rev "$fix_rev" --ccss --case default --out "$CCSS_WORK/probe-c.json"
+python3 -I tools/visual/styleprobe.py probe --fx 149-en --rev "$base_rev" --ccss --case default --out "$CCSS_WORK/probe-a.json"
+python3 -I tools/visual/styleprobe.py probe --fx 150-en --rev "$base_rev" --ccss --case default --out "$CCSS_WORK/probe-b.json"
+python3 -I tools/visual/styleprobe.py probe --fx 150-en --rev "$fix_rev" --ccss --case default --out "$CCSS_WORK/probe-c.json"
 python3 -I tools/visual/styleprobe.py compare "$CCSS_WORK/probe-a.json" "$CCSS_WORK/probe-b.json"
 python3 -I tools/visual/styleprobe.py compare "$CCSS_WORK/probe-b.json" "$CCSS_WORK/probe-c.json"
 ```
 
 - `--ccss` は CustomCSSforFx を適用するオプション。`--case` は撮影ケースの CSS オプションとテーマを使う。タブ数やピン留め、メニューを開くといった操作は撮影ケースと異なる。Firefox 自体の変化を補足で確認する場合は、同じ `--rev` を指定し、`--ccss` と `--case` を省いて A と B の Firefox を比べる。計測対象の UI の設定値は各 Firefox の既定値を使い、撮影の再現性に関わる設定は `tools/visual/user.js` でそろえる。対象の設定がそこで上書きされる場合は、既定値での動作を個別に確認する。
 - 比較結果では、比較できた識別子数・要素ペア数、片側にだけ記録された識別子、問い合わせに失敗した共有識別子、要素数の増減を先に読む。片側だけに記録された識別子は、CSS の識別子リストが変わった場合にも出る。比較できる識別子が 0 件の場合は終了コード 1 になる。要素ペアが 0 件の場合は、スタイルの値を比較できていない。
-- 先頭要素を順番で組にするため、要素が途中に挿入された場合は前後で別の要素を比べることがある。寸法を見るときは `--sizes` を使う。`#PlacesChevron` やブックマークツールバーの幅だけが変わった場合は、再測定して安定性を確認する。
+- 先頭要素を順番で組にするため、要素が途中に挿入された場合は前後で別の要素を比べることがある。寸法を見るときは `--sizes` を使う。ブックマークツールバー（`#PlacesChevron`、`#PlacesToolbarItems`、`#PlacesToolbar`）の変化は、計測のたびに揺れることがあるので別の欄に出る。そこだけに出た場合は、再測定して安定性を確認する。
 - 色や画像、メニューを開いてから生成される要素、`about:` ページなどは、対応する画面や操作で確認する。比較に入らなかった識別子で修正の判定が必要な場合も、対象画面で補う。
 
 撮影、プロファイル、計算済みスタイルの JSON、比較レポートはリポジトリの外に置きます。`scene.py` の画像出力先は `CCSS_SHOTS` で指定でき、`CCSS_FX` は `--fx` を省略したときのバージョン指定に使えます。
@@ -197,6 +199,7 @@ python3 -I tools/triage.py .work/out/firefox-NNN notes/firefox-NNN.ja.md
 | --- | --- |
 | `firefox.js` 以外の既定値、Nimbus による段階的な有効化 | 設定を読む実装と実機の状態を併せて確認する。条件を固定して調べる場合は `nimbus.rollouts.enabled` を無効にし、実機の既定状態とは別に記録する |
 | JavaScript が生成する要素、親子関係やタグ名の変更 | 設定に応じて要素を作る分岐と生のマークアップ差分を読む。タグを使うセレクターは `git grep` で探す |
+| 表示名で要素を選ぶルール（`[label="Bookmarks Toolbar"]` など） | 英語版で、対象の要素と表示名を実機で確かめる。`bookmark_icons_colorized.css` の `#editBMPanel_folderMenuList[label=…] .menulist-icon` は、`.menulist-icon` がメニューリストの Shadow DOM（`image[part=icon]`）に移っていて、どの言語でも当たっていなかった（150 で確認） |
 | ページ固有の識別子の消失 | 同じ識別子が別の `about:` ページにある場合も、変更されたページのマークアップとレイアウトを個別に確認する |
 | ドラッグ中などに付く属性や子要素のはみ出し | 実際に操作する。Firefox が親を `visibility: hidden` にする場合は、子の `visibility: visible` が親の指定を打ち消さないか確認する |
 | アイコンや `::before` / `::after` への描画の移動 | 画面で確かめる。画像の相対 URL をカスタムプロパティに入れる場合は使用側のスタイルシートが基準になるため、画像を使うルールに直接書く |
@@ -218,3 +221,22 @@ python3 -I tools/triage.py .work/out/firefox-NNN notes/firefox-NNN.ja.md
 - `firefox.js` で解釈できない分岐や、プラットフォームによって結果が変わる設定は未解決になる。取得対象外の `StaticPrefList.yaml` などで決まる値も実装や実機で確認する。
 - JavaScript の属性・非表示チェックは特定の書き方を拾う。CSS 上のクラスの消失は、マークアップからの消失と区別して確認する。
 - `vardiff.py` は変数をたどった値の文字列を比較する。画面上で色が同じか、寸法が適切かは Firefox で確認する。
+
+## 付録 ツール一覧
+
+| ツール | 用途 |
+| --- | --- |
+| `fetch-trees.sh` | Firefox のソースをバージョンごとに取得する |
+| `check-step.sh` | 静的チェックをまとめて実行する（`check-release.sh`、`check-pref.sh`、`check.sh` を呼ぶ。共通部分は `checklib.sh`） |
+| `release-zip.sh` | 対応タグからリリース用の zip を作る |
+| `prefdiff.py` / `prefdiff_parse.py` | `firefox.js` の既定値の変化（正式版と Nightly） |
+| `prefledger.py` / `prefscope.py` | 台帳の設定の状態と候補、設定が切り替える CSS と当たっているモジュール |
+| `pref_resolve.py` / `mediaq.py` | CSS の `-moz-pref()` を設定値で解決したツリーを作る |
+| `cssdiff.py` / `propdiff.py` / `hiddencheck.py` / `jshiddencheck.py` | Firefox の CSS の差分、レイアウト・非表示の変化、JavaScript が隠す要素 |
+| `uidiff.py` / `kindcheck.py` / `vardefcheck.py` / `varusecheck.py` / `attrcheck.py` / `vardiff.py` | 識別子・変数・属性のチェック |
+| `refcheck.py` | 画像や CSS への参照切れ |
+| `onlyin.py` / `triage.py` | 設定ごとの比較にだけ出る項目の抽出、メモの仕分けの検証 |
+| `syntaxcheck.js` | 変えたファイルのルール数を Chromium で比べる |
+| `visual/shoot.py` / `visual/compare.py` / `visual/scene.py` / `visual/styleprobe.py` | 実機の撮影と比較、操作の撮影、計算済みスタイルの比較 |
+| `deadcheck.py` | Firefox のソースのどこにもないセレクター・変数の棚卸し |
+| `migrate_menuitem_icon.py` / `menuicon_content.py` / `rename_vars.py` / `pinned_tabs_container.py` / `searchbar_new.py` / `trust_panel.py` | 一括書き換え（`migrate_menuitem_icon.py` の出力は相対 URL が効かないため、続けて `menuicon_content.py` で置き換える） |
