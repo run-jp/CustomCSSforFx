@@ -34,6 +34,11 @@
 		#categories .category:not([selected]):not(:hover){
 		  color: black !important;
 		}
+
+		/* Fx 151+ (see below) */
+		#categories > moz-page-nav-button {
+		  --page-nav-button-text-color: black !important;
+		}
 		
 		.main-content {
 		  background-color: white !important;
@@ -52,7 +57,8 @@
 	}
 	
 	.sticky-container,
-	.search-container  {
+	.search-container,
+	#search-container  {
 	  width: 100% !important;
 	  margin-inline: 0px !important;
 	  padding-inline: 0px !important;
@@ -76,6 +82,17 @@
 	
 	.sticky-container {
 	  position: relative !important;
+	}
+
+	/* Fx 151+: the search field sits in #search-container, which reserves 40px above it */
+	#search-container {
+	  position: relative !important;
+	  padding-block: 5px 0 !important;
+	}
+
+	/* Fx 151+: #searchInput is width: 100%, which the margins above would push out of the page */
+	#search-container > #searchInput {
+	  width: calc(100% - 10px) !important;
 	}
 
 	.header-name {
@@ -102,6 +119,17 @@
 
 	#categories .category {
 	  transition-duration: unset !important;
+	}
+
+	/* Fx 151+: the categories are moz-page-nav-button elements, styled in their
+	   shadow DOM through these variables (their icons can no longer be replaced) */
+	#categories > moz-page-nav-button {
+	  --page-nav-button-indicator-color: black !important;
+	  --page-nav-button-indicator-width: 0px !important;
+	  --page-nav-button-background-color: transparent !important;
+	  --page-nav-button-background-color-selected: white !important;
+	  --page-nav-button-background-color-hover: Highlight !important;
+	  --page-nav-button-text-color-hover: HighlightText !important;
 	}
 
 	/* category icons */
