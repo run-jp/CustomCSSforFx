@@ -92,7 +92,7 @@ CSS は `cssdiff.txt`、マークアップはソースの差分を読みます�
 
 ### 5.5 検証する
 
-修正後の CSS で静的チェックを再実行し、解消した項目と残る項目を確認します。CSS のコミットを作ったら、前回のタグと修正後のコミットを指定して `node tools/syntaxcheck.js . <前回のタグ> <修正後のコミット>` を実行します。Chromium で読み込んだルール数の減少は、意図した削除か構文上の問題かを確認します。比べるのは変更したファイルと、改名・複製したファイル（元の名前の版と比べる）だけで、削除したファイルは `REMOVED` として、新しく追加したファイルは `NEW` として一覧に出るだけです（比べる前の版がなく、Chromium は Firefox 専用のルールを読み飛ばすため）。追加したファイルは、Firefox で読み込まれることと、各ルールが対象の画面や計算済みスタイルに効いていることを実機で確かめます。
+修正後の CSS で静的チェックを再実行し、解消した項目と残る項目を確認します。CSS のコミットを作ったら、前回のタグと修正後のコミットを指定して `node tools/syntaxcheck.js . <前回のタグ> <修正後のコミット>` を実行します。Chromium で読み込んだルール数の減少は、意図した削除か構文上の問題かを確認します。比べるのは変更したファイルと、改名・複製したファイル（元の名前の版と比べる）だけで、削除したファイルは `REMOVED` として、新しく追加したファイルは `NEW` として一覧に出るだけです（比べる前の版がなく、Chromium は Firefox 専用のルールを読み飛ばすため）。追加したファイルは、Firefox で読み込まれることと、各ルールが対象の画面や計算済みスタイルに効いていることを実機で確かめます。`@import` は数えません（Chromium の `CSSStyleSheet.replaceSync()` が読み飛ばすため）。`userChrome.css` や `userContent.css` などの `@import` を変えたときは、対象のモジュールが Firefox で読み込まれ、意図した構成で効いていることを実機で確かめます。
 
 実機の画面と計算済みスタイルは、同じ条件で次の組み合わせを作って比較します。
 
@@ -131,10 +131,10 @@ fi
 
 実行ごとに新しいフォルダー（`run`）に出力し、`set -e` でどれかのコマンドが失敗したらそこで止めます。前回の撮影や比較結果を上書きせず、古い結果を比べることもありません。
 
-各ケースの撮影は新しいプロファイルで行われます。撮影予定は `planned.json`、各ケースの撮影結果は `case.json` に入ります。比較レポートで、必要なケース・画面の撮影と比較ができたことを確認します。撮影の失敗や片側だけの画面があると `compare.py` は終了コード 1 で終わるので、必要な画面を撮り直し、終了コード 0 を確かめます。撮り直しでは、`shoot.py` の出力先を新しいフォルダーにするか、`shoot.py` が作成した出力先を置き換えてよいときだけ `--replace` を付けます。`compare.py` には `--replace` がないので、レポートは新しいフォルダーに作り直します。
+各ケースの撮影は新しいプロファイルで行われます。撮影予定は `planned.json`、各ケースの撮影結果は `case.json` に入ります。比較レポートで、必要なケース・画面の撮影と比較ができたことを確認します。撮影の失敗や片側だけの画面があると `compare.py` は終了コード 1 で終わるので、必要な画面を撮り直し、終了コード 0 を確かめます。撮り直しでは、`shoot.py` の出力先を新しいフォルダーにするか、`shoot.py` が作成した出力先を置き換えてよいときだけ `--replace` を付けます。`compare.py` には `--replace` がないので、レポートは新しいフォルダーに作り直します。撮り直しに失敗したときは古い画像が残るので、`&&` でつなぎ、撮影が成功したときだけ比較します。
 
 ```bash
-python3 -I tools/visual/shoot.py --fx 150-en --rev "$base_rev" --cases "$cases" --out "$run/capture-b" --replace
+python3 -I tools/visual/shoot.py --fx 150-en --rev "$base_rev" --cases "$cases" --out "$run/capture-b" --replace &&
 python3 -I tools/visual/compare.py --a "$run/capture-a" --b "$run/capture-b" --out "$run/report-ab-2"
 ```
 
@@ -242,6 +242,7 @@ python3 -I tools/triage.py .work/out/firefox-NNN analysis/firefox-NNN.ja.md
 - `pref_resolve.py` が解決するのは `-moz-pref()`。`@supports`、`@container`、`-moz-platform` などの条件は残る。`prefscope.py` に他の条件への依存が出た場合は、その条件を含めて確認する。
 - `firefox.js` で解釈できない分岐や、プラットフォームによって結果が変わる設定は未解決になる。取得対象外の `StaticPrefList.yaml` などで決まる値も実装や実機で確認する。
 - JavaScript の属性・非表示チェックは特定の書き方を拾う。CSS 上のクラスの消失は、マークアップからの消失と区別して確認する。
+- `syntaxcheck.js` のルール数に `@import` は含まれない。`refcheck.py` は参照先のファイルがあるかを見るだけなので、有効な `@import` を消したりコメントにしたりしても、どちらのツールにも出ない。`@import` の変更は Firefox で確かめる。
 - `vardiff.py` は変数をたどった値の文字列を比較する。画面上で色が同じか、寸法が適切かは Firefox で確認する。
 
 ## 付録 ツール一覧
@@ -258,7 +259,7 @@ python3 -I tools/triage.py .work/out/firefox-NNN analysis/firefox-NNN.ja.md
 | `uidiff.py` / `kindcheck.py` / `vardefcheck.py` / `varusecheck.py` / `attrcheck.py` / `vardiff.py` | 識別子・変数・属性のチェック |
 | `refcheck.py` | 画像や CSS への参照切れ |
 | `onlyin.py` / `triage.py` | 設定ごとの比較にだけ出る項目の抽出、メモの仕分けの検証 |
-| `syntaxcheck.js` | 変えたファイルのルール数を Chromium で比べる（追加したファイルは一覧に出すだけ） |
+| `syntaxcheck.js` | 変えたファイルのルール数を Chromium で比べる（`@import` は数えない。追加したファイルは一覧に出すだけ） |
 | `visual/shoot.py` / `visual/compare.py` / `visual/scene.py` / `visual/styleprobe.py` | 実機の撮影と比較、操作の撮影、計算済みスタイルの比較 |
 | `deadcheck.py` | Firefox のソースのどこにもないセレクター・変数の棚卸し |
 | `migrate_menuitem_icon.py` / `menuicon_content.py` / `rename_vars.py` / `pinned_tabs_container.py` / `searchbar_new.py` / `trust_panel.py` | 一括書き換え（`migrate_menuitem_icon.py` の出力は相対 URL が効かないため、続けて `menuicon_content.py` で置き換える） |
