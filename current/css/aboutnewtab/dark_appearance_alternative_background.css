@@ -4,6 +4,14 @@
 
 
 @-moz-document url(about:newtab), url(about:home) {
+  /* current New Tab page: dark Firefox colors (light-dark(), Field), light text */
+  :root {
+	color-scheme: dark !important;
+	--newtab-background-color: #323234 !important;
+	--newtab-background-color-secondary: #474749 !important;
+	--newtab-text-primary-color: #D1D1D1 !important;
+	--newtab-wordmark-color: #D1D1D1 !important;
+  }
   body {
 	background-color: #323234 !important;
 	color: #D1D1D1 !important;
