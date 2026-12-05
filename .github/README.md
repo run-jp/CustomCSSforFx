@@ -14,17 +14,22 @@ This fork exists to **keep CustomCSSforFx alive**, so that it continues to work 
 
 Every Firefox release can change the browser's UI, and each change can break parts of CustomCSSforFx. This fork follows those changes one release at a time. There is no finish line: keeping it alive is the goal itself.
 
-The work is done with the help of AI. AI is used to track what changed in Firefox, find the parts of CustomCSSforFx that are affected, and draft the fixes.
+AI tracks Firefox UI changes, identifies which parts of CustomCSSforFx they affect, drafts the fixes and checks them on Firefox.
 
 ## Scope
 
+- **Firefox 140 and later.** This fork aims to work with Firefox 140 and later. Each release is named after the newest Firefox version it was checked on; use the latest release.
 - **Compatibility fixes only.** New features, new options and new tweaks will not be added.
 - **No timely updates.** Fixes for a new Firefox release may take time, and some releases may never be covered.
 - **No technical support.** The maintainer is not a CSS expert and cannot help with CSS questions or troubleshooting.
 
 ## Download
 
-Get this fork from its **[Releases](https://github.com/run-jp/CustomCSSforFx/releases)**. Download the asset named `custom_css_for_fx_<Firefox_major_version>-<yyyy-mm-dd>.zip` (not "Source code") and extract its contents into the `chrome` folder of your Firefox profile. When updating, back up your `chrome` folder first. After extracting the new files, reapply your option changes and copy over any custom CSS you added directly to the bundled files.
+Get this fork from its **[Releases](https://github.com/run-jp/CustomCSSforFx/releases)**. Download the asset named `custom_css_for_fx_<Firefox_major_version>-<yyyy-mm-dd>.zip` (not "Source code") and extract its contents into the `chrome` folder of your Firefox profile.
+
+For a first install, see [Unlock custom CSS usage](../README.md#unlock-custom-css-usage) and [Where to find Firefox profile folder](../README.md#where-to-find-firefox-profile-folder-the-correct-location-for-user-styles) in the original README.
+
+When updating, back up your `chrome` folder first. After extracting the new files, reapply your option changes and copy over any custom CSS you added directly to the bundled files.
 
 ## About this fork
 
