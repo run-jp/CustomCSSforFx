@@ -8,8 +8,14 @@
   --colored_menubar_text_color: inherit;
 }
 
+/* keep the light colours away from dark themes (the built-in dark theme sets no [lwtheme]) */
+@media not (-moz-toolbar-prefers-color-scheme: dark), not (prefers-color-scheme: dark) {
+	:root:not([lwtheme]) #toolbar-menubar {
+	  background-image: var(--colored_menubar_background_image) !important;
+	}
+}
+
 :root:not([lwtheme]) #toolbar-menubar {
-  background-image: var(--colored_menubar_background_image) !important;
   border: 0px !important;
   margin-bottom: -1px !important;
 }
@@ -24,7 +30,8 @@
   background: none !important;
 }
 
-@media (-moz-platform: windows) {
+/* the text colour belongs to the colours of the menu bar: none of them with dark themes */
+@media (-moz-platform: windows) and (not (-moz-toolbar-prefers-color-scheme: dark)), (-moz-platform: windows) and (not (prefers-color-scheme: dark)) {
   #main-window:is([tabsintitlebar],[customtitlebar]) :is(#titlebar-min, .titlebar-min, .titlebar-max, .titlebar-restore) .toolbarbutton-icon,
   #main-window:is([tabsintitlebar],[customtitlebar]) #titlebar-max .toolbarbutton-icon,
   #main-window:is([tabsintitlebar],[customtitlebar]) :is(#titlebar-close, .titlebar-close):not(:hover) .toolbarbutton-icon,
@@ -41,10 +48,13 @@
   box-shadow: unset !important;
 }
 
-@media (-moz-platform: windows) {
+@media (-moz-platform: windows) and (not (-moz-toolbar-prefers-color-scheme: dark)), (-moz-platform: windows) and (not (prefers-color-scheme: dark)) {
 	:root:not([lwtheme]) #main-menubar > menu:not(:is(:hover,[open],[_moz-menuactive])) > :is(label,description) {
 	  color: var(--colored_menubar_text_color) !important;
 	}
+}
+
+@media (-moz-platform: windows) {
 	:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #main-menubar > menu:not(:is(:hover,[open],[_moz-menuactive])) > :is(label,description) {
 	  color: white !important;
 	}
