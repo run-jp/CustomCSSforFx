@@ -90,7 +90,7 @@
 	}
 
 	/* Fx 151+: the categories are moz-page-nav-button elements, styled in their
-	   shadow DOM through these variables (their icons can no longer be replaced) */
+	   shadow DOM through these variables */
 	#categories > moz-page-nav-button {
 	  --page-nav-button-background-color-selected: #c1d2ee !important;
 	  --page-nav-button-indicator-color: black !important;
@@ -169,6 +169,33 @@
 	}
 	:is(#category-sync .category-icon) > .menu-icon,
 	:is(#category-sync .category-icon).menu-icon {
+	  content: url("./../../image/prefs_sync.png") !important;
+	}
+	/* Fx 151+: the category icons are <img class="page-nav-icon"> in the shadow DOM of the
+	   moz-page-nav-button elements. Rules of this sheet reach into it, but only with selectors
+	   that stay inside the shadow tree, so pick each icon by its src */
+	#categories > moz-page-nav-button[id^="category-"] {
+	  --icon-size: 32px !important;
+	}
+	@media (max-width: 950px) {
+	  /* only the icons are shown: make the buttons wide enough for them */
+	  #categories > moz-page-nav-button[id^="category-"] {
+		--button-size-icon: calc(32px + 2 * var(--space-small)) !important;
+	  }
+	}
+	img.page-nav-icon[src="chrome://browser/skin/preferences/category-general.svg"] {
+	  content: url("./../../image/prefs_general.png") !important;
+	}
+	img.page-nav-icon[src="chrome://browser/skin/home.svg"] {
+	  content: url("./../../image/prefs_home.png") !important;
+	}
+	img.page-nav-icon[src="chrome://browser/skin/preferences/category-search.svg"] {
+	  content: url("./../../image/prefs_search.png") !important;
+	}
+	img.page-nav-icon[src="chrome://browser/skin/preferences/category-privacy-security.svg"] {
+	  content: url("./../../image/prefs_privacy.png") !important;
+	}
+	img.page-nav-icon[src="chrome://browser/skin/preferences/category-sync.svg"] {
 	  content: url("./../../image/prefs_sync.png") !important;
 	}
 	#categories .category .category-icon {
