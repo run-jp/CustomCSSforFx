@@ -67,7 +67,7 @@
 - タブの右クリックメニューの文言(「重複タブを閉じる」「閉じたタブを開き直す」)。
 - Alpenglow のとき、サイドバーのランチャーの背景にテーマの画像が出なくなった(ツールバーの背景が `body` に移ったため)。CCSS なしの Firefox でも同じ。
 - サイドバー、ブックマークのメニュー、about: ページの文字の描き方(149 の段と同じ揺れ)。
-- `sidebar-bars` だけ、タブバーの文字が ClearType からグレースケールの描き方に変わった。配置は同じ。`addonbar_move_bookmarks_toolbar_to_bottom.css` のブックマークツールバー(`position: fixed`、`z-index: 1`)と、`body` に増えた `contain: paint` の組み合わせと見ている。見た目の差は文字のにじみ方だけなので直さない。
+- `sidebar-bars` だけ、タブバーの文字が ClearType からグレースケールの描き方に変わった。配置は同じ。`addonbar_move_bookmarks_toolbar_to_bottom.css` のブックマークツールバー(`position: fixed`、`z-index: 1`)と、`body` に増えた `contain: paint` の組み合わせと見ている。見た目の差は文字のにじみ方だけなので直さない(→ 151 の段で直した。原因はツールバー全体の `z-index: 3` だった。151 のメモを参照)。
 
 ### 機械チェック
 

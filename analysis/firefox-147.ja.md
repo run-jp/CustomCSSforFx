@@ -17,7 +17,7 @@
 | 1 | `addons_manager_alternative_appearance.css` | `var(--in-content-box-border-color)` → `var(--in-content-box-border-color, var(--border-color))` |
 | 2 | `tab_close_always_visible.css` | × ボタンの `visibility: visible !important` → `visibility: inherit !important` |
 
-パッチ 1 の補足:このルールのセレクタ `.list > .addon` は、今の about:addons では何にも当たらない(カードは `section` の下の `addon-card` の中にある。146・147 とも実機で 0 件)。見た目は変わらず、「消えた変数を使わない」ための直し。
+パッチ 1 の補足:このルールのセレクタ `.list > .addon` は、今の about:addons では何にも当たらない(カードは `section` の下の `addon-card` の中にある。146・147 とも実機で 0 件)。見た目は変わらず、「消えた変数を使わない」ための直し(→ 151 の段でこのルールを削除した)。
 
 パッチ 2 の補足:147 では、ドラッグ中に下に重なるタブ(`[dragtarget][multiselected]:not([small-stack], [big-stack])`)に Firefox が `visibility: hidden` を付ける。モジュールは × ボタンに `visibility: visible` を強制していたので、そのボタンだけが見えていた。Firefox が × ボタンを隠すのは `display: none` なので、`inherit` にしてもふだんの表示は変わらない(モジュールの `display: block !important` はそのまま)。
 

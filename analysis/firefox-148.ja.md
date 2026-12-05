@@ -43,7 +43,7 @@
 | 信頼パネルを有効にすると `#identity-icon-box` が `display: none` | パッチ 3 |
 | 新サイドバーで JS が `#sidebar-header` を隠す | パッチ 4 |
 | `--webextension-toolbar-image-light` が読まれなくなった | パッチ 1(`-light` の行は 147 以前のために残すので、チェックには出続ける) |
-| 新しいタブページの検索欄の識別子が消えた(`dark_appearance.css`) | 対応しない。検索欄が Shadow DOM に入り、userContent.css から届かない |
+| 新しいタブページの検索欄の識別子が消えた(`dark_appearance.css`) | 対応しない。検索欄が Shadow DOM に入り、userContent.css から届かない(→ 151 の段で、変数を使って直した。151 のメモを参照) |
 | `--toolbar-bgcolor` のダーク側の値(白 15% → 20%) | Firefox の値の変化。CCSS は変えない |
 
 今の master で回し直した結果(`on-master/`)で、3 つの pref を有効にしたときだけ出る項目は、旧 UI 向けのルール(`#searchbar`、`#identity-icon-box`、`#trust-label`)が隠れることだけ。どれも新しい要素向けのルールを足した上で、旧 UI のために残している。

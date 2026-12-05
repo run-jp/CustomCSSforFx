@@ -34,7 +34,7 @@
 | Windows のタイトルバーボタンが、画像(`.toolbarbutton-icon`)から Segoe Fluent Icons の文字(`::before`)に | `cssdiff.py` で差分を読んで | `menubar_color.css` の色が効かない。もともと存在しない `#titlebar-min` などの id を使っていて、141 より前から効いていなかった | パッチ 3:ボタン自体(`.titlebar-min` など)に色を付ける |
 | (v4.7.5 の不具合)`tabs_multiple_lines.css` が `#scrollbutton-up/-down` を全体で隠していた | 本家 Issue Aris-t2/CustomCSSforFx#786 | ほかの arrowscrollbox のスクロールボタンも消える | パッチ 2:タブ列の 2 つの arrowscrollbox の `::part()` に限定 |
 
-`[haspinnedtabs]:not([positionpinnedtabs])` を使う古いルールは何にも当たらなくなったが、残しても害はない。旧方式のコードが消えた段で片付ける、という原則どおり、今回は消さない。
+`[haspinnedtabs]:not([positionpinnedtabs])` を使う古いルールは何にも当たらなくなったが、残しても害はない。旧方式のコードが消えた段で片付ける、という原則どおり、今回は消さない(→ 151 の段で確認:140 には `haspinnedtabs` が付くので、対応範囲が 140 からのあいだは残す)。
 
 ## 実機で確認してほしいこと
 

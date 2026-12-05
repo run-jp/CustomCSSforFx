@@ -10,7 +10,7 @@
   3. **設定画面(about:preferences)**:左のカテゴリーの一覧が `moz-page-nav`(Shadow DOM の部品)になり、検索欄が `#search-container` に移った。同梱の `userContent.css` で既定で有効な `preferences_alternative_appearance.css` で、ページが横にはみ出して横スクロールバーが出た。検索欄の配置と、カテゴリーの色(選択中は白地、ホバーは強調色)を直した。
   4. **設定画面の v2**:`preferences_alternative_appearance_v2.css` も同じように、検索欄の後ろに白い四角が出ていた。背景色とカテゴリーの色を直した。
   5. **検索モードの切り替えボタン**:`#urlbar-searchmode-switcher` が id のない `<moz-button class="searchmode-switcher">` になり、`urlbar_searchmode_switcher_hidden.css` で隠れなくなった。クラスでも隠すようにした。
-- 設定画面のカテゴリーの**独自アイコン(PNG)は戻せない**。アイコンは `moz-page-nav-button` の Shadow DOM の中に `iconsrc` 属性の画像で描かれ、ユーザースタイルシートからは届かない。151 では Firefox のアイコンのまま表示される。
+- 設定画面のカテゴリーの独自アイコン(PNG)は、ここでは「戻せない」と判断したが誤りだった。タグの後に直した(下の「タグの後の修正」)。
 - 台帳に `sidebar.updatedBookmarks.enabled` を足した(151 で現れた。正式版・Nightly とも無効。有効にすると JavaScript が `#sidebar-header` を隠す)。`browser.nova.enabled` と `browser.settings-redesign.enabled` は、やり直しのときに台帳に載せてあり、どちらも無効のまま。
 - タグ `firefox-151-2026-12-05` を、この 5 本を入れた master(951e8ac)に打った。150 のタグの後に master に入った README と Issue テンプレートの変更も、このタグに含まれる。
 
@@ -154,10 +154,30 @@ Firefox 側の変化(150 と 151 を CustomCSSforFx なしで撮った `scratch-
 - このパネルは起動直後のウィンドウに無いので、固定の画面の比較と styleprobe には入らない。変えたのはメニューリストのセレクターだけ。
 - この直しを入れた master にタグ `firefox-151-2026-12-06` を付け、151 のリリースをこのタグと ZIP に差し替えた。`firefox-151-2026-12-05` は動かしていない(同じ UTC の日付のタグが既にあったため、翌日の日付にした)。
 
+### 「記録だけ」で残っていた崩れの修正(2026-12-06)
+
+141〜151 の作業メモで、直さずに記録だけしていたものを洗い出し、すべて扱った。確認はどれも Windows 11 実機の Firefox 151.0.4 en-US で行い、140 にも影響しうるものは 140.0.4 en-US でも確かめた。
+
+| 記録した段 | 内容 | 扱い |
+| --- | --- | --- |
+| 151 | 設定画面のカテゴリーの独自アイコンが出ない | 直した(下の 1) |
+| 148 | 新しいタブページの暗い配色(`dark_appearance`)で検索欄が直らない | 直した(下の 2)。実際には検索欄だけでなく、ロゴの文字とショートカットの名前も暗い背景に暗い色で、140 の時点で崩れていた |
+| 150 | `sidebar-bars` のタブの文字がグレースケールの描き方になる | 直した(下の 3) |
+| 147 | about:addons の `.list > .addon` が何にも当たらない | 削除した。今の一覧は同じモジュールの `.addon.card` の規則が扱っている |
+| 146 | タブのモジュールの `var(--toolbar-bgimage)`(Firefox にもう無い変数) | `none` にした。選択中のタブの計算済みの `background-image` は前から `none` で、色だけのテーマを入れた 140 と 151 で、変更の前後とも同じ |
+| 141 | `[haspinnedtabs]:not([positionpinnedtabs])` を使うルール | 残す。140 では `#tabbrowser-tabs` に `haspinnedtabs` が付く(実機で確認)ので、140 の利用者にはまだ効いている |
+| 151 | 設定画面のほかのページとサブダイアログ、プライベートウィンドウを撮っていない | 確認した(下の 4)。崩れはなかった |
+
+1. **設定画面のカテゴリーのアイコン**(`preferences_alternative_appearance.css`、`_v2.css`)。アイコンは `moz-page-nav-button` の Shadow DOM の `<img class="page-nav-icon">`。`userContent.css` のルールは、セレクターの全体が Shadow DOM の中で完結していれば、中の要素にも当たる(同じモジュールの `button` の汎用ルールが中のボタンに当たっていたことで気づいた)。`img.page-nav-icon[src="…category-general.svg"]` のように `src` で選んで `content` で差し替え、カテゴリーのアイコンを `--icon-size: 32px` にした(150 までと同じ大きさ)。幅が 950px 以下でアイコンだけになるときは、ボタンの幅(`--button-size-icon`)を広げた。151 で、標準と v2、幅 900px の画面を撮って確かめた。
+2. **新しいタブページの暗い配色**(`dark_appearance.css`、`dark_appearance_alternative_background.css`)。`:root` に `color-scheme: dark` とページの色の変数(`--newtab-background-color`、`--newtab-text-primary-color`、`--newtab-wordmark-color` など)を指定し、検索欄の色は `content-search-handoff-ui` の変数で指定した(変数は Shadow DOM の中に継承される)。151 と 140 で、ロゴの文字、検索欄、ショートカットの名前と「+」が読めることを確かめた。140 ではカスタマイズのパネルも暗い色になる。テスト用の `user.js` は新しいタブページを無効にしているので、確認のときだけ有効にした。そのとき、Marionette が既定で入れる設定(`browser.newtabpage.activity-stream.testing.shouldInitializeFeeds`)も戻す必要があった。
+3. **`sidebar-bars` のタブの文字**(`addonbar_move_bookmarks_toolbar_to_bottom.css`)。原因は `#navigator-toolbox { z-index: 3 }` だった。150 から、これがタブとナビゲーションツールバーの文字をグレースケールにし、ツールバーの下の区切り線も隠していた(`position: fixed` のブックマークツールバーと `contain: paint` ではなかった)。この指定を消し、Firefox 自身の `z-index` に戻した。下に置いたブックマークツールバーは、`#browser` に空けた余白に表示され続ける。151 と 149 で、`sidebar-bars` の差はタブ・ナビゲーションツールバーの文字の描き方と区切り線だけになった。140 では、ページ内検索を上に出す `findbar_on_top` と併用したときだけ、検索バーの上の線が出なくなる。`findbar_on_top` を単独で使ったときと同じ見た目なので、そのままにした。
+4. **確認だけしたもの**。設定画面の Home、Search、Privacy、Sync のページと、接続設定とフォントのサブダイアログを、150(150 のタグ)と 151(修正後)で撮って比べた。崩れやはみ出しはない(ページの横幅はどれも画面に収まる)。プライベートウィンドウでは、Firefox View ボタンが隠れ、Firefox もタブ列の前の区切り線(`::before`)を描かない。既定、`default_tabs_photon`、`tabs_below_navigation_toolbar`、`tabs_multiple_lines` のどれでも、区切り線が余計に出たり、タブがずれたりはしなかった。
+
+`node tools/syntaxcheck.js . firefox-151-2026-12-06 <修正後>`:減ったのは、`z-index` の規則を消した `addonbar_move_bookmarks_toolbar_to_bottom.css` の 1 つだけ。
+
 ## 未観測の範囲
 
-- 設定画面のサブダイアログや、ほかのページ(プライバシー、検索など)は撮っていない。151 で変わったのは左の一覧と検索欄の周りで、パッチ 3 もそこだけを扱う。
-- 区切り線のパッチ 1 は、プライベートウィンドウ(Firefox View ボタンが隠れる場合)は撮っていない。セレクターは 150 までの Firefox の規則と同じ形にしてある。
+- 設定画面のサブダイアログとほかのページ、プライベートウィンドウは、タグの後に確認した(上の「タグの後の修正」の 4)。
 
 ## 手順への反映
 
