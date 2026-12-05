@@ -69,7 +69,7 @@ tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 
 | `nightly-on` | Nightly の既定で有効。新 UI 向けのルールを準備する |
 | `release-flip` | 今回の正式版で既定が有効になった。準備したルールで足りるか確認する |
 | `release-on` | 以前から正式版で有効。正式版の比較で追う |
-| `old-gone` | UI ファイルから設定の参照が消えた。実装と無効側の出力を読み、旧 UI 専用ルールを削除できるか判断する |
+| `old-gone` | UI ファイルから設定の参照が消えた。`check-step.sh` はこの設定の比較を作らないので、`tools/check-pref.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1/pref <設定名>` を個別に実行し、無効側の出力（`off-checks.txt`、`off-vardiff.txt`）と実装を読んで、旧 UI 専用ルールを削除できるか判断する |
 | `unresolved` | 既定値を決められない。実装、`firefox.js`、`prefscope.txt`、実機の設定を確かめる |
 
 ### 5.3 ソースの差分を読む
@@ -103,7 +103,7 @@ CSS は `cssdiff.txt`、マークアップはソースの差分を読みます�
 
 - **A → B** で、Firefox の更新に伴う差分を確認し、直すべき崩れを特定する。
 - **B → C** で、CSS の修正が対象の崩れを解消し、比較範囲に意図しない変化がないことを確かめる。CSS 修正がなければ B が最終構成になる。
-- 同梱の `default` と、代表構成を少なくとも一つ（例は `dark`）選ぶ。変更の影響を受ける構成・部品・操作も含める。一つの代表構成で該当機能も確認できる場合は兼ねてよい。
+- 同梱の `default` と、代表構成を少なくとも一つ（例は `dark`）選ぶ。変更の影響を受ける構成・部品・操作も含める。一つの代表構成で該当機能も確認できる場合は兼ねてよい。毎回必ず行うのは、画面の比較（5.5.1）を `default` と代表構成で、計算済みスタイルの比較（5.5.3）を `default` で、それぞれ A → B（修正があれば B → C も）。代表構成やほかのケースでの計算済みスタイルの比較は、静的チェックや画面の比較でそのケースのオプションに関わる変化が見つかったときに追加する。
 - 各比較で OS、画面の解像度と拡大率、配色、テーマ、入力データをそろえる。Nimbus による段階的な有効化が関係する場合は、実際の設定値を記録する。設定を固定した切り分けは、既定設定での確認に追加する。
 
 #### 5.5.1 画面の比較
@@ -221,7 +221,7 @@ python3 -I tools/triage.py .work/out/firefox-NNN analysis/firefox-NNN.ja.md
 
 実機確認のあと、今回の Firefox バージョンで報告された表示崩れや動作の変化を調べ、検証で見落とした箇所がないか確認します。
 
-- **GitHub** では `Aris-t2/CustomCSSforFx` の Issues（未解決・クローズ済みの両方）と Discussions を確認します。対象バージョンや、変更のあったモジュール名・UI 部品名で探します。過去の照合例は `Aris-t2/CustomCSSforFx#795` です。
+- **GitHub** では、この fork（`run-jp/CustomCSSforFx`）の Discussions と、`Aris-t2/CustomCSSforFx` の Issues（未解決・クローズ済みの両方）と Discussions を確認します。対象バージョンや、変更のあったモジュール名・UI 部品名で探します。過去の照合例は `Aris-t2/CustomCSSforFx#795` です。
 - **Reddit の `r/FirefoxCSS`** では、対象バージョンと `CustomCSSforFx` を組み合わせて検索します。関連する報告が見つかりにくい場合は、プロジェクト名を UI 部品名に置き換えます（例 `Firefox 150 tabs below`）。今回の修正や `current/` のモジュールに関係する投稿を読み、コメントにある再現条件や回避策も確認します。
 
 関連する報告があれば、投稿の URL、対象バージョン、分かる範囲で設定と再現手順を作業メモに残します。Windows 11 実機で再現を試し、見落としていた不具合があれば修正します。再現しなかった場合や、条件がそろわず試せなかった場合も、その結果を記録します。繰り返し起きそうな見落としは、調べ方をこの手順書やツールに反映します。
