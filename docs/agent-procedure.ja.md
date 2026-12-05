@@ -213,6 +213,7 @@ python3 -I tools/triage.py .work/out/firefox-NNN analysis/firefox-NNN.ja.md
 
 - タグは `firefox-<バージョン>-<日付>` の形式。日付はタグを付ける日の UTC（`date -u +%F`）。同じバージョンを後日修正した場合は、その日の新しいタグを使い、以前のタグを動かさない。
 - GitHub Releases は明示的な依頼がある場合に作成・公開する。タグと同じリリース名を使い、対応バージョン、主な修正、非公式 fork であること、無保証であることを英語で短く書く。配布には `tools/release-zip.sh <タグ>` で作ったインストール用 ZIP（`current/` の中身を ZIP の直下に置いたもの）をリリースに添付する。
+- リリースノートの修正一覧は、153 の正式リリースまでは `Aris-t2/CustomCSSforFx` の v4.7.5(`14e12f0`)からの全修正を載せる。154 以降は、前のバージョンのリリースからの差分だけを書く。元のプロジェクトは「upstream」ではなく `Aris-t2/CustomCSSforFx` と書く。
 - push、タグの push、PR や GitHub 上のブランチの作成も、明示的な依頼がある場合に限る。`Aris-t2/CustomCSSforFx` の Issue や Discussion を参照するときは `Aris-t2/CustomCSSforFx#NNN` と書く。
 
 ## 6. 見落としやすい変更
