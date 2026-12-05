@@ -71,7 +71,7 @@
 	  max-width: unset !important;
 	}
 	
-	#policies-container, #searchInput {
+	#policies-container, #policies-container-content, #searchInput {
 	  min-height: 0px !important;
 	  margin: 0 5px 5px 5px!important;
 	}
@@ -192,7 +192,8 @@
 	img.page-nav-icon[src="chrome://browser/skin/preferences/category-privacy-security.svg"] {
 	  content: url("./../../image/prefs_privacy.png") !important;
 	}
-	img.page-nav-icon[src="chrome://browser/skin/preferences/category-sync.svg"] {
+	/* Fx 152+: "Account and sync" shows the account avatar */
+	img.page-nav-icon:is([src="chrome://browser/skin/preferences/category-sync.svg"], [src="chrome://browser/skin/fxa/avatar-empty.svg"]) {
 	  content: url("./../../image/prefs_sync.png") !important;
 	}
 	#categories .category .category-icon {
