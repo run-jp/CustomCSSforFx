@@ -11,6 +11,8 @@
   --panel-padding: 0px !important;
   --arrowpanel-menuitem-margin: 0px !important;
   --arrowpanel-menuitem-padding: calc( var(--item_y_padding) + 1px) 2px !important;
+  --panel-menuitem-margin: 0px !important; /* Fx 151+ */
+  --panel-menuitem-padding: calc( var(--item_y_padding) + 1px) 2px !important; /* Fx 151+ */
   --panel-subview-body-padding: 0px !important;
 }
 
