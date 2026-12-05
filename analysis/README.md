@@ -3,6 +3,7 @@
 | 場所 | 内容 |
 | --- | --- |
 | `firefox-NNN.ja.md` | バージョンごとの作業メモ（手順書の「記録する」） |
+| `styleprobe-backrun-*.ja.md` | 過去の版をまとめて測り直したときの記録 |
 | `raw/firefox-NNN/` | 静的チェックの生データ |
 | `pref-ledger.tsv` | Firefox の UI を切り替える設定の台帳 |
 
