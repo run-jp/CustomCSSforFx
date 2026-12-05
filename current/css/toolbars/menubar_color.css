@@ -15,7 +15,7 @@
 }
 
 :root[lwtheme]:not([style*='--lwt-header-image']) #toolbar-menubar {
-  background-image: linear-gradient(var(--toolbar-bgcolor),var(--toolbar-bgcolor)) !important;
+  background-image: linear-gradient(var(--toolbar-background-color, var(--toolbar-bgcolor)),var(--toolbar-background-color, var(--toolbar-bgcolor))) !important;
   border: 0px !important;
   margin-bottom: -1px !important;
 }

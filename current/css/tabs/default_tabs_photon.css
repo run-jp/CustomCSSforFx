@@ -33,7 +33,7 @@
 }
 
 :root[lwtheme] .tab-background:is([selected],[multiselected]) {
-  background-color: var(--toolbar-bgcolor) !important;
+  background-color: var(--toolbar-background-color, var(--toolbar-bgcolor)) !important;
   background-image: none !important; /* Firefox no longer sets --toolbar-bgimage */
 }
 
@@ -259,6 +259,7 @@
 
 :root {
   --tab-selected-bgcolor: unset !important;
+  --tab-background-color-selected: unset !important;
 }
 
 /* Fx 133+ */

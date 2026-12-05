@@ -43,7 +43,7 @@
 
 :root[lwtheme] :is(.browserContainer,#viewSource) :is(findbar,#FindToolbar) .findbar-container {
   appearance: none !important;
-  /*background-image: linear-gradient(to bottom, var(--toolbar-bgcolor),var(--toolbar-bgcolor)) !important;*/*/
+  /*background-image: linear-gradient(to bottom, var(--toolbar-background-color, var(--toolbar-bgcolor)),var(--toolbar-background-color, var(--toolbar-bgcolor))) !important;*/*/
   margin-inline-end: -26px !important;
   padding-inline-end: 26px !important;
   margin-inline-start: -26px !important;

@@ -10,6 +10,7 @@
 /* more compact navigation toolbar */
 :root[uidensity=compact] {
   --toolbarbutton-inner-padding: 6px !important;
+  --toolbarbutton-padding-inner: 6px !important;
 }
 
 :root[uidensity=compact] #nav-bar #nav-bar-overflow-button,

@@ -22,7 +22,7 @@
   bottom: 0;
   width: 100vw;
   background-clip: padding-box;
-  color: var(--toolbar-color);
+  color: var(--toolbar-text-color, var(--toolbar-color));
   min-height: 0 !important;
   height: var(--tab_below_main_content_toolbar_height) !important;
   max-height: unset !important;
@@ -63,7 +63,7 @@
 :root[lwtheme] :not([inDOMFullscreen="true"]) #navigator-toolbox #TabsToolbar {
   background-repeat: no-repeat !important;
   background-position: bottom left !important;
-  background-color: var(--toolbar-bgcolor) !important;
+  background-color: var(--toolbar-background-color, var(--toolbar-bgcolor)) !important;
   background-image: var(--lwt-header-image) !important;
 }
 

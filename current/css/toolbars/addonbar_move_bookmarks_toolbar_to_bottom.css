@@ -28,7 +28,7 @@
 :root[lwtheme] #navigator-toolbox > #PersonalToolbar {
   background-repeat: no-repeat !important;
   background-position: bottom left !important;
-  background-color: var(--toolbar-bgcolor) !important;
+  background-color: var(--toolbar-background-color, var(--toolbar-bgcolor)) !important;
   background-image: var(--lwt-header-image) !important;
 }
 

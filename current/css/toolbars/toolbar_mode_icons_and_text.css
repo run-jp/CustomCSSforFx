@@ -110,14 +110,14 @@ toolbar:not(#TabsToolbar) #OtherBookmarks:not([disabled]):hover,
 toolbar:not(#TabsToolbar) toolbaritem .toolbarbutton-1:not([disabled]):hover,
 toolbar:not(#TabsToolbar) .toolbarbutton-1:not([disabled]):hover,
 toolbar:not(#TabsToolbar) .toolbarbutton-1[type="menu-button"] toolbarbutton:not([disabled]):hover{
-  background-color: var(--toolbarbutton-hover-background) !important;
+  background-color: var(--toolbarbutton-background-color-hover, var(--toolbarbutton-hover-background)) !important;
 }
 
 toolbar:not(#TabsToolbar) #OtherBookmarks:not([disabled]):not([disabled]):is([open],[checked],:hover:active,:active),
 toolbar:not(#TabsToolbar) toolbaritem .toolbarbutton-1:not([disabled]):not([disabled]):is([open],[checked],:hover:active,:active),
 toolbar:not(#TabsToolbar) .toolbarbutton-1:not([disabled]):not([disabled]):is([open],[checked],:hover:active,:active),
 toolbar:not(#TabsToolbar) .toolbarbutton-1[type="menu-button"] toolbarbutton:not([disabled]):not([disabled]):is([open],[checked],:hover:active,:active) {
-  background-color: var(--toolbarbutton-active-background) !important;
+  background-color: var(--toolbarbutton-background-color-active, var(--toolbarbutton-active-background)) !important;
 }
 
 @media (-moz-toolbar-prefers-color-scheme: dark), (prefers-color-scheme: dark) {
@@ -243,7 +243,7 @@ toolbar:not(#TabsToolbar) .toolbarbutton-1[type="menu-button"] toolbarbutton{
 toolbar:not(#TabsToolbar) toolbaritem .toolbarbutton-1:hover,
 toolbar:not(#TabsToolbar) .toolbarbutton-1:hover,
 toolbar:not(#TabsToolbar) .toolbarbutton-1[type="menu-button"] toolbarbutton:hover{
-  /*background: var(--toolbarbutton-hover-background,hsla(0,0%,70%,.4)) !important;*/ /* broken in Fx 119, works in Fx 118 and 121 */
+  /*background: var(--toolbarbutton-background-color-hover, var(--toolbarbutton-hover-background,hsla(0,0%,70%,.4))) !important;*/ /* broken in Fx 119, works in Fx 118 and 121 */
   background: hsla(0,0%,70%,.4) !important;
   border-radius: 4px !important;
   appearance: none !important;
@@ -253,7 +253,7 @@ toolbar:not(#TabsToolbar) .toolbarbutton-1[type="menu-button"] toolbarbutton:hov
 toolbar:not(#TabsToolbar) toolbaritem .toolbarbutton-1:is([open],[checked],:hover:active,:active),
 toolbar:not(#TabsToolbar) .toolbarbutton-1:is([open],[checked],:hover:active,:active),
 toolbar:not(#TabsToolbar) .toolbarbutton-1[type="menu-button"] toolbarbutton:is([open],[checked],:hover:active,:active){
-  /*background: var(--toolbarbutton-active-background,hsla(0,0%,70%,.6)) !important;*/ /* broken in Fx 119, works in Fx 118 and 121 */
+  /*background: var(--toolbarbutton-background-color-active, var(--toolbarbutton-active-background,hsla(0,0%,70%,.6))) !important;*/ /* broken in Fx 119, works in Fx 118 and 121 */
   background: hsla(0,0%,70%,.65) !important;
   appearance: none !important;
   -moz-default-appearance: unset !important;

@@ -245,7 +245,7 @@
 	}
 
 	:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab .tab-content:is([selected],[multiselected]) {
-	  background-image: linear-gradient(to top, var(--toolbar-bgcolor), var(--toolbar-bgcolor)) !important;
+	  background-image: linear-gradient(to top, var(--toolbar-background-color, var(--toolbar-bgcolor)), var(--toolbar-background-color, var(--toolbar-bgcolor))) !important;
 	}
 	:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button):hover,
 	:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:hover .tab-content:not([selected],[multiselected]) {
@@ -556,7 +556,7 @@
 /* Lightweight theme on tabs */
 :root[lwtheme] #tabbrowser-tabs:not([movingtab]) > :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) > .tabbrowser-tab > .tab-stack > .tab-background:is([selected],[multiselected]),
 :root[lwtheme] #tabbrowser-tabs:not([movingtab]) > :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) .tabbrowser-tab > .tab-stack > .tab-background:is([selected],[multiselected]) {
-  background-color: var(--tab-selected-bgcolor, var(--toolbar-bgcolor)) !important;
+  background-color: var(--tab-background-color-selected, var(--tab-selected-bgcolor, var(--toolbar-background-color, var(--toolbar-bgcolor)))) !important;
 }
 
 :root[lwtheme]:not([lwtheme-image]) #tabbrowser-tabs:not([movingtab]) > :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) > .tabbrowser-tab > .tab-stack > .tab-background:is([selected],[multiselected]),
@@ -635,6 +635,7 @@
 
 :root {
   --tab-selected-bgcolor: unset !important;
+  --tab-background-color-selected: unset !important;
 }
 
 /*Fx 127+ */
