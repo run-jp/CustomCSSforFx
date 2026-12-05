@@ -24,7 +24,7 @@ The work is done with the help of AI. AI is used to track what changed in Firefo
 
 ## Download
 
-Get this fork from its **[Releases](https://github.com/run-jp/CustomCSSforFx/releases)**. Download the asset named `custom_css_for_fx_<Firefox_major_version>-<yyyy-mm-dd>.zip` (not "Source code") and extract its contents into the `chrome` folder of your Firefox profile. When updating, back up your `chrome` folder first; options you changed must be set again.
+Get this fork from its **[Releases](https://github.com/run-jp/CustomCSSforFx/releases)**. Download the asset named `custom_css_for_fx_<Firefox_major_version>-<yyyy-mm-dd>.zip` (not "Source code") and extract its contents into the `chrome` folder of your Firefox profile. When updating, back up your `chrome` folder first. After extracting the new files, reapply your option changes and copy over any custom CSS you added directly to the bundled files.
 
 ## About this fork
 
