@@ -69,7 +69,7 @@ tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 
 | `nightly-on` | Nightly の既定で有効。新 UI 向けのルールを準備する |
 | `release-flip` | 今回の正式版で既定が有効になった。準備したルールで足りるか確認する |
 | `release-on` | 以前から正式版で有効。正式版の比較で追う |
-| `old-gone` | UI ファイルから設定の参照が消えた。`check-step.sh` はこの設定の比較を作らないので、`tools/check-pref.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1/pref <設定名>` を個別に実行し、無効側の出力（`off-checks.txt`、`off-vardiff.txt`）と実装を読んで、旧 UI 専用ルールを削除できるか判断する |
+| `old-gone` | UI ファイルから設定の参照が消えた。`check-step.sh` はこの設定の比較を作らないので、`tools/check-pref.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1/manual-old-gone <設定名>` を個別に実行し（`check-step.sh` が作り直す `pref/` には出さない。生データと一緒に `analysis/raw/` に写し、作業メモから参照する）、無効側の出力（`off-checks.txt`、`off-vardiff.txt`）と実装を読んで、旧 UI 専用ルールを削除できるか判断する |
 | `unresolved` | 既定値を決められない。実装、`firefox.js`、`prefscope.txt`、実機の設定を確かめる |
 
 ### 5.3 ソースの差分を読む
