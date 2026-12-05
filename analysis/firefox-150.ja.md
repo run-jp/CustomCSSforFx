@@ -105,4 +105,4 @@
 - **原因**:Fx148 から、ナビゲーションツールバーの先頭に Sidebars ボタン(`#sidebar-button`)が既定で置かれる。`browser-shared.css` は先頭のボタンにだけ開始側の余白(`--toolbar-start-end-padding`)を付けるので、2 番目になった戻るボタンはこの余白を失う。`custom_backforward_connected_to_location_bar.css` は戻るボタンのアイコンを `width: 100%` にしているため、丸が 47px から 53px に広がり、ナビゲーションツールバーが 83px から 89px に伸びた。
 - **直し**:`#sidebar-button:first-child + #back-button` に、先頭のときと同じ開始側の余白を付けた。
 - **確認**(Fx150):ナビゲーションツールバー 83px、戻るボタンのアイコン 47px で、147 と同じ。default、buttons、urlbar、winclassic、my-local-setup の 5 ケースを直しの前後で撮り比べ、差は buttons だけだった。
-- 次の対応タグに入れる。
+- master に cherry-pick し、タグ `firefox-150-2026-12-05` を付けた(リリースは作らない)。
