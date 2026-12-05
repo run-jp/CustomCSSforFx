@@ -29,6 +29,23 @@ CSS の修正は `work` でコミットし、`master` に cherry-pick する(3.7
 5. **master に入れるのは CSS の修正だけ。** 解析メモ・生データ・ツールは `work` ブランチにだけ置く。CSS の修正コミットには CSS 以外のファイルを混ぜない(そのまま `master` に cherry-pick できるように)。
 6. **対象は `current/` 以下の全モジュール。** Firefox 60〜127 向けの `legacy/` と、128〜139 向けの版別ファイル(`*_fx128-*.css`)は 2026-12-04 に消した。古い版向けのファイルや案内は足さない。
 
+### 1.1 静的なツールと実機の役割
+
+2026-12-05 までに、静的なツールを外部のレビューで十数回直したが、どの修正も master の CSS に要る変更を変えなかった(143〜150 を、レビュー前と後のツールで比べ直して確かめた)。静的なツールは、ブラウザのカスケード・入れ子・条件分岐を Python で真似ているので、作った例ならいくらでも穴が見つかる。そこで役割を次のように分ける。
+
+| 役割 | 担うもの |
+| --- | --- |
+| 調べる所を絞る | 静的なツール(`check-step.sh` の出力。`cssdiff.py`・`propdiff.py`・`prefdiff.py`・`prefscope.py`・`vardiff.py` など)。変わったファイル・消えた識別子・pref の候補を出す。条件が決まらないものは「未解決」「要確認」として残す |
+| 互換性を判定する | 実機の Firefox。計算済みスタイルの比較(3.5.3 の `styleprobe.py`)と画面の比較(3.5.1・3.5.2)。Firefox 自身がカスケード・入れ子・`-moz-pref()`・OS の違いを解決するので、真似る必要がない |
+| 結果を保証する | 失敗の伝わり方(`check-step.done`・終了コード)、撮影の成否(`case.json`・`planned.json`)、出力の取り違え防止、参照チェック(`refcheck.py`)。ここは自動化の結果を信頼する前提なので、引き続き厳密に直す |
+
+静的なツールを直すのは、次のどちらかのときだけにする。
+
+1. 実際の Firefox の版のソースで、見落としや誤りが起きたとき(その段のメモに書き、4 節に穴として足す)。
+2. 上の「結果を保証する」部分に穴があるとき。
+
+作った例でしか起きない近似の限界は、付録の「静的なツールの既知の限界」に書いて終わりにする。外部のレビューを頼むときは、この基準(「実際の版の差分で、追従作業を誤らせるか」)を添える。
+
 ## 2. 準備
 
 1. **起点**:次の段 N → N+1 は、`master` の最新のタグ `firefox-N-<日付>` から始める(`git tag -l 'firefox-N-*' | sort | tail -1`)。台帳は `notes/pref-ledger.tsv` をそのまま引き継ぐ。
@@ -129,6 +146,7 @@ tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 
 1. 直した CCSS で `check-step.sh` を回し直し、直した項目が消えていることを見る。残った項目は、理由をメモに書く。
 2. 構文の確認:`node tools/syntaxcheck.js . firefox-N-<日付> HEAD`(前の段のタグ)。変えたファイルを Chromium で読み込み、ルール数が減っていないことを見る。
 3. 画面の比較(Windows の VM で Firefox を動かせるとき):3.5.1 の手順で、決まった設定の組み合わせごとに同じ画面を撮って比べる。操作中だけの見た目や、pref を切り替えたときの画面は 3.5.2 の `scene.py` で撮る。
+4. 計算済みスタイルの比較(Windows の VM):3.5.3 の `styleprobe.py` で、CCSS が使う id・クラスの要素の有無・表示・レイアウトの値を、N と N+1 で比べる。
 
 #### 3.5.1 画面の比較(`tools/visual/`)
 
@@ -291,6 +309,23 @@ git diff master work -- current    # 空であること
 - 本家の Issue・Discussion は、リリース本文・コミットメッセージ・メモのどこでも `Aris-t2/CustomCSSforFx#NNN` と書く。`#NNN` だけだと、GitHub がこの fork の(無効にしてある)Issue へのリンクにしてしまう。
 - リリースの作成と公開は、頼まれたときだけ行う。
 
+#### 3.5.3 計算済みスタイルの比較(`tools/visual/styleprobe.py`)
+
+CCSS が使う `#id`・`.class` ごとに、実機の Firefox のブラウザウィンドウで、要素の数と、先頭 3 つの要素のタグ・表示されているか(`checkVisibility()`)・レイアウトに関わる計算済みの値(`display`・`position`・`visibility`・`overflow`・`flex-direction`・`order`・`z-index`・`contain`・`grid-template-*` など)・大きさを記録する。2 つの記録を比べ、消えた・増えた・表示されなくなった・表示されるようになった・値が変わった要素を出す。
+
+```
+python3 -I tools/visual/styleprobe.py probe --fx 150 --rev master --out C:/ClaudeCodeWork/visual/probe/fx150-bare.json
+python3 -I tools/visual/styleprobe.py probe --fx 150 --rev master --ccss --case tabs-below --out C:/ClaudeCodeWork/visual/probe/fx150-tabs-below.json
+python3 -I tools/visual/styleprobe.py compare <N の json> <N+1 の json> [--sizes]
+```
+
+- CCSS なし(`--ccss` を付けない)の N と N+1 を比べると、CCSS が当てている要素に Firefox 側で起きた変化が分かる。`--ccss --case <ケース>` で、3.5.1 のケースと同じ選択肢・テーマを入れた状態を比べる。
+- `--sizes` を付けると大きさの変化も出す(タイトルやウィンドウの幅でも変わるので、読むときに選ぶ)。
+- 出力はリポジトリの外に置く。
+- 見られるのは、起動直後のブラウザウィンドウだけ。閉じたポップアップ・パネルの要素は、DOM にはあるが表示されていない(両方で visible が false)。パネルを開いたときに作られる要素と about: ページは見ていない。そこは 3.5.1・3.5.2 の画面の比較で見る。
+- ブックマークツールバーの中身と、あふれたときに出る `#PlacesChevron` が落ち着くのを待ってから記録する。それでも `#PlacesChevron`(と `#PlacesToolbarItems` の幅)は、記録した時点しだいで表示・非表示が入れ替わることがある(149→150 の 15 ケースで、両方向に 2 回)。この 2 つだけが変わったときは、撮り直して確かめる。
+- 149→150 で試した結果(2026-12-05):CCSS なしでも、3.5.1 の全ケース(`--ccss --case`、大きさも含む)でも、出たのは `#navigator-toolbox` の `position` が `relative` から `static` に変わったことだけだった(上の `#PlacesChevron` を除く)。150 の段で `cssdiff.txt` から読み取って画面の比較で確かめた「ツールバーの背景(`.browser-toolbox-background`)が `body` に移った」変化と同じもの。
+
 ## 4. 機械チェックで今も見えないもの
 
 - **firefox.js 以外で既定値が決まる pref**:`StaticPrefList.yaml` などは取得していない。`prefscope.py` で、その pref を読むファイルを見る。
@@ -338,9 +373,21 @@ git diff master work -- current    # 空であること
 | `onlyin.py` | 台帳の pref ごとの比較(on→on・off→off・off→on)にだけ出る項目を `pref/<名前>/only-{on,off,off-to-on}.txt` に抜き出す。項目は、行頭か 2 スペース字下げの行(セレクター・変数)と、その下の 3 スペース以上字下げした行のまとまりで比べ、正式版の比較に同じまとまりが無ければまとまりごと出す(2026-12-05 のレビューで、正式版にも同じセレクターがあると増えた詳細行だけが残り、`triage.py` が拾えないことが分かって直した。off→off もこのとき足した)。変数の差分 `pref/<名前>/{on,off,off-to-on}-vardiff.txt` は、`triage.py` が `release-vardiff.txt` と違う項目を `pref:<名前>:<on|off|off-to-on>-vardiff` として拾う。JS が隠す要素 `pref/<名前>/jshidden.txt` も、正式版の `jshidden.txt` に無い行を `pref:<名前>:jshidden` として拾う。2026-12-05 のレビューで、Nightly で有効な pref が隠すボタンが仕分け表に入らないことが分かって足した) |
 | `syntaxcheck.js` | 変えたファイルのルール数を Chromium で比べる |
 | `visual/shoot.py` / `visual/compare.py` | 設定の組み合わせごとに Firefox の画面を撮り、2 組を比べる(3.5.1。Windows の VM で使う。Pillow が要る) |
+| `visual/styleprobe.py` | CCSS が使う id・クラスの要素の有無・表示・計算済みのレイアウトの値を実機で記録し、2 つを比べる(3.5.3。Windows の VM で使う) |
 | `visual/scene.py` | 操作中・pref を切り替えたときの画面を個別に撮る(3.5.2。Windows の VM で使う。Pillow が要る) |
 | `migrate_menuitem_icon.py` / `rename_vars.py` / `pinned_tabs_container.py` | 一括書き換え(`migrate_menuitem_icon.py` の出力は相対 url() で効かないので、続けて `menuicon_content.py` で置き換える) |
 | `menuicon_content.py` | `--menuitem-icon` の宣言を `.menu-icon` の `content` のルールに置き換える(143) |
 | `deadcheck.py` | CCSS のセレクタ・変数のうち、Firefox のソースのどこにも無いもの(棚卸し用) |
 | `check-nova.sh` / `nova_resolve.py` | 試行で使った Nova 専用版(`check-pref.sh` / `pref_resolve.py` に置き換え。`nova_resolve.py` は今は `pref_resolve.py` を呼ぶだけ) |
 | `checklib.sh` | `check-*.sh` と `check.sh` が読み込む共通部分。途中のコマンドが失敗したら止めて 0 以外で終わる(`set -eo pipefail`)。渡されたツリーと CCSS のフォルダーを先に確かめる |
+
+## 付録:静的なツールの既知の限界
+
+1.1 のとおり、ここに書いたものは、実際の版で追従作業を誤らせることが分かるまで直さない。判定は実機(3.5.3、3.5.1)で行う。
+
+- **カスケードの計算**:`cssdiff.py`・`propdiff.py` の「勝つ値」は、同じファイル・同じ条件・同じセレクター文字列の中で、後のものと `!important` だけで決める。詳細度、ファイルをまたいだ順序、`@layer` の優先順位、`:is()`・`:where()` の重み、`@scope` は計算しない(`@layer` と `@import` は並びの変化だけを出す)。
+- **条件の評価**:`@supports`・`@container`・`-moz-platform` などの条件は、文字列のまま文脈として扱い、真偽は決めない。`-moz-pref()` だけを `pref_resolve.py` で解決する。
+- **firefox.js の読み取り**:`#if` の条件で使える書き方は `defined`・`!`・`&&`・`||`・括弧・数字だけ。プラットフォームや機能で値が分かれる pref と、解釈できない条件の下の pref は未解決にする(後ろに必ず効く行があれば、その値で決める)。分岐に出てくる記号が 10 個を超える pref も未解決にする。`StaticPrefList.yaml` など、firefox.js 以外で決まる既定値は読まない。
+- **JS**:`jshiddencheck.py`・`attrcheck.py` は決まった書き方だけを拾う。
+- **変数の値**:`vardiff.py` は値の文字列を解決して比べるだけで、色として同じかどうかは見ない。
+

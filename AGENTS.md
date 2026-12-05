@@ -28,7 +28,7 @@
 2. `tools/fetch-trees.sh .work N N+1`
 3. `tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 notes/pref-ledger.tsv`
 4. 出力を読み、台帳を更新し(3.2)、差分を読み(3.3)、CSS を直す(3.4)。
-5. 確かめて(3.5)、`notes/firefox-N+1.ja.md` を書き(3.6)、コミットを分けて master に cherry-pick し、タグ `firefox-N+1-<日付>` を打つ(3.7)。
+5. 確かめて(3.5。互換性は実機の計算済みスタイルと画面の比較で判定する。1.1)、`notes/firefox-N+1.ja.md` を書き(3.6)、コミットを分けて master に cherry-pick し、タグ `firefox-N+1-<日付>` を打つ(3.7)。
 6. 結論、パッチの一覧、判断が要るもの、実機で確かめてほしいことを報告する。
 
 複数の版を頼まれたときも、1 段ずつこの順に進める。段を飛ばさない。
