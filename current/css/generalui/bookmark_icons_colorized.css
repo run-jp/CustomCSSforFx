@@ -22,36 +22,36 @@ treechildren::-moz-tree-image(title, container, livemark) {
  list-style-image: url("./../../image/feedIcon16.png") !important;
 }
 
-#editBMPanel_folderMenuList:-moz-any([label="Bookmarks Toolbar"],[label="Lesezeichen-Symbolleiste"]) .menulist-icon,
+#editBMPanel_folderMenuList[selectedGuid="toolbar_____"],
 #editBMPanel_toolbarFolderItem :is(.menu-icon,.menu-iconic-icon),
 treechildren::-moz-tree-image(container, OrganizerQuery_BookmarksToolbar),
 treechildren::-moz-tree-image(container, queryFolder_toolbar_____) {
  list-style-image: url("./../../image/bookmarksToolbar.png") !important;
 }
-:is(#editBMPanel_folderMenuList:-moz-any([label="Bookmarks Toolbar"],[label="Lesezeichen-Symbolleiste"]) .menulist-icon, #editBMPanel_toolbarFolderItem :is(.menu-icon,.menu-iconic-icon), treechildren::-moz-tree-image(container, OrganizerQuery_BookmarksToolbar), treechildren::-moz-tree-image(container, queryFolder_toolbar_____)) > .menu-icon,
-:is(#editBMPanel_folderMenuList:-moz-any([label="Bookmarks Toolbar"],[label="Lesezeichen-Symbolleiste"]) .menulist-icon, #editBMPanel_toolbarFolderItem :is(.menu-icon,.menu-iconic-icon), treechildren::-moz-tree-image(container, OrganizerQuery_BookmarksToolbar), treechildren::-moz-tree-image(container, queryFolder_toolbar_____)).menu-icon {
+:is(#editBMPanel_folderMenuList[selectedGuid="toolbar_____"], #editBMPanel_toolbarFolderItem :is(.menu-icon,.menu-iconic-icon), treechildren::-moz-tree-image(container, OrganizerQuery_BookmarksToolbar), treechildren::-moz-tree-image(container, queryFolder_toolbar_____)) > .menu-icon,
+:is(#editBMPanel_folderMenuList[selectedGuid="toolbar_____"], #editBMPanel_toolbarFolderItem :is(.menu-icon,.menu-iconic-icon), treechildren::-moz-tree-image(container, OrganizerQuery_BookmarksToolbar), treechildren::-moz-tree-image(container, queryFolder_toolbar_____)).menu-icon {
   content: url("./../../image/bookmarksToolbar.png") !important;
 }
 
-#editBMPanel_folderMenuList:-moz-any([label="Bookmarks Menu"],[label="Lesezeichen-Menü"]) .menulist-icon,
+#editBMPanel_folderMenuList[selectedGuid="menu________"],
 #editBMPanel_bmRootItem :is(.menu-icon,.menu-iconic-icon),
 treechildren::-moz-tree-image(container, OrganizerQuery_BookmarksMenu),
 treechildren::-moz-tree-image(container, queryFolder_menu________) {
  list-style-image: url("./../../image/bookmarksMenu.png") !important;
 }
-:is(#editBMPanel_folderMenuList:-moz-any([label="Bookmarks Menu"],[label="Lesezeichen-Menü"]) .menulist-icon, #editBMPanel_bmRootItem :is(.menu-icon,.menu-iconic-icon), treechildren::-moz-tree-image(container, OrganizerQuery_BookmarksMenu), treechildren::-moz-tree-image(container, queryFolder_menu________)) > .menu-icon,
-:is(#editBMPanel_folderMenuList:-moz-any([label="Bookmarks Menu"],[label="Lesezeichen-Menü"]) .menulist-icon, #editBMPanel_bmRootItem :is(.menu-icon,.menu-iconic-icon), treechildren::-moz-tree-image(container, OrganizerQuery_BookmarksMenu), treechildren::-moz-tree-image(container, queryFolder_menu________)).menu-icon {
+:is(#editBMPanel_folderMenuList[selectedGuid="menu________"], #editBMPanel_bmRootItem :is(.menu-icon,.menu-iconic-icon), treechildren::-moz-tree-image(container, OrganizerQuery_BookmarksMenu), treechildren::-moz-tree-image(container, queryFolder_menu________)) > .menu-icon,
+:is(#editBMPanel_folderMenuList[selectedGuid="menu________"], #editBMPanel_bmRootItem :is(.menu-icon,.menu-iconic-icon), treechildren::-moz-tree-image(container, OrganizerQuery_BookmarksMenu), treechildren::-moz-tree-image(container, queryFolder_menu________)).menu-icon {
   content: url("./../../image/bookmarksMenu.png") !important;
 }
 
-#editBMPanel_folderMenuList:-moz-any([label="Other Bookmarks"],[label="Weitere Lesezeichen"]) .menulist-icon,
+#editBMPanel_folderMenuList[selectedGuid="unfiled_____"],
 #editBMPanel_unfiledRootItem :is(.menu-icon,.menu-iconic-icon),
 treechildren::-moz-tree-image(container, OrganizerQuery_UnfiledBookmarks),
 treechildren::-moz-tree-image(container, queryFolder_unfiled_____) {
  list-style-image: url("./../../image/unsortedBookmarks.png") !important;
 }
-:is(#editBMPanel_folderMenuList:-moz-any([label="Other Bookmarks"],[label="Weitere Lesezeichen"]) .menulist-icon, #editBMPanel_unfiledRootItem :is(.menu-icon,.menu-iconic-icon), treechildren::-moz-tree-image(container, OrganizerQuery_UnfiledBookmarks), treechildren::-moz-tree-image(container, queryFolder_unfiled_____)) > .menu-icon,
-:is(#editBMPanel_folderMenuList:-moz-any([label="Other Bookmarks"],[label="Weitere Lesezeichen"]) .menulist-icon, #editBMPanel_unfiledRootItem :is(.menu-icon,.menu-iconic-icon), treechildren::-moz-tree-image(container, OrganizerQuery_UnfiledBookmarks), treechildren::-moz-tree-image(container, queryFolder_unfiled_____)).menu-icon {
+:is(#editBMPanel_folderMenuList[selectedGuid="unfiled_____"], #editBMPanel_unfiledRootItem :is(.menu-icon,.menu-iconic-icon), treechildren::-moz-tree-image(container, OrganizerQuery_UnfiledBookmarks), treechildren::-moz-tree-image(container, queryFolder_unfiled_____)) > .menu-icon,
+:is(#editBMPanel_folderMenuList[selectedGuid="unfiled_____"], #editBMPanel_unfiledRootItem :is(.menu-icon,.menu-iconic-icon), treechildren::-moz-tree-image(container, OrganizerQuery_UnfiledBookmarks), treechildren::-moz-tree-image(container, queryFolder_unfiled_____)).menu-icon {
   content: url("./../../image/unsortedBookmarks.png") !important;
 }
 
