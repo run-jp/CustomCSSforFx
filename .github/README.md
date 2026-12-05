@@ -51,4 +51,4 @@ It covers installation, usage and everything else about CustomCSSforFx itself.
 
 ---
 
-*The maintainer hopes this repository will become unnecessary as soon as possible.*
+*Hopefully this repository will become unnecessary soon.*
