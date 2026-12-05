@@ -50,18 +50,24 @@ def start(a, recv_timeout=30):
     time.sleep(3)
     # the bookmarks of policies.json come in no fixed order: sort them as shoot_case.py does, so
     # that two captures show the same toolbar (2026-12-05: 3, 4, 2, 5, ... in one of them)
+    # the wait below can take up to 60 s (120 x 500 ms): longer than recv_timeout (review, 2026-12-05)
+    mn.timeout(90)
     r = mn.js(("""return (async () => {
 @BMSORT@
   const items = w.document.getElementById('PlacesToolbarItems');
   for (let i = 0; i < 50 && items && items.children.length < kids.length; i++) await sleep(100);
   await sleep(500);
-  return {bookmarks: kids.length, first: items ? [...items.children].slice(0, 3).map(e => e.label) : null};
+  return {bookmarks: kids.length, toolbar: items ? items.children.length : null,
+          first: items ? [...items.children].slice(0, 3).map(e => e.label) : null};
 })();""").replace('@BMSORT@', V.BM_SORT.replace('@UNTIL@', f'kids.length < {V.BOOKMARKS}')))
+    mn.timeout(recv_timeout)
     show(r)
-    if r['bookmarks'] != V.BOOKMARKS:
+    # both the stored bookmarks and the toolbar that is captured (review, 2026-12-05: the stored
+    # count alone passed without a toolbar)
+    if r['bookmarks'] != V.BOOKMARKS or r['toolbar'] != V.BOOKMARKS:
         V.stop_fx()
-        raise SystemExit(f"bookmarks toolbar not ready: {r['bookmarks']} of {V.BOOKMARKS} bookmarks "
-                         f"(run scene.py reset --fx {a.fx})")
+        raise SystemExit(f"bookmarks toolbar not ready: {r['bookmarks']} stored, {r['toolbar']} on the "
+                         f"toolbar, of {V.BOOKMARKS} (run scene.py reset --fx {a.fx})")
     show(mn.js("""
 const urls = ["about:robots","about:mozilla","about:logo","about:license","about:credits"];
 while (g.tabs.length < 5) g.addTrustedTab(urls[g.tabs.length]);
@@ -220,32 +226,51 @@ def cmd_newui(a):
                              'such as a python -m http.server left running')
         threading.Thread(target=srv.serve_forever, daemon=True).start()
         try:
-            newui(a)
+            saved = newui_save(a)
+            try:
+                newui(a)
+            finally:
+                newui_restore(a, saved)
         finally:
             srv.shutdown()
             srv.server_close()
-            newui_restore(a)
 
 
 NEWUI_SHOTS = ('https', 'http', 'sidebar')
 
 
-def newui_restore(a):
-    """Put the scene profile back as newui found it, also when newui failed (review, 2026-12-05:
-    sidebar.revamp=true and Nimbus off stayed for the next scenes). user.js comes back from
-    user.base.js, and the prefs newui set are taken out of prefs.js too, where Firefox kept them."""
-    import re
+NEWUI_FILES = ('user.js', 'prefs.js')
+
+
+def newui_save(a):
+    """The scene profile's user.js and prefs.js as they are before newui (None: no such file).
+    newui_restore() writes them back byte for byte, also when newui failed (review, 2026-12-05:
+    sidebar.revamp=true and Nimbus off stayed for the next scenes; then the first fix put back
+    an older user.js and dropped prefs that were there before newui)."""
     prof = os.path.join(V.WORK, 'profiles', f'fx{a.fx}')
-    base = os.path.join(prof, 'user.base.js')
-    V.stop_fx()
-    if os.path.exists(base):
-        shutil.copy(base, os.path.join(prof, 'user.js'))
-    pj = os.path.join(prof, 'prefs.js')
-    if os.path.exists(pj):
-        with open(pj, encoding='utf-8-sig') as f:
-            lines = f.read().splitlines()
-        with open(pj, 'w', encoding='utf-8') as f:
-            f.write('\n'.join(ln for ln in lines if not re.search(NEWUI_PREFS, ln)) + '\n')
+    V.stop_fx()  # prefs.js as Firefox last wrote it
+    saved = {}
+    for n in NEWUI_FILES:
+        p = os.path.join(prof, n)
+        if os.path.exists(p):
+            with open(p, 'rb') as f:
+                saved[n] = f.read()
+        else:
+            saved[n] = None
+    return saved
+
+
+def newui_restore(a, saved):
+    prof = os.path.join(V.WORK, 'profiles', f'fx{a.fx}')
+    V.stop_fx()  # Firefox writes prefs.js when it quits: stop it first
+    for n, data in saved.items():
+        p = os.path.join(prof, n)
+        if data is None:
+            if os.path.exists(p):
+                os.remove(p)
+        else:
+            with open(p, 'wb') as f:
+                f.write(data)
 
 
 def newui(a):
@@ -256,9 +281,6 @@ def newui(a):
         if os.path.exists(out(f'{a.name}-{k}')):
             os.remove(out(f'{a.name}-{k}'))
     prof = os.path.join(V.WORK, 'profiles', f'fx{a.fx}')
-    base = os.path.join(prof, 'user.base.js')
-    if not os.path.exists(base):
-        shutil.copy(os.path.join(prof, 'user.js'), base)
     v = 'true' if a.new_ui else 'false'
     extra = [f'user_pref("browser.search.widget.new", {v});',
              f'user_pref("browser.urlbar.trustPanel.featureGate", {v});',
@@ -270,7 +292,7 @@ def newui(a):
              'user_pref("browser.fixup.domainsuffixwhitelist.test", true);',
              'user_pref("dom.security.https_first_schemeless", false);',
              'user_pref("app.shield.optoutstudies.enabled", false);']
-    with open(base, encoding='utf-8-sig') as f:
+    with open(os.path.join(prof, 'user.js'), encoding='utf-8-sig') as f:
         lines = [ln for ln in f.read().splitlines() if not re.search(NEWUI_PREFS, ln)]
     with open(os.path.join(prof, 'user.js'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(lines + extra) + '\n')
