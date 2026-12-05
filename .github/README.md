@@ -25,13 +25,12 @@ AI tracks Firefox UI changes, identifies which parts of CustomCSSforFx they affe
 
 ## Download
 
-Get this fork from its **[Releases](https://github.com/run-jp/CustomCSSforFx/releases)**. Download the asset named `custom_css_for_fx_<Firefox_major_version>-<yyyy-mm-dd>.zip` (not "Source code") and extract its contents into the `chrome` folder of your Firefox profile.
-
-For a first install, see [Unlock custom CSS usage](../README.md#unlock-custom-css-usage) and [Where to find Firefox profile folder](../README.md#where-to-find-firefox-profile-folder-the-correct-location-for-user-styles) in the original README.
-
-When updating, back up your `chrome` folder first. After extracting the new files, reapply your option changes and copy over any custom CSS you added directly to the bundled files.
-
-Restart Firefox after installing or updating.
+1. Download `custom_css_for_fx_<Firefox_major_version>-<yyyy-mm-dd>.zip` (not "Source code") from the latest release on the **[Releases](https://github.com/run-jp/CustomCSSforFx/releases)** page.
+2. For a first install, see [Unlock custom CSS usage](../README.md#unlock-custom-css-usage) and [Where to find Firefox profile folder](../README.md#where-to-find-firefox-profile-folder-the-correct-location-for-user-styles) in the original README.
+3. When updating, back up your `chrome` folder first.
+4. Extract the contents of the zip into the `chrome` folder of your Firefox profile.
+5. When updating, reapply your option changes and copy over any custom CSS you added directly to the bundled files.
+6. Restart Firefox.
 
 ## About this fork
 
