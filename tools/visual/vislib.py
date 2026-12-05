@@ -286,8 +286,27 @@ def stop_fx():
     time.sleep(0.5)
 
 
+POLICIES = os.path.join(HERE, 'policies.json')
+with open(POLICIES, encoding='utf-8') as _f:
+    # the test data every compared Firefox must have: no updates, 90 dummy bookmarks on the
+    # bookmarks toolbar (enough to overflow it, so that #PlacesChevron shows)
+    BOOKMARKS = len(json.load(_f)['policies']['Bookmarks'])
+
+
 def start_fx(fx, profile):
     exe = os.path.join(WORK, f'fx{fx}', 'firefox.exe')
     if not os.path.exists(exe):
         raise SystemExit(f'no Firefox at {exe}')
+    # every Firefox compared must load the same test data (review, 2026-12-05: nothing checked
+    # that the policies.json of a build was there and the same)
+    pol = os.path.join(WORK, f'fx{fx}', 'distribution', 'policies.json')
+    with open(POLICIES, encoding='utf-8') as f:
+        want = json.load(f)
+    try:
+        with open(pol, encoding='utf-8-sig') as f:
+            have = json.load(f)
+    except (OSError, ValueError):
+        have = None
+    if have != want:
+        raise SystemExit(f'{pol} is missing or differs from tools/visual/policies.json: copy that file there')
     return subprocess.Popen([exe, '-profile', profile, '-no-remote', '-marionette', '-remote-allow-system-access'])

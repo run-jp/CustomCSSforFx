@@ -21,6 +21,7 @@ import os
 import re
 import shutil
 import sys
+import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python -I leaves the script folder off sys.path
 
@@ -47,6 +48,19 @@ def identifiers(chrome):
     return sorted(i for i in ids if not re.fullmatch(r'#[0-9A-Fa-f]{3,8}', i))
 
 
+PREP_JS = r"""
+return (async () => {
+  for (let i = 0; i < 100 && !w.gBrowserInit?.delayedStartupFinished; i++) await sleep(100);
+  const {PlacesUtils} = ChromeUtils.importESModule('resource://gre/modules/PlacesUtils.sys.mjs');
+  let n = 0;
+  for (let i = 0, same = 0, last = -1; i < 60 && same < 6; i++) {
+    n = ((await PlacesUtils.promiseBookmarksTree(PlacesUtils.bookmarks.toolbarGuid)).children || []).length;
+    same = (n > 0 && n == last) ? same + 1 : 0; last = n; await sleep(500);
+  }
+  return n;
+})();
+"""
+
 PROBE_JS = r"""
 return (async () => {
   for (let i = 0; i < 100 && !w.gBrowserInit?.delayedStartupFinished; i++) await sleep(100);
@@ -61,9 +75,10 @@ return (async () => {
   // data stops changing, as shoot_case.py does, then until the toolbar shows that many.
   const {PlacesUtils} = ChromeUtils.importESModule('resource://gre/modules/PlacesUtils.sys.mjs');
   let want = 0;
-  for (let i = 0, same = 0, last = -1; i < 60 && same < 6; i++) {
+  // waiting until the count stopped changing gave 89 of 90 (2026-12-05): wait for all of them
+  for (let i = 0; i < 120 && want < @BOOKMARKS@; i++) {
     want = ((await PlacesUtils.promiseBookmarksTree(PlacesUtils.bookmarks.toolbarGuid)).children || []).length;
-    same = (want > 0 && want == last) ? same + 1 : 0; last = want; await sleep(500);
+    if (want < @BOOKMARKS@) await sleep(500);
   }
   const items = w.document.getElementById('PlacesToolbarItems');
   for (let i = 0; items && i < 80 && items.children.length < want; i++) await sleep(250);
@@ -74,6 +89,9 @@ return (async () => {
     same = v == last ? same + 1 : 0; last = v; await sleep(500);
   }
   await sleep(1500);
+  // the test data must be complete (review, 2026-12-05): all bookmarks of policies.json on the toolbar
+  if (want != @BOOKMARKS@ || !items || items.children.length != want)
+    return {error: `bookmarks toolbar not ready: ${items ? items.children.length : 'no toolbar'} shown, ${want} loaded, @BOOKMARKS@ expected`};
   const doc = w.document, out = {};
   const props = @PROPS@;
   for (const sel of @SELS@) {
@@ -129,14 +147,34 @@ def probe(a):
     sels = identifiers(chrome)
     if not a.ccss:
         shutil.rmtree(chrome)
+    # 1st start only imports the bookmarks of policies.json and quits: the last one arrives
+    # at the next start (89 of 90 in one start, 2026-12-05; shoot_case.py starts twice too)
+    V.start_fx(a.fx, prof)
+    try:
+        mn = V.Marionette()
+        mn.timeout(120)
+        mn.js(PREP_JS)
+        try:
+            mn.js('w.setTimeout(() => Services.startup.quit(Ci.nsIAppStartup.eAttemptQuit), 200); return 1')
+        except Exception:
+            pass
+        for _ in range(100):
+            if not V.fx_running():
+                break
+            time.sleep(0.2)
+    finally:
+        V.stop_fx()
     V.start_fx(a.fx, prof)
     try:
         mn = V.Marionette()
         mn.timeout(300)
         r = mn.js(PROBE_JS.replace('@PROPS@', json.dumps(LAYOUT_PROPS))
-                  .replace('@SELS@', json.dumps(sels)).replace('@PER@', str(PER_SEL)))
+                  .replace('@SELS@', json.dumps(sels)).replace('@PER@', str(PER_SEL))
+                  .replace('@BOOKMARKS@', str(V.BOOKMARKS)))
     finally:
         V.stop_fx()
+    if 'error' in r:
+        raise SystemExit(r['error'])
     res = {'fx': a.fx, 'version': r['version'], 'rev': a.rev, 'commit': V.short_rev(a.rev),
            'ccss': a.ccss, 'case': a.case, 'props': LAYOUT_PROPS, 'ids': r['ids']}
     tmp = a.out + '.tmp'

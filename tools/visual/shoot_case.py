@@ -55,15 +55,16 @@ BM_SORT = r"""
   const {PlacesUtils} = ChromeUtils.importESModule('resource://gre/modules/PlacesUtils.sys.mjs');
   const BM = PlacesUtils.bookmarks;
   let kids = [], same = 0, last = -1;
-  for (let i = 0; i < 60 && same < 6; i++) {
+  // until all bookmarks of policies.json are there (waiting until the count stopped changing
+  // gave 89 of 90 in styleprobe.py, 2026-12-05); setup below fails the case if they are not
+  for (let i = 0; i < 120 && kids.length < @NBM@; i++) {
     kids = (await PlacesUtils.promiseBookmarksTree(BM.toolbarGuid)).children || [];
-    same = (kids.length > 0 && kids.length == last) ? same + 1 : 0;
-    last = kids.length; await sleep(500);
+    if (kids.length < @NBM@) await sleep(500);
   }
   const key = t => (t || '').replace(/\d+/g, d => d.padStart(6, '0'));
   kids.sort((a, b) => key(a.title) < key(b.title) ? -1 : key(a.title) > key(b.title) ? 1 : 0);
   if (kids.length) await BM.reorder(BM.toolbarGuid, kids.map(k => k.guid));
-"""
+""".replace('@NBM@', str(V.BOOKMARKS))
 
 # 1st start: put the data in the profile (history, bookmark order), then quit cleanly.
 # Capturing in the same session gave a half-drawn bookmarks toolbar now and then.
@@ -114,10 +115,18 @@ return (async () => {
   await sleep(2500);
   const {AddonManager} = ChromeUtils.importESModule('resource://gre/modules/AddonManager.sys.mjs');
   const theme = (await AddonManager.getAddonsByTypes(['theme'])).filter(a => a.isActive).map(a => a.id).join();
-  return {bookmarks: items.children.length, theme, dpr: w.devicePixelRatio, tabs: g.tabs.length, version: Services.appinfo.version};
+  const chev = w.document.getElementById('PlacesChevron');
+  return {bookmarks: items.children.length, chevron: !!chev && !chev.collapsed, theme, dpr: w.devicePixelRatio, tabs: g.tabs.length, version: Services.appinfo.version};
 })();
 """.replace('@BMSORT@', BM_SORT).replace('@TABS@', str(tabs)).replace('@MENUBAR@', menubar))
 print('setup:', json.dumps(setup), flush=True)
+# the test data must be there before anything is captured: all bookmarks of policies.json on
+# the toolbar (review, 2026-12-05: a partial load still captured and compared). Whether they
+# overflow it (chevron) depends on the case (bookmarks_toolbar_multiple_lines wraps them), so
+# it is only printed above; the screens show it.
+if setup['bookmarks'] != V.BOOKMARKS:
+    V.stop_fx()
+    raise SystemExit(f"bookmarks toolbar not ready: {setup['bookmarks']} of {V.BOOKMARKS} bookmarks")
 dpr = float(setup['dpr'])
 
 
