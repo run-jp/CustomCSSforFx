@@ -1,18 +1,17 @@
-# Asks a real Firefox what the elements CCSS targets look like, instead of re-deriving it
-# from Firefox's CSS (procedure 3.5.3). Windows VM only, like the other visual tools.
+# Records computed styles in Firefox on Windows 11 (procedure 3.5.3).
 #   probe:   python3 -I tools/visual/styleprobe.py probe --fx 150 --rev master [--ccss [--case NAME]] --out <file.json>
 #   compare: python3 -I tools/visual/styleprobe.py compare <old.json> <new.json> [--sizes]
 # probe starts Firefox --fx with a fresh profile (tools/visual/user.js, Firefox's own defaults
-# otherwise), five tabs, and, with --ccss, CCSS at --rev with its default options, or with the
+# otherwise), five tabs, and, with --ccss, CustomCSSforFx at --rev with its default options, or with the
 # options and theme of a case of cases.py (--case: the option sets of the screen check). For every
-# #id and .class that CCSS at --rev names, it records in the browser window: how many elements
+# #id and .class that CustomCSSforFx at --rev names, it records in the browser window: how many elements
 # match, and for the first three: tag, whether it is rendered (checkVisibility), the computed
 # values of LAYOUT_PROPS and the rounded size. Firefox resolves the cascade, nesting, @layer,
 # -moz-pref() and the platform itself, so nothing here has to be modelled (unlike cssdiff.py,
 # propdiff.py, prefdiff_parse.py, which are kept to find candidates; see procedure 1.1).
-# compare prints what changed between two probes: identifiers that appeared or disappeared,
-# elements that became shown or hidden, tag changes, changed computed values; with --sizes
-# also size changes (noisy: titles and window size move them).
+# compare reports shared identifiers, identifiers recorded on only one side, query errors,
+# and changes in match counts, visibility, tags and computed values. It pairs up to three
+# elements per identifier in DOM order. With --sizes it also reports size changes.
 # Limits: only the main browser window as it is after startup. Elements of a popup or panel
 # that is closed are in the DOM but not rendered (visible false on both sides); elements that
 # Firefox creates only when a panel opens, and about: pages, are not probed.
@@ -29,9 +28,6 @@ LAYOUT_PROPS = ['display', 'position', 'visibility', 'float', 'overflow-x', 'ove
                 'box-sizing', 'flex-direction', 'flex-wrap', 'order', 'z-index', 'contain',
                 '-moz-box-ordinal-group', 'grid-template-columns', 'grid-template-rows']
 PER_SEL = 3
-# the bookmarks toolbar keeps changing after startup (its items, the overflow chevron, even its
-# height): two probes of the same build differed there, so compare lists them apart
-TIMING = {'#PlacesChevron', '#PlacesToolbarItems', '#PlacesToolbar'}
 
 
 def identifiers(chrome):
@@ -135,17 +131,32 @@ def probe(a):
 
 
 def compare(a):
-    A = json.load(open(a.old, encoding='utf-8'))
-    B = json.load(open(a.new, encoding='utf-8'))
-    if (A.get('ccss'), A.get('case')) != (B.get('ccss'), B.get('case')):
-        print('warning: the two probes differ in CCSS or case')
-    print(f"# {A['version']} ({'CCSS ' + A['commit'] if A['ccss'] else 'no CCSS'})"
-          f" -> {B['version']} ({'CCSS ' + B['commit'] if B['ccss'] else 'no CCSS'})")
-    sec = {'gone': [], 'new': [], 'shown': [], 'hidden': [], 'changed': [], 'timing': []}
-    for s in sorted(set(A['ids']) | set(B['ids'])):
-        x, y = A['ids'].get(s), B['ids'].get(s)
-        if not x or not y or 'error' in x or 'error' in y:
-            continue  # named by CCSS in only one of the two revisions
+    with open(a.old, encoding='utf-8') as old_file:
+        old = json.load(old_file)
+    with open(a.new, encoding='utf-8') as new_file:
+        new = json.load(new_file)
+    if (old['ccss'], old.get('case')) != (new['ccss'], new.get('case')):
+        print('warning: the two probes differ in CustomCSSforFx installation or case')
+    for name, record in (('A', old), ('B', new)):
+        options = record.get('case') or 'default'
+        installed = f'installed, case {options}' if record['ccss'] else 'not installed'
+        print(f"# {name}: Firefox {record['version']} (CustomCSSforFx {record['commit']}: {installed})")
+
+    old_ids, new_ids = old['ids'], new['ids']
+    old_keys, new_keys = set(old_ids), set(new_ids)
+    sec = {'only_a': sorted(old_keys - new_keys), 'only_b': sorted(new_keys - old_keys),
+           'errors': [], 'gone': [], 'new': [], 'counts': [], 'shown': [], 'hidden': [], 'changed': []}
+    compared = 0
+    pairs = 0
+    for s in sorted(old_keys & new_keys):
+        x, y = old_ids[s], new_ids[s]
+        errors = [f'{side}: {item["error"]}' for side, item in (('A', x), ('B', y)) if 'error' in item]
+        if errors:
+            sec['errors'].append(f"{s}  ({', '.join(errors)})")
+            continue
+        compared += 1
+        if x['count'] != y['count']:
+            sec['counts'].append(f"{s}  ({x['count']} -> {y['count']})")
         if x['count'] and not y['count']:
             sec['gone'].append(f"{s}  ({x['count']} -> 0)")
             continue
@@ -153,35 +164,44 @@ def compare(a):
             sec['new'].append(f"{s}  (0 -> {y['count']})")
             continue
         for i, (ex, ey) in enumerate(zip(x['els'], y['els'])):
-            tag = f'{s}[{i}]' if len(x['els']) > 1 else s
+            pairs += 1
+            tag = f'{s}[{i}]' if max(len(x['els']), len(y['els'])) > 1 else s
             if ex['visible'] is False and ey['visible'] is True:
                 sec['shown'].append(tag)
             elif ex['visible'] is True and ey['visible'] is False:
                 sec['hidden'].append(tag)
-            d = [f"{p}: {ex['style'].get(p)} -> {ey['style'].get(p)}" for p in B['props']
+            d = [f"{p}: {ex['style'].get(p)} -> {ey['style'].get(p)}" for p in new['props']
                  if ex['style'].get(p) != ey['style'].get(p)]
             if ex['tag'] != ey['tag']:
                 d.insert(0, f"tag: {ex['tag']} -> {ey['tag']}")
             if a.sizes and ex['size'] != ey['size']:
                 d.append(f"size: {ex['size']} -> {ey['size']}")
             if d and (ex['visible'] or ey['visible']):
-                sec['timing' if s in TIMING else 'changed'].append(tag + '\n      ' + '\n      '.join(d))
-    titles = {'gone': 'no longer in the browser window', 'new': 'now in the browser window',
+                sec['changed'].append(tag + '\n      ' + '\n      '.join(d))
+    print(f"Compared identifiers: {compared} of {len(old_keys | new_keys)} distinct identifiers "
+          f"({len(old_keys & new_keys)} recorded on both sides); element pairs: {pairs}")
+    titles = {'only_a': 'identifier recorded only in A', 'only_b': 'identifier recorded only in B',
+              'errors': 'shared identifiers excluded because of query errors',
+              'gone': 'no longer in the browser window', 'new': 'now in the browser window',
+              'counts': 'match count changed',
               'shown': 'now rendered', 'hidden': 'no longer rendered',
-              'changed': 'computed layout values changed (rendered on at least one side)',
-              'timing': 'changed, but these differ from run to run (bookmarks toolbar); probe again to tell'}
+              'changed': 'computed layout values changed (rendered on at least one side)'}
     for k, t in titles.items():
         print(f'## {t}: {len(sec[k])}')
         for line in sec[k]:
             print('   ' + line)
+    if not compared:
+        print('error: no comparable identifiers', file=sys.stderr)
+        return 1
+    return 0
 
 
 ap = argparse.ArgumentParser()
 sub = ap.add_subparsers(dest='cmd', required=True)
 p = sub.add_parser('probe')
 p.add_argument('--fx', required=True)
-p.add_argument('--rev', required=True, help='CCSS revision whose identifiers are probed')
-p.add_argument('--ccss', action='store_true', help='install CCSS (default options) before probing')
+p.add_argument('--rev', required=True, help='CustomCSSforFx revision whose identifiers are probed')
+p.add_argument('--ccss', action='store_true', help='install CustomCSSforFx before probing')
 p.add_argument('--case', default='', help='with --ccss: options and theme of this case of cases.py')
 p.add_argument('--out', required=True)
 c = sub.add_parser('compare')
@@ -189,4 +209,7 @@ c.add_argument('old')
 c.add_argument('new')
 c.add_argument('--sizes', action='store_true')
 a = ap.parse_args()
-probe(a) if a.cmd == 'probe' else compare(a)
+if a.cmd == 'probe':
+    probe(a)
+else:
+    sys.exit(compare(a))

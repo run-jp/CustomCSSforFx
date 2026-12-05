@@ -1,57 +1,39 @@
-# AGENTS.md
+# CustomCSSforFx の作業ガイド
 
-このリポジトリは [CustomCSSforFx](https://github.com/Aris-t2/CustomCSSforFx) の非公式な個人用 fork で、本家の終了後も CSS を新しい Firefox に追随させ続けることが目的です。このファイルは、この `work` ブランチを渡された AI エージェント(Claude Code など)向けの説明です。
+このリポジトリは [CustomCSSforFx](https://github.com/Aris-t2/CustomCSSforFx) の非公式な個人用 fork です。Firefox の更新に合わせて CSS を保守します。
 
-## ブランチ
+作業を始める前に [Firefox 対応の AI 向け手順書](docs/agent-procedure.ja.md) を通読してください。実行コマンド、実機での確認範囲、作業の完了条件は手順書にまとめています。
 
-- `master`:CSS 本体だけ。利用者が使うのはこちら。段ごとのタグ `firefox-<版>-<日付>`(例:`firefox-141-2026-12-03`)は master に打つ。タグ名は「その日に、その Firefox の版に対応させた状態」を表す。日付はタグを打った日(UTC、`YYYY-MM-DD`)。同じ版を直し直したら、新しい日付で別のタグを打つ。
-- `work`(このブランチ):master から分かれたブランチ。CSS 一式に加えて、手順書・ツール・解析メモを持つ。作業はすべてここで行う。
+## ブランチとファイル
 
-`work` を `master` に丸ごとマージしてはいけません。master に入れるのは CSS の修正コミットだけで、cherry-pick で入れます(手順書 3.7)。
-
-## 構成
-
-| 場所 | 中身 |
+| 場所 | 用途 |
 | --- | --- |
-| `current/` | 対象のモジュール。修正するのはここ |
-| `docs/agent-procedure.ja.md` | 手順書。**作業の前に必ず全部読む** |
-| `tools/` | チェック用・一括書き換え用のスクリプト(一覧は手順書の付録) |
-| `notes/pref-ledger.tsv` | pref の台帳(段ごとに状態を確かめる、UI 切り替えの pref) |
-| `notes/` | 段ごとのメモ `firefox-NNN.ja.md` と生データ `raw/firefox-NNN/` |
-| `.work/`(git 管理外) | Firefox のソースと、チェックの出力 |
+| `work` | 解析、修正、検証、記録を行う作業ブランチ |
+| `master` | 利用者向けの配布ブランチ。検証を終えた CSS の修正コミットだけを cherry-pick する |
+| `current/` | 保守する CSS モジュール一式 |
+| `tools/` | 解析、検証、一括書き換え用のスクリプト |
+| `notes/pref-ledger.tsv` | Firefox の UI を切り替える設定の台帳 |
+| `notes/` | バージョンごとの作業メモと静的チェックの生データ |
+| `.work/` | Firefox のソースと解析時の出力。Git の管理外 |
 
-## よくある頼まれごと
+## Firefox を更新するとき
 
-**「Firefox N+1 に追随させて」**(1 段ぶん。直前のタグが `firefox-N-<日付>`)
+1. 前回の対応タグを基準に、Firefox のメジャーバージョンを一つずつ進める。
+2. 静的チェックとソースの差分を読み、影響を調べて必要な CSS を修正する。Firefox の既定設定を基準にする。
+3. Windows 11 実機の Firefox で、同梱の既定構成、代表構成、影響を受ける構成や操作を確認する。
+4. 静的チェックと実機確認の結果をメモに残す。手順書の [完了条件](docs/agent-procedure.ja.md#完了条件) をすべて満たしたら、CSS のコミットを `master` に cherry-pick し、対応タグを付ける。実機で必要な確認ができないときは、`work` で作業内容と未確認項目を記録し、`master` への反映とタグ付けを保留する。
 
-1. `docs/agent-procedure.ja.md` を読む。
-2. `tools/fetch-trees.sh .work N N+1`
-3. `tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 notes/pref-ledger.tsv`
-4. 出力を読み、台帳を更新し(3.2)、差分を読み(3.3)、CSS を直す(3.4)。
-5. 確かめて(3.5。互換性は実機の計算済みスタイルと画面の比較で判定する。1.1)、`notes/firefox-N+1.ja.md` を書き(3.6)、コミットを分けて master に cherry-pick し、タグ `firefox-N+1-<日付>` を打つ(3.7)。
-6. 結論、パッチの一覧、判断が要るもの、実機で確かめてほしいことを報告する。
+## 作業上のルール
 
-複数の版を頼まれたときも、1 段ずつこの順に進める。段を飛ばさない。
+- CSS の修正は `current/` に限定し、CSS だけのコミットにまとめる。`work` 全体の `master` へのマージは禁止する。
+- 新しい UI に対応するときは、その UI に当たるルールを追加する。旧 UI のルールを整理するのは、Firefox から旧 UI の実装が消えたことを確認してから。
+- 値のない属性は `[attr]` で指定する。変数名が変わったら `var(--新しい名前, var(--古い名前))` などで互換性を保つ。
+- 一括書き換えはスクリプトで行い、`tools/` に残す。スクリプトは Python または Bash で書く。Python ツールはリポジトリのルートから `python3 -I tools/ツール名.py` の形式で呼ぶ。
+- 手順やツールの抜けに気づいたら、再現した条件を作業メモに残し、手順書またはツールに反映する。
+- コミットメッセージは英語。やりとりと作業メモは日本語。
 
-## 必要なもの
+## 公開操作
 
-- `git`、`bash`、`python3`(標準ライブラリだけ)
-- `node` と `playwright`(Chromium 込み):`tools/syntaxcheck.js` だけが使う。リポジトリには `node_modules/` を置かないので、グローバルに入れて `NODE_PATH` を通すか、`.work/` に入れる
-- 画面の確認(Windows の VM、`tools/visual/`)だけは、Python に Pillow を入れる(`python -m pip install pillow`)
-- ネットワーク:`fetch-trees.sh` が `github.com/mozilla-firefox/firefox` からタグを取得する。1 版約 3,300〜4,900 ファイル
-
-コマンドはリポジトリの最上位で実行する。Python のツールは `python3 -I tools/<名前>.py …` で呼ぶ(`check-step.sh` などの中でもそうしている)。
-
-## 決まりごと
-
-- **push、タグの push、PR の作成、GitHub 上のブランチ作成は、はっきり頼まれたときだけ行う。** 頼まれていなければ、ローカルのコミットまでで止めて報告する。
-- 本家(`Aris-t2/CustomCSSforFx`)には何も送らない(Issue・PR・コメントを含む)。
-- 本家の Issue・Discussion は `Aris-t2/CustomCSSforFx#NNN` と書く。`#NNN` だけだと、GitHub がこの fork の Issue へのリンクにしてしまう(リリース本文・コミットメッセージで特に)。
-- 基準は「既定の設定のまま使う人」。about:config で旧い値に戻せば動く、は直ったことにしない。
-- 新しい UI 向けのルールは足す形で書き、旧 UI 向けのルールは旧 UI のコードが消えた段で片付ける。
-- 値のない属性は `[attr]` で書き、`[attr="true"]` は使わない。変数の改名は `var(--新, var(--旧))` で旧名を残す。
-- 一括の書き換えはスクリプトで行い、スクリプトは `tools/` に残す。ツールは Python(または bash)で書き、PowerShell のスクリプトは作らない。
-- CSS の修正コミットに、CSS 以外のファイルを混ぜない。
-- 実機(Firefox)での確認は、Windows の VM で Firefox を動かせるときは自分で行い、結果を「確認済み」としてメモに書く(手順書 3.5・3.6。2026-12-04 からの決まり)。VM が使えないときだけ、見た目の値(高さ・余白など)を変えるときは推測であることを書き、実機で確かめてほしい項目としてメモに残す。値を作り直す必要があって決められないものは、パッチにせず「判断が要るもの」として報告する。
-- 手順の穴に気づいたら(見落としが後から見つかった、ツールが拾えなかったなど)、手順書の 4 節かツールを直す。
-- やりとりとメモは日本語。コミットメッセージは英語。
+- 対応タグ `firefox-<バージョン>-<日付>` は `master` に付ける。日付は UTC の `YYYY-MM-DD` を使う。
+- push、タグの push、PR や GitHub 上のブランチの作成、リリースの作成・公開は、明示的な依頼がある場合に限る。
+- `Aris-t2/CustomCSSforFx` には Issue、PR、コメントを投稿しない。同リポジトリの Issue や Discussion を参照するときは `Aris-t2/CustomCSSforFx#NNN` と書く。
