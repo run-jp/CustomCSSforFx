@@ -171,6 +171,59 @@
 	  filter: brightness(2.25) !important;
 	}
 	
+	/* Fx 153+: the categories are moz-page-nav-button elements, styled in their
+	   shadow DOM through these variables */
+	categories-box moz-page-nav-button {
+	  --page-nav-button-indicator-color: var(--in-content-category-text-selected) !important;
+	  --page-nav-button-indicator-width: 0px !important;
+	  --page-nav-button-background-color-selected: var(--in-content-category-background-selected) !important;
+	  --page-nav-button-background-color-hover: var(--in-content-category-background-hover) !important;
+	  --page-nav-button-text-color-hover: var(--in-content-category-text-hover) !important;
+	}
+
+	/* Fx 153+: the category icons are <img class="page-nav-icon"> in the shadow DOM of the
+	   moz-page-nav-button elements. Rules of this sheet reach into it, but only with selectors
+	   that stay inside the shadow tree, so pick each icon by its src */
+	button[role="tab"]:has(> img.page-nav-icon) {
+	  transition: none !important;
+	}
+	img.page-nav-icon[src="chrome://global/skin/icons/trophy.svg"] {
+	  fill: #8b8b8b !important;
+	}
+	img.page-nav-icon[src="chrome://mozapps/skin/extensions/category-extensions.svg"] {
+	  fill: #63c54f !important;
+	}
+	img.page-nav-icon[src="chrome://mozapps/skin/extensions/category-themes.svg"] {
+	  fill: #ffba2f !important;
+	}
+	img.page-nav-icon[src="chrome://mozapps/skin/extensions/category-plugins.svg"] {
+	  fill: blue !important;
+	}
+	img.page-nav-icon[src="chrome://mozapps/skin/extensions/category-dictionaries.svg"] {
+	  fill: purple !important;
+	}
+	img.page-nav-icon[src="chrome://mozapps/skin/extensions/category-available.svg"] {
+	  fill: orange !important;
+	}
+	img.page-nav-icon[src="chrome://mozapps/skin/extensions/category-recent.svg"] {
+	  fill: #b99c16 !important;
+	}
+	img.page-nav-icon[src="chrome://global/skin/icons/settings.svg"] {
+	  fill: #8b8b8b !important;
+	}
+	img.page-nav-icon[src="chrome://global/skin/icons/help.svg"] {
+	  fill: #ff0000 !important;
+	}
+	button[role="tab"]:not([selected]):hover > img.page-nav-icon {
+	  filter: brightness(2.00) !important;
+	}
+	button[role="tab"]:not([selected]):hover > img.page-nav-icon:is([src="chrome://global/skin/icons/trophy.svg"], [src="chrome://mozapps/skin/extensions/category-themes.svg"]) {
+	  filter: brightness(1.5) !important;
+	}
+	button[role="tab"]:not([selected]):hover > img.page-nav-icon[src="chrome://mozapps/skin/extensions/category-plugins.svg"] {
+	  filter: brightness(2.25) !important;
+	}
+
 	#heading,
 	#list-view-heading {
 	  margin-top: unset !important;
