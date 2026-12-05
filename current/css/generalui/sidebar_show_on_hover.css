@@ -8,7 +8,8 @@
   --sidebar-visible-width: 300px;
 }
 
-#sidebar-main{
+/* Fx 153+: the box around <sidebar-main> is #sidebar-container */
+:is(#sidebar-main, #sidebar-container){
   display: none !important;
 }
 
