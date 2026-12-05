@@ -88,7 +88,7 @@ CSS は `cssdiff.txt`、マークアップはソースの差分を読みます�
 
 - 新 UI 固有の要素を対象にする。新旧で同じ部品を扱うなら `:is(旧, 新)` を使える。同じ要素の値だけを切り替える場合は `@media -moz-pref()` を検討する。使用先のスタイルシートで実動作を確かめる（`userChrome.css` で確認実績あり）。
 - Shadow DOM の内部の要素にも、ユーザースタイルシートのルールは当たる。ただし、セレクターの全体が Shadow DOM の中で完結している場合に限る（151 で、設定画面の `img.page-nav-icon[src=…]`（`userContent.css`）と、タブ列の `#scrollbutton-up`（ブラウザーウィンドウのユーザースタイルシート）で確認）。外側の要素から内側を指す子孫セレクター（`#id .内部のクラス`）は当たらない。`::part()` と `:host()` は無視される（Firefox 141 で、`!important` を付けても効かないことを確認）。内部の部品が外側の要素から継承する値（`color`、`list-style-image`、カスタムプロパティなど）は、外側に指定すれば届く。CustomCSSforFx の汎用的なルール（`button` など）が Shadow DOM の中の要素にも当たることがあるので、新しい部品の見た目が崩れたときはこれも疑う。どの方法でも届かないものは、リリースの前に報告する（3 章）。
-- 変数名の変更には `var(--新しい名前, var(--古い名前))` などを使う。値のない属性は `[attr]` で指定する。
+- 変数名の変更には `var(--新しい名前, var(--古い名前))` などを使う。多数の改名は `python3 -I tools/compat_vars.py <対応表> current` で一括して書き換える(使う側は新しい名前を先に読み、上書きする側は両方の名前を書く。対応表の例は `tools/maps/fx152-vars.txt`)。値のない属性は `[attr]` で指定する。
 - 一括変更は既存のスクリプトを使う。追加したスクリプトは `tools/` に残し、CSS と別のコミットにする。
 
 ### 5.5 検証する
@@ -227,6 +227,7 @@ python3 -I tools/triage.py .work/out/firefox-NNN analysis/firefox-NNN.ja.md
 | ページ固有の識別子の消失 | 同じ識別子が別の `about:` ページにある場合も、変更されたページのマークアップとレイアウトを個別に確認する |
 | ドラッグ中などに付く属性や子要素のはみ出し | 実際に操作する。Firefox が親を `visibility: hidden` にする場合は、子の `visibility: visible` が親の指定を打ち消さないか確認する |
 | アイコンや `::before` / `::after` への描画の移動 | 画面で確かめる。画像の相対 URL をカスタムプロパティに入れる場合は使用側のスタイルシートが基準になるため、画像を使うルールに直接書く |
+| システム色(`-moz-Dialog` など)の値 | 静的チェックには出ない。画面の比較で色が変わったら、`scene.py run` で N と N+1 の計算済みの値を測る。152 で Windows の `-moz-Dialog` が `rgb(240, 240, 240)` から白になり、灰色を保つため `ThreeDFace` に替えた |
 | 色・余白・高さ・グリッドなど、Firefox の値を借りるか写している CSS | `release-vardiff.txt` と Firefox の CSS の差分を読み、意図した外観が保たれるかを画面で確かめる |
 
 ## 7. 外部の報告と照合する
@@ -264,4 +265,4 @@ python3 -I tools/triage.py .work/out/firefox-NNN analysis/firefox-NNN.ja.md
 | `syntaxcheck.js` | 変えたファイルのルール数を Chromium で比べる（`@import` は数えない。追加したファイルは一覧に出すだけ） |
 | `visual/shoot.py` / `visual/compare.py` / `visual/scene.py` / `visual/styleprobe.py` | 実機の撮影と比較、操作の撮影、計算済みスタイルの比較 |
 | `deadcheck.py` | Firefox のソースのどこにもないセレクター・変数の棚卸し |
-| `migrate_menuitem_icon.py` / `menuicon_content.py` / `rename_vars.py` / `pinned_tabs_container.py` / `searchbar_new.py` / `trust_panel.py` | 一括書き換え（`migrate_menuitem_icon.py` の出力は相対 URL が効かないため、続けて `menuicon_content.py` で置き換える） |
+| `migrate_menuitem_icon.py` / `menuicon_content.py` / `rename_vars.py` / `compat_vars.py` / `pinned_tabs_container.py` / `searchbar_new.py` / `trust_panel.py` | 一括書き換え（`migrate_menuitem_icon.py` の出力は相対 URL が効かないため、続けて `menuicon_content.py` で置き換える） |
