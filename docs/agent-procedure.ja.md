@@ -155,6 +155,7 @@ tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 
 前提(VM `C:\ClaudeCodeWork`):
 
 - Firefox を版ごとに `C:\ClaudeCodeWork\fx<版>\` に入れておく(自動更新は `distribution\policies.json` で止め、ブックマークツールバーに 90 個のブックマークを入れる)。
+- 英語版(en-US)も版ごとに `C:\ClaudeCodeWork\fx<版>-en\` に入れ、確認はこちらを主にする(利用者の多くは英語版。表示名で要素を選ぶルールや、文字の長さで収まりが変わる所は、日本語版では確かめられない)。ツールには `--fx <版>-en` と渡す(`shoot.py` の出力は `fx<版>-en-<ラベル>`)。日本語版は、文字の収まりを見たいケースに絞って使う。2026-12-05 に 149・150 の英語版を入れ、`styleprobe.py` の全ケースと画面の比較で、149→150 の変化が日本語版と同じであることを確かめた。
 - 画面の解像度・拡大率・Windows の配色は撮るたびに変えない。違う条件で撮った組どうしは比べない。
 - 撮っている間は VM の画面を触らない(実際のマウス操作で右クリックメニューを開き、画面をそのまま撮るため)。
 - コマンドはリポジトリの最上位で、Git Bash からでも PowerShell からでも呼べる(`python3` は 0 節 4 の置き換え。PowerShell からは `python`)。
@@ -341,6 +342,7 @@ python3 -I tools/visual/styleprobe.py compare <N の json> <N+1 の json> [--siz
 - **要素の種類(タグ名)の入れ替え**:143 でメニューのアイコンが `<image>` から `<img class="menu-icon">` に替わり、`popup_compact_menus.css` の `:is(#context-back, …) image` が当たらなくなった(145 の段で修正)。チェックは `#id` と `.class` を見ていて、タグ名だけで指すセレクタ(`image`、`label`、`hbox` など)は拾わない。Firefox のマークアップでタグ名が替わったら、`git grep` でそのタグ名を使う CCSS のセレクタを探す。
 - **擬似要素で描く飾り**:142 で、折りたたんだタブグループの名前の下の線が `.tab-group-label-container::after` で描かれるようになり、`.tab-group-line` を隠す `default_tabs_no_tab_line.css` では消えなかった(145 の段で修正)。CCSS が隠している飾りと同じ見た目のものが、別の要素の `::before` / `::after` に増えていないかは、実機で見る。
 - **CCSS が借りている Firefox の変数の値の変化**:`urlbar_background_old_colors.css` は、昔の URL バーの枠の色として `--toolbar-field-border-color: var(--input-border-color)` と Firefox の変数を借りていた。150 で `--input-border-color` の値が別のトークン(明るい灰色)に変わり、枠の色が変わった。`vardiff.py` には出るが、識別子は消えていないので他のチェックには出ない(150 の段で、実機の画面の比較で気づいた)。今の `vardiff.py` は、こういう変数を `## borrowed` の節の先頭に、解決した値(実際の色)つきで出す。`release-vardiff.txt` の項目のうち、CCSS が自分の変数や Firefox の変数に `var(--…)` で代入しているものは、値が変わっても見た目を保ちたいのかを確かめ、保ちたいなら前の値を直接書く。
+- **表示名で要素を選ぶルール**:`[label="Bookmarks Toolbar"]` のように、表示名(言語ごとに違う)で要素を選ぶルールは、日本語版では当たらない。英語版で確かめる。`bookmark_icons_colorized.css` の `#editBMPanel_folderMenuList[label=…] .menulist-icon` は、2026-12-05 に英語版 150 で確かめたところ、`.menulist-icon` がメニューリストのシャドウ DOM の中(`image[part=icon]`)に移っていて、どの言語でも当たっていなかった。
 - **カスタムプロパティに入れた相対 url()**:`--foo: url("../../image/x.png")` の相対パスは、`var(--foo)` を使う側のシート(Firefox 自身の CSS、`chrome://global/…`)を基準に解決される。CSS の文法としては正しく、機械チェックでも Chromium の構文チェックでも分からない。143 の `--menuitem-icon` で、アイコンが逆に消えた(`menuicon_content.py` で `content` に置き換えた)。CCSS の画像を指す値は、変数ではなく、使う要素に直接書く。
 
 ## 5. 事後検証
