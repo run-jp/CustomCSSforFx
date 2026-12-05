@@ -58,7 +58,7 @@ tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 
 | 2 | `jshiddencheck.py --prefs` | 既定が変わった pref を読む JS が隠す要素(例:157 の `#sidebar-header`) |
 | 3 | `pref_resolve.py --release` + `check.sh` | 正式版の既定に解決した 2 版の比較(下表の全チェック) |
 | 4 | `vardiff.py` | CCSS が使う・上書きする CSS 変数の値の変化。Firefox の中の `var()` をたどって解決した値でも比べる。CCSS が読むだけの変数(borrowed、CCSS の見た目がそのまま変わる)を先に、CCSS も値を入れる変数(overridden)を後に出す |
-| 4b | `cssdiff.py` | Firefox の CSS の変化(入れ子を展開し、書式の違いを除いたもの)。ルールの順序だけが変わって、同じファイル・条件・セレクター・プロパティで勝つ値が変わったものは `~` で出す。`@media all`(`pref_resolve.py` が真と決まった条件に書く)は条件なしとして扱う。`@import` と `@layer` の並びが変わったファイルは、前後の並びを出す(カスケード全体は計算しない)。3.3 で読む |
+| 4b | `cssdiff.py` | Firefox の CSS の変化(入れ子を展開し、書式の違いを除いたもの)。ルールの順序だけが変わって、同じファイル・条件・セレクター・プロパティで勝つ値が変わったものは `~` で出す。`@media all`(`pref_resolve.py` が真と決まった条件に書く)は条件なしとして扱う。`@import` と `@layer` の並びが変わったファイルは、前後の並びを出す(カスケード全体は計算しない)。スタイルルールの中の `@media` などに直接書いた宣言(`#nav-bar { @media ... { display: block } }`)は、外側のセレクターの宣言として、その条件付きで数える(2026-12-05 のレビューまでは落としていた。`hiddencheck.py`・`propdiff.py` も同じ)。3.3 で読む |
 | 5 | `prefledger.py` | 台帳の pref の段階(下記)と、台帳に載せる候補 |
 | 6 | `check-pref.sh`(段階が nightly-on / release-flip の pref ごと) | その pref を有効にした同士、無効にした同士、無効 → 有効の比較 |
 | 7 | `prefscope.py` | 台帳の pref が切り替える部分と、そこに当たっている CCSS のファイル |
@@ -325,7 +325,7 @@ git diff master work -- current    # 空であること
 | `check-release.sh` | 正式版の既定に解決して比較 |
 | `check-pref.sh` | 台帳の pref 一つを有効・無効にして比較 |
 | `check.sh` | 2 つのツリーの比較(識別子・変数・属性・非表示・レイアウト) |
-| `prefdiff.py` / `prefdiff_parse.py` | firefox.js の既定値の変化。`#if` の条件は、正式版(`NIGHTLY_BUILD`・`EARLY_BETA_OR_EARLIER` が無い)と Nightly で評価する(否定・`&&`・`||` も)。プラットフォームの記号だけで決まる分岐は両方に入れ、解釈できない条件の下の pref は、その条件を読む必要があった版にだけ入れない(もう片方で決まった値は残す)(2026-12-04 のレビューまでは、`NIGHTLY_BUILD` が条件に出てくるだけで Nightly 向けと見なし、`#if !defined(NIGHTLY_BUILD)` を逆に読んでいた) |
+| `prefdiff.py` / `prefdiff_parse.py` | firefox.js の既定値の変化。`#if` の条件は、正式版(`NIGHTLY_BUILD`・`EARLY_BETA_OR_EARLIER` が無い)と Nightly で評価する(否定・`&&`・`||` も)。プラットフォームや機能の記号(`XP_WIN`・`MOZ_WIDGET_GTK`・`MOZ_DEV_EDITION` など)は、その pref の分岐に出てくるものの真・偽の組み合わせをすべて試し、どの組み合わせでも同じ値になるときだけ既定値とする。値が分かれる pref(例:`#ifdef XP_WIN` で true、それ以外で false)は既定値を決めず、未解決として扱う(`prefdiff.py` は `(unresolved)`、`prefledger.py` は unresolved と出し、`pref_resolve.py --release` は解決しない。2026-12-05 のレビューまでは、後に書かれた分岐の値になっていた。142〜145 の `browser.theme.native-theme` は GTK だけ true で、それまでは false と読んでいた)。解釈できない条件の下の pref は、その条件を読む必要があった版にだけ入れない(もう片方で決まった値は残す。先の分岐で決まった版は、後ろの解釈できない `#elif` を読まない)(2026-12-04 のレビューまでは、`NIGHTLY_BUILD` が条件に出てくるだけで Nightly 向けと見なし、`#if !defined(NIGHTLY_BUILD)` を逆に読んでいた) |
 | `prefledger.py` | 台帳の pref の段階と候補 |
 | `prefscope.py` | pref が切り替える部分と、当たっている CCSS。`@media` の条件は `mediaq.py` で pref を真・偽にして評価し(入れ子の `@media` は外側の条件と「かつ」でつないで評価する。セレクターは、宣言がある場所に外側のスタイルルールを引き継いで決め(CSS の入れ子。`#nav-bar { @media -moz-pref(...) { display: block } }` は on 側の `#nav-bar`)、宣言のないルールは数えない。`:is()`・`:where()`・`:not()`・`:has()` などの引数のセレクターも数える)、on だけ・off だけ・どちらでも(ほかの条件しだい)に分ける。ほかの条件にも左右されるブロックは、その条件を一覧に出す(旧 UI のルールを片付ける前に読む)。2026-12-05 のレビューで、`not ((prefers-contrast) or -moz-pref(...))` を on 側に入れていたことが分かって直した |
 | `pref_resolve.py` / `mediaq.py` | CSS の `-moz-pref()` 分岐を解決したツリーを作る。`-moz-pref()` の名前は `mediaq.pref_names` で拾う(括弧の中の空白・一重引用符も認める。`prefledger.py`・`prefscope.py` も同じ)。出力先を先に消すので、入力と同じ・入力を含む・入力の中にある出力先は(実パスで比べて)断る。条件のうち pref の部分だけを値に置き換えて簡単にし、ほかの条件(`-moz-platform` など)は残す(`mediaq.py`。2026-12-04 までは pref だけで `@media` のブロック全体を残すか消すかを決めていて、`-moz-pref("sidebar.revamp") or (not (-moz-platform: linux))` のように別の条件で効くブロックまで消していた) |
