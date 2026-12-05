@@ -27,4 +27,9 @@
 	  transition: unset !important;
 	}
 
+	/* Fx 153+ */
+	categories-box moz-page-nav-button#category-recent-updates[hidden] {
+	  display: flex !important;
+	}
+
 }

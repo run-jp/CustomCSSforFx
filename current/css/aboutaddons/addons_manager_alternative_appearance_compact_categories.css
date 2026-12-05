@@ -40,6 +40,32 @@
 	  margin-inline: 0px !important;
 	}
 	
+	/* Fx 153+: the categories are moz-page-nav-button elements; show only their icons,
+	   as Firefox does in narrow windows */
+	categories-box moz-page-nav-button[iconsrc] {
+	  width: var(--button-size-icon) !important;
+	}
+	.page-nav-icon + slot {
+	  display: none !important;
+	}
+	categories-box moz-page-nav {
+	  margin-inline-start: 0px !important;
+	  padding-inline-end: 0px !important;
+	}
+	.page-nav-heading-wrapper > .page-nav-heading {
+	  display: none !important;
+	}
+	.page-nav-heading-wrapper > .logo {
+	  margin-inline: auto !important;
+	}
+	:is(.primary-nav-group, #secondary-nav-group):has(slot) {
+	  justify-items: center !important;
+	}
+	nav:has(> .primary-nav-group) {
+	  overflow-x: hidden !important;
+	  scrollbar-gutter: auto !important;
+	}
+
 	.category {
 	  margin-inline-start: 0px !important;
 	  margin-inline-end: 0px !important;
