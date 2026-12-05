@@ -39,6 +39,8 @@ def split_var(s,i):
     return name,fb,k
 def resolve(D,text,seen,depth=0):
     # all values text can take after following var(); capped at MAXV
+    # (walk the sets in sorted order: with python3 -I the hash seed changes on every run,
+    # and which values stay under the cap must not depend on it)
     i=text.find('var(')
     if i<0 or depth>12: return {text}
     name,fb,k=split_var(text,i)
@@ -52,13 +54,13 @@ def resolve(D,text,seen,depth=0):
             if len(subs)>MAXV: break
     out=set()
     for s in sorted(subs):
-        for r in resolve(D,head+s+tail,seen,depth+1):
+        for r in sorted(resolve(D,head+s+tail,seen,depth+1)):
             out.add(r)
             if len(out)>MAXV: return out|{'…'}
     return out
 def resolved(D,name):
     out=set()
-    for v in D.get(name,()):
+    for v in sorted(D.get(name,())):
         out|=resolve(D,v,{name})
     return out
 A,B=defs(sys.argv[1]),defs(sys.argv[2])
