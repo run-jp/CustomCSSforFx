@@ -83,6 +83,14 @@ return [Math.round(w.mozInnerScreenX+q.x+q.width/2), Math.round(w.mozInnerScreen
             V.cursor(x + int(a.dx * i / steps), y)
             time.sleep(0.04)
         time.sleep(0.6)
+        # Firefox must be in a tab drag before the capture counts: a drag session, and the
+        # tab strip's own mark of it (review, 2026-12-05: a drag that never started passed)
+        st = mn.js("""const ds = Cc['@mozilla.org/widget/dragservice;1'].getService(Ci.nsIDragService);
+let s = null; try { s = ds.getCurrentSession(w); } catch (e) { s = ds.getCurrentSession(); }
+return {session: !!s, movingtab: g.tabContainer.hasAttribute('movingtab'),
+        dragtarget: w.document.querySelectorAll('tab[dragtarget]').length};""")
+        if not (st['session'] and (st['movingtab'] or st['dragtarget'])):
+            raise SystemExit(f'no tab drag in Firefox ({st}): nothing captured')
         V.save_zoom(out(a.name), 0, 0, 900, 34, 2)
         if a.probe:
             show(mn.js(a.probe))

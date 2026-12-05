@@ -100,7 +100,10 @@ MOUSE_LEFTDOWN, MOUSE_LEFTUP, MOUSE_RIGHTDOWN, MOUSE_RIGHTUP = 2, 4, 8, 16
 
 
 def cursor(x, y):
-    user32.SetCursorPos(int(x), int(y))
+    # SetCursorPos returns 0 when it fails: raise, so that a drag that never moved is no
+    # capture (review, 2026-12-05: every move failing still ended with 0)
+    if not user32.SetCursorPos(int(x), int(y)):
+        raise OSError(f'SetCursorPos({int(x)}, {int(y)}) failed: {ctypes.WinError()}')
 
 
 def mouse_down():
