@@ -167,11 +167,45 @@ def load_page(url, fixup=False):
     return r
 
 
+HTTP_PORT = 8765
+
+
 def cmd_newui(a):
     """Fx148: new search bar (browser.search.widget.new), trust panel (browser.urlbar.trustPanel.featureGate),
     revamped sidebar (sidebar.revamp). With --new-ui the three prefs are true, else false (Nimbus off).
     Puts the search bar on the nav bar, shoots an https and an http page (toolbar area, zoomed) and the
-    history sidebar. The http page is http://plain.test:8765/: run `python -m http.server 8765` beside it."""
+    history sidebar. The http page is http://plain.test:8765/, served by this command for as long as it
+    runs (a server started by hand was left running after the check, 2026-12-05)."""
+    import functools
+    import http.server
+    import tempfile
+    import threading
+
+    class Server(http.server.ThreadingHTTPServer):
+        # on Windows SO_REUSEADDR lets a second server bind a port in use: refuse that instead
+        allow_reuse_address = False
+
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+    with tempfile.TemporaryDirectory(prefix='ccss-newui-') as root:
+        with open(os.path.join(root, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write('<!DOCTYPE html><title>plain http</title><p>plain http</p>\n')
+        try:
+            srv = Server(('127.0.0.1', HTTP_PORT), functools.partial(Quiet, directory=root))
+        except OSError as e:
+            raise SystemExit(f'port {HTTP_PORT} is in use ({e}): stop what listens there, '
+                             'such as a python -m http.server left running')
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            newui(a)
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
+
+def newui(a):
     import re
     prof = os.path.join(V.WORK, 'profiles', f'fx{a.fx}')
     base = os.path.join(prof, 'user.base.js')
