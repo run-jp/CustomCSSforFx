@@ -282,3 +282,9 @@
 #tabbrowser-tabs[orient="horizontal"]::before {
   display: none !important;
 }
+
+/* Fx 152+: Firefox derives the padding of pinned tabs from --tab-min-height, which this file
+   lowers: keep the 10px of Fx 151 and older */
+:root:not([uidensity=compact], [sidebar-expand-on-hover]) .tab-content[pinned] {
+  padding: 0 10px !important;
+}
