@@ -2,7 +2,7 @@
 > 🚧 **Under construction.** This fork is being set up. Its contents, structure and this README may change at any time.
 
 > [!IMPORTANT]
-> **This fork is not a successor to CustomCSSforFx** and does not continue the original project.
+> **This fork is not an official successor to CustomCSSforFx.**
 
 # Keeping CustomCSSforFx alive, powered by AI (unofficial fork)
 
