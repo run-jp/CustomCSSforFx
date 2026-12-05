@@ -10,7 +10,7 @@
   3. 信頼パネルのアイコン `#trust-icon-container` 向けのルールを追加(12 ファイル)
   4. 新しいサイドバーの色(`sidebar_appearance_{dark,dark_v2,grey,grey_v2}.css`)
 - 2〜4 は足すだけで、旧 UI 向けのルールは残した。
-- **新しいサイドバーは、148 の正式版の VM で Nimbus から有効になった。** `firefox.js` の既定は false のままだが、新しいプロファイルで起動すると、Mozilla のロールアウト `upgraded-sidebar-rollout-without-messaging-145-156`(`sidebar.revamp` = true、`minVersion` 144.0.2)が当たり、`sidebar.revamp` が true になった。147 の撮影(同じ日の数時間前)では当たっていなかった。パッチ 4 は、ロールアウトを受けた正式版の利用者にも効く直しになった（どれだけの利用者に当たっているかは確かめていない）。本家のままだと、`sidebar_appearance_dark` で新しいサイドバーの文字が暗い背景に暗い色で、ほとんど読めない(下記)。
+- **新しいサイドバーは、148 の正式版の Windows 11 実機で Nimbus から有効になった。** `firefox.js` の既定は false のままだが、新しいプロファイルで起動すると、Mozilla のロールアウト `upgraded-sidebar-rollout-without-messaging-145-156`(`sidebar.revamp` = true、`minVersion` 144.0.2)が当たり、`sidebar.revamp` が true になった。147 の撮影(同じ日の数時間前)では当たっていなかった。パッチ 4 は、ロールアウトを受けた正式版の利用者にも効く直しになった（どれだけの利用者に当たっているかは確かめていない）。本家のままだと、`sidebar_appearance_dark` で新しいサイドバーの文字が暗い背景に暗い色で、ほとんど読めない(下記)。
 - 新しい検索バーと信頼パネルは、148 の正式版ではまだ無効(Nightly だけ有効)。
 - タグ `firefox-148-2026-12-04` は、この 4 本を入れた master に打つ。
 
@@ -89,7 +89,7 @@
 
 ## 実機で確認してほしいこと
 
-1. 新しいサイドバー(VM では Nimbus で有効になった)で、`sidebar_appearance_*` を使ったときの各パネル(ブックマーク・履歴・同期タブ)の色
+1. 新しいサイドバー(Windows 11 実機では Nimbus で有効になった)で、`sidebar_appearance_*` を使ったときの各パネル(ブックマーク・履歴・同期タブ)の色
 2. about:config で `browser.search.widget.new` / `browser.urlbar.trustPanel.featureGate` を true にしたときの検索バーと鍵アイコン(149 で正式版で有効になる見込み)
 
 ## 手順への反映

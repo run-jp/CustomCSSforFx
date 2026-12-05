@@ -1,4 +1,4 @@
-# Shared helpers for the visual check (Windows VM only): places, Marionette client (chrome
+# Shared helpers for the visual check (Windows 11 only): places, Marionette client (chrome
 # context), screen capture, real mouse/keyboard input, CCSS install, stopping Firefox.
 # Standard library + ctypes + Pillow. Imported by shoot.py, shoot_case.py, compare.py, scene.py.
 import ctypes
@@ -16,7 +16,7 @@ from PIL import Image, ImageGrab
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
-# WORK: the VM work folder with fx<version>\ (Firefox builds) and profiles\
+# WORK: the work folder with fx<version>\ (Firefox builds) and profiles\
 WORK = os.environ.get('CCSS_WORK') or r'C:\ClaudeCodeWork'
 # SHOTS: where scene.py writes screenshots
 SHOTS = os.environ.get('CCSS_SHOTS') or os.path.join(WORK, 'shots')
