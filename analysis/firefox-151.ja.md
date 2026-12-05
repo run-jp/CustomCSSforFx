@@ -12,7 +12,7 @@
   5. **検索モードの切り替えボタン**:`#urlbar-searchmode-switcher` が id のない `<moz-button class="searchmode-switcher">` になり、`urlbar_searchmode_switcher_hidden.css` で隠れなくなった。クラスでも隠すようにした。
 - 設定画面のカテゴリーの**独自アイコン(PNG)は戻せない**。アイコンは `moz-page-nav-button` の Shadow DOM の中に `iconsrc` 属性の画像で描かれ、ユーザースタイルシートからは届かない。151 では Firefox のアイコンのまま表示される。
 - 台帳に `sidebar.updatedBookmarks.enabled` を足した(151 で現れた。正式版・Nightly とも無効。有効にすると JavaScript が `#sidebar-header` を隠す)。`browser.nova.enabled` と `browser.settings-redesign.enabled` は、やり直しのときに台帳に載せてあり、どちらも無効のまま。
-- タグ `firefox-151-<日付>` は、この 5 本を入れた master に打つ。150 のタグの後に master に入った README と Issue テンプレートの変更も、このタグに含まれる。
+- タグ `firefox-151-2026-12-05` を、この 5 本を入れた master(951e8ac)に打った。150 のタグの後に master に入った README と Issue テンプレートの変更も、このタグに含まれる。
 
 ## この段で入れたパッチ
 
