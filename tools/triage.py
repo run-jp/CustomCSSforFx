@@ -61,7 +61,24 @@ def runs(dirs,need_done):
         bad=[o for o in out if not os.path.isfile(os.path.join(o,DONE))]
         if bad:
             print('no %s in %s: check-step.sh did not finish there; run it again'%(DONE,', '.join(bad)),file=sys.stderr); sys.exit(2)
+        # the outputs the table is built from must all be there too: a missing one would read
+        # as "no items" (review, 2026-12-05: without release-vardiff.txt its items vanished and
+        # the check passed, e.g. in a copy under analysis/raw/)
+        lost=[os.path.join(o,f) for o in out for f in need(o) if not os.path.isfile(os.path.join(o,f))]
+        if lost:
+            print('missing check-step.sh outputs (copy them too, or run it again):\n  '+'\n  '.join(lost),file=sys.stderr); sys.exit(2)
     return out
+BASE=('release-checks.txt','release-vardiff.txt','jshidden.txt','refcheck.txt','prefledger.txt')
+def need(o):
+    # files of one run that collect1() reads; per ledger pref, those of each mode check-pref.sh ran
+    r=list(BASE)
+    pd=os.path.join(o,'pref')
+    for p in sorted(os.listdir(pd)) if os.path.isdir(pd) else []:
+        r.append(os.path.join('pref',p,'jshidden.txt'))
+        for m in ('on','off','off-to-on'):
+            if os.path.isfile(os.path.join(pd,p,m+'-checks.txt')):
+                r+=[os.path.join('pref',p,'only-%s.txt'%m),os.path.join('pref',p,m+'-vardiff.txt')]
+    return r
 def collect(dirs,need_done=True):
     r=[]
     for o in runs(dirs,need_done):

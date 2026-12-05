@@ -74,18 +74,22 @@ return [Math.round(w.mozInnerScreenX+q.x+q.width/2), Math.round(w.mozInnerScreen
     V.cursor(x, y)
     time.sleep(0.3)
     V.mouse_down()
-    time.sleep(0.2)
-    steps = 12
-    for i in range(1, steps + 1):
-        V.cursor(x + int(a.dx * i / steps), y)
-        time.sleep(0.04)
-    time.sleep(0.6)
-    V.save_zoom(out(a.name), 0, 0, 900, 34, 2)
-    if a.probe:
-        show(mn.js(a.probe))
-    V.esc()
-    time.sleep(0.2)
-    V.mouse_up()
+    # the button is released whatever fails in between (review, 2026-12-05: a failed save
+    # left it held down for the operations that followed)
+    try:
+        time.sleep(0.2)
+        steps = 12
+        for i in range(1, steps + 1):
+            V.cursor(x + int(a.dx * i / steps), y)
+            time.sleep(0.04)
+        time.sleep(0.6)
+        V.save_zoom(out(a.name), 0, 0, 900, 34, 2)
+        if a.probe:
+            show(mn.js(a.probe))
+    finally:
+        V.esc()
+        time.sleep(0.2)
+        V.mouse_up()
     print(f'drag at {x},{y} dx {a.dx}')
 
 
