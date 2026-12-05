@@ -149,7 +149,8 @@ def load_page(url, fixup=False):
     page ended the wait, so the about:logo shown before the load failed it)."""
     how = 'fixupAndLoadURIString(@URL@, ' if fixup else 'loadURI(Services.io.newURI(@URL@), '
     r = mn.js(("""return (async () => {
-  const want = @URL@;
+  // compare in the browser's own spelling (trailing /, host case, :443 dropped)
+  const want = Services.io.newURI(@URL@).spec;
   const ERR = ['about:neterror', 'about:certerror', 'about:blocked', 'about:httpsonlyerror', 'about:tabcrashed'];
   g.@HOW@{ triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal() });
   const b = g.selectedBrowser;
@@ -160,9 +161,9 @@ def load_page(url, fixup=False):
     // the page asked for, or an error page in its place; not the about: page shown before it
     if (!b.webProgress.isLoadingDocument && (doc == want || ERR.some(e => doc.startsWith(e)))) break;
   }
-  return { url: g.currentURI.spec, doc: b.documentURI ? b.documentURI.spec : '', loading: b.webProgress.isLoadingDocument };
+  return { want, url: g.currentURI.spec, doc: b.documentURI ? b.documentURI.spec : '', loading: b.webProgress.isLoadingDocument };
 })();""").replace('@HOW@', how).replace('@URL@', json.dumps(url)))
-    if r['loading'] or r['doc'] != url:
+    if r['loading'] or r['doc'] != r['want']:
         raise SystemExit(f'{url} did not load: {json.dumps(r)}')
     return r
 
@@ -186,7 +187,6 @@ def cmd_newui(a):
     u = urllib.parse.urlsplit(a.https_url)
     if u.scheme != 'https' or not u.hostname:
         raise SystemExit(f'--https-url must be an https:// URL: {a.https_url}')
-    a.https_url = u.geturl()  # scheme in lower case, as load_page() compares it with what loaded
 
     class Server(http.server.ThreadingHTTPServer):
         # on Windows SO_REUSEADDR lets a second server bind a port in use: refuse that instead
