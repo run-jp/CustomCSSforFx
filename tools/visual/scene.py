@@ -215,13 +215,19 @@ const cs=w.getComputedStyle(b);
 const q=b.getBoundingClientRect(); const top=w.document.elementFromPoint(q.x+q.width/2, q.y+q.height/2);
 return {cls:b.className, z:cs.zIndex, pos:cs.position, row:rr(row), btn:rr(b), top: top && (top.className||top.localName), sx:w.mozInnerScreenX, sy:w.mozInnerScreenY};
 })();"""
+    err = None
     try:
         show(mn.js(js.replace('@Q@', json.dumps(a.query)).replace('@ROW@', str(a.row))
                    .replace('@STRIP@', 'true' if a.strip_old else 'false')))
-    except V.JsError as e:  # e.g. no such row, or the row has no menu button: capture what is there anyway
-        print('JS error:', e)
+    except V.JsError as e:  # e.g. no such row, or the row has no menu button
+        err = e
     time.sleep(1)
     V.save_rect(out(a.name), 0, 0, 1310, 420)
+    if err:
+        # the image is kept for investigation, but the run fails: it does not show the row and
+        # its menu button, so it is no check (review, 2026-12-05: it ended with 0)
+        raise SystemExit(f'JS error: {err}; the URL bar result or its menu button was not found; '
+                         f'{out(a.name)} shows what was there, not the result to check')
 
 
 def cmd_findbar(a):

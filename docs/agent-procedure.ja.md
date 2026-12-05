@@ -91,7 +91,7 @@ CSS は `cssdiff.txt`、マークアップはソースの差分を読みます�
 
 ### 5.5 検証する
 
-修正後の CSS で静的チェックを再実行し、解消した項目と残る項目を確認します。CSS のコミットを作ったら、前回のタグと修正後のコミットを指定して `node tools/syntaxcheck.js . <前回のタグ> <修正後のコミット>` を実行します。Chromium で読み込んだルール数の減少は、意図した削除か構文上の問題かを確認します。
+修正後の CSS で静的チェックを再実行し、解消した項目と残る項目を確認します。CSS のコミットを作ったら、前回のタグと修正後のコミットを指定して `node tools/syntaxcheck.js . <前回のタグ> <修正後のコミット>` を実行します。Chromium で読み込んだルール数の減少は、意図した削除か構文上の問題かを確認します。比べるのは変更したファイルだけで、新しく追加したファイルは `NEW` として一覧に出るだけです（比べる前の版がなく、Chromium は Firefox 専用のルールを読み飛ばすため）。追加したファイルは、Firefox で読み込まれることと、各ルールが対象の画面や計算済みスタイルに効いていることを実機で確かめます。
 
 実機の画面と計算済みスタイルは、同じ条件で次の組み合わせを作って比較します。
 
@@ -244,7 +244,7 @@ python3 -I tools/triage.py .work/out/firefox-NNN analysis/firefox-NNN.ja.md
 | `uidiff.py` / `kindcheck.py` / `vardefcheck.py` / `varusecheck.py` / `attrcheck.py` / `vardiff.py` | 識別子・変数・属性のチェック |
 | `refcheck.py` | 画像や CSS への参照切れ |
 | `onlyin.py` / `triage.py` | 設定ごとの比較にだけ出る項目の抽出、メモの仕分けの検証 |
-| `syntaxcheck.js` | 変えたファイルのルール数を Chromium で比べる |
+| `syntaxcheck.js` | 変えたファイルのルール数を Chromium で比べる（追加したファイルは一覧に出すだけ） |
 | `visual/shoot.py` / `visual/compare.py` / `visual/scene.py` / `visual/styleprobe.py` | 実機の撮影と比較、操作の撮影、計算済みスタイルの比較 |
 | `deadcheck.py` | Firefox のソースのどこにもないセレクター・変数の棚卸し |
 | `migrate_menuitem_icon.py` / `menuicon_content.py` / `rename_vars.py` / `pinned_tabs_container.py` / `searchbar_new.py` / `trust_panel.py` | 一括書き換え（`migrate_menuitem_icon.py` の出力は相対 URL が効かないため、続けて `menuicon_content.py` で置き換える） |
