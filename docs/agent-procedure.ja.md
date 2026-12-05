@@ -158,7 +158,7 @@ python3 -I tools/visual/scene.py tabdrag --fx 150-en --rev "${fix_rev:-$base_rev
 python3 -I tools/visual/scene.py newui --fx 150-en --rev "${fix_rev:-$base_rev}" --name newui-c --new-ui
 ```
 
-必要に応じて `--enable` / `--disable` でオプションを切り替えます。各コマンドの引数は `scene.py <コマンド> -h` で確認できます。`newui` が使うテスト用 HTTP サーバーは `python -m http.server 8765` などで用意します。個別撮影ではバージョンごとの撮影用プロファイルを使うため、テーマや設定を変えた後は次の撮影前に意図した状態へ戻します。
+必要に応じて `--enable` / `--disable` でオプションを切り替えます。各コマンドの引数は `scene.py <コマンド> -h` で確認できます。`newui` が使うテスト用 HTTP サーバーは `python -m http.server 8765` などで用意します。`newui` は `https://example.com/` とこのサーバーのページが読み込めたことを確かめてから撮影し、接続エラーなどで読み込めなければ失敗します。個別撮影ではバージョンごとの撮影用プロファイルを使うため、テーマや設定を変えた後は次の撮影前に意図した状態へ戻します。
 
 #### 5.5.3 計算済みスタイルの比較
 

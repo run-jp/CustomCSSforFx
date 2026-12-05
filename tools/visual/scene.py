@@ -142,6 +142,28 @@ return (async()=>{
 NEWUI_PREFS = r'browser\.search\.widget\.new|trustPanel\.featureGate|"sidebar\.revamp"|sidebar\.verticalTabs|nimbus\.rollouts|optoutstudies|https_first|localDomains|suffixwhitelist'
 
 
+def load_page(url, fixup=False):
+    """Load url in the selected tab and wait until it has loaded; SystemExit if it did not or an
+    error page (about:neterror, about:certerror, ...) came instead (review, 2026-12-05: newui
+    shot an http connection error as if the page were there)."""
+    how = 'fixupAndLoadURIString(@URL@, ' if fixup else 'loadURI(Services.io.newURI(@URL@), '
+    r = mn.js(("""return (async () => {
+  const want = @URL@;
+  g.@HOW@{ triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal() });
+  const b = g.selectedBrowser;
+  let i = 0;
+  for (; i < 200; i++) {
+    await sleep(100);
+    const doc = b.documentURI ? b.documentURI.spec : '';
+    if (!b.webProgress.isLoadingDocument && (doc == want || doc.startsWith('about:'))) break;
+  }
+  return { url: g.currentURI.spec, doc: b.documentURI ? b.documentURI.spec : '', loading: b.webProgress.isLoadingDocument };
+})();""").replace('@HOW@', how).replace('@URL@', json.dumps(url)))
+    if r['loading'] or r['doc'] != url:
+        raise SystemExit(f'{url} did not load: {json.dumps(r)}')
+    return r
+
+
 def cmd_newui(a):
     """Fx148: new search bar (browser.search.widget.new), trust panel (browser.urlbar.trustPanel.featureGate),
     revamped sidebar (sidebar.revamp). With --new-ui the three prefs are true, else false (Nimbus off).
@@ -187,15 +209,14 @@ return {
 };"""
     mn.js("""w.CustomizableUI.addWidgetToArea("search-container", "nav-bar");
 g.selectedTab = g.tabs[2];
-g.loadURI(Services.io.newURI("https://example.com/"), { triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal() });
 return true;""")
-    time.sleep(5)
+    load_page('https://example.com/')
+    time.sleep(2)
     print('--- https')
     show(mn.js(probe))
     V.save_zoom(out(f'{a.name}-https'), 0, 0, 1300, 130, 2)
-    mn.js("""g.fixupAndLoadURIString("http://plain.test:8765/", { triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal() });
-return true;""")
-    time.sleep(5)
+    load_page('http://plain.test:8765/', fixup=True)
+    time.sleep(2)
     print('--- http')
     show(mn.js("""const d = w.document; const e = d.querySelector("#trust-icon-container"); const i = d.querySelector("#identity-box");
 return { trust: e && e.className, identity: i && i.className, url: g.currentURI.spec };"""))
