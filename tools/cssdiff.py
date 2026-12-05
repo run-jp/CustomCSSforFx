@@ -30,10 +30,8 @@ def rules(t,parents=('',),at=''):
                     sub=at if h.lower()=='@media all' else (at+' '+h).strip()
                     # declarations written straight inside an at-rule nested in a style rule
                     # (#nav-bar { @media ... { display: block } }) belong to the outer
-                    # selectors (review, 2026-12-05: they were dropped)
-                    if parents!=('',):
-                        for d in decls(body):
-                            for s in parents: yield (sub,norm_sel(s),norm_decl(d))
+                    # selectors (review, 2026-12-05: they were dropped); the recursive call
+                    # yields them in source order
                     yield from rules(body,parents,sub)
                 elif head.startswith('@keyframes'): yield (at,norm_ws(head),'(keyframes)')
             else:
@@ -42,12 +40,23 @@ def rules(t,parents=('',),at=''):
                     for s in split(head):
                         s=s.strip()
                         if s: sels.append(s.replace('&',p) if '&' in s else (p+' '+s).strip())
-                for d in decls(body):
-                    for s in sels: yield (at,norm_sel(s),norm_decl(d))
                 yield from rules(body,tuple(sels) or parents,at)
             i=j; start=j; continue
+        # inside a style rule (parents set), text up to ';' or the end is a declaration of
+        # the parents. Declarations and nested rules are yielded in source order, so that
+        # winners() sees `display: block` after a nested @media as later (review,
+        # 2026-12-05: moving it from before to after the @media changed flex to block
+        # and printed nothing, because all declarations of a rule came first)
+        if c==';' and parents!=('',):
+            yield from _decl(t[start:i],parents,at)
         if c in ';}': start=i+1
         i+=1
+    if parents!=('',):
+        yield from _decl(t[start:],parents,at)
+def _decl(seg,parents,at):
+    seg=seg.strip()
+    if ':' in seg:
+        for s in parents: yield (at,norm_sel(s),norm_decl(seg))
 def decls(body):
     """declarations at depth 0; text in front of a nested block is a selector, not a declaration"""
     out=[];cur='';depth=0;i=0
