@@ -24,6 +24,12 @@ def rules(t,parents=('',)):
                 # their pref is not in firefox.js, so we cannot tell whether they apply.
                 if '-moz-pref(' in head or 'display-mode' in head: pass
                 elif re.match(r'@(media|supports|layer|-moz-document|container)',head):
+                    # declarations written straight inside an at-rule nested in a style rule
+                    # (#nav-bar { @media ... { display: none } }) belong to the outer
+                    # selectors (review, 2026-12-05: they were dropped)
+                    if parents!=('',):
+                        d=';'.join(top_decls(body))
+                        if d: yield list(parents),d
                     yield from rules(body,parents)
             else:
                 sels=[]

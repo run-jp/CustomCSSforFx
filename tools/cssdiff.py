@@ -27,7 +27,14 @@ def rules(t,parents=('',),at=''):
                     # is no condition: its rules compete with unconditional ones; outer
                     # conditions stay (review, 2026-12-05)
                     h=norm_ws(head)
-                    yield from rules(body,parents,at if h.lower()=='@media all' else (at+' '+h).strip())
+                    sub=at if h.lower()=='@media all' else (at+' '+h).strip()
+                    # declarations written straight inside an at-rule nested in a style rule
+                    # (#nav-bar { @media ... { display: block } }) belong to the outer
+                    # selectors (review, 2026-12-05: they were dropped)
+                    if parents!=('',):
+                        for d in decls(body):
+                            for s in parents: yield (sub,norm_sel(s),norm_decl(d))
+                    yield from rules(body,parents,sub)
                 elif head.startswith('@keyframes'): yield (at,norm_ws(head),'(keyframes)')
             else:
                 sels=[]
