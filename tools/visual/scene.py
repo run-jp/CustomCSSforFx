@@ -210,7 +210,7 @@ return {
     mn.js("""w.CustomizableUI.addWidgetToArea("search-container", "nav-bar");
 g.selectedTab = g.tabs[2];
 return true;""")
-    load_page('https://example.com/')
+    load_page(a.https_url)
     time.sleep(2)
     print('--- https')
     show(mn.js(probe))
@@ -377,6 +377,9 @@ p.add_argument('--theme', required=True, help='e.g. firefox-compact-dark@mozilla
 command('hdrtheme', cmd_hdrtheme)
 p = command('newui', cmd_newui)
 p.add_argument('--new-ui', action='store_true')
+# the https page: any page that loads over https and does not redirect (2026-12-05: example.com
+# was unreachable from the Windows 11 machine, its DNS answered 127.0.0.1)
+p.add_argument('--https-url', default='https://www.mozilla.org/en-US/')
 p = command('urlbarmenu', cmd_urlbarmenu)
 p.add_argument('--query', default='rather-long')
 p.add_argument('--row', type=int, default=2)
