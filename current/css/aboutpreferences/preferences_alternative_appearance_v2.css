@@ -211,6 +211,12 @@
 	  margin-top: -35px !important;
 	  margin-inline-start: -20px !important;
 	}
+
+	/* Fx 152+: the pane above tucks its heading under the search field; keep the
+	   one-time "Same settings, new look!" note of the Settings redesign readable */
+	.settings-redesign-promo {
+	  margin-top: 35px !important;
+	}
 	
 	@media (-moz-toolbar-prefers-color-scheme: dark), (prefers-color-scheme: dark) {
 		#mainPrefPane {
