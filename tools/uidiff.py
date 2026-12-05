@@ -12,7 +12,8 @@ def walk(root):
                 p=os.path.join(d,f)
                 try: yield os.path.relpath(p,root).replace(os.sep,"/"), open(p,encoding='utf-8',errors='ignore').read()
                 except: pass
-ID_RE=re.compile(r'''\bid\s*[=:]\s*["']([A-Za-z][\w-]*)["']''')
+# (?<![\w-]): not data-l10n-id="x" and the like, which made a removed id look alive (153: #help-button)
+ID_RE=re.compile(r'''(?<![\w-])id\s*[=:]\s*["']([A-Za-z][\w-]*)["']''')
 CSSID=re.compile(r'#([A-Za-z_][\w-]*)')
 CLS=re.compile(r'(?<![\w-])\.([A-Za-z_][\w-]*)')
 VARDEF=re.compile(r'(--[\w-]+)\s*:')

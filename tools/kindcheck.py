@@ -25,6 +25,6 @@ if len(sys.argv)>3:
             if f.endswith(('.xhtml','.inc','.js','.mjs','.html','.xml')):
                 s=open(os.path.join(d,f),encoding='utf-8',errors='ignore').read()
                 for x in cand-alive:
-                    if re.search(r'''\bid\s*(=|:)\s*["']%s["']|\.id\s*=\s*["']%s["']|Id\s*=\s*["']%s["']'''%(re.escape(x),re.escape(x),re.escape(x)),s): alive.add(x)
+                    if re.search(r'''(?<![\w-])id\s*(=|:)\s*["']%s["']|\.id\s*=\s*["']%s["']|Id\s*=\s*["']%s["']'''%(re.escape(x),re.escape(x),re.escape(x)),s): alive.add(x)
     for x in alive: hits.pop('#'+x,None)
 for k in sorted(hits): print(k, len(hits[k]), sorted(hits[k])[:5])
