@@ -163,6 +163,17 @@
   margin-inline-start: 0 !important;
 }
 
+/* Fx 151+: the separator before the tabs moved from #tabbrowser-tabs to its ::before */
+:root:not([privatebrowsingmode=temporary]) :is(toolbarbutton, toolbarpaletteitem) + #tabbrowser-tabs[orient="horizontal"]::before,
+:root[privatebrowsingmode=temporary] :is(toolbarbutton:not(#firefox-view-button), toolbarpaletteitem:not(#wrapper-firefox-view-button)) + #tabbrowser-tabs[orient="horizontal"]::before {
+  border-inline-start-width: 0px !important;
+}
+
+:root:not([privatebrowsingmode=temporary]):not([firefoxviewhidden]) :is(#firefox-view-button, #wrapper-firefox-view-button) + #tabbrowser-tabs[orient="horizontal"]:not([overflow])::before {
+  padding-inline-start: 0 !important;
+  margin-inline-start: 0 !important;
+}
+
 /* Fx 106+ *//*
 #private-browsing-indicator-with-label {
   display: none !important;

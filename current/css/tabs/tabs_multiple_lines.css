@@ -42,6 +42,19 @@
     scrollbar-width: thin;
   }
 
+  /* Fx 151+: Firefox draws the separator before the tabs with #tabbrowser-tabs::before.
+     In a wrapping tab strip it would only push the first line, so draw it on the
+     tab strip again, as before Fx 151 (:where() lets tab styles that remove it win). */
+  #tabbrowser-tabs[orient="horizontal"]::before {
+    display: none !important;
+  }
+
+  :where(:root:not([privatebrowsingmode]) :is(toolbarbutton, toolbarpaletteitem) ~ #tabbrowser-tabs[orient="horizontal"]),
+  :where(:root[privatebrowsingmode] :is(toolbarbutton:not(#firefox-view-button), toolbarpaletteitem:not(#wrapper-firefox-view-button)) ~ #tabbrowser-tabs[orient="horizontal"]) {
+    border-inline-start: var(--tabstrip-inner-border) !important;
+    margin-inline-start: 2px !important;
+  }
+
 }
 
 @-moz-document url(chrome://browser/content/browser.xhtml){
