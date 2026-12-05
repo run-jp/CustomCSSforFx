@@ -115,13 +115,18 @@ Windows 11 実機に Python 3.13 と Pillow（`python -m pip install pillow`）�
 以下は Git Bash の例です。先に `CCSS_WORK`、前回タグの `base_rev`、修正コミットの `fix_rev` を設定し、Firefox のバージョンとケースを対象に合わせます。
 
 ```bash
+run="$CCSS_WORK/run-$(date -u +%Y%m%dT%H%M%SZ)"
 cases=default,dark,tabs-below
-python3 -I tools/visual/shoot.py --fx 149-en --rev "$base_rev" --cases "$cases" --out "$CCSS_WORK/capture-a"
-python3 -I tools/visual/shoot.py --fx 150-en --rev "$base_rev" --cases "$cases" --out "$CCSS_WORK/capture-b"
-python3 -I tools/visual/shoot.py --fx 150-en --rev "$fix_rev" --cases "$cases" --out "$CCSS_WORK/capture-c"
-python3 -I tools/visual/compare.py --a "$CCSS_WORK/capture-a" --b "$CCSS_WORK/capture-b" --out "$CCSS_WORK/report-ab"
-python3 -I tools/visual/compare.py --a "$CCSS_WORK/capture-b" --b "$CCSS_WORK/capture-c" --out "$CCSS_WORK/report-bc"
+( set -e
+python3 -I tools/visual/shoot.py --fx 149-en --rev "$base_rev" --cases "$cases" --out "$run/capture-a"
+python3 -I tools/visual/shoot.py --fx 150-en --rev "$base_rev" --cases "$cases" --out "$run/capture-b"
+python3 -I tools/visual/shoot.py --fx 150-en --rev "$fix_rev" --cases "$cases" --out "$run/capture-c"
+python3 -I tools/visual/compare.py --a "$run/capture-a" --b "$run/capture-b" --out "$run/report-ab"
+python3 -I tools/visual/compare.py --a "$run/capture-b" --b "$run/capture-c" --out "$run/report-bc"
+)
 ```
+
+実行ごとに新しいフォルダー（`run`）に出力し、`set -e` でどれかのコマンドが失敗したらそこで止めます。前回の撮影や比較結果を上書きせず、古い結果を比べることもありません。
 
 各ケースの撮影は新しいプロファイルで行われます。撮影予定は `planned.json`、各ケースの撮影結果は `case.json` に入ります。比較レポートで、必要なケース・画面の撮影と比較ができたことを確認します。撮影の失敗や片側だけの画面があると `compare.py` は終了コード 1 で終わるので、必要な画面を撮り直し、終了コード 0 を確かめます。新しい出力先を使うか、ツールが作成した出力先を置き換えてよいときは `--replace` を使います。画素の差は HTML レポートで確認し、画像を見て影響を判断します。同条件でも `about:addons` の文字描画が揺れる場合は、同じ構成でもう一度撮って切り分けます。
 
@@ -150,15 +155,18 @@ python3 -I tools/visual/scene.py newui --fx 150-en --rev "$fix_rev" --name newui
 `tools/visual/styleprobe.py` は、指定したリビジョンの CSS に出てくる ID とクラスを手がかりに、起動直後のブラウザウィンドウを調べます。識別子ごとに一致する要素数を記録し、DOM 順の先頭 3 要素について、タグ名、表示状態、レイアウトの計算済みスタイル、サイズを取得します。
 
 ```bash
-python3 -I tools/visual/styleprobe.py probe --fx 149-en --rev "$base_rev" --ccss --case default --out "$CCSS_WORK/probe-a.json"
-python3 -I tools/visual/styleprobe.py probe --fx 150-en --rev "$base_rev" --ccss --case default --out "$CCSS_WORK/probe-b.json"
-python3 -I tools/visual/styleprobe.py probe --fx 150-en --rev "$fix_rev" --ccss --case default --out "$CCSS_WORK/probe-c.json"
-python3 -I tools/visual/styleprobe.py compare "$CCSS_WORK/probe-a.json" "$CCSS_WORK/probe-b.json"
-python3 -I tools/visual/styleprobe.py compare "$CCSS_WORK/probe-b.json" "$CCSS_WORK/probe-c.json"
+run="$CCSS_WORK/run-$(date -u +%Y%m%dT%H%M%SZ)"; mkdir -p "$run"
+( set -e
+python3 -I tools/visual/styleprobe.py probe --fx 149-en --rev "$base_rev" --ccss --case default --out "$run/probe-a.json"
+python3 -I tools/visual/styleprobe.py probe --fx 150-en --rev "$base_rev" --ccss --case default --out "$run/probe-b.json"
+python3 -I tools/visual/styleprobe.py probe --fx 150-en --rev "$fix_rev" --ccss --case default --out "$run/probe-c.json"
+python3 -I tools/visual/styleprobe.py compare "$run/probe-a.json" "$run/probe-b.json"
+python3 -I tools/visual/styleprobe.py compare "$run/probe-b.json" "$run/probe-c.json"
+)
 ```
 
 - `--ccss` は CustomCSSforFx を適用するオプション。`--case` は撮影ケースの CSS オプションとテーマを使う。タブ数やピン留め、メニューを開くといった操作は撮影ケースと異なる。Firefox 自体の変化を補足で確認する場合は、同じ `--rev` を指定し、`--ccss` と `--case` を省いて A と B の Firefox を比べる。計測対象の UI の設定値は各 Firefox の既定値を使い、撮影の再現性に関わる設定は `tools/visual/user.js` でそろえる。対象の設定がそこで上書きされる場合は、既定値での動作を個別に確認する。
-- 比較結果では、比較できた識別子数・要素ペア数、片側にだけ記録された識別子、問い合わせに失敗した共有識別子、要素数の増減を先に読む。片側だけに記録された識別子は、CSS の識別子リストが変わった場合にも出る。比較できる識別子が 0 件の場合は終了コード 1 になる。計測に失敗した場合は出力先の JSON を残さないので、古い結果を比べることはない。要素ペアが 0 件の場合は、スタイルの値を比較できていない。
+- 比較結果では、比較できた識別子数・要素ペア数、片側にだけ記録された識別子、問い合わせに失敗した共有識別子、要素数の増減を先に読む。片側だけに記録された識別子は、CSS の識別子リストが変わった場合にも出る。比較できる識別子が 0 件の場合は終了コード 1 になる。`--out` に既にあるファイルは、`--replace` を付けない限り上書きを拒否する。上書きする場合も計測前に消すので、計測に失敗したときに古い結果を比べることはない。要素ペアが 0 件の場合は、スタイルの値を比較できていない。
 - 先頭要素を順番で組にするため、要素が途中に挿入された場合は前後で別の要素を比べることがある。寸法を見るときは `--sizes` を使う。ブックマークツールバー（`#PlacesChevron`、`#PlacesToolbarItems`、`#PlacesToolbar`）の変化は、計測のたびに揺れることがあるので別の欄に出る。そこだけに出た場合は、再測定して安定性を確認する。
 - 色や画像、メニューを開いてから生成される要素、`about:` ページなどは、対応する画面や操作で確認する。比較に入らなかった識別子で修正の判定が必要な場合も、対象画面で補う。
 

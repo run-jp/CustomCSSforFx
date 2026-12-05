@@ -23,7 +23,7 @@ SHOTS = os.environ.get('CCSS_SHOTS') or os.path.join(WORK, 'shots')
 
 
 def assert_outside_repo(path):
-    """Screenshots, profiles and reports never go inside the repository (procedure 3.5.1)."""
+    """Screenshots, profiles and reports never go inside the repository (procedure: 画面の比較)."""
     full = os.path.normcase(os.path.abspath(path)).rstrip('\\/') + os.sep
     repo = os.path.normcase(REPO).rstrip('\\/') + os.sep
     if full.startswith(repo):

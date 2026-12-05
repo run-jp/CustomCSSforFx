@@ -1,4 +1,4 @@
-# Captures every case for one Firefox version and one CCSS revision (procedure 3.5.1).
+# Captures every case for one Firefox version and one CCSS revision (procedure: 画面の比較).
 #   python3 -I tools/visual/shoot.py --fx 150 --rev master
 #   python3 -I tools/visual/shoot.py --fx 150 --rev 14e12f0 --label upstream --cases default,dark
 # Output: <work>\visual\fx<fx>-<label>\<case>\<scene>.png + case.json (never inside the repository).

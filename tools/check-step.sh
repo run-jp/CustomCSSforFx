@@ -3,14 +3,14 @@
 # The one command to run for each step N -> N+1:
 #  1. check-release.sh: what release users get (pref defaults resolved), plus prefdiff
 #     and JS-hidden elements
-#  1b. cssdiff.py: Firefox's CSS changes with reformatting removed, for reading (3.3)
+#  1b. cssdiff.py: Firefox's CSS changes with reformatting removed, for reading (procedure: ソースの差分を読む)
 #  2. prefledger.py: phase of every ledger pref, and new candidates for the ledger
 #  3. check-pref.sh for every ledger pref in phase nightly-on or release-flip;
 #     pref/<name>/only-{on,off,off-to-on}.txt keep only what the release comparison lacks
 #  4. prefscope.py for every ledger pref that exists in the new tree
 #  4b. refcheck.py: @import / url() paths in CCSS that point to no file
-#  5. triage.py --template: the table of every item, for the step memo (procedure 3.6)
-# Then read the outputs as described in procedure.ja.md. Update the ledger first if
+#  5. triage.py --template: the table of every item, for the step memo (procedure: 記録する)
+# Then read the outputs as described in docs/agent-procedure.ja.md. Update the ledger first if
 # step 2 shows a candidate that switches UI, and run this again.
 [ $# -eq 5 ] || { echo "usage: $0 <old tree> <new tree> <CCSS current/> <out dir> <ledger.tsv>" >&2; exit 2; }
 H=$(cd "$(dirname "$0")" && pwd); . "$H/checklib.sh"; a=$1; b=$2; c=$3; o=$4; l=$5
@@ -23,7 +23,7 @@ rm -f "$o/check-step.done"
 mkdir -p "$o"; date -u +%Y-%m-%dT%H:%M:%SZ > "$o/check-step.started"
 need_tree "$a" "$b"; need_ccss "$c"
 [ -f "$l" ] || { echo "error: no ledger at $l" >&2; exit 2; }
-# Stop when master has CSS changes that work lacks (procedure 2.1; at 149, two master-only
+# Stop when master has CSS changes that work lacks (procedure: 準備; at 149, two master-only
 # fixes were missing from work because the merge at the end of 3.7 had been skipped).
 # --cherry-pick drops master commits whose patch is already in work, so a step's own
 # cherry-picks do not count. Set CCSS_ALLOW_DRIFT=1 only to run on purpose against old CSS.
@@ -31,7 +31,7 @@ R=$(cd "$H/.." && pwd)
 if [ -z "$CCSS_ALLOW_DRIFT" ] && git -C "$R" rev-parse -q --verify master >/dev/null && git -C "$R" rev-parse -q --verify work >/dev/null; then
   drift=$(git -C "$R" log --oneline --cherry-pick --right-only --no-merges work...master -- current)
   if [ -n "$drift" ]; then
-    echo "error: master has CSS commits that work does not (procedure 2.1). Merge or cherry-pick them into work first:" >&2
+    echo "error: master has CSS commits that work does not (procedure: 準備). Merge or cherry-pick them into work first:" >&2
     echo "$drift" >&2; exit 3
   fi
 fi

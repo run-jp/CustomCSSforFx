@@ -1,7 +1,7 @@
 # usage: triage.py <check-step out dir> [<more out dirs>...] <analysis/firefox-NNN.ja.md>
 #        triage.py --template <check-step out dir> [<more out dirs>...]
 # Every item the machine checks print must get a recorded decision in the step memo
-# (procedure 3.6), so that no item is skipped silently (150: --input-border-color was in
+# (procedure: 記録する), so that no item is skipped silently (150: --input-border-color was in
 # release-vardiff.txt, in the redo's raw data too, and was read past twice).
 #
 # The memo holds a section "## 機械チェックの仕分け" with one table row per item:

@@ -1,5 +1,5 @@
 # usage: cssdiff.py <old Firefox tree> <new Firefox tree> [<path> ...]
-# Semantic diff of Firefox's CSS for reading a step's changes (procedure 3.3).
+# Semantic diff of Firefox's CSS for reading a step's changes (procedure: ソースの差分を読む).
 # Nested rules are flattened (& resolved), then selectors and declarations are
 # normalised so that pure reformatting drops out: whitespace, quotes in attribute
 # selectors, hex case, leading zeros (.5 -> 0.5), spaces after commas.

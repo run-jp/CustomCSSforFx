@@ -1,5 +1,5 @@
 # Scenes that the 15 fixed cases do not show: a tab mid-drag, the new-UI prefs switched, the find bar, ...
-# (procedure 3.5.2). Each command restarts Firefox <work>\fx<fx> with the profile <work>\profiles\fx<fx>,
+# (procedure: 操作や設定を切り替えた状態の確認). Each command restarts Firefox <work>\fx<fx> with the profile <work>\profiles\fx<fx>,
 # puts CCSS from --rev in it (with --enable / --disable options), drives it through Marionette and
 # writes the screenshots to <work>\shots (CCSS_SHOTS), never inside the repository.
 #
@@ -308,7 +308,7 @@ def cmd_compose(a):
 
 
 # ---------------------------------------------------------------- arguments
-ap = argparse.ArgumentParser(description='Capture a scene the fixed cases do not show (procedure 3.5.2).')
+ap = argparse.ArgumentParser(description='Capture a scene the fixed cases do not show. See docs/agent-procedure.ja.md, the section on checking operations and settings.')
 sub = ap.add_subparsers(dest='cmd', required=True)
 
 

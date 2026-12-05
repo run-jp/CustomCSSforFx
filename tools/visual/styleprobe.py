@@ -1,5 +1,5 @@
-# Records computed styles in Firefox on Windows 11 (procedure 3.5.3).
-#   probe:   python3 -I tools/visual/styleprobe.py probe --fx 150 --rev master [--ccss [--case NAME]] --out <file.json>
+# Records computed styles in Firefox on Windows 11 (procedure: 計算済みスタイルの比較).
+#   probe:   python3 -I tools/visual/styleprobe.py probe --fx 150 --rev master [--ccss [--case NAME]] --out <file.json> [--replace]
 #   compare: python3 -I tools/visual/styleprobe.py compare <old.json> <new.json> [--sizes]
 # probe starts Firefox --fx with a fresh profile (tools/visual/user.js, Firefox's own defaults
 # otherwise), five tabs, and, with --ccss, CustomCSSforFx at --rev with its default options, or with the
@@ -8,7 +8,7 @@
 # match, and for the first three: tag, whether it is rendered (checkVisibility), the computed
 # values of LAYOUT_PROPS and the rounded size. Firefox resolves the cascade, nesting, @layer,
 # -moz-pref() and the platform itself, so nothing here has to be modelled (unlike cssdiff.py,
-# propdiff.py, prefdiff_parse.py, which are kept to find candidates; see procedure 1.1).
+# propdiff.py, prefdiff_parse.py, which are kept to find candidates; see procedure: 確認方法).
 # compare reports shared identifiers, identifiers recorded on only one side, query errors,
 # and changes in match counts, visibility, tags and computed values. It pairs up to three
 # elements per identifier in DOM order. With --sizes it also reports size changes.
@@ -99,8 +99,14 @@ return (async () => {
 def probe(a):
     import vislib as V
     V.assert_outside_repo(a.out)
+    if a.case and not a.ccss:
+        raise SystemExit('--case needs --ccss')
     # a failed probe must not leave the JSON of an earlier run for compare to read (review,
-    # 2026-12-05: a start failure left it, and compare read it and exited 0)
+    # 2026-12-05: a start failure left it, and compare read it and exited 0), nor delete an
+    # earlier result by mistake: an existing --out is refused unless --replace is given, and
+    # then removed before Firefox starts
+    if os.path.exists(a.out) and not a.replace:
+        raise SystemExit(f'{a.out} exists: use a new --out for each run, or --replace')
     for f in (a.out, a.out + '.tmp'):
         if os.path.exists(f):
             os.remove(f)
@@ -121,8 +127,6 @@ def probe(a):
                    disable_all=d.get('disable_all', False))
     chrome = os.path.join(prof, 'chrome')
     sels = identifiers(chrome)
-    if a.case and not a.ccss:
-        raise SystemExit('--case needs --ccss')
     if not a.ccss:
         shutil.rmtree(chrome)
     V.start_fx(a.fx, prof)
@@ -218,6 +222,7 @@ p.add_argument('--rev', required=True, help='CustomCSSforFx revision whose ident
 p.add_argument('--ccss', action='store_true', help='install CustomCSSforFx before probing')
 p.add_argument('--case', default='', help='with --ccss: options and theme of this case of cases.py')
 p.add_argument('--out', required=True)
+p.add_argument('--replace', action='store_true', help='overwrite an existing --out')
 c = sub.add_parser('compare')
 c.add_argument('old')
 c.add_argument('new')
