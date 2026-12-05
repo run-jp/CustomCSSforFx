@@ -2,7 +2,7 @@
 sidebar.revamp	new sidebar (#sidebar-main launcher, sidebar-panel-header; JS hides #sidebar-header). added fx141
 sidebar.revamp.round-content-area	rounded content area next to the revamped sidebar. added fx141
 browser.profiles.enabled	profile manager UI (app menu, about:profiles). added fx141
-browser.privatebrowsing.felt-privacy-v1	new private browsing UI. added fx141
+browser.privatebrowsing.felt-privacy-v1	new private browsing UI (release on from fx152: only the about:privatebrowsing page and its content-area gradient). added fx141
 security.certerrors.felt-privacy-v1	new certificate error pages. added fx141
 browser.theme.native-theme	native (system) theme styling. added fx141
 browser.urlbar.trustPanel.featureGate	trust panel: #trust-icon-container replaces #identity-icon-box / #tracking-protection-icon-container. added fx142
@@ -12,6 +12,6 @@ browser.tabs.splitView.enabled	split view (two tabs side by side, tab-split-view
 browser.design-tokens.nova	Nova design tokens (forerunner of browser.nova.enabled). added fx150
 browser.urlbar.nova.featureGate	Nova URL bar (forerunner of browser.nova.enabled). added fx150
 browser.nova.enabled	Nova redesign (rounded toolbar, tabs, urlbar; @media -moz-pref blocks and conditional @import). added fx151
-browser.settings-redesign.enabled	new about:preferences layout. added fx151
+browser.settings-redesign.enabled	new about:preferences layout (release on from fx152: "Account and sync" etc., managed notice above the search field). added fx151
 browser.privateWindowRedesign.enabled	redesigned about:privatebrowsing page (off in 158 release and Nightly). added fx158
 sidebar.updatedBookmarks.enabled	updated bookmarks sidebar (JS hides #sidebar-header when on; off in 151 release and Nightly). added fx151

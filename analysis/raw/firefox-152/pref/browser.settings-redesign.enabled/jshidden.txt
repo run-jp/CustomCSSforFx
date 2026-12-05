@@ -1,0 +1,6 @@
+#category-experimental 1 ['css/aboutpreferences/category_nightlyexperiments_hidden.css']
+     browser/components/preferences/config/firefoxLabs.mjs: getElementById("category-experimental").hidden = shouldHide
+## hides in JS files that mention: browser.settings-redesign.enabled
+#category-general 2 ['css/aboutpreferences/preferences_alternative_appearance.css', 'css/aboutpreferences/preferences_alternative_appearance_v2.css'] <- browser/components/preferences/preferences.js (browser.settings-redesign.enabled): getElementById("category-general").hidden = false
+#category-experimental 1 ['css/aboutpreferences/category_nightlyexperiments_hidden.css'] <- browser/components/preferences/preferences.js (browser.settings-redesign.enabled): getElementById("category-experimental").hidden = Services.prefs.getBoolPref(
+#category-more-from-mozilla 1 ['css/aboutpreferences/category_morefrommozilla_hidden.css'] <- browser/components/preferences/preferences.js (browser.settings-redesign.enabled): getElementById("category-more-from-mozilla").hidden = false

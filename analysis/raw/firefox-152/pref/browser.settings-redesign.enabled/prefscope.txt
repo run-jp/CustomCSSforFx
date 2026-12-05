@@ -1,0 +1,31 @@
+# browser.settings-redesign.enabled
+## files mentioning it (20)
+   browser/app/profile/firefox.js
+   browser/components/preferences/config/LegacyPaneMappings.mjs
+   browser/components/preferences/config/SettingPaneManager.mjs
+   browser/components/preferences/config/accessibility.mjs
+   browser/components/preferences/config/home-startup.mjs
+   browser/components/preferences/config/passwords-autofill.mjs
+   browser/components/preferences/config/privacy.mjs
+   browser/components/preferences/config/tabs-browsing.mjs
+   browser/components/preferences/containers.js
+   browser/components/preferences/findInPage.js
+   browser/components/preferences/home.js
+   browser/components/preferences/main.js
+   browser/components/preferences/preferences.js
+   browser/components/preferences/widgets/setting-element/setting-element.mjs
+   browser/components/preferences/widgets/setting-group/setting-group.mjs
+   browser/components/uitour/UITour-lib.js
+   browser/extensions/newtab/lib/AboutPreferences.sys.mjs
+   browser/themes/shared/preferences/preferences.css
+   toolkit/components/formautofill/FormAutofillParent.sys.mjs
+   toolkit/components/search/SearchEngine.sys.mjs
+## CSS, pref on: 1 identifiers, 0 used by CCSS
+## CSS, pref off: 2 identifiers, 0 used by CCSS
+## CSS, either way (another condition decides): 0 identifiers, 0 used by CCSS
+## JS in those files: 16 identifiers, 2 used by CCSS
+   #backContainersButton                         css/aboutpreferences/preferences_alternative_appearance.css
+   #categories                                   css/aboutaddons/addons_manager_alternative_appearance.css css/aboutaddons/addons_manager_alternative_appearance_compact_categories.css css/aboutaddons/availableupdates_category_always_visible.css css/aboutaddons/availableupdates_category_last_category.css …+5
+## identifiers only on the pref-on side or in its JS that CCSS does not use (15):
+   #containersAdd #containersView #dialogStack #dialogTemplate #fips-desc #fips-title #homeMode #homePageUrl #newTabMode #restoreDefaultHomePageBtn #sorry-message-query #useBookmarkBtn #useCurrentBtn .search-header .spotlight
+

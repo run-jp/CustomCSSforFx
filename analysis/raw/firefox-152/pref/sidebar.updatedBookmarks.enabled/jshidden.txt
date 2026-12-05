@@ -1,0 +1,6 @@
+#category-experimental 1 ['css/aboutpreferences/category_nightlyexperiments_hidden.css']
+     browser/components/preferences/config/firefoxLabs.mjs: getElementById("category-experimental").hidden = shouldHide
+## hides in JS files that mention: sidebar.updatedBookmarks.enabled
+#sidebar-header 7 ['css/generalui/sidebar_appearance_dark.css', 'css/generalui/sidebar_appearance_dark_v2.css', 'css/generalui/sidebar_appearance_grey.css'] <- browser/components/sidebar/browser-sidebar.js (sidebar.updatedBookmarks.enabled): getElementById("sidebar-header").hidden = true
+#sidebar-header 7 ['css/generalui/sidebar_appearance_dark.css', 'css/generalui/sidebar_appearance_dark_v2.css', 'css/generalui/sidebar_appearance_grey.css'] <- browser/components/sidebar/browser-sidebar.js (sidebar.updatedBookmarks.enabled): getElementById("sidebar-header").hidden = false
+#sidebar-main 1 ['css/generalui/sidebar_show_on_hover.css'] <- browser/components/sidebar/browser-sidebar.js (sidebar.updatedBookmarks.enabled): getElementById("sidebar-main").hidden = true

@@ -1,0 +1,3 @@
+#category-experimental 1 ['css/aboutpreferences/category_nightlyexperiments_hidden.css']
+     browser/components/preferences/config/firefoxLabs.mjs: getElementById("category-experimental").hidden = shouldHide
+## hides in JS files that mention: browser.privatebrowsing.felt-privacy-v1

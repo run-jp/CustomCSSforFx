@@ -1,0 +1,20 @@
+# browser.privatebrowsing.felt-privacy-v1
+## files mentioning it (6)
+   browser/app/profile/firefox.js
+   browser/base/content/browser.js
+   browser/components/privatebrowsing/content/aboutPrivateBrowsing.js
+   browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css
+   browser/themes/shared/tabbrowser/content-area.css
+   toolkit/modules/RemotePageAccessManager.sys.mjs
+## CSS, pref on: 9 identifiers, 0 used by CCSS
+## CSS, pref off: 0 identifiers, 0 used by CCSS
+## CSS, either way (another condition decides): 0 identifiers, 0 used by CCSS
+## JS in those files: 4 identifiers, 0 used by CCSS
+## blocks that depend on another condition too (4)
+   browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css (on): on: not (prefers-contrast)
+   browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css (on): on: not (prefers-contrast)
+   browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css (on): on: not (prefers-contrast)
+   browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css (on): on: not (prefers-contrast)
+## identifiers only on the pref-on side or in its JS that CCSS does not use (10):
+   #info-body #info-title #private-browsing-myths .below-search .info .info-border .private .promo .promo-visible .search-inner-wrapper
+
