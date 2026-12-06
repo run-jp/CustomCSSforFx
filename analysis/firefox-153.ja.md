@@ -4,7 +4,7 @@
 
 ## 結論
 
-- **153 の重さ:中。master パッチ 8 本(CSS のコミット 8 つ)。** 対応完了。
+- **153 の重さ:中。master パッチ 9 本(CSS のコミット 9 つ)。** 対応完了。
   1. **アドオン画面のカテゴリー一覧の作り直し**:153 で about:addons の左の一覧(`categories-box`)が、設定画面と同じ `moz-page-nav` / `moz-page-nav-button` になった。既定で有効な `addons_manager_alternative_appearance.css` の色(選択中・ホバーの背景、色付きのアイコン)が当たらなくなり、`addons_manager_alternative_appearance_compact_categories.css`(アイコンだけの細い一覧)は幅 8px につぶれた。カテゴリーを常に表示・最後に置く・隠すオプション 4 つ(`availableupdates_category_always_visible`、`availableupdates_category_last_category`、`recentupdates_category_always_visible`、`recommendations_category_always_hidden`)も当たらなくなった。新しい要素に、`--page-nav-button-*` の変数と、Shadow DOM の中で完結するセレクター(`img.page-nav-icon[src=…]`、`.page-nav-icon + slot` など)で当て直した。
   2. **一覧の下のリンクの作り直し**:同じ作り直しで、「アドオンのサポート」(`#help-button`)が `moz-page-nav-button[support-page="addons-help"]` になった。`addons_support_always_hidden.css` で新しい要素も隠した。
   3. **テーマの「有効にする」ボタン**:`moz-button` になった。`addonlists_show_buttons_instead_of_menu_popup.css` で、文字が「Enabl」で切れ、枠と色がずれた。`moz-button` の変数(`--button-border` など)で 152 と同じ見た目に戻した。
@@ -13,6 +13,7 @@
   6. **アドレスバーのサイト情報の後ろの間隔**:153 で、サイト情報と URL の間の間隔が、`.urlbar-input-box` の `margin-inline-start`(4px)から、サイト情報の `margin-inline-end: var(--urlbar-input-gap)`(0.45em)に移った。既定で有効な `ac_popup_megabar_compact_results.css` が `#identity-box` の `margin-inline-end` を `unset` にしていたので、間隔がなくなり URL がサイト情報に付いた。`var(--urlbar-input-gap)` にした(152 にはない変数なので、152 では今までどおり `unset` と同じ)。
   7. **組み込みのダークテーマのページ内検索バー**(153 で変わったものではない):既定で有効な `general_toolbar_colors.css` が、`:root:not([lwtheme])` で検索バーに明るい背景を当てていた。組み込みのダークテーマは `[lwtheme]` を付けないので、ダークテーマでも白地に白い文字になり、ボタンも見えなかった(152 でも同じ。`Aris-t2/CustomCSSforFx#722` の 153.5 ESR の報告)。ほかのツールバーと同じく、`@media not (-moz-toolbar-prefers-color-scheme: dark), not (prefers-color-scheme: dark)` の中に入れた。
   8. **`menubar_color.css` のダークテーマ**(153 で変わったものではない):7 と同じ原因で、このオプションを有効にすると、ダークテーマでもメニューバーが白地に黒い文字になった(同じ報告)。背景、文字色、ウィンドウのボタンの色を、7 と同じ条件の中に入れた。
+  9. **`tab_toolbar_colors_force_menubar_color.css` のダークテーマ**(153 で変わったものではない):タブ列をメニューバーの色(明るい色)にするオプション。ダークテーマでもタブ列が白くなり、2 つ目のピン留めタブのアイコンが見えなくなった。7・8 と同じ条件の中に入れた。7・8 と同じ書き方のほかの色のオプション(`top_toolbar_colors_tabs_on_top`、`_tabs_not_on_top`、`_tabs_not_on_top_v2`)は、利用者が選んだ濃い色に白い文字を当てるもので、ダークテーマでも読める(152 と 153 で撮って確かめた)ので変えていない。
 - 外部の報告と照合した(下の「外部の報告との照合」)。見つかった崩れはすべて直した。
 - 台帳:`privacy.userContext.enabled`(コンテナータブ)が 153 で正式版の既定で有効になった(release-flip)。`browser.privatebrowsing.felt-privacy-v1` は 153 で設定ごと消え、常に有効になった。
 - 静的チェックのツールを 2 つ直した(下の「手順への反映」)。
@@ -29,6 +30,7 @@
 | 6 | `#identity-box` の `margin-inline-end: var(--urlbar-input-gap)` | `ac_popup_megabar_compact_results.css` |
 | 7 | 検索バーの背景をダークの配色では当てない | `general_toolbar_colors.css` |
 | 8 | メニューバーの背景・文字色・ウィンドウのボタンの色をダークの配色では当てない | `menubar_color.css` |
+| 9 | タブ列の背景をダークの配色では当てない | `tab_toolbar_colors_force_menubar_color.css` |
 
 古い識別子(`#help-button`、`#sidebar-main`、旧カテゴリー一覧の `#categories` / `.category`、`--urlbar-container-padding`)は 140〜152 用に残した。
 
@@ -81,11 +83,12 @@ C の画像を見直して、パッチ 7 の検索バーの崩れが `dark` の 
    - ページ内検索バー(`scene.py findbar`):152 と 153 のどちらも、修正前は白地に白い文字、修正後は CustomCSSforFx なしと同じ暗い配色。明るいテーマの検索バーは修正前と同じ。
    - メニューバーとフォーカスしたアドレスバー(既定の構成):CustomCSSforFx なしと同じ暗い配色。報告にある「メニューバーが白くなる」は既定の構成では起きない。
    - `menubar_color` を有効にした状態:修正前は 152 と 153 のどちらでも白地に黒い文字。修正後は暗い背景に白い文字、ウィンドウのボタンも白。明るいテーマでは修正前と画素単位で同じ。
-5. **`ac_popup_megabar_title_and_url_two_lines`**(静的チェックの `--urlbarView-second-line-indent`):152 と 153 で候補の 2 行目の字下げが同じ 38px、画面も同じ。
+5. **`ac_popup_megabar_title_and_url_two_lines`**(静的チェックの `--urlbarView-second-line-indent`):`userChrome.css` のとおり、既定で有効な `ac_popup_megabar_title_and_url_50percent_width` を無効にして(1 つだけ使うオプション)、152 と 153 で撮った。どの行も高さ 46px で、2 行目の URL と「Switch to Tab」などが行に収まり、画面も同じ。最初は 50percent_width を有効にしたまま撮り、2 行目が切れて見えた。これは 50percent_width が URL と操作の文字を `position: absolute` にするためで、2 つを同時に使ったときだけ起きる(`urlbar` ケースも 50percent_width を無効にしている)。
+6. **ほかの色のオプションと組み込みのダークテーマ**:`top_toolbar_colors_tabs_on_top`、`_tabs_not_on_top`、`_tabs_not_on_top_v2`、`tab_toolbar_colors_force_menubar_color` を 1 つずつ有効にし、メニューバーを出して 152 と 153 で撮った。`top_toolbar_colors_*` は濃い青に白い文字で読める。`tab_toolbar_colors_force_menubar_color` はタブ列が白くなった(パッチ 9)。修正後は暗いタブ列になり、明るいテーマでは修正前と画素単位で同じ(`menubar_color` と併用して確認)。
 
 ### 機械チェック
 
-- `node tools/syntaxcheck.js . firefox-152-2026-12-05 48907d5`:変えた 14 ファイルで、ルール数が減ったものなし(`general_toolbar_colors.css` と `menubar_color.css` は `@media` で分けた分だけ増えた。about:addons のファイルは Chromium が `@-moz-document` を読まないので 0 → 0)。
+- `node tools/syntaxcheck.js . firefox-152-2026-12-05 9cc0ee4`:変えた 15 ファイルで、ルール数が減ったものなし(`general_toolbar_colors.css`、`menubar_color.css`、`tab_toolbar_colors_force_menubar_color.css` は `@media` で分けた分だけ増えた。about:addons のファイルは Chromium が `@-moz-document` を読まないので 0 → 0)。
 - `check-step.sh` を修正後の CSS と台帳で回し直した(`on-work/`)。残るのは、140〜152 用に残した古い識別子と、パッチで使い始めた 153 の変数(下の表)。
 
 ### 外部の報告との照合(7 章)
@@ -184,4 +187,5 @@ C の画像を見直して、パッチ 7 の検索バーの崩れが `dark` の 
 - `tools/vardiff.py`:変数をたどった値の集合を、上限(`MAXV`)で打ち切るときの順序が、実行ごとに変わっていた(`python3 -I` では文字列のハッシュの種が毎回変わる)。同じ入力で 2 回回すと、仕分けの表の行が増えたり減ったりした(`--urlbarView-second-line-indent` の 3 行)。集合を並べてからたどるようにし、2 回回して同じ結果になることを確かめた。
 - `tools/uidiff.py`、`tools/kindcheck.py`:id を拾う正規表現が `data-l10n-id="help-button"` の後ろを id と見ていた。153 で about:addons の `#help-button` が消えたのに、l10n の id として残る語のせいで「まだある」と判断され、`checks:kind` に出なかった。`-id` の後ろは拾わないようにし、`#help-button` が出ることを確かめた。
 - 手順書 5.5.1:比較は変化しか示さないので、修正後の画像を一通り目で見ることを足した(パッチ 7 の崩れは A と B で同じだった)。
+- 手順書 5.5.2:「1 つだけ使う」組のオプションを有効にするときは、既定で有効なものを外すことを足した(上の「操作や設定を切り替えた状態の確認」の 5)。
 - 手順書 6 章:組み込みのダークテーマは `[lwtheme]` を付けないので、`:root:not([lwtheme])` で明るい色を当てるモジュールはダークテーマでも当たることを足した。
