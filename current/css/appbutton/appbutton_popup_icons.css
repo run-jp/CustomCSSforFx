@@ -297,6 +297,18 @@
   content: url("chrome://browser/skin/customize.svg");
 }
 
+/* Fx 154+: "Edit PDF..." in More tools */
+#appmenu-edit-pdf-button > .toolbarbutton-icon {
+  -moz-context-properties: fill;
+  list-style-image: url("chrome://global/skin/icons/edit.svg");
+  padding-inline-end: 4px;
+  fill: currentColor;
+}
+:is(#appmenu-edit-pdf-button > .toolbarbutton-icon) > .menu-icon,
+:is(#appmenu-edit-pdf-button > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/skin/icons/edit.svg");
+}
+
 #PanelUI-bookmarks #panelMenuBookmarkThisPage > .toolbarbutton-icon {
   -moz-context-properties: fill;
   list-style-image: url("chrome://browser/skin/bookmark.svg");
