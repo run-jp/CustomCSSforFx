@@ -246,6 +246,8 @@ python3 -I tools/triage.py .work/out/firefox-NNN analysis/firefox-NNN.ja.md
 
 - **GitHub** では、この fork（`run-jp/CustomCSSforFx`）の Discussions と、`Aris-t2/CustomCSSforFx` の Issues（未解決・クローズ済みの両方）と Discussions を確認します。対象バージョンや、変更のあったモジュール名・UI 部品名で探します。過去の照合例は `Aris-t2/CustomCSSforFx#795` です。
 - **Reddit の `r/FirefoxCSS`** では、対象バージョンと `CustomCSSforFx` を組み合わせて検索します。関連する報告が見つかりにくい場合は、プロジェクト名を UI 部品名に置き換えます（例 `Firefox 150 tabs below`）。今回の修正や `current/` のモジュールに関係する投稿を読み、コメントにある再現条件や回避策も確認します。
+  - Reddit は curl や自動操作のブラウザーからの取得を拒むので、Windows 11 実機の Edge を一時プロファイル(`--user-data-dir` に新しい空のフォルダー)で開いて読みます。`r/FirefoxCSS` の中を `CustomCSSforFx` で検索し、対象バージョンの公開から次のバージョンの公開までの投稿を選びます。本文とコメントは画面の撮影とスクロールで読みます。
+  - 投票、コメント、ログインはしません。CAPTCHA やブロックの画面が出たら、自分では解かずに止めて依頼者に頼みます。読み終えたら Edge を閉じ、一時プロファイルのフォルダーを消します。
 
 関連する報告があれば、投稿の URL、対象バージョン、分かる範囲で設定と再現手順を作業メモに残します。Windows 11 実機で再現を試し、見落としていた不具合があれば修正します。再現しなかった場合や、条件がそろわず試せなかった場合も、その結果を記録します。繰り返し起きそうな見落としは、調べ方をこの手順書やツールに反映します。
 
