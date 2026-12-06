@@ -4,7 +4,7 @@
 
 @-moz-document url(about:preferences),url-prefix(about:preferences),url(about:settings),url-prefix(about:settings) {
 
-	@media not (-moz-toolbar-prefers-color-scheme: dark), not (prefers-color-scheme: dark) {
+	@media not (prefers-color-scheme: dark) {
 		#preferences-stack {
 		  background: ThreeDFace !important;
 		}

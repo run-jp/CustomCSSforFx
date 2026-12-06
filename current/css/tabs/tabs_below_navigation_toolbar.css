@@ -96,7 +96,7 @@
   appearance: none !important;
 }
 
-@media not (-moz-toolbar-prefers-color-scheme: dark), not (prefers-color-scheme: dark) {
+@media not (prefers-color-scheme: dark) {
 	:root:not([lwtheme]) #navigator-toolbox #TabsToolbar{
 	  background-image: var(--tabs_toolbar_color_tabs_not_on_top) !important;
 	}

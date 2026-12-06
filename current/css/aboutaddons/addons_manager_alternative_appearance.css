@@ -139,7 +139,7 @@
 	  
 	}
 
-	@media (-moz-toolbar-prefers-color-scheme: dark), (prefers-color-scheme: dark) {
+	@media (prefers-color-scheme: dark) {
 		
 	  :root{
 		--in-content-page-background: rgb(28,27,34) !important;
@@ -196,7 +196,7 @@
 	  color: dimgray !important;
 	}
 	
-	@media (-moz-toolbar-prefers-color-scheme: dark), (prefers-color-scheme: dark) {
+	@media (prefers-color-scheme: dark) {
 		section[section="1"] addon-card:not([expanded]) > .addon.card:not([active="false"]),
 		addon-card:not([expanded]) > .addon.card[active="false"],
 		addon-card:not([expanded])[panelopen] > .addon.card[active="false"],

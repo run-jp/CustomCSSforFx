@@ -29,8 +29,7 @@
   fill: var(--urlbar_text_color) !important;
 }
 
-@media (-moz-content-prefers-color-scheme: light), (prefers-color-scheme: light),
-		(-moz-toolbar-prefers-color-scheme: dark), (prefers-color-scheme: dark) {
+@media (-moz-content-prefers-color-scheme: light), (prefers-color-scheme: light), (prefers-color-scheme: dark) {
 	:root[lwtheme]:not([privatebrowsingmode]) #urlbar .urlbarView-row:not([type=tip], [type=dynamic])[selected] > .urlbarView-row-inner,
 	:root[lwtheme]:not([privatebrowsingmode]) #urlbar .urlbarView-row-inner[selected] {
 	  color: var(--urlbar_text_color) !important;

@@ -5,7 +5,7 @@
 
 @-moz-document url-prefix(about:logins) {
 	
-  @media not (-moz-toolbar-prefers-color-scheme: dark) {
+  @media not (prefers-color-scheme: dark) {
 	html, body {
 	  background: white !important;
 	  color: black !important;

@@ -25,7 +25,7 @@
 	}
 	
 	
-	@media (-moz-toolbar-prefers-color-scheme: dark), (prefers-color-scheme: dark) {
+	@media (prefers-color-scheme: dark) {
 		
 	  :root{
 		--in-content-page-background: rgb(28,27,34) !important;

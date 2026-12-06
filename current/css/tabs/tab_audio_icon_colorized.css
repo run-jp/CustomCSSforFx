@@ -32,7 +32,7 @@
 	--button-icon-fill: 4d9aff !important;
 }
 
-@media (-moz-toolbar-prefers-color-scheme: dark), (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) {
 	:root[lwtheme]:not([style*='--lwt-header-image']) .tab-audio-button[soundplaying] {
 	  --button-icon-fill: lightgreen !important;
 	}
@@ -68,7 +68,7 @@
   fill: orange !important;
 }
 
-@media (-moz-toolbar-prefers-color-scheme: dark), (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) {
 	:root[lwtheme]:not([style*='--lwt-header-image']) .tab-icon-overlay[soundplaying] {
 	  fill: lightgreen !important;
 	}

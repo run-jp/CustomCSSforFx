@@ -15,7 +15,7 @@
   appearance: none !important;
 }
 
-@media not (-moz-toolbar-prefers-color-scheme: dark), not (prefers-color-scheme: dark) {
+@media not (prefers-color-scheme: dark) {
 	:root:not([lwtheme]) #nav-bar {
 	  background: var(--general_toolbar_color_navbar, inherit) !important;
 	}
@@ -45,7 +45,7 @@
 
 /* findbar: like the toolbars above, keep the light colours away from dark themes
    (the built-in dark theme no longer sets [lwtheme]) */
-@media not (-moz-toolbar-prefers-color-scheme: dark), not (prefers-color-scheme: dark) {
+@media not (prefers-color-scheme: dark) {
 	:root:not([lwtheme]) :is(.browserContainer,#viewSource) :is(findbar) {
 	  background: var(--general_toolbar_color_toolbars, inherit) !important;
 	}

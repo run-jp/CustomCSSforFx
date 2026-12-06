@@ -51,7 +51,7 @@
   background-color: rgba(0,0,0,0.1) !important
 }
 
-@media (-moz-toolbar-prefers-color-scheme: dark), (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) {
   .tab-icon-overlay:is([soundplaying], [muted], [activemedia-blocked]) {
     background-color: rgba(255,255,255,0.1) !important
   }

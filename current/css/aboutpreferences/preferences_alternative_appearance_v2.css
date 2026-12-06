@@ -18,7 +18,7 @@
 	  background-color: ThreeDFace !important;
 	}
 	
-	@media (-moz-toolbar-prefers-color-scheme: dark), (prefers-color-scheme: dark) {
+	@media (prefers-color-scheme: dark) {
 		#preferences-stack,
 		.dialogFrame,
 		.main-content {
@@ -51,7 +51,7 @@
 	  --page-nav-button-text-color: black !important;
 	}
 	
-	@media (-moz-toolbar-prefers-color-scheme: dark), (prefers-color-scheme: dark) {
+	@media (prefers-color-scheme: dark) {
 		#categories > moz-page-nav-button {
 		  --page-nav-button-text-color: white !important;
 		}
@@ -100,7 +100,7 @@
 	  margin-top: 35px !important;
 	}
 	
-	@media (-moz-toolbar-prefers-color-scheme: dark), (prefers-color-scheme: dark) {
+	@media (prefers-color-scheme: dark) {
 		#mainPrefPane {
 		  color: white !important;
 		}
