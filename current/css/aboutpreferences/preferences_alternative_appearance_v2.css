@@ -2,16 +2,9 @@
 /* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
-
 @-moz-document url(about:preferences),url-prefix(about:preferences),url(about:settings),url-prefix(about:settings) {
-
-	.category {
-	  margin-inline-start: 0px !important;
-	  padding-inline-end: 0px !important;
-	}
-
- 	#preferences-stack,.sticky-container,#search-container,
-	page {
+	#preferences-stack,
+	#search-container {
 	  appearance: none !important;
 	  background: ThreeDFace !important;
 	}
@@ -20,36 +13,20 @@
 	  background: transparent !important;
 	}
 	
-	#dialogFrame,
-	.main-content{
-	  background-color: ThreeDFace !important;
-	}
-	
-	.groupbox-body,
-	#dialogFrame{
+	.dialogFrame,
+	.main-content {
 	  background-color: ThreeDFace !important;
 	}
 	
 	@media (-moz-toolbar-prefers-color-scheme: dark), (prefers-color-scheme: dark) {
-		#preferences-stack,.sticky-container,
-		page,
-		#dialogFrame,
-		.main-content,
-		.groupbox-body,
-		#dialogFrame {
+		#preferences-stack,
+		.dialogFrame,
+		.main-content {
 		  color: white !important;
 		}
-	
 	}
-	
-	.groupbox-body{
-	  padding: 2px !important;
-	  margin: 2px !important;
-	}
-	
-	.sticky-container,
-	.search-container,
-	#search-container  {
+
+	#search-container {
 	  width: 100% !important;
 	  margin-inline: 0px !important;
 	  padding-inline: 0px !important;
@@ -61,33 +38,8 @@
 	  min-height: unset !important;
 	  margin: 3px 0 !important;
 	}
-	
-	.header-name {
-	  visibility: collapse !important;
-	}
-	
-	/* main colors category items */
-	#categories .category[selected]{
-	  background-color: #c1d2ee !important;
-	  border-inline-start-color: #c1d2ee !important;
-	  -moz-border-start-color:  #c1d2ee !important;
-	  color: black !important;
-	}
 
-	#categories .category:not([selected]):hover{
-	  background-color: #e0e8f6 !important;
-	  color: black !important;
-	}
-
-	#categories .category:not([selected]):not(:hover){
-	  color: black !important;
-	}
-
-	#categories .category {
-	  transition-duration: unset !important;
-	}
-
-	/* Fx 151+: the categories are moz-page-nav-button elements, styled in their
+	/* the categories are moz-page-nav-button elements, styled in their
 	   shadow DOM through these variables */
 	#categories > moz-page-nav-button {
 	  --page-nav-button-background-color-selected: #c1d2ee !important;
@@ -100,73 +52,12 @@
 	}
 	
 	@media (-moz-toolbar-prefers-color-scheme: dark), (prefers-color-scheme: dark) {
-
-		#categories .category:not([selected]):not(:hover){
-		  color: white !important;
-		}
-
 		#categories > moz-page-nav-button {
 		  --page-nav-button-text-color: white !important;
 		}
 	}
-	
-	/* groupbox */
-	.main-content groupbox{
-	  appearance: auto !important;
-	  -moz-default-appearance: groupbox !important;
-	}
 
-	.main-content groupbox caption {
-	  background: ThreeDFace !important;
-	  margin-inline-start: 2px !important;
-	  padding-inline-start: 2px !important;
-	  margin-inline-end: 2px !important;
-	  padding-inline-end: 2px !important;
-	}
-	
-	
-	#firefoxAccountCategory {
-	  margin-top: 20px !important;
-	  visibility: hidden !important;
-	}
-	
-	/* category icons */
-	#category-search .category-icon {
-	  list-style-image: url("./../../image/prefs_search.png") !important;
-	}
-	:is(#category-search .category-icon) > .menu-icon,
-	:is(#category-search .category-icon).menu-icon {
-	  content: url("./../../image/prefs_search.png") !important;
-	}
-	#category-general .category-icon {
-	  list-style-image: url("./../../image/prefs_general.png") !important;
-	}
-	:is(#category-general .category-icon) > .menu-icon,
-	:is(#category-general .category-icon).menu-icon {
-	  content: url("./../../image/prefs_general.png") !important;
-	}
-	#category-home .category-icon {
-	  list-style-image: url("./../../image/prefs_home.png") !important;
-	}
-	:is(#category-home .category-icon) > .menu-icon,
-	:is(#category-home .category-icon).menu-icon {
-	  content: url("./../../image/prefs_home.png") !important;
-	}
-	#category-privacy .category-icon {
-	  list-style-image: url("./../../image/prefs_privacy.png") !important; 
-	}
-	:is(#category-privacy .category-icon) > .menu-icon,
-	:is(#category-privacy .category-icon).menu-icon {
-	  content: url("./../../image/prefs_privacy.png") !important;
-	}
-	#category-sync .category-icon {
-	  list-style-image: url("./../../image/prefs_sync.png") !important;
-	}
-	:is(#category-sync .category-icon) > .menu-icon,
-	:is(#category-sync .category-icon).menu-icon {
-	  content: url("./../../image/prefs_sync.png") !important;
-	}
-	/* Fx 151+: the category icons are <img class="page-nav-icon"> in the shadow DOM of the
+	/* the category icons are <img class="page-nav-icon"> in the shadow DOM of the
 	   moz-page-nav-button elements. Rules of this sheet reach into it, but only with selectors
 	   that stay inside the shadow tree, so pick each icon by its src */
 	#categories > moz-page-nav-button[id^="category-"] {
@@ -190,13 +81,9 @@
 	img.page-nav-icon[src="chrome://browser/skin/preferences/category-privacy-security.svg"] {
 	  content: url("./../../image/prefs_privacy.png") !important;
 	}
-	/* Fx 152+: "Account and sync" shows the account avatar */
+	/* "Account and sync" shows the account avatar */
 	img.page-nav-icon:is([src="chrome://browser/skin/preferences/category-sync.svg"], [src="chrome://browser/skin/fxa/avatar-empty.svg"]) {
 	  content: url("./../../image/prefs_sync.png") !important;
-	}
-	#categories .category .category-icon {
-	  height: 32px !important;
-	  width: 32px !important;
 	}
 
 	/* alignment and text/font appearance */
@@ -207,7 +94,7 @@
 	  margin-inline-start: -20px !important;
 	}
 
-	/* Fx 152+: the pane above tucks its heading under the search field; keep the
+	/* the pane above tucks its heading under the search field; keep the
 	   one-time "Same settings, new look!" note of the Settings redesign readable */
 	.settings-redesign-promo {
 	  margin-top: 35px !important;
@@ -218,11 +105,6 @@
 		  color: white !important;
 		}
 	}
-	
-	textbox {
-	  min-height: 24px !important;
-	  height: 24px !important;
-	}
 
 	.main-content {
 	  margin-top: 20px !important;
@@ -231,33 +113,7 @@
 	  margin-inline-start: -1px !important;
 	}
 
-	.header label {
-	  font-weight: bold !important;
-	  padding-bottom: 0 !important;
-	}
-
-	.header{
-	  margin-bottom: 0px !important;
-	}
-
-
-	/* treechildren*/
-	#handlersView richlistitem,
-	#engineList treechildren::-moz-tree-row,
-	#blocklistsTree treechildren::-moz-tree-row {
-	  min-height: 24px !important;
-	}
-	
-	treecols,
-	treecol {
-	  min-height: unset !important;
-	  height: 24px !important;
-	}
-	
-
-	/* buttons / menulists */
-	button:not(.button-link):not(.close-icon),
-	menulist {
+	button:not(.button-link):not(.close-icon) {
 	  min-height: unset !important;
 	  height: unset !important;
 	  background-image: linear-gradient(to bottom, rgba(255,255,255,0.15), rgba(255,255,255,0.20),rgba(0,0,0,0.01)) !important;
@@ -268,214 +124,16 @@
 	  padding-bottom: 2px !important;
 	}
 
-	menulist{
-	  padding:2px !important;
-	}
-	
 	button:not(.button-link):not(.close-icon){
 	  appearance: auto !important;
 	  -moz-default-appearance: button !important;
 	}
 
-	menulist{
-	  appearance: auto !important;
-	  -moz-default-appearance: menulist !important;
-	}
-	
-	/* menulist popup */
-	@media all and (-moz-windows-theme:aero) {
-		menupopup menuitem {
-		  appearance: auto !important;
-		  -moz-default-appearance: menuitem !important;
-		}
-		menupopup menuitem:not([disabled]) {
-		  color: black !important;
-		}
-	}
-	
-	@media all and (-moz-windows-classic) {
-		
-		menupopup menuitem {
-		  background: white !important;
-		  padding-top: unset !important;
-		  padding-bottom: unset !important;
-		}
-		menupopup menuitem:not([disabled]) {
-		  color: black !important;
-		}
-		menupopup menuitem[selected],
-		menupopup menuitem[_moz-menuactive="true"] {
-		  background: highlight !important;
-		}
-		menupopup menuitem:not([disabled])[selected],
-		menupopup menuitem:not([disabled])[_moz-menuactive="true"] {
-		  color: white !important;
-		}
-
-	}
-	
-	/* checkbox and radio items */
-	/*checkbox .checkbox-check {
-	  appearance: unset  !important;
-	  box-shadow: unset !important;
-	}
-
-	radio .radio-check {
-	  appearance: unset !important;
-	  box-shadow: unset !important;
-	}*/
-
-	radio,
-	checkbox {
-	  padding: unset !important;
-	  margin: unset !important;
-	}
-	
-	@media not all and (-moz-windows-theme:aero) {
-	
-		checkbox image,
-		radio image {
-		  width: 14px !important;
-		  height: 14px !important;
-		  margin: 0 !important;
-		}
-	
-		#homeContentsGroup checkbox label {
-		  margin-inline-start: 2px !important;
-		}
-		
-		radio *{
-		  outline: unset !important;
-		}
-		
-	  @media all and (-moz-windows-classic) {
-	
-		checkbox image,
-		radio image {
-		  width: 10px !important;
-		  height: 10px !important;
-		}
-		checkbox {
-		  margin-top: 2px !important;
-		  margin-bottom: 2px !important;
-		}
-		
-		#homeContentsGroup checkbox label {
-		  margin-inline-start: 8px !important;
-		}
-
-	  }
-	}
-	
-	@media (min-resolution: 1.1dppx) {
-		checkbox image,
-		radio image {
-		  width: 10px !important;
-		  height: 10px !important;
-		}
-
-		#homeContentsGroup checkbox label {
-		  margin-inline-start: 6px !important;
-		}
-		
-	}
-	
-	
 	/* tweaks for small windows */
 	@media (max-width: 830px) {
-	  
-	  .category {
-		padding-inline-start: 10px !important;
-		margin-inline-end: 0px !important;
-	  }
-
 	  .main-content {
 		padding-left: 28px !important;
 		padding-right: 28px !important;
 	  }
-
 	}
-	
-	/* advanced category tabs */
-
-
-
-	
-	.sidebar-footer-list {
-	  margin-inline: 0 !important;
-	}
-	
-}
-
-/* preference sub windows */
-*[subdialog="true"] > vbox,
-*[subdialog="true"] > hbox,
-*[subdialog="true"] prefpane,
-*[subdialog="true"] .contentPane{
-  color: black !important;
-}
-
-*[subdialog="true"] textbox {
-  min-height: 24px !important;
-  height: 24px !important;
-}
-
-/* treechildren */
-*[subdialog="true"] treecols,
-*[subdialog="true"] treecol {
-  min-height: unset !important;
-  height: 20px !important;
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
-}
-*[subdialog="true"] treechildren {
-  min-height: unset !important;
-}
-
-/* buttons/menulists */
-*[subdialog="true"] button:not(.button-link),
-*[subdialog="true"] menulist{
-  min-height: unset !important;
-  height: unset !important;
-}
-
-*[subdialog="true"] button:not(.button-link):not(.close-icon){
-  appearance: auto !important;
-  -moz-default-appearance: button !important;
-}
-*[subdialog="true"] menulist{
-  appearance: auto !important;
-  -moz-default-appearance: menulist !important;
-}
-
-/* menu popup */
-@media all and (-moz-windows-theme:aero) {
-	*[subdialog="true"] menupopup menuitem {
-	  appearance: auto !important;
-	  -moz-default-appearance: menuitem !important;
-	}
-	*[subdialog="true"] menupopup menuitem:not([disabled]),
-	*[subdialog="true"] menupopup menuitem:not([disabled])[selected] {
-	  color: black !important;
-	}
-}
-@media all and (-moz-windows-classic) {
-    
-	*[subdialog="true"] menupopup menuitem {
-	  background: white !important;
-	  padding-top: unset !important;
-	  padding-bottom: unset !important;
-	}
-	*[subdialog="true"] menupopup menuitem:not([disabled]) {
-	  color: black !important;
-	}
-	*[subdialog="true"] menupopup menuitem[selected],
-	*[subdialog="true"] menupopup menuitem[_moz-menuactive="true"] {
-	  background: highlight !important;
-	}
-	*[subdialog="true"] menupopup menuitem:not([disabled])[selected],
-	*[subdialog="true"] menupopup menuitem:not([disabled])[_moz-menuactive="true"] {
-	  color: white !important;
-	}
-
 }
