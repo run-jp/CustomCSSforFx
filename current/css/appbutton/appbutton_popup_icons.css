@@ -19,17 +19,6 @@
   fill: currentColor;
 }
 
-#PanelUI-fxa-menu-syncnow-button::before {
-  content:"" !important;
-  display: block !important;
-  width: 16px !important;
-  height: 16px !important;
-  -moz-context-properties: fill;
-  background-image: url("chrome://browser/skin/sync.svg") !important;
-  background-size: 16px !important;
-  margin-inline-end: 4px !important;
-  fill: currentColor;
-}
 
 #PanelUI-fxa-menu-setup-sync-button > .toolbarbutton-icon {
   -moz-context-properties: fill;
@@ -42,39 +31,18 @@
   content: url("chrome://browser/skin/developer.svg");
 }
 
-#appMenu_helpSwitchDevice > .toolbarbutton-icon,
-#PanelUI-fxa-menu-connect-device-button > .toolbarbutton-icon {
+#appMenu_helpSwitchDevice > .toolbarbutton-icon {
   -moz-context-properties: fill;
   list-style-image: url("chrome://browser/skin/device-desktop.svg");
   padding-inline-end: 4px;
   fill: currentColor;
 }
-:is(#appMenu_helpSwitchDevice > .toolbarbutton-icon, #PanelUI-fxa-menu-connect-device-button > .toolbarbutton-icon) > .menu-icon,
-:is(#appMenu_helpSwitchDevice > .toolbarbutton-icon, #PanelUI-fxa-menu-connect-device-button > .toolbarbutton-icon).menu-icon {
+:is(#appMenu_helpSwitchDevice > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu_helpSwitchDevice > .toolbarbutton-icon).menu-icon {
   content: url("chrome://browser/skin/device-desktop.svg");
 }
 
-#PanelUI-fxa-menu-sendtab-button > .toolbarbutton-icon {
-  -moz-context-properties: fill;
-  list-style-image: url("chrome://browser/skin/fxa/send.svg");
-  padding-inline-end: 4px;
-  fill: currentColor;
-}
-:is(#PanelUI-fxa-menu-sendtab-button > .toolbarbutton-icon) > .menu-icon,
-:is(#PanelUI-fxa-menu-sendtab-button > .toolbarbutton-icon).menu-icon {
-  content: url("chrome://browser/skin/fxa/send.svg");
-}
 
-#PanelUI-fxa-menu-sync-prefs-button > .toolbarbutton-icon {
-  -moz-context-properties: fill;
-  list-style-image: url("chrome://global/skin/icons/settings.svg");
-  padding-inline-end: 4px;
-  fill: currentColor;
-}
-:is(#PanelUI-fxa-menu-sync-prefs-button > .toolbarbutton-icon) > .menu-icon,
-:is(#PanelUI-fxa-menu-sync-prefs-button > .toolbarbutton-icon).menu-icon {
-  content: url("chrome://global/skin/icons/settings.svg");
-}
 
 #PanelUI-fxa-menu-account-signout-button > .toolbarbutton-icon {
   -moz-context-properties: fill;
