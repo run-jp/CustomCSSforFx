@@ -1,8 +1,8 @@
 /* Firefox userChrome.css tweaks ********************************************************/
-/* Github: https://github.com/aris-t2/customcssforfx ************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
-/* See https://github.com/Aris-t2/CustomCSSforFx/discussions/722#discussioncomment-12420116 by Speravir */
+/* See Aris-t2/CustomCSSforFx#722 by Speravir */
 
 /* Fx 136+ */ 
 .tab-audio-button[soundplaying] {
@@ -32,7 +32,7 @@
 	--button-icon-fill: 4d9aff !important;
 }
 
-@media (-moz-toolbar-prefers-color-scheme: dark), (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) {
 	:root[lwtheme]:not([style*='--lwt-header-image']) .tab-audio-button[soundplaying] {
 	  --button-icon-fill: lightgreen !important;
 	}
@@ -68,7 +68,7 @@
   fill: orange !important;
 }
 
-@media (-moz-toolbar-prefers-color-scheme: dark), (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) {
 	:root[lwtheme]:not([style*='--lwt-header-image']) .tab-icon-overlay[soundplaying] {
 	  fill: lightgreen !important;
 	}

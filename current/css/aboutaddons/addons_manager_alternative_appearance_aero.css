@@ -1,5 +1,5 @@
 /* Firefox userContent.css tweaks *******************************************************/
-/* Github: https://github.com/aris-t2/customcssforfx ************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
 
@@ -10,9 +10,6 @@
 	url-prefix(chrome://mozapps/content/extensions/aboutaddons.xhtml) {
 
 
-	#addons-page {
-	  background: linear-gradient(to bottom right, #edf6ff,#dbeaf9,#edf6ff,#dbeaf9) !important;
-	}
 	
 	:root{
 	  --in-content-page-background: #edf6ff !important;
@@ -28,7 +25,7 @@
 	}
 	
 	
-	@media (-moz-toolbar-prefers-color-scheme: dark), (prefers-color-scheme: dark) {
+	@media (prefers-color-scheme: dark) {
 		
 	  :root{
 		--in-content-page-background: rgb(28,27,34) !important;

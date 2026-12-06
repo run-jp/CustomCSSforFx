@@ -1,5 +1,5 @@
 /* Firefox userContent.css tweaks *******************************************************/
-/* Github: https://github.com/aris-t2/customcssforfx ************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
 
@@ -10,7 +10,7 @@
 	.navigation, #preferences-body,
 	window > stack > hbox,
 	#preferences-stack,
-	page, page .dialogBox .groupbox-title {
+	page {
 	  background: #edf6ff !important;
 	}
 	

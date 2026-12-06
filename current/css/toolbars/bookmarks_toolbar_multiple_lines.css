@@ -1,5 +1,5 @@
 /* Firefox userChrome.css tweaks ********************************************************/
-/* Github: https://github.com/aris-t2/customcssforfx ************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
 
@@ -35,13 +35,6 @@
   contain: none !important;
 }
 
-#PlacesToolbarItems > .scrollbox-innerbox {
-  display: flex;
-  flex-wrap: wrap; 
-  overflow-x: hidden !important;
-  overflow-y: visible !important;
-  max-height: calc(var(--bookmark_items_height)*(var(--bookmark_items_lines))) !important
-}
 
 #personal-bookmarks #PlacesToolbar {
   display: flex;

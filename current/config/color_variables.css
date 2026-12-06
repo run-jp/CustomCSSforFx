@@ -1,5 +1,5 @@
 /* Firefox userChrome.css tweaks ********************************************************/
-/* Github: https://github.com/aris-t2/customcssforfx ************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
 
@@ -19,8 +19,6 @@
   --general_toolbar_text_color: inherit !important;
   --general_toolbar_text_shadow: transparent !important;
   --tabs_toolbar_color_tabs_not_on_top: linear-gradient(#f9f9fa,#f9f9fa) !important;  /* (to bottom,#FFCC99,#FFCC99) */
-  --tabs_toolbar_border-tnot_normal_mode_size: 1px !important;
-  --tabs_toolbar_border-tnot_normal_mode: var(--tabs-border-color) !important;
   --colored_menubar_background_image: linear-gradient(#f9f9fa,#f9f9fa) !important;  /* (to bottom,#FFCC99,#FFCC99) */
   --colored_menubar_text_color: black !important;
   --statusbar_background_color: linear-gradient(#f9f9fa,#f9f9fa) !important;

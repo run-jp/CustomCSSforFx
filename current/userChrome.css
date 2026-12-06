@@ -1,14 +1,13 @@
 /*===============================================================================
   Firefox userChrome.css tweaks: main file
-  
-  Custom CSS for Firefox 140+
-  Current version: 4.7.5
 
+  Custom CSS for Firefox 153
+  Release: firefox-153-2026-12-06 (unofficial personal fork, compatibility fixes only)
+  Based on CustomCSSforFx v4.7.5 by Aris-t2
+  Releases: https://github.com/run-jp/CustomCSSforFx/releases
   Based on 'Classic Theme Restorer' & 'Classic Toolbar Buttons' add-ons CSS code 
-  Github: https://github.com/aris-t2/customcssforfx
-  Change-log: https://github.com/aris-t2/customcssforfx/commits/
 
-  
+
   Firefox requires the following preference to be enabled for custom styles to be loaded:
   
     'about:config > toolkit.legacyUserProfileCustomizations.stylesheets > true'
@@ -814,6 +813,8 @@
    -------
    
    [!] sidebar_header_icons.css adds icons to the popup
+   [!] sidebar_header_* options style the header of the old sidebar (sidebar.revamp = false);
+       they have no effect with the new sidebar
 */
 
 /* @import "./css/generalui/sidebar_items_compact.css"; /**/

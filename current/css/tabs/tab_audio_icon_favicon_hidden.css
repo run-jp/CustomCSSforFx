@@ -1,10 +1,10 @@
 /* Firefox userChrome.css tweaks ********************************************************/
-/* Github: https://github.com/aris-t2/customcssforfx ************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
 
-/* See https://github.com/Aris-t2/CustomCSSforFx/discussions/722#discussioncomment-12481547 and
-   https://github.com/Aris-t2/CustomCSSforFx/discussions/722#discussioncomment-12505305
+/* See Aris-t2/CustomCSSforFx#722 and
+   Aris-t2/CustomCSSforFx#722
 */
 
 .tabbrowser-tab:not([pinned]):not([crashed]):is([soundplaying], [muted], [activemedia-blocked]) .tab-icon-image {

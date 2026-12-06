@@ -1,5 +1,5 @@
 /* Firefox userChrome.css tweaks ********************************************************/
-/* Github: https://github.com/aris-t2/customcssforfx ************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
 
@@ -28,6 +28,6 @@
   content: url(../../image/tracking-protection.svg) !important;
 }
 
-#main-window[lwt-toolbar-field-brighttext] :is(#urlbar-input-container,.urlbar-input-container)[pageproxystate="valid"] > #tracking-protection-icon-container > #tracking-protection-icon-box > #tracking-protection-icon {
+#main-window[lwt-toolbar-field="dark"] :is(#urlbar-input-container,.urlbar-input-container)[pageproxystate="valid"] > #tracking-protection-icon-container > #tracking-protection-icon-box > #tracking-protection-icon {
   filter: invert(1) !important;
 }

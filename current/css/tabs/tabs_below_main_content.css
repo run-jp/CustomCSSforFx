@@ -1,5 +1,5 @@
 /* Firefox userChrome.css tweaks ********************************************************/
-/* Github: https://github.com/aris-t2/customcssforfx ************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
 
@@ -12,7 +12,6 @@
 :root{
   --tab_below_main_content_bottom_margin: calc(4px + var(--tab-min-height));
   --tab_below_main_content_toolbar_height: calc(3px + var(--tab-min-height));
-  --tab_below_main_content_top_margin: -3px;
 }
 
 
@@ -22,7 +21,7 @@
   bottom: 0;
   width: 100vw;
   background-clip: padding-box;
-  color: var(--toolbar-text-color, var(--toolbar-color));
+  color: var(--toolbar-text-color);
   min-height: 0 !important;
   height: var(--tab_below_main_content_toolbar_height) !important;
   max-height: unset !important;
@@ -42,16 +41,16 @@
   z-index: 3 !important;
 }
 
-#main-window:is([tabsintitlebar],[customtitlebar]):not([sizemode="fullscreen"]):not([inDOMFullscreen="true"]) #toolbar-menubar[inactive] ~ #nav-bar {
+#main-window:is([customtitlebar]):not([sizemode="fullscreen"]):not([inDOMFullscreen="true"]) #toolbar-menubar[inactive] ~ #nav-bar {
   padding-top: 24px !important;
 }
 
 #toolbar-menubar,
-#main-window:is([tabsintitlebar],[customtitlebar])[sizemode="fullscreen"] #nav-bar {
+#main-window:is([customtitlebar])[sizemode="fullscreen"] #nav-bar {
   padding-inline-end: 140px !important;
 }
 
-#main-window:is([tabsintitlebar],[customtitlebar])[sizemode="fullscreen"] #toolbar-menubar[inactive] ~ #nav-bar {
+#main-window:is([customtitlebar])[sizemode="fullscreen"] #toolbar-menubar[inactive] ~ #nav-bar {
   padding-top: initial !important;
 }
 
@@ -63,13 +62,13 @@
 :root[lwtheme] :not([inDOMFullscreen="true"]) #navigator-toolbox #TabsToolbar {
   background-repeat: no-repeat !important;
   background-position: bottom left !important;
-  background-color: var(--toolbar-background-color, var(--toolbar-bgcolor)) !important;
+  background-color: var(--toolbar-background-color) !important;
   background-image: var(--lwt-header-image) !important;
 }
 
 /* caption button position in maximized mode after moving to the top */
-#main-window:is([tabsintitlebar],[customtitlebar]):not([inDOMFullscreen="true"]) #toolbar-menubar ~ #TabsToolbar .titlebar-buttonbox-container,
-#main-window:is([tabsintitlebar],[customtitlebar])[sizemode="maximized"]:not([inDOMFullscreen="true"]) #TabsToolbar .titlebar-buttonbox-container {
+#main-window:is([customtitlebar]):not([inDOMFullscreen="true"]) #toolbar-menubar ~ #TabsToolbar .titlebar-buttonbox-container,
+#main-window:is([customtitlebar])[sizemode="maximized"]:not([inDOMFullscreen="true"]) #TabsToolbar .titlebar-buttonbox-container {
   top: 0 !important;
 }
 
@@ -81,7 +80,7 @@
 /* macOS support*/
 @media (-moz-platform: macos) {
 	
-  #main-window:is([tabsintitlebar],[customtitlebar]):not([sizemode="fullscreen"]):not([inDOMFullscreen="true"]) #navigator-toolbox {
+  #main-window:is([customtitlebar]):not([sizemode="fullscreen"]):not([inDOMFullscreen="true"]) #navigator-toolbox {
     padding-top: 24px !important;
   }
 

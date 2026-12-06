@@ -1,5 +1,5 @@
 /* Firefox userChrome.css tweaks ********************************************************/
-/* Github: https://github.com/aris-t2/customcssforfx ************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
 /****************************************************************************************/
@@ -77,13 +77,6 @@
 
 @media not -moz-pref("sidebar.verticalTabs") {
 
-  .scrollbox-clip[orient="horizontal"],
-  #tabbrowser-arrowscrollbox{
-    overflow: -moz-hidden-unscrollable;
-    display: block;
-    --scrollbutton-display-model: none;
-  }
-
   .tabbrowser-tab{
     height: var(--tab-min-height_mlt);
   }
@@ -120,9 +113,6 @@
     margin-block: unset !important;
   }
 
-  box.scrollbox-clip[orient="horizontal"] {
-    display: inline !important;
-  }
 
   .tab-label-container {
     height: unset !important;

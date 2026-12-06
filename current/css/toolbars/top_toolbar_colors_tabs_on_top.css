@@ -1,5 +1,5 @@
 /* Firefox userChrome.css tweaks ********************************************************/
-/* Github: https://github.com/aris-t2/customcssforfx ************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
 
@@ -49,8 +49,8 @@
 :root:not([lwtheme]):-moz-window-inactive .titlebar-button.titlebar-close:hover,
 #tabbrowser-arrowscrollbox::part(scrollbutton-up),
 #tabbrowser-arrowscrollbox::part(scrollbutton-down),
-arrowscrollbox:not([clicktoscroll="true"]) > .scrollbutton-up,
-arrowscrollbox:not([clicktoscroll="true"]) > .scrollbutton-up:not([disabled]):hover {
+arrowscrollbox:not([clicktoscroll]) > .scrollbutton-up,
+arrowscrollbox:not([clicktoscroll]) > .scrollbutton-up:not([disabled]):hover {
   fill: CurrentColor !important;
 }
 

@@ -1,5 +1,5 @@
 /* Firefox userContent.css tweaks *******************************************************/
-/* Github: https://github.com/aris-t2/customcssforfx ************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
 
@@ -7,27 +7,6 @@
 	url-prefix(chrome://mozapps/content/extensions/aboutaddons.html),
 	url-prefix(chrome://mozapps/content/extensions/aboutaddons.xhtml) {
 
-	#categories .category[name="available-updates"][disabled],
-	#category-availableUpdates[disabled] {
-	  overflow: visible !important;
-	  height: 48px !important;
-	  min-height: 48px !important;
-	  opacity: 1 !important;
-	  transition-property: unset !important;
-	  transition-duration: unset !important;
-	  -moz-user-input: unset !important;
-	}
-	
-	#categories .category[name="available-updates"][hidden],
-	#category-availableUpdates[hidden] {
-	  opacity: 1 !important;
-	  min-height: 48px !important;
-	  height: 48px !important;
-	  display: inherit !important;
-	  transition: unset !important;
-	}
-
-	/* Fx 153+ */
 	categories-box moz-page-nav-button#category-available-updates[hidden] {
 	  display: flex !important;
 	}

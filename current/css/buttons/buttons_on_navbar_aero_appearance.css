@@ -1,5 +1,5 @@
 /* Firefox userChrome.css tweaks ********************************************************/
-/* Github: https://github.com/aris-t2/customcssforfx ************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
 
@@ -38,10 +38,8 @@
 }
 
 #nav-bar :is(#nav-bar-customization-target,#PanelUI-button) toolbarbutton:not([disabled]):hover .toolbarbutton-badge-stack .toolbarbutton-icon,
-#nav-bar :is(#nav-bar-customization-target,#PanelUI-button) toolbarbutton:not([disabled]):is([open],[checked],:hover:active,:active) .toolbarbutton-badge-stack .toolbarbutton-icon,
-/*#nav-bar :is(#nav-bar-customization-target,#PanelUI-button) .unified-extensions-item toolbarbutton:not([disabled]):is(:hover,[open],[checked],:hover:active,:active) :is(.toolbarbutton-badge-stack,.toolbarbutton-icon),*/
-#nav-bar :is(#nav-bar-customization-target,#PanelUI-button) #activity_throbber:not([disabled]):hover :is(.toolbarbutton-badge-stack,.toolbarbutton-icon),
-#nav-bar :is(#nav-bar-customization-target,#PanelUI-button) #activity_throbber:not([disabled]):is([open],[checked],:hover:active,:active) :is(.toolbarbutton-badge-stack,.toolbarbutton-icon) {
+#nav-bar :is(#nav-bar-customization-target,#PanelUI-button) toolbarbutton:not([disabled]):is([open],[checked],:hover:active,:active) .toolbarbutton-badge-stack .toolbarbutton-icon
+/*,#nav-bar :is(#nav-bar-customization-target,#PanelUI-button) .unified-extensions-item toolbarbutton:not([disabled]):is(:hover,[open],[checked],:hover:active,:active) :is(.toolbarbutton-badge-stack,.toolbarbutton-icon)*/ {
   background: unset !important;
   background-image:	unset !important;
   border-radius: unset !important;

@@ -1,9 +1,9 @@
 /* Firefox userChrome.css tweaks ********************************************************/
-/* Github: https://github.com/aris-t2/customcssforfx ************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
 
-:is(.browserContainer, #viewSource) .findbar-container :is(spacer, .findbar-find-fast[anonid="match-case-status"]) {
+:is(.browserContainer, #viewSource) .findbar-container :is(spacer) {
   visibility: collapse;
 }
 
@@ -22,7 +22,7 @@
   font-size: 14px !important;
 }
 
-:is(.browserContainer,#viewSource) :is(findbar,#FindToolbar) {
+:is(.browserContainer,#viewSource) :is(findbar) {
   order: -1 !important;
   margin-top: -1px !important;
   box-shadow: unset !important;
@@ -33,24 +33,23 @@
   /*background-image: unset !important;*/
 }
 
-:root[lwtheme] :is(.browserContainer,#viewSource) :is(findbar,#FindToolbar) {
+:root[lwtheme] :is(.browserContainer,#viewSource) :is(findbar) {
   appearance: none !important;
-  border: 1px solid var(--tabs-border-color) !important;
   border-top: 0px solid transparent !important;
   padding-block: 0 !important;
   border: unset !important;
 }
 
-:root[lwtheme] :is(.browserContainer,#viewSource) :is(findbar,#FindToolbar) .findbar-container {
+:root[lwtheme] :is(.browserContainer,#viewSource) :is(findbar) .findbar-container {
   appearance: none !important;
-  /*background-image: linear-gradient(to bottom, var(--toolbar-background-color, var(--toolbar-bgcolor)),var(--toolbar-background-color, var(--toolbar-bgcolor))) !important;*/*/
+  /*background-image: linear-gradient(to bottom, var(--toolbar-background-color),var(--toolbar-background-color)) !important;*/*/
   margin-inline-end: -26px !important;
   padding-inline-end: 26px !important;
   margin-inline-start: -26px !important;
   padding-inline-start: 26px !important;
 }
 
-:root[lwtheme] :is(.browserContainer,#viewSource) :is(findbar,#FindToolbar) .findbar-container hbox[anonid="findbar-textbox-wrapper"] {
+:root[lwtheme] :is(.browserContainer,#viewSource) :is(findbar) .findbar-container hbox[anonid="findbar-textbox-wrapper"] {
   padding-inline-start: 8px;
 }
 
@@ -64,15 +63,15 @@
   font-style: italic !important;
 }
 
-:root[lwtheme]:not(:-moz-lwtheme-brighttext) :is(.browserContainer, #viewSource) .findbar-find-status {
+:root[lwtheme]:not([lwtheme-brighttext]) :is(.browserContainer, #viewSource) .findbar-find-status {
   color: red !important;
 }
 
-:root[lwtheme]:not(:-moz-lwtheme-brighttext) :is(.browserContainer, #viewSource) .found-matches {
+:root[lwtheme]:not([lwtheme-brighttext]) :is(.browserContainer, #viewSource) .found-matches {
   color: green !important;
 }
 
-:root[lwtheme]:-moz-lwtheme-brighttext :is(.browserContainer, #viewSource) :is(.findbar-find-status,.found-matches) {
+:root[lwtheme][lwtheme-brighttext] :is(.browserContainer, #viewSource) :is(.findbar-find-status,.found-matches) {
   color: white !important;
 }
 
@@ -82,6 +81,3 @@
 	}
 }
 
-.browserContainer > findbar > #findbar-close-container {
-  background-color: unset !important;
-}

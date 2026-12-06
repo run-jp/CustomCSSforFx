@@ -1,5 +1,5 @@
 /* Firefox userChrome.css tweaks ********************************************************/
-/* Github: https://github.com/aris-t2/customcssforfx ************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
 
@@ -9,7 +9,7 @@
 }
 
 /* keep the light colours away from dark themes (the built-in dark theme sets no [lwtheme]) */
-@media not (-moz-toolbar-prefers-color-scheme: dark), not (prefers-color-scheme: dark) {
+@media not (prefers-color-scheme: dark) {
 	:root:not([lwtheme]) #toolbar-menubar {
 	  background-image: var(--colored_menubar_background_image) !important;
 	}
@@ -21,7 +21,7 @@
 }
 
 :root[lwtheme]:not([style*='--lwt-header-image']) #toolbar-menubar {
-  background-image: linear-gradient(var(--toolbar-background-color, var(--toolbar-bgcolor)),var(--toolbar-background-color, var(--toolbar-bgcolor))) !important;
+  background-image: linear-gradient(var(--toolbar-background-color),var(--toolbar-background-color)) !important;
   border: 0px !important;
   margin-bottom: -1px !important;
 }
@@ -31,12 +31,12 @@
 }
 
 /* the text colour belongs to the colours of the menu bar: none of them with dark themes */
-@media (-moz-platform: windows) and (not (-moz-toolbar-prefers-color-scheme: dark)), (-moz-platform: windows) and (not (prefers-color-scheme: dark)) {
-  #main-window:is([tabsintitlebar],[customtitlebar]) :is(#titlebar-min, .titlebar-min, .titlebar-max, .titlebar-restore) .toolbarbutton-icon,
-  #main-window:is([tabsintitlebar],[customtitlebar]) #titlebar-max .toolbarbutton-icon,
-  #main-window:is([tabsintitlebar],[customtitlebar]) :is(#titlebar-close, .titlebar-close):not(:hover) .toolbarbutton-icon,
+@media (-moz-platform: windows) and (not (prefers-color-scheme: dark)) {
+  #main-window:is([customtitlebar]) :is(#titlebar-min, .titlebar-min, .titlebar-max, .titlebar-restore) .toolbarbutton-icon,
+  #main-window:is([customtitlebar]) #titlebar-max .toolbarbutton-icon,
+  #main-window:is([customtitlebar]) :is(#titlebar-close, .titlebar-close):not(:hover) .toolbarbutton-icon,
   /* Fx 141+: the caption buttons draw a glyph of the Segoe Fluent Icons font in ::before, in the button's color */
-  #main-window:is([tabsintitlebar],[customtitlebar]) :is(.titlebar-min, .titlebar-max, .titlebar-restore, .titlebar-close:not(:hover)) {
+  #main-window:is([customtitlebar]) :is(.titlebar-min, .titlebar-max, .titlebar-restore, .titlebar-close:not(:hover)) {
 	fill: var(--colored_menubar_text_color) !important;
 	color: var(--colored_menubar_text_color) !important;
 	stroke: var(--colored_menubar_text_color) !important;
@@ -48,14 +48,14 @@
   box-shadow: unset !important;
 }
 
-@media (-moz-platform: windows) and (not (-moz-toolbar-prefers-color-scheme: dark)), (-moz-platform: windows) and (not (prefers-color-scheme: dark)) {
+@media (-moz-platform: windows) and (not (prefers-color-scheme: dark)) {
 	:root:not([lwtheme]) #main-menubar > menu:not(:is(:hover,[open],[_moz-menuactive])) > :is(label,description) {
 	  color: var(--colored_menubar_text_color) !important;
 	}
 }
 
 @media (-moz-platform: windows) {
-	:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #main-menubar > menu:not(:is(:hover,[open],[_moz-menuactive])) > :is(label,description) {
+	:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #main-menubar > menu:not(:is(:hover,[open],[_moz-menuactive])) > :is(label,description) {
 	  color: white !important;
 	}
 
@@ -75,7 +75,7 @@
 	:root:not([lwtheme]) #main-menubar > menu[open] {
 	  color: var(--colored_menubar_text_color) !important;
 	}
-	:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #main-menubar > menu:not([open]) > :is(label,description) {
+	:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #main-menubar > menu:not([open]) > :is(label,description) {
 	  color: white !important;
 	}
 

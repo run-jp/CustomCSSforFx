@@ -1,17 +1,17 @@
 /* Firefox userChrome.css tweaks ********************************************************/
-/* Github: https://github.com/aris-t2/customcssforfx ************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
 
 /* dropmarker icon / arrow */
-#main-window:is([tabsintitlebar],[customtitlebar]) #navigator-toolbox #PanelUI-button .toolbarbutton-icon {
+#main-window:is([customtitlebar]) #navigator-toolbox #PanelUI-button .toolbarbutton-icon {
   list-style-image: url("../../image/nightly.png") !important;
   width: 16px !important;
   padding-top: 2px !important;
   padding-bottom: 2px !important;
 }
-:is(#main-window:is([tabsintitlebar],[customtitlebar]) #navigator-toolbox #PanelUI-button .toolbarbutton-icon) > .menu-icon,
-:is(#main-window:is([tabsintitlebar],[customtitlebar]) #navigator-toolbox #PanelUI-button .toolbarbutton-icon).menu-icon {
+:is(#main-window:is([customtitlebar]) #navigator-toolbox #PanelUI-button .toolbarbutton-icon) > .menu-icon,
+:is(#main-window:is([customtitlebar]) #navigator-toolbox #PanelUI-button .toolbarbutton-icon).menu-icon {
   content: url("../../image/nightly.png") !important;
 }
 

@@ -1,19 +1,16 @@
 /* Firefox userChrome.css tweaks ********************************************************/
-/* Github: https://github.com/aris-t2/customcssforfx ************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
 
 :root {
-  --toolbarbutton-inner-padding: 8px !important;
   --toolbarbutton-padding-inner: 8px !important;
 }
 
 :root[uidensity="compact"]{
-  --toolbarbutton-inner-padding: 6px !important;
   --toolbarbutton-padding-inner: 6px !important;
 }
 
 :root[uidensity="touch"]{
-  --toolbarbutton-inner-padding: 9px !important;
   --toolbarbutton-padding-inner: 9px !important;
 }

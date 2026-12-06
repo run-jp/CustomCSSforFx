@@ -1,9 +1,9 @@
 /* Firefox userChrome.css tweaks ********************************************************/
-/* Github: https://github.com/aris-t2/customcssforfx ************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
 
-/* hide page action (three dots) button */
-#urlbar-container #page-report-button{
-  visibility: collapse !important;
+/* hide the blocked pop-ups icon in the location bar */
+#blocked-permissions-container > .popup-icon {
+  display: none !important;
 }

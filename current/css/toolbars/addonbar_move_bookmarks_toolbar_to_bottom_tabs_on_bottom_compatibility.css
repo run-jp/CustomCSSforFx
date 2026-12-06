@@ -1,5 +1,5 @@
 /* Firefox userChrome.css tweaks ********************************************************/
-/* Github: https://github.com/aris-t2/customcssforfx ************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
 
@@ -7,6 +7,6 @@
   bottom: 27px !important;
 }
 
-#main-window:not([chromehidden*="toolbar"]) :is(.browserContainer,#viewSource) :is(findbar,#FindToolbar){
+#main-window:not([chromehidden*="toolbar"]) :is(.browserContainer,#viewSource) :is(findbar){
   margin-bottom: 27px !important;
 }

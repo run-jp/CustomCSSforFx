@@ -1,5 +1,5 @@
 /* Firefox userChrome.css tweaks ********************************************************/
-/* Github: https://github.com/aris-t2/customcssforfx ************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
 
@@ -10,8 +10,6 @@
   --general_toolbar_text_color: white !important;
   --general_toolbar_text_shadow: black !important;
   --tabs_toolbar_color_tabs_not_on_top: linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)) !important;
-  --tabs_toolbar_border-tnot_normal_mode_size: 0px !important;
-  --tabs_toolbar_border-tnot_normal_mode: var(--tabs-border-color) !important;
   --colored_menubar_background_image: linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)) !important;
   --colored_menubar_text_color: white !important;
   --statusbar_background_color: linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)) !important;
@@ -36,28 +34,28 @@
 }
 
 /* navigation toolbar background */
-#nav-bar:not(:-moz-lwtheme) {
+:root:not([lwtheme]) #nav-bar {
   background: unset !important;
   border: unset !important;
   box-shadow: unset !important;
 }
 
 /* toolbar background */
-toolbar:not(#TabsToolbar):not(#toolbar-menubar):not(#nav-bar):not(:-moz-lwtheme) {
+:root:not([lwtheme]) toolbar:not(#TabsToolbar):not(#toolbar-menubar):not(#nav-bar) {
   background: unset !important;
   border: unset !important;
   box-shadow: unset !important;
 }
 
 /* hide toolbar shadow */
-#nav-bar:not(:-moz-lwtheme),
-toolbar:not(#TabsToolbar):not(#toolbar-menubar):not(#nav-bar):not(:-moz-lwtheme) {
+:root:not([lwtheme]) #nav-bar,
+:root:not([lwtheme]) toolbar:not(#TabsToolbar):not(#toolbar-menubar):not(#nav-bar) {
   appearance: none !important;
   box-shadow: unset !important;
 }
 
 /* menubar */
-#main-window:not(:-moz-lwtheme) #main-menubar > menu > :is(label,description) {
+#main-window:not([lwtheme]) #main-menubar > menu > :is(label,description) {
   color: var(--general_toolbar_text_color, inherit) !important;
   text-shadow: 1px 1px 1px var(--general_toolbar_text_shadow, inherit) !important;
 }

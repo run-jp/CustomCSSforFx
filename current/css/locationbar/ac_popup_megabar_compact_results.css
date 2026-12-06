@@ -1,5 +1,5 @@
 /* Firefox userChrome.css tweaks ********************************************************/
-/* Github: https://github.com/aris-t2/customcssforfx ************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
 
@@ -47,11 +47,4 @@
    keep it there. The variable is not set before 153, so the margin is unset as before */
 #main-window:not([uidensity=compact]) #identity-box {
   margin-inline-end: var(--urlbar-input-gap) !important;
-}
-
-/* Fx 154+: Firefox puts the same gap on .urlbar-input-box instead; drop it there so the gap
-   is not doubled. Only for a loaded page: otherwise the identity box is hidden and this gap
-   is the only one. Before 153 (no --urlbar-input-gap) this keeps Firefox's own value */
-#main-window:not([uidensity=compact]) #urlbar[pageproxystate="valid"] .urlbar-input-box {
-  margin-inline-start: calc(var(--urlbar-input-gap, var(--identity-box-margin-inline, 0px)) - var(--urlbar-input-gap, 0px)) !important;
 }

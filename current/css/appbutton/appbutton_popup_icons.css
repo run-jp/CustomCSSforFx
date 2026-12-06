@@ -1,5 +1,5 @@
 /* Firefox userChrome.css tweaks ********************************************************/
-/* Github: https://github.com/aris-t2/customcssforfx ************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
 
@@ -231,7 +231,7 @@
   content: url("chrome://browser/skin/translations.svg");
 }
 
-:is(#appMenu-zoom-controls,#appMenu-zoom-controls2)::before {
+:is(#appMenu-zoom-controls)::before {
   content:"" !important;
   display: block !important;
   width: 16px !important;
@@ -297,18 +297,6 @@
   content: url("chrome://browser/skin/customize.svg");
 }
 
-/* Fx 154+: "Edit PDF..." in More tools */
-#appmenu-edit-pdf-button > .toolbarbutton-icon {
-  -moz-context-properties: fill;
-  list-style-image: url("chrome://global/skin/icons/edit.svg");
-  padding-inline-end: 4px;
-  fill: currentColor;
-}
-:is(#appmenu-edit-pdf-button > .toolbarbutton-icon) > .menu-icon,
-:is(#appmenu-edit-pdf-button > .toolbarbutton-icon).menu-icon {
-  content: url("chrome://global/skin/icons/edit.svg");
-}
-
 #PanelUI-bookmarks #panelMenuBookmarkThisPage > .toolbarbutton-icon {
   -moz-context-properties: fill;
   list-style-image: url("chrome://browser/skin/bookmark.svg");
@@ -365,14 +353,14 @@
 }
 
 #PanelUI-history #appMenuClearRecentHistory > .toolbarbutton-icon,
-#PanelUI-history :is(#appMenuRestoreSession,#appMenu-restoreSession) > .toolbarbutton-icon {
+#PanelUI-history :is(#appMenu-restoreSession) > .toolbarbutton-icon {
   -moz-context-properties: fill;
   list-style-image: url("chrome://browser/skin/forget.svg");
   padding-inline-end: 4px;
   fill: currentColor;
 }
-:is(#PanelUI-history #appMenuClearRecentHistory > .toolbarbutton-icon, #PanelUI-history :is(#appMenuRestoreSession,#appMenu-restoreSession) > .toolbarbutton-icon) > .menu-icon,
-:is(#PanelUI-history #appMenuClearRecentHistory > .toolbarbutton-icon, #PanelUI-history :is(#appMenuRestoreSession,#appMenu-restoreSession) > .toolbarbutton-icon).menu-icon {
+:is(#PanelUI-history #appMenuClearRecentHistory > .toolbarbutton-icon, #PanelUI-history :is(#appMenu-restoreSession) > .toolbarbutton-icon) > .menu-icon,
+:is(#PanelUI-history #appMenuClearRecentHistory > .toolbarbutton-icon, #PanelUI-history :is(#appMenu-restoreSession) > .toolbarbutton-icon).menu-icon {
   content: url("chrome://browser/skin/forget.svg");
 }
 
@@ -569,20 +557,20 @@
 	padding-inline-start: 8px !important;
 }
 
-:root[lwtheme]:-moz-lwtheme-brighttext #appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"]:not([checked]) > image.toolbarbutton-icon,
-:root[lwtheme]:-moz-lwtheme-brighttext #appmenu-developer-tools-view toolbarbutton[key="key_inspector"] > image.toolbarbutton-icon,
-:root[lwtheme]:-moz-lwtheme-brighttext #appmenu-developer-tools-view toolbarbutton[key="key_webconsole"] > image.toolbarbutton-icon,
-:root[lwtheme]:-moz-lwtheme-brighttext #appmenu-developer-tools-view toolbarbutton[key="key_jsdebugger"] > image.toolbarbutton-icon,
-:root[lwtheme]:-moz-lwtheme-brighttext #appmenu-developer-tools-view toolbarbutton[key="key_netmonitor"] > image.toolbarbutton-icon,
-:root[lwtheme]:-moz-lwtheme-brighttext #appmenu-developer-tools-view toolbarbutton[key="key_styleeditor"] > image.toolbarbutton-icon,
-:root[lwtheme]:-moz-lwtheme-brighttext #appmenu-developer-tools-view toolbarbutton[key="key_performance"] > image.toolbarbutton-icon,
-:root[lwtheme]:-moz-lwtheme-brighttext #appmenu-developer-tools-view toolbarbutton[key="key_storage"] > image.toolbarbutton-icon,
-:root[lwtheme]:-moz-lwtheme-brighttext #appmenu-developer-tools-view toolbarbutton[key="key_accessibility"] > image.toolbarbutton-icon,
-:root[lwtheme]:-moz-lwtheme-brighttext #appmenu-developer-tools-view toolbarbutton[key="key_application"] > image.toolbarbutton-icon,
-:root[lwtheme]:-moz-lwtheme-brighttext #appmenu-developer-tools-view toolbarbutton[key="key_dom"] > image.toolbarbutton-icon,
-:root[lwtheme]:-moz-lwtheme-brighttext #appmenu-developer-tools-view toolbarbutton[key="key_browserConsole"] > image.toolbarbutton-icon,
-:root[lwtheme]:-moz-lwtheme-brighttext #appmenu-developer-tools-view toolbarbutton[key="key_responsiveDesignMode"] > image.toolbarbutton-icon,
-:root[lwtheme]:-moz-lwtheme-brighttext #appmenu-developer-tools-view toolbarbutton[key="key_viewSource"] > image.toolbarbutton-icon {
+:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"]:not([checked]) > image.toolbarbutton-icon,
+:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_inspector"] > image.toolbarbutton-icon,
+:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_webconsole"] > image.toolbarbutton-icon,
+:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_jsdebugger"] > image.toolbarbutton-icon,
+:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_netmonitor"] > image.toolbarbutton-icon,
+:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_styleeditor"] > image.toolbarbutton-icon,
+:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_performance"] > image.toolbarbutton-icon,
+:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_storage"] > image.toolbarbutton-icon,
+:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_accessibility"] > image.toolbarbutton-icon,
+:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_application"] > image.toolbarbutton-icon,
+:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_dom"] > image.toolbarbutton-icon,
+:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_browserConsole"] > image.toolbarbutton-icon,
+:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_responsiveDesignMode"] > image.toolbarbutton-icon,
+:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_viewSource"] > image.toolbarbutton-icon {
 	fill: currentColor !important;
 }
 
@@ -644,8 +632,8 @@
   padding-inline-start: 8px !important;
 }
 /*
-:root[lwtheme]:-moz-lwtheme-brighttext #appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"] + toolbarbutton + toolbarbutton + toolbarbutton > image.toolbarbutton-icon,
-:root[lwtheme]:-moz-lwtheme-brighttext #appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"] + toolbarbutton + toolbarbutton + toolbarbutton + toolbarbutton > image.toolbarbutton-icon {
+:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"] + toolbarbutton + toolbarbutton + toolbarbutton > image.toolbarbutton-icon,
+:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"] + toolbarbutton + toolbarbutton + toolbarbutton + toolbarbutton > image.toolbarbutton-icon {
   list-style-image: url("../../image/command-tilt.png");
   --menuitem-icon: url("../../image/command-tilt.png");
   filter: grayscale(100%) brightness(220%) !important;
@@ -663,9 +651,6 @@
 
 
 /* support for restart_item_in_menu.uc.js script */
-#appMenu-restart-button > .toolbarbutton-icon {
-  margin-inline-end: -4px !important; 
-}
 
 /**/
 #panelMenu_showAllBookmarks > .toolbarbutton-icon {
@@ -735,16 +720,6 @@
   content: url("chrome://global/skin/icons/info.svg");
 }
 
-#appMenu_help_reportSiteIssue > .toolbarbutton-icon {
-  -moz-context-properties: fill;
-  list-style-image: url("chrome://global/skin/icons/info.svg");
-  padding-inline-end: 4px;
-  fill: currentColor;
-}
-:is(#appMenu_help_reportSiteIssue > .toolbarbutton-icon) > .menu-icon,
-:is(#appMenu_help_reportSiteIssue > .toolbarbutton-icon).menu-icon {
-  content: url("chrome://global/skin/icons/info.svg");
-}
 
 #appMenu_menu_HelpPopup_reportPhishingtoolmenu > .toolbarbutton-icon {
   -moz-context-properties: fill;
@@ -770,18 +745,4 @@
 
 
 /* JS restart button*/
-#appMenu-restart-button > .toolbarbutton-icon {
-  -moz-context-properties: fill;
-  list-style-image: url("chrome://global/skin/icons/reload.svg");
-  padding-inline-start: 4px;
-  fill: currentColor;
-  transform: scaleX(-1);
-}
-:is(#appMenu-restart-button > .toolbarbutton-icon) > .menu-icon,
-:is(#appMenu-restart-button > .toolbarbutton-icon).menu-icon {
-  content: url("chrome://global/skin/icons/reload.svg");
-}
 
-#appMenu-restart-button > .toolbarbutton-text {
-  margin-inline-start: 4px !important;
-}

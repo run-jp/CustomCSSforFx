@@ -1,11 +1,9 @@
 /* Firefox userChrome.css tweaks ********************************************************/
-/* Github: https://github.com/aris-t2/customcssforfx ************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
 
 /******* button icon colors ******/
-#containers-panelmenu,
-#web-apps-button,
 #e10s-button,
 #panic-button,
 #cut-button,
@@ -31,11 +29,8 @@
 #find-button,
 #sidebar-button,
 #fullscreen-button,
-#PanelUI-customize,
 #password-notification-icon,
-#PanelUI-fxa-status,
 #sync-button,
-#tabview-button,
 #paste-button,
 #email-link-button,
 #reload-button,
@@ -44,17 +39,13 @@
 #open-file-button,
 #home-button,
 #feed-button,
-#history-button,
 #history-panelmenu,
 #library-button,
 #privatebrowsing-button,
 #print-button,
-#webide-button,
 #PanelUI-menu-button,
 #nav-bar-overflow-button,
 #bookmarks-menu-button,
-#bookmarks-button,
-#bookmarks-menu-button > .toolbarbutton-menubutton-dropmarker > .dropmarker-icon,
 #developer-button,
 #preferences-button,
 #characterencoding-button {

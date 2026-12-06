@@ -1,5 +1,5 @@
 /* Firefox userContent.css tweaks *******************************************************/
-/* Github: https://github.com/aris-t2/customcssforfx ************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
 
@@ -12,11 +12,11 @@
 	.addon-name-link[title]::after {
 	  display: block !important;
 	  content: attr(title) !important;
-	  margin-top: -22px !important;
+	  margin-top: -1lh !important;
 	}
 	
 	/* hide version number on updates category */
-	div[current-view="updates"] .addon-name-link[title]::after {
+	#page-header[current-view="updates"] ~ #main .addon-name-link[title]::after {
 	  display: none !important;
 	  visibility: collapse !important;
 	  opacity: 0 !important;

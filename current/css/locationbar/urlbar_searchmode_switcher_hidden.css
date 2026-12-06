@@ -1,10 +1,9 @@
 /* Firefox userChrome.css tweaks ********************************************************/
-/* Github: https://github.com/aris-t2/customcssforfx ************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
 
 /* Fx 151+: the switcher is a <moz-button class="searchmode-switcher"> without an id */
-#urlbar-searchmode-switcher,
 .searchmode-switcher {
   display: none !important;
 }

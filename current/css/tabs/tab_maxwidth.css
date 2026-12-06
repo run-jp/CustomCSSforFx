@@ -1,5 +1,5 @@
 /* Firefox userChrome.css tweaks ********************************************************/
-/* Github: https://github.com/aris-t2/customcssforfx ************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
 
@@ -24,7 +24,7 @@
 */
 
 /* tab max-width */
-#tabbrowser-tabs:not([overflow]):not([using-closing-tabs-spacer="true"]) .tabbrowser-tab[fadein]:not([pinned]) {
+#tabbrowser-tabs:not([overflow]):not([using-closing-tabs-spacer]) .tabbrowser-tab[fadein]:not([pinned]) {
   max-width: var(--tab_max_width) !important;
   overflow: hidden !important;
 }

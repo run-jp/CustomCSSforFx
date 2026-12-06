@@ -1,9 +1,9 @@
 /* Firefox userChrome.css tweaks ********************************************************/
-/* Github: https://github.com/aris-t2/customcssforfx ************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
 
-#PopupSearchAutoComplete :is(.search-panel-current-engine,.search-panel-current-input),
-#PopupSearchAutoComplete :is(.search-panel-current-engine,.search-panel-current-input) + menuseparator {
+#PopupSearchAutoComplete :is(.search-panel-current-engine),
+#PopupSearchAutoComplete :is(.search-panel-current-engine) + menuseparator {
   display: none !important;	
 }

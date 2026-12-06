@@ -1,11 +1,11 @@
 /* Firefox Quantum userChrome.css tweaks ************************************************/
-/* Github: https://github.com/aris-t2/customcssforfx ************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
 
 @-moz-document url-prefix(about:logins) {
 	
-  @media not (-moz-toolbar-prefers-color-scheme: dark) {
+  @media not (prefers-color-scheme: dark) {
 	html, body {
 	  background: white !important;
 	  color: black !important;
@@ -55,9 +55,6 @@
 	  box-shadow: unset !important;
 	}
 	
-	#branding-logo {
-	  height: unset !important;
-	}
 	
 	.column {
 	  max-width: unset !important;
