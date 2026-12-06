@@ -1,0 +1,30 @@
+## identifiers that vanished entirely (ccss_hits)
+  #PanelUI-fxa-menu-sync-prefs-button 2 ['css/appbutton/appbutton_popup_icons.css', 'css/appbutton/appbutton_popup_icons_colorized.css']
+## #id / .class gone as that kind (word may survive)
+#PanelUI-fxa-menu-connect-device-button 2 ['css/appbutton/appbutton_popup_icons.css', 'css/appbutton/appbutton_popup_icons_colorized.css']
+#PanelUI-fxa-menu-sendtab-button 3 ['css/appbutton/appbutton_popup_icons.css', 'css/appbutton/appbutton_popup_icons_colorized.css', 'css/generalui/send_to_device_menuitems_hidden.css']
+#PanelUI-fxa-menu-syncnow-button 2 ['css/appbutton/appbutton_popup_icons.css', 'css/appbutton/appbutton_popup_icons_colorized.css']
+.toolbar-items 2 ['css/tabs/classic_squared_tabs.css', 'css/tabs/classic_squared_tabs_australized.css']
+## var() used by CCSS whose definition is gone
+## variables CCSS overrides that Firefox stopped reading
+--page-nav-button-indicator-color 3 ['css/aboutaddons/addons_manager_alternative_appearance.css', 'css/aboutpreferences/preferences_alternative_appearance.css', 'css/aboutpreferences/preferences_alternative_appearance_v2.css']
+## [attr="true"] selectors vs toggleAttribute
+hidden value-uses 20->15 toggleAttribute 11->11  CCSS files 7
+overflowedItem value-uses 20->16 toggleAttribute 0->0  CCSS files 15
+## #id/.class newly hidden by Firefox's own CSS (display: none)
+## layout declarations (position/overflow/display/contain/box-sizing) changed for #id/.class CCSS uses
+#stop-button 23 ['css/buttons/buttons_on_navbar_squared_buttons.css', 'css/buttons/icons_colorized.css', 'css/buttons/icons_custom_icons.css']
+   - position: relative
+.icon 2 ['css/aboutnewtab/dark_appearance.css', 'css/generalui/notification_old_size.css']
+   - display: flex
+.panel-subview-body 4 ['css/buttons/buttons_on_navbar_aero_appearance.css', 'css/generalui/overflow_menu_horizontal_remove_text.css', 'css/generalui/popup_compact_menus.css']
+   + display: flex
+   + overflow-x: hidden
+   + overflow-y: auto
+.search-one-offs 4 ['css/generalui/searchbar_popup_engines_hidden.css', 'css/locationbar/ac_popup_megabar_compact_results.css', 'css/locationbar/ac_popup_megabar_search_engines_hidden.css']
+   + display: block
+.toolbarbutton-text 36 ['css/appbutton/appbutton_in_titlebar.css', 'css/appbutton/appbutton_in_titlebar_icon_only.css', 'css/appbutton/appbutton_on_navbar_color_aurora.css']
+   - display: flex !important
+   + display: block !important
+.top-site-outer 1 ['css/aboutnewtab/top_sites_larger_favicons.css']
+   + position: relative
