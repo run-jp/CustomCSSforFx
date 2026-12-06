@@ -77,11 +77,6 @@
 
 @media not -moz-pref("sidebar.verticalTabs") {
 
-  #tabbrowser-arrowscrollbox{
-    overflow: -moz-hidden-unscrollable;
-    display: block;
-  }
-
   .tabbrowser-tab{
     height: var(--tab-min-height_mlt);
   }
