@@ -63,15 +63,15 @@
   font-style: italic !important;
 }
 
-:root[lwtheme]:not(:-moz-lwtheme-brighttext) :is(.browserContainer, #viewSource) .findbar-find-status {
+:root[lwtheme]:not([lwtheme-brighttext]) :is(.browserContainer, #viewSource) .findbar-find-status {
   color: red !important;
 }
 
-:root[lwtheme]:not(:-moz-lwtheme-brighttext) :is(.browserContainer, #viewSource) .found-matches {
+:root[lwtheme]:not([lwtheme-brighttext]) :is(.browserContainer, #viewSource) .found-matches {
   color: green !important;
 }
 
-:root[lwtheme]:-moz-lwtheme-brighttext :is(.browserContainer, #viewSource) :is(.findbar-find-status,.found-matches) {
+:root[lwtheme][lwtheme-brighttext] :is(.browserContainer, #viewSource) :is(.findbar-find-status,.found-matches) {
   color: white !important;
 }
 

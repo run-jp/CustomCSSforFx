@@ -34,28 +34,28 @@
 }
 
 /* navigation toolbar background */
-#nav-bar:not(:-moz-lwtheme) {
+:root:not([lwtheme]) #nav-bar {
   background: unset !important;
   border: unset !important;
   box-shadow: unset !important;
 }
 
 /* toolbar background */
-toolbar:not(#TabsToolbar):not(#toolbar-menubar):not(#nav-bar):not(:-moz-lwtheme) {
+:root:not([lwtheme]) toolbar:not(#TabsToolbar):not(#toolbar-menubar):not(#nav-bar) {
   background: unset !important;
   border: unset !important;
   box-shadow: unset !important;
 }
 
 /* hide toolbar shadow */
-#nav-bar:not(:-moz-lwtheme),
-toolbar:not(#TabsToolbar):not(#toolbar-menubar):not(#nav-bar):not(:-moz-lwtheme) {
+:root:not([lwtheme]) #nav-bar,
+:root:not([lwtheme]) toolbar:not(#TabsToolbar):not(#toolbar-menubar):not(#nav-bar) {
   appearance: none !important;
   box-shadow: unset !important;
 }
 
 /* menubar */
-#main-window:not(:-moz-lwtheme) #main-menubar > menu > :is(label,description) {
+#main-window:not([lwtheme]) #main-menubar > menu > :is(label,description) {
   color: var(--general_toolbar_text_color, inherit) !important;
   text-shadow: 1px 1px 1px var(--general_toolbar_text_shadow, inherit) !important;
 }
