@@ -224,6 +224,8 @@ python3 -I tools/triage.py .work/out/firefox-NNN analysis/firefox-NNN.ja.md
 ### 5.8 タグと公開
 
 - タグは `firefox-<バージョン>-<日付>` の形式。日付はタグを付ける日の UTC（`date -u +%F`）。同じバージョンを後日修正した場合は、その日の新しいタグを使い、以前のタグを動かさない。
+- `firefox-153-<日付>` の系列は Firefox 153 ESR を追う。確認には最新の 153 ESR（英語版と日本語版）を使う。修正は `master` に置く。153 ESR だけに要る修正が出たときに限り、153 の最後のタグから `153esr` ブランチを作ってそこに置き、153 のタグをそのブランチに付ける。
+- タグを付ける前に、`python3 -I tools/fork_header.py <タグ名>` で `userChrome.css` と `userContent.css` のヘッダー（Firefox のバージョン、リリース名、元のプロジェクトへのクレジット、fork のリリースへのリンク）をそのリリースに合わせ、配布物に残る元のプロジェクトの URL を書き換えて、そのコミットにタグを付ける。ヘッダーはリリースのたびに更新する。配布物（`current/`）には元のプロジェクトの URL を残さない（クレジットは URL なしの名前で書く）。`release-zip.sh` は、ヘッダーがタグ名を示していないときや元のプロジェクトの URL が残っているときは ZIP を作らずに止まる。
 - GitHub Releases は明示的な依頼がある場合に作成・公開する。タグと同じリリース名を使い、対応バージョン、主な修正、非公式 fork であること、無保証であることを英語で短く書く。配布には `tools/release-zip.sh <タグ>` で作ったインストール用 ZIP（`current/` の中身を ZIP の直下に置いたもの）をリリースに添付する。
 - リリースノートの修正一覧は、153 の正式リリースまでは `Aris-t2/CustomCSSforFx` の v4.7.5(`14e12f0`)からの全修正を載せる。154 以降は、前のバージョンのリリースからの差分だけを書く。元のプロジェクトは「upstream」ではなく `Aris-t2/CustomCSSforFx` と書く。
 - push、タグの push、PR や GitHub 上のブランチの作成も、明示的な依頼がある場合に限る。`Aris-t2/CustomCSSforFx` の Issue や Discussion を参照するときは `Aris-t2/CustomCSSforFx#NNN` と書く。
@@ -268,7 +270,8 @@ python3 -I tools/triage.py .work/out/firefox-NNN analysis/firefox-NNN.ja.md
 | --- | --- |
 | `fetch-trees.sh` | Firefox のソースをバージョンごとに取得する |
 | `check-step.sh` | 静的チェックをまとめて実行する（`check-release.sh`、`check-pref.sh`、`check.sh` を呼ぶ。共通部分は `checklib.sh`） |
-| `release-zip.sh` | 対応タグからリリース用の zip を作る |
+| `release-zip.sh` | 対応タグからリリース用の zip を作る（ヘッダーと元のプロジェクトの URL を確かめる） |
+| `fork_header.py` | リリースのヘッダーを書き、配布物の元のプロジェクトの URL を書き換える（`--check` で確かめるだけ） |
 | `prefdiff.py` / `prefdiff_parse.py` | `firefox.js` の既定値の変化（正式版と Nightly） |
 | `prefledger.py` / `prefscope.py` | 台帳の設定の状態と候補、設定が切り替える CSS と当たっているモジュール |
 | `pref_resolve.py` / `mediaq.py` | CSS の `-moz-pref()` を設定値で解決したツリーを作る |

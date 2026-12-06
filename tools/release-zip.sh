@@ -7,6 +7,10 @@ set -e
 t=$1; o=${2:-.work/release}
 [ -n "$t" ] || { echo "usage: release-zip.sh <tag> [out dir]" >&2; exit 1; }
 git rev-parse -q --verify "refs/tags/$t" >/dev/null || { echo "no tag $t" >&2; exit 1; }
+# the shipped files must name this release in their header and carry no URL of the original project
+c=$(mktemp -d); trap 'rm -rf "$c"' EXIT
+git archive "$t" current | tar -x -C "$c"
+python3 -I "$(dirname "$0")/fork_header.py" "$t" "$c/current" --check || { echo "$t: header or URLs not updated (tools/fork_header.py $t)" >&2; exit 1; }
 mkdir -p "$o"
 # firefox-145-2026-12-04 -> custom_css_for_fx_145-2026-12-04.zip
 f="$o/custom_css_for_fx_${t#firefox-}.zip"
