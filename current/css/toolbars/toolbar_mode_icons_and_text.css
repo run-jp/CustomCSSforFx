@@ -217,3 +217,12 @@ toolbar:not(#TabsToolbar) .toolbarbutton-1[type="menu-button"] toolbarbutton:is(
 }
 	
 }
+
+/* high contrast: Firefox outlines the label like the icon; the label box takes the
+   button height in this mode, so only the icon keeps the outline */
+@media (forced-colors) or (prefers-contrast) {
+  toolbar:not(#TabsToolbar) .toolbarbutton-1 > .toolbarbutton-text,
+  toolbar:not(#TabsToolbar) .toolbarbutton-1[type="menu-button"] toolbarbutton > .toolbarbutton-text {
+    outline: none !important;
+  }
+}
