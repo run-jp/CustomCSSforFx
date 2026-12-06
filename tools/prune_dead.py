@@ -1,4 +1,4 @@
-# usage: python3 -I tools/prune_dead.py <token list> <CCSS current/> [--dry] [--force]
+# usage: python3 -I tools/prune_dead.py <token list> <CCSS current/> [--dry] [--force] [--decl]
 # Removes rules for names that the target Firefox version no longer has (a release supports only
 # its own Firefox version; procedure 1). The token list has one "kind name" per line:
 #   name <id or class>   attr <attribute>   elem <element>   var <--custom-property>
@@ -12,6 +12,7 @@
 #  - a dead token inside :not() / :has(), or inside :is() when dropping it lowers the specificity
 #    (--force drops those too: :not(<dead>) goes, :is() loses the dead arguments; check on screen)
 #  - var(--dead) without a fallback, and declarations that set a dead custom property
+#    (--decl removes such a declaration when it has a line of its own)
 import os, re, sys
 
 KIND = {'name': lambda n: r'(?:#|\.)' + re.escape(n) + r'(?![\w-])',
@@ -167,6 +168,8 @@ def fix_vars(text, dead_vars, report, where):
     for v in dead_vars:
         for m in re.finditer(r'var\(\s*' + re.escape(v) + r'\s*\)', text):
             report.append(f'{where}: var({v}) without a fallback at offset {m.start()}')
+        if DECL:  # a declaration on a line of its own goes with its line
+            text = re.sub(r'(?m)^[ \t]*' + re.escape(v) + r'\s*:[^;{}\n]*;[ \t]*\r?\n', '', text)
         for m in re.finditer(r'(?<![\w-])' + re.escape(v) + r'\s*:', text):
             report.append(f'{where}: sets {v}')
     return text
@@ -221,6 +224,7 @@ def prune(text, rx, dead_vars, where, report):
 
 
 FORCE = '--force' in sys.argv
+DECL = '--decl' in sys.argv
 
 
 def main():
