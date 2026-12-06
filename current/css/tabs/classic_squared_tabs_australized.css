@@ -590,3 +590,31 @@
 #tabbrowser-tabs[orient="horizontal"] {
   padding-top: 1px !important;
 }
+
+/* high contrast (Windows contrast themes): the tabs take the system button colors,
+   the selected tab the toolbar colors with the selection color as its border */
+@media (forced-colors) or (prefers-contrast) {
+  :root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:not([selected],[multiselected]),
+  :root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button) {
+    color: ButtonText !important;
+    fill: ButtonText !important;
+    text-shadow: none !important;
+  }
+  :root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button):is(:hover,:not(:hover)),
+  :root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:not([selected],[multiselected]) .tab-content:not([selected],[multiselected]) {
+    background-image: linear-gradient(ButtonFace, ButtonFace) !important;
+    border-color: ButtonText !important;
+  }
+  :root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button):hover,
+  :root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:not([selected],[multiselected]):hover .tab-content:not([selected],[multiselected]) {
+    border-color: SelectedItem !important;
+  }
+  :root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:is([selected],[multiselected]) {
+    color: var(--toolbar-text-color) !important;
+    text-shadow: none !important;
+  }
+  :root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab .tab-content:is([selected],[multiselected]) {
+    background-image: linear-gradient(var(--toolbar-background-color), var(--toolbar-background-color)) !important;
+    border-color: SelectedItem !important;
+  }
+}

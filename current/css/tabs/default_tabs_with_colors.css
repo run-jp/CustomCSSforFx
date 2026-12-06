@@ -46,3 +46,22 @@
 	}
 
 }
+
+/* high contrast (Windows contrast themes): the tabs take the system button colors,
+   the selected tab the toolbar colors */
+@media (forced-colors) or (prefers-contrast) {
+  :root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:not([selected],[multiselected]) {
+    color: ButtonText !important;
+    text-shadow: none !important;
+  }
+  :root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab > .tab-stack > .tab-background:not([selected], [multiselected]) {
+    background-image: linear-gradient(ButtonFace, ButtonFace) !important;
+  }
+  :root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:is([selected],[multiselected]) {
+    color: var(--toolbar-text-color) !important;
+    text-shadow: none !important;
+  }
+  :root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab > .tab-stack > .tab-background:is([selected], [multiselected]) {
+    background-image: linear-gradient(var(--toolbar-background-color), var(--toolbar-background-color)) !important;
+  }
+}
