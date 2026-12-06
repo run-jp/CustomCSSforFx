@@ -102,7 +102,7 @@ CSS は `cssdiff.txt`、マークアップはソースの差分を読みます�
 
 ### 5.5 検証する
 
-修正後の CSS で静的チェックを再実行し、解消した項目と残る項目を確認します。CSS のコミットを作ったら、前回のタグと修正後のコミットを指定して `node tools/syntaxcheck.js . <前回のタグ> <修正後のコミット>` を実行します。Chromium で読み込んだルール数の減少は、意図した削除か構文上の問題かを確認します。比べるのは変更したファイルと、改名・複製したファイル（元の名前の版と比べる）だけで、削除したファイルは `REMOVED` として、新しく追加したファイルは `NEW` として一覧に出るだけです（比べる前の版がなく、Chromium は Firefox 専用のルールを読み飛ばすため）。追加したファイルは、Firefox で読み込まれることと、各ルールが対象の画面や計算済みスタイルに効いていることを実機で確かめます。`@import` は数えません（Chromium の `CSSStyleSheet.replaceSync()` が読み飛ばすため）。続けて、N+1 の Firefox で修正後のコミットを読み込み、`tools/visual/selector_check.js` を `scene.py run --js` で実行します(使い方はファイルの先頭)。Firefox が読めないセレクターと未知のメディア特性が一覧に出ます。0 件になるまで直します(5.4)。`userChrome.css` や `userContent.css` などの `@import` を追加・削除したり、コメントで有効・無効を切り替えたりしたときは、対象のモジュールの読み込みの有無と、画面や計算済みスタイルへの反映が意図どおりかを実機で確かめます。
+修正後の CSS で静的チェックを再実行し、解消した項目と残る項目を確認します。CSS のコミットを作ったら、前回のタグと修正後のコミットを指定して `node tools/syntaxcheck.js . <前回のタグ> <修正後のコミット>` を実行します。Chromium で読み込んだルール数の減少は、意図した削除か構文上の問題かを確認します。比べるのは変更したファイルと、改名・複製したファイル（元の名前の版と比べる）だけで、削除したファイルは `REMOVED` として、新しく追加したファイルは `NEW` として一覧に出るだけです（比べる前の版がなく、Chromium は Firefox 専用のルールを読み飛ばすため）。追加したファイルは、Firefox で読み込まれることと、各ルールが対象の画面や計算済みスタイルに効いていることを実機で確かめます。`@import` は数えません（Chromium の `CSSStyleSheet.replaceSync()` が読み飛ばすため）。続けて、N+1 の Firefox で修正後のコミットを読み込み、`tools/visual/selector_check.js` を `scene.py run --js` で実行します(使い方はファイルの先頭)。Firefox が読めないセレクターと未知のメディア特性が一覧に出ます。0 件になるまで直します(5.4)。さらに `python3 -I tools/undefvarcheck.py <N+1 の Firefox のツリー> current` を実行し、フォールバックのない `var()` で、Firefox も CCSS も定義しない名前を 0 件にします。この参照は計算時に無効になり、色が継承値に変わるだけで、規則が消えたようには見えません。`userChrome.css` や `userContent.css` などの `@import` を追加・削除したり、コメントで有効・無効を切り替えたりしたときは、対象のモジュールの読み込みの有無と、画面や計算済みスタイルへの反映が意図どおりかを実機で確かめます。
 
 実機の画面と計算済みスタイルは、同じ条件で次の組み合わせを作って比較します。
 
@@ -286,5 +286,6 @@ python3 -I tools/triage.py .work/out/firefox-NNN analysis/firefox-NNN.ja.md
 | `syntaxcheck.js` | 変えたファイルのルール数を Chromium で比べる（`@import` は数えない。追加したファイルは一覧に出すだけ） |
 | `visual/shoot.py` / `visual/compare.py` / `visual/scene.py` / `visual/styleprobe.py` | 実機の撮影と比較、操作の撮影、計算済みスタイルの比較 |
 | `visual/selector_check.js` | Firefox が読めないセレクターと未知のメディア特性の一覧(`scene.py run --js` で実行) |
+| `undefvarcheck.py` | フォールバックのない `var()` で、Firefox も CCSS も定義しない名前の一覧 |
 | `deadcheck.py` | Firefox のソースのどこにもないセレクター・変数の棚卸し |
 | `migrate_menuitem_icon.py` / `menuicon_content.py` / `rename_vars.py` / `compat_vars.py` / `pinned_tabs_container.py` / `searchbar_new.py` / `trust_panel.py` / `media_feature_rewrite.py` / `lwtheme_selector_rewrite.py` | 一括書き換え（`migrate_menuitem_icon.py` の出力は相対 URL が効かないため、続けて `menuicon_content.py` で置き換える） |
