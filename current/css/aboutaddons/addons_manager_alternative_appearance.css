@@ -175,6 +175,7 @@
 	   shadow DOM through these variables */
 	categories-box moz-page-nav-button {
 	  --page-nav-button-indicator-color: var(--in-content-category-text-selected) !important;
+	  --page-nav-button-text-color-selected: var(--in-content-category-text-selected) !important;
 	  --page-nav-button-indicator-width: 0px !important;
 	  --page-nav-button-background-color-selected: var(--in-content-category-background-selected) !important;
 	  --page-nav-button-background-color-hover: var(--in-content-category-background-hover) !important;
