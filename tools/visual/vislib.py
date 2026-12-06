@@ -237,7 +237,8 @@ def _opt_path(n):
 
 def install_ccss(rev, profile, enable=(), disable=(), disable_all=False):
     """Exports current/ of the repository at `rev` into <profile>\\chrome and toggles @import lines
-    of userChrome.css. Returns the log lines."""
+    of userChrome.css and userContent.css (an option is looked up in both; disable_all only touches
+    userChrome.css). Returns the log lines."""
     chrome = os.path.join(profile, 'chrome')
     if os.path.exists(chrome):
         shutil.rmtree(chrome)
@@ -248,28 +249,31 @@ def install_ccss(rev, profile, enable=(), disable=(), disable_all=False):
         with tarfile.open(tar) as t:
             t.extractall(tmp, filter='data')
         shutil.move(os.path.join(tmp, 'current'), chrome)
-    uc = os.path.join(chrome, 'userChrome.css')
-    with open(uc, encoding='utf-8-sig', newline='') as f:
-        text = f.read()
+    texts = {}
+    for name in ('userChrome.css', 'userContent.css'):
+        with open(os.path.join(chrome, name), encoding='utf-8-sig', newline='') as f:
+            texts[name] = f.read()
     log = []
     if disable_all:
         pat = re.compile(r'(?m)^(@import "\./css/[^"]*\.css";)')
-        log.append(f'disable all: {len(pat.findall(text))}')
-        text = pat.sub(r'/* \1', text)
+        log.append(f'disable all: {len(pat.findall(texts["userChrome.css"]))}')
+        texts['userChrome.css'] = pat.sub(r'/* \1', texts['userChrome.css'])
+
+    def toggle(n, pat, repl, verb, err):
+        hits = [name for name, t in texts.items() if pat.search(t)]
+        if not hits:
+            raise SystemExit(f'option not found or already {err}: {n}')
+        for name in hits:
+            texts[name] = pat.sub(repl, texts[name])
+        log.append(f'{verb} {n} ({", ".join(hits)})')
+
     for n in disable:
-        pat = re.compile(r'(?m)^(@import "\./' + _opt_path(n) + r'\.css";)')
-        if not pat.search(text):
-            raise SystemExit(f'option not found or already off: {n}')
-        text = pat.sub(r'/* \1', text)
-        log.append(f'disable {n}')
+        toggle(n, re.compile(r'(?m)^(@import "\./' + _opt_path(n) + r'\.css";)'), r'/* \1', 'disable', 'off')
     for n in enable:
-        pat = re.compile(r'/\* ?(@import "\./' + _opt_path(n) + r'\.css";)')
-        if not pat.search(text):
-            raise SystemExit(f'option not found or already on: {n}')
-        text = pat.sub(r'\1', text)
-        log.append(f'enable {n}')
-    with open(uc, 'w', encoding='utf-8', newline='') as f:
-        f.write(text)
+        toggle(n, re.compile(r'/\* ?(@import "\./' + _opt_path(n) + r'\.css";)'), r'\1', 'enable', 'on')
+    for name, t in texts.items():
+        with open(os.path.join(chrome, name), 'w', encoding='utf-8', newline='') as f:
+            f.write(t)
     return log
 
 

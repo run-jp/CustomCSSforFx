@@ -496,8 +496,8 @@ def command(name, fn, ff=True):
                        help='Firefox version: <work>\\fx<fx>\\firefox.exe (default: CCSS_FX)')
         p.add_argument('--rev', default='master', help='CCSS revision (default: master)')
         p.add_argument('--name', required=True, help='file name of the capture (in <work>\\shots, without .png)')
-        p.add_argument('--enable', nargs='*', default=[], help='options to turn on (file names without .css)')
-        p.add_argument('--disable', nargs='*', default=[], help='options to turn off')
+        p.add_argument('--enable', nargs='+', action='extend', default=[], help='options to turn on (file names without .css; repeat the flag or list several)')
+        p.add_argument('--disable', nargs='+', action='extend', default=[], help='options to turn off (repeat the flag or list several)')
     return p
 
 

@@ -119,7 +119,7 @@ CSS は `cssdiff.txt`、マークアップはソースの差分を読みます�
 
 Windows 11 実機に Python 3.13 と Pillow（`python -m pip install pillow`）を用意します。環境変数 `CCSS_WORK` にリポジトリ外の作業フォルダーを指定します。比較する Firefox を `fx<バージョン>/firefox.exe` の構成でそこに配置し（英語版は `fx<バージョン>-en/`。下記）、自動更新の停止とブックマークツールバー用のテストデータ（ダミーの 90 件）は、`tools/visual/policies.json` を各バージョンの `distribution/policies.json` に写してそろえます。ツールは起動前に、この 2 つが同じかを確かめ、違えば止まります。撮影と計測の前には、90 件すべてがツールバーに並んだことも確かめ、そろわなければ失敗にします（ブックマークは 1 回目の起動では 89 件しか入らないため、どちらのツールも 1 回目の起動で取り込んでから、2 回目の起動で撮影・計測します）。実機確認ツールは起動中の Firefox を終了するため、作業中の Firefox は事前に閉じます。撮影中はマウスやキーボードを操作しません。
 
-確認は英語版（en-US）を主にします。利用者の多くは英語版で、表示名で要素を選ぶルール（`[label="Bookmarks Toolbar"]` など）や文字の長さによる収まりは、日本語版では確かめられません。英語版は `fx<バージョン>-en/` に置き、ツールには `--fx <バージョン>-en` と渡します（`scene.py` の撮影用プロファイル `profiles/fx<バージョン>-en/` は、初回に `scene.py reset --fx <バージョン>-en` で用意します）。日本語版は文字の収まりを見たいケースに絞って使います。
+確認は英語版（en-US）を主にします。利用者の多くは英語版で、表示名で要素を選ぶルール（`[label="Bookmarks Toolbar"]` など）や文字の長さによる収まりは、日本語版では確かめられません。英語版は `fx<バージョン>-en/` に置き、ツールには `--fx <バージョン>-en` と渡します（`scene.py` の撮影用プロファイル `profiles/fx<バージョン>-en/` は、初回に `scene.py reset --fx <バージョン>-en` で用意します）。日本語版（`fx<バージョン>/`、ツールには `--fx <バージョン>`）でも、どの版も 15 ケースを撮り、前の版の日本語版と比べます（日本語の表示名や文字の長さで変わる崩れを見るため）。
 
 以下は Git Bash の例です。先に `CCSS_WORK`、前回タグの `base_rev`、修正コミットの `fix_rev`（CSS 修正がなければ空のまま。A → B の比較だけを行う）を設定し、Firefox のバージョンとケースを対象に合わせます。
 
@@ -170,7 +170,7 @@ python3 -I tools/visual/scene.py newui --fx 150-en --rev "${fix_rev:-$base_rev}"
 
 必要に応じて `--enable` / `--disable` でオプションを切り替えます。`userChrome.css` で「only use one option at a time」とある組のオプションを有効にするときは、同じ組で既定で有効なものを `--disable` で外します。各コマンドの引数は `scene.py <コマンド> -h` で確認できます。`newui` は、HTTP の表示を確かめるテスト用サーバー（ポート 8765）を撮影の間だけ自分で立て、終わったら止めます。ポートが使用中なら失敗するので、手で立てたサーバーなどを止めてから実行します。`newui` は HTTPS のページ（既定は `https://www.mozilla.org/en-US/`。`--https-url` で変えられる。`https://` の URL だけを受け付ける。リダイレクトしないページを使う）とテスト用サーバーのページが読み込めたことを確かめてから撮影し、接続エラーなどで読み込めなければ失敗します。比べる撮影どうしでは同じページを使います。個別撮影ではバージョンごとの撮影用プロファイル（`profiles/fx<バージョン>/`）を使い回します。`newui` は実行前の `user.js` と `prefs.js` を退避し、終了時に（失敗したときも）その状態へ戻しますが、テーマやアドオン、`run` で変えた設定などは残るので、既定の状態から撮り直すときは `scene.py reset --fx <バージョン>` でプロファイルを作り直します（同梱の `tools/visual/user.js` だけを置き、一度起動してブックマークを取り込む）。個別撮影は起動のたびにブックマークを名前順に並べ、保存された件数とツールバーに並んだ件数がどちらも 90 件でなければ止まります。撮り直しには新しい `--name` を使い、比べるのは成功した実行の画像だけにします。`newui` は開始時に同じ名前の古い画像を消すので、失敗した実行の画像が前回の画像と混ざることはありません。
 
-`--enable` / `--disable` が切り替えるのは `userChrome.css` のオプションだけです。`userContent.css` のオプション（about: のページ、新しいタブページ）は、その `@import` を有効にした一時的なコミットを作業ブランチの外に作り（一時的なインデックスで `git commit-tree`）、`--rev` に渡します。新しいタブページは撮影用の `user.js` で無効になっていて、Marionette も中身を読み込まない設定にします。撮るときだけ撮影用プロファイルの `user.js` に `browser.newtabpage.enabled` と `browser.newtabpage.activity-stream.testing.shouldInitializeFeeds` を `true` で足し（トップサイトを並べるなら `browser.newtabpage.activity-stream.default.sites` も）、撮り終えたら `scene.py reset` でプロファイルを作り直します。
+`--enable` / `--disable` は、`userChrome.css` と `userContent.css`（about: のページ、新しいタブページ）のどちらのオプションも切り替えます。実行ログの `enable <オプション> (<ファイル名>)` で、どちらのファイルを切り替えたかを確かめます。オプションを有効にした確認として記録するのは、このログが出た実行の結果だけです。about:addons の拡張機能の一覧を撮るときは、`run --js` で一時的な拡張機能（`AddonManager.installTemporaryAddon`、再起動で消える）を入れてから開きます。新しいタブページは撮影用の `user.js` で無効になっていて、Marionette も中身を読み込まない設定にします。撮るときだけ撮影用プロファイルの `user.js` に `browser.newtabpage.enabled` と `browser.newtabpage.activity-stream.testing.shouldInitializeFeeds` を `true` で足し（トップサイトを並べるなら `browser.newtabpage.activity-stream.default.sites` も）、撮り終えたら `scene.py reset` でプロファイルを作り直します。
 
 #### 5.5.3 計算済みスタイルの比較
 
