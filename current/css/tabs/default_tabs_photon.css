@@ -216,7 +216,7 @@
 }
 
 /* Fx 110+ - remove line below active tab */
-#nav-bar:not([tabs-hidden="true"]) {
+#nav-bar:not([tabs-hidden]) {
   position: unset !important;
 }
 

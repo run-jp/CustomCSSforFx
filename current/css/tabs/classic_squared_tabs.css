@@ -590,7 +590,7 @@
 }
 
 /* Fx 110 nonsense - remove line below active tab */
-#nav-bar:not([tabs-hidden="true"]) {
+#nav-bar:not([tabs-hidden]) {
   position: unset !important;
 }
 
