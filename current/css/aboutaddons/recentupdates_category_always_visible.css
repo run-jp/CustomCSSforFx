@@ -7,25 +7,6 @@
 	url-prefix(chrome://mozapps/content/extensions/aboutaddons.html),
 	url-prefix(chrome://mozapps/content/extensions/aboutaddons.xhtml) {
 
-	#categories .category[name="recent-updates"][disabled] {
-	  overflow: visible !important;
-	  height: 48px !important;
-	  min-height: 48px !important;
-	  opacity: 1 !important;
-	  transition-property: unset !important;
-	  transition-duration: unset !important;
-	  -moz-user-input: unset !important;
-	}
-	
-	#categories .category[name="recent-updates"][hidden] {
-	  opacity: 1 !important;
-	  min-height: 48px !important;
-	  height: 48px !important;
-	  display: inherit !important;
-	  transition: unset !important;
-	}
-
-	/* Fx 153+ */
 	categories-box moz-page-nav-button#category-recent-updates[hidden] {
 	  display: flex !important;
 	}

@@ -8,7 +8,6 @@
 	url-prefix(chrome://mozapps/content/extensions/aboutaddons.xhtml) {
 
 	categories-box moz-page-nav-button#category-discover,
-	#categories .category[name="discover"],
 	recommended-extensions-section {
 	  display: none !important;
 	}

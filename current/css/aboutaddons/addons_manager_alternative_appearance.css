@@ -23,32 +23,12 @@
 	
 	 :root {
 	  --page-main-content-width: 100% !important;
-	  --in-content-sidebar-width: 49px !important;
 	  --sidebar-width: 49px !important;
 	  --main-margin-start: 0px !important;
 	 }
 	
 	}
 	
-	#categories .category:hover {
-	  color: var(--in-content-category-text-hover) !important;
-	  background-color: var(--in-content-category-background-hover) !important;
-	}
-
-	#categories .category[selected],
-	#categories .category.selected,
-	#categories .category[selected]:hover,
-	#categories .category.selected:hover,
-	#categories .category[selected]:hover:active,
-	#categories .category.selected:hover:active {
-	  color: var(--in-content-category-text-selected) !important;
-	  background-color: var(--in-content-category-background-selected) !important;
-	}
-
-	.category {
-	  margin-inline-start: 0px !important;
-	  transition: none !important;
-	}
 	
 	#main {
 	  max-width: unset !important;
@@ -64,75 +44,6 @@
 
 
 	
-	/* tweaks for small windows */
-	@media (max-width: 830px) {
-	  
-	  .category {
-		padding-inline-start: 10px !important;
-		margin-inline-end: 0px !important;
-	  }
-
-	  .main-content {
-		padding-left: 28px !important;
-		padding-right: 28px !important;
-	  }
-
-	}
-	
-	/* colorize category icons */
-	#categories .category[name="search"],
-	#category-search .category-icon {
-	  fill: #8aa8cc !important;
-	}
-	
-	#categories .category[name="discover"],
-	#category-discover .category-icon {
-	  fill: #8b8b8b !important;
-	}
-	
-	#categories .category[name="extension"],
-	#category-extension .category-icon {
-	  fill: #63c54f !important;
-	}
-	
-	#categories .category[name="theme"],
-	#category-theme .category-icon {
-	  fill: #ffba2f !important;
-	}
-
-	#categories .category[name="plugin"],
-	#category-plugin .category-icon {
-	  fill: blue !important;
-	}
-	
-	#categories .category[name="dictionary"],
-	#category-dictionary .category-icon {
-	  fill: purple !important;
-	}
-	
-	#categories .category[name="legacy"] {
-	  fill: red !important;
-	}
-	#categories .category[name="available-updates"] {
-	  fill: orange !important;
-	}
-	#categories .category[name="recent-updates"] {
-	  fill: #b99c16 !important;
-	}
-
-	.category:not([selected]):hover .category-icon {
-	  filter: brightness(2.00) !important;
-	}
-	
-	/*.category[name]:not([selected]):hover,*/
-	#category-discover:not([selected]):hover .category-icon,
-	#category-theme:not([selected]):hover .category-icon{
-	  filter: brightness(1.5) !important;
-	}
-	
-	#category-plugin:not([selected]):hover .category-icon{
-	  filter: brightness(2.25) !important;
-	}
 	
 	/* Fx 153+: the categories are moz-page-nav-button elements, styled in their
 	   shadow DOM through these variables */
@@ -187,37 +98,16 @@
 	  filter: brightness(2.25) !important;
 	}
 
-	#heading {
-	  margin-top: unset !important;
-	  margin-bottom: unset !important;
-	  margin-inline-start: unset !important;
-	  min-width: 100% !important;
-	  margin-top: -26px !important;
-	}
-
-	#heading .header-name {
-	  font-size: inherit !important;
-	  font-weight: unset !important;
-	}
-
-	
-
-
-	/* tweaks for small windows */
-	@media (max-width: 830px) {
-	  
-		
-
-	}
-	
 	
 
 	
 	
 	
 	
-	.message-bar {
-	  background-color: white !important;
+	@media not (prefers-color-scheme: dark) {
+	  moz-message-bar {
+	    --message-bar-background-color: white !important;
+	  }
 	}
 	
 	.addon {
@@ -349,8 +239,24 @@
 	  margin-top: 1px !important;
 	}
 	
+	/* search box and heading (page options button) on one row */
+	.sticky-container {
+	  display: grid !important;
+	  align-items: center !important;
+	}
+
+	.main-search,
 	.main-heading {
-	  margin-top: -26px !important;
+	  grid-area: 1 / 1 !important;
+	}
+
+	.main-heading {
+	  pointer-events: none !important;
+	  background: none !important;
+	}
+
+	.main-heading > * {
+	  pointer-events: auto !important;
 	}
 	
 	.main-heading .header-name,
@@ -359,12 +265,16 @@
 	  display: none !important;
 	}
 	
-	.main-search search-textbox {
+	.main-search moz-input-search {
 	  min-height: unset !important;
-	  width: unset !important;
 	  font-size: 12px !important;
 	}
 	
+	/* the arrow is the button's own icon; the background arrow would show beside it */
+	.main-heading .back-button {
+	  background-image: none !important;
+	}
+
 	.main-heading .back-button,
 	.page-options-menu > .more-options-button {
 	  margin: 3px 0.5px 2px 0.5px !important;
@@ -382,39 +292,23 @@
 	  order: -1;
 	}
 	
-	button[data-l10n-id="addon-updates-manual-updates-found"] {
-	  min-height: 0 !important;
-	  padding: 0 !important;
+	moz-button[data-l10n-id="addon-updates-manual-updates-found"] {
+	  --button-min-height: 0px !important;
+	  --button-padding: 0px !important;
 	}
 	
 	.card-heading-image {
 	  margin: unset !important;
 	}
 
-	.category {
-	  margin-inline-end: -4px !important;
-	}
-	
-	.sidebar-footer-list {
-	  margin-inline: 0px !important;
-	}
 
 	#preferencesButton {
 	  fill: #8b8b8b !important;
 	}
 	
-	#help-button {
-	  fill: #ff0000 !important;
-	}
-	
-	#preferencesButton:hover,
-	#help-button:hover {
+	#preferencesButton:hover {
 	  color: var(--in-content-category-text-hover) !important;
 	  background-color: var(--in-content-category-background-hover) !important;
-	}
-	
-	.sidebar-footer-icon {
-	  fill: unset !important;
 	}
 	
 	.addon-badge {
@@ -422,12 +316,6 @@
 	  height: 16px !important;
 	}
 	
-	/* hide 'Colorways' info */
-	section[section="2"] :is(h2,h3),
-	h2[data-l10n-id="theme-monochromatic-heading"],
-	h3[data-l10n-id="theme-monochromatic-subheading"]{
-	  display: none !important;
-	}
 	
 	
 	

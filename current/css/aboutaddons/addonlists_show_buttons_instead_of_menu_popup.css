@@ -26,14 +26,6 @@
 	}
 	/**/
 	
-	addon-list[type="theme"] addon-card button[data-l10n-id="enable-addon-button"]:not(.theme-enable-button) {
-	  background: white !important;
-	  color: black !important;
-	  margin: 0 1px !important;
-	  border: 1px solid lightgrey !important;
-	}
-	
-	addon-list[type="theme"] addon-card button[data-l10n-id="enable-addon-button"]:not(.theme-enable-button):not([badged]),
 	.addon.card panel-item:not([badged]){
 	  border: 1px solid lightgrey !important;
 	}
@@ -43,22 +35,12 @@
 	  color: black !important;
 	}
 	
-	addon-list[type="theme"] addon-card button[data-l10n-id="enable-addon-button"]:not(.theme-enable-button):hover,
-	addon-list[type="theme"] addon-card button[data-l10n-id="enable-addon-button"]:not(.theme-enable-button):active {
-	  border: 1px solid black !important;
-	}
-	
 
 	@media (prefers-color-scheme: dark) {
-		addon-list addon-card panel-list *,
-		addon-list[type="theme"] addon-card button[data-l10n-id="enable-addon-button"]:not(.theme-enable-button) {
+		addon-list addon-card panel-list * {
 		  background: black !important;
 		  color: white !important;
 	    }
-		addon-list[type="theme"] addon-card button[data-l10n-id="enable-addon-button"]:not(.theme-enable-button):hover,
-		addon-list[type="theme"] addon-card button[data-l10n-id="enable-addon-button"]:not(.theme-enable-button):active {
-		  border: 1px solid white !important;
-		}
 	}
 	
 	:is(addon-list,panel-list) panel-item{
@@ -76,13 +58,6 @@
 	  display: none !important;
 	}
 
-	/* remove button icon */
-	:host([checked]),
-	panel-item[checked],
-	:is(addon-list,panel-list) panel-item {
-	  --icon: unset !important;
-	}
-	
 	/* restore buttons */
 
 	div.arrow.top + div.list {
@@ -144,8 +119,28 @@
 	  background: url("chrome://global/skin/icons/check.svg") 5px no-repeat !important;
 	}
 	
-	addon-card panel-list {
+	/* the buttons sit on the name row, right before the enable toggle or button */
+	addon-card {
+	  anchor-scope: --ccss-addon-name-row-end;
+	}
+
+	addon-card .addon-name-container > .spacer {
+	  anchor-name: --ccss-addon-name-row-end;
+	}
+
+	addon-card > .addon.card {
 	  position: relative !important;
+	}
+
+	addon-card panel-list {
+	  position: absolute !important;
+	  position-anchor: --ccss-addon-name-row-end;
+	  inset: auto !important;
+	  inset-inline-end: anchor(end) !important;
+	  top: anchor(center) !important;
+	  translate: 0 -50% !important;
+	  margin: 0 !important;
+	  margin-inline-end: 4px !important;
 	  display: flex !important;
 	  overflow: hidden !important;
 	  background: unset !important;
@@ -153,16 +148,6 @@
 	  box-shadow: unset !important;
 	  min-width: unset !important;
 	  width: unset !important;
-	  float: right !important;
-	  right: 36px !important;
-	}
-	
-	addon-card panel-list {
-	  margin-top: -48px !important;
-	}
-	
-	addon-card[expanded="true"] panel-list {
-	  margin-top: -43px !important;
 	}
 
 	addon-card .addon.card .theme-enable-button {
@@ -177,14 +162,6 @@
 	  margin-inline-end: 1px !important;
 	  opacity: 0.9 !important;
 	  border-radius: 0 !important;
-	}
-	
-	addon-card[expanded="true"] .addon.card .theme-enable-button {
-	  margin-top: -28px !important;
-	  z-index: 1000000 !important;
-	  position: absolute !important;
-	  border-top: 1px solid !important;
-	  right: 20px !important;
 	}
 	
 	/* Fx 153+: the theme enable button is a moz-button; hide its own button inside the box */
@@ -227,21 +204,10 @@
 	  display: none !important;
 	}
 
-	addon-card .addon.card .theme-enable-button,
-	input[type="checkbox"].toggle-button {
+	addon-card .addon.card .theme-enable-button {
 	  margin-inline-end: 8px !important;
 	}
-	
-	.card-contents input[type="checkbox"].toggle-button {
-	  margin-inline-end: 10px !important;
-	}
 
-	#main > div:is([current-view="list"], [current-view="updates"]) .addon.card {
-		position: relative;
-		display: flex;
-		flex-wrap: wrap;
-	}
-		
 	.addon-card-collapsed {
 		flex: 1;
 		min-width: 1px;
@@ -250,51 +216,6 @@
 	addon-card .card-contents {
 		height: unset !important;
 	}
-
-	#main > div:is([current-view="list"], [current-view="updates"]) .toggle-button {
-		position: absolute;
-		right: 8px !important;
-	}
-
-	.addon-card-message {
-		order: 3;
-	}
-
-	addon-card > .addon.card :is(addon-options, plugin-options) {
-		display: block;
-		position: relative;
-		overflow: unset !important;
-	}
-
-	#main > div:is([current-view="list"], [current-view="updates"]) > :is([type="extension"],[type="all"]) addon-options {
-		margin-inline-end: 35px;
-	}
-
-	#main > div:not([current-view="detail"]) :is(addon-options, plugin-options) {
-		margin-top: -9px;
-		margin-inline-end: -5px;
-	}
-		
-	#main > div[current-view="detail"] addon-details > .tab-group {
-		display: block !important;
-	}
-		
-	#main > div[current-view="detail"] :is(plugin-options, addon-options) > panel-list {
-		position: absolute !important;
-		top: 8px;
-		right: 0 !important;
-	}
-
-	addon-list[type="theme"] addon-card panel-list {
-	  margin-top: -27px !important;
-	  margin-inline-end: 0px !important;
-	}
-	
-	addon-list[type="theme"] .addon-description {
-	  position: absolute !important;
-	  margin-top: 20px !important;
-	}
-
 	
 	
 	button[part="button"] {

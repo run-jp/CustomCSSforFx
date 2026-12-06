@@ -7,9 +7,7 @@
 	url-prefix(chrome://mozapps/content/extensions/aboutaddons.html),
 	url-prefix(chrome://mozapps/content/extensions/aboutaddons.xhtml) {
 
-	categories-box moz-page-nav-button#category-available-updates,
-	#categories .category[name="available-updates"] {
-	  -moz-box-ordinal-group: 100 !important;
+	categories-box moz-page-nav-button#category-available-updates {
 	  order: 2 !important;
 	}
 
