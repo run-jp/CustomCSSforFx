@@ -476,7 +476,7 @@
 /* Lightweight theme on tabs */
 :root[lwtheme] #tabbrowser-tabs:not([movingtab]) > :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) > .tabbrowser-tab > .tab-stack > .tab-background:is([selected],[multiselected]),
 :root[lwtheme] #tabbrowser-tabs:not([movingtab]) > :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) .tabbrowser-tab > .tab-stack > .tab-background:is([selected],[multiselected]) {
-  background-color: var(--tab-background-color-selected, var(--tab-selected-bgcolor, var(--toolbar-background-color))) !important;
+  background-color: var(--tab-background-color-selected, var(--toolbar-background-color)) !important;
 }
 
 :root[lwtheme]:not([lwtheme-image]) #tabbrowser-tabs:not([movingtab]) > :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) > .tabbrowser-tab > .tab-stack > .tab-background:is([selected],[multiselected]),
@@ -554,7 +554,6 @@
 }
 
 :root {
-  --tab-selected-bgcolor: unset !important;
   --tab-background-color-selected: unset !important;
 }
 

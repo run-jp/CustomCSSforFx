@@ -15,7 +15,7 @@
 /* Fx148+: the sidebar button comes first on the navigation toolbar by default, so the
    back button loses the toolbar's start padding and its round icon (width: 100%) grows */
 #main-window #nav-bar-customization-target > #sidebar-button:first-child + #back-button {
-  padding-inline-start: var(--toolbar-padding-inline, var(--toolbar-start-end-padding)) !important;
+  padding-inline-start: var(--toolbar-padding-inline) !important;
 }
 
 #main-window #nav-bar #forward-button {
