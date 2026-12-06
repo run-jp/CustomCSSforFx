@@ -67,6 +67,7 @@ C の画像(`dark` を含む)を一通り目で見て、新しい崩れはなか
 3. **ブックマークツールバーの文字**(`.bookmark-item > .toolbarbutton-text` の `display` が `flex` → `block`):オプションなし、`toolbar_mode_icons_and_text`、`toolbar_mode_text`、`bookmarks_toolbar_multiple_lines`、`buttons_on_bookmarks_toolbar_classic_appearance` で、153 と 154 の項目と文字の位置・大きさを測った。どれも 153 と同じ。
 4. **about:addons のテーマのボタン**(`addonlists_show_buttons_instead_of_menu_popup`、既定で有効。静的チェックの `--button-text-color`):テーマの一覧を開き、`moz-button` の文字色を 153 と 154 で測った。同じ(`rgb(21, 20, 26)`、無効のボタンは `rgb(128, 128, 128)`)。画面も画素単位で同じ。
 5. **アドレスバーの候補**:`urlbar` ケースの候補の一覧は、154 でも 153 と同じ(角は丸くなっていない)。外部の報告の「候補の角が丸い」(下)は 154 のものではない。
+6. **新しいタブページのトップサイト**(`top_sites_larger_favicons.css`、`userContent.css` のオプションで既定では無効。静的チェックの `.top-site-outer`):`@import` を有効にした一時的なコミットで、撮影用プロファイルの新しいタブページとフィード、既定のトップサイトを有効にして、153 と 154 でオプションの有無を撮った。オプションでアイコンが大きくなる範囲は 153 と 154 で同じで、有効にした画面どうしの差は、タイルの部分で明るさ 1 段階の 360 画素だけ。違うのは「ショートカットを追加」が紫の丸いボタンになったことで、オプションなしでも同じ(Firefox 側の変化)。
 
 ### 機械チェック
 
@@ -98,7 +99,7 @@ C の画像(`dark` を含む)を一通り目で見て、新しい崩れはなか
 | `.panel-subview-body` | checks:layout | 影響なし | `:where(:not([hidden]))` の条件が外れただけ(全体の `[hidden]` の規則が入ったため)。値は同じ |
 | `.search-one-offs` | checks:layout | 影響なし | 同上(`:not([hidden])` が外れただけ) |
 | `.toolbarbutton-text` | checks:layout | 影響なし | `.bookmark-item > .toolbarbutton-text` が `flex` → `block`。4 つのモジュールで文字の位置と大きさが 153 と同じ(上の 3) |
-| `.top-site-outer` | checks:layout | 影響なし | `position: relative` が外側の箱にも付いた(内側の `.top-site-inner` は前から)。`top_sites_larger_favicons.css` はアイコンの大きさだけで、絶対配置の子を持たない。撮影用のプロファイルは新しいタブページを表示しないので、画面は見ていない(「未観測の範囲」) |
+| `.top-site-outer` | checks:layout | 影響なし | `position: relative` が外側の箱にも付いた(内側の `.top-site-inner` は前から)。`top_sites_larger_favicons.css` を有効にした新しいタブページのトップサイトは、153 と同じ(上の 6) |
 | `--button-background-color-ghost-hover` | vardiff:borrowed | 影響なし | 値が `color-mix(… var(--background-color-box))` に変わった。Nova などの文脈の値も増えた。`tab_audio_icon` の対象は変わらない |
 | `--button-text-color` | vardiff:borrowed | 影響なし | 変わったのはアドレスバーの中のボタンの文脈(`urlbar-searchbar.css`)。about:addons のテーマのボタンの文字色は 153 と同じ(上の 4) |
 | `--chrome-content-separator-color` | vardiff:borrowed | 影響なし | 増えたのは AI ウィンドウの Nova のテーマ(`transparent`)だけ |
@@ -165,10 +166,9 @@ C の画像(`dark` を含む)を一通り目で見て、新しい崩れはなか
 
 - macOS と Linux は確かめていない(これまでと同じ)。
 - アカウントにサインインした状態のパネル(項目を JS で出して見た)。
-- `top_sites_larger_favicons.css` の新しいタブページ(撮影用のプロファイルは新しいタブページの中身を表示しない)。
 
 ## 手順への反映
 
 (生データは `analysis/raw/firefox-154/`。`check-step.log` は 153 → 154 で回した `check-step.sh` の画面出力。`on-work/` は修正後の CSS と台帳で回し直した結果)
 
-無し。
+- 手順書 5.5.2:`scene.py` の `--enable` / `--disable` は `userChrome.css` のオプションしか切り替えないので、`userContent.css` のオプションを一時的なコミットで有効にする方法と、新しいタブページを撮るときに足す設定(Marionette が中身を読み込まない設定にする)を足した(上の 6 で、最初はオプションが無効のまま、中身のない新しいタブページを撮っていた)。

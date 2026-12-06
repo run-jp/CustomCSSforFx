@@ -170,6 +170,8 @@ python3 -I tools/visual/scene.py newui --fx 150-en --rev "${fix_rev:-$base_rev}"
 
 必要に応じて `--enable` / `--disable` でオプションを切り替えます。`userChrome.css` で「only use one option at a time」とある組のオプションを有効にするときは、同じ組で既定で有効なものを `--disable` で外します。各コマンドの引数は `scene.py <コマンド> -h` で確認できます。`newui` は、HTTP の表示を確かめるテスト用サーバー（ポート 8765）を撮影の間だけ自分で立て、終わったら止めます。ポートが使用中なら失敗するので、手で立てたサーバーなどを止めてから実行します。`newui` は HTTPS のページ（既定は `https://www.mozilla.org/en-US/`。`--https-url` で変えられる。`https://` の URL だけを受け付ける。リダイレクトしないページを使う）とテスト用サーバーのページが読み込めたことを確かめてから撮影し、接続エラーなどで読み込めなければ失敗します。比べる撮影どうしでは同じページを使います。個別撮影ではバージョンごとの撮影用プロファイル（`profiles/fx<バージョン>/`）を使い回します。`newui` は実行前の `user.js` と `prefs.js` を退避し、終了時に（失敗したときも）その状態へ戻しますが、テーマやアドオン、`run` で変えた設定などは残るので、既定の状態から撮り直すときは `scene.py reset --fx <バージョン>` でプロファイルを作り直します（同梱の `tools/visual/user.js` だけを置き、一度起動してブックマークを取り込む）。個別撮影は起動のたびにブックマークを名前順に並べ、保存された件数とツールバーに並んだ件数がどちらも 90 件でなければ止まります。撮り直しには新しい `--name` を使い、比べるのは成功した実行の画像だけにします。`newui` は開始時に同じ名前の古い画像を消すので、失敗した実行の画像が前回の画像と混ざることはありません。
 
+`--enable` / `--disable` が切り替えるのは `userChrome.css` のオプションだけです。`userContent.css` のオプション（about: のページ、新しいタブページ）は、その `@import` を有効にした一時的なコミットを作業ブランチの外に作り（一時的なインデックスで `git commit-tree`）、`--rev` に渡します。新しいタブページは撮影用の `user.js` で無効になっていて、Marionette も中身を読み込まない設定にします。撮るときだけ撮影用プロファイルの `user.js` に `browser.newtabpage.enabled` と `browser.newtabpage.activity-stream.testing.shouldInitializeFeeds` を `true` で足し（トップサイトを並べるなら `browser.newtabpage.activity-stream.default.sites` も）、撮り終えたら `scene.py reset` でプロファイルを作り直します。
+
 #### 5.5.3 計算済みスタイルの比較
 
 `tools/visual/styleprobe.py` は、指定したリビジョンの CSS に出てくる ID とクラスを手がかりに、起動直後のブラウザウィンドウを調べます。識別子ごとに一致する要素数を記録し、DOM 順の先頭 3 要素について、タグ名、表示状態、レイアウトの計算済みスタイル、サイズを取得します。
