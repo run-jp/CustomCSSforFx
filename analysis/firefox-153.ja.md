@@ -4,7 +4,7 @@
 
 ## 結論
 
-- **153 の重さ:中。master パッチ 11 本(CSS のコミット 11)、やり直しで CSS のコミット 23。**
+- **153 の重さ:中。master パッチ 11 本(CSS のコミット 11)、やり直しで CSS のコミット 24。**
   1. **アドオン画面のカテゴリー一覧の作り直し**:153 で about:addons の左の一覧(`categories-box`)が、設定画面と同じ `moz-page-nav` / `moz-page-nav-button` になった。既定で有効な `addons_manager_alternative_appearance.css` の色(選択中・ホバーの背景、色付きのアイコン)が当たらなくなり、`addons_manager_alternative_appearance_compact_categories.css`(アイコンだけの細い一覧)は幅 8px につぶれた。カテゴリーを常に表示・最後に置く・隠すオプション 4 つ(`availableupdates_category_always_visible`、`availableupdates_category_last_category`、`recentupdates_category_always_visible`、`recommendations_category_always_hidden`)も当たらなくなった。新しい要素に、`--page-nav-button-*` の変数と、Shadow DOM の中で完結するセレクター(`img.page-nav-icon[src=…]`、`.page-nav-icon + slot` など)で当て直した。
   2. **一覧の下のリンクの作り直し**:同じ作り直しで、「アドオンのサポート」(`#help-button`)が `moz-page-nav-button[support-page="addons-help"]` になった。`addons_support_always_hidden.css` で新しい要素も隠した。
   3. **テーマの「有効にする」ボタン**:`moz-button` になった。`addonlists_show_buttons_instead_of_menu_popup.css` で、文字が「Enabl」で切れ、枠と色がずれた。`moz-button` の変数(`--button-border` など)で 152 と同じ見た目に戻した。
@@ -210,10 +210,11 @@ C の画像を見直して、パッチ 7 の検索バーの崩れが `dark` の 
 | 11 | `2bf1f2f` | `userChrome.css`:`sidebar_header_*` は旧サイドバー(`sidebar.revamp` が false)の見出しに当てるもので、新サイドバーでは何も起きないと説明に書いた。153.0.4 の正式版は、まっさらなプロフィールで起動して 5 秒以内に Nimbus のロールアウト(`upgraded-sidebar-rollout-without-messaging-145-156`)で `sidebar.revamp` が true になり、`#sidebar-header` は `hidden` |
 | 12 | `4d2606b` | `sidebar_header_lwtheme`:旧サイドバーで暗い軽量テーマを使うと、見出しの文字と閉じるボタンが黒く、読めなかった(タグでも同じ)。元のプロジェクトが `#main-window:-moz-lwtheme-brighttext` を `:root[lwtheme]` に書き換えたときに詳細度が下がり、同じファイルの `@media (-moz-content-prefers-color-scheme: light)` の `#main-window #sidebar-box` に負けていた。`#main-window[lwtheme]…` に戻し、明るいテーマ用の規則も `:not([lwtheme-brighttext])` に戻した |
 | 13 | `20dd817` | `classic_squared_tabs(_australized)`、`default_tabs_with_colors`:ハイコントラスト(`@media (forced-colors) or (prefers-contrast)`)では、選択していないタブと新しいタブのボタンを `ButtonFace` の背景に `ButtonText` の文字(影なし)、選択中のタブをツールバーの色の組(`--toolbar-text-color` / `--toolbar-background-color`)に `SelectedItem` の枠にした。`hcblack.theme` では、選択していないタブが黄色の枠の上の半透明のグラデーションに白い文字(影を除いたコントラスト比 3.5)、`_australized` は枠の上に直接白い文字だった。通常の配色は変えていない |
+| 14 | `91fa982` | `toolbar_mode_icons_and_text`:ハイコントラストでは Firefox がボタンのアイコンと文字に枠(`--toolbarbutton-outline`)を描く。このモードでは文字の箱がボタンの高さ(47px)まで伸びるので、文字の上端だけに文字がある縦長の枠になった(タグでも同じ)。文字の枠だけを消した |
 
 ### やり直しの確認
 
-- **読めないセレクターとメディア特性**:`tools/visual/selector_check.js` を 153 で実行した。`f539e99` では 127 件(セレクター 86、メディア特性 41)、`420d004` と `20dd817`(en-US と ja)では 0 件。
+- **読めないセレクターとメディア特性**:`tools/visual/selector_check.js` を 153 で実行した。`f539e99` では 127 件(セレクター 86、メディア特性 41)、`420d004` と `91fa982`(en-US と ja)では 0 件。
 - **軽量テーマ**:色だけの暗いテーマ(`toolbar` `#2b2a33`)、明るいテーマ(`toolbar` `#f9f9fb`)、背景画像のあるテーマを撮影用プロファイルに一時的なアドオンとして入れ、`[lwtheme-brighttext]` と `lwt-toolbar-field` が付くことを確かめてから撮った。
   - 3 つの組(既定の構成、色付きアイコン・アドレスバー・メニューバー・暗いテーマを濃くするオプション、australized のタブ・古い枠の色・地球アイコン・サイドバーの見出し)を、5 の前(`43a5c4a`)と後で、en-US と ja の両方で撮り、計算済みの値を比べた。en-US と ja は同じ値。
   - 明るいテーマ:6 を直したあとは、既定の構成と 3 つ目の組で画素単位で同じ。2 つ目の組は、アドレスバーのサイト情報の盾のアイコンが紺から黒になった。`urlbar_background_color` のアドレスバーの文字色の規則(`#trust-icon-container` を含む)が 5 で効くようになり、`identitybox_colors` の色より後に読まれるため。どちらも作者が書いた指定どおりで、読める。
@@ -235,6 +236,7 @@ C の画像を見直して、パッチ 7 の検索バーの崩れが `dark` の 
   - `hcwhite.theme`(`20dd817`):選択していないタブは明るい背景に黒に近い文字(15.7)、選択中のタブは明るい背景に濃い灰色の文字(10.5)。タグは 11.8(既定)、10.3(`my-local-setup`)。
   - 通常の配色(テーマなし):既定と `my-local-setup` を `4d2606b` と `20dd817` で撮り、画素単位で同じ。
   - `my-local-setup` のブックマークツールバーの白い文字(`color_variables_transparent`)は、`hcwhite.theme` で 4.0、通常の配色で 4.2 と同じ程度で、コントラスト テーマで悪くなったものではない。
+- **`hcwhite.theme` でのほかの構成**(`20dd817`、en-US と ja):`tabs-photon`、`tabs-compact`、メニュー、ボタン、アドレスバー、サイドバーを撮った。読めない所はなかった。ボタンの構成(`toolbar_mode_icons_and_text`)で、ボタンの文字が縦長の枠に入っていたので 14 で直した。Firefox の設定による再現(`ui.useAccessibilityTheme=1`)で同じ枠が出ることと、14 で消え、通常の配色が画素単位で変わらないことを確かめた。文字だけのモード(`toolbar_mode_text`)は枠が出ない。
 - **設定画面**:16 のペインとダイアログを 9 の前後で撮り、画素単位で同じ。
 - **新サイドバーの状態**:15 ケースの撮影と styleprobe は、撮影用プロフィールでも Nimbus が有効なので、ロールアウトの状態(新サイドバー)で撮れている。タグ(`firefox-153-2026-12-06`)と `420d004` を en-US と ja で比べ、サイドバーの部分に差はなかった。ほかの差は下の 15 ケースの比較と同じもの。
 - **旧サイドバー**(`sidebar.revamp=false`、Nimbus 無効):`sidebar_header_icons`、`_icons_colorized`、`sidebar_header_lwtheme` を有効にし、テーマなし・暗い・明るい軽量テーマで、タグと修正後を en-US と ja で比べた。12 の崩れを直し、暗いテーマでは見出しが白い文字、アイコンが明るい青になった。テーマなしと明るいテーマはタグと同じ値。
@@ -247,7 +249,7 @@ C の画像を見直して、パッチ 7 の検索バーの崩れが `dark` の 
 
 - macOS と Linux は確かめていない(これまでと同じ)。
 - 153.5 ESR は確かめていない(正式版の 153.0.4 で確認した)。
-- ブラウザーの枠の強制カラーは、コントラスト テーマ `hcblack.theme` と `hcwhite.theme` で確かめた(13 の確認は両方。ほかの構成の比較は `hcblack.theme` だけで、`hcwhite.theme` では既定、暗いテーマ、`my-local-setup` だけ撮った)。
+- ブラウザーの枠の強制カラーは、コントラスト テーマ `hcblack.theme` と `hcwhite.theme` で確かめた(13 の確認は両方。ほかの構成は `hcblack.theme` で 9 構成、`hcwhite.theme` で 9 構成)。
 
 ## 手順への反映
 
