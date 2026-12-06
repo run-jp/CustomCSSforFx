@@ -1,0 +1,33 @@
+## release default changed
+  browser.backup.enabled_on.profiles: "{}" -> "[]"
+  browser.crashReports.cleanupCheck.enabled: (none) -> true
+  browser.macAppMenu.setAsDefaultShown: (none) -> (unresolved)
+  browser.ml.chat.shortcuts.smartwindow: (none) -> true
+  browser.ml.embedGen.textEmbeddingFeatureModel: (none) -> ""
+  browser.ml.embedGen.textEmbeddingSize: (none) -> 384
+  browser.privatebrowsing.felt-privacy-v1: true -> (none)
+  browser.sessionstore.newTabOnRestore: (none) -> false
+  browser.sessionstore.newTabOnRestore.showSetting: (none) -> false
+  browser.shareqrcode.embed_logo: (none) -> true
+  browser.shareqrcode.enabled: false -> true
+  browser.smartwindow.allowTables: true -> (none)
+  browser.smartwindow.apiKey: '' -> (none)
+  browser.smartwindow.firstrun.modelChoice: "" -> (none)
+  browser.smartwindow.model: "" -> (none)
+  browser.smartwindow.preferences.endpoint: "" -> (none)
+  browser.startup.windowsLaunchOnLogin.alreadyApplied: (none) -> (unresolved)
+  browser.unexpectedScriptLoad.logLevel: "Warn" -> (none)
+  media.contextmenu.video-overlay-detection: false -> true
+  places.semanticHistory.embeddingType: (none) -> "static"
+  privacy.userContext.enabled: false -> true
+  privacy.userContext.ui.enabled: false -> true
+  sidebar.openTabsPanel.enabled: (none) -> false
+## Nightly/early-beta default changed (release unchanged)
+  browser.privatebrowsing.felt-privacy-v1: true -> (none)
+  browser.smartwindow.allowTables: true -> (none)
+  browser.smartwindow.apiKey: '' -> (none)
+  browser.smartwindow.firstrun.modelChoice: "" -> (none)
+  browser.smartwindow.model: "" -> (none)
+  browser.smartwindow.preferences.endpoint: "" -> (none)
+  browser.unexpectedScriptLoad.logLevel: "Warn" -> (none)
+  sidebar.updatedBookmarks.enabled: true -> false

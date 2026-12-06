@@ -1,0 +1,29 @@
+# privacy.userContext.enabled
+## files mentioning it (16)
+   browser/app/profile/firefox.js
+   browser/base/content/browser.js
+   browser/base/content/nsContextMenu.sys.mjs
+   browser/components/enterprisepolicies/Policies.sys.mjs
+   browser/components/places/PlacesUIUtils.sys.mjs
+   browser/components/preferences/config/tabs-browsing.mjs
+   browser/components/preferences/main.js
+   browser/components/preferences/widgets/setting-control/setting-control.stories.mjs
+   browser/components/sidebar/sidebar-bookmarks.mjs
+   browser/components/syncedtabs/TabListView.sys.mjs
+   browser/components/tabbrowser/content/browser-allTabsMenu.js
+   browser/components/tabbrowser/content/tabbrowser.js
+   browser/components/tabbrowser/content/tabs.js
+   toolkit/components/contextualidentity/ContextualIdentityService.sys.mjs
+   toolkit/components/extensions/parent/ext-contextualIdentities.js
+   toolkit/components/extensions/parent/ext-tabs-base.js
+## CSS, pref on: 0 identifiers, 0 used by CCSS
+## CSS, pref off: 0 identifiers, 0 used by CCSS
+## CSS, either way (another condition decides): 0 identifiers, 0 used by CCSS
+## JS in those files: 27 identifiers, 4 used by CCSS
+   #new-tab-button                               css/buttons/icons_colorized.css css/buttons/icons_custom_icons.css css/buttons/icons_custom_icons_crystal.css css/buttons/icons_custom_icons_firebird.css …+20
+   #tabs-newtab-button                           config/custom_tab_color_settings.css css/buttons/icons_custom_icons.css css/buttons/icons_custom_icons_crystal.css css/buttons/icons_custom_icons_firebird.css …+24
+   #widget-overflow                              css/generalui/overflow_menu_horizontal_remove_text.css css/generalui/overflow_menu_remove_text.css css/generalui/popup_compact_menus.css
+   .selected                                     css/aboutaddons/addons_manager_alternative_appearance.css css/aboutlogins/aboutlogins_alternative_appearance.css
+## identifiers only on the pref-on side or in its JS that CCSS does not use (23):
+   #allTabsMenu-closeDuplicateTabs #allTabsMenu-containerTabsButton #allTabsMenu-groupsSubView-body #allTabsMenu-hiddenTabsButton #allTabsMenu-hiddenTabsSeparator #allTabsMenu-syncedTabs #cmd_file_importFromAnotherBrowser #context-openlinkincontainertab #context_moveTabOptions #context_reopenInContainer #context_selectAllTabs #context_shareSelectedTabsSeparator #context_toggleMuteSelectedTabs #context_toggleMuteTab #menu_close #menu_newUserContext #new-tab-button-popup #vertical-tabs-newtab-button .all-tabs-item .closing-tabs-spacer .item .item-tabs-list .tab
+

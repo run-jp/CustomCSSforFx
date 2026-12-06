@@ -1,0 +1,27 @@
+## identifiers that vanished entirely (ccss_hits)
+  #backContainersButton 1 ['css/aboutpreferences/preferences_alternative_appearance.css']
+  --grey-30 1 ['css/aboutaddons/addonlists_replace_button_labels_with_icons.css']
+  --urlbar-container-padding 1 ['css/locationbar/megabar_expanding_breakout_disabled.css']
+## #id / .class gone as that kind (word may survive)
+#help-button 2 ['css/aboutaddons/addons_manager_alternative_appearance.css', 'css/aboutaddons/addons_support_always_hidden.css']
+#sidebar-main 1 ['css/generalui/sidebar_show_on_hover.css']
+## var() used by CCSS whose definition is gone
+--grey-30  1 ['css/aboutaddons/addonlists_replace_button_labels_with_icons.css']
+--urlbar-container-padding  1 ['css/locationbar/megabar_expanding_breakout_disabled.css']
+## variables CCSS overrides that Firefox stopped reading
+## [attr="true"] selectors vs toggleAttribute
+hidden value-uses 20->20 toggleAttribute 10->11  CCSS files 7
+## #id/.class newly hidden by Firefox's own CSS (display: none)
+## layout declarations (position/overflow/display/contain/box-sizing) changed for #id/.class CCSS uses
+#categories 9 ['css/aboutaddons/addons_manager_alternative_appearance.css', 'css/aboutaddons/addons_manager_alternative_appearance_compact_categories.css', 'css/aboutaddons/availableupdates_category_always_visible.css']
+   - display: flex
+.category 8 ['css/aboutaddons/addons_manager_alternative_appearance.css', 'css/aboutaddons/addons_manager_alternative_appearance_compact_categories.css', 'css/aboutaddons/availableupdates_category_always_visible.css']
+   - display: grid
+.dialogBox 3 ['css/aboutpreferences/preferences_alternative_appearance.css', 'css/aboutpreferences/preferences_alternative_appearance_aero.css', 'css/aboutpreferences/preferences_alternative_appearance_v2.css']
+   - overflow: hidden
+.icon 2 ['css/aboutnewtab/dark_appearance.css', 'css/generalui/notification_old_size.css']
+   + box-sizing: border-box
+.search-wrapper 1 ['css/aboutnewtab/dark_appearance.css']
+   + position: sticky
+.searchmode-switcher 1 ['css/locationbar/urlbar_searchmode_switcher_hidden.css']
+   - position: fixed
