@@ -4,7 +4,7 @@
 
 ## 結論
 
-- **153 の重さ:中。master パッチ 11 本(CSS のコミット 11)、やり直しで CSS のコミット 20。**
+- **153 の重さ:中。master パッチ 11 本(CSS のコミット 11)、やり直しで CSS のコミット 22。**
   1. **アドオン画面のカテゴリー一覧の作り直し**:153 で about:addons の左の一覧(`categories-box`)が、設定画面と同じ `moz-page-nav` / `moz-page-nav-button` になった。既定で有効な `addons_manager_alternative_appearance.css` の色(選択中・ホバーの背景、色付きのアイコン)が当たらなくなり、`addons_manager_alternative_appearance_compact_categories.css`(アイコンだけの細い一覧)は幅 8px につぶれた。カテゴリーを常に表示・最後に置く・隠すオプション 4 つ(`availableupdates_category_always_visible`、`availableupdates_category_last_category`、`recentupdates_category_always_visible`、`recommendations_category_always_hidden`)も当たらなくなった。新しい要素に、`--page-nav-button-*` の変数と、Shadow DOM の中で完結するセレクター(`img.page-nav-icon[src=…]`、`.page-nav-icon + slot` など)で当て直した。
   2. **一覧の下のリンクの作り直し**:同じ作り直しで、「アドオンのサポート」(`#help-button`)が `moz-page-nav-button[support-page="addons-help"]` になった。`addons_support_always_hidden.css` で新しい要素も隠した。
   3. **テーマの「有効にする」ボタン**:`moz-button` になった。`addonlists_show_buttons_instead_of_menu_popup.css` で、文字が「Enabl」で切れ、枠と色がずれた。`moz-button` の変数(`--button-border` など)で 152 と同じ見た目に戻した。
@@ -207,6 +207,8 @@ C の画像を見直して、パッチ 7 の検索バーの崩れが `dark` の 
 | 8 | `b5f0a43` | about:addons:ボタンを並べるオプション(とコンパクト表示)を、名前の行に anchor で置くように書き直した。ボタンをアイコンにするオプションは `panel-item.css` の隣の light DOM から大きさを決める。消えた要素(有効・無効の切り替え、有効化の確認、展開ボタン、旧カテゴリー一覧、サイドバーの下端、colorway の告知)の規則を消した。メニューのチェックは Firefox が描くので、重ねていた画像を消した |
 | 9 | `7755f60` | 設定画面:`moz-page-nav`、`setting-group`、`moz-*` の部品で作り直されたので、旧カテゴリー一覧、groupbox、検索欄、XUL の部品、サブダイアログの枠の規則を消した。効くようにするとダイアログの OK/キャンセルが切れたため、サブダイアログの規則は戻さずに消した。権限のダイアログの行を詰める規則だけ残した |
 | 10 | `ff9bd81` | `ac_popup_megabar_url_only`:タブの切り替えの候補で、Firefox が隠す URL を出し、ボタンを行の右端に置いた |
+| 11 | `2bf1f2f` | `userChrome.css`:`sidebar_header_*` は旧サイドバー(`sidebar.revamp` が false)の見出しに当てるもので、新サイドバーでは何も起きないと説明に書いた。153.0.4 の正式版は、まっさらなプロフィールで起動して 5 秒以内に Nimbus のロールアウト(`upgraded-sidebar-rollout-without-messaging-145-156`)で `sidebar.revamp` が true になり、`#sidebar-header` は `hidden` |
+| 12 | `4d2606b` | `sidebar_header_lwtheme`:旧サイドバーで暗い軽量テーマを使うと、見出しの文字と閉じるボタンが黒く、読めなかった(タグでも同じ)。元のプロジェクトが `#main-window:-moz-lwtheme-brighttext` を `:root[lwtheme]` に書き換えたときに詳細度が下がり、同じファイルの `@media (-moz-content-prefers-color-scheme: light)` の `#main-window #sidebar-box` に負けていた。`#main-window[lwtheme]…` に戻し、明るいテーマ用の規則も `:not([lwtheme-brighttext])` に戻した |
 
 ### やり直しの確認
 
@@ -222,6 +224,9 @@ C の画像を見直して、パッチ 7 の検索バーの崩れが `dark` の 
 - **3 で効くようになったブロック**:`default_tabs_photon(_alt)` の暗い配色のブロック(組み込みのダークテーマで、選択中のタブにツールバーの色)と、about:logins の明るい配色のブロックを撮って確かめた。
 - **ページ内の強制カラー**(`ui.useAccessibilityTheme=1`、`browser.display.document_color_use=2`):about:addons、設定画面、about:logins を撮り、読めることを確かめた。ブラウザーの枠の強制カラーは、Windows のコントラスト テーマを有効にしないと再現できないため、確かめていない。
 - **設定画面**:16 のペインとダイアログを 9 の前後で撮り、画素単位で同じ。
+- **新サイドバーの状態**:15 ケースの撮影と styleprobe は、撮影用プロフィールでも Nimbus が有効なので、ロールアウトの状態(新サイドバー)で撮れている。タグ(`firefox-153-2026-12-06`)と `420d004` を en-US と ja で比べ、サイドバーの部分に差はなかった。ほかの差は下の 15 ケースの比較と同じもの。
+- **旧サイドバー**(`sidebar.revamp=false`、Nimbus 無効):`sidebar_header_icons`、`_icons_colorized`、`sidebar_header_lwtheme` を有効にし、テーマなし・暗い・明るい軽量テーマで、タグと修正後を en-US と ja で比べた。12 の崩れを直し、暗いテーマでは見出しが白い文字、アイコンが明るい青になった。テーマなしと明るいテーマはタグと同じ値。
+- **サイト情報の盾のアイコン**(色付きアイコンとアドレスバーの色を併用、明るい軽量テーマ):5 のあと紺から黒になった。元のプロジェクトで両方が効いていたころも、アドレスバーの色の規則がアイコンの箱 `#identity-icon-box` に黒を当て、サイト情報の色は外側の `#identity-box` に当てていたので、アイコンは黒だった。148 で同じ扱いの `#trust-icon-container` を足したので、今の黒は当時と同じ組み合わせ。変えていない。
 - **15 ケースの撮影と計算済みスタイル**:`f3fe215`(1 のあと)と `420d004`(最後)を、153 の en-US と ja で撮り、en-US で styleprobe を比べた。
   - 変わったのは次だけで、どれも上の修正の意図どおり。about:addons(8)。タブ一覧のボタンの位置(`tabs_toolbar_adjustments` が `.titlebar-spacer` を 0 幅にし、`.titlebar-buttonbox-container` の前を 2px にした。`tabs-compact` と `transparent` では 40px の空きがなくなった)。サブメニューの矢印(`popup_compact_menus`)。タブの区切り線(`multirow`、`my-local-setup`)。`transparent` と `my-local-setup` のメニューバーの文字の影(`color_variables_transparent` の `#main-window:not([lwtheme])` の規則が 5 で効くようになった)。
   - styleprobe の差は、タブの幅が 1px、`.toolbar-items` が 2px(既定の構成)または 38px(`tabs-compact`、`transparent`)広がったことと、`.titlebar-spacer` の幅が 40 → 0px になったことだけ。
