@@ -4,7 +4,7 @@
 
 ## 結論
 
-- **153 の重さ:中。master パッチ 11 本(CSS のコミット 11)、やり直しで CSS のコミット 24。**
+- **153 の重さ:中。master パッチ 11 本(CSS のコミット 11)、やり直しで CSS のコミット 23。**
   1. **アドオン画面のカテゴリー一覧の作り直し**:153 で about:addons の左の一覧(`categories-box`)が、設定画面と同じ `moz-page-nav` / `moz-page-nav-button` になった。既定で有効な `addons_manager_alternative_appearance.css` の色(選択中・ホバーの背景、色付きのアイコン)が当たらなくなり、`addons_manager_alternative_appearance_compact_categories.css`(アイコンだけの細い一覧)は幅 8px につぶれた。カテゴリーを常に表示・最後に置く・隠すオプション 4 つ(`availableupdates_category_always_visible`、`availableupdates_category_last_category`、`recentupdates_category_always_visible`、`recommendations_category_always_hidden`)も当たらなくなった。新しい要素に、`--page-nav-button-*` の変数と、Shadow DOM の中で完結するセレクター(`img.page-nav-icon[src=…]`、`.page-nav-icon + slot` など)で当て直した。
   2. **一覧の下のリンクの作り直し**:同じ作り直しで、「アドオンのサポート」(`#help-button`)が `moz-page-nav-button[support-page="addons-help"]` になった。`addons_support_always_hidden.css` で新しい要素も隠した。
   3. **テーマの「有効にする」ボタン**:`moz-button` になった。`addonlists_show_buttons_instead_of_menu_popup.css` で、文字が「Enabl」で切れ、枠と色がずれた。`moz-button` の変数(`--button-border` など)で 152 と同じ見た目に戻した。
@@ -209,11 +209,11 @@ C の画像を見直して、パッチ 7 の検索バーの崩れが `dark` の 
 | 10 | `ff9bd81` | `ac_popup_megabar_url_only`:タブの切り替えの候補で、Firefox が隠す URL を出し、ボタンを行の右端に置いた |
 | 11 | `2bf1f2f` | `userChrome.css`:`sidebar_header_*` は旧サイドバー(`sidebar.revamp` が false)の見出しに当てるもので、新サイドバーでは何も起きないと説明に書いた。153.0.4 の正式版は、まっさらなプロフィールで起動して 5 秒以内に Nimbus のロールアウト(`upgraded-sidebar-rollout-without-messaging-145-156`)で `sidebar.revamp` が true になり、`#sidebar-header` は `hidden` |
 | 12 | `4d2606b` | `sidebar_header_lwtheme`:旧サイドバーで暗い軽量テーマを使うと、見出しの文字と閉じるボタンが黒く、読めなかった(タグでも同じ)。元のプロジェクトが `#main-window:-moz-lwtheme-brighttext` を `:root[lwtheme]` に書き換えたときに詳細度が下がり、同じファイルの `@media (-moz-content-prefers-color-scheme: light)` の `#main-window #sidebar-box` に負けていた。`#main-window[lwtheme]…` に戻し、明るいテーマ用の規則も `:not([lwtheme-brighttext])` に戻した |
-| 13 | `91e9444`、`f3aace8` | `classic_squared_tabs(_australized)`:ハイコントラスト(`@media (forced-colors) or (prefers-contrast)`)では、選択していないタブと新しいタブのボタンの背景のグラデーションと影を消し、文字をウィンドウの枠の色にした。選択中のタブはツールバーの色の組(`--toolbar-text-color` / `--toolbar-background-color`)。最初の版(`91e9444`)は 152 で消えた `--toolbar-color` を使っていて、実際のコントラスト テーマで選択中のタブが暗い灰色に黒い文字になったので、`f3aace8` で直した。`hcblack.theme` では、選択していないタブが黄色の枠の上の半透明のグラデーションに白い文字(影を除いたコントラスト比 3.8)、`_australized` は枠の上に直接白い文字だった。通常の配色は変えていない |
+| 13 | `20dd817` | `classic_squared_tabs(_australized)`、`default_tabs_with_colors`:ハイコントラスト(`@media (forced-colors) or (prefers-contrast)`)では、選択していないタブと新しいタブのボタンを `ButtonFace` の背景に `ButtonText` の文字(影なし)、選択中のタブをツールバーの色の組(`--toolbar-text-color` / `--toolbar-background-color`)に `SelectedItem` の枠にした。`hcblack.theme` では、選択していないタブが黄色の枠の上の半透明のグラデーションに白い文字(影を除いたコントラスト比 3.5)、`_australized` は枠の上に直接白い文字だった。通常の配色は変えていない |
 
 ### やり直しの確認
 
-- **読めないセレクターとメディア特性**:`tools/visual/selector_check.js` を 153 で実行した。`f539e99` では 127 件(セレクター 86、メディア特性 41)、`420d004` と `f3aace8`(en-US と ja)では 0 件。
+- **読めないセレクターとメディア特性**:`tools/visual/selector_check.js` を 153 で実行した。`f539e99` では 127 件(セレクター 86、メディア特性 41)、`420d004` と `20dd817`(en-US と ja)では 0 件。
 - **軽量テーマ**:色だけの暗いテーマ(`toolbar` `#2b2a33`)、明るいテーマ(`toolbar` `#f9f9fb`)、背景画像のあるテーマを撮影用プロファイルに一時的なアドオンとして入れ、`[lwtheme-brighttext]` と `lwt-toolbar-field` が付くことを確かめてから撮った。
   - 3 つの組(既定の構成、色付きアイコン・アドレスバー・メニューバー・暗いテーマを濃くするオプション、australized のタブ・古い枠の色・地球アイコン・サイドバーの見出し)を、5 の前(`43a5c4a`)と後で、en-US と ja の両方で撮り、計算済みの値を比べた。en-US と ja は同じ値。
   - 明るいテーマ:6 を直したあとは、既定の構成と 3 つ目の組で画素単位で同じ。2 つ目の組は、アドレスバーのサイト情報の盾のアイコンが紺から黒になった。`urlbar_background_color` のアドレスバーの文字色の規則(`#trust-icon-container` を含む)が 5 で効くようになり、`identitybox_colors` の色より後に読まれるため。どちらも作者が書いた指定どおりで、読める。
@@ -229,14 +229,12 @@ C の画像を見直して、パッチ 7 の検索バーの崩れが `dark` の 
   - `color_variables_transparent`(`my-local-setup`):ナビゲーションツールバーとブックマークツールバーが透明になり、メニューバーの紺が見える。白い文字で読める。ツールボックスは 1px 低くなり、通常の配色の高さと同じになった。
   - ほかの差は、通常の配色と同じもの(タブ一覧のボタン、サブメニューの矢印、about:addons の検索欄)。
   - `classic_squared_tabs` の選択していないタブは、タグでも `4d2606b` でも、黄色の枠に重なった半透明のグラデーションの上に、黒い影の付いた白い文字(影を除いたコントラスト比 3.8)だった。13 で直した。
-- **13 の確認**(Windows のテーマは変えず、撮影用プロフィールの `ui.useAccessibilityTheme=1` と `ui.systemUsesDarkTheme=1` / `0`):ブラウザーの窓で `(forced-colors)` と `(prefers-contrast)` が真になることを確かめてから、`classic_squared_tabs` と `_australized` を `4d2606b` と `91e9444` で測って撮った。システム色は Windows の通常の色のまま(枠は白)。
-  - 暗い側:修正前は、選択していないタブが白い文字に黒い影で、`classic` は灰色のグラデーション、`_australized` は白い枠の上で文字が見えなかった。選択中のタブも白い背景に白い文字。修正後は、どのタブも黒い文字に白い背景(コントラスト比 21)。
-  - 明るい側:修正前も読めた。修正後はグラデーションがなくなり、黒い文字に白い背景(21)。
-  - 通常の配色(設定なし):修正の前後で画素単位で同じ。
-- **13 の実機確認**(Windows のコントラスト テーマ `hcblack.theme` と `hcwhite.theme`):既定、暗いテーマ、`my-local-setup`、`classic_squared_tabs`、`_australized` を、タグと修正後で、153 の en-US と ja で撮り、タブの色を測った。テーマは記録した写しから元に戻し、SHA256、`Flags`、明暗、壁紙、システム色が元どおりなことを確かめた。
-  - `hcblack.theme`:タグでは、選択していないタブが黄色の枠の上の灰色のグラデーションに白い文字(`classic`)、黄色の枠に直接白い文字(`_australized`)。`91e9444` は選択していないタブが黄色に黒い文字(12.9)になったが、選択中のタブが暗い灰色に黒い文字だった(`--toolbar-color` が未定義で、枠の黒を継いだ)。`--tab-background-color-selected` はこのテーマでは空なので使えない。`f3aace8` で、選択中のタブは暗い灰色に白い文字、選択していないタブは黄色に黒い文字。
-  - `hcwhite.theme`:タグでも読めた(`classic` は灰色のグラデーションに黒い文字、`_australized` は紺の枠に白い文字)。`f3aace8` で、選択していないタブは紺の枠に白い文字(7.4)、選択中のタブは明るい背景に濃い灰色の文字。
-  - 選択中のタブの色の組の誤りは、Firefox の設定による再現ではシステム色が通常の色のままで、白い背景に黒い文字になって見えなかった。
+- **13 の確認**:Firefox の設定による再現(撮影用プロフィールの `ui.useAccessibilityTheme=1` と `ui.systemUsesDarkTheme=1` / `0`、Windows のテーマは変えない)で規則が当たることを確かめたあと、Windows のコントラスト テーマ `hcblack.theme` と `hcwhite.theme` で、既定、暗いテーマ、`my-local-setup`、`classic_squared_tabs`、`_australized` を、タグと修正後で、153 の en-US と ja で撮り、タブの文字と背景のコントラスト比を測った。テーマは毎回、記録した写しから元に戻し、SHA256、`Flags`、明暗、壁紙、システム色が元どおりなことを確かめた。
+  - 途中の版は 2 回崩れた。最初の版は選択中のタブに 152 で消えた `--toolbar-color` を使い、`hcblack.theme` で暗い灰色に黒い文字になった(Firefox の設定による再現ではシステム色が通常の色のままで、白い背景に黒い文字になって見えなかった)。`--tab-background-color-selected` はこのテーマでは空なので使えない。次の版は選択していないタブの文字を枠の文字色に継がせたが、タブがナビゲーションツールバーの下にある `my-local-setup` では、`hcwhite.theme` で `default_tabs_with_colors` の灰色のグラデーションに白い文字(2.3)になった。システムのボタンの色の組にして、`default_tabs_with_colors` にも同じ規則を足した。
+  - `hcblack.theme`(`20dd817`):選択していないタブは黒に白い文字(16.3)、選択中のタブは暗い灰色に白い文字(10.2)。タグは、選択していないタブが 3.5(既定)、5.7(`my-local-setup`)。
+  - `hcwhite.theme`(`20dd817`):選択していないタブは明るい背景に黒に近い文字(15.7)、選択中のタブは明るい背景に濃い灰色の文字(10.5)。タグは 11.8(既定)、10.3(`my-local-setup`)。
+  - 通常の配色(テーマなし):既定と `my-local-setup` を `4d2606b` と `20dd817` で撮り、画素単位で同じ。
+  - `my-local-setup` のブックマークツールバーの白い文字(`color_variables_transparent`)は、`hcwhite.theme` で 4.0、通常の配色で 4.2 と同じ程度で、コントラスト テーマで悪くなったものではない。
 - **設定画面**:16 のペインとダイアログを 9 の前後で撮り、画素単位で同じ。
 - **新サイドバーの状態**:15 ケースの撮影と styleprobe は、撮影用プロフィールでも Nimbus が有効なので、ロールアウトの状態(新サイドバー)で撮れている。タグ(`firefox-153-2026-12-06`)と `420d004` を en-US と ja で比べ、サイドバーの部分に差はなかった。ほかの差は下の 15 ケースの比較と同じもの。
 - **旧サイドバー**(`sidebar.revamp=false`、Nimbus 無効):`sidebar_header_icons`、`_icons_colorized`、`sidebar_header_lwtheme` を有効にし、テーマなし・暗い・明るい軽量テーマで、タグと修正後を en-US と ja で比べた。12 の崩れを直し、暗いテーマでは見出しが白い文字、アイコンが明るい青になった。テーマなしと明るいテーマはタグと同じ値。
@@ -249,7 +247,7 @@ C の画像を見直して、パッチ 7 の検索バーの崩れが `dark` の 
 
 - macOS と Linux は確かめていない(これまでと同じ)。
 - 153.5 ESR は確かめていない(正式版の 153.0.4 で確認した)。
-- ブラウザーの枠の強制カラーは、コントラスト テーマ `hcblack.theme` と `hcwhite.theme` で確かめた(13 の確認は両方、ほかの構成は `hcblack.theme` だけ)。
+- ブラウザーの枠の強制カラーは、コントラスト テーマ `hcblack.theme` と `hcwhite.theme` で確かめた(13 の確認は両方。ほかの構成の比較は `hcblack.theme` だけで、`hcwhite.theme` では既定、暗いテーマ、`my-local-setup` だけ撮った)。
 
 ## 手順への反映
 
@@ -264,4 +262,4 @@ C の画像を見直して、パッチ 7 の検索バーの崩れが `dark` の 
 - `tools/lwtheme_selector_rewrite.py`(新規):`:-moz-lwtheme` などを `:root` の属性に書き換える。属性が `:root` 以外の要素に付いた行を `not on root` として出す(`color_variables_transparent` の `#nav-bar:not([lwtheme])` が、どのテーマでも当たる形になっていたため)。
 - `tools/visual/selector_check.js`(新規):Firefox が読めないセレクターと、未知のメディア特性を一覧にする。未知のメディア特性は `@media` の構文を壊さず、`matchMedia().media` には出ないので、特性ごとに `(f: v)` と `not (f: v)` のどちらも偽になるものを拾う。
 - 手順書 5.4:効いていない規則は書き換えて効くようにし、対象がないものと効かせると崩れるものは消すこと、効くようにした規則が同じファイルの `@media` 版と食い違わないか確かめることを足した。5.5:`selector_check.js` が 0 件になるまで直すことを足した。6 章:軽量テーマ用の規則を、暗い・明るい・背景画像のあるテーマで修正の前後で比べることを足し、組み込みのダークテーマの行の `@media` を `prefers-color-scheme` だけにした。
-- `tools/undefvarcheck.py`(新規)と手順書 5.5:フォールバックのない `var()` で、Firefox も CCSS も定義しない名前を一覧にする。13 の最初の版が 152 で消えた `--toolbar-color` を使い、規則は残ったまま色だけが継承値に変わった。`selector_check.js` や `syntaxcheck.js` には出ないので足した。修正後の master は 0 件、`91e9444` は 2 件。
+- `tools/undefvarcheck.py`(新規)と手順書 5.5:フォールバックのない `var()` で、Firefox も CCSS も定義しない名前を一覧にする。13 の途中の版が 152 で消えた `--toolbar-color` を使い、規則は残ったまま色だけが継承値に変わった。`selector_check.js` や `syntaxcheck.js` には出ないので足した。修正後の master は 0 件、その途中の版は 2 件。
