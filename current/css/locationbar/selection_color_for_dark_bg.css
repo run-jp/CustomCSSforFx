@@ -3,8 +3,16 @@
 /****************************************************************************************/
 
 
-:root[lwtheme] #nav-bar #urlbar ::-moz-selection,
-:root:not([lwtheme]) #nav-bar #urlbar ::-moz-selection {
-  background-color: HighlightText !important;
-  color: Highlight !important;
+/* themes with a dark URL bar make Highlight translucent: use opaque colors */
+:root[lwtheme] #nav-bar #urlbar ::-moz-selection {
+  background-color: white !important;
+  color: AccentColor !important;
+}
+
+/* not with dark themes (no [lwtheme]): Firefox's own selection colors are used there */
+@media not (-moz-toolbar-prefers-color-scheme: dark), not (prefers-color-scheme: dark) {
+	:root:not([lwtheme]) #nav-bar #urlbar ::-moz-selection {
+	  background-color: HighlightText !important;
+	  color: Highlight !important;
+	}
 }
