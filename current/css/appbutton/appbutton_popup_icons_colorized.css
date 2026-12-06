@@ -43,20 +43,20 @@
 }
 
 /* dark blue */
-:is(#appMenu-bookmarks-button,#appMenu-find-button2,#appMenu-more-button2,#appMenu-help-button2,#appmenu-moreTools-button,#appmenu-abouttranslations-button,#appMenu-tab-groups-button,#panelMenu_showAllBookmarks,#PanelUI-historyMore,#appMenu_menu_openHelp) > .toolbarbutton-icon,
+:is(#appMenu-bookmarks-button,#appMenu-find-button2,#appMenu-more-button2,#appMenu-help-button2,#appmenu-moreTools-button,#appmenu-edit-pdf-button,#appmenu-abouttranslations-button,#appMenu-tab-groups-button,#panelMenu_showAllBookmarks,#PanelUI-historyMore,#appMenu_menu_openHelp) > .toolbarbutton-icon,
 :is(#appMenu-zoom-controls)::before,
 #PanelUI-bookmarks :is(#panelMenuBookmarkThisPage,#panelMenu_searchBookmarks) > .toolbarbutton-icon {
   fill: #336699 !important;
 }
 
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#appMenu-bookmarks-button,#appMenu-find-button2,#appMenu-more-button2,#appMenu-help-button2,#appmenu-moreTools-button,#appmenu-abouttranslations-button,#appMenu-tab-groups-button,#panelMenu_showAllBookmarks,#PanelUI-historyMore,#appMenu_menu_openHelp) > .toolbarbutton-icon,
+:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#appMenu-bookmarks-button,#appMenu-find-button2,#appMenu-more-button2,#appMenu-help-button2,#appmenu-moreTools-button,#appmenu-edit-pdf-button,#appmenu-abouttranslations-button,#appMenu-tab-groups-button,#panelMenu_showAllBookmarks,#PanelUI-historyMore,#appMenu_menu_openHelp) > .toolbarbutton-icon,
 :root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#appMenu-zoom-controls)::before,
 :root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #PanelUI-bookmarks :is(#panelMenuBookmarkThisPage,#panelMenu_searchBookmarks) > .toolbarbutton-icon {
   fill: #64a3e2 !important;
 }
 
 @media (-moz-content-prefers-color-scheme: dark) {
-	:root[lwtheme]:not([style*='--lwt-header-image']) :is(#appMenu-bookmarks-button,#appMenu-find-button2,#appMenu-more-button2,#appMenu-help-button2,#appmenu-moreTools-button,#appmenu-abouttranslations-button,#appMenu-tab-groups-button,#panelMenu_showAllBookmarks,#PanelUI-historyMore,#appMenu_menu_openHelp) > .toolbarbutton-icon,
+	:root[lwtheme]:not([style*='--lwt-header-image']) :is(#appMenu-bookmarks-button,#appMenu-find-button2,#appMenu-more-button2,#appMenu-help-button2,#appmenu-moreTools-button,#appmenu-edit-pdf-button,#appmenu-abouttranslations-button,#appMenu-tab-groups-button,#panelMenu_showAllBookmarks,#PanelUI-historyMore,#appMenu_menu_openHelp) > .toolbarbutton-icon,
 	:root[lwtheme]:not([style*='--lwt-header-image']) :is(#appMenu-zoom-controls)::before,
 	:root[lwtheme]:not([style*='--lwt-header-image']) #PanelUI-bookmarks :is(#panelMenuBookmarkThisPage,#panelMenu_searchBookmarks) > .toolbarbutton-icon {
 	  fill: #64a3e2 !important;
