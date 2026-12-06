@@ -4,21 +4,23 @@
 
 ## 結論
 
-- **154 の重さ:軽。master パッチ 3 本(CSS のコミット 3)。** 対応完了。
-  1. **設定・アドオン画面のカテゴリーの選択中の文字色**:154 で `moz-page-nav-button` の選択中の文字色が、`--page-nav-button-indicator-color` から新しい `--page-nav-button-text-color-selected` に分かれた(左の帯の色は `--page-nav-button-indicator-background-color` に改名)。既定で有効な `preferences_alternative_appearance.css`(と `_v2`)、`addons_manager_alternative_appearance.css` は前者で文字色を決めていたので、選択中のカテゴリーの文字が青(アクセントの色)になった。新しい変数にも同じ色を入れた。帯は CustomCSSforFx が幅 0 にしているので、改名の影響はない。
-  2. **アドレスバーの URL の前の間隔が倍になった**:153 では、サイト情報と URL の間の間隔がサイト情報の `margin-inline-end: var(--urlbar-input-gap)` だった(153 のパッチ 6 で、`ac_popup_megabar_compact_results.css` もこれを使う)。154 で Firefox は同じ間隔を `.urlbar-input-box` の `margin-inline-start` に移した。CustomCSSforFx がサイト情報の側にも入れているので、ページを開いた状態で間隔が 2 倍(6.22px → 12.43px)になった。ページを開いた状態(`pageproxystate="valid"`)だけ `.urlbar-input-box` の側を差し引いた。入力中はサイト情報が隠れて Firefox の間隔だけになるので、そのまま残す。`--urlbar-input-gap` のない 152 以前では、式が Firefox の値のままになる。
+- **154 の重さ:軽。master パッチ 5 本(CSS のコミット 5)。** 対応完了。153 のタグを `firefox-153-2026-12-06`(`91fa982`)に付け直したので、その上でやり直した(下の「やり直し」)。
+  1. **設定・アドオン画面のカテゴリーの選択中の文字色**:154 で `moz-page-nav-button` の選択中の文字色が、`--page-nav-button-indicator-color` から新しい `--page-nav-button-text-color-selected` に分かれた(左の帯の色は `--page-nav-button-indicator-background-color` に改名)。既定で有効な `preferences_alternative_appearance.css`(と `_v2`)、`addons_manager_alternative_appearance.css` は前者で文字色を決めていたので、選択中のカテゴリーの文字が青(アクセントの色)になった。古い変数の指定を新しい変数に置き換えた(154 に古い変数はない)。帯は CustomCSSforFx が幅 0 にしているので、改名の影響はない。
+  2. **アドレスバーの URL の前の間隔が倍になった**:153 では、サイト情報と URL の間の間隔がサイト情報の `margin-inline-end: var(--urlbar-input-gap)` だった(153 のパッチ 6 で、`ac_popup_megabar_compact_results.css` もこれを使う)。154 で Firefox は同じ間隔を `.urlbar-input-box` の `margin-inline-start` に移した。CustomCSSforFx がサイト情報の側にも入れているので、ページを開いた状態で間隔が 2 倍(6.22px → 12.43px)になった。ページを開いた状態(`pageproxystate="valid"`)だけ `.urlbar-input-box` の側を差し引いた。入力中はサイト情報が隠れて Firefox の間隔だけになるので、そのまま残す。
   3. **その他のツールに増えた「Edit PDF…」**(`#appmenu-edit-pdf-button`):アイコンがなく、文字が上の項目とそろわなかった。`appbutton_popup_icons.css` に `chrome://global/skin/icons/edit.svg` のアイコン、`appbutton_popup_icons_colorized.css` で同じ組の色を付けた。
+  4. **154 に要素がなくなった規則**:アカウントのパネルの作り直しで、「今すぐ同期」「端末を接続」「同期の設定」「タブを送信」のボタン(`#PanelUI-fxa-menu-syncnow-button`、`-connect-device-button`、`-sync-prefs-button`、`-sendtab-button`)がなくなった。名前は Firefox の CSS にだけ残り、どの要素にも当たらない。`appbutton_popup_icons(_colorized)` と `send_to_device_menuitems_hidden` の規則を消した(`tools/prune_dead.py`)。
+  5. **改名された変数の古い名前**:`--toolbar-start-end-padding`(152 で `--toolbar-padding-inline` に改名)、`--tab-selected-bgcolor`(152 で `--tab-background-color-selected` に改名)、`--in-content-page-background`(143 で廃止)が、新しい名前の指定と並んで残っていた。効いていたのは新しい名前の側で、古い名前の行は何にも効いていない。消した(`tools/prune_dead.py --decl`)。153 のタグにも同じ行がある。
 - そのほかの Firefox の変化(Firefox View ボタンが新しいプロファイルのタブ列から外れた、アカウントのパネルの作り直し、全体の `:where([hidden]) { display: none !important }`、リロード・停止ボタンのアニメーションの廃止、ブックマークの文字の `display` が `flex` → `block`)は、実機で確かめて崩れがなかった。
 
 ## この段で入れたパッチ
 
 | # | 内容 | ファイル |
 | --- | --- | --- |
-| 1 | `--page-nav-button-text-color-selected` に、`--page-nav-button-indicator-color` と同じ色 | `preferences_alternative_appearance.css`、`preferences_alternative_appearance_v2.css`、`addons_manager_alternative_appearance.css` |
-| 2 | `#urlbar[pageproxystate="valid"] .urlbar-input-box` の `margin-inline-start` を `calc(var(--urlbar-input-gap, var(--identity-box-margin-inline, 0px)) - var(--urlbar-input-gap, 0px))` に | `ac_popup_megabar_compact_results.css` |
+| 1 | `--page-nav-button-indicator-color` の指定を `--page-nav-button-text-color-selected` に | `preferences_alternative_appearance.css`、`preferences_alternative_appearance_v2.css`、`addons_manager_alternative_appearance.css` |
+| 2 | `#urlbar[pageproxystate="valid"] .urlbar-input-box` の `margin-inline-start` を `0` に | `ac_popup_megabar_compact_results.css` |
 | 3 | `#appmenu-edit-pdf-button` のアイコンと色 | `appbutton_popup_icons.css`、`appbutton_popup_icons_colorized.css` |
-
-`--page-nav-button-indicator-color` の指定は 153 用に残した。
+| 4 | アカウントのパネルのなくなったボタンの規則を削除 | `appbutton_popup_icons.css`、`appbutton_popup_icons_colorized.css`、`send_to_device_menuitems_hidden.css` |
+| 5 | 改名された変数の古い名前の指定を削除 | `buttons_on_navbar_*`(8 ファイル)、`custom_backforward_connected_to_location_bar.css`、`classic_squared_tabs(_australized).css`、`default_tabs_photon(_alt).css`、`addons_manager_alternative_appearance(_aero).css` |
 
 ## 台帳
 
@@ -31,6 +33,29 @@
 | `sidebar.updatedBookmarks.enabled` | false | false → true | nightly-on。CustomCSSforFx に、この設定で変わる規則はない(`css 0/0`) |
 
 載せなかった候補:`browser.aboutwelcome.experimentsGate.enabled`(初回起動の案内)、`browser.backup.archive.enabled` / `browser.backup.restore.enabled`(バックアップの機能)、`browser.smartwindow.autoTabGrouping.enabled`(AI ウィンドウ)。どれも `css 0/0` で、既存の UI を置き換えるものではない。`prefdiff` の `browser.compactmode.auto.threshold`(自動のコンパクト表示は Nova のときだけ)、`browser.tabs.contextmenu.altstructure.enabled`(正式版で false)、`browser.referrals.enabled`(正式版で false。≡ メニューの `#appMenu-referrals-button` は隠れたまま)も同じ。
+
+## やり直し(2026-12-07)
+
+153 のタグを `firefox-153-2026-12-06`(`91fa982`)に付け直したので、`work` に `master` を取り込み(`current/` は `91fa982` と同じ)、その上で 154 の修正を当て直した。
+
+- パッチ 1〜3 は当て直し、154 だけを対象にする形に直した。パッチ 1 は古い変数の指定を残さず新しい変数に移し、パッチ 2 は 152 以前のための式をやめて `0` にした。
+- パッチ 4・5 はこの段で足した。パッチ 4 は `tools/deadcheck.py --markup`(Firefox の CSS にだけ残る名前も出す)、パッチ 5 は `tools/oldvars.py`(前の版の Firefox にだけあった変数名)で見つけた。どちらも、CCSS が自分で宣言して読む名前や Firefox の CSS に残る名前なので、`undefvarcheck.py` と以前の `deadcheck.py` には出なかった。
+- 最初の対応で入れた `addonlists_show_buttons_instead_of_menu_popup` の 154 の修正(`panel-list` の `--panel-padding-block`)は当て直さなかった。153 のやり直しでこのモジュールを書き直し、`panel-list` は `position: absolute` で行の高さに入らない。オプション(と `_compact_view`、`_more_compact_view` の組)を有効にしてテーマの一覧を 153 のタグの 153、154、修正後の 154 で測ると、カードの高さは 149 / 43 / 24px でどれも同じ、説明文も 153 と同じ位置に出る。`panel-list` の上下の余白は 7.5px → 4px に変わったが、高さには効かない。
+
+### 確認(153.0.4 / 154.0.1、en-US と ja)
+
+| 確認 | 結果 |
+| --- | --- |
+| 15 ケースの撮影(A = 153 + 153 のタグ、B = 154 + 153 のタグ、C = 154 + `f7561ae`) | A → B は最初の対応と同じ Firefox 側の変化(タブ列、アドレスバー、設定・アドオン画面の選択中のカテゴリー、その他のツール、ブックマークメニュー、タブの右クリックメニュー)。B → C はアドレスバーの間隔(パッチ 2)、設定・アドオン画面の選択中のカテゴリー(パッチ 1)、その他のツール(パッチ 3)だけ。`default` の `window` などの窓の縁の差は、撮影の背景(デスクトップ)の差。ja も同じで、`menubar` の差はメニューの後ろのアドレスバーの間隔 |
+| 計算済みスタイル(`default`、`--sizes`) | A → B は Firefox View ボタン、リロード・停止ボタンのアニメーション、タブの幅、`#urlbar-input` の高さだけ。B → C は差なし(識別子の増減はパッチ 3・4 の名前だけ) |
+| 設定画面の検索欄のフォーカスの枠 | 154 で外側に 2px 離れた(`outline-offset: 0` → `2px`)。CustomCSSforFx なし(`toolkit.legacyUserProfileCustomizations.stylesheets` を false)でも同じなので Firefox 側の変化 |
+| ハイコントラスト(`ui.useAccessibilityTheme=1`、明るい・暗いシステム配色) | `classic_squared_tabs`、`_australized`、`default_tabs_with_colors` のタブの色と文字色が 153 のタグの 153 と同じ。`toolbar_mode_icons_and_text` の文字の枠も 154 で消えている |
+| `selector_check.js` | en・ja とも 0 件 |
+| `undefvarcheck.py`、`oldvars.py` | 0 件 |
+| `deadcheck.py --markup` | 残るのは実行時に組み立てる名前(`wrapper-firefox-view-button`、`category-*`、`urlbarView-button-*`、`urlbarView-dynamic-*`)、拡張機能の id、ほかのモジュールで定義する CCSS 自身の設定用の変数だけ。どれも 153 のツリーでも出る |
+| `syntaxcheck.js`(153 のタグ → `f7561ae`) | ルール数が減ったのは `appbutton_popup_icons.css`(120 → 117。パッチ 4 で 5 つ消し、パッチ 3 で 2 つ足した)だけ |
+| `check-step.sh` | 修正後(`on-work/`)を含めて回し直した。最初の対応から増えた項目は、153 のやり直しで書き直した about:addons のモジュールが使う変数(下の表)。アカウントのパネルの名前と `--page-nav-button-indicator-color` は、修正後の結果から消えた |
+| 外部の報告 | `Aris-t2/CustomCSSforFx` の Issues に、最初の対応のあとで増えた 154 の報告はない |
 
 ## 実機での確認結果
 
@@ -65,7 +90,7 @@ C の画像(`dark` を含む)を一通り目で見て、新しい崩れはなか
 1. **アカウントのパネル**:154 で作り直され、「今すぐ同期」「端末を接続」「同期の設定」「タブを送信」のボタンがなくなり、同期の状態のボタン、「Get Firefox mobile」、端末の一覧が増えた。153 と 154 をサインアウトの状態で撮り、154 ではサインインのときだけ出る項目を JS で出して、CustomCSSforFx ありとなしで比べた。違いは「Sign out」に CustomCSSforFx のアイコンが付くことだけで、崩れはない。消えた id の規則は当たらなくなっただけ(下の表)。サインインした状態そのものは、アカウントがないので見ていない。
 2. **Firefox View ボタンを戻した状態**:新しいプロファイルで外れても、使っていた利用者のプロファイルには残る。ボタンをタブ列に戻し、既定の構成(`classic_squared_tabs` を含む)、`firefox_view_button_alternative_icon`、`default_tabs_photon`、`tabs_multiple_lines`、`tabs_below_navigation_toolbar`、`icons_colorized` を 1 つずつ有効にして、153 と 154 で撮った。ボタンの位置と大きさ(20 × 27px、`tabs_multiple_lines` で 28px)と見た目は 153 と同じ。
 3. **ブックマークツールバーの文字**(`.bookmark-item > .toolbarbutton-text` の `display` が `flex` → `block`):オプションなし、`toolbar_mode_icons_and_text`、`toolbar_mode_text`、`bookmarks_toolbar_multiple_lines`、`buttons_on_bookmarks_toolbar_classic_appearance` で、153 と 154 の項目と文字の位置・大きさを測った。どれも 153 と同じ。
-4. **about:addons のテーマのボタン**(`addonlists_show_buttons_instead_of_menu_popup`、既定で有効。静的チェックの `--button-text-color`):テーマの一覧を開き、`moz-button` の文字色を 153 と 154 で測った。同じ(`rgb(21, 20, 26)`、無効のボタンは `rgb(128, 128, 128)`)。画面も画素単位で同じ。
+4. **about:addons のテーマのボタン**(`addonlists_show_buttons_instead_of_menu_popup`、`userContent.css` のオプションで既定では無効。静的チェックの `--button-text-color`):テーマの一覧を開き、`moz-button` の文字色を 153 と 154 で測った。同じ(`rgb(21, 20, 26)`、無効のボタンは `rgb(128, 128, 128)`)。画面も画素単位で同じ。
 5. **アドレスバーの候補**:`urlbar` ケースの候補の一覧は、154 でも 153 と同じ(角は丸くなっていない)。外部の報告の「候補の角が丸い」(下)は 154 のものではない。
 6. **新しいタブページのトップサイト**(`top_sites_larger_favicons.css`、`userContent.css` のオプションで既定では無効。静的チェックの `.top-site-outer`):`@import` を有効にした一時的なコミットで、撮影用プロファイルの新しいタブページとフィード、既定のトップサイトを有効にして、153 と 154 でオプションの有無を撮った。オプションでアイコンが大きくなる範囲は 153 と 154 で同じで、有効にした画面どうしの差は、タイルの部分で明るさ 1 段階の 360 画素だけ。違うのは「ショートカットを追加」が紫の丸いボタンになったことで、オプションなしでも同じ(Firefox 側の変化)。
 
@@ -86,12 +111,12 @@ C の画像(`dark` を含む)を一通り目で見て、新しい崩れはなか
 
 | 項目 | 出どころ | 扱い | メモ |
 | --- | --- | --- | --- |
-| `#PanelUI-fxa-menu-sync-prefs-button` | checks:gone | 影響なし | アカウントのパネルの作り直しで消えた。規則はアイコンを付けるだけで、新しいパネルは崩れていない(実機で確認)。140〜153 用に残した |
+| `#PanelUI-fxa-menu-sync-prefs-button` | checks:gone | 影響なし | アカウントのパネルの作り直しで消えた。規則はアイコンを付けるだけで、新しいパネルは崩れていない(実機で確認)。パッチ 4 で消した |
 | `#PanelUI-fxa-menu-connect-device-button` | checks:kind | 影響なし | 同上 |
-| `#PanelUI-fxa-menu-sendtab-button` | checks:kind | 影響なし | 同上。「タブを送信」はサインインのときの端末の一覧に移った。`send_to_device_menuitems_hidden.css` の規則も 140〜153 用 |
+| `#PanelUI-fxa-menu-sendtab-button` | checks:kind | 影響なし | 同上。「タブを送信」はサインインのときの端末の一覧に移った。`send_to_device_menuitems_hidden.css` の規則もパッチ 4 で消した |
 | `#PanelUI-fxa-menu-syncnow-button` | checks:kind | 影響なし | 同上 |
 | `.toolbar-items` | checks:kind | 影響なし | 要素はマークアップに残っている。消えたのは Firefox の CSS の AI ウィンドウの規則の中の言及だけ。タブ列の画面は 153 と同じ |
-| `--page-nav-button-indicator-color` | checks:varuse | パッチ | パッチ 1。選択中の文字色は `--page-nav-button-text-color-selected`、帯の色は `--page-nav-button-indicator-background-color` に分かれた。帯は幅 0 なので文字色だけ当て直した |
+| `--page-nav-button-indicator-color` | checks:varuse | パッチ | パッチ 1。選択中の文字色は `--page-nav-button-text-color-selected`、帯の色は `--page-nav-button-indicator-background-color` に分かれた。帯は幅 0 なので文字色だけ新しい変数に移した |
 | `hidden` | checks:attr | 影響なし | 減ったのは `browser-sync.js`(アカウントのパネル)と `moreFromMozilla.js` の `setAttribute("hidden", …)`。CCSS の `[hidden="true"]` の規則は `#whats-new-menu-button` だけで、対象にしていない |
 | `overflowedItem` | checks:attr | 影響なし | 減ったのは Firefox の CSS の言及。`browser-addons.js` は今も `"true"` を付ける |
 | `#stop-button` | checks:layout | 影響なし | リロード・停止ボタンのアニメーション(`.toolbarbutton-animatable-box`)がなくなった。CCSS の規則はアニメーションを隠す・色を付けるだけで、当たらなくなっただけ。ボタンの画面は 153 と同じ |
@@ -153,6 +178,11 @@ C の画像(`dark` を含む)を一通り目で見て、新しい崩れはなか
 | `--chrome-content-separator-color` | pref:sidebar.revamp:off-to-on-vardiff | 影響なし | 同上(増えたのは AI ウィンドウの Nova のテーマ) |
 | `--button-border` | pref:sidebar.revamp:off-to-on-vardiff | 影響なし | 同上 |
 | `--button-border-color-ghost` | pref:sidebar.revamp:off-to-on-vardiff | 影響なし | 同上 |
+| `--button-background-color-hover` | vardiff:overridden | 影響なし | 153 のやり直しで書き直した `addons_manager_alternative_appearance.css`(既定で有効)が about:addons に自分の値(`Highlight`)を入れている。変わったのは Firefox の定義がたどる先の値だけ。about:addons の画面は A → C で Firefox 側の変化(タブ列、ブックマークのアイコン)を除いて同じ |
+| `--button-min-height` | vardiff:overridden | 影響なし | 同じファイルが手動更新の見つかったときのボタンに `0px` を入れている。154 の `moz-button` も `min-height: var(--button-min-height)` で読む。増えたのは新しい文脈の値だけ |
+| `--button-padding` | vardiff:overridden | 影響なし | 同上。154 で定義が `var(--button-padding-block) var(--button-padding-inline)` になったが、`moz-button` は今も `padding: var(--button-padding)` で読むので、CCSS の `0px` が効く |
+| `--button-text-color-hover` | vardiff:overridden | 影響なし | 増えた定義はアドレスバーの中のボタンの文脈(`var(--urlbar-box-text-color-hover)`)。CCSS の値は about:addons の中だけ |
+| `--message-bar-background-color` | vardiff:overridden | 影響なし | 増えたのは警告などの種類ごとの値。CCSS は明るい配色の about:addons の `moz-message-bar` に `white` を入れていて、154 の `moz-message-bar.css` も同じ変数で背景を決める |
 | `--page-nav-button-text-color-selected` | vardiff:overridden | パッチ | 修正後(`on-work/`)に出る。パッチ 1 で入れた |
 
 ## 同じ型の洗い出し
@@ -169,6 +199,7 @@ C の画像(`dark` を含む)を一通り目で見て、新しい崩れはなか
 
 ## 手順への反映
 
-(生データは `analysis/raw/firefox-154/`。`check-step.log` は 153 → 154 で回した `check-step.sh` の画面出力。`on-work/` は修正後の CSS と台帳で回し直した結果)
+(生データは `analysis/raw/firefox-154/`。やり直しで回した結果に置き換えた。`check-step.log` は 153 → 154 で回した `check-step.sh` の画面出力。`on-work/` は修正後の CSS と台帳で回し直した結果)
 
 - 手順書 5.5.2:`scene.py` の `--enable` / `--disable` は `userChrome.css` のオプションしか切り替えないので、`userContent.css` のオプションを一時的なコミットで有効にする方法と、新しいタブページを撮るときに足す設定(Marionette が中身を読み込まない設定にする)を足した(上の 6 で、最初はオプションが無効のまま、中身のない新しいタブページを撮っていた)。
+- 手順書 5.4:N+1 に要素や変数がない規則を消す手順(`deadcheck.py --markup`、`prune_dead.py --decl`)と、改名された変数の古い名前を探す `oldvars.py` を足した(やり直しのパッチ 4・5 は、それまでのチェックに出なかった)。

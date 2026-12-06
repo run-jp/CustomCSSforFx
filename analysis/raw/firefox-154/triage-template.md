@@ -2,13 +2,7 @@
 
 | 項目 | 出どころ | 扱い | メモ |
 | --- | --- | --- | --- |
-| `#PanelUI-fxa-menu-sync-prefs-button` | checks:gone |  |  |
-| `#PanelUI-fxa-menu-connect-device-button` | checks:kind |  |  |
-| `#PanelUI-fxa-menu-sendtab-button` | checks:kind |  |  |
-| `#PanelUI-fxa-menu-syncnow-button` | checks:kind |  |  |
 | `.toolbar-items` | checks:kind |  |  |
-| `--page-nav-button-indicator-color` | checks:varuse |  |  |
-| `hidden` | checks:attr |  |  |
 | `overflowedItem` | checks:attr |  |  |
 | `#stop-button` | checks:layout |  |  |
 | `.icon` | checks:layout |  |  |
@@ -20,23 +14,25 @@
 | `--button-text-color` | vardiff:borrowed |  |  |
 | `--chrome-content-separator-color` | vardiff:borrowed |  |  |
 | `--focus-outline-color` | vardiff:borrowed |  |  |
-| `--text-color` | vardiff:borrowed |  |  |
 | `--toolbar-background-color` | vardiff:borrowed |  |  |
 | `--urlbarView-second-line-indent` | vardiff:borrowed |  |  |
 | `--background-color-canvas` | vardiff:overridden |  |  |
+| `--button-background-color-hover` | vardiff:overridden |  |  |
 | `--button-border` | vardiff:overridden |  |  |
 | `--button-border-color-ghost` | vardiff:overridden |  |  |
 | `--button-border-radius` | vardiff:overridden |  |  |
 | `--button-icon-fill` | vardiff:overridden |  |  |
+| `--button-padding` | vardiff:overridden |  |  |
+| `--button-text-color-hover` | vardiff:overridden |  |  |
 | `--content-search-handoff-ui-caret-color` | vardiff:overridden |  |  |
 | `--content-search-handoff-ui-color` | vardiff:overridden |  |  |
 | `--content-search-handoff-ui-fill` | vardiff:overridden |  |  |
 | `--icon-color` | vardiff:overridden |  |  |
+| `--message-bar-background-color` | vardiff:overridden |  |  |
 | `--newtab-text-primary-color` | vardiff:overridden |  |  |
 | `--newtab-text-secondary-text` | vardiff:overridden |  |  |
 | `--page-nav-button-background-color` | vardiff:overridden |  |  |
 | `--page-nav-button-background-color-hover` | vardiff:overridden |  |  |
-| `--page-nav-button-indicator-color` | vardiff:overridden |  |  |
 | `--page-nav-button-indicator-width` | vardiff:overridden |  |  |
 | `--page-nav-button-text-color` | vardiff:overridden |  |  |
 | `--page-nav-button-text-color-hover` | vardiff:overridden |  |  |
@@ -52,12 +48,13 @@
 | `--toolbar-field-text-color` | vardiff:overridden |  |  |
 | `--toolbar-field-text-color-focus` | vardiff:overridden |  |  |
 | `--button-font-size` | vardiff:overridden |  |  |
+| `--button-min-height` | vardiff:overridden |  |  |
 | `--button-size-icon` | vardiff:overridden |  |  |
 | `--icon-size` | vardiff:overridden |  |  |
+| `--page-nav-button-text-color-selected` | vardiff:overridden |  |  |
 | `--tab-min-height` | vardiff:overridden |  |  |
 | `--toolbarbutton-border-radius` | vardiff:overridden |  |  |
 | `--toolbarbutton-padding-inner` | vardiff:overridden |  |  |
-| `#category-general` | jshidden |  |  |
 | `#category-experimental` | jshidden |  |  |
 | `#category-more-from-mozilla` | jshidden |  |  |
 | `browser.theme.native-theme` | ledger:unresolved |  |  |

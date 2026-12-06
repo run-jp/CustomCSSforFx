@@ -1,15 +1,9 @@
 ## identifiers that vanished entirely (ccss_hits)
-  #PanelUI-fxa-menu-sync-prefs-button 2 ['css/appbutton/appbutton_popup_icons.css', 'css/appbutton/appbutton_popup_icons_colorized.css']
 ## #id / .class gone as that kind (word may survive)
-#PanelUI-fxa-menu-connect-device-button 2 ['css/appbutton/appbutton_popup_icons.css', 'css/appbutton/appbutton_popup_icons_colorized.css']
-#PanelUI-fxa-menu-sendtab-button 3 ['css/appbutton/appbutton_popup_icons.css', 'css/appbutton/appbutton_popup_icons_colorized.css', 'css/generalui/send_to_device_menuitems_hidden.css']
-#PanelUI-fxa-menu-syncnow-button 2 ['css/appbutton/appbutton_popup_icons.css', 'css/appbutton/appbutton_popup_icons_colorized.css']
 .toolbar-items 2 ['css/tabs/classic_squared_tabs.css', 'css/tabs/classic_squared_tabs_australized.css']
 ## var() used by CCSS whose definition is gone
 ## variables CCSS overrides that Firefox stopped reading
---page-nav-button-indicator-color 3 ['css/aboutaddons/addons_manager_alternative_appearance.css', 'css/aboutpreferences/preferences_alternative_appearance.css', 'css/aboutpreferences/preferences_alternative_appearance_v2.css']
 ## [attr="true"] selectors vs toggleAttribute
-hidden value-uses 20->15 toggleAttribute 11->11  CCSS files 7
 overflowedItem value-uses 20->16 toggleAttribute 0->0  CCSS files 15
 ## #id/.class newly hidden by Firefox's own CSS (display: none)
 ## layout declarations (position/overflow/display/contain/box-sizing) changed for #id/.class CCSS uses

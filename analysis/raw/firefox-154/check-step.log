@@ -1,4 +1,4 @@
-wrote .work/out/firefox-154: prefdiff jshidden release-checks release-vardiff prefledger prefscope refcheck triage-template check-step.done, pref/<name>/
+wrote .work/out/firefox-154-redo: prefdiff jshidden release-checks release-vardiff prefledger prefscope refcheck triage-template check-step.done, pref/<name>/
 ## ledger prefs (release old->new, Nightly old->new, CSS on/off blocks, UI files)
   sidebar.revamp                                rel False->False  ngt True->True  css 14/8  files 20->21  => nightly-on
       new sidebar (#sidebar-main launcher, sidebar-panel-header; JS hides #sidebar-header). added fx141
@@ -39,3 +39,7 @@ wrote .work/out/firefox-154: prefdiff jshidden release-checks release-vardiff pr
   browser.backup.archive.enabled                rel None->True  ngt None->True  css 0/0  UI files 3
   browser.backup.restore.enabled                rel None->True  ngt None->True  css 0/0  UI files 3
   browser.smartwindow.autoTabGrouping.enabled   rel None->True  ngt None->True  css 0/0  UI files 2
+
+real	10m18.988s
+user	0m3.870s
+sys	0m13.659s
