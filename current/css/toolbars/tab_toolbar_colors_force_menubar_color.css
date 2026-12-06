@@ -7,7 +7,10 @@
   --colored_menubar_background_image: linear-gradient(#f9f9fa,#f9f9fa);
 }
 
-:root:not([lwtheme]) #navigator-toolbox #TabsToolbar {
-  appearance: none !important;
-  background: var(--colored_menubar_background_image, inherit) !important;
+/* like menubar_color.css: not with dark themes (the built-in dark theme sets no [lwtheme]) */
+@media not (-moz-toolbar-prefers-color-scheme: dark), not (prefers-color-scheme: dark) {
+	:root:not([lwtheme]) #navigator-toolbox #TabsToolbar {
+	  appearance: none !important;
+	  background: var(--colored_menubar_background_image, inherit) !important;
+	}
 }
