@@ -141,6 +141,8 @@ python3 -I tools/visual/compare.py --a "$run/capture-a" --b "$run/capture-b" --o
 
 画素の差は HTML レポートで確認し、画像を見て影響を判断します。同条件でも `about:addons` の文字描画が揺れる場合は、同じ構成でもう一度撮って切り分けます。
 
+比較は変化しか示しません。N と N+1 の両方で同じように崩れている箇所は、どの比較にも出ません（153 で、`dark` ケースの `sidebar` の画面に写っていたページ内検索バーが、152 から白地に白い文字のままだった）。修正後の C の画像は、比較の結果とは別に、`dark` ケースを含めて一通り目で見ます。
+
 | ケースの目的 | `tools/visual/cases.py` のケース |
 | --- | --- |
 | 同梱の既定、組み込みテーマ、オプションを無効にした状態 | `default`、`dark`、`alpenglow`、`bare` |
@@ -228,6 +230,7 @@ python3 -I tools/triage.py .work/out/firefox-NNN analysis/firefox-NNN.ja.md
 | ドラッグ中などに付く属性や子要素のはみ出し | 実際に操作する。Firefox が親を `visibility: hidden` にする場合は、子の `visibility: visible` が親の指定を打ち消さないか確認する |
 | アイコンや `::before` / `::after` への描画の移動 | 画面で確かめる。画像の相対 URL をカスタムプロパティに入れる場合は使用側のスタイルシートが基準になるため、画像を使うルールに直接書く |
 | システム色(`-moz-Dialog` など)の値 | 静的チェックには出ない。画面の比較で色が変わったら、`scene.py run` で N と N+1 の計算済みの値を測る。152 で Windows の `-moz-Dialog` が `rgb(240, 240, 240)` から白になり、灰色を保つため `ThreeDFace` に替えた |
+| 組み込みのダークテーマと `[lwtheme]` | 組み込みのダークテーマ（`firefox-compact-dark@mozilla.org`）と OS のダークモードでは、`:root` に `[lwtheme]` が付かない。`:root:not([lwtheme])` で明るい色を当てるモジュールは、ダークテーマでも当たる。`@media not (-moz-toolbar-prefers-color-scheme: dark), not (prefers-color-scheme: dark)` で囲んであるかを確かめ、`scene.py theme --theme firefox-compact-dark@mozilla.org` のあとに撮る。153 で、既定で有効な `general_toolbar_colors.css` の検索バーと、オプションの `menubar_color.css` を直した |
 | 色・余白・高さ・グリッドなど、Firefox の値を借りるか写している CSS | `release-vardiff.txt` と Firefox の CSS の差分を読み、意図した外観が保たれるかを画面で確かめる |
 
 ## 7. 外部の報告と照合する
