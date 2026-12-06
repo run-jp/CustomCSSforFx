@@ -382,7 +382,9 @@
   width: unset !important;
 }
 
-.tabbrowser-tab:not([selected],[multiselected]):not(:hover)::before {
+#tabbrowser-tabs[movingtab] .tabbrowser-tab:has(+ .tabbrowser-tab[selected]):not(:nth-last-child(1 of .tabbrowser-tab:not([hidden])))::after,
+.tabbrowser-tab:not([selected],[multiselected]):not([visuallyselected] + .tabbrowser-tab):not(:hover + .tabbrowser-tab):not(:nth-child(1 of .tabbrowser-tab:not([hidden]))):not(:hover)::before,
+#tabbrowser-tabs:not([overflow]) .tabbrowser-tab:is(:nth-last-child(1 of .tabbrowser-tab:not([hidden]))):not([selected],[multiselected]):not(:has(+ .tabbrowser-tab:hover)):not(:hover)::after {
   content: unset !important;
   display: unset !important;
 }
@@ -400,7 +402,9 @@
 :root:is([customtitlebar]) #toolbar-menubar[autohide] ~ :is(#TabsToolbar,#vertical-tabs) > #tabbrowser-tabs .tabbrowser-tab::after,
 :root:is([customtitlebar]) #toolbar-menubar[autohide] ~ :is(#TabsToolbar,#vertical-tabs) > #tabbrowser-tabs > .tabbrowser-tab::before,
 :root:is([customtitlebar]) #toolbar-menubar[autohide] ~ :is(#TabsToolbar,#vertical-tabs) > #tabbrowser-tabs .tabbrowser-tab::before,
-.tabbrowser-tab:hover::before {
+.tabbrowser-tab:hover::before,
+.tabbrowser-tab:is(:nth-last-child(1 of .tabbrowser-tab:not([hidden]))):hover::after,
+#tabbrowser-tabs:not([movingtab]) .tabbrowser-tab:hover + .tabbrowser-tab::before {
   border-image: unset !important;
   border-image-slice: unset !important;
   border-top-left-radius: 3px !important;

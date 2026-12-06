@@ -114,11 +114,14 @@
 
 :root:is([customtitlebar]) #toolbar-menubar[autohide] + :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab::after,
 .tabbrowser-tab:hover::after,
-.tabbrowser-tab[multiselected]::after {
+#tabbrowser-tabs:not([movingtab]) .tabbrowser-tab:has(+ .tabbrowser-tab:hover)::after,
+.tabbrowser-tab[multiselected]::after,
+#tabbrowser-tabs:not([movingtab]) .tabbrowser-tab:has(+ .tabbrowser-tab[multiselected])::after {
   margin-top: 0;
   margin-bottom: 0;
 }
 
+#tabbrowser-tabs:not([movingtab]) .tabbrowser-tab:has(+ .tabbrowser-tab[visuallyselected])::after,
 #tabbrowser-tabs[movingtab] > :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) > .tabbrowser-tab[visuallyselected]::before,
 #tabbrowser-tabs[movingtab] > :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) .tabbrowser-tab[visuallyselected]::before,
 .tabbrowser-tab[visuallyselected]::after {
