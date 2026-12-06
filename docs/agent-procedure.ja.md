@@ -96,11 +96,13 @@ CSS は `cssdiff.txt`、マークアップはソースの差分を読みます�
 - 新 UI 固有の要素を対象にする。新旧で同じ部品を扱うなら `:is(旧, 新)` を使える。同じ要素の値だけを切り替える場合は `@media -moz-pref()` を検討する。使用先のスタイルシートで実動作を確かめる。
 - Shadow DOM の内部の要素にも、ユーザースタイルシートのルールは当たる。ただし、セレクターの全体が Shadow DOM の中で完結している場合に限る。外側の要素から内側を指す子孫セレクター（`#id .内部のクラス`）は当たらない。`::part()` と `:host()` は、`!important` を付けても無視される。内部の部品が外側の要素から継承する値（`color`、`list-style-image`、カスタムプロパティなど）は、外側に指定すれば届く。CustomCSSforFx の汎用的なルール（`button` など）が Shadow DOM の中の要素にも当たることがあるので、新しい部品の見た目が崩れたときはこれも疑う。どの方法でも届かないものは、リリースの前に報告する（3 章）。
 - 変数名の変更は新しい名前に書き換え、古い名前は残さない。多数の改名は `python3 -I tools/rename_vars.py <対応表> current` で一括して書き換える(対応表の例は `tools/maps/fx152-vars.txt`)。値のない属性は `[attr]` で指定する。
+- Firefox が読めないセレクター(未知の疑似クラスなど)を一つでも含む規則は、規則ごと捨てられる。未知のメディア特性は真にも偽にもならず、`not` を付けても当たらない。こうして効いていない規則は、書き換えて再び効くようにする。対象の要素がもうないものと、効かせると崩れるものは消す。疑似クラスの `:-moz-lwtheme` / `:-moz-lwtheme-brighttext` は `python3 -I tools/lwtheme_selector_rewrite.py current`、メディア特性は `python3 -I tools/media_feature_rewrite.py current` で書き換える。`[lwtheme]`、`[lwtheme-brighttext]`、`[lwt-toolbar-field]` などテーマの属性は `:root` にだけ付く。前者のツールが `not on root` と出した行は、属性を `:root` に移す。
+- 再び効くようにした規則は、同じ指定を `@media` で書き直したものが同じファイルにないか、詳細度や順序で別の規則を上書きしないかを確かめる。同じ指定が `@media` 側で効いていて、書き換えた規則がそれと食い違うときは、書き換えた規則を消す。
 - 一括変更は既存のスクリプトを使う。追加したスクリプトは `tools/` に残し、CSS と別のコミットにする。
 
 ### 5.5 検証する
 
-修正後の CSS で静的チェックを再実行し、解消した項目と残る項目を確認します。CSS のコミットを作ったら、前回のタグと修正後のコミットを指定して `node tools/syntaxcheck.js . <前回のタグ> <修正後のコミット>` を実行します。Chromium で読み込んだルール数の減少は、意図した削除か構文上の問題かを確認します。比べるのは変更したファイルと、改名・複製したファイル（元の名前の版と比べる）だけで、削除したファイルは `REMOVED` として、新しく追加したファイルは `NEW` として一覧に出るだけです（比べる前の版がなく、Chromium は Firefox 専用のルールを読み飛ばすため）。追加したファイルは、Firefox で読み込まれることと、各ルールが対象の画面や計算済みスタイルに効いていることを実機で確かめます。`@import` は数えません（Chromium の `CSSStyleSheet.replaceSync()` が読み飛ばすため）。`userChrome.css` や `userContent.css` などの `@import` を追加・削除したり、コメントで有効・無効を切り替えたりしたときは、対象のモジュールの読み込みの有無と、画面や計算済みスタイルへの反映が意図どおりかを実機で確かめます。
+修正後の CSS で静的チェックを再実行し、解消した項目と残る項目を確認します。CSS のコミットを作ったら、前回のタグと修正後のコミットを指定して `node tools/syntaxcheck.js . <前回のタグ> <修正後のコミット>` を実行します。Chromium で読み込んだルール数の減少は、意図した削除か構文上の問題かを確認します。比べるのは変更したファイルと、改名・複製したファイル（元の名前の版と比べる）だけで、削除したファイルは `REMOVED` として、新しく追加したファイルは `NEW` として一覧に出るだけです（比べる前の版がなく、Chromium は Firefox 専用のルールを読み飛ばすため）。追加したファイルは、Firefox で読み込まれることと、各ルールが対象の画面や計算済みスタイルに効いていることを実機で確かめます。`@import` は数えません（Chromium の `CSSStyleSheet.replaceSync()` が読み飛ばすため）。続けて、N+1 の Firefox で修正後のコミットを読み込み、`tools/visual/selector_check.js` を `scene.py run --js` で実行します(使い方はファイルの先頭)。Firefox が読めないセレクターと未知のメディア特性が一覧に出ます。0 件になるまで直します(5.4)。`userChrome.css` や `userContent.css` などの `@import` を追加・削除したり、コメントで有効・無効を切り替えたりしたときは、対象のモジュールの読み込みの有無と、画面や計算済みスタイルへの反映が意図どおりかを実機で確かめます。
 
 実機の画面と計算済みスタイルは、同じ条件で次の組み合わせを作って比較します。
 
@@ -241,7 +243,8 @@ python3 -I tools/triage.py .work/out/firefox-NNN analysis/firefox-NNN.ja.md
 | ドラッグ中などに付く属性や子要素のはみ出し | 実際に操作する。Firefox が親を `visibility: hidden` にする場合は、子の `visibility: visible` が親の指定を打ち消さないか確認する |
 | アイコンや `::before` / `::after` への描画の移動 | 画面で確かめる。画像の相対 URL をカスタムプロパティに入れる場合は使用側のスタイルシートが基準になるため、画像を使うルールに直接書く |
 | システム色(`-moz-Dialog` など)の値 | 静的チェックには出ない。画面の比較で色が変わったら、`scene.py run` で N と N+1 の計算済みの値を測る |
-| 組み込みのダークテーマと `[lwtheme]` | 組み込みのダークテーマ（`firefox-compact-dark@mozilla.org`）と OS のダークモードでは、`:root` に `[lwtheme]` が付かない。`:root:not([lwtheme])` で明るい色を当てるモジュールは、ダークテーマでも当たる。`@media not (-moz-toolbar-prefers-color-scheme: dark), not (prefers-color-scheme: dark)` で囲んであるかを確かめ、`scene.py theme --theme firefox-compact-dark@mozilla.org` のあとに撮る |
+| 組み込みのダークテーマと `[lwtheme]` | 組み込みのダークテーマ（`firefox-compact-dark@mozilla.org`）と OS のダークモードでは、`:root` に `[lwtheme]` が付かない。`:root:not([lwtheme])` で明るい色を当てるモジュールは、ダークテーマでも当たる。`@media not (prefers-color-scheme: dark)` で囲んであるかを確かめ、`scene.py theme --theme firefox-compact-dark@mozilla.org` のあとに撮る |
+| 軽量テーマ用の規則(`[lwtheme]`、`[lwtheme-brighttext]`、`--lwt-header-image`) | 色だけの暗いテーマと明るいテーマ、背景画像のあるテーマ(`theme_frame`)を作り、撮影用プロファイルに一時的なアドオンとして入れて撮る。`[lwtheme-brighttext]` はツールバーの文字が明るいときに付き、`-moz-content-prefers-color-scheme` はテーマによってはそれと一致しない。タブ、アドレスバー、ツールバーのボタン、メニュー、右クリックメニュー、ページ内検索バーを、修正の前後で計算済みの値と画面で比べる |
 | 色・余白・高さ・グリッドなど、Firefox の値を借りるか写している CSS | `release-vardiff.txt` と Firefox の CSS の差分を読み、意図した外観が保たれるかを画面で確かめる |
 
 ## 7. 外部の報告と照合する
@@ -281,5 +284,6 @@ python3 -I tools/triage.py .work/out/firefox-NNN analysis/firefox-NNN.ja.md
 | `onlyin.py` / `triage.py` | 設定ごとの比較にだけ出る項目の抽出、メモの仕分けの検証 |
 | `syntaxcheck.js` | 変えたファイルのルール数を Chromium で比べる（`@import` は数えない。追加したファイルは一覧に出すだけ） |
 | `visual/shoot.py` / `visual/compare.py` / `visual/scene.py` / `visual/styleprobe.py` | 実機の撮影と比較、操作の撮影、計算済みスタイルの比較 |
+| `visual/selector_check.js` | Firefox が読めないセレクターと未知のメディア特性の一覧(`scene.py run --js` で実行) |
 | `deadcheck.py` | Firefox のソースのどこにもないセレクター・変数の棚卸し |
-| `migrate_menuitem_icon.py` / `menuicon_content.py` / `rename_vars.py` / `compat_vars.py` / `pinned_tabs_container.py` / `searchbar_new.py` / `trust_panel.py` | 一括書き換え（`migrate_menuitem_icon.py` の出力は相対 URL が効かないため、続けて `menuicon_content.py` で置き換える） |
+| `migrate_menuitem_icon.py` / `menuicon_content.py` / `rename_vars.py` / `compat_vars.py` / `pinned_tabs_container.py` / `searchbar_new.py` / `trust_panel.py` / `media_feature_rewrite.py` / `lwtheme_selector_rewrite.py` | 一括書き換え（`migrate_menuitem_icon.py` の出力は相対 URL が効かないため、続けて `menuicon_content.py` で置き換える） |
