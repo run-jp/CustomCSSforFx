@@ -4,7 +4,6 @@
 
 
 #urlbar #tracking-protection-icon-container:not([hidden]) ~ #identity-box #identity-icon-box,
-#urlbar #connection-icon,
 #urlbar[pageproxystate="valid"] #trust-icon-container:not(.chickletShown) {
   display: none !important;
 }

@@ -9,7 +9,3 @@
   visibility: inherit !important;
   display: block !important;
 }
-:is(#TabsToolbar,#vertical-tabs) #tabbrowser-tabs .tabbrowser-tab:not([pinned])[faviconized="true"] .tab-close-button {
-  visibility: collapse !important;
-  display: none !important;
-}

@@ -4,7 +4,7 @@
 
 
 :root[lwtheme] #sidebar-header {
-  background-color: var(--toolbar-background-color, var(--toolbar-bgcolor)) !important;
+  background-color: var(--toolbar-background-color) !important;
   background-image: var(--lwt-header-image) !important;
   background-position: bottom left !important;
   background-repeat: no-repeat !important;

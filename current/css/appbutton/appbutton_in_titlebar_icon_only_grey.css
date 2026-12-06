@@ -4,11 +4,11 @@
 
 
 /* dropmarker icon / arrow */
-#main-window:is([tabsintitlebar],[customtitlebar]) #navigator-toolbox #PanelUI-button .toolbarbutton-icon {
+#main-window:is([customtitlebar]) #navigator-toolbox #PanelUI-button .toolbarbutton-icon {
   list-style-image: url("../../image/appbutton_grey.svg") !important;
 }
-:is(#main-window:is([tabsintitlebar],[customtitlebar]) #navigator-toolbox #PanelUI-button .toolbarbutton-icon) > .menu-icon,
-:is(#main-window:is([tabsintitlebar],[customtitlebar]) #navigator-toolbox #PanelUI-button .toolbarbutton-icon).menu-icon {
+:is(#main-window:is([customtitlebar]) #navigator-toolbox #PanelUI-button .toolbarbutton-icon) > .menu-icon,
+:is(#main-window:is([customtitlebar]) #navigator-toolbox #PanelUI-button .toolbarbutton-icon).menu-icon {
   content: url("../../image/appbutton_grey.svg") !important;
 }
 

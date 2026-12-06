@@ -28,7 +28,7 @@
 :root[lwtheme] #navigator-toolbox > #PersonalToolbar {
   background-repeat: no-repeat !important;
   background-position: bottom left !important;
-  background-color: var(--toolbar-background-color, var(--toolbar-bgcolor)) !important;
+  background-color: var(--toolbar-background-color) !important;
   background-image: var(--lwt-header-image) !important;
 }
 
@@ -53,18 +53,13 @@
 }
 
 /* remove animations */
-#tracking-protection-icon-box[active][animate] #tracking-protection-icon-animatable-image,
 #reload-button:not([displaystop]) > .toolbarbutton-animatable-box > .toolbarbutton-animatable-image,
 #reload-button[displaystop] + #stop-button > .toolbarbutton-animatable-box > .toolbarbutton-animatable-image {
   animation-duration: 0ms !important;
 }
-#tracking-protection-icon-animatable-box,
 #reload-button > .toolbarbutton-animatable-box,
 #stop-button > .toolbarbutton-animatable-box {
   visibility: hidden !important;
-}
-#tracking-protection-icon-box:not([hasException])[active][animationsenabled] > #tracking-protection-icon {
-  display: block !important;
 }
 
 /* bookmarks item box width */
@@ -99,9 +94,6 @@
   border-top: 1px solid rgba(204,204,204,0.8) !important;
 }
 
-#tracking-protection-icon-animatable-box {
-  visibility: inherit !important;
-}
 
 #PersonalToolbar .toolbaritem-combined-buttons {
   margin-inline: 0px !important;

@@ -28,9 +28,6 @@
   border-bottom-right-radius: var(--megabar_border_roundness) !important;
 }
 
-#urlbar .search-one-offs .search-setting-button-compact {
-  border-bottom-right-radius: var(--megabar_border_roundness) !important;
-}
 
 #urlbar[focused][open] :is(#urlbar-input-container,.urlbar-input-container) {
   border-bottom-left-radius: 0px !important;
@@ -52,6 +49,3 @@
   border-bottom-right-radius: calc(var(--megabar_border_roundness) / 1.5) !important;
 }
 
-#urlbar .search-one-offs .search-setting-button-compact {
-  border-bottom-right-radius: calc(var(--megabar_border_roundness) / 1.5) !important;
-}

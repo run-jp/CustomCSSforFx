@@ -3,7 +3,7 @@
 /****************************************************************************************/
 
 
-#PopupSearchAutoComplete :is(.search-panel-current-engine,.search-panel-current-input),
-#PopupSearchAutoComplete :is(.search-panel-current-engine,.search-panel-current-input) + menuseparator {
+#PopupSearchAutoComplete :is(.search-panel-current-engine),
+#PopupSearchAutoComplete :is(.search-panel-current-engine) + menuseparator {
   display: none !important;	
 }

@@ -77,7 +77,6 @@
 
 @media not -moz-pref("sidebar.verticalTabs") {
 
-  .scrollbox-clip[orient="horizontal"],
   #tabbrowser-arrowscrollbox{
     overflow: -moz-hidden-unscrollable;
     display: block;
@@ -120,9 +119,6 @@
     margin-block: unset !important;
   }
 
-  box.scrollbox-clip[orient="horizontal"] {
-    display: inline !important;
-  }
 
   .tab-label-container {
     height: unset !important;

@@ -11,8 +11,7 @@
 	}
 
  	#preferences-stack,.sticky-container,#search-container,
-	page,
-	.dialogBox .groupbox-title {
+	page {
 	  appearance: none !important;
 	  background: ThreeDFace !important;
 	}
@@ -34,7 +33,6 @@
 	@media (-moz-toolbar-prefers-color-scheme: dark), (prefers-color-scheme: dark) {
 		#preferences-stack,.sticky-container,
 		page,
-		.dialogBox .groupbox-title,
 		#dialogFrame,
 		.main-content,
 		.groupbox-body,
@@ -59,7 +57,7 @@
 	  height: unset !important;
 	}
 	
-	#policies-container, #policies-container-content, #searchInput {
+	#policies-container-content, #searchInput {
 	  min-height: unset !important;
 	  margin: 3px 0 !important;
 	}
@@ -126,9 +124,6 @@
 	  padding-inline-end: 2px !important;
 	}
 	
-	.main-content .groupbox-title {
-	  margin-top: 0px !important;
-	}
 	
 	#firefoxAccountCategory {
 	  margin-top: 20px !important;
@@ -241,13 +236,10 @@
 	  padding-bottom: 0 !important;
 	}
 
-	.header:not(#header-advanced){
+	.header{
 	  margin-bottom: 0px !important;
 	}
 
-	#advancedPrefs #tabsElement tab {
-	  min-height: 30px !important;
-	}	
 
 	/* treechildren*/
 	#handlersView richlistitem,
@@ -262,20 +254,16 @@
 	  height: 24px !important;
 	}
 	
-	.autocomplete-tree treecols,
-	.autocomplete-tree treecol {
-	  height: unset !important;
-	}
 
 	/* buttons / menulists */
-	button:not(.button-link):not(.close-icon):not(#contentBlockingToggle),
+	button:not(.button-link):not(.close-icon),
 	menulist {
 	  min-height: unset !important;
 	  height: unset !important;
 	  background-image: linear-gradient(to bottom, rgba(255,255,255,0.15), rgba(255,255,255,0.20),rgba(0,0,0,0.01)) !important;
 	}
 	
-	button:not(.button-link):not(.close-icon):not(#contentBlockingToggle) {
+	button:not(.button-link):not(.close-icon) {
 	  padding-top: 2px !important;
 	  padding-bottom: 2px !important;
 	}
@@ -284,7 +272,7 @@
 	  padding:2px !important;
 	}
 	
-	button:not(.button-link):not(.close-icon):not(.spinbuttons-button){
+	button:not(.button-link):not(.close-icon){
 	  appearance: auto !important;
 	  -moz-default-appearance: button !important;
 	}
@@ -409,24 +397,9 @@
 	}
 	
 	/* advanced category tabs */
-	#advancedPrefs #tabsElement tab:not([selected]):not(:hover),
-	#advancedPrefs #tabsElement {
-	  background-color: white !important;
-	}
 
-	#advancedPrefs #tabsElement tab[selected] {
-	  background-color: #c1d2ee !important;
-	  border-bottom-color: #c1d2ee !important;
-	}
 
-	#advancedPrefs #tabsElement tab:not([selected]):hover {
-	  background-color: #e0e8f6 !important;
-	}
 
-	#advancedPrefs #tabsElement tab,
-	#advancedPrefs #tabsElement {
-	  min-height: unset !important;
-	}
 	
 	.sidebar-footer-list {
 	  margin-inline: 0 !important;
@@ -437,11 +410,8 @@
 /* preference sub windows */
 *[subdialog="true"] > vbox,
 *[subdialog="true"] > hbox,
-*[subdialog="true"] .prefWindow-dlgbuttons,
 *[subdialog="true"] prefpane,
-*[subdialog="true"] .contentPane,
-*[subdialog="true"] .dialog-content-box,
-*[subdialog="true"] .largeDialogContainer{
+*[subdialog="true"] .contentPane{
   color: black !important;
 }
 
@@ -458,22 +428,18 @@
   padding-top: 0 !important;
   padding-bottom: 0 !important;
 }
-*[subdialog="true"] .autocomplete-tree treecols,
-*[subdialog="true"] .autocomplete-tree treecol {
-  height: unset !important;
-}
 *[subdialog="true"] treechildren {
   min-height: unset !important;
 }
 
 /* buttons/menulists */
-*[subdialog="true"] button:not(.button-link):not(.spinbuttons-button),
+*[subdialog="true"] button:not(.button-link),
 *[subdialog="true"] menulist{
   min-height: unset !important;
   height: unset !important;
 }
 
-*[subdialog="true"] button:not(.button-link):not(.close-icon):not(.spinbuttons-button){
+*[subdialog="true"] button:not(.button-link):not(.close-icon){
   appearance: auto !important;
   -moz-default-appearance: button !important;
 }

@@ -231,7 +231,7 @@
   content: url("chrome://browser/skin/translations.svg");
 }
 
-:is(#appMenu-zoom-controls,#appMenu-zoom-controls2)::before {
+:is(#appMenu-zoom-controls)::before {
   content:"" !important;
   display: block !important;
   width: 16px !important;
@@ -353,14 +353,14 @@
 }
 
 #PanelUI-history #appMenuClearRecentHistory > .toolbarbutton-icon,
-#PanelUI-history :is(#appMenuRestoreSession,#appMenu-restoreSession) > .toolbarbutton-icon {
+#PanelUI-history :is(#appMenu-restoreSession) > .toolbarbutton-icon {
   -moz-context-properties: fill;
   list-style-image: url("chrome://browser/skin/forget.svg");
   padding-inline-end: 4px;
   fill: currentColor;
 }
-:is(#PanelUI-history #appMenuClearRecentHistory > .toolbarbutton-icon, #PanelUI-history :is(#appMenuRestoreSession,#appMenu-restoreSession) > .toolbarbutton-icon) > .menu-icon,
-:is(#PanelUI-history #appMenuClearRecentHistory > .toolbarbutton-icon, #PanelUI-history :is(#appMenuRestoreSession,#appMenu-restoreSession) > .toolbarbutton-icon).menu-icon {
+:is(#PanelUI-history #appMenuClearRecentHistory > .toolbarbutton-icon, #PanelUI-history :is(#appMenu-restoreSession) > .toolbarbutton-icon) > .menu-icon,
+:is(#PanelUI-history #appMenuClearRecentHistory > .toolbarbutton-icon, #PanelUI-history :is(#appMenu-restoreSession) > .toolbarbutton-icon).menu-icon {
   content: url("chrome://browser/skin/forget.svg");
 }
 
@@ -651,9 +651,6 @@
 
 
 /* support for restart_item_in_menu.uc.js script */
-#appMenu-restart-button > .toolbarbutton-icon {
-  margin-inline-end: -4px !important; 
-}
 
 /**/
 #panelMenu_showAllBookmarks > .toolbarbutton-icon {
@@ -723,16 +720,6 @@
   content: url("chrome://global/skin/icons/info.svg");
 }
 
-#appMenu_help_reportSiteIssue > .toolbarbutton-icon {
-  -moz-context-properties: fill;
-  list-style-image: url("chrome://global/skin/icons/info.svg");
-  padding-inline-end: 4px;
-  fill: currentColor;
-}
-:is(#appMenu_help_reportSiteIssue > .toolbarbutton-icon) > .menu-icon,
-:is(#appMenu_help_reportSiteIssue > .toolbarbutton-icon).menu-icon {
-  content: url("chrome://global/skin/icons/info.svg");
-}
 
 #appMenu_menu_HelpPopup_reportPhishingtoolmenu > .toolbarbutton-icon {
   -moz-context-properties: fill;
@@ -758,18 +745,4 @@
 
 
 /* JS restart button*/
-#appMenu-restart-button > .toolbarbutton-icon {
-  -moz-context-properties: fill;
-  list-style-image: url("chrome://global/skin/icons/reload.svg");
-  padding-inline-start: 4px;
-  fill: currentColor;
-  transform: scaleX(-1);
-}
-:is(#appMenu-restart-button > .toolbarbutton-icon) > .menu-icon,
-:is(#appMenu-restart-button > .toolbarbutton-icon).menu-icon {
-  content: url("chrome://global/skin/icons/reload.svg");
-}
 
-#appMenu-restart-button > .toolbarbutton-text {
-  margin-inline-start: 4px !important;
-}

@@ -10,7 +10,6 @@
 }
 #tracking-protection-icon-container:not([hidden]) + #identity-box,
 :is(#urlbar-input-container,.urlbar-input-container)[pageproxystate=valid] > #tracking-protection-icon-container:not([hidden]) + #identity-box.notSecureText,
-:is(#urlbar-input-container,.urlbar-input-container)[pageproxystate=valid] > #tracking-protection-icon-container:not([hidden]) + #identity-box.verifiedIdentity,
 :is(#urlbar-input-container,.urlbar-input-container)[pageproxystate=valid] > #tracking-protection-icon-container:not([hidden]) + #identity-box.chromeUI,
 :is(#urlbar-input-container,.urlbar-input-container)[pageproxystate=valid] > #tracking-protection-icon-container:not([hidden]) + #identity-box.extensionPage {
 /*  padding-inline-end: 4px !important;*/
@@ -63,27 +62,10 @@
 			  0 1px 3px 1px hsla(215,54%,33%,.5) inset !important;
 }
 
-#urlbar[pageproxystate="valid"] .verifiedIdentity {
-  background: linear-gradient(hsl(91,70%,90%), hsl(93,60%,81%)) !important;
-  box-shadow: 0 1px 0 hsla(92,81%,16%,.05) inset !important;
-  color: #2f6600 !important;
-  font-weight:bold !important;
-  border-inline-end: 1px solid hsla(92,81%,16%,.2) !important;
-  border-image: unset !important;
-  border-image-slice: unset !important;
-}
 
-#urlbar[pageproxystate="valid"] .verifiedIdentity:hover {
-  background: linear-gradient(hsl(92,69%,77%), hsl(92,44%,51%)) !important;
-}
 
-#urlbar[pageproxystate="valid"] .verifiedIdentity:is([open],:hover:active) {
-  background: linear-gradient(hsl(92,65%,70%), hsl(92,40%,48%)) !important;
-  box-shadow: 0 1px 1px hsla(92,81%,16%,.6) inset,
-			  0 1px 3px 1px hsla(92,81%,16%,.5) inset !important;
-}
 
-#urlbar[pageproxystate="valid"] :is(.insecureLoginForms,.mixedActiveContent,.notSecure,.notSecureText,.certErrorPage),
+#urlbar[pageproxystate="valid"] :is(.mixedActiveContent,.notSecure,.notSecureText,.certErrorPage),
 #urlbar[pageproxystate="valid"] #trust-icon-container.insecure:not(.file) {
   background: linear-gradient(hsl(6,35%,88%), hsl(0,53%,82%)) !important;
   box-shadow: 0 1px 0 hsla(92,81%,16%,.05) inset !important;
@@ -92,12 +74,12 @@
   border-image-slice: unset !important;
 }
 
-#urlbar[pageproxystate="valid"] :is(.insecureLoginForms,.mixedActiveContent,.notSecure,.notSecureText,.certErrorPage):hover,
+#urlbar[pageproxystate="valid"] :is(.mixedActiveContent,.notSecure,.notSecureText,.certErrorPage):hover,
 #urlbar[pageproxystate="valid"] #trust-icon-container.insecure:not(.file):hover {
   background: linear-gradient(hsl(6,65%,88%), hsl(0,73%,82%)) !important;
 }
 
-#urlbar[pageproxystate="valid"] :is(.insecureLoginForms,.mixedActiveContent,.notSecure,.notSecureText,.certErrorPage):is([open],:hover:active),
+#urlbar[pageproxystate="valid"] :is(.mixedActiveContent,.notSecure,.notSecureText,.certErrorPage):is([open],:hover:active),
 #urlbar[pageproxystate="valid"] #trust-icon-container.insecure:not(.file):is([open],:hover:active) {
   background: linear-gradient(hsl(6,70%,88%), hsl(0,78%,82%)) !important;
   box-shadow: 0 1px 1px hsla(0,85%,15%,.7) inset,
@@ -122,7 +104,7 @@
 			  0 1px 3px 1px hsla(0,85%,15%,.5) inset !important;
 }
 
-#urlbar:is([pageproxystate="invalid"],[pageproxystate="valid"]) :is(.unknownIdentity,.onionUnknownIdentity):not(:is(.mixedDisplayContentLoadedActiveBlocked,.notSecureText,.certErrorPage)), 
+#urlbar:is([pageproxystate="invalid"],[pageproxystate="valid"]) :is(.unknownIdentity):not(:is(.mixedDisplayContentLoadedActiveBlocked,.notSecureText,.certErrorPage)), 
 #urlbar[pageproxystate="valid"] :is(.chromeUI,.extensionPage),
 #urlbar[pageproxystate="invalid"] .chromeUI {
   background: linear-gradient(#fcfcfc,#d4d4d4) !important;
@@ -132,19 +114,19 @@
   border-image-slice: unset !important;
 }
 	
-#urlbar:is([pageproxystate="invalid"],[pageproxystate="valid"]) :is(.unknownIdentity,.onionUnknownIdentity):not(:is(.mixedDisplayContentLoadedActiveBlocked,.notSecureText,.certErrorPage)) #identity-icon, 
+#urlbar:is([pageproxystate="invalid"],[pageproxystate="valid"]) :is(.unknownIdentity):not(:is(.mixedDisplayContentLoadedActiveBlocked,.notSecureText,.certErrorPage)) #identity-icon, 
 #urlbar[pageproxystate="valid"] :is(.chromeUI,.extensionPage) #identity-icon,
 #urlbar[pageproxystate="invalid"] .chromeUI #identity-icon {
   background-color: unset !important;
 }
 	
-#urlbar:is([pageproxystate="invalid"],[pageproxystate="valid"]) :is(.unknownIdentity,.onionUnknownIdentity):not(:is(.mixedDisplayContentLoadedActiveBlocked,.notSecureText,.certErrorPage)):hover,
+#urlbar:is([pageproxystate="invalid"],[pageproxystate="valid"]) :is(.unknownIdentity):not(:is(.mixedDisplayContentLoadedActiveBlocked,.notSecureText,.certErrorPage)):hover,
 #urlbar[pageproxystate="valid"] :is(.chromeUI,.extensionPage):hover,
 #urlbar[pageproxystate="invalid"] .chromeUI:hover {
   background: linear-gradient(#f2f2f2,#c0c0c0) !important;
 }
 
-#urlbar:is([pageproxystate="invalid"],[pageproxystate="valid"]) :is(.unknownIdentity,.onionUnknownIdentity):not(:is(.mixedDisplayContentLoadedActiveBlocked,.notSecureText,.certErrorPage)):is([open],:hover:active),
+#urlbar:is([pageproxystate="invalid"],[pageproxystate="valid"]) :is(.unknownIdentity):not(:is(.mixedDisplayContentLoadedActiveBlocked,.notSecureText,.certErrorPage)):is([open],:hover:active),
 #urlbar[pageproxystate="valid"] :is(.chromeUI,.extensionPage):is([open],:hover:active),
 #urlbar[pageproxystate="invalid"] .chromeUI:is([open],:hover:active) {
   background: linear-gradient(#f0f0f0,#c0c0c0) !important;
@@ -167,29 +149,16 @@
 			  0 1px 3px 1px hsla(215,54%,33%,.5) inset !important;
 }
 
-:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] .verifiedIdentity {
-  background: linear-gradient(hsl(92,69%,77%), hsl(92,44%,51%)) !important;
-  box-shadow: 0 1px 1px rgba(0,0,0,1.0) inset !important;
-  color: #00771f !important;
-  border-inline-end: 1px solid #262627 !important;
-}
 
-:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] > #identity-box.verifiedIdentity > #identity-icon-labels {
-  color: #00771f !important;
-}
 
-:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] .verifiedIdentity:is(:hover,[open],:hover:active) {
-  box-shadow: 0 1px 1px hsla(92,81%,16%,.6) inset,
-			  0 1px 3px 1px hsla(92,81%,16%,.5) inset !important;
-}
 
-:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] :is(.insecureLoginForms,.mixedActiveContent) {
+:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] :is(.mixedActiveContent) {
   background: linear-gradient(hsl(6,65%,88%), hsl(0,73%,82%)) !important;
   box-shadow: 0 1px 1px rgba(0,0,0,1.0) inset !important;
   border-inline-end: 1px solid #262627 !important;
 }
 
-:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] :is(.insecureLoginForms,.mixedActiveContent):is(:hover,[open],:hover:active) {
+:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] :is(.mixedActiveContent):is(:hover,[open],:hover:active) {
   box-shadow: 0 1px 1px hsla(0,85%,15%,.7) inset,
 			  0 1px 3px 1px hsla(0,85%,15%,.5) inset !important;
 }
@@ -205,7 +174,7 @@
 			  0 1px 3px 1px hsla(0,85%,15%,.5) inset !important;
 }
 
-:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #urlbar:is([pageproxystate="invalid"],[pageproxystate="valid"]) :is(.unknownIdentity,.onionUnknownIdentity):not(:is(.mixedDisplayContentLoadedActiveBlocked,.notSecureText,.certErrorPage)), 
+:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #urlbar:is([pageproxystate="invalid"],[pageproxystate="valid"]) :is(.unknownIdentity):not(:is(.mixedDisplayContentLoadedActiveBlocked,.notSecureText,.certErrorPage)), 
 :root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] :is(.chromeUI,.extensionPage),
 :root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #urlbar[pageproxystate="invalid"] .chromeUI {
   background: linear-gradient(#474749,#414141,#333333) !important;
@@ -213,7 +182,7 @@
   border-inline-end: 1px solid #262627 !important;
 }
 
-:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #urlbar:is([pageproxystate="invalid"],[pageproxystate="valid"]) :is(.unknownIdentity,.onionUnknownIdentity):not(:is(.mixedDisplayContentLoadedActiveBlocked,.notSecureText,.certErrorPage)):is(:hover,[open],:hover:active),
+:root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #urlbar:is([pageproxystate="invalid"],[pageproxystate="valid"]) :is(.unknownIdentity):not(:is(.mixedDisplayContentLoadedActiveBlocked,.notSecureText,.certErrorPage)):is(:hover,[open],:hover:active),
 :root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] :is(.chromeUI,.extensionPage):is(:hover,[open],:hover:active),
 :root[lwtheme]:-moz-lwtheme-brighttext:not([style*='--lwt-header-image']) #urlbar[pageproxystate="invalid"] .chromeUI:is(:hover,[open],:hover:active) {
   box-shadow: 0 1px 1px hsla(0,0%,48%,1.0) inset,
@@ -239,29 +208,16 @@
 			  0 1px 3px 1px hsla(215,54%,33%,.5) inset !important;
 }
 
-:root[lwtheme]:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] .verifiedIdentity {
-  background: linear-gradient(hsl(92,69%,77%), hsl(92,44%,51%)) !important;
-  box-shadow: 0 1px 1px rgba(0,0,0,1.0) inset !important;
-  color: #00771f !important;
-  border-inline-end: 1px solid #262627 !important;
-}
 
-:root[lwtheme]:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] > #identity-box.verifiedIdentity > #identity-icon-labels {
-  color: #00771f !important;
-}
 
-:root[lwtheme]:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] .verifiedIdentity:is(:hover,[open],:hover:active) {
-  box-shadow: 0 1px 1px hsla(92,81%,16%,.6) inset,
-			  0 1px 3px 1px hsla(92,81%,16%,.5) inset !important;
-}
 
-:root[lwtheme]:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] :is(.insecureLoginForms,.mixedActiveContent) {
+:root[lwtheme]:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] :is(.mixedActiveContent) {
   background: linear-gradient(hsl(6,65%,88%), hsl(0,73%,82%)) !important;
   box-shadow: 0 1px 1px rgba(0,0,0,1.0) inset !important;
   border-inline-end: 1px solid #262627 !important;
 }
 
-:root[lwtheme]:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] :is(.insecureLoginForms,.mixedActiveContent):is(:hover,[open],:hover:active) {
+:root[lwtheme]:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] :is(.mixedActiveContent):is(:hover,[open],:hover:active) {
   box-shadow: 0 1px 1px hsla(0,85%,15%,.7) inset,
 			  0 1px 3px 1px hsla(0,85%,15%,.5) inset !important;
 }
@@ -277,7 +233,7 @@
 			  0 1px 3px 1px hsla(0,85%,15%,.5) inset !important;
 }
 
-:root[lwtheme]:not([style*='--lwt-header-image']) #urlbar:is([pageproxystate="invalid"],[pageproxystate="valid"]) :is(.unknownIdentity,.onionUnknownIdentity):not(:is(.mixedDisplayContentLoadedActiveBlocked,.notSecureText,.certErrorPage)), 
+:root[lwtheme]:not([style*='--lwt-header-image']) #urlbar:is([pageproxystate="invalid"],[pageproxystate="valid"]) :is(.unknownIdentity):not(:is(.mixedDisplayContentLoadedActiveBlocked,.notSecureText,.certErrorPage)), 
 :root[lwtheme]:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] :is(.chromeUI,.extensionPage),
 :root[lwtheme]:not([style*='--lwt-header-image']) #urlbar[pageproxystate="invalid"] .chromeUI {
   background: linear-gradient(#474749,#414141,#333333) !important;
@@ -285,7 +241,7 @@
   border-inline-end: 1px solid #262627 !important;
 }
 
-:root[lwtheme]:not([style*='--lwt-header-image']) #urlbar:is([pageproxystate="invalid"],[pageproxystate="valid"]) :is(.unknownIdentity,.onionUnknownIdentity):not(:is(.mixedDisplayContentLoadedActiveBlocked,.notSecureText,.certErrorPage)):is(:hover,[open],:hover:active),
+:root[lwtheme]:not([style*='--lwt-header-image']) #urlbar:is([pageproxystate="invalid"],[pageproxystate="valid"]) :is(.unknownIdentity):not(:is(.mixedDisplayContentLoadedActiveBlocked,.notSecureText,.certErrorPage)):is(:hover,[open],:hover:active),
 :root[lwtheme]:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] :is(.chromeUI,.extensionPage):is(:hover,[open],:hover:active),
 :root[lwtheme]:not([style*='--lwt-header-image']) #urlbar[pageproxystate="invalid"] .chromeUI:is(:hover,[open],:hover:active) {
   box-shadow: 0 1px 1px hsla(0,0%,48%,1.0) inset,
@@ -298,13 +254,10 @@
 }
 
 /* other tweaks */
-#urlbar[pageproxystate="valid"]  :is(.urlbar-input-box, #urlbar-display-box) {
+#urlbar[pageproxystate="valid"]  :is(.urlbar-input-box) {
   border-image: unset !important;
 }
 
-#connection-icon {
-  filter: unset !important;
-}
 
 /**/
 #identity-box[pageproxystate="valid"].notSecureText > .identity-box-button,

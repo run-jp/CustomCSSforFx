@@ -26,8 +26,7 @@
 	}
 	/**/
 	
-	addon-list[type="theme"] addon-card button[data-l10n-id="enable-addon-button"]:not(.theme-enable-button),
-	.more-options-menu panel-item {
+	addon-list[type="theme"] addon-card button[data-l10n-id="enable-addon-button"]:not(.theme-enable-button) {
 	  background: white !important;
 	  color: black !important;
 	  margin: 0 1px !important;
@@ -52,8 +51,7 @@
 
 	@media (prefers-color-scheme: dark) {
 		addon-list addon-card panel-list *,
-		addon-list[type="theme"] addon-card button[data-l10n-id="enable-addon-button"]:not(.theme-enable-button),
-		.more-options-menu panel-item {
+		addon-list[type="theme"] addon-card button[data-l10n-id="enable-addon-button"]:not(.theme-enable-button) {
 		  background: black !important;
 		  color: white !important;
 	    }
@@ -297,13 +295,7 @@
 	  margin-top: 20px !important;
 	}
 
-	addon-page-options panel-item-separator {
-	  width: 100%;
-	}
 	
-	addon-list[type="theme"].monochromatic-addon-list .card-heading-image {
-	  max-width: 335px !important;
-	}
 	
 	button[part="button"] {
 	  background-image: unset !important;
@@ -319,8 +311,5 @@
 	  overflow-y: auto !important;
 	}
 	
-	addon-card > .addon.card .inline-options-stack {
-	  overflow-y: auto !important;
-	}
 
 }

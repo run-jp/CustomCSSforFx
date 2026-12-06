@@ -241,7 +241,7 @@
 	  background-image: var(--classic_squared_tabs_lwt-bright_other_tabs) !important;
 	}
 	:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab .tab-content:is([selected],[multiselected]) {
-	  background-image: linear-gradient(to top, var(--toolbar-background-color, var(--toolbar-bgcolor)), var(--toolbar-background-color, var(--toolbar-bgcolor))) !important;
+	  background-image: linear-gradient(to top, var(--toolbar-background-color), var(--toolbar-background-color)) !important;
 	}
 	:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button):hover,
 	:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:hover .tab-content:not([selected],[multiselected]) {
@@ -292,15 +292,7 @@
 /********************************************/
 
 /* tab line & tab background*/
-:root[lwtheme] .tabbrowser-tab:is([selected],[multiselected]) .tab-line:is([selected],[multiselected]) {
-  height: 0px !important;
-}
 
-.tabbrowser-tab > .tab-stack > .tab-background > .tab-line:is([selected],[multiselected]),
-.tabbrowser-tab:hover > .tab-stack > .tab-background > .tab-line:not([selected],[multiselected]) {
-  background-color: rgba(0,0,0,.2);
-  opacity: 0 !important;
-}
 
 .tabbrowser-tab .tab-background:is([selected],[multiselected]) {
   border-image: unset !important;
@@ -376,9 +368,7 @@
 /* reduce minimum tab height */
 .tabbrowser-tab,
 #tabbrowser-tabs,
-#tabbrowser-tabs > .tabbrowser-arrowscrollbox,
-.tabbrowser-tabs[positionpinnedtabs] > .tabbrowser-tab[pinned],
-.tabbrowser-tabs[positionpinnedtabs] .tabbrowser-tab[pinned] {
+#tabbrowser-tabs > .tabbrowser-arrowscrollbox {
   min-height: var(--classic_squared_tabs_tab_height) !important;
 }
 
@@ -393,7 +383,7 @@
 	  padding-top: 6px !important;
 	  padding-bottom: 6px !important;
 	}
-	#main-window[sizemode="maximized"]:is([tabsintitlebar],[customtitlebar]) #toolbar-menubar[autohide]:not([inactive="true"]) .titlebar-button {
+	#main-window[sizemode="maximized"]:is([customtitlebar]) #toolbar-menubar[autohide]:not([inactive="true"]) .titlebar-button {
 	  padding-top: 4px !important;
 	  padding-bottom: 4px !important;
 	}
@@ -405,10 +395,6 @@
 }
 
 /* remove top line above tabs for lw-themes */
-:root[lwtheme] #browser-panel{
-  border: unset !important;
-  box-shadow: unset !important;
-}
 
 /* hide tab separators and borders set by Firefox */
 .tabbrowser-tab::after,
@@ -419,11 +405,7 @@
   width: unset !important;
 }
 
-#tabbrowser-tabs[movingtab] > .tabbrowser-tab[beforeselected]:not([last-visible-tab])::after,
-#tabbrowser-tabs[movingtab] .tabbrowser-tab[beforeselected]:not([last-visible-tab])::after,
-.tabbrowser-tab:not([selected]):not([afterselected-visible]):not([afterhovered]):not([first-visible-tab]):not(:hover)::before,
-#tabbrowser-tabs:not([overflow]) > .tabbrowser-tab[last-visible-tab]:not([selected],[multiselected]):not([beforehovered]):not(:hover)::after,
-#tabbrowser-tabs:not([overflow]) .tabbrowser-tab[last-visible-tab]:not([selected],[multiselected]):not([beforehovered]):not(:hover)::after {
+.tabbrowser-tab:not([selected]):not(:hover)::before {
   content: unset !important;
   display: unset !important;
 }
@@ -437,14 +419,11 @@
   border-top-right-radius: 3px !important;
 }
 
-:root:is([tabsintitlebar],[customtitlebar]):not([extradragspace]) #toolbar-menubar[autohide] ~ :is(#TabsToolbar,#vertical-tabs) > #tabbrowser-tabs > .tabbrowser-tab::after,
-:root:is([tabsintitlebar],[customtitlebar]):not([extradragspace]) #toolbar-menubar[autohide] ~ :is(#TabsToolbar,#vertical-tabs) > #tabbrowser-tabs .tabbrowser-tab::after,
-:root:is([tabsintitlebar],[customtitlebar]):not([extradragspace]) #toolbar-menubar[autohide] ~ :is(#TabsToolbar,#vertical-tabs) > #tabbrowser-tabs > .tabbrowser-tab::before,
-:root:is([tabsintitlebar],[customtitlebar]):not([extradragspace]) #toolbar-menubar[autohide] ~ :is(#TabsToolbar,#vertical-tabs) > #tabbrowser-tabs .tabbrowser-tab::before,
-.tabbrowser-tab:hover::before,
-.tabbrowser-tab[last-visible-tab]:hover::after,
-#tabbrowser-tabs:not([movingtab]) > .tabbrowser-tab[afterhovered]::before,
-#tabbrowser-tabs:not([movingtab]) .tabbrowser-tab[afterhovered]::before {
+:root:is([customtitlebar]) #toolbar-menubar[autohide] ~ :is(#TabsToolbar,#vertical-tabs) > #tabbrowser-tabs > .tabbrowser-tab::after,
+:root:is([customtitlebar]) #toolbar-menubar[autohide] ~ :is(#TabsToolbar,#vertical-tabs) > #tabbrowser-tabs .tabbrowser-tab::after,
+:root:is([customtitlebar]) #toolbar-menubar[autohide] ~ :is(#TabsToolbar,#vertical-tabs) > #tabbrowser-tabs > .tabbrowser-tab::before,
+:root:is([customtitlebar]) #toolbar-menubar[autohide] ~ :is(#TabsToolbar,#vertical-tabs) > #tabbrowser-tabs .tabbrowser-tab::before,
+.tabbrowser-tab:hover::before {
   border-image: unset !important;
   border-image-slice: unset !important;
   border-top-left-radius: 3px !important;
@@ -458,10 +437,6 @@
 }
 
 /* remove titlebar placerholders */
-:is(#TabsToolbar,#vertical-tabs) .titlebar-placeholder[type="pre-tabs"],
-:is(#TabsToolbar,#vertical-tabs) .titlebar-placeholder[type="post-tabs"]{
-  opacity: 0 !important;
-}
 
 :is(#TabsToolbar,#vertical-tabs) .titlebar-spacer[type="pre-tabs"],
 :is(#TabsToolbar,#vertical-tabs) .titlebar-spacer[type="post-tabs"] {
@@ -513,7 +488,7 @@
 }
 
 /* Fx65+ fixes */
-#main-window[sizemode="maximized"]:is([tabsintitlebar],[customtitlebar]) #TabsToolbar {
+#main-window[sizemode="maximized"]:is([customtitlebar]) #TabsToolbar {
   margin-top: -3px !important;
 }
 
@@ -573,14 +548,11 @@
   margin-block: initial !important;
 }
 
-.tab-secondary-label {
-  display: none !important;
-}
 
 /* Lightweight theme on tabs */
 :root[lwtheme] #tabbrowser-tabs:not([movingtab]) > :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) > .tabbrowser-tab > .tab-stack > .tab-background:is([selected],[multiselected]),
 :root[lwtheme] #tabbrowser-tabs:not([movingtab]) > :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) .tabbrowser-tab > .tab-stack > .tab-background:is([selected],[multiselected]) {
-  background-color: var(--tab-background-color-selected, var(--tab-selected-bgcolor, var(--toolbar-background-color, var(--toolbar-bgcolor)))) !important;
+  background-color: var(--tab-background-color-selected, var(--tab-selected-bgcolor, var(--toolbar-background-color))) !important;
 }
 
 :root[lwtheme]:not([lwtheme-image]) #tabbrowser-tabs:not([movingtab]) > :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) > .tabbrowser-tab > .tab-stack > .tab-background:is([selected],[multiselected]),
@@ -598,13 +570,13 @@
 }
 
 /* remove active tabs left and right tab border color when using lw-themes */
-:root[lwtheme]:not([lwtheme-mozlightdark]) :is(#TabsToolbar,#vertical-tabs):not([brighttext]) #tabbrowser-tabs:not([noshadowfortests]) .tabbrowser-tab:is([selected],[multiselected]) > .tab-stack > .tab-background,
-:root[lwtheme]:not([lwtheme-mozlightdark]) :is(#TabsToolbar,#vertical-tabs)[brighttext] #tabbrowser-tabs:not([noshadowfortests]) .tabbrowser-tab:is([selected],[multiselected]) > .tab-stack > .tab-background {
+:root[lwtheme] :is(#TabsToolbar,#vertical-tabs):not([brighttext]) #tabbrowser-tabs:not([noshadowfortests]) .tabbrowser-tab:is([selected],[multiselected]) > .tab-stack > .tab-background,
+:root[lwtheme] :is(#TabsToolbar,#vertical-tabs)[brighttext] #tabbrowser-tabs:not([noshadowfortests]) .tabbrowser-tab:is([selected],[multiselected]) > .tab-stack > .tab-background {
   box-shadow: unset !important;
 }
 
 /* Fx 97+ height fix */
-#tabbrowser-tabs:not([secondarytext-unsupported]) .tab-label-container {
+#tabbrowser-tabs .tab-label-container {
   height: unset !important;
 }
 

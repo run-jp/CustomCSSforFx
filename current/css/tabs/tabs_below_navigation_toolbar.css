@@ -13,23 +13,23 @@
 
 #TabsToolbar {
   order: 100;
-  color: var(--toolbar-text-color, var(--toolbar-color));
+  color: var(--toolbar-text-color);
 }
 
-#main-window:is([tabsintitlebar],[customtitlebar]):not([sizemode="fullscreen"]) #toolbar-menubar[inactive] ~ #nav-bar {
+#main-window:is([customtitlebar]):not([sizemode="fullscreen"]) #toolbar-menubar[inactive] ~ #nav-bar {
   padding-top: 24px !important;
 }
 
-#main-window:is([tabsintitlebar],[customtitlebar]) #toolbar-menubar {
+#main-window:is([customtitlebar]) #toolbar-menubar {
   padding-inline-end: 140px;
 }
 
-#main-window:is([tabsintitlebar],[customtitlebar]) #toolbar-menubar:not([inactive]) {
+#main-window:is([customtitlebar]) #toolbar-menubar:not([inactive]) {
   height: 24px !important;
 }
 
 #toolbar-menubar[autohide] {
-    :root:is([tabsintitlebar],[customtitlebar]) #navigator-toolbox:not([tabs-hidden]) > & {
+    :root:is([customtitlebar]) #navigator-toolbox:not([tabs-hidden]) > & {
       min-height: unset !important;
     }
 }
@@ -42,8 +42,8 @@
   display: block;
 }
 
-#main-window:is([tabsintitlebar],[customtitlebar]):not([sizemode="fullscreen"]) #toolbar-menubar[autohide]:not([inactive="true"]) ~ #TabsToolbar,
-#main-window:is([tabsintitlebar],[customtitlebar]):not([sizemode="fullscreen"]) #toolbar-menubar:not([autohide]) ~ #TabsToolbar {
+#main-window:is([customtitlebar]):not([sizemode="fullscreen"]) #toolbar-menubar[autohide]:not([inactive="true"]) ~ #TabsToolbar,
+#main-window:is([customtitlebar]):not([sizemode="fullscreen"]) #toolbar-menubar:not([autohide]) ~ #TabsToolbar {
   margin-top: 0px !important;
 }
 
@@ -53,11 +53,11 @@
 
 @media (-moz-platform: macos) {
 
-	#main-window:is([tabsintitlebar],[customtitlebar]):not([sizemode="fullscreen"]):not([inDOMFullscreen="true"]) #navigator-toolbox {
+	#main-window:is([customtitlebar]):not([sizemode="fullscreen"]):not([inDOMFullscreen="true"]) #navigator-toolbox {
 	  padding-top: var(--tab_below_navigation_toolbar_toolbox_top_padding_macOS);
 	}
 
-	#main-window:is([tabsintitlebar],[customtitlebar]):not([sizemode="fullscreen"]):not([inDOMFullscreen="true"]) .titlebar-buttonbox-container {
+	#main-window:is([customtitlebar]):not([sizemode="fullscreen"]):not([inDOMFullscreen="true"]) .titlebar-buttonbox-container {
 	  position: fixed;
 	  top: 3px !important;
 	  right: unset;
@@ -73,12 +73,12 @@
 	}
 
 	/* caption button position in maximized mode after moving to the top */
-	#main-window:is([tabsintitlebar],[customtitlebar]):not([inDOMFullscreen="true"]) #toolbar-menubar[autohide] ~ #TabsToolbar .titlebar-buttonbox-container,
-	#main-window:is([tabsintitlebar],[customtitlebar])[sizemode="maximized"]:not([inDOMFullscreen="true"]) #TabsToolbar .titlebar-buttonbox-container {
+	#main-window:is([customtitlebar]):not([inDOMFullscreen="true"]) #toolbar-menubar[autohide] ~ #TabsToolbar .titlebar-buttonbox-container,
+	#main-window:is([customtitlebar])[sizemode="maximized"]:not([inDOMFullscreen="true"]) #TabsToolbar .titlebar-buttonbox-container {
 	  top: 0;
 	}
 
-	#main-window:is([tabsintitlebar],[customtitlebar])[sizemode="maximized"]:not([inDOMFullscreen="true"]) #titlebar {
+	#main-window:is([customtitlebar])[sizemode="maximized"]:not([inDOMFullscreen="true"]) #titlebar {
 	  height: 0px;
 	}
 }
@@ -95,7 +95,7 @@
 /* lw themes support */
 /* overrides other settings too */
 :root:not([lwtheme]) #navigator-toolbox #TabsToolbar,
-:root:not([lwtheme]):not(:is([tabsintitlebar],[customtitlebar])) #TabsToolbar{
+:root:not([lwtheme]):not(:is([customtitlebar])) #TabsToolbar{
   appearance: none !important;
 }
 
@@ -117,22 +117,22 @@
 /* adjust background color */
 :root[lwtheme]:not([style*='--lwt-header-image']) :is(#toolbar-menubar, #TabsToolbar) {
   appearance: none !important;
-  background-image: linear-gradient(var(--toolbar-background-color, var(--toolbar-bgcolor)),var(--toolbar-background-color, var(--toolbar-bgcolor))) !important;
+  background-image: linear-gradient(var(--toolbar-background-color),var(--toolbar-background-color)) !important;
 }
 
 /* Fixes for projects other settings */
 /* remove application/hamburger button in titlebar and tab toolbars start padding */
-#main-window:is([tabsintitlebar],[customtitlebar])[sizemode="fullscreen"] #navigator-toolbox #PanelUI-button {
+#main-window:is([customtitlebar])[sizemode="fullscreen"] #navigator-toolbox #PanelUI-button {
   visibility: collapse;
 }
 
 /* override code inside appbutton in titlebar code */
-#main-window:is([tabsintitlebar],[customtitlebar]) #toolbar-menubar[autohide][inactive="true"] ~ #TabsToolbar,
-#main-window:is([tabsintitlebar],[customtitlebar])[sizemode="maximized"] #toolbar-menubar[autohide][inactive="true"] ~ #TabsToolbar,
-#main-window:is([tabsintitlebar],[customtitlebar])[sizemode="fullscreen"] #TabsToolbar,
-#main-window[uidensity=compact]:is([tabsintitlebar],[customtitlebar]) #toolbar-menubar[autohide][inactive="true"] ~ #TabsToolbar,
-#main-window[uidensity=compact]:is([tabsintitlebar],[customtitlebar])[sizemode="maximized"] #toolbar-menubar[autohide][inactive="true"] ~ #TabsToolbar,
-#main-window:is([tabsintitlebar],[customtitlebar]):is([sizemode="normal"],[sizemode="maximized"],[sizemode="fullscreen"]) #navigator-toolbox #TabsToolbar {
+#main-window:is([customtitlebar]) #toolbar-menubar[autohide][inactive="true"] ~ #TabsToolbar,
+#main-window:is([customtitlebar])[sizemode="maximized"] #toolbar-menubar[autohide][inactive="true"] ~ #TabsToolbar,
+#main-window:is([customtitlebar])[sizemode="fullscreen"] #TabsToolbar,
+#main-window[uidensity=compact]:is([customtitlebar]) #toolbar-menubar[autohide][inactive="true"] ~ #TabsToolbar,
+#main-window[uidensity=compact]:is([customtitlebar])[sizemode="maximized"] #toolbar-menubar[autohide][inactive="true"] ~ #TabsToolbar,
+#main-window:is([customtitlebar]):is([sizemode="normal"],[sizemode="maximized"],[sizemode="fullscreen"]) #navigator-toolbox #TabsToolbar {
   padding-inline-start: 0px !important;
   margin-inline-start: 0px !important;
 }
@@ -158,7 +158,7 @@
   border-inline-start: 0px solid color-mix(in srgb, currentColor 25%, transparent) !important;
 }
 
-:root:not([privatebrowsingmode=temporary]):not([firefoxviewhidden]) :is(#firefox-view-button, #wrapper-firefox-view-button) + #tabbrowser-tabs:not([overflow]) {
+:root:not([privatebrowsingmode=temporary]) :is(#firefox-view-button, #wrapper-firefox-view-button) + #tabbrowser-tabs:not([overflow]) {
   padding-inline-start: 0 !important;
   margin-inline-start: 0 !important;
 }
@@ -169,7 +169,7 @@
   border-inline-start-width: 0px !important;
 }
 
-:root:not([privatebrowsingmode=temporary]):not([firefoxviewhidden]) :is(#firefox-view-button, #wrapper-firefox-view-button) + #tabbrowser-tabs[orient="horizontal"]:not([overflow])::before {
+:root:not([privatebrowsingmode=temporary]) :is(#firefox-view-button, #wrapper-firefox-view-button) + #tabbrowser-tabs[orient="horizontal"]:not([overflow])::before {
   padding-inline-start: 0 !important;
   margin-inline-start: 0 !important;
 }
@@ -181,12 +181,12 @@
 */
 
 @media (-moz-platform: macos) {
-	#main-window:is([tabsintitlebar],[customtitlebar]) #TabsToolbar {
+	#main-window:is([customtitlebar]) #TabsToolbar {
 	  padding-inline-end: 0px !important
 	}
 
 	/* draggable window */
-	#main-window:is([tabsintitlebar],[customtitlebar]) toolbox#navigator-toolbox{
+	#main-window:is([customtitlebar]) toolbox#navigator-toolbox{
 	  -moz-window-dragging: drag !important;
 	}
 

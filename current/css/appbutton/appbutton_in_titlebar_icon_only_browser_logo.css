@@ -4,14 +4,14 @@
 
 
 /* dropmarker icon / arrow */
-#main-window:is([tabsintitlebar],[customtitlebar]) #navigator-toolbox #PanelUI-button .toolbarbutton-icon {
+#main-window:is([customtitlebar]) #navigator-toolbox #PanelUI-button .toolbarbutton-icon {
   list-style-image: url("chrome://branding/content/about-logo.png") !important;
   width: 16px !important;
   padding-top: 2px !important;
   padding-bottom: 2px !important;
 }
-:is(#main-window:is([tabsintitlebar],[customtitlebar]) #navigator-toolbox #PanelUI-button .toolbarbutton-icon) > .menu-icon,
-:is(#main-window:is([tabsintitlebar],[customtitlebar]) #navigator-toolbox #PanelUI-button .toolbarbutton-icon).menu-icon {
+:is(#main-window:is([customtitlebar]) #navigator-toolbox #PanelUI-button .toolbarbutton-icon) > .menu-icon,
+:is(#main-window:is([customtitlebar]) #navigator-toolbox #PanelUI-button .toolbarbutton-icon).menu-icon {
   content: url("chrome://branding/content/about-logo.png") !important;
 }
 

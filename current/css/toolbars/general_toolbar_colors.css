@@ -46,30 +46,27 @@
 /* findbar: like the toolbars above, keep the light colours away from dark themes
    (the built-in dark theme no longer sets [lwtheme]) */
 @media not (-moz-toolbar-prefers-color-scheme: dark), not (prefers-color-scheme: dark) {
-	:root:not([lwtheme]) :is(.browserContainer,#viewSource) :is(findbar,#FindToolbar) {
+	:root:not([lwtheme]) :is(.browserContainer,#viewSource) :is(findbar) {
 	  background: var(--general_toolbar_color_toolbars, inherit) !important;
 	}
 }
 
-:root:not([lwtheme])[style*='--lwt-header-image'] :is(.browserContainer,#viewSource) :is(findbar,#FindToolbar) {
+:root:not([lwtheme])[style*='--lwt-header-image'] :is(.browserContainer,#viewSource) :is(findbar) {
   background: var(--lwt-header-image) !important;
   background-position: calc(100vw - 5px) !important;
 }
 
-:root:not([lwtheme])[style*='--lwt-header-image'] :is(.browserContainer,#viewSource) :is(findbar,#FindToolbar) :is(.toolbarbutton-icon,.toolbarbutton-text) {
+:root:not([lwtheme])[style*='--lwt-header-image'] :is(.browserContainer,#viewSource) :is(findbar) :is(.toolbarbutton-icon,.toolbarbutton-text) {
   color: var(--lwt-text-color) !important;
   fill: var(--lwt-text-color) !important;
 }
-:root[lwtheme][style*='--lwt-header-image']:-moz-lwtheme-brighttext :is(.browserContainer,#viewSource) :is(findbar,#FindToolbar) :is(.toolbarbutton-icon,.toolbarbutton-text) {
+:root[lwtheme][style*='--lwt-header-image']:-moz-lwtheme-brighttext :is(.browserContainer,#viewSource) :is(findbar) :is(.toolbarbutton-icon,.toolbarbutton-text) {
   text-shadow: 1px 1px 1px black !important;
 }
 
 @media (-moz-content-prefers-color-scheme: dark) {
-	:root:not([lwtheme])[style*='--lwt-header-image'] :is(.browserContainer,#viewSource) :is(findbar,#FindToolbar) :is(.toolbarbutton-icon,.toolbarbutton-text) {
+	:root:not([lwtheme])[style*='--lwt-header-image'] :is(.browserContainer,#viewSource) :is(findbar) :is(.toolbarbutton-icon,.toolbarbutton-text) {
 	  text-shadow: 1px 1px 1px black !important;
 	}
 }
 
-.browserContainer > findbar > #findbar-close-container {
-  background-color: unset !important;
-}

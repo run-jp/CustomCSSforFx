@@ -3,7 +3,7 @@
 /****************************************************************************************/
 
 
-#main-window :is(.megabar,#urlbar,#urlbar-container) {
+#main-window :is(#urlbar,#urlbar-container) {
   z-index: 3 !important;
 }
 

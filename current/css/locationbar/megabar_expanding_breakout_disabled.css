@@ -12,8 +12,8 @@
 
   > .urlbar-input-container {
     height: var(--urlbar-height) !important;
-    padding-block: var(--urlbar-input-container-padding, var(--urlbar-container-padding)) !important;
-    padding-inline: var(--urlbar-input-container-padding, var(--urlbar-container-padding)) !important;
+    padding-block: var(--urlbar-input-container-padding) !important;
+    padding-inline: var(--urlbar-input-container-padding) !important;
   }
 }
 

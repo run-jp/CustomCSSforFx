@@ -5,30 +5,14 @@
 
 /* remove star button animation (devs what the f... is this nonsense?) */
 #urlbar #star-button,
-#urlbar #star-button-box,
-#urlbar #star-button-animatable-box {
+#urlbar #star-button-box {
   background: unset !important;
   box-shadow: unset !important;
   list-style-image: unset !important;
 }
-#star-button[preloadanimations] + #star-button-animatable-box > #star-button-animatable-image,
-#star-button-box[animationsenabled] > #star-button[starred][animate] + #star-button-animatable-box > #star-button-animatable-image,
-#star-button-box[animationsenabled] > #star-button[starred][animate] + #star-button-animatable-box,
-#star-button-box[animationsenabled] > #star-button[starred][animate],
-#star-button-box[animationsenabled] {
-  background: unset !important;
-  box-shadow: unset !important;
-  animation-name: unset !important;
-  animation-iteration-count: unset !important;
-  animation-timing-function: unset !important;
-  animation-duration: 1ms !important;
-  fill: unset !important;
-}
 
 /* unset default filters (+ override filters set in icons_colorized.css) */
 #urlbar #star-button[starred],
-#urlbar #star-button-animatable-box[starred]:is(:hover,:hover:active),
-#urlbar #star-button[preloadanimations][animate][starred]:is(:hover,:hover:active),
 #urlbar #star-button-box[open] #star-button[starred],
 #urlbar #star-button[starred]:is(:hover,:hover:active) {
   filter: unset !important;
@@ -48,13 +32,12 @@
 }
 
 /* yellow star button (Fx56 + CTR-like)*/
-#PopupAutoCompleteRichResult[autocompleteinput="urlbar"] .ac-type-icon[type=bookmark],
 .urlbarView-row[type=bookmark] > .urlbarView-row-inner > .urlbarView-type-icon,
 #urlbar #star-button {
   list-style-image: url("./../../image/star_button.svg") !important;
 }
-:is(#PopupAutoCompleteRichResult[autocompleteinput="urlbar"] .ac-type-icon[type=bookmark], .urlbarView-row[type=bookmark] > .urlbarView-row-inner > .urlbarView-type-icon, #urlbar #star-button) > .menu-icon,
-:is(#PopupAutoCompleteRichResult[autocompleteinput="urlbar"] .ac-type-icon[type=bookmark], .urlbarView-row[type=bookmark] > .urlbarView-row-inner > .urlbarView-type-icon, #urlbar #star-button).menu-icon {
+:is(.urlbarView-row[type=bookmark] > .urlbarView-row-inner > .urlbarView-type-icon, #urlbar #star-button) > .menu-icon,
+:is(.urlbarView-row[type=bookmark] > .urlbarView-row-inner > .urlbarView-type-icon, #urlbar #star-button).menu-icon {
   content: url("./../../image/star_button.svg") !important;
 }
 
@@ -63,10 +46,3 @@
 }
 
 /* popup image */
-#editBookmarkPanelStarIcon {
-  list-style-image: url("./../../image/star_button48.png") !important;
-}
-:is(#editBookmarkPanelStarIcon) > .menu-icon,
-:is(#editBookmarkPanelStarIcon).menu-icon {
-  content: url("./../../image/star_button48.png") !important;
-}

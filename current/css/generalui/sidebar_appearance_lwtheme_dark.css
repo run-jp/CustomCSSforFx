@@ -13,7 +13,7 @@
 
 :root[lwtheme] #sidebar {
   background-image: var(--lwt-header-image) !important;
-  background-color: var(--toolbar-background-color, var(--toolbar-bgcolor)) !important;
+  background-color: var(--toolbar-background-color) !important;
   background-size: cover !important;
   background-repeat: no-repeat !important;
 }

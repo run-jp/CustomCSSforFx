@@ -4,8 +4,8 @@
 
 
 /* hide visit and search items*/
-:is(#urlbar,.megabar) .urlbarView-row:is([type=search],[type=remotetab],[type=switchtab],[type=dynamic],[type=autofill_origin],[rich-suggestion]),
-:is(#urlbar,.megabar) .urlbarView-row:not([has-url]) {
+:is(#urlbar) .urlbarView-row:is([type=search],[type=remotetab],[type=switchtab],[type=dynamic],[type=autofill_origin],[rich-suggestion]),
+:is(#urlbar) .urlbarView-row:not([has-url]) {
   display: none !important;
 }
 
@@ -14,7 +14,7 @@
   margin: 0px !important;
 }
 
-:is(#urlbar,.megabar) .urlbarView-row[label] {
+:is(#urlbar) .urlbarView-row[label] {
   margin-block-start: 0px !important;
 }
 

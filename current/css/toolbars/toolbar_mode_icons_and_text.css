@@ -9,74 +9,44 @@
 #main-window:not([customizing]) #nav-bar #nav-bar-customization-target > toolbaritem .toolbarbutton-1[disabled]:is([open],[checked],:hover:active,:active) > .toolbarbutton-text,
 #main-window:not([customizing]) #nav-bar #nav-bar-customization-target > toolbaritem .toolbarbutton-1[disabled]:is([open],[checked],:hover:active,:active) > .toolbarbutton-badge-stack,
 #nav-bar #nav-bar-customization-target > toolbaritem toolbarbutton[type="menu-button"] > .toolbarbutton-icon,
-#nav-bar #nav-bar-customization-target > toolbaritem .toolbarbutton-1 > .toolbarbutton-menubutton-button[open] + .toolbarbutton-menubutton-dropmarker > .dropmarker-icon,
-#nav-bar #nav-bar-customization-target > toolbaritem .toolbarbutton-1[open] > .toolbarbutton-menubutton-button > .toolbarbutton-icon,
-#nav-bar #nav-bar-customization-target > toolbaritem .toolbarbutton-1[open] > .toolbarbutton-menubutton-dropmarker > .dropmarker-icon,
 #nav-bar #nav-bar-customization-target > toolbaritem .toolbarbutton-1:not(#PlacesChevron):not([checked]):not([open]):not(:active) > .toolbarbutton-icon,
 #nav-bar #nav-bar-customization-target > toolbaritem .toolbarbutton-1:not([checked]):not([open]):not(:active) > .toolbarbutton-text,
 #nav-bar #nav-bar-customization-target > toolbaritem .toolbarbutton-1:not([checked]):not([open]):not(:active) > .toolbarbutton-badge-stack,
-#nav-bar #nav-bar-customization-target > toolbaritem .toolbarbutton-1:not([buttonover]):not([open]):not(:active) > .toolbarbutton-menubutton-dropmarker:not([disabled]) > .dropmarker-icon,
 #main-window:not([customizing]) #nav-bar #nav-bar-customization-target > .toolbarbutton-1:not(#PlacesChevron)[disabled]:is([open],[checked],:hover:active,:active) > .toolbarbutton-icon,
 #main-window:not([customizing]) #nav-bar #nav-bar-customization-target > .toolbarbutton-1[disabled]:is([open],[checked],:hover:active,:active) > .toolbarbutton-text,
 #main-window:not([customizing]) #nav-bar #nav-bar-customization-target > .toolbarbutton-1[disabled]:is([open],[checked],:hover:active,:active) > .toolbarbutton-badge-stack,
 #nav-bar #nav-bar-customization-target > toolbarbutton[type="menu-button"] > .toolbarbutton-icon,
-#nav-bar #nav-bar-customization-target > .toolbarbutton-1 > .toolbarbutton-menubutton-button[open] + .toolbarbutton-menubutton-dropmarker > .dropmarker-icon,
-#nav-bar #nav-bar-customization-target > .toolbarbutton-1[open] > .toolbarbutton-menubutton-button > .toolbarbutton-icon,
-#nav-bar #nav-bar-customization-target > .toolbarbutton-1[open] > .toolbarbutton-menubutton-dropmarker > .dropmarker-icon,
 #nav-bar #nav-bar-customization-target > .toolbarbutton-1:not(#PlacesChevron):not([checked]):not([open]):not(:active) > .toolbarbutton-icon,
 #nav-bar #nav-bar-customization-target > .toolbarbutton-1:not([checked]):not([open]):not(:active) > .toolbarbutton-text,
 #nav-bar #nav-bar-customization-target > .toolbarbutton-1:not([checked]):not([open]):not(:active) > .toolbarbutton-badge-stack,
-#nav-bar #nav-bar-customization-target > .toolbarbutton-1:not([buttonover]):not([open]):not(:active) > .toolbarbutton-menubutton-dropmarker:not([disabled]) > .dropmarker-icon,
 #main-window:not([customizing]) #nav-bar > .toolbarbutton-1:not(#PlacesChevron)[disabled]:is([open],[checked],:hover:active,:active) > .toolbarbutton-icon,
 #main-window:not([customizing]) #nav-bar > .toolbarbutton-1[disabled]:is([open],[checked],:hover:active,:active) > .toolbarbutton-text,
 #main-window:not([customizing]) #nav-bar > .toolbarbutton-1[disabled]:is([open],[checked],:hover:active,:active) > .toolbarbutton-badge-stack,
 #nav-bar > toolbarbutton[type="menu-button"] > .toolbarbutton-icon,
-#nav-bar > .toolbarbutton-1 > .toolbarbutton-menubutton-button[open] + .toolbarbutton-menubutton-dropmarker > .dropmarker-icon,
-#nav-bar > .toolbarbutton-1[open] > .toolbarbutton-menubutton-button > .toolbarbutton-icon,
-#nav-bar > .toolbarbutton-1[open] > .toolbarbutton-menubutton-dropmarker > .dropmarker-icon,
 #nav-bar > .toolbarbutton-1:not(#PlacesChevron):not([checked]):not([open]):not(:active) > .toolbarbutton-icon,
 #nav-bar > .toolbarbutton-1:not([checked]):not([open]):not(:active) > .toolbarbutton-text,
 #nav-bar > .toolbarbutton-1:not([checked]):not([open]):not(:active) > .toolbarbutton-badge-stack,
-#nav-bar > .toolbarbutton-1:not([buttonover]):not([open]):not(:active) > .toolbarbutton-menubutton-dropmarker:not([disabled]) > .dropmarker-icon ,
-#nav-bar #nav-bar-customization-target > toolbaritem .toolbarbutton-1:not([disabled]) > .toolbarbutton-menubutton-button[open] + .toolbarbutton-menubutton-dropmarker > .dropmarker-icon,
-#nav-bar #nav-bar-customization-target > toolbaritem .toolbarbutton-1:not([disabled]):is(:hover,[open]) > .toolbarbutton-menubutton-button > .toolbarbutton-icon,
-#nav-bar #nav-bar-customization-target > toolbaritem .toolbarbutton-1:not([disabled]):is(:hover,[open]) > .toolbarbutton-menubutton-dropmarker > .dropmarker-icon,
 #nav-bar #nav-bar-customization-target > toolbaritem .toolbarbutton-1:not(#PlacesChevron):not([disabled]):not([checked]):not([open]):not(:active):hover > .toolbarbutton-icon,
 #nav-bar #nav-bar-customization-target > toolbaritem .toolbarbutton-1:not([disabled]):not([checked]):not([open]):not(:active):hover > .toolbarbutton-text,
 #nav-bar #nav-bar-customization-target > toolbaritem .toolbarbutton-1:not([disabled]):not([checked]):not([open]):not(:active):hover > .toolbarbutton-badge-stack,
-#nav-bar #nav-bar-customization-target > toolbaritem .toolbarbutton-1:not([buttonover]):not([open]):not(:active):hover > .toolbarbutton-menubutton-dropmarker:not([disabled]) > .dropmarker-icon,
-#nav-bar #nav-bar-customization-target > .toolbarbutton-1:not([disabled]) > .toolbarbutton-menubutton-button[open] + .toolbarbutton-menubutton-dropmarker > .dropmarker-icon,
-#nav-bar #nav-bar-customization-target > .toolbarbutton-1:not([disabled]):is(:hover,[open]) > .toolbarbutton-menubutton-button > .toolbarbutton-icon,
-#nav-bar #nav-bar-customization-target > .toolbarbutton-1:not([disabled]):is(:hover,[open]) > .toolbarbutton-menubutton-dropmarker > .dropmarker-icon,
 #nav-bar #nav-bar-customization-target > .toolbarbutton-1:not(#PlacesChevron):not([disabled]):not([checked]):not([open]):not(:active):hover > .toolbarbutton-icon,
 #nav-bar #nav-bar-customization-target > .toolbarbutton-1:not([disabled]):not([checked]):not([open]):not(:active):hover > .toolbarbutton-text,
 #nav-bar #nav-bar-customization-target > .toolbarbutton-1:not([disabled]):not([checked]):not([open]):not(:active):hover > .toolbarbutton-badge-stack,
-#nav-bar #nav-bar-customization-target > .toolbarbutton-1:not([buttonover]):not([open]):not(:active):hover > .toolbarbutton-menubutton-dropmarker:not([disabled]) > .dropmarker-icon,
-#nav-bar > .toolbarbutton-1:not([disabled]) > .toolbarbutton-menubutton-button[open] + .toolbarbutton-menubutton-dropmarker > .dropmarker-icon,
-#nav-bar > .toolbarbutton-1:not([disabled]):is(:hover,[open]) > .toolbarbutton-menubutton-button > .toolbarbutton-icon,
-#nav-bar > .toolbarbutton-1:not([disabled]):is(:hover,[open]) > .toolbarbutton-menubutton-dropmarker > .dropmarker-icon,
 #nav-bar > .toolbarbutton-1:not(#PlacesChevron):not([disabled]):not([checked]):not([open]):not(:active):hover > .toolbarbutton-icon,
 #nav-bar > .toolbarbutton-1:not([disabled]):not([checked]):not([open]):not(:active):hover > .toolbarbutton-text,
 #nav-bar > .toolbarbutton-1:not([disabled]):not([checked]):not([open]):not(:active):hover > .toolbarbutton-badge-stack,
-#nav-bar > .toolbarbutton-1:not([buttonover]):not([open]):not(:active):hover > .toolbarbutton-menubutton-dropmarker:not([disabled]) > .dropmarker-icon,
 #nav-bar #nav-bar-customization-target > toolbaritem toolbarbutton:not(#PlacesChevron)[type="menu"][open]:not([disabled]):not(.bookmark-item):not([container="true"]) > .toolbarbutton-icon,
 #nav-bar #nav-bar-customization-target > toolbaritem toolbarbutton:not(#PlacesChevron)[type="menu-button"]:not([open]):hover:not([disabled]):not(.bookmark-item):active > .toolbarbutton-icon,
-#nav-bar #nav-bar-customization-target > toolbaritem .toolbarbutton-1 > .toolbarbutton-menubutton-button:not([disabled]):is(:hover:active,:active, [open]) > .toolbarbutton-icon,
-#nav-bar #nav-bar-customization-target > toolbaritem .toolbarbutton-1[open] > .toolbarbutton-menubutton-dropmarker:not([disabled]) > .dropmarker-icon,
 #nav-bar #nav-bar-customization-target > toolbaritem .toolbarbutton-1:not(#PlacesChevron):not([disabled]):is([open],[checked],:hover:active,:active) > .toolbarbutton-icon,
 #nav-bar #nav-bar-customization-target > toolbaritem .toolbarbutton-1:not([disabled]):is([open],[checked],:hover:active,:active) > .toolbarbutton-text,
 #nav-bar #nav-bar-customization-target > toolbaritem .toolbarbutton-1:not([disabled]):is([open],[checked],:hover:active,:active) > .toolbarbutton-badge-stack,
 #nav-bar #nav-bar-customization-target > toolbarbutton:not(#PlacesChevron)[type="menu"][open]:not([disabled]):not(.bookmark-item):not([container="true"]) > .toolbarbutton-icon,
 #nav-bar #nav-bar-customization-target > toolbarbutton:not(#PlacesChevron)[type="menu-button"]:not([open]):hover:not([disabled]):not(.bookmark-item):active > .toolbarbutton-icon,
-#nav-bar #nav-bar-customization-target > .toolbarbutton-1 > .toolbarbutton-menubutton-button:not([disabled]):is(:hover:active,:active, [open]) > .toolbarbutton-icon,
-#nav-bar #nav-bar-customization-target > .toolbarbutton-1[open] > .toolbarbutton-menubutton-dropmarker:not([disabled]) > .dropmarker-icon,
 #nav-bar #nav-bar-customization-target > .toolbarbutton-1:not(#PlacesChevron):not([disabled]):is([open],[checked],:hover:active,:active) > .toolbarbutton-icon,
 #nav-bar #nav-bar-customization-target > .toolbarbutton-1:not([disabled]):is([open],[checked],:hover:active,:active) > .toolbarbutton-text,
 #nav-bar #nav-bar-customization-target > .toolbarbutton-1:not([disabled]):is([open],[checked],:hover:active,:active) > .toolbarbutton-badge-stack,
 #nav-bar > toolbarbutton:not(#PlacesChevron)[type="menu"][open]:not([disabled]):not(.bookmark-item):not([container="true"]) > .toolbarbutton-icon,
 #nav-bar > toolbarbutton:not(#PlacesChevron)[type="menu-button"]:not([open]):hover:not([disabled]):not(.bookmark-item):active > .toolbarbutton-icon,
-#nav-bar > .toolbarbutton-1 > .toolbarbutton-menubutton-button:not([disabled]):is(:hover:active,:active, [open]) > .toolbarbutton-icon,
-#nav-bar > .toolbarbutton-1[open] > .toolbarbutton-menubutton-dropmarker:not([disabled]) > .dropmarker-icon,
 #nav-bar > .toolbarbutton-1:not(#PlacesChevron):not([disabled]):is([open],[checked],:hover:active,:active) > .toolbarbutton-icon,
 #nav-bar > .toolbarbutton-1:not([disabled]):is([open],[checked],:hover:active,:active) > .toolbarbutton-text,
 #nav-bar > .toolbarbutton-1:not([disabled]):is([open],[checked],:hover:active,:active) > .toolbarbutton-badge-stack{
@@ -110,14 +80,14 @@ toolbar:not(#TabsToolbar) #OtherBookmarks:not([disabled]):hover,
 toolbar:not(#TabsToolbar) toolbaritem .toolbarbutton-1:not([disabled]):hover,
 toolbar:not(#TabsToolbar) .toolbarbutton-1:not([disabled]):hover,
 toolbar:not(#TabsToolbar) .toolbarbutton-1[type="menu-button"] toolbarbutton:not([disabled]):hover{
-  background-color: var(--toolbarbutton-background-color-hover, var(--toolbarbutton-hover-background)) !important;
+  background-color: var(--toolbarbutton-background-color-hover) !important;
 }
 
 toolbar:not(#TabsToolbar) #OtherBookmarks:not([disabled]):not([disabled]):is([open],[checked],:hover:active,:active),
 toolbar:not(#TabsToolbar) toolbaritem .toolbarbutton-1:not([disabled]):not([disabled]):is([open],[checked],:hover:active,:active),
 toolbar:not(#TabsToolbar) .toolbarbutton-1:not([disabled]):not([disabled]):is([open],[checked],:hover:active,:active),
 toolbar:not(#TabsToolbar) .toolbarbutton-1[type="menu-button"] toolbarbutton:not([disabled]):not([disabled]):is([open],[checked],:hover:active,:active) {
-  background-color: var(--toolbarbutton-background-color-active, var(--toolbarbutton-active-background)) !important;
+  background-color: var(--toolbarbutton-background-color-active) !important;
 }
 
 @media (-moz-toolbar-prefers-color-scheme: dark), (prefers-color-scheme: dark) {
@@ -216,8 +186,7 @@ toolbar .toolbarbutton-1[type="menu-button"] toolbarbutton[disabled] .toolbarbut
 toolbar:not(#nav-bar) :is(#back-button,#forward-button,#home-button,#stop-button,#reload-button,#history-panelmenu,
 	#add-ons-button,#unified-extensions-button,#open-file-button,#save-page-button,#sync-button,#feed-button,#characterencoding-button,#e10s-button,
 	#new-window-button,#new-tab-button,#privatebrowsing-button,#find-button,#print-button,#fullscreen-button,#developer-button,
-	#preferences-button,#cut-button,#copy-button,#paste-button,#zoom-out-button,#zoom-in-button,
-	#tabview-button,#email-link-button,#sidebar-button,#web-apps-button,#webide-button,#developer-button,#containers-panelmenu,
+	#preferences-button,#cut-button,#copy-button,#paste-button,#zoom-out-button,#zoom-in-button,#email-link-button,#sidebar-button,#developer-button,
 	#library-button,#bookmarks-toolbar-placeholder,#nav-bar-overflow-button,#alltabs-button) .toolbarbutton-icon,
 toolbar:not(#nav-bar) #bookmarks-menu-button > .toolbarbutton-icon,
 toolbar:not(#nav-bar) :is(#panic-button,#pocket-button):not([open]) .toolbarbutton-icon {
@@ -243,7 +212,7 @@ toolbar:not(#TabsToolbar) .toolbarbutton-1[type="menu-button"] toolbarbutton{
 toolbar:not(#TabsToolbar) toolbaritem .toolbarbutton-1:hover,
 toolbar:not(#TabsToolbar) .toolbarbutton-1:hover,
 toolbar:not(#TabsToolbar) .toolbarbutton-1[type="menu-button"] toolbarbutton:hover{
-  /*background: var(--toolbarbutton-background-color-hover, var(--toolbarbutton-hover-background,hsla(0,0%,70%,.4))) !important;*/ /* broken in Fx 119, works in Fx 118 and 121 */
+  /*background: var(--toolbarbutton-background-color-hover, hsla(0,0%,70%,.4)) !important;*/ /* broken in Fx 119, works in Fx 118 and 121 */
   background: hsla(0,0%,70%,.4) !important;
   border-radius: 4px !important;
   appearance: none !important;
@@ -253,7 +222,7 @@ toolbar:not(#TabsToolbar) .toolbarbutton-1[type="menu-button"] toolbarbutton:hov
 toolbar:not(#TabsToolbar) toolbaritem .toolbarbutton-1:is([open],[checked],:hover:active,:active),
 toolbar:not(#TabsToolbar) .toolbarbutton-1:is([open],[checked],:hover:active,:active),
 toolbar:not(#TabsToolbar) .toolbarbutton-1[type="menu-button"] toolbarbutton:is([open],[checked],:hover:active,:active){
-  /*background: var(--toolbarbutton-background-color-active, var(--toolbarbutton-active-background,hsla(0,0%,70%,.6))) !important;*/ /* broken in Fx 119, works in Fx 118 and 121 */
+  /*background: var(--toolbarbutton-background-color-active, hsla(0,0%,70%,.6)) !important;*/ /* broken in Fx 119, works in Fx 118 and 121 */
   background: hsla(0,0%,70%,.65) !important;
   appearance: none !important;
   -moz-default-appearance: unset !important;

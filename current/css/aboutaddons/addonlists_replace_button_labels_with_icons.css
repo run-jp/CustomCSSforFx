@@ -40,7 +40,7 @@
 	}
 	
 	link:is([href$="panel-item.css"],[href$="panel-list.css"]) ~ button label[accesskey]:hover {
-	  background: var(--grey-30, #d7d7db);
+	  background: #d7d7db;
 	}
 	
 	link:is([href$="panel-item.css"],[href$="panel-list.css"]) ~ button label[accesskey] {
@@ -134,7 +134,7 @@
 	panel-item[data-l10n-id="ask-to-activate-button"]:hover,
 	panel-item[data-l10n-id="always-activate-button"]:hover,
 	panel-item[data-l10n-id="never-activate-button"]:hover {
-	  background-color: var(--grey-30, #d7d7db) !important;
+	  background-color: #d7d7db !important;
 	}
 	
 	@media (prefers-color-scheme: dark) {

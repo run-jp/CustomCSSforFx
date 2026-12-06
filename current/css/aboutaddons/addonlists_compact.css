@@ -55,13 +55,6 @@
 	  display: none !important;
 	}
 	
-	.monochromatic-addon-list .addon-name-container {
-	  grid-template-rows: unset !important;
-	  row-gap: 0px !important;
-	}
 	
-	addon-list[type="theme"].monochromatic-addon-list addon-card:not([expanded="true"]) .card-heading-image {
-	  display: flex !important;
-	}
 
 }

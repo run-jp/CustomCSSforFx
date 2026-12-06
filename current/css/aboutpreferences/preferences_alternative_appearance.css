@@ -13,8 +13,7 @@
 	@media not (-moz-toolbar-prefers-color-scheme: dark), not (prefers-color-scheme: dark) {
 
 		#preferences-stack,.sticky-container,
-		page,
-		.dialogBox .groupbox-title {
+		page {
 		  background: ThreeDFace !important;
 		}
 
@@ -27,9 +26,6 @@
 		  background-color: white !important;
 		}
 		
-		#policies-container {
-		  background: transparent !important;
-		}
 		
 		#categories .category:not([selected]):not(:hover){
 		  color: black !important;
@@ -67,11 +63,8 @@
 	  background: unset !important;
 	}
 
-	.sticky-inner-container {
-	  max-width: unset !important;
-	}
 	
-	#policies-container, #policies-container-content, #searchInput {
+	#policies-container-content, #searchInput {
 	  min-height: 0px !important;
 	  margin: 0 5px 5px 5px!important;
 	}
@@ -225,13 +218,10 @@
 	  padding-bottom: 0 !important;
 	}
 
-	.header:not(#header-advanced){
+	.header{
 	  margin-bottom: 0px !important;
 	}
 
-	#advancedPrefs #tabsElement tab {
-	  min-height: 30px !important;
-	}	
 
 	/* treechildren*/
 	#handlersView richlistitem,
@@ -246,20 +236,15 @@
 	  padding-bottom: 0 !important;
 	}
 	
-	.autocomplete-tree treecols,
-	.autocomplete-tree treecol {
-	  padding-top: 0 !important;
-	  padding-bottom: 0 !important;
-	}
 
 	/* buttons / menulists */
-	button:not(.button-link):not(.close-icon):not(#contentBlockingToggle),
+	button:not(.button-link):not(.close-icon),
 	menulist{
 	  min-height: unset !important;
 	  height: unset !important;
 	}
 	
-	button:not(.button-link):not(.close-icon):not(#contentBlockingToggle) {
+	button:not(.button-link):not(.close-icon) {
 	  padding-top: 2px !important;
 	  padding-bottom: 2px !important;
 	}
@@ -298,13 +283,7 @@
 
 	}
 	
-	.sidebar-footer-button .text-link {
-	  margin-inline-start: 0 !important;
-	}
 	
-	#backContainersButton .button-box {
-	  padding-block-end: 20px !important
-	}
 	
 	.sidebar-footer-list {
 	  margin-inline: 0 !important;
@@ -355,13 +334,10 @@
 
 	*[subdialog="true"] > vbox,
 	*[subdialog="true"] > hbox,
-	*[subdialog="true"] .prefWindow-dlgbuttons,
 	*[subdialog="true"] prefpane,
-	*[subdialog="true"] .contentPane,
-	*[subdialog="true"] .dialog-content-box,
-	*[subdialog="true"] .largeDialogContainer{
+	*[subdialog="true"] .contentPane{
 	  background-color: var(--in-content-page-background, var(--background-color-canvas)) !important;
-	  color: var(--in-content-page-color, var(--text-color)) !important;
+	  color: var(--text-color) !important;
 	}
 
 }
@@ -377,11 +353,6 @@
   padding-bottom: 0 !important;
 }
 
-*[subdialog="true"] .autocomplete-tree treecols,
-*[subdialog="true"] .autocomplete-tree treecol {
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
-}
 
 :is(.dialogBox,dialog) #siteCol,
 :is(.dialogBox,dialog) #statusCol,
