@@ -69,6 +69,10 @@ menuseparator {
   margin-inline-end: 8px !important;
 }
 
+:is(menupopup, panel)[type=arrow] menu::after {
+  margin-inline-end: 4px !important;
+}
+
 
 
 .menu-icon{
@@ -91,6 +95,9 @@ menuseparator {
 	
   }
   :is(menupopup, panel) :is(.menu-accel) {
+	margin-inline-end: 4px !important;
+  }
+  :is(menupopup, panel) menu::after {
 	margin-inline-end: 4px !important;
   }
 
