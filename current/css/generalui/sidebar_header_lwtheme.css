@@ -11,13 +11,13 @@
   border-bottom: 0 !important;
 }
 
-:root[lwtheme] #sidebar-box,
-:root[lwtheme] #sidebar-box * {
+#main-window[lwtheme]:not([lwtheme-brighttext]) #sidebar-box,
+#main-window[lwtheme]:not([lwtheme-brighttext]) #sidebar-box * {
   color: black !important;
 }
 
-:root[lwtheme][lwtheme-brighttext] #sidebar-box,
-:root[lwtheme][lwtheme-brighttext] #sidebar-box * {
+#main-window[lwtheme][lwtheme-brighttext] #sidebar-box,
+#main-window[lwtheme][lwtheme-brighttext] #sidebar-box * {
   color: white !important;
 }
 
