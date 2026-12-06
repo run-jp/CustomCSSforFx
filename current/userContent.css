@@ -1,11 +1,13 @@
 /*===============================================================================
   Firefox userContent.css tweaks: main file
 
+  Custom CSS for Firefox 153
+  Release: firefox-153-2026-12-06 (unofficial personal fork, compatibility fixes only)
+  Based on CustomCSSforFx v4.7.5 by Aris-t2
+  Releases: https://github.com/run-jp/CustomCSSforFx/releases
   Based on 'Classic Theme Restorer' & 'Classic Toolbar Buttons' add-ons CSS code 
-  Github: https://github.com/aris-t2/customcssforfx
-  Change-log: https://github.com/aris-t2/customcssforfx/commits/
 
-  
+
   Firefox requires the following preference to be enabled for custom styles to be loaded:
   
     'about:config > toolkit.legacyUserProfileCustomizations.stylesheets > true'
