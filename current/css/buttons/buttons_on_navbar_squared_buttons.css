@@ -7,15 +7,12 @@
 
 
 :root {
-  --space_required_for_appbutton_fix: 46px !important;
 }
 
 :root[uidensity="compact"] {
-  --space_required_for_appbutton_fix: 36px !important;
 }
 
 :root[uidensity="touch"] {
-  --space_required_for_appbutton_fix: 50px !important;
 }
 
 :root{

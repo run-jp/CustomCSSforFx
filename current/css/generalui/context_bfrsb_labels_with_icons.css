@@ -8,7 +8,6 @@
 #context-navigation:not([hidden]) {
   display: flex;
   flex-direction: column !important;
-  --menuitem-min-width: unset !important;
   min-width: unset !important;
   padding-bottom: 0px !important;
 }

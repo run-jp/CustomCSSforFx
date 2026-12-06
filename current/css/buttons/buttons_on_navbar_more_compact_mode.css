@@ -4,12 +4,10 @@
 
 
 :root {
-  --space_required_for_appbutton_fix: 28px !important;
 }
 
 /* more compact navigation toolbar */
 :root[uidensity=compact] {
-  --toolbarbutton-inner-padding: 6px !important;
   --toolbarbutton-padding-inner: 6px !important;
 }
 

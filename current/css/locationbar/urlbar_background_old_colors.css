@@ -7,15 +7,12 @@
 
 :root:not([lwtheme]) {
   --toolbar-field-background-color: Field !important;
-  --toolbar-field-color: FieldText !important;
   --toolbar-field-text-color: FieldText !important;
   /* Fx150: --input-border-color became var(--border-color-interactive); keep its pre-150 value */
   --toolbar-field-border-color: color-mix(in srgb, currentColor 46%, transparent) !important;
-  --toolbar-field-focus-background-color: Field !important;
   --toolbar-field-background-color-focus: Field !important;
   --toolbar-field-focus-color: FieldText !important;
   --toolbar-field-text-color-focus: FieldText !important;
-  --toolbar-field-focus-border-color: color-mix(in srgb, var(--focus-outline-color) 50%, transparent) !important;
   --toolbar-field-border-color-focus: color-mix(in srgb, var(--focus-outline-color) 50%, transparent) !important;
 }
 

@@ -9,12 +9,12 @@
 					
 	:root {
 	  --in-content-category-text-hover: HighlightText !important;
-	  --in-content-button-text-color-hover: HighlightText !important;
+	  --button-text-color-hover: HighlightText !important;
 	  --in-content-category-background-hover: Highlight !important;
-	  --in-content-button-background-hover: Highlight !important;
+	  --button-background-color-hover: Highlight !important;
 	  --in-content-category-text-selected: black !important;
 	  --in-content-category-background-selected: white !important;
-	  --section-width: unset !important;
+	  --page-main-content-width: unset !important;
 	  --main-margin-start: unset !important;
 	  --in-content-page-background: linear-gradient(to bottom right, #f5f5f5,ThreeDFace,#f5f5f5,ThreeDFace) !important;
 	}
@@ -22,7 +22,7 @@
 	@media (max-width: 830px) {
 	
 	 :root {
-	  --section-width: 100% !important;
+	  --page-main-content-width: 100% !important;
 	  --in-content-sidebar-width: 49px !important;
 	  --sidebar-width: 49px !important;
 	  --main-margin-start: 0px !important;
