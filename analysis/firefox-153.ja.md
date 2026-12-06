@@ -95,6 +95,7 @@ C の画像を見直して、パッチ 7 の検索バーの崩れが `dark` の 
    - 崩れていない:`urlbar_background_old_colors`(既定で有効。`Field` がダークテーマでは `rgb(43, 42, 51)`、文字は明るい色)、`icons_white_icons`(暗い背景に白いアイコン)、`bookmarks_toolbar_above_navigation_toolbar`(境界線だけ)、`tabs_below_navigation_toolbar_higher_navbar_position`(背景を透明にするだけ)。
    - `selection_color_for_dark_bg` / `_for_bright_bg`:アドレスバーで文字を選んで撮った。`_for_dark_bg` は組み込みのダークテーマと Alpenglow で読めなかった(パッチ 11)。修正後はどちらでも読める。明るいテーマ、`_for_bright_bg`、オプションなしは、3 つのテーマのどれでも修正の前後で画素単位で同じ。
 8. **暗い軽量テーマ**:色だけの静的テーマ(`frame` `#15141a`、`toolbar` `#2b2a33`、`toolbar_field` `#1c1b22`、`color_scheme: dark`)を作り、撮影用プロファイルに一時的なアドオンとして入れて、`[lwtheme]` が付くことを確かめてから撮った。152 と 153 で、`selection_color_for_dark_bg`(修正前は読めない、修正後は白地に青い文字)、`_for_bright_bg`、`default_tabs_photon` / `_alt`、既定の構成のページ内検索バー、`menubar_color`、`tab_toolbar_colors_force_menubar_color` を撮り、どれも読めることを確かめた。修正前後で変わったのは `selection_color_for_dark_bg` だけ。
+9. **AMO の暗いテーマ**:利用者の多い暗い静的テーマ「Dark space」(`nicothin_space-1.1.2.xpi`、SHA-256 は AMO の値と一致。背景画像あり)を撮影用プロファイルに一時的なアドオンとして入れ、8 と同じモジュールを 152 と 153 で撮った。結果は 8 と同じ(修正前後で変わったのは `selection_color_for_dark_bg` だけで、修正後はどれも読める)。
 
 ### 機械チェック
 
