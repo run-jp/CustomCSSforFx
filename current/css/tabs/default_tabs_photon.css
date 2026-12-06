@@ -28,8 +28,18 @@
   margin-block: 0px !important;
 }
 
-:root:not([lwtheme]) .tab-background:is([selected],[multiselected]) {
-  background-image: var(--classic_squared_tabs_active_tab) !important;
+/* not with dark themes: the light active tab color would hide the light tab text
+   (the built-in dark theme sets no [lwtheme]) */
+@media not (-moz-toolbar-prefers-color-scheme: dark), not (prefers-color-scheme: dark) {
+	:root:not([lwtheme]) .tab-background:is([selected],[multiselected]) {
+	  background-image: var(--classic_squared_tabs_active_tab) !important;
+	}
+}
+/* dark themes: the active tab takes the toolbar color, as with [lwtheme] */
+@media (-moz-toolbar-prefers-color-scheme: dark) and (prefers-color-scheme: dark) {
+	:root:not([lwtheme]) .tab-background:is([selected],[multiselected]) {
+	  background-color: var(--toolbar-background-color, var(--toolbar-bgcolor)) !important;
+	}
 }
 
 :root[lwtheme] .tab-background:is([selected],[multiselected]) {
