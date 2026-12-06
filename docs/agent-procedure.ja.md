@@ -94,7 +94,7 @@ CSS は `cssdiff.txt`、マークアップはソースの差分を読みます�
 修正は **正式版で崩れた箇所**、**新 UI 向けの追加**、**不要になった旧 UI の整理**に分け、種類ごとに CSS のコミットを作ります。
 
 - 新 UI 固有の要素を対象にする。新旧で同じ部品を扱うなら `:is(旧, 新)` を使える。同じ要素の値だけを切り替える場合は `@media -moz-pref()` を検討する。使用先のスタイルシートで実動作を確かめる（`userChrome.css` で確認実績あり）。
-- Shadow DOM の内部の要素にも、ユーザースタイルシートのルールは当たる。ただし、セレクターの全体が Shadow DOM の中で完結している場合に限る（151 で、設定画面の `img.page-nav-icon[src=…]`（`userContent.css`）と、タブ列の `#scrollbutton-up`（ブラウザーウィンドウのユーザースタイルシート）で確認）。外側の要素から内側を指す子孫セレクター（`#id .内部のクラス`）は当たらない。`::part()` と `:host()` は無視される（Firefox 141 で、`!important` を付けても効かないことを確認）。内部の部品が外側の要素から継承する値（`color`、`list-style-image`、カスタムプロパティなど）は、外側に指定すれば届く。CustomCSSforFx の汎用的なルール（`button` など）が Shadow DOM の中の要素にも当たることがあるので、新しい部品の見た目が崩れたときはこれも疑う。どの方法でも届かないものは、リリースの前に報告する（3 章）。
+- Shadow DOM の内部の要素にも、ユーザースタイルシートのルールは当たる。ただし、セレクターの全体が Shadow DOM の中で完結している場合に限る。外側の要素から内側を指す子孫セレクター（`#id .内部のクラス`）は当たらない。`::part()` と `:host()` は、`!important` を付けても無視される。内部の部品が外側の要素から継承する値（`color`、`list-style-image`、カスタムプロパティなど）は、外側に指定すれば届く。CustomCSSforFx の汎用的なルール（`button` など）が Shadow DOM の中の要素にも当たることがあるので、新しい部品の見た目が崩れたときはこれも疑う。どの方法でも届かないものは、リリースの前に報告する（3 章）。
 - 変数名の変更には `var(--新しい名前, var(--古い名前))` などを使う。多数の改名は `python3 -I tools/compat_vars.py <対応表> current` で一括して書き換える(使う側は新しい名前を先に読み、上書きする側は両方の名前を書く。対応表の例は `tools/maps/fx152-vars.txt`)。値のない属性は `[attr]` で指定する。
 - 一括変更は既存のスクリプトを使う。追加したスクリプトは `tools/` に残し、CSS と別のコミットにする。
 
@@ -119,7 +119,7 @@ CSS は `cssdiff.txt`、マークアップはソースの差分を読みます�
 
 Windows 11 実機に Python 3.13 と Pillow（`python -m pip install pillow`）を用意します。環境変数 `CCSS_WORK` にリポジトリ外の作業フォルダーを指定します。比較する Firefox を `fx<バージョン>/firefox.exe` の構成でそこに配置し（英語版は `fx<バージョン>-en/`。下記）、自動更新の停止とブックマークツールバー用のテストデータ（ダミーの 90 件）は、`tools/visual/policies.json` を各バージョンの `distribution/policies.json` に写してそろえます。ツールは起動前に、この 2 つが同じかを確かめ、違えば止まります。撮影と計測の前には、90 件すべてがツールバーに並んだことも確かめ、そろわなければ失敗にします（ブックマークは 1 回目の起動では 89 件しか入らないため、どちらのツールも 1 回目の起動で取り込んでから、2 回目の起動で撮影・計測します）。実機確認ツールは起動中の Firefox を終了するため、作業中の Firefox は事前に閉じます。撮影中はマウスやキーボードを操作しません。
 
-確認は英語版（en-US）を主にします。利用者の多くは英語版で、表示名で要素を選ぶルール（`[label="Bookmarks Toolbar"]` など）や文字の長さによる収まりは、日本語版では確かめられません。英語版は `fx<バージョン>-en/` に置き、ツールには `--fx <バージョン>-en` と渡します（`scene.py` の撮影用プロファイル `profiles/fx<バージョン>-en/` は、初回に `scene.py reset --fx <バージョン>-en` で用意します）。日本語版は文字の収まりを見たいケースに絞って使います。149・150 では、英語版と日本語版で 149 → 150 の差分が同じだったことを確かめています。
+確認は英語版（en-US）を主にします。利用者の多くは英語版で、表示名で要素を選ぶルール（`[label="Bookmarks Toolbar"]` など）や文字の長さによる収まりは、日本語版では確かめられません。英語版は `fx<バージョン>-en/` に置き、ツールには `--fx <バージョン>-en` と渡します（`scene.py` の撮影用プロファイル `profiles/fx<バージョン>-en/` は、初回に `scene.py reset --fx <バージョン>-en` で用意します）。日本語版は文字の収まりを見たいケースに絞って使います。
 
 以下は Git Bash の例です。先に `CCSS_WORK`、前回タグの `base_rev`、修正コミットの `fix_rev`（CSS 修正がなければ空のまま。A → B の比較だけを行う）を設定し、Firefox のバージョンとケースを対象に合わせます。
 
@@ -148,7 +148,7 @@ python3 -I tools/visual/compare.py --a "$run/capture-a" --b "$run/capture-b" --o
 
 画素の差は HTML レポートで確認し、画像を見て影響を判断します。同条件でも `about:addons` の文字描画が揺れる場合は、同じ構成でもう一度撮って切り分けます。
 
-比較は変化しか示しません。N と N+1 の両方で同じように崩れている箇所は、どの比較にも出ません（153 で、`dark` ケースの `sidebar` の画面に写っていたページ内検索バーが、152 から白地に白い文字のままだった）。修正後の C の画像は、比較の結果とは別に、`dark` ケースを含めて一通り目で見ます。
+比較は変化しか示しません。N と N+1 の両方で同じように崩れている箇所は、どの比較にも出ません。修正後の C の画像は、比較の結果とは別に、`dark` ケースを含めて一通り目で見ます。
 
 | ケースの目的 | `tools/visual/cases.py` のケース |
 | --- | --- |
@@ -168,7 +168,7 @@ python3 -I tools/visual/scene.py tabdrag --fx 150-en --rev "${fix_rev:-$base_rev
 python3 -I tools/visual/scene.py newui --fx 150-en --rev "${fix_rev:-$base_rev}" --name newui-c --new-ui
 ```
 
-必要に応じて `--enable` / `--disable` でオプションを切り替えます。`userChrome.css` で「only use one option at a time」とある組のオプションを有効にするときは、同じ組で既定で有効なものを `--disable` で外します（153 で、`ac_popup_megabar_title_and_url_two_lines` を既定の `ac_popup_megabar_title_and_url_50percent_width` と同時に有効にして撮り、ありもしない崩れに見えた）。各コマンドの引数は `scene.py <コマンド> -h` で確認できます。`newui` は、HTTP の表示を確かめるテスト用サーバー（ポート 8765）を撮影の間だけ自分で立て、終わったら止めます。ポートが使用中なら失敗するので、手で立てたサーバーなどを止めてから実行します。`newui` は HTTPS のページ（既定は `https://www.mozilla.org/en-US/`。`--https-url` で変えられる。`https://` の URL だけを受け付ける。リダイレクトしないページを使う）とテスト用サーバーのページが読み込めたことを確かめてから撮影し、接続エラーなどで読み込めなければ失敗します。比べる撮影どうしでは同じページを使います。個別撮影ではバージョンごとの撮影用プロファイル（`profiles/fx<バージョン>/`）を使い回します。`newui` は実行前の `user.js` と `prefs.js` を退避し、終了時に（失敗したときも）その状態へ戻しますが、テーマやアドオン、`run` で変えた設定などは残るので、既定の状態から撮り直すときは `scene.py reset --fx <バージョン>` でプロファイルを作り直します（同梱の `tools/visual/user.js` だけを置き、一度起動してブックマークを取り込む）。個別撮影は起動のたびにブックマークを名前順に並べ、保存された件数とツールバーに並んだ件数がどちらも 90 件でなければ止まります。撮り直しには新しい `--name` を使い、比べるのは成功した実行の画像だけにします。`newui` は開始時に同じ名前の古い画像を消すので、失敗した実行の画像が前回の画像と混ざることはありません。
+必要に応じて `--enable` / `--disable` でオプションを切り替えます。`userChrome.css` で「only use one option at a time」とある組のオプションを有効にするときは、同じ組で既定で有効なものを `--disable` で外します。各コマンドの引数は `scene.py <コマンド> -h` で確認できます。`newui` は、HTTP の表示を確かめるテスト用サーバー（ポート 8765）を撮影の間だけ自分で立て、終わったら止めます。ポートが使用中なら失敗するので、手で立てたサーバーなどを止めてから実行します。`newui` は HTTPS のページ（既定は `https://www.mozilla.org/en-US/`。`--https-url` で変えられる。`https://` の URL だけを受け付ける。リダイレクトしないページを使う）とテスト用サーバーのページが読み込めたことを確かめてから撮影し、接続エラーなどで読み込めなければ失敗します。比べる撮影どうしでは同じページを使います。個別撮影ではバージョンごとの撮影用プロファイル（`profiles/fx<バージョン>/`）を使い回します。`newui` は実行前の `user.js` と `prefs.js` を退避し、終了時に（失敗したときも）その状態へ戻しますが、テーマやアドオン、`run` で変えた設定などは残るので、既定の状態から撮り直すときは `scene.py reset --fx <バージョン>` でプロファイルを作り直します（同梱の `tools/visual/user.js` だけを置き、一度起動してブックマークを取り込む）。個別撮影は起動のたびにブックマークを名前順に並べ、保存された件数とツールバーに並んだ件数がどちらも 90 件でなければ止まります。撮り直しには新しい `--name` を使い、比べるのは成功した実行の画像だけにします。`newui` は開始時に同じ名前の古い画像を消すので、失敗した実行の画像が前回の画像と混ざることはありません。
 
 #### 5.5.3 計算済みスタイルの比較
 
@@ -232,12 +232,12 @@ python3 -I tools/triage.py .work/out/firefox-NNN analysis/firefox-NNN.ja.md
 | --- | --- |
 | `firefox.js` 以外の既定値、Nimbus による段階的な有効化 | 設定を読む実装と実機の状態を併せて確認する。条件を固定して調べる場合は `nimbus.rollouts.enabled` を無効にし、実機の既定状態とは別に記録する |
 | JavaScript が生成する要素、親子関係やタグ名の変更 | 設定に応じて要素を作る分岐と生のマークアップ差分を読む。タグを使うセレクターは `git grep` で探す |
-| 表示名で要素を選ぶルール（`[label="Bookmarks Toolbar"]` など） | 英語版で、対象の要素と表示名を実機で確かめる。`bookmark_icons_colorized.css` の `#editBMPanel_folderMenuList[label=…] .menulist-icon` は、`.menulist-icon` がメニューリストの Shadow DOM（`image[part=icon]`）に移っていて、どの言語でも当たっていなかった（150 で確認、151 で `selectedGuid` 属性で選ぶように直した）。言語に依存しない属性があれば、表示名より優先する |
+| 表示名で要素を選ぶルール（`[label="Bookmarks Toolbar"]` など） | 英語版で、対象の要素と表示名を実機で確かめる。言語に依存しない属性があれば、表示名より優先する |
 | ページ固有の識別子の消失 | 同じ識別子が別の `about:` ページにある場合も、変更されたページのマークアップとレイアウトを個別に確認する |
 | ドラッグ中などに付く属性や子要素のはみ出し | 実際に操作する。Firefox が親を `visibility: hidden` にする場合は、子の `visibility: visible` が親の指定を打ち消さないか確認する |
 | アイコンや `::before` / `::after` への描画の移動 | 画面で確かめる。画像の相対 URL をカスタムプロパティに入れる場合は使用側のスタイルシートが基準になるため、画像を使うルールに直接書く |
-| システム色(`-moz-Dialog` など)の値 | 静的チェックには出ない。画面の比較で色が変わったら、`scene.py run` で N と N+1 の計算済みの値を測る。152 で Windows の `-moz-Dialog` が `rgb(240, 240, 240)` から白になり、灰色を保つため `ThreeDFace` に替えた |
-| 組み込みのダークテーマと `[lwtheme]` | 組み込みのダークテーマ（`firefox-compact-dark@mozilla.org`）と OS のダークモードでは、`:root` に `[lwtheme]` が付かない。`:root:not([lwtheme])` で明るい色を当てるモジュールは、ダークテーマでも当たる。`@media not (-moz-toolbar-prefers-color-scheme: dark), not (prefers-color-scheme: dark)` で囲んであるかを確かめ、`scene.py theme --theme firefox-compact-dark@mozilla.org` のあとに撮る。153 で、既定で有効な `general_toolbar_colors.css` の検索バーと、オプションの `menubar_color.css` を直した |
+| システム色(`-moz-Dialog` など)の値 | 静的チェックには出ない。画面の比較で色が変わったら、`scene.py run` で N と N+1 の計算済みの値を測る |
+| 組み込みのダークテーマと `[lwtheme]` | 組み込みのダークテーマ（`firefox-compact-dark@mozilla.org`）と OS のダークモードでは、`:root` に `[lwtheme]` が付かない。`:root:not([lwtheme])` で明るい色を当てるモジュールは、ダークテーマでも当たる。`@media not (-moz-toolbar-prefers-color-scheme: dark), not (prefers-color-scheme: dark)` で囲んであるかを確かめ、`scene.py theme --theme firefox-compact-dark@mozilla.org` のあとに撮る |
 | 色・余白・高さ・グリッドなど、Firefox の値を借りるか写している CSS | `release-vardiff.txt` と Firefox の CSS の差分を読み、意図した外観が保たれるかを画面で確かめる |
 
 ## 7. 外部の報告と照合する
