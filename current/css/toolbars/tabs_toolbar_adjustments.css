@@ -3,8 +3,17 @@
 /****************************************************************************************/
 
 
-/* Fx58+ titlebar placeholders */
+/* titlebar spacers and caption buttons */
+#TabsToolbar .titlebar-spacer[type="pre-tabs"],
+#TabsToolbar .titlebar-spacer[type="post-tabs"] {
+  min-width: 0 !important;
+  width: 0 !important;
+  max-width: 0 !important;
+}
 
+#TabsToolbar .titlebar-buttonbox-container {
+  margin-inline-start: 2px !important;
+}
 
 /* tab toolbar position */
 #TabsToolbar{
@@ -15,12 +24,15 @@
 
 /* code for Unix (macOS/Linux) */
 @media not (-moz-platform: windows) {
-}
-
-@media not (-moz-platform: windows) {
+	#TabsToolbar .titlebar-buttonbox-container {
+	  margin-inline-start: 24px !important;
+	}
 }
 
 @media (-moz-platform: macos) {
-	
+
+#TabsToolbar .titlebar-buttonbox-container {
+  margin-inline-start: 20px !important;
+}
 
 }
