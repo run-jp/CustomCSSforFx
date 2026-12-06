@@ -111,58 +111,6 @@
 /********************************************/
 
 /* lightweight theme tab colors*/
-:root[lwtheme]:not([lwtheme-brighttext]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:is([selected],[multiselected]) .tab-content {
-  background-image: var(--classic_squared_tabs_lwt-dark_active_tab) !important;
-}
-:root[lwtheme]:not([lwtheme-brighttext]) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button),
-:root[lwtheme]:not([lwtheme-brighttext]) :is(#TabsToolbar,#vertical-tabs):not([selected]) .tabbrowser-tab .tab-content {
-  background-image: linear-gradient(transparent, transparent) !important;
-}
-:root[lwtheme]:not([lwtheme-brighttext]) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button):hover,
-:root[lwtheme]:not([lwtheme-brighttext]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:not([selected],[multiselected]):hover .tab-content {
-  background-image: linear-gradient(transparent, transparent) !important;
-}
-:root[lwtheme][lwtheme-brighttext] :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:is([selected],[multiselected]) .tab-content {
-  background-image: var(--classic_squared_tabs_lwt-bright_active_tab) !important;
-}
-:root[lwtheme][lwtheme-brighttext] :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button),
-:root[lwtheme][lwtheme-brighttext] :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:not([selected]) .tab-content {
-  background-image: linear-gradient(transparent, transparent) !important;
-}
-:root[lwtheme][lwtheme-brighttext] :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button):hover,
-:root[lwtheme][lwtheme-brighttext] :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:not([selected],[multiselected]):hover .tab-content {
-  background-image: linear-gradient(transparent, transparent) !important;
-}
-
-:root[lwtheme]:not([lwtheme-brighttext]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:is([selected],[multiselected]) .tab-content {
-  border-top: 1px solid rgba(0,0,0,.5) !important;
-  border-left: 1px solid rgba(0,0,0,.4) !important; 
-  border-right: 1px solid rgba(0,0,0,.4) !important;
-}
-:root[lwtheme][lwtheme-brighttext] :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:is([selected],[multiselected]) .tab-content {
-  border-top: 1px solid rgba(255,255,255,.6) !important;
-  border-left: 1px solid rgba(255,255,255,.2) !important; 
-  border-right: 1px solid rgba(255,255,255,.2) !important; 
-}
-:root[lwtheme]:not([lwtheme-brighttext]) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button):hover,
-:root[lwtheme]:not([lwtheme-brighttext]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:is([selected],[multiselected]) .tab-content:hover {
-  border-top: 1px solid rgba(0,0,0,.2) !important;
-  border-left: 1px solid rgba(0,0,0,.2) !important; 
-  border-right: 1px solid rgba(0,0,0,.2) !important; 
-}
-:root[lwtheme][lwtheme-brighttext] :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button):hover,
-:root[lwtheme][lwtheme-brighttext] :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab .tab-content:hover {
-  border-top: 1px solid rgba(255,255,255,.6) !important;
-  border-left: 1px solid rgba(255,255,255,.2) !important; 
-  border-right: 1px solid rgba(255,255,255,.2) !important; 
-}
-:root[lwtheme]:not([lwtheme-brighttext]) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button):not([selected],[multiselected]):not(:hover),
-:root[lwtheme][lwtheme-brighttext] :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button):not([selected],[multiselected]):not(:hover),
-:root[lwtheme][lwtheme-brighttext] :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab .tab-content:not([selected],[multiselected]):not(:hover) {
-  border-top: 1px solid transparent !important;
-  border-left: 1px solid transparent !important; 
-  border-right: 1px solid transparent !important; 
-}
 
 @media (prefers-color-scheme: dark) {
 	:root[lwtheme] .tabbrowser-tab:is([selected],[multiselected]) .tab-content {
