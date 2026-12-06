@@ -19,6 +19,7 @@ AI tracks Firefox UI changes, identifies which parts of CustomCSSforFx they affe
 ## Scope
 
 - **Firefox 140 and later.** This fork aims to work with Firefox 140 and later. Each release is named after the newest Firefox version it was checked on; use the latest release.
+- **Tested on Windows 11 only.** Each release is checked on Firefox for Windows 11. macOS and Linux are not tested.
 - **Compatibility fixes only.** New features, new options and new tweaks will not be added.
 - **No timely updates.** Fixes for a new Firefox release may take time, and some releases may never be covered.
 - **No technical support.** No help with CSS questions or troubleshooting.
