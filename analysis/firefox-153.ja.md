@@ -4,7 +4,7 @@
 
 ## 結論
 
-- **153 の重さ:中。master パッチ 9 本(CSS のコミット 9 つ)。** 対応完了。
+- **153 の重さ:中。master パッチ 11 本(CSS のコミット 11)。** 対応完了。
   1. **アドオン画面のカテゴリー一覧の作り直し**:153 で about:addons の左の一覧(`categories-box`)が、設定画面と同じ `moz-page-nav` / `moz-page-nav-button` になった。既定で有効な `addons_manager_alternative_appearance.css` の色(選択中・ホバーの背景、色付きのアイコン)が当たらなくなり、`addons_manager_alternative_appearance_compact_categories.css`(アイコンだけの細い一覧)は幅 8px につぶれた。カテゴリーを常に表示・最後に置く・隠すオプション 4 つ(`availableupdates_category_always_visible`、`availableupdates_category_last_category`、`recentupdates_category_always_visible`、`recommendations_category_always_hidden`)も当たらなくなった。新しい要素に、`--page-nav-button-*` の変数と、Shadow DOM の中で完結するセレクター(`img.page-nav-icon[src=…]`、`.page-nav-icon + slot` など)で当て直した。
   2. **一覧の下のリンクの作り直し**:同じ作り直しで、「アドオンのサポート」(`#help-button`)が `moz-page-nav-button[support-page="addons-help"]` になった。`addons_support_always_hidden.css` で新しい要素も隠した。
   3. **テーマの「有効にする」ボタン**:`moz-button` になった。`addonlists_show_buttons_instead_of_menu_popup.css` で、文字が「Enabl」で切れ、枠と色がずれた。`moz-button` の変数(`--button-border` など)で 152 と同じ見た目に戻した。
@@ -14,6 +14,8 @@
   7. **組み込みのダークテーマのページ内検索バー**(153 で変わったものではない):既定で有効な `general_toolbar_colors.css` が、`:root:not([lwtheme])` で検索バーに明るい背景を当てていた。組み込みのダークテーマは `[lwtheme]` を付けないので、ダークテーマでも白地に白い文字になり、ボタンも見えなかった(152 でも同じ。`Aris-t2/CustomCSSforFx#722` の 153.5 ESR の報告)。ほかのツールバーと同じく、`@media not (-moz-toolbar-prefers-color-scheme: dark), not (prefers-color-scheme: dark)` の中に入れた。
   8. **`menubar_color.css` のダークテーマ**(153 で変わったものではない):7 と同じ原因で、このオプションを有効にすると、ダークテーマでもメニューバーが白地に黒い文字になった(同じ報告)。背景、文字色、ウィンドウのボタンの色を、7 と同じ条件の中に入れた。
   9. **`tab_toolbar_colors_force_menubar_color.css` のダークテーマ**(153 で変わったものではない):タブ列をメニューバーの色(明るい色)にするオプション。ダークテーマでもタブ列が白くなり、2 つ目のピン留めタブのアイコンが見えなくなった。7・8 と同じ条件の中に入れた。7・8 と同じ書き方のほかの色のオプション(`top_toolbar_colors_tabs_on_top`、`_tabs_not_on_top`、`_tabs_not_on_top_v2`)は、利用者が選んだ濃い色に白い文字を当てるもので、ダークテーマでも読める(152 と 153 で撮って確かめた)ので変えていない。
+  10. **`default_tabs_photon.css` / `default_tabs_photon_alt.css` のダークテーマ**(153 で変わったものではない):`:root:not([lwtheme])` で、選択中のタブに明るい背景(`--classic_squared_tabs_active_tab`、`#f9f9fa`)を当てていた。ダークテーマでは文字とアイコンが白のままなので、選択中のタブの中身が見えなかった(152 でも同じ)。明るい背景を 7〜9 と同じ条件の中に入れ、ダークテーマでは軽量テーマ(`[lwtheme]`)のときと同じくツールバーの色を当てた。
+  11. **`selection_color_for_dark_bg.css` のダークテーマ**(153 で変わったものではない):アドレスバーが暗いと、システム色の `Highlight` が半透明の青緑(`rgba(0, 221, 255, 0.306)`)になる。このオプションはそれを選択範囲の文字色にしていたので、組み込みのダークテーマ、Alpenglow、暗い軽量テーマのどれでも、選んだ文字がほとんど読めなかった(152 でも同じ)。`[lwtheme]` では白地に `AccentColor`(不透明。明るいテーマで出ていた色と同じ)の文字にし、組み込みのダークテーマでは当てずに Firefox 自身の選択色を使うようにした(7〜9 と同じ条件)。明るいテーマでは変えていない。
 - 外部の報告と照合した(下の「外部の報告との照合」)。見つかった崩れはすべて直した。
 - 台帳:`privacy.userContext.enabled`(コンテナータブ)が 153 で正式版の既定で有効になった(release-flip)。`browser.privatebrowsing.felt-privacy-v1` は 153 で設定ごと消え、常に有効になった。
 - 静的チェックのツールを 2 つ直した(下の「手順への反映」)。
@@ -31,6 +33,8 @@
 | 7 | 検索バーの背景をダークの配色では当てない | `general_toolbar_colors.css` |
 | 8 | メニューバーの背景・文字色・ウィンドウのボタンの色をダークの配色では当てない | `menubar_color.css` |
 | 9 | タブ列の背景をダークの配色では当てない | `tab_toolbar_colors_force_menubar_color.css` |
+| 10 | 選択中のタブの明るい背景をダークの配色では当てず、ツールバーの色にする | `default_tabs_photon.css`、`default_tabs_photon_alt.css` |
+| 11 | 選択範囲の色:`[lwtheme]` は白地に `AccentColor`、組み込みのダークの配色では当てない | `selection_color_for_dark_bg.css` |
 
 古い識別子(`#help-button`、`#sidebar-main`、旧カテゴリー一覧の `#categories` / `.category`、`--urlbar-container-padding`)は 140〜152 用に残した。
 
@@ -86,9 +90,16 @@ C の画像を見直して、パッチ 7 の検索バーの崩れが `dark` の 
 5. **`ac_popup_megabar_title_and_url_two_lines`**(静的チェックの `--urlbarView-second-line-indent`):`userChrome.css` のとおり、既定で有効な `ac_popup_megabar_title_and_url_50percent_width` を無効にして(1 つだけ使うオプション)、152 と 153 で撮った。どの行も高さ 46px で、2 行目の URL と「Switch to Tab」などが行に収まり、画面も同じ。最初は 50percent_width を有効にしたまま撮り、2 行目が切れて見えた。これは 50percent_width が URL と操作の文字を `position: absolute` にするためで、2 つを同時に使ったときだけ起きる(`urlbar` ケースも 50percent_width を無効にしている)。
 6. **ほかの色のオプションと組み込みのダークテーマ**:`top_toolbar_colors_tabs_on_top`、`_tabs_not_on_top`、`_tabs_not_on_top_v2`、`tab_toolbar_colors_force_menubar_color` を 1 つずつ有効にし、メニューバーを出して 152 と 153 で撮った。`top_toolbar_colors_*` は濃い青に白い文字で読める。`tab_toolbar_colors_force_menubar_color` はタブ列が白くなった(パッチ 9)。修正後は暗いタブ列になり、明るいテーマでは修正前と画素単位で同じ(`menubar_color` と併用して確認)。
 
+7. **`:root:not([lwtheme])` で明るい色を当てるモジュールの洗い出し**(パッチ 7〜9 と同じ型):`current/` 全体で、ダークの配色を除く条件のないモジュール 8 つを、152 と 153 の組み込みのダークテーマで撮った。
+   - 崩れていた:`default_tabs_photon`、`default_tabs_photon_alt`(パッチ 10)。修正後は、ピン留めのタブと通常のタブのどちらを選んでも、文字とアイコンが読める。明るいテーマと Alpenglow では、修正の前後で画素単位で同じ。
+   - 崩れていない:`urlbar_background_old_colors`(既定で有効。`Field` がダークテーマでは `rgb(43, 42, 51)`、文字は明るい色)、`icons_white_icons`(暗い背景に白いアイコン)、`bookmarks_toolbar_above_navigation_toolbar`(境界線だけ)、`tabs_below_navigation_toolbar_higher_navbar_position`(背景を透明にするだけ)。
+   - `selection_color_for_dark_bg` / `_for_bright_bg`:アドレスバーで文字を選んで撮った。`_for_dark_bg` は組み込みのダークテーマと Alpenglow で読めなかった(パッチ 11)。修正後はどちらでも読める。明るいテーマ、`_for_bright_bg`、オプションなしは、3 つのテーマのどれでも修正の前後で画素単位で同じ。
+8. **暗い軽量テーマ**:色だけの静的テーマ(`frame` `#15141a`、`toolbar` `#2b2a33`、`toolbar_field` `#1c1b22`、`color_scheme: dark`)を作り、撮影用プロファイルに一時的なアドオンとして入れて、`[lwtheme]` が付くことを確かめてから撮った。152 と 153 で、`selection_color_for_dark_bg`(修正前は読めない、修正後は白地に青い文字)、`_for_bright_bg`、`default_tabs_photon` / `_alt`、既定の構成のページ内検索バー、`menubar_color`、`tab_toolbar_colors_force_menubar_color` を撮り、どれも読めることを確かめた。修正前後で変わったのは `selection_color_for_dark_bg` だけ。
+
 ### 機械チェック
 
 - `node tools/syntaxcheck.js . firefox-152-2026-12-05 9cc0ee4`:変えた 15 ファイルで、ルール数が減ったものなし(`general_toolbar_colors.css`、`menubar_color.css`、`tab_toolbar_colors_force_menubar_color.css` は `@media` で分けた分だけ増えた。about:addons のファイルは Chromium が `@-moz-document` を読まないので 0 → 0)。
+- パッチ 10・11:`node tools/syntaxcheck.js . firefox-153-2026-12-06 c6d89cd` で、変えた 3 ファイルのルール数は減っていない。`check-step.sh` を修正後の CSS で回し直した結果は、`on-work/` と同じだった(パッチ 10・11 は既存の変数とシステム色だけを使う)。
 - `check-step.sh` を修正後の CSS と台帳で回し直した(`on-work/`)。残るのは、140〜152 用に残した古い識別子と、パッチで使い始めた 153 の変数(下の表)。
 
 ### 外部の報告との照合(7 章)
