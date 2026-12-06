@@ -406,12 +406,25 @@ return (async () => {
 
 def cmd_run(a):
     """Run any chrome JS (w = browser window, g = gBrowser, sleep(ms)), then capture a screen rectangle
-    (for trying a new scene)."""
-    start(a)
-    time.sleep(2)
-    show(mn.js('w.focus();\n' + a.js))
-    time.sleep(a.wait)
-    V.save_zoom(out(a.name), a.x, a.y, a.w, a.h, a.scale)
+    (for trying a new scene). --pref name=value adds prefs for this run only (value as in user.js:
+    true, 3, "text"); user.js and prefs.js are put back afterwards."""
+    saved = None
+    if a.pref:
+        saved = newui_save(a)
+        prof = os.path.join(V.WORK, 'profiles', f'fx{a.fx}')
+        with open(os.path.join(prof, 'user.js'), 'a', encoding='utf-8') as f:
+            for kv in a.pref:
+                k, v = kv.split('=', 1)
+                f.write(f'user_pref("{k}", {v});\n')
+    try:
+        start(a)
+        time.sleep(2)
+        show(mn.js('w.focus();\n' + a.js))
+        time.sleep(a.wait)
+        V.save_zoom(out(a.name), a.x, a.y, a.w, a.h, a.scale)
+    finally:
+        if saved is not None:
+            newui_restore(a, saved)
 
 
 def cmd_compose(a):
@@ -525,6 +538,7 @@ command('findbar', cmd_findbar)
 command('addons', cmd_addons)
 p = command('run', cmd_run)
 p.add_argument('--js', default='return 1')
+p.add_argument('--pref', action='append', default=[], help='name=value pref for this run only (repeat the flag)')
 for k, v in (('x', 0), ('y', 0), ('w', 700), ('h', 30), ('scale', 3), ('wait', 1)):
     p.add_argument('--' + k, type=int, default=v)
 p = command('reset', cmd_reset, ff=False)
