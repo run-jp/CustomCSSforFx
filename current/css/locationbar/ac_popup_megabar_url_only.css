@@ -24,13 +24,25 @@
   left: 24px !important;
 }
 
+/* switch-to-tab results: Firefox hides their URL; show it, and put the button at the end of the row */
+#urlbar .urlbarView:not([action-override]) .urlbarView-row[type="switchtab"] > .urlbarView-row-inner > .urlbarView-url {
+  visibility: visible !important;
+  min-width: unset !important;
+  width: calc(100% - 24px - 140px) !important;
+}
+
+#urlbar .urlbarView-row[type="switchtab"]:is([has-url], :not([has-url])) .urlbarView-no-wrap .urlbarView-action {
+  left: auto !important;
+  inset-inline-end: 8px !important;
+}
+
 /* do not hide actiontype item */
 #urlbar .urlbarView-row[type=search] .urlbarView-action{
   visibility: visible !important;
   display: inherit !important;
 }
 
-#urlbar .urlbarView-row:not([rich-suggestion]) .urlbarView-action{
+#urlbar .urlbarView-row:not([rich-suggestion]) .urlbarView-action:not(.urlbarView-switchToTab){
   padding-inline-start: 10px !important;
 }
 
