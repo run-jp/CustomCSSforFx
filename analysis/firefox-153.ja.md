@@ -1,24 +1,25 @@
 # Firefox 152 → 153
 
-2026-12-05〜06 に手順書 `docs/agent-procedure.ja.md` で進めた。実機の Firefox で画面と計算済みスタイル(styleprobe)を比べて判断し、静的チェックは候補の絞り込みに使った。
+2026-12-05〜06 に手順書 `docs/agent-procedure.ja.md` で進め、2026-12-06〜07 に 153.0.4 でやり直した(下の「やり直し」)。実機の Firefox で画面と計算済みスタイル(styleprobe)を比べて判断し、静的チェックは候補の絞り込みに使った。
 
 ## 結論
 
-- **153 の重さ:中。master パッチ 11 本(CSS のコミット 11)。** 対応完了。
+- **153 の重さ:中。master パッチ 11 本(CSS のコミット 11)、やり直しで CSS のコミット 20。**
   1. **アドオン画面のカテゴリー一覧の作り直し**:153 で about:addons の左の一覧(`categories-box`)が、設定画面と同じ `moz-page-nav` / `moz-page-nav-button` になった。既定で有効な `addons_manager_alternative_appearance.css` の色(選択中・ホバーの背景、色付きのアイコン)が当たらなくなり、`addons_manager_alternative_appearance_compact_categories.css`(アイコンだけの細い一覧)は幅 8px につぶれた。カテゴリーを常に表示・最後に置く・隠すオプション 4 つ(`availableupdates_category_always_visible`、`availableupdates_category_last_category`、`recentupdates_category_always_visible`、`recommendations_category_always_hidden`)も当たらなくなった。新しい要素に、`--page-nav-button-*` の変数と、Shadow DOM の中で完結するセレクター(`img.page-nav-icon[src=…]`、`.page-nav-icon + slot` など)で当て直した。
   2. **一覧の下のリンクの作り直し**:同じ作り直しで、「アドオンのサポート」(`#help-button`)が `moz-page-nav-button[support-page="addons-help"]` になった。`addons_support_always_hidden.css` で新しい要素も隠した。
   3. **テーマの「有効にする」ボタン**:`moz-button` になった。`addonlists_show_buttons_instead_of_menu_popup.css` で、文字が「Enabl」で切れ、枠と色がずれた。`moz-button` の変数(`--button-border` など)で 152 と同じ見た目に戻した。
   4. **サイドバーのランチャーの箱**:`<sidebar-main>` の外側の箱が `#sidebar-container` になった。`sidebar_show_on_hover.css` は `#sidebar-main` を隠していたので、新しい箱の線が残った(`Aris-t2/CustomCSSforFx#722` の報告と同じ)。両方を隠すようにした。
   5. **アドレスバーの変数の改名・削除**:`--urlbar-container-padding` が消え、`--urlbar-input-container-padding` になった。`megabar_expanding_breakout_disabled.css` で新しい名前を先に読むようにした。about:addons の `--grey-30` も消えたので、`addonlists_replace_button_labels_with_icons.css` で 152 の値(`#d7d7db`)を予備の値にした。
   6. **アドレスバーのサイト情報の後ろの間隔**:153 で、サイト情報と URL の間の間隔が、`.urlbar-input-box` の `margin-inline-start`(4px)から、サイト情報の `margin-inline-end: var(--urlbar-input-gap)`(0.45em)に移った。既定で有効な `ac_popup_megabar_compact_results.css` が `#identity-box` の `margin-inline-end` を `unset` にしていたので、間隔がなくなり URL がサイト情報に付いた。`var(--urlbar-input-gap)` にした(152 にはない変数なので、152 では今までどおり `unset` と同じ)。
-  7. **組み込みのダークテーマのページ内検索バー**(153 で変わったものではない):既定で有効な `general_toolbar_colors.css` が、`:root:not([lwtheme])` で検索バーに明るい背景を当てていた。組み込みのダークテーマは `[lwtheme]` を付けないので、ダークテーマでも白地に白い文字になり、ボタンも見えなかった(152 でも同じ。`Aris-t2/CustomCSSforFx#722` の 153.5 ESR の報告)。ほかのツールバーと同じく、`@media not (-moz-toolbar-prefers-color-scheme: dark), not (prefers-color-scheme: dark)` の中に入れた。
+  7. **組み込みのダークテーマのページ内検索バー**(153 で変わったものではない):既定で有効な `general_toolbar_colors.css` が、`:root:not([lwtheme])` で検索バーに明るい背景を当てていた。組み込みのダークテーマは `[lwtheme]` を付けないので、ダークテーマでも白地に白い文字になり、ボタンも見えなかった(152 でも同じ。`Aris-t2/CustomCSSforFx#722` の 153.5 ESR の報告)。ほかのツールバーと同じく、`@media not (prefers-color-scheme: dark)` の中に入れた(最初は `-moz-toolbar-prefers-color-scheme` も並べたが、153 はこの特性を知らない。やり直しの 3)。
   8. **`menubar_color.css` のダークテーマ**(153 で変わったものではない):7 と同じ原因で、このオプションを有効にすると、ダークテーマでもメニューバーが白地に黒い文字になった(同じ報告)。背景、文字色、ウィンドウのボタンの色を、7 と同じ条件の中に入れた。
   9. **`tab_toolbar_colors_force_menubar_color.css` のダークテーマ**(153 で変わったものではない):タブ列をメニューバーの色(明るい色)にするオプション。ダークテーマでもタブ列が白くなり、2 つ目のピン留めタブのアイコンが見えなくなった。7・8 と同じ条件の中に入れた。7・8 と同じ書き方のほかの色のオプション(`top_toolbar_colors_tabs_on_top`、`_tabs_not_on_top`、`_tabs_not_on_top_v2`)は、利用者が選んだ濃い色に白い文字を当てるもので、ダークテーマでも読める(152 と 153 で撮って確かめた)ので変えていない。
-  10. **`default_tabs_photon.css` / `default_tabs_photon_alt.css` のダークテーマ**(153 で変わったものではない):`:root:not([lwtheme])` で、選択中のタブに明るい背景(`--classic_squared_tabs_active_tab`、`#f9f9fa`)を当てていた。ダークテーマでは文字とアイコンが白のままなので、選択中のタブの中身が見えなかった(152 でも同じ)。明るい背景を 7〜9 と同じ条件の中に入れ、ダークテーマでは軽量テーマ(`[lwtheme]`)のときと同じくツールバーの色を当てた。
+  10. **`default_tabs_photon.css` / `default_tabs_photon_alt.css` のダークテーマ**(153 で変わったものではない):`:root:not([lwtheme])` で、選択中のタブに明るい背景(`--classic_squared_tabs_active_tab`、`#f9f9fa`)を当てていた。ダークテーマでは文字とアイコンが白のままなので、選択中のタブの中身が見えなかった(152 でも同じ)。明るい背景を 7〜9 と同じ条件の中に入れ、ダークテーマでは軽量テーマ(`[lwtheme]`)のときと同じくツールバーの色を当てた。ツールバーの色を当てる側は `(-moz-toolbar-prefers-color-scheme: dark) and (prefers-color-scheme: dark)` で囲んでいたため 153 では一度も当たっておらず、やり直しの 3 で効くようになった。
   11. **`selection_color_for_dark_bg.css` のダークテーマ**(153 で変わったものではない):アドレスバーが暗いと、システム色の `Highlight` が半透明の青緑(`rgba(0, 221, 255, 0.306)`)になる。このオプションはそれを選択範囲の文字色にしていたので、組み込みのダークテーマ、Alpenglow、暗い軽量テーマのどれでも、選んだ文字がほとんど読めなかった(152 でも同じ)。`[lwtheme]` では白地に `AccentColor`(不透明。明るいテーマで出ていた色と同じ)の文字にし、組み込みのダークテーマでは当てずに Firefox 自身の選択色を使うようにした(7〜9 と同じ条件)。明るいテーマでは変えていない。
 - 外部の報告と照合した(下の「外部の報告との照合」)。見つかった崩れはすべて直した。
 - 台帳:`privacy.userContext.enabled`(コンテナータブ)が 153 で正式版の既定で有効になった(release-flip)。`browser.privatebrowsing.felt-privacy-v1` は 153 で設定ごと消え、常に有効になった。
 - 静的チェックのツールを 2 つ直した(下の「手順への反映」)。
+- やり直しで、153 に要素や変数がない規則の削除、Firefox が読めないセレクターとメディア特性の書き換え、about:addons と設定画面の作り直しへの追随を加えた。master のコミットは下の「やり直し」の表。
 
 ## この段で入れたパッチ
 
@@ -36,7 +37,7 @@
 | 10 | 選択中のタブの明るい背景をダークの配色では当てず、ツールバーの色にする | `default_tabs_photon.css`、`default_tabs_photon_alt.css` |
 | 11 | 選択範囲の色:`[lwtheme]` は白地に `AccentColor`、組み込みのダークの配色では当てない | `selection_color_for_dark_bg.css` |
 
-古い識別子(`#help-button`、`#sidebar-main`、旧カテゴリー一覧の `#categories` / `.category`、`--urlbar-container-padding`)は 140〜152 用に残した。
+古い識別子(`#help-button`、`#sidebar-main`、旧カテゴリー一覧の `#categories` / `.category`、`--urlbar-container-padding`、`--grey-30`)は、やり直しで消した(リリースは 153 だけを対象にする)。
 
 ## 台帳
 
@@ -101,7 +102,7 @@ C の画像を見直して、パッチ 7 の検索バーの崩れが `dark` の 
 
 - `node tools/syntaxcheck.js . firefox-152-2026-12-05 9cc0ee4`:変えた 15 ファイルで、ルール数が減ったものなし(`general_toolbar_colors.css`、`menubar_color.css`、`tab_toolbar_colors_force_menubar_color.css` は `@media` で分けた分だけ増えた。about:addons のファイルは Chromium が `@-moz-document` を読まないので 0 → 0)。
 - パッチ 10・11:`node tools/syntaxcheck.js . firefox-153-2026-12-06 c6d89cd` で、変えた 3 ファイルのルール数は減っていない。`check-step.sh` を修正後の CSS で回し直した結果は、`on-work/` と同じだった(パッチ 10・11 は既存の変数とシステム色だけを使う)。
-- `check-step.sh` を修正後の CSS と台帳で回し直した(`on-work/`)。残るのは、140〜152 用に残した古い識別子と、パッチで使い始めた 153 の変数(下の表)。
+- `check-step.sh` を修正後の CSS と台帳で回し直した(`on-work/`)。残るのは、古い識別子(やり直しで消した)と、パッチで使い始めた 153 の変数(下の表)。
 
 ### 外部の報告との照合(7 章)
 
@@ -122,7 +123,7 @@ C の画像を見直して、パッチ 7 の検索バーの崩れが `dark` の 
 
 | 項目 | 出どころ | 扱い | メモ |
 | --- | --- | --- | --- |
-| `#backContainersButton` | checks:gone | 影響なし | 設定画面のコンテナーの項目が作り直され、戻るボタンがなくなった。規則は余白を足すだけで、新しい画面は崩れていない(実機で確認)。140〜152 用に残した |
+| `#backContainersButton` | checks:gone | 影響なし | 設定画面のコンテナーの項目が作り直され、戻るボタンがなくなった。規則は余白を足すだけで、新しい画面は崩れていない(実機で確認)。やり直しで消した |
 | `--grey-30` | checks:gone | パッチ | パッチ 5。152 の値 `#d7d7db` を予備の値に |
 | `--urlbar-container-padding` | checks:gone | パッチ | パッチ 5。`--urlbar-input-container-padding` を先に読む |
 | `#help-button` | checks:kind | パッチ | パッチ 2(隠す)とパッチ 1(アイコンの色は `img.page-nav-icon[src$="help.svg"]` で)。ツールの修正で出るようになった(「手順への反映」) |
@@ -190,10 +191,46 @@ C の画像を見直して、パッチ 7 の検索バーの崩れが `dark` の 
 | `--button-border` | pref:sidebar.revamp:on-vardiff | パッチ | 修正後(`on-work/`)に出る。パッチ 3 で `none` を入れた(テーマのボタンの枠を消す) |
 | `--button-border` | pref:sidebar.revamp:off-to-on-vardiff | パッチ | 修正後(`on-work/`)に出る。パッチ 3 で `none` を入れた(テーマのボタンの枠を消す) |
 
+## やり直し(2026-12-06〜07)
+
+153.0.4(en-US と ja)で、最初の対応(`firefox-153-2026-12-06` の `f539e99`)のあとに次を直した。リリースは 153 だけを対象にするので、152 以前でだけ使われる要素や変数の規則は残していない。
+
+| # | master のコミット | 内容 |
+| --- | --- | --- |
+| 1 | `52672fe`、`f3fe215`、`dde38d0`、`249f0a6` | 153 に要素や変数がない規則と、どこからも読まれない変数の定義を消した。改名された変数は新しい名前に書き換えた(`tools/prune_dead.py`) |
+| 2 | `b14c028`、`7245d97`、`d943c11`、`916b612`、`e12ca28`、`07e2ecb`、`320d466` | 当たらなくなっていた規則を、153 の要素(`.search-setting-button`、`menu::after`、`.titlebar-spacer` など)に向け直した。後の規則が打ち消している指定は消した |
+| 3 | `58f67d7` | Firefox が知らないメディア特性:`-moz-toolbar-prefers-color-scheme` を `prefers-color-scheme` に、`-moz-windows-classic` / `-moz-windows-theme` の `@media` は規則ごと消した(20 ファイル、34 ブロック。`tools/media_feature_rewrite.py`)。未知の特性は真にも偽にもならず、`not` を付けても当たらないので、パッチ 7〜11 の `@media not (…)` のブロックも含め、これらのブロックは 153 で一度も当たっていなかった |
+| 4 | `b30e412` | 値のない属性:`tabs-hidden`、`has-url`、`using-closing-tabs-spacer`、`clicktoscroll` を `[attr]` に(10 ファイル) |
+| 5 | `9224936`、`6ca1d74` | Firefox が読めないセレクター:`:-moz-lwtheme-brighttext` と `:-moz-lwtheme` を、`:root` に付く `[lwtheme-brighttext]` / `[lwtheme]` に、`[lwt-toolbar-field-brighttext]` を `[lwt-toolbar-field="dark"]` に(145 か所。`tools/lwtheme_selector_rewrite.py`)。読めない疑似クラスを一つでも含む規則は規則ごと捨てられるので、これらの規則はすべて効いていなかった。`icons_colorized` の空の `:not()` と、`buttons_on_navbar_aero_appearance` の閉じていないコメントも直した |
+| 6 | `f3c57ee` | 5 で効くようになった `classic_squared_tabs(_australized)` の軽量テーマ用のタブの色は、同じファイルの `@media (prefers-color-scheme: …)` のブロックと同じ指定で、明るいテーマ側の書き方の誤りで選択中のタブにも他のタブの色が当たった(選択中のタブが区別できない)。`@media` 側で効いているので、こちらを消した |
+| 7 | `420d004` | `general_toolbar_colors` の背景画像のあるテーマ用のページ内検索バーの規則が `:root:not([lwtheme])[style*='--lwt-header-image']` で、どのテーマでも当たらなかった。`[lwtheme]` にした |
+| 8 | `b5f0a43` | about:addons:ボタンを並べるオプション(とコンパクト表示)を、名前の行に anchor で置くように書き直した。ボタンをアイコンにするオプションは `panel-item.css` の隣の light DOM から大きさを決める。消えた要素(有効・無効の切り替え、有効化の確認、展開ボタン、旧カテゴリー一覧、サイドバーの下端、colorway の告知)の規則を消した。メニューのチェックは Firefox が描くので、重ねていた画像を消した |
+| 9 | `7755f60` | 設定画面:`moz-page-nav`、`setting-group`、`moz-*` の部品で作り直されたので、旧カテゴリー一覧、groupbox、検索欄、XUL の部品、サブダイアログの枠の規則を消した。効くようにするとダイアログの OK/キャンセルが切れたため、サブダイアログの規則は戻さずに消した。権限のダイアログの行を詰める規則だけ残した |
+| 10 | `ff9bd81` | `ac_popup_megabar_url_only`:タブの切り替えの候補で、Firefox が隠す URL を出し、ボタンを行の右端に置いた |
+
+### やり直しの確認
+
+- **読めないセレクターとメディア特性**:`tools/visual/selector_check.js` を 153 で実行した。`f539e99` では 127 件(セレクター 86、メディア特性 41)、`420d004` では 0 件。
+- **軽量テーマ**:色だけの暗いテーマ(`toolbar` `#2b2a33`)、明るいテーマ(`toolbar` `#f9f9fb`)、背景画像のあるテーマを撮影用プロファイルに一時的なアドオンとして入れ、`[lwtheme-brighttext]` と `lwt-toolbar-field` が付くことを確かめてから撮った。
+  - 3 つの組(既定の構成、色付きアイコン・アドレスバー・メニューバー・暗いテーマを濃くするオプション、australized のタブ・古い枠の色・地球アイコン・サイドバーの見出し)を、5 の前(`43a5c4a`)と後で、en-US と ja の両方で撮り、計算済みの値を比べた。en-US と ja は同じ値。
+  - 明るいテーマ:6 を直したあとは、既定の構成と 3 つ目の組で画素単位で同じ。2 つ目の組は、アドレスバーのサイト情報の盾のアイコンが紺から黒になった。`urlbar_background_color` のアドレスバーの文字色の規則(`#trust-icon-container` を含む)が 5 で効くようになり、`identitybox_colors` の色より後に読まれるため。どちらも作者が書いた指定どおりで、読める。
+  - 暗いテーマ:ツールバーのボタン、メニューのアイコン、右クリックメニューの戻る・進むなどのアイコン、地球アイコンが明るい色になった(暗い背景で読める)。暗いテーマを濃くするオプションでツールバーとタブが黒くなり、選択中のタブが区別できる。サイト情報の盾は青い箱になった。どれも `[lwtheme-brighttext]` 用に書かれていた指定で、`-moz-content-prefers-color-scheme` で書き直された側は、このテーマでは偽(ページの配色は明るい)なので当たっていなかった。
+  - ページ内検索バーを上に出すオプション:明るいテーマで見つからないときの赤、見つかった件数の緑が出るようになった。暗いテーマでは白。
+  - 背景画像のあるテーマ:7 のあと、ページ内検索バーにテーマの画像が出る。ボタンの文字は明るい色に影。
+- **ツールバーのボタンを aero 風にするオプション**:5 で効くようになった規則で、サイドバーのボタンなどバッジの箱のあるボタンのホバーが、二重の枠から一つの枠になった。
+- **`color_variables_transparent`**:属性を `:root` に移したあと、テーマなしと暗いテーマで、修正前と同じ計算済みの値(画面は文字の描画の揺れだけ)。
+- **3 で効くようになったブロック**:`default_tabs_photon(_alt)` の暗い配色のブロック(組み込みのダークテーマで、選択中のタブにツールバーの色)と、about:logins の明るい配色のブロックを撮って確かめた。
+- **ページ内の強制カラー**(`ui.useAccessibilityTheme=1`、`browser.display.document_color_use=2`):about:addons、設定画面、about:logins を撮り、読めることを確かめた。ブラウザーの枠の強制カラーは、Windows のコントラスト テーマを有効にしないと再現できないため、確かめていない。
+- **設定画面**:16 のペインとダイアログを 9 の前後で撮り、画素単位で同じ。
+- **15 ケースの撮影と計算済みスタイル**:`f3fe215`(1 のあと)と `420d004`(最後)を、153 の en-US と ja で撮り、en-US で styleprobe を比べた。
+  - 変わったのは次だけで、どれも上の修正の意図どおり。about:addons(8)。タブ一覧のボタンの位置(`tabs_toolbar_adjustments` が `.titlebar-spacer` を 0 幅にし、`.titlebar-buttonbox-container` の前を 2px にした。`tabs-compact` と `transparent` では 40px の空きがなくなった)。サブメニューの矢印(`popup_compact_menus`)。タブの区切り線(`multirow`、`my-local-setup`)。`transparent` と `my-local-setup` のメニューバーの文字の影(`color_variables_transparent` の `#main-window:not([lwtheme])` の規則が 5 で効くようになった)。
+  - styleprobe の差は、タブの幅が 1px、`.toolbar-items` が 2px(既定の構成)または 38px(`tabs-compact`、`transparent`)広がったことと、`.titlebar-spacer` の幅が 40 → 0px になったことだけ。
+
 ## 未観測の範囲
 
 - macOS と Linux は確かめていない(これまでと同じ)。
 - 153.5 ESR は確かめていない(正式版の 153.0.4 で確認した)。
+- ブラウザーの枠の強制カラー(Windows のコントラスト テーマが要る)。
 
 ## 手順への反映
 
@@ -204,3 +241,7 @@ C の画像を見直して、パッチ 7 の検索バーの崩れが `dark` の 
 - 手順書 5.5.1:比較は変化しか示さないので、修正後の画像を一通り目で見ることを足した(パッチ 7 の崩れは A と B で同じだった)。
 - 手順書 5.5.2:「1 つだけ使う」組のオプションを有効にするときは、既定で有効なものを外すことを足した(上の「操作や設定を切り替えた状態の確認」の 5)。
 - 手順書 6 章:組み込みのダークテーマは `[lwtheme]` を付けないので、`:root:not([lwtheme])` で明るい色を当てるモジュールはダークテーマでも当たることを足した。
+- `tools/media_feature_rewrite.py`(新規):Firefox が知らないメディア特性を書き換える・消す(やり直しの 3)。
+- `tools/lwtheme_selector_rewrite.py`(新規):`:-moz-lwtheme` などを `:root` の属性に書き換える。属性が `:root` 以外の要素に付いた行を `not on root` として出す(`color_variables_transparent` の `#nav-bar:not([lwtheme])` が、どのテーマでも当たる形になっていたため)。
+- `tools/visual/selector_check.js`(新規):Firefox が読めないセレクターと、未知のメディア特性を一覧にする。未知のメディア特性は `@media` の構文を壊さず、`matchMedia().media` には出ないので、特性ごとに `(f: v)` と `not (f: v)` のどちらも偽になるものを拾う。
+- 手順書 5.4:効いていない規則は書き換えて効くようにし、対象がないものと効かせると崩れるものは消すこと、効くようにした規則が同じファイルの `@media` 版と食い違わないか確かめることを足した。5.5:`selector_check.js` が 0 件になるまで直すことを足した。6 章:軽量テーマ用の規則を、暗い・明るい・背景画像のあるテーマで修正の前後で比べることを足し、組み込みのダークテーマの行の `@media` を `prefers-color-scheme` だけにした。
