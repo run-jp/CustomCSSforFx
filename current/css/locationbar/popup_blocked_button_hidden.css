@@ -3,4 +3,7 @@
 /****************************************************************************************/
 
 
-/* hide page action (three dots) button */
+/* hide the blocked pop-ups icon in the location bar */
+#blocked-permissions-container > .popup-icon {
+  display: none !important;
+}

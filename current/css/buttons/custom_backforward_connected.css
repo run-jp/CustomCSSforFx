@@ -4,6 +4,10 @@
 
 
 
+#main-window #urlbar {
+  z-index: 3 !important;
+}
+
 #main-window #back-button {
   z-index: 4 !important;
   position: relative !important;
