@@ -48,3 +48,10 @@
 #main-window:not([uidensity=compact]) #identity-box {
   margin-inline-end: var(--urlbar-input-gap) !important;
 }
+
+/* Firefox puts the same gap on .urlbar-input-box too; drop it there so the gap is not
+   doubled. Only for a loaded page: otherwise the identity box is hidden and this gap is
+   the only one */
+#main-window:not([uidensity=compact]) #urlbar[pageproxystate="valid"] .urlbar-input-box {
+  margin-inline-start: 0 !important;
+}
