@@ -45,6 +45,7 @@
 1. `work` ブランチ に切り替え、対象バージョンの直前の対応タグと台帳 `analysis/pref-ledger.tsv` を確認する。タグの例は `firefox-149-2026-12-04`。起点は `Aris-t2/CustomCSSforFx` の `14e12f0`。
 2. `git diff master work -- current` で CSS の差を確認する。着手時に差がある場合は来歴を確認し、`master` ブランチ にだけ入っている CSS 修正を `work` ブランチ に cherry-pick する。中断からの再開時は、作業中の修正と区別する。過去のパッチを当て直す場合は、後から追加されたルールにも古い書き方が残っていないか調べる。
 3. リポジトリのルートで `tools/fetch-trees.sh .work N N+1` を実行する。N と N+1 は実際のバージョン番号に置き換える。Firefox のソースは `.work/trees/<バージョン>/` に展開される。正式版タグを取得し、Nightly の既定設定は `firefox.js` のビルド条件から調べる。
+4. 新しいタブページの CSS(`activity-stream.css`)と部品の組み立て(`activity-stream.bundle.js`)はビルド時に作られ、Firefox のリポジトリにない版がある。N と N+1 の Firefox を入れたら、静的チェックの前に、それぞれ `python3 -I tools/newtab_files.py <インストール先> .work/trees/<バージョン>` でインストール済みの Firefox からツリーへ写す。
 
 静的チェックには Git、Bash、Python 3 が必要です。構文確認には Node.js、Playwright と Chromium も使います。Node.js の依存はリポジトリ直下に置かず、`.work/` またはグローバル環境に入れて `NODE_PATH` を設定します。Windows でシェルツールを使う場合は Git Bash から実行し、`python3` が Python 3 を起動し、UTF-8・LF で出力することを確かめます。出力をパイプで変換する構成では `pipefail` を有効にします。
 

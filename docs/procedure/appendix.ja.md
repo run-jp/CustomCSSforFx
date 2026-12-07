@@ -14,6 +14,7 @@
 | ツール | 用途 |
 | --- | --- |
 | `fetch-trees.sh` | Firefox のソースをバージョンごとに取得する |
+| `newtab_files.py` | 新しいタブページの CSS と `activity-stream.bundle.js` を、インストール済みの Firefox(`browser/omni.ja`)からツリーへ写す |
 | `check-step.sh` | 静的チェックをまとめて実行する（`check-release.sh`、`check-pref.sh`、`check.sh` を呼ぶ。共通部分は `checklib.sh`） |
 | `release-zip.sh` | 対応タグからリリース用の zip を作る（ヘッダーと元のプロジェクトの URL を確かめる） |
 | `fork_header.py` | リリースのヘッダーを書き、配布物の元のプロジェクトの URL を書き換える（`--check` で確かめるだけ） |
