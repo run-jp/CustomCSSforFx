@@ -202,6 +202,12 @@ fi
 
 実機確認を終えたら、記録（5.6）に進む前に [外部の報告と照合](#7-外部の報告と照合する) します。照合で見つかった対象の不具合は、5.4 に戻って修正し、この節の確認をやり直してから先に進みます。
 
+#### 状態によってだけ出る項目
+
+- 撮影用のプロファイルは、`%APPDATA%\Mozilla\Firefox\profiles.ini` に版ごとの名前で登録してから使います。登録していないプロファイルでは、普通の起動で出る項目(アプリメニューやアカウントのパネルのプロファイルの項目など)が出ません。一つのプロファイルを複数の版で使いません(新しい版で使ったプロファイルは古い版で開けず、`vislib.py` は起動しないで止まります)。登録したものは作業フォルダーに記録し、消せるようにします。
+- アプリメニューの全画面を `visual/menu_sweep.py` で、修正後のコミットについて英語版と日本語版の両方で調べ、`out of line: 0` を確かめます。隠れている項目もすべて表示させ、`appbutton_popup_icons` の有無で文字の位置を比べるツールです。アカウントのパネルの項目は、テスト用のアカウントでサインインしたプロファイルで調べます。
+- 撮影用の設定(`tools/visual/user.js`)で止めている画面(通知の帯、更新のお知らせなど)は、その画面に当たる規則を変えたとき、または版の差分がその画面に及ぶときに、表示させて CustomCSSforFx のある・なしで比べます。
+
 ### 5.6 記録する
 
 `analysis/firefox-NNN.ja.md` に次の内容を書きます。静的チェックの生データは `analysis/raw/firefox-NNN/` に写し（`check-step.done` も含め、出力をすべて写す。`triage.py` は完了マーカーと、仕分けに使う出力ファイルがそろっていないと再検証を拒否する。Firefox 141〜150 の生データは `triage.py` の対象外）、台帳を更新した場合は同じ記録用コミットに含めます。
@@ -287,6 +293,7 @@ python3 -I tools/triage.py .work/out/firefox-NNN analysis/firefox-NNN.ja.md
 | `onlyin.py` / `triage.py` | 設定ごとの比較にだけ出る項目の抽出、メモの仕分けの検証 |
 | `syntaxcheck.js` | 変えたファイルのルール数を Chromium で比べる（`@import` は数えない。追加したファイルは一覧に出すだけ） |
 | `visual/shoot.py` / `visual/compare.py` / `visual/scene.py` / `visual/styleprobe.py` | 実機の撮影と比較、操作の撮影、計算済みスタイルの比較 |
+| `visual/menu_sweep.py` | アプリメニューの全画面で、`appbutton_popup_icons` のアイコンで文字の位置がずれる項目の一覧(状態によってだけ出る項目も表示させる) |
 | `visual/selector_check.js` | Firefox が読めないセレクターと未知のメディア特性の一覧(`scene.py run --js` で実行) |
 | `undefvarcheck.py` | フォールバックのない `var()` で、Firefox も CCSS も定義しない名前の一覧 |
 | `deadcheck.py` | Firefox のソースのどこにもないセレクター・変数の棚卸し(`--markup` で Firefox の CSS にだけ残る名前と、誰も読まない変数も) |
