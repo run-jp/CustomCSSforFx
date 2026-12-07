@@ -337,4 +337,14 @@ def start_fx(fx, profile):
         have = None
     if have != want:
         raise SystemExit(f'{pol} is missing or differs from tools/visual/policies.json: copy that file there')
+    # a profile last used by a newer Firefox makes an older one stop at a modal "older version"
+    # dialog that nothing here can answer
+    try:
+        with open(os.path.join(profile, 'compatibility.ini'), encoding='utf-8') as f:
+            m = re.search(r'(?m)^LastVersion=(\d+)', f.read())
+    except OSError:
+        m = None
+    want_major = int(re.match(r'\d+', str(fx)).group())
+    if m and int(m.group(1)) > want_major:
+        raise SystemExit(f'{profile} was last used by Firefox {m.group(1)}; Firefox {want_major} would stop at a dialog: use a profile of that version')
     return subprocess.Popen([exe, '-profile', profile, '-no-remote', '-marionette', '-remote-allow-system-access'])
