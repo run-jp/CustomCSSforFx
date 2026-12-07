@@ -15,6 +15,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python -I leaves the script folder off sys.path
@@ -29,6 +30,8 @@ ap.add_argument('--cases', default='', help='comma-separated; default: every cas
 ap.add_argument('--out', default='')
 ap.add_argument('--timeout', type=int, default=300, help='seconds per case')
 ap.add_argument('--replace', action='store_true', help='delete an existing output folder first')
+ap.add_argument('--no-template', action='store_true',
+                help='start every case from an empty profile (two starts a case) instead of a copy of a prepared one')
 a = ap.parse_args()
 
 label = a.label or re.sub(r'[^\w.-]', '_', a.rev)
@@ -72,6 +75,27 @@ def result(c):
     return f'failed scenes: {",".join(m["failed"])}' if m.get('failed') else None
 
 
+# One prepared profile per theme (the 1st start: user.js, theme, test data), made at the start of
+# this run and copied for each case, so a case starts Firefox once instead of twice.
+templates = {}
+if not a.no_template:
+    for c in todo:
+        th = cases.get(c).get('theme', '')
+        if th in templates:
+            continue
+        tp = os.path.join(V.WORK, 'profiles', f'vis-template-fx{a.fx}-{len(templates)}')
+        tlog = os.path.join(out, f'template-{len(templates)}.log')
+        with tempfile.TemporaryDirectory(prefix='ccss-tpl-') as tmp, open(tlog, 'w', encoding='utf-8') as lo:
+            rc = subprocess.run([sys.executable, '-I', '-u', os.path.join(V.HERE, 'shoot_case.py'),
+                                 '--case', c, '--rev', a.rev, '--fx', a.fx, '--out-dir', os.path.join(tmp, 'o'),
+                                 '--make-template', tp], stdout=lo, stderr=subprocess.STDOUT, env=env,
+                                creationflags=subprocess.CREATE_NO_WINDOW, timeout=a.timeout).returncode
+        if rc:
+            V.stop_fx()
+            raise SystemExit(f'could not make the profile template for theme "{th or "default"}" (exit {rc}); see {tlog}')
+        templates[th] = tp
+        print(f'[template] theme {th or "default"} -> {tp}', flush=True)
+
 bad = {}
 for c in todo:
     # the last attempt decides, from its exit code, whether it timed out and case.json
@@ -85,7 +109,8 @@ for c in todo:
             shutil.rmtree(cd)
         with open(logp, 'w', encoding='utf-8') as lo, open(logp + '.err', 'w', encoding='utf-8') as le:
             p = subprocess.Popen([sys.executable, '-I', '-u', os.path.join(V.HERE, 'shoot_case.py'),
-                                  '--case', c, '--rev', a.rev, '--fx', a.fx, '--out-dir', cd],
+                                  '--case', c, '--rev', a.rev, '--fx', a.fx, '--out-dir', cd]
+                                 + (['--template', templates[cases.get(c).get('theme', '')]] if templates else []),
                                  stdout=lo, stderr=le, env=env, creationflags=subprocess.CREATE_NO_WINDOW)
             try:
                 rc = p.wait(a.timeout)
@@ -112,7 +137,10 @@ for c in todo:
         if os.path.exists(cj) and result(c) is None:
             os.replace(cj, cj + '.rejected')
 V.stop_fx()
-print(f'done in {int(time.time() - start)} s -> {out}')
+for tp in templates.values():
+    shutil.rmtree(tp, ignore_errors=True)
+print(f'done in {int(time.time() - start)} s -> {out}'
+      + ('' if templates else ' (no template: two starts a case)'))
 if bad:
     print('NOT captured completely (compare.py marks these as failed):')
     for c, r in bad.items():

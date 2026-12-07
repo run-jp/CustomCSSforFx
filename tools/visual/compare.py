@@ -43,8 +43,43 @@ def canvas(im, w, h):
     return c, m
 
 
+CELL = 16  # regions: changed pixels grouped on a CELL-px grid, touching cells joined
+
+
+def regions(mask):
+    """[(x0, y0, x1, y1, changed pixels)] of the separate changed areas, largest first."""
+    w, h = mask.size
+    if not mask.getbbox():
+        return []
+    small = mask.reduce(CELL)  # a cell is non-zero when any of its pixels changed
+    sw, sh = small.size
+    sp = small.load()
+    on = {(x, y) for y in range(sh) for x in range(sw) if sp[x, y]}
+    out, seen = [], set()
+    for k in sorted(on):
+        if k in seen:
+            continue
+        stack, cells = [k], []
+        seen.add(k)
+        while stack:
+            cx, cy = stack.pop()
+            cells.append((cx, cy))
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    n = (cx + dx, cy + dy)
+                    if n in on and n not in seen:
+                        seen.add(n)
+                        stack.append(n)
+        xs, ys = [c[0] for c in cells], [c[1] for c in cells]
+        x0, y0, x1, y1 = min(xs) * CELL, min(ys) * CELL, min(w, (max(xs) + 1) * CELL), min(h, (max(ys) + 1) * CELL)
+        part = mask.crop((x0, y0, x1, y1))
+        pb = part.getbbox()  # tight box of the changed pixels in the area
+        out.append((x0 + pb[0], y0 + pb[1], x0 + pb[2] - 1, y0 + pb[3] - 1, part.histogram()[255]))
+    return sorted(out, key=lambda r: -r[4])
+
+
 def diff(pa, pb, pout, tol):
-    """Returns (changed, x0, y0, x1, y1, total); writes a diff image: B faded, changed pixels red."""
+    """Returns (changed, x0, y0, x1, y1, total, regions); writes a diff image: B faded, changed pixels red."""
     with Image.open(pa) as ia, Image.open(pb) as ib:
         w, h = max(ia.width, ib.width), max(ia.height, ib.height)
         ca, ma = canvas(ia, w, h)
@@ -60,7 +95,7 @@ def diff(pa, pb, pout, tol):
     out.paste((255, 0, 0), (0, 0, w, h), mask)
     out.save(pout)
     x0, y0, x1, y1 = (bbox[0], bbox[1], bbox[2] - 1, bbox[3] - 1) if bbox else (w, h, -1, -1)
-    return n, x0, y0, x1, y1, w * h
+    return n, x0, y0, x1, y1, w * h, regions(mask)
 
 
 def crop(pa, pb, pout, x0, y0, x1, y1):
@@ -165,8 +200,13 @@ for c in case_list:
             shutil.copy(pb, os.path.join(img, f'{rid}-b.png'))
             dd = diff(pa, pb, os.path.join(img, f'{rid}-d.png'), a.tolerance)
             r['changed'], r['pct'] = dd[0], pct(dd[0], dd[5])
+            r['regions'] = dd[6]
             if dd[0] > 0:
                 crop(pa, pb, os.path.join(img, f'{rid}-z.png'), *dd[1:5])
+                # one crop per separate area too, so each can be looked at alone (regions.txt)
+                if len(dd[6]) > 1:
+                    for i, g in enumerate(dd[6][:8], 1):
+                        crop(pa, pb, os.path.join(img, f'{rid}-z{i}.png'), *g[:4])
             else:  # the page shows only A for an unchanged scene
                 os.remove(os.path.join(img, f'{rid}-d.png'))
                 os.remove(os.path.join(img, f'{rid}-b.png'))
@@ -242,11 +282,30 @@ h.append('</body></html>')
 with open(os.path.join(a.out, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
     f.write(''.join(h))
 changed = [r for r in rows if r['changed'] != 0 and not r.get('failed')]
+# regions.txt: the changed areas as text, and the scenes whose areas are the same, so that a
+# change seen in every case (the tab strip, say) is looked at once, through one crop
+groups = {}
+for r in changed:
+    if r['changed'] > 0:
+        sig = tuple(g[:4] for g in r['regions'])
+        groups.setdefault((r['scene'], sig), []).append(r)
+with open(os.path.join(a.out, 'regions.txt'), 'w', encoding='utf-8', newline='\n') as f:
+    f.write(f'# changed areas (x0,y0-x1,y1 px, changed px) per scene; crops in img/<case>--<scene>-z<N>.png '
+            f'(-z.png when one area). Scenes with the same areas are one group.\n')
+    for (scene, sig), rs in sorted(groups.items(), key=lambda kv: (kv[0][0], -len(kv[1]))):
+        f.write(f'\n{scene}: {len(rs)} case(s): {", ".join(x["case"] for x in rs)}\n')
+        one = len(rs[0]['regions']) == 1
+        for i, g in enumerate(rs[0]['regions'][:8], 1):
+            z = f'{rs[0]["id"]}-z.png' if one else f'{rs[0]["id"]}-z{i}.png'
+            f.write(f'  {g[0]},{g[1]}-{g[2]},{g[3]}  {g[4]} px  {z}\n')
+        if len(rs[0]['regions']) > 8:
+            f.write(f'  ... {len(rs[0]["regions"]) - 8} more areas (see the -z.png of the whole)\n')
 if changed:
     print(f'{"case":<16} {"scene":<20} {"changed":>9} {"pct":>8}')
     for r in changed:
         print(f'{r["case"]:<16} {r["scene"]:<20} {r["changed"]:>9} {r["pct"]:>8}')
 print('report:', os.path.join(a.out, 'index.html'))
+print('areas:', os.path.join(a.out, 'regions.txt'))
 if problems:
     print('capture failures (not compared; shown as 撮影失敗 in the report):')
     for (c, s), pr in problems.items():

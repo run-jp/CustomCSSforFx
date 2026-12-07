@@ -16,10 +16,15 @@ ap.add_argument('--case', required=True)
 ap.add_argument('--rev', required=True)
 ap.add_argument('--fx', required=True)
 ap.add_argument('--out-dir', required=True)
+ap.add_argument('--template', default='', help='a profile made by --make-template for the same --fx and theme: '
+                'copied instead of the 1st start')
+ap.add_argument('--make-template', default='', metavar='DIR',
+                help='only the 1st start (user.js, the case theme, test data, no CCSS) into DIR, then stop')
 a = ap.parse_args()
 
 V.assert_outside_repo(a.out_dir)
 d = cases.get(a.case)
+TEMPLATE_MARK = 'ccss-template.json'  # what the template was made with; checked before it is used
 scenes = cases.scenes_of(d)
 # Start from an empty folder: a PNG left from an earlier run must never stand in for a scene
 # that fails now (compare.py would show the old image as "the same"). case.json is written
@@ -31,19 +36,34 @@ if os.path.isdir(a.out_dir) and os.listdir(a.out_dir):
     raise SystemExit(f'{a.out_dir} exists and is not empty: give an empty or new folder')
 os.makedirs(a.out_dir, exist_ok=True)
 written = []
-prof = os.path.join(V.WORK, 'profiles', f'vis-fx{a.fx}')
+prof = a.make_template or os.path.join(V.WORK, 'profiles', f'vis-fx{a.fx}')
+want = {'fx': a.fx, 'theme': d.get('theme', ''),
+        'user.js': open(os.path.join(V.HERE, 'user.js'), encoding='utf-8').read()}
 V.stop_fx()
 if os.path.exists(prof):
     shutil.rmtree(prof)
-os.makedirs(prof)
-shutil.copy(os.path.join(V.HERE, 'user.js'), os.path.join(prof, 'user.js'))
-# the theme is chosen before the first start (switching it in a running window left the bookmarks toolbar half drawn)
-if d.get('theme'):
-    with open(os.path.join(prof, 'user.js'), 'a', encoding='utf-8') as f:
-        f.write(f'\nuser_pref("extensions.activeThemeID", "{d["theme"]}");\n')
-log = V.install_ccss(a.rev, prof, enable=d.get('enable', []), disable=d.get('disable', []),
-                     disable_all=d.get('disable_all', False))
-print('\n'.join(log), flush=True)
+if a.template:
+    # the 1st start is the same for every case of one theme: copy a profile that had it
+    try:
+        with open(os.path.join(a.template, TEMPLATE_MARK), encoding='utf-8') as f:
+            got = json.load(f)
+    except (OSError, ValueError):
+        got = None
+    if got != want:
+        raise SystemExit(f'{a.template} is not a template for Firefox {a.fx} with theme "{want["theme"]}" and this user.js')
+    shutil.copytree(a.template, prof)
+    os.remove(os.path.join(prof, TEMPLATE_MARK))
+else:
+    os.makedirs(prof)
+    shutil.copy(os.path.join(V.HERE, 'user.js'), os.path.join(prof, 'user.js'))
+    # the theme is chosen before the first start (switching it in a running window left the bookmarks toolbar half drawn)
+    if d.get('theme'):
+        with open(os.path.join(prof, 'user.js'), 'a', encoding='utf-8') as f:
+            f.write(f'\nuser_pref("extensions.activeThemeID", "{d["theme"]}");\n')
+if not a.make_template:
+    log = V.install_ccss(a.rev, prof, enable=d.get('enable', []), disable=d.get('disable', []),
+                         disable_all=d.get('disable_all', False))
+    print('\n'.join(log), flush=True)
 
 tabs = d.get('tabs', 5)
 menubar = 'true' if d.get('menubar') else 'false'
@@ -53,29 +73,42 @@ BM_ALL = V.BM_SORT.replace('@UNTIL@', f'kids.length < {V.BOOKMARKS}')
 
 # 1st start: put the data in the profile (history, bookmark order), then quit cleanly.
 # Capturing in the same session gave a half-drawn bookmarks toolbar now and then.
-V.start_fx(a.fx, prof)
-mn = V.Marionette()
-prep = mn.js(r"""
-return (async () => {
-  for (let i = 0; i < 100 && !w.gBrowserInit?.delayedStartupFinished; i++) await sleep(100);
-@BMSORT@
-  // history for the address bar results (fixed titles and urls)
-  const pages = [];
-  for (let i = 1; i <= 8; i++) pages.push({url: 'https://example.org/visual-check/page-' + i, title: 'Visual check page ' + i + ' - a rather long title to see how the row cuts it', visits: [{date: new Date(Date.now() - i * 3600e3)}]});
-  await PlacesUtils.history.insertMany(pages);
-  return {bookmarks: kids.length};
-})();
-""".replace('@BMSORT@', BM_STABLE))
-print('prep:', json.dumps(prep), flush=True)
-try:
-    mn.js('w.setTimeout(() => Services.startup.quit(Ci.nsIAppStartup.eAttemptQuit), 200); return 1')
-except Exception:
-    pass
-for _ in range(100):
-    if not V.fx_running():
-        break
-    time.sleep(0.2)
-V.stop_fx()
+def first_start():
+    global mn
+    V.start_fx(a.fx, prof)
+    mn = V.Marionette()
+    prep = mn.js(r"""
+    return (async () => {
+      for (let i = 0; i < 100 && !w.gBrowserInit?.delayedStartupFinished; i++) await sleep(100);
+    @BMSORT@
+      // history for the address bar results (fixed titles and urls)
+      const pages = [];
+      for (let i = 1; i <= 8; i++) pages.push({url: 'https://example.org/visual-check/page-' + i, title: 'Visual check page ' + i + ' - a rather long title to see how the row cuts it', visits: [{date: new Date(Date.now() - i * 3600e3)}]});
+      await PlacesUtils.history.insertMany(pages);
+      return {bookmarks: kids.length};
+    })();
+    """.replace('@BMSORT@', BM_STABLE))
+    print('prep:', json.dumps(prep), flush=True)
+    try:
+        mn.js('w.setTimeout(() => Services.startup.quit(Ci.nsIAppStartup.eAttemptQuit), 200); return 1')
+    except Exception:
+        pass
+    for _ in range(100):
+        if not V.fx_running():
+            break
+        time.sleep(0.2)
+    V.stop_fx()
+
+
+if not a.template:
+    first_start()
+
+if a.make_template:
+    with open(os.path.join(prof, TEMPLATE_MARK), 'w', encoding='utf-8') as f:
+        json.dump(want, f, ensure_ascii=False)
+    print(f'template {prof} done', flush=True)
+    sys.exit(0)
+
 
 # 2nd start: lay out the window and capture.
 V.start_fx(a.fx, prof)
