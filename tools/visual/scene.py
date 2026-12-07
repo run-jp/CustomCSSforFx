@@ -496,6 +496,99 @@ def cmd_reset(a):
     print('made anew:', prof, f'({n} bookmarks in the first start)')
 
 
+SCENES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scenes')
+# between two measures of one start: close what a measure opened and go back to the 5 tabs of start()
+SUITE_RESET = """w.focus();
+for (const p of w.document.querySelectorAll('panel, menupopup')) if (p.state == 'open') try { p.hidePopup(); } catch (e) {}
+try { w.gURLBar.view.close(); w.gURLBar.handleRevert(); w.gURLBar.blur(); } catch (e) {}
+try { if (g.isFindBarInitialized()) g.getCachedFindBar().close(true); } catch (e) {}
+while (g.tabs.length > 5) g.removeTab(g.tabs.at(-1), {animate: false});
+g.selectedTab = g.tabs[2];
+return g.tabs.length;"""
+
+
+def cmd_suite(a):
+    """Run the fixed measurements of scenes/suite.json for one CCSS revision. Measures with the same
+    enable / disable / pref share one Firefox start. Writes <out>.json (results by measure) and the
+    captures <work>/shots/<tag>-<measure>.png. user.js and prefs.js are put back afterwards."""
+    with open(os.path.join(SCENES, 'suite.json'), encoding='utf-8') as f:
+        ms = json.load(f)['measures']
+    if a.only:
+        names = {m['name'] for m in ms}
+        bad = [n for n in a.only if n not in names]
+        if bad:
+            raise SystemExit(f'no such measure: {", ".join(bad)} (have: {", ".join(sorted(names))})')
+        ms = [m for m in ms if m['name'] in a.only]
+    groups = {}
+    for m in ms:
+        key = (tuple(m.get('enable', [])), tuple(m.get('disable', [])), tuple(m.get('pref', [])))
+        groups.setdefault(key, []).append(m)
+    results = {}
+    saved = newui_save(a)
+    t0 = time.time()
+    try:
+        for (en, dis, prefs), group in groups.items():
+            prof = os.path.join(V.WORK, 'profiles', f'fx{a.fx}')
+            with open(os.path.join(prof, 'user.js'), 'wb') as f:
+                f.write((saved.get('user.js') or b'') + ''.join(V.pref_line(kv) for kv in prefs).encode('utf-8'))
+            a.enable, a.disable = list(en), list(dis)
+            print(f'### start: enable={list(en)} disable={list(dis)} pref={list(prefs)}', flush=True)
+            start(a)
+            time.sleep(2)
+            for m in group:
+                with open(os.path.join(SCENES, m['js']), encoding='utf-8') as f:
+                    js = f.read()
+                try:
+                    r = mn.js('w.focus();\n' + js)
+                except Exception as e:  # one failing measure must not hide the others
+                    r = {'error': str(e)}
+                time.sleep(m.get('wait', 1))
+                if m.get('rect'):
+                    x, y, w, h, s = m['rect']
+                    V.save_zoom(out(f'{a.tag}-{m["name"]}'), x, y, w, h, s)
+                results[m['name']] = r
+                print(f'{m["name"]}: {json.dumps(r, ensure_ascii=False)[:300]}', flush=True)
+                mn.js(SUITE_RESET)
+                time.sleep(1)
+    finally:
+        newui_restore(a, saved)
+    V.assert_outside_repo(a.out)
+    with open(a.out, 'w', encoding='utf-8') as f:
+        json.dump({'fx': a.fx, 'rev': V.short_rev(a.rev), 'results': results}, f, ensure_ascii=False, indent=1)
+    print(f'suite: {len(results)} measures in {len(groups)} starts, {round(time.time() - t0)} s -> {a.out}')
+
+
+def flat(v, k=''):
+    if isinstance(v, dict):
+        for kk, vv in v.items():
+            yield from flat(vv, f'{k}.{kk}' if k else kk)
+    elif isinstance(v, list) and any(isinstance(x, (dict, list)) for x in v):
+        for i, vv in enumerate(v):
+            yield from flat(vv, f'{k}[{i}]')
+    else:
+        yield k, v
+
+
+def cmd_suite_diff(a):
+    """Print, per measure, only the values that differ between two suite results (A then B).
+    The Firefox version (v) is left out. Exit 0 either way."""
+    res = []
+    for p in (a.a, a.b):
+        with open(p, encoding='utf-8') as f:
+            res.append(json.load(f)['results'])
+    same = []
+    for name in list(dict.fromkeys(list(res[0]) + list(res[1]))):
+        fa, fb = dict(flat(res[0].get(name))), dict(flat(res[1].get(name)))
+        d = [(k, fa.get(k), fb.get(k)) for k in dict.fromkeys(list(fa) + list(fb)) if k != 'v' and fa.get(k) != fb.get(k)]
+        if not d:
+            same.append(name)
+            continue
+        print(f'{name}: {len(d)} value(s) differ')
+        for k, va, vb in d:
+            print(f'  {k}: {json.dumps(va, ensure_ascii=False)} -> {json.dumps(vb, ensure_ascii=False)}')
+    print('same:', ', '.join(same) if same else '(none)')
+
+
 # ---------------------------------------------------------------- arguments
 ap = argparse.ArgumentParser(description='Capture a scene the fixed cases do not show. See docs/procedure/5-5-scene-style.ja.md.')
 sub = ap.add_subparsers(dest='cmd', required=True)
@@ -548,8 +641,19 @@ p = command('compose', cmd_compose, ff=False)
 p.add_argument('--out', required=True)
 p.add_argument('items', nargs='+')
 
+p = command('suite', cmd_suite, ff=False)
+p.add_argument('--fx', default=os.environ.get('CCSS_FX'), required=not os.environ.get('CCSS_FX'),
+               help='Firefox version: <work>\\fx<fx>\\firefox.exe (default: CCSS_FX)')
+p.add_argument('--rev', default='master', help='CCSS revision (default: master)')
+p.add_argument('--tag', required=True, help='prefix of the capture names, e.g. b or c')
+p.add_argument('--out', required=True, help='results JSON (outside the repository)')
+p.add_argument('--only', nargs='+', default=[], help='run only these measures')
+p = command('suite-diff', cmd_suite_diff, ff=False)
+p.add_argument('a')
+p.add_argument('b')
+
 a = ap.parse_args()
-if a.cmd not in ('compose', 'reset'):
+if a.cmd not in ('compose', 'reset', 'suite-diff'):
     V.assert_outside_repo(V.SHOTS)
     os.makedirs(V.SHOTS, exist_ok=True)
 a.fn(a)

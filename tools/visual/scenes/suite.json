@@ -1,0 +1,16 @@
+{
+  "_doc": "Fixed measurements for every version (scene.py suite). Measures with the same enable/disable/pref share one Firefox start. js is relative to this folder. rect = x, y, w, h, scale of the capture (none: no capture).",
+  "measures": [
+    {"name": "tabstrip", "js": "tabstrip.js", "rect": [500, 0, 800, 40, 2]},
+    {"name": "urlbar", "js": "urlbar.js", "rect": [0, 25, 1300, 300, 1]},
+    {"name": "urlbar-rows", "js": "urlbar_rows.js", "rect": [0, 25, 1300, 300, 1]},
+    {"name": "downloads", "js": "downloads.js", "rect": [900, 25, 400, 60, 3]},
+    {"name": "selector-check", "js": "../selector_check.js"},
+    {"name": "tabstrip-multirow", "enable": ["tabs_multiple_lines"], "js": "tabstrip.js", "rect": [0, 0, 1300, 140, 1]},
+    {"name": "tabstrip-below", "enable": ["tabs_below_navigation_toolbar"], "js": "tabstrip.js", "rect": [0, 0, 1300, 140, 1]},
+    {"name": "selected-tab-photon", "enable": ["default_tabs_photon"], "disable": ["classic_squared_tabs"], "js": "selected_tab.js", "rect": [0, 0, 500, 35, 3]},
+    {"name": "downloads-huge", "enable": ["buttons_on_navbar_huge_48px_size"], "js": "downloads.js", "rect": [700, 25, 600, 90, 3]},
+    {"name": "menu-scrollbar", "enable": ["popup_menupopup_with_scrollbars"], "js": "menu_scrollbar.js", "rect": [700, 60, 600, 700, 1]},
+    {"name": "findbar", "enable": ["findbar_on_top", "findbar_compact", "findbar_close_at_findbars_start"], "js": "findbar.js", "rect": [0, 0, 1300, 200, 1]}
+  ]
+}
