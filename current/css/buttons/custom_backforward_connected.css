@@ -19,8 +19,11 @@
 
 #main-window #navigator-toolbox #nav-bar #nav-bar-customization-target #back-button > .toolbarbutton-icon,
 #main-window #nav-bar #back-button > .toolbarbutton-icon {
-  width: 100% !important;
-  height: 100% !important;
+  /* as wide as the button, round: no percentage sizes, which let the icon set the button's width */
+  width: auto !important;
+  height: auto !important;
+  align-self: stretch !important;
+  aspect-ratio: 1 !important;
   border-radius: 10000px !important;
   padding: 12px !important; 
   background-color: #f9f9fa !important;
