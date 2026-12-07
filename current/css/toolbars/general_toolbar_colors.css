@@ -46,26 +46,26 @@
 /* findbar: like the toolbars above, keep the light colours away from dark themes
    (the built-in dark theme no longer sets [lwtheme]) */
 @media not (prefers-color-scheme: dark) {
-	:root:not([lwtheme]) :is(.browserContainer,#viewSource) :is(findbar) {
+	:root:not([lwtheme]) :is(.browserContainer) :is(findbar) {
 	  background: var(--general_toolbar_color_toolbars, inherit) !important;
 	}
 }
 
-:root[lwtheme][style*='--lwt-header-image'] :is(.browserContainer,#viewSource) :is(findbar) {
+:root[lwtheme][style*='--lwt-header-image'] :is(.browserContainer) :is(findbar) {
   background: var(--lwt-header-image) !important;
   background-position: calc(100vw - 5px) !important;
 }
 
-:root[lwtheme][style*='--lwt-header-image'] :is(.browserContainer,#viewSource) :is(findbar) :is(.toolbarbutton-icon,.toolbarbutton-text) {
+:root[lwtheme][style*='--lwt-header-image'] :is(.browserContainer) :is(findbar) :is(.toolbarbutton-icon,.toolbarbutton-text) {
   color: var(--lwt-text-color) !important;
   fill: var(--lwt-text-color) !important;
 }
-:root[lwtheme][style*='--lwt-header-image'][lwtheme-brighttext] :is(.browserContainer,#viewSource) :is(findbar) :is(.toolbarbutton-icon,.toolbarbutton-text) {
+:root[lwtheme][style*='--lwt-header-image'][lwtheme-brighttext] :is(.browserContainer) :is(findbar) :is(.toolbarbutton-icon,.toolbarbutton-text) {
   text-shadow: 1px 1px 1px black !important;
 }
 
 @media (-moz-content-prefers-color-scheme: dark) {
-	:root[lwtheme][style*='--lwt-header-image'] :is(.browserContainer,#viewSource) :is(findbar) :is(.toolbarbutton-icon,.toolbarbutton-text) {
+	:root[lwtheme][style*='--lwt-header-image'] :is(.browserContainer) :is(findbar) :is(.toolbarbutton-icon,.toolbarbutton-text) {
 	  text-shadow: 1px 1px 1px black !important;
 	}
 }

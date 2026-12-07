@@ -5,19 +5,16 @@
 
 /* blue */
 #appMenu-fxa-label2::before,
-#fxa-manage-account-button::before,
 :is(#appMenu-new-window-button2,#appMenu-downloads-button,#appMenu-save-file-button2,#appMenu-zoomEnlarge-button2,#appMenu_aboutName,#appMenu-new-classic-window-button,#PanelUI-fxa-menu-secure-sync-settings,#appMenu-create-profile-button,#PanelUI-fxa-menu-create-profile-button,#PanelUI-fxa-menu-all-profiles-create-button) > .toolbarbutton-icon {
   fill: #4169e1 !important; 
 }
 
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #fxa-manage-account-button::before,
 :root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #appMenu-fxa-label2::before,
 :root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#appMenu-new-window-button2,#appMenu-downloads-button,#appMenu-save-file-button2,#appMenu-zoomEnlarge-button2,#appMenu_aboutName,#appMenu-new-classic-window-button,#PanelUI-fxa-menu-secure-sync-settings,#appMenu-create-profile-button,#PanelUI-fxa-menu-create-profile-button,#PanelUI-fxa-menu-all-profiles-create-button) > .toolbarbutton-icon {
   fill: #00d2ff !important; 
 }
 
 @media (-moz-content-prefers-color-scheme: dark) {
-	:root[lwtheme]:not([style*='--lwt-header-image']) #fxa-manage-account-button::before,
 	:root[lwtheme]:not([style*='--lwt-header-image']) #appMenu-fxa-label2::before,
 	:root[lwtheme]:not([style*='--lwt-header-image']) :is(#appMenu-new-window-button2,#appMenu-downloads-button,#appMenu-save-file-button2,#appMenu-zoomEnlarge-button2,#appMenu_aboutName,#appMenu-new-classic-window-button,#PanelUI-fxa-menu-secure-sync-settings,#appMenu-create-profile-button,#PanelUI-fxa-menu-create-profile-button,#PanelUI-fxa-menu-all-profiles-create-button) > .toolbarbutton-icon {
 	  fill: #00d2ff !important; 
@@ -65,18 +62,18 @@
 
 /* red */
 #PanelUI-fxa-menu-secure-sync-now::before,
-:is(#appMenu-passwords-button,#appMenu-quit-button2,#appMenu-zoomReduce-button2,#appMenuClearRecentHistory,#PanelUI-fxa-menu-account-signout-button,#appMenu_menu_HelpPopup_reportPhishingtoolmenu,#appMenu-report-broken-site-button) > .toolbarbutton-icon {
+:is(#appMenu-passwords-button,#appMenu-quit-button2,#appMenu-zoomReduce-button2,#appMenuClearRecentHistory,#PanelUI-fxa-menu-account-signout-button,#appMenu_menu_HelpPopup_reportPhishingtoolmenu) > .toolbarbutton-icon {
   fill: red !important;
 }
 
 :root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #PanelUI-fxa-menu-secure-sync-now::before,
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#appMenu-passwords-button,#appMenu-quit-button2,#appMenu-zoomReduce-button2,#appMenuClearRecentHistory,#PanelUI-fxa-menu-account-signout-button,#appMenu_menu_HelpPopup_reportPhishingtoolmenu,#appMenu-report-broken-site-button) > .toolbarbutton-icon {
+:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#appMenu-passwords-button,#appMenu-quit-button2,#appMenu-zoomReduce-button2,#appMenuClearRecentHistory,#PanelUI-fxa-menu-account-signout-button,#appMenu_menu_HelpPopup_reportPhishingtoolmenu) > .toolbarbutton-icon {
   fill: #ff5a5a !important;
 }
 
 @media (-moz-content-prefers-color-scheme: dark) {
 	:root[lwtheme]:not([style*='--lwt-header-image']) #PanelUI-fxa-menu-secure-sync-now::before,
-	:root[lwtheme]:not([style*='--lwt-header-image']) :is(#appMenu-passwords-button,#appMenu-quit-button2,#appMenu-zoomReduce-button2,#appMenuClearRecentHistory,#PanelUI-fxa-menu-account-signout-button,#appMenu_menu_HelpPopup_reportPhishingtoolmenu,#appMenu-report-broken-site-button) > .toolbarbutton-icon {
+	:root[lwtheme]:not([style*='--lwt-header-image']) :is(#appMenu-passwords-button,#appMenu-quit-button2,#appMenu-zoomReduce-button2,#appMenuClearRecentHistory,#PanelUI-fxa-menu-account-signout-button,#appMenu_menu_HelpPopup_reportPhishingtoolmenu) > .toolbarbutton-icon {
 	  fill: #ff5a5a !important;
 	}
 }
