@@ -31,7 +31,7 @@
 
 #main-window[uidensity="compact"] toolbar :is(.searchbar-textbox, #urlbar,#searchbar,#searchbar-new),
 #urlbar #urlbar-results :is(.urlbarView-tags, .urlbarView-action, .urlbarView-title, .urlbarView-url),
-#urlbar-container[breakout] #urlbar[breakout],
+#urlbar,
 #searchbar,
 #searchbar-new,
 .searchbar-textbox {

@@ -11,7 +11,7 @@
   }
 }
 
-#urlbar[breakout][breakout-extend] :is(#urlbar-background, #urlbar > .urlbar-background),
+#urlbar[popover-open] :is(#urlbar-background, #urlbar > .urlbar-background),
 #urlbar:not([focused]) :is(#urlbar-background, #urlbar > .urlbar-background),
 #urlbar[open] :is(#urlbar-background, #urlbar > .urlbar-background),
 #urlbar[focused][open] :is(#urlbar-background, #urlbar > .urlbar-background),

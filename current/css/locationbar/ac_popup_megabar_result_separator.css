@@ -12,7 +12,19 @@
   border-top: 1px solid lightgrey !important;
 }
 
-#urlbar[breakout] #urlbar-results .urlbarView-row-inner {	
+#urlbar #urlbar-results .urlbarView-row-inner {	
   padding-top: 2px !important;	
   padding-bottom: 2px !important;	
+}
+
+/* Nova rounds the rows: draw the line on the inner box, which is not rounded */
+@media -moz-pref("browser.nova.enabled") {
+  .urlbarView-row + .urlbarView-row {
+    border-top: 0 !important;
+    border-bottom: 0 !important;
+
+    > .urlbarView-row-inner {
+      border-top: 1px solid lightgrey !important;
+    }
+  }
 }
