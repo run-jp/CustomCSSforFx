@@ -32,6 +32,9 @@ ap.add_argument('--cases', default='', help='comma-separated: compare only these
                 'sides (for a C shot again for some cases against a full B). The final check compares every case.')
 a = ap.parse_args()
 V.assert_outside_repo(a.out)
+only = [c for c in a.cases.split(',') if c]
+for c in only:  # before any folder is made: an unknown name stops here
+    cases.get(c)
 for side in (a.a, a.b):
     if not os.path.isdir(side):
         raise SystemExit(f'no capture folder: {side}')
@@ -182,9 +185,6 @@ problems = {}  # (case, 'A' or 'B') -> text
 # it, is a capture failure, not "one side only" (review, 2026-12-05). Cases left out with
 # --cases are not planned.
 planned = set()
-only = [c for c in a.cases.split(',') if c]
-for c in only:
-    cases.get(c)
 for side, d in (('A', a.a), ('B', a.b)):
     pl, bad = V.read_planned(d)
     if only:
