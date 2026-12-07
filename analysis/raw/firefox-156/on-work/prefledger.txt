@@ -1,0 +1,40 @@
+## ledger prefs (release old->new, Nightly old->new, CSS on/off blocks, UI files)
+  sidebar.revamp                                rel False->False  ngt True->True  css 13/8  files 21->21  => nightly-on
+      new sidebar (#sidebar-main launcher, sidebar-panel-header; JS hides #sidebar-header). added fx141
+  sidebar.revamp.round-content-area             rel None->None  ngt None->None  css 0/0  files 0->0  => absent
+      rounded content area next to the revamped sidebar. added fx141
+  browser.profiles.enabled                      rel True->True  ngt True->True  css 0/0  files 4->4  => release-on (no off branch left in CSS)
+      profile manager UI (app menu, about:profiles). added fx141
+  browser.privatebrowsing.felt-privacy-v1       rel None->None  ngt None->None  css 0/0  files 0->0  => absent
+      new private browsing UI (release on from fx152: only the about:privatebrowsing page and its content-area gradient; pref removed in fx153, always on). added fx141
+  security.certerrors.felt-privacy-v1           rel True->True  ngt True->True  css 7/0  files 2->2  => release-on
+      new certificate error pages. added fx141
+  browser.theme.native-theme                    rel None->None  ngt None->None  css 0/0  files 1->1  => unresolved (no default read; check by hand)
+      native (system) theme styling. added fx141
+  browser.urlbar.trustPanel.featureGate         rel True->True  ngt True->True  css 8/3  files 4->4  => release-on
+      trust panel: #trust-icon-container replaces #identity-icon-box / #tracking-protection-icon-container. added fx142
+  browser.search.widget.new                     rel True->True  ngt True->True  css 1/1  files 8->8  => release-on
+      new search bar: <moz-urlbar id="searchbar-new"> replaces #searchbar (hidden). added fx143
+  browser.tabs.dragDrop.multiselectStacking     rel None->None  ngt None->None  css 0/0  files 0->0  => absent
+      multi-select drag stacking (tabs under the dragged one get visibility: hidden; release on from fx147). added fx147
+  browser.tabs.splitView.enabled                rel True->True  ngt True->True  css 0/0  files 3->3  => release-on (no off branch left in CSS)
+      split view (two tabs side by side, tab-split-view-wrapper). added fx148
+  browser.design-tokens.nova                    rel None->None  ngt None->None  css 0/0  files 1->1  => unresolved (no default read; check by hand)
+      Nova design tokens (forerunner of browser.nova.enabled). added fx150
+  browser.urlbar.nova.featureGate               rel None->None  ngt None->None  css 0/0  files 0->0  => absent
+      Nova URL bar (forerunner of browser.nova.enabled). added fx150
+  browser.nova.enabled                          rel False->False  ngt True->True  css 249/74  files 106->106  => nightly-on
+      Nova redesign (rounded toolbar, tabs, urlbar; @media -moz-pref blocks and conditional @import). added fx151
+  browser.settings-redesign.enabled             rel True->True  ngt True->True  css 2/3  files 15->16  => release-on
+      new about:preferences layout (release on from fx152: "Account and sync" etc., managed notice above the search field). added fx151
+  browser.privateWindowRedesign.enabled         rel None->None  ngt None->None  css 0/0  files 0->1  => unresolved (no default read; check by hand)
+      redesigned about:privatebrowsing page (off in 158 release and Nightly). added fx158
+  sidebar.updatedBookmarks.enabled              rel False->False  ngt True->True  css 0/0  files 2->2  => nightly-on
+      updated bookmarks sidebar (JS hides #sidebar-header when on; off in 151 release and Nightly). added fx151
+  privacy.userContext.enabled                   rel True->True  ngt True->True  css 0/0  files 12->12  => release-on (no off branch left in CSS)
+      container tabs (release on from fx153: New Container Tab menu items, container menu on the new tab button, Containers section in Settings). added fx153
+## candidates (not in the ledger)
+  browser.ipProtection.hasSeenFeature           rel None->False  ngt None->True  css 0/0  UI files 2
+  browser.netError.searchCTA.enabled            rel False->False  ngt False->True  css 0/0  UI files 1
+  browser.promo.relay.enabled                   rel None->True  ngt None->True  css 0/0  UI files 1
+  identity.fxaccounts.telemetry.clientInfoPing.enabled rel None->True  ngt None->True  css 0/0  UI files 1

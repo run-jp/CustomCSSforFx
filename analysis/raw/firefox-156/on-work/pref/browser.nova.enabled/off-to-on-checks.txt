@@ -1,0 +1,34 @@
+## identifiers that vanished entirely (ccss_hits)
+  --urlbarView-second-line-indent 1 ['css/locationbar/ac_popup_megabar_title_and_url_two_lines.css']
+## #id / .class gone as that kind (word may survive)
+.urlbarView-body-inner 3 ['css/locationbar/ac_popup_megabar_result_separator.css', 'css/locationbar/megabar_expanding_breakout_disabled.css', 'css/locationbar/urlbar_background_color_dark.css']
+.urlbarView-userContext-icon 1 ['css/locationbar/ac_popup_megabar_title_and_url_two_lines.css']
+.urlbarView-userContext-iconMode 1 ['css/locationbar/ac_popup_megabar_title_and_url_two_lines.css']
+.urlbarView-userContext-textMode 1 ['css/locationbar/ac_popup_megabar_title_and_url_two_lines.css']
+## var() used by CCSS whose definition is gone
+--urlbarView-second-line-indent  1 ['css/locationbar/ac_popup_megabar_title_and_url_two_lines.css']
+## variables CCSS overrides that Firefox stopped reading
+## [attr="true"] selectors vs toggleAttribute
+## #id/.class newly hidden by Firefox's own CSS (display: none)
+#appMenu-fxa-label2 2 ['css/appbutton/appbutton_popup_icons.css', 'css/appbutton/appbutton_popup_icons_colorized.css']
+    hidden by browser/themes/shared/customizableui/panelUI-shared.css: #appMenu-fxa-status2:not([fxastatus]) > #appMenu-fxa-label2
+#nav-bar 76 ['config/color_variables_transparent.css', 'css/appbutton/appbutton_in_titlebar.css', 'css/appbutton/appbutton_in_titlebar_icon_only.css', 'css/appbutton/appbutton_on_navbar_color_aurora.css']
+    hidden by browser/themes/shared/browser-shared.css: :root:is([web-extension-popup-window], [chromeless-window]) #nav-bar
+## layout declarations (position/overflow/display/contain/box-sizing) changed for #id/.class CCSS uses
+#browser 2 ['css/tabs/tabs_below_main_content.css', 'css/toolbars/addonbar_move_bookmarks_toolbar_to_bottom.css']
+   + box-sizing: border-box
+   + display: flex
+#nav-bar 76 ['config/color_variables_transparent.css', 'css/appbutton/appbutton_in_titlebar.css', 'css/appbutton/appbutton_in_titlebar_icon_only.css']
+   + display: none
+.main-content 2 ['css/aboutpreferences/preferences_alternative_appearance.css', 'css/aboutpreferences/preferences_alternative_appearance_v2.css']
+   + overflow: visible
+.panel-header 2 ['css/buttons/unified_extensions_button_popup_icons_only.css', 'css/buttons/unified_extensions_button_popup_icons_only_horizontal.css']
+   + overflow: hidden
+   + position: absolute
+.urlbar-input-box 2 ['css/locationbar/ac_popup_megabar_compact_results.css', 'css/locationbar/identitybox_colors.css']
+   + display: flex
+.urlbarView 10 ['css/locationbar/ac_popup_firefox_background_logo.css', 'css/locationbar/ac_popup_megabar_compact_results.css', 'css/locationbar/ac_popup_megabar_result_highlighting_aero.css']
+   + box-sizing: border-box
+   + display: flex
+.urlbarView-row-body-top 1 ['css/locationbar/ac_popup_megabar_title_and_url_two_lines.css']
+   + display: grid

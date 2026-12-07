@@ -1,0 +1,2210 @@
+{
+ "ids_removed": {
+  "INFOBAR_LAUNCH_ON_LOGIN": [
+   "browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs"
+  ],
+  "INFOBAR_LAUNCH_ON_LOGIN_FINAL": [
+   "browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs"
+  ],
+  "briefing-card-menu": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "briefing-card-title": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "newtab_leaderboard": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "smartwindow-group-tabs-button": [
+   "browser/base/content/navigator-toolbox.inc.xhtml"
+  ],
+  "smartwindow-group-tabs-button-inner": [
+   "browser/base/content/navigator-toolbox.inc.xhtml"
+  ],
+  "textbox-contextmenu-reveal-password": [
+   "toolkit/content/editMenuOverlay.js"
+  ]
+ },
+ "ids_added": {
+  "PB_NEWTAB_RELAY_PROMO": [
+   "browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs"
+  ],
+  "SMARTWINDOW_NEWTAB_PROMO_DISMISSABLE_TEST": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "TEST_ACTIVATION_WINDOW_FULL_BLEED_IMAGE": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "add-widgets-button": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "ae-dubai": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "ai-smart-form-fill-autocomplete-label": [
+   "browser/components/aiwindow/ui/modules/SmartFormFillAutocomplete.sys.mjs"
+  ],
+  "ai-smart-form-fill-autocomplete-loading": [
+   "browser/components/aiwindow/ui/modules/SmartFormFillAutocomplete.sys.mjs"
+  ],
+  "ai-smart-form-fill-autocomplete-sources-label": [
+   "browser/components/aiwindow/ui/modules/SmartFormFillAutocomplete.sys.mjs"
+  ],
+  "airbnb": [
+   "browser/components/aiwindow/ui/components/ai-sff-tab-selector/ai-sff-tab-selector.stories.mjs"
+  ],
+  "ar-buenos-aires": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "at-vienna": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "au-adelaide": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "au-perth": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "au-sydney": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "bd-dhaka": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "be-brussels": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "bg-sofia": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "br-brasilia": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "br-rio-de-janeiro": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "br-sao-paulo": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "ca-montreal": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "ca-toronto": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "ca-vancouver": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "ch-zurich": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "cl-santiago": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "clocks-add-custom-option": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "clocks-custom-city-input": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "clocks-custom-nickname-input": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "clocks-custom-timezone-input": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "clocks-custom-zone-results": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "cn-beijing": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "cn-shanghai": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "cn-shenzhen": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "co-bogota": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "containers-external-links-check": [
+   "browser/components/preferences/config/containers.mjs"
+  ],
+  "containers-site-container-select": [
+   "browser/components/preferences/config/containers.mjs"
+  ],
+  "cz-prague": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "de-berlin": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "de-frankfurt": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "de-hamburg": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "de-munich": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "dk-copenhagen": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "ec-guayaquil": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "edit-contextmenu-copy": [
+   "toolkit/content/editMenuOverlay.js"
+  ],
+  "edit-contextmenu-cut": [
+   "toolkit/content/editMenuOverlay.js"
+  ],
+  "edit-contextmenu-delete": [
+   "toolkit/content/editMenuOverlay.js"
+  ],
+  "edit-contextmenu-paste": [
+   "toolkit/content/editMenuOverlay.js"
+  ],
+  "edit-contextmenu-redo": [
+   "toolkit/content/editMenuOverlay.js"
+  ],
+  "edit-contextmenu-reveal-password": [
+   "toolkit/content/editMenuOverlay.js"
+  ],
+  "edit-contextmenu-select-all": [
+   "toolkit/content/editMenuOverlay.js"
+  ],
+  "edit-contextmenu-undo": [
+   "toolkit/content/editMenuOverlay.js"
+  ],
+  "eg-cairo": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "engineAlias-error": [
+   "browser/components/search/content/addEngine.xhtml"
+  ],
+  "engineName-error": [
+   "browser/components/search/content/addEngine.xhtml"
+  ],
+  "enginePostData-error": [
+   "browser/components/search/content/addEngine.xhtml"
+  ],
+  "engineUrl-error": [
+   "browser/components/search/content/addEngine.xhtml"
+  ],
+  "error-intro": [
+   "toolkit/content/net-error-card.mjs"
+  ],
+  "es-barcelona": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "es-madrid": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "fallbackContainer": [
+   "toolkit/components/pdfjs/content/embedFallback.html"
+  ],
+  "fallbackMessage": [
+   "toolkit/components/pdfjs/content/embedFallback.html"
+  ],
+  "fallbackOpenButton": [
+   "toolkit/components/pdfjs/content/embedFallback.html"
+  ],
+  "fi-helsinki": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "fr-lyon": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "fr-marseille": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "fr-paris": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "fr-toulouse": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "gb-birmingham": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "gb-london": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "github": [
+   "browser/components/aiwindow/ui/components/ai-sff-tab-selector/ai-sff-tab-selector.stories.mjs"
+  ],
+  "gmail": [
+   "browser/components/aiwindow/ui/components/ai-sff-tab-selector/ai-sff-tab-selector.stories.mjs"
+  ],
+  "gr-athens": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "hk-hong-kong": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "hover-preview": [
+   "browser/components/sidebar/sidebar-customize.mjs"
+  ],
+  "hu-budapest": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "id-jakarta": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "id-makassar": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "id-surabaya": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "ie-dublin": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "in-bangalore": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "in-delhi": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "in-kolkata": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "in-mumbai": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "ir-tehran": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "it-milan": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "it-rome": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "jp-osaka": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "jp-tokyo": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "ke-nairobi": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "kr-seoul": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "linkedin": [
+   "browser/components/aiwindow/ui/components/ai-sff-tab-selector/ai-sff-tab-selector.stories.mjs"
+  ],
+  "lt-vilnius": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "lv-riga": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "markets": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "mm-yangon": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "mozilla": [
+   "browser/components/aiwindow/ui/components/ai-sff-tab-selector/ai-sff-tab-selector.stories.mjs"
+  ],
+  "mx-guadalajara": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "mx-mexico-city": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "my-kuala-lumpur": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "newtab-stocks-added-to-watchlist": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "ng-lagos": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "nl-amsterdam": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "np-kathmandu": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "nz-auckland": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "opens-in-new-tab": [
+   "toolkit/content/widgets/moz-box-link/moz-box-link.mjs"
+  ],
+  "orientation-control": [
+   "toolkit/components/printing/content/print.html"
+  ],
+  "pe-lima": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "ph-manila": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "pk-karachi": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "pl-krakow": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "pl-warsaw": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "pt-lisbon": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "recent-searches-context-menu": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "recent-searches-toggle": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "recent-searches-widget-label": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "recent-searches-widget-section": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "recentSearches": [
+   "browser/extensions/newtab/common/WidgetsRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js",
+   "browser/extensions/newtab/lib/AboutPreferences.sys.mjs"
+  ],
+  "recentSearchesEnabled": [
+   "browser/extensions/newtab/lib/AboutPreferences.sys.mjs"
+  ],
+  "reddit": [
+   "browser/components/aiwindow/ui/components/ai-sff-tab-selector/ai-sff-tab-selector.stories.mjs"
+  ],
+  "reloadButton": [
+   "toolkit/content/net-error-card.mjs"
+  ],
+  "remote-control-panel": [
+   "browser/components/remotecontrol/content/remoteControlPanel.inc.xhtml"
+  ],
+  "remote-control-panel-container": [
+   "browser/components/remotecontrol/content/remoteControlPanel.inc.xhtml"
+  ],
+  "remote-control-panel-header": [
+   "browser/components/remotecontrol/content/remoteControlPanel.inc.xhtml"
+  ],
+  "remote-control-panel-icon": [
+   "browser/components/remotecontrol/content/remoteControlPanel.inc.xhtml"
+  ],
+  "remote-control-panel-status": [
+   "browser/components/remotecontrol/content/remoteControlPanel.inc.xhtml"
+  ],
+  "remote-control-panel-status-dot": [
+   "browser/components/remotecontrol/content/remoteControlPanel.inc.xhtml"
+  ],
+  "remote-control-panel-status-text": [
+   "browser/components/remotecontrol/content/remoteControlPanel.inc.xhtml"
+  ],
+  "remote-control-panel-title": [
+   "browser/components/remotecontrol/content/remoteControlPanel.inc.xhtml"
+  ],
+  "remote-control-panel-toggle-button": [
+   "browser/components/remotecontrol/content/remoteControlPanel.inc.xhtml"
+  ],
+  "resume": [
+   "browser/components/aiwindow/ui/components/ai-sff-tab-selector/ai-sff-tab-selector.stories.mjs"
+  ],
+  "ro-bucharest": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "ru-moscow": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "ru-saint-petersburg": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "sa-riyadh": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "se-stockholm": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "searchCTAButton": [
+   "toolkit/content/net-error-card.mjs"
+  ],
+  "searchCTAOfflineMessage": [
+   "toolkit/content/net-error-card.mjs"
+  ],
+  "sg-singapore": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "share-panel-deviceView-heading": [
+   "browser/components/sharing/content/sharePanel.inc.xhtml"
+  ],
+  "share-panel-heading": [
+   "browser/components/sharing/content/sharePanel.inc.xhtml"
+  ],
+  "share-panel-osShareView-heading": [
+   "browser/components/sharing/content/sharePanel.inc.xhtml"
+  ],
+  "site-container-dialog": [
+   "browser/components/preferences/dialogs/siteContainer.xhtml"
+  ],
+  "site-containers-add-button": [
+   "browser/components/preferences/config/containers.mjs"
+  ],
+  "site-containers-list": [
+   "browser/components/preferences/config/containers.mjs"
+  ],
+  "siteContainerError": [
+   "browser/components/preferences/dialogs/siteContainer.js"
+  ],
+  "siteContainerForm": [
+   "browser/components/preferences/dialogs/siteContainer.xhtml"
+  ],
+  "stocks-list-menu": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "stocks-widget-label": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "suggestUrl-error": [
+   "browser/components/search/content/addEngine.xhtml"
+  ],
+  "th-bangkok": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "tr-istanbul": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "tw-taipei": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "ua-kyiv": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "us-anchorage": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "us-atlanta": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "us-boston": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "us-chicago": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "us-dallas": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "us-denver": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "us-honolulu": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "us-houston": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "us-los-angeles": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "us-miami": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "us-new-york": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "us-philadelphia": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "us-san-diego": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "us-san-francisco": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "us-seattle": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "us-washington-dc": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "vn-ho-chi-minh-city": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "watchlist": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "wikipedia": [
+   "browser/components/aiwindow/ui/components/ai-sff-tab-selector/ai-sff-tab-selector.stories.mjs"
+  ],
+  "youtube": [
+   "browser/components/aiwindow/ui/components/ai-sff-tab-selector/ai-sff-tab-selector.stories.mjs"
+  ],
+  "za-johannesburg": [
+   "browser/extensions/newtab/content-src/components/Widgets/Clocks/ClockCityRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ]
+ },
+ "cssids_removed": {
+  "landscape": [
+   "toolkit/components/printing/content/print.css"
+  ],
+  "lists-switcher-panel": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "portrait": [
+   "toolkit/components/printing/content/print.css"
+  ],
+  "smartwindow-group-tabs-button-inner": [
+   "browser/themes/shared/toolbarbutton-icons.css",
+   "browser/themes/shared/toolbarbuttons.css"
+  ]
+ },
+ "cssids_added": {
+  "add-widgets-button": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "containers-list": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "fallbackContainer": [
+   "toolkit/components/pdfjs/content/embedFallback.css"
+  ],
+  "fallbackMessage": [
+   "toolkit/components/pdfjs/content/embedFallback.css"
+  ],
+  "orientation-control": [
+   "toolkit/components/printing/content/print.css"
+  ],
+  "remote-control-panel": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "remote-control-panel-container": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "remote-control-panel-header": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "remote-control-panel-icon": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "remote-control-panel-status": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "remote-control-panel-status-dot": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "remote-control-panel-title": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "remote-control-panel-toggle-button": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "remote-control-toolbar-button": [
+   "browser/themes/shared/toolbarbutton-icons.css"
+  ],
+  "share-panel": [
+   "browser/themes/shared/sharePanel.css"
+  ],
+  "share-panel-connect-device": [
+   "browser/themes/shared/sharePanel.css"
+  ],
+  "share-panel-device-help": [
+   "browser/themes/shared/sharePanel.css"
+  ],
+  "share-panel-deviceView": [
+   "browser/themes/shared/sharePanel.css"
+  ],
+  "share-panel-mainView": [
+   "browser/themes/shared/sharePanel.css"
+  ],
+  "site-containers-list": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "smartwindow-monitor-button": [
+   "browser/themes/shared/toolbarbutton-icons.css",
+   "browser/themes/shared/toolbarbuttons.css"
+  ]
+ },
+ "classes_removed": {
+  "add-page-btn": [
+   "browser/components/aiwindow/ui/components/ai-tasks/ai-tasks.css"
+  ],
+  "briefing-card": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "briefing-card-header": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "briefing-card-headline": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "briefing-card-headline-footer": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "briefing-card-headline-icon": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "briefing-card-headline-link": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "briefing-card-headline-source": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "briefing-card-headline-title": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "briefing-card-headlines": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "briefing-card-timestamp": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "briefing-card-title": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "chromeclass-directories": [
+   "toolkit/themes/shared/global-shared.css"
+  ],
+  "chromeclass-location": [
+   "toolkit/themes/shared/global-shared.css"
+  ],
+  "chromeclass-menubar": [
+   "toolkit/themes/shared/global-shared.css"
+  ],
+  "chromeclass-toolbar": [
+   "toolkit/themes/shared/global-shared.css"
+  ],
+  "dialog-actions": [
+   "browser/components/aiwindow/ui/components/ai-tasks/ai-tasks.css"
+  ],
+  "ds-card-daily-brief-topic": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "form-helper-text": [
+   "browser/components/aiwindow/ui/components/ai-tasks/ai-tasks.css"
+  ],
+  "form-input": [
+   "browser/components/aiwindow/ui/components/ai-tasks/ai-tasks.css"
+  ],
+  "form-textarea": [
+   "browser/components/aiwindow/ui/components/ai-tasks/ai-tasks.css"
+  ],
+  "modal-container": [
+   "browser/components/aiwindow/ui/components/ai-tasks/ai-tasks.css"
+  ],
+  "modal-content": [
+   "browser/components/aiwindow/ui/components/ai-tasks/ai-tasks.css"
+  ],
+  "modal-header": [
+   "browser/components/aiwindow/ui/components/ai-tasks/ai-tasks.css"
+  ],
+  "modal-title": [
+   "browser/components/aiwindow/ui/components/ai-tasks/ai-tasks.css"
+  ],
+  "privacy-count-sites": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "stocks-title": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "swgt-swatch": [
+   "browser/themes/shared/smartwindowGroupTabs.css"
+  ],
+  "time-input": [
+   "browser/components/aiwindow/ui/components/ai-tasks/ai-tasks.css"
+  ],
+  "toggle-group": [
+   "toolkit/components/printing/content/toggle-group.css"
+  ],
+  "toggle-group-input": [
+   "toolkit/components/printing/content/toggle-group.css"
+  ],
+  "toggle-group-label": [
+   "toolkit/components/printing/content/print.css",
+   "toolkit/components/printing/content/toggle-group.css"
+  ],
+  "toggle-group-label-iconic": [
+   "toolkit/components/printing/content/toggle-group.css"
+  ],
+  "url-chip": [
+   "browser/components/aiwindow/ui/components/agent-monitor-item/agent-monitor-item.css"
+  ]
+ },
+ "classes_added": {
+  "activation-window-message-image": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "box-link-anchor": [
+   "toolkit/content/widgets/moz-box-link/moz-box-link.css"
+  ],
+  "clocks-custom-city-input": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "clocks-custom-timezone-input": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "col-5-hidden": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "col-5-large": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "col-5-medium": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "col-5-position-0": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "col-5-position-1": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "col-5-position-10": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "col-5-position-11": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "col-5-position-12": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "col-5-position-13": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "col-5-position-14": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "col-5-position-15": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "col-5-position-16": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "col-5-position-2": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "col-5-position-3": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "col-5-position-4": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "col-5-position-5": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "col-5-position-6": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "col-5-position-7": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "col-5-position-8": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "col-5-position-9": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "col-5-small": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "corner-image": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "corner-image-container": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "ds-carousel": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "ds-carousel-dot": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "ds-carousel-nav": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "ds-carousel-next": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "ds-carousel-previous": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "ds-carousel-rotation-control": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "ds-carousel-slide": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "ds-carousel-slides": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "ds-carousel-stepper": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "extensions-emptypanel-state": [
+   "browser/themes/shared/addons/unified-extensions.css"
+  ],
+  "extensions-onboardingpanel-state": [
+   "browser/themes/shared/addons/unified-extensions.css"
+  ],
+  "fxms-multi-stage-submenu": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "highlights-only": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "inline-icon": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "is-etp-off": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "layout-content-column": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "layout-highlights-column": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "layout-status": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "layout-variant": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "layout-variant-description": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "layout-variant-name": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "layout-variant-text": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "layout-variant-value": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "layout-variants": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "monitor-card-head-left": [
+   "browser/components/aiwindow/ui/components/agent-monitor-item/agent-monitor-item.css"
+  ],
+  "monitor-card-head-right": [
+   "browser/components/aiwindow/ui/components/agent-monitor-item/agent-monitor-item.css"
+  ],
+  "multi-select-item-group": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "multi-select-notice": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "multi-select-notice-content": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "multi-select-notice-icon": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "multi-select-notice-region": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "multi-select-notice-subtitle": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "multi-select-notice-title": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "panel-list-no-icons": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "privacy-cta": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "privacy-etp-off": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "privacy-etp-off-bold": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "privacy-etp-off-details": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "privacy-etp-off-message": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "privacy-image": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "recent-searches": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "recent-searches-badge-title-wrapper": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "recent-searches-body": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "recent-searches-context-menu-wrapper": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "recent-searches-new-badge": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "recent-searches-title": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "recent-searches-title-wrapper": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "remote-control-panel-description": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "scrollable": [
+   "browser/components/aiwindow/ui/components/ai-sff-tab-selector/ai-sff-tab-selector.css"
+  ],
+  "search-cta-buttons": [
+   "toolkit/themes/shared/aboutNetError.css"
+  ],
+  "search-cta-error-code": [
+   "toolkit/themes/shared/aboutNetError.css"
+  ],
+  "search-cta-learn-more": [
+   "toolkit/themes/shared/aboutNetError.css"
+  ],
+  "search-cta-loading": [
+   "toolkit/themes/shared/aboutNetError.css"
+  ],
+  "search-cta-loading-icon": [
+   "toolkit/themes/shared/aboutNetError.css"
+  ],
+  "search-cta-offline": [
+   "toolkit/themes/shared/aboutNetError.css"
+  ],
+  "side-by-side-content-lead": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "side-by-side-widgets-lead": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "site-container-editor": [
+   "browser/themes/shared/usercontext/container-editor.css"
+  ],
+  "site-container-error": [
+   "browser/themes/shared/usercontext/container-editor.css"
+  ],
+  "site-container-field": [
+   "browser/themes/shared/usercontext/container-editor.css"
+  ],
+  "smart-form-fill-sources": [
+   "toolkit/components/satchel/autocomplete-row-item/autocomplete-row-item.css"
+  ],
+  "source-favicon": [
+   "toolkit/components/satchel/autocomplete-row-item/autocomplete-row-item.css"
+  ],
+  "source-label": [
+   "toolkit/components/satchel/autocomplete-row-item/autocomplete-row-item.css"
+  ],
+  "source-pill": [
+   "toolkit/components/satchel/autocomplete-row-item/autocomplete-row-item.css"
+  ],
+  "sources-label": [
+   "toolkit/components/satchel/autocomplete-row-item/autocomplete-row-item.css"
+  ],
+  "sources-list": [
+   "toolkit/components/satchel/autocomplete-row-item/autocomplete-row-item.css"
+  ],
+  "sources-value": [
+   "toolkit/components/satchel/autocomplete-row-item/autocomplete-row-item.css"
+  ],
+  "space": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "spaces": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "spaces-container": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "spaces-frame": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "spaces-tab": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "spaces-tab-icon": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "spaces-tablist": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "spaces-tablist-slot": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "spaces-track": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "stock-ticker--small": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "stock-ticker-action": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "stock-ticker-added": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "stock-ticker-added--confirming": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "stocks-heading": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "stocks-list--small": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "stocks-list--watchlist": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "stocks-list-button": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "stocks-search": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "stocks-search-form": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "stocks-search-header": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "stocks-search-input": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "stocks-search-message": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "stocks-search-results": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "stocks-small-symbol": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "swgt-create-all-icon": [
+   "browser/themes/shared/smartwindowGroupTabs.css"
+  ],
+  "swgt-group-icon": [
+   "browser/themes/shared/smartwindowGroupTabs.css"
+  ],
+  "tab-selector-dialog": [
+   "browser/components/aiwindow/ui/components/ai-sff-tab-selector/ai-sff-tab-selector.css"
+  ]
+ },
+ "vardefs_removed": {
+  "--panel-background": [
+   "toolkit/themes/shared/global-shared.css"
+  ]
+ },
+ "vardefs_added": {
+  "--carousel-controls-space": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "--center-large-glow-color": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "--col-span-20": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "--focus-ring-clip-margin": [
+   "browser/components/sidebar/sidebar-main.css"
+  ],
+  "--large": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "--multi-select-card-background-color": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "--multi-select-notice-background-color": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "--multi-select-notice-border-color": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "--multi-select-notice-icon-color": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "--newtab-layout-panel-background": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "--onboarding-dark-backdrop-color": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "--panel-icon-fill": [
+   "toolkit/themes/shared/popup.css"
+  ],
+  "--sidebar-divider-color": [
+   "browser/themes/shared/sidebar.css"
+  ],
+  "--sidebar-divider-image": [
+   "browser/themes/shared/sidebar.css"
+  ],
+  "--sidebar-divider-position": [
+   "browser/themes/shared/sidebar.css"
+  ],
+  "--sidebar-divider-size": [
+   "browser/themes/shared/sidebar.css"
+  ],
+  "--sidebar-launcher-surface-color": [
+   "browser/themes/shared/sidebar.css"
+  ],
+  "--stocks-small-change-font-size": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "--stocks-small-indicator-icon-size": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "--stocks-small-indicator-size": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "--tab-context-line-block-offset": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "--tab-group-label-container-size": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "--tab-padding-block-end": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "--tab-padding-block-start": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "--toolbarbutton-icon-size": [
+   "browser/themes/shared/toolbarbuttons.css"
+  ]
+ },
+ "words_gone": [
+  "--input-background",
+  "--panel-background",
+  "--swgt-swatch-color",
+  "ABSL_ATTRIBUTE_SECTION_VARIABLE",
+  "AMTELEMETRY_ADDONS_BUILDER_ENABLED",
+  "AddonRollbackAction",
+  "AddonRolloutAction",
+  "AddonRolloutError",
+  "AddonStudyEnrollError",
+  "AddonStudyList",
+  "AddonStudyListItem",
+  "AddonStudyUpdateError",
+  "AllowDeny",
+  "Asynchrnously",
+  "BUTTON_ITEM_ID",
+  "BadNoRecipesArg",
+  "BaseStudyAction",
+  "BranchedAddonStudyAction",
+  "Briefing",
+  "BriefingCard",
+  "CARD_GRID",
+  "CHROME_EXTRA",
+  "CHROME_LOCATIONBAR",
+  "CHROME_MENUBAR",
+  "CHROME_PERSONAL_TOOLBAR",
+  "CHROME_SCROLLBARS",
+  "CHROME_WINDOW_CLOSE",
+  "CITY_IATA_CODES",
+  "CTA_MONITOR",
+  "CTA_RELAY",
+  "CURATED_RECOMMENDATIONS_FEED_URL",
+  "CardSections_PREF_TOPICS_ENABLED",
+  "Cities",
+  "ConsoleLogAction",
+  "Counter-translate",
+  "DAILY_BRIEFING",
+  "DEFAULT_TIMEOUT_MS",
+  "DEFAULT_WINDOWS_LAUNCH_ON_LOGIN_ALREADY_APPLIED_PREF",
+  "DEFAULT_WINDOWS_LAUNCH_ON_LOGIN_NIMBUS_FEATURE_ID",
+  "DEFAULT_WINDOWS_LAUNCH_ON_LOGIN_PREF",
+  "DefaultWindowsLaunchOnLogin",
+  "EMPTY_BRIEFING",
+  "ENGINE_TIMEOUT_MS",
+  "Egines",
+  "ElementCSSInlineStyle",
+  "FORWARDED",
+  "FOURTEEN_DAYS_IN_MS",
+  "FfiConverterSequenceTypeGuid",
+  "FfiConverterSequenceTypeTabsGuid",
+  "FfiConverterTypeGuid",
+  "FfiConverterTypeTabsGuid",
+  "Fx154",
+  "GET_LLM_TELEMETRY_DATA_BY_CONV_ID",
+  "GeckoViewPdfjs",
+  "GeckoViewPdfjsChild",
+  "GeckoViewPdfjsParent",
+  "GetAddonStudyList",
+  "GetFormData",
+  "GetPreferenceStudyList",
+  "GetRawData",
+  "GetViewUpdate",
+  "Hardcoding",
+  "INFOBAR_LAUNCH_ON_LOGIN",
+  "INFOBAR_LAUNCH_ON_LOGIN_FINAL",
+  "INTENT_OPTIONS_FALLBACK",
+  "Increasing",
+  "Leaderboard",
+  "MAKE",
+  "MAX_WATCH_URLS",
+  "MEMORIES_RELEVANT_CONTEXT",
+  "MESSAGE_ORDINAL_INDEX",
+  "Machine-readable",
+  "MaybeRejectWithNotSupportedError",
+  "MozAds",
+  "MozSplitViewWrapper",
+  "NER_OPTIONS_FALLBACK",
+  "NEST_MEDIA_QUERIES_COMMENT",
+  "NormandyAddonManager",
+  "OPT_OUT_STUDIES_ENABLED_PREF",
+  "OUTPUT_FILENAME",
+  "PREF_AD_SIZE_LEADERBOARD",
+  "PREF_AMTELEMETRY_ADDONS_BUILDER",
+  "PREF_DAILY_BRIEF_ENABLED",
+  "PREF_DAILY_BRIEF_SECTIONID",
+  "PREF_REDACT_NEWTAB_PING_ENABLED",
+  "PROPERTIES",
+  "PROTOBUF_ENABLE_MESSAGE_GLOBALS",
+  "PROTOBUF_ENABLE_STABLE_EXPERIMENTS",
+  "Pdfjs",
+  "PdfjsChild",
+  "PdfjsContextMenu",
+  "PdfjsParent",
+  "Pills",
+  "PowerPC",
+  "PreferenceExperimentAction",
+  "PreferenceRollbackAction",
+  "PreferenceRolloutAction",
+  "PreferenceStudyList",
+  "PreferenceStudyListItem",
+  "QUERY_STRIPPING_STRIP_ON_SHARE",
+  "RESPONSE_EVENTS",
+  "Redactions",
+  "Redacts",
+  "RefSetCache",
+  "RemoveAddonStudy",
+  "RemovePreferenceStudy",
+  "Rollback",
+  "SCROLL_TELEMETRY_THRESHOLD",
+  "SHIELD",
+  "SURE",
+  "SearchModeSwitcherL10n",
+  "Session-level",
+  "SessionStoreInternal",
+  "Shield-specific",
+  "ShieldPreferences",
+  "Soccer",
+  "TIMEOUT_PREF",
+  "TIMESTAMP_DISPLAY_DURATION",
+  "TabsGuid",
+  "UI-only",
+  "Unchanged",
+  "Unenrolling",
+  "Unenrolls",
+  "Ungraduated",
+  "UpdateAddonStudyList",
+  "UpdatePreferenceStudyList",
+  "UpdatingElement",
+  "UrlbarContentURIUtils",
+  "WCSMerinoClient",
+  "WELL",
+  "WINDOW_OPEN_FEATURES_MAP",
+  "WORLD_CUP_LIVE",
+  "WORLD_CUP_MATCHES",
+  "WORLD_CUP_PREF",
+  "WORLD_CUP_TOOLS",
+  "Web_Components",
+  "WidgetsSidebar_PREF_WIDGETS_ENABLED",
+  "XPCOM-backed",
+  "_LAST_ACTION_CLOSED_TAB",
+  "_LAST_ACTION_CLOSED_WINDOW",
+  "__powerpc__",
+  "__webpack_exports__version",
+  "_addClosedAction",
+  "_addonBuilder",
+  "_allowTabChange",
+  "_allowTransparentBrowser",
+  "_asyncTabSwitching",
+  "_avoidSingleSelectedTab",
+  "_awaitingToggleCaretBrowsingPrompt",
+  "_beginRemoveTab",
+  "_blurTab",
+  "_browserEpochs",
+  "_browserSHistoryListener",
+  "_browserSetState",
+  "_browserWindows",
+  "_capClosedWindows",
+  "_checkIfShouldTriggerTabSelectMessage",
+  "_cleanupOldData",
+  "_cleanupOrphanedClosedGroups",
+  "_clearRestoringWindows",
+  "_closedObjectsChanged",
+  "_closedTabsFromAllWindowsEnabled",
+  "_closedTabsFromClosedWindowsEnabled",
+  "_closingTabMap",
+  "_cmdLineHadURLOnStartup",
+  "_collectClosedTabsForTabGroup",
+  "_collectSplitViewDataForTabGroup",
+  "_collectWindowData",
+  "_considerTemporaryError",
+  "_considerTemporaryFailure",
+  "_crashedBrowsers",
+  "_createBrowserForTab",
+  "_createFindBar",
+  "_createLazyBrowser",
+  "_createTabGroup",
+  "_createTabSplitView",
+  "_createTabsForSavedOrClosedTabGroup",
+  "_currentData",
+  "_days",
+  "_defaultDropLinkHandler",
+  "_defaultOpacity",
+  "_defaultThickness",
+  "_deferredAllWindowsRestored",
+  "_deferredInitialState",
+  "_deferredInitialized",
+  "_determineURIToLoad",
+  "_dynamicViewUpdatePromise",
+  "_endMultiSelectChange",
+  "_ensureNoNullsInTabDataList",
+  "_environment",
+  "_eventHandler",
+  "_fireTabOpen",
+  "_forgetTabsWithUserContextId",
+  "_formatTabStateForSavedGroup",
+  "_freeHighlight",
+  "_freeHighlightClipId",
+  "_freeHighlightId",
+  "_generateUniquePanelID",
+  "_generateWindowID",
+  "_getActiveURLFromTabData",
+  "_getClonedDataForWindow",
+  "_getClosedTabStateFromUnifiedIndex",
+  "_getStateForClosedTabsAndClosedGroupTabs",
+  "_getTabProgressFilter",
+  "_getTabProgressListener",
+  "_getWindowDimension",
+  "_getWindowState",
+  "_globalState",
+  "_handleClosedWindows",
+  "_hasBeforeUnload",
+  "_hasScrolledForSession",
+  "_hasSingleTabWithURL",
+  "_idsByName",
+  "_imageId",
+  "_initPrefs",
+  "_initializeGroupTabsButtonOnToolbox",
+  "_innerWidth",
+  "_insertBrowser",
+  "_isCmdLineEmpty",
+  "_isLTR",
+  "_isNewTabURL",
+  "_isUserConfiguredRestore",
+  "_isWindowLoaded",
+  "_kickOffBrowserLoad",
+  "_lastClosedActions",
+  "_lastFindValue",
+  "_listenForNavigations",
+  "_match",
+  "_max_tabs_undo",
+  "_max_windows_undo",
+  "_mayDiscardBrowser",
+  "_mayTabBeMultiselected",
+  "_maybeRequestReplyFromRemoteContent",
+  "_migrateSplitViewIds",
+  "_months",
+  "_multiSelectedTabsSet",
+  "_neccessarily_",
+  "_needsRestorePage",
+  "_nextClosedId",
+  "_nextWindowID",
+  "_notificationEnableDelay",
+  "_notifyOfClosedObjectsChange",
+  "_notifyOfSavedTabGroupsChange",
+  "_openWindowWithState",
+  "_orderedBrowserWindows",
+  "_parentHeight",
+  "_parentWidth",
+  "_parts",
+  "_prepDataForDeferredRestore",
+  "_prepWindowToRestoreInto",
+  "_prepareClosedTabOptions",
+  "_recentCrashes",
+  "_recordSavedTabGroupState",
+  "_reflectingProperties",
+  "_regex_shortenURLForTabLabel",
+  "_remoteSVGIconDecoding",
+  "_removeClosedAction",
+  "_removeClosedWindow",
+  "_removeDuplicateTabs",
+  "_removeExplicitlyClosedTabs",
+  "_removeSavedTabGroupFromClosedWindow",
+  "_resetClosedTabIds",
+  "_resetLocalTabRestoringState",
+  "_resetRestoringState",
+  "_resetTabRestoringState",
+  "_resolveClosedDataSource",
+  "_restoreCount",
+  "_restoreCount--",
+  "_restoreHistory",
+  "_restoreHistoryComplete",
+  "_restoreLastWindow",
+  "_restoreListeners",
+  "_restoreTabContent",
+  "_restoreTabContentComplete",
+  "_restoreTabContentStarted",
+  "_restoreTabEntry",
+  "_restoreWindowsFeaturesAndTabs",
+  "_restoreWindowsInReversedZOrder",
+  "_restoreWithoutRestart",
+  "_restore_on_demand",
+  "_saveOpenTabGroupsOnClose",
+  "_saveableClosedWindowData",
+  "_scandCache",
+  "_selectedTab",
+  "_sendRestoreCompletedNotifications",
+  "_sendRestoreHistory",
+  "_sendRestoreTabContent",
+  "_sendTabRestoredNotification",
+  "_sendWindowRestoredNotification",
+  "_sendWindowRestoringNotification",
+  "_sendWindowStateBusyEvent",
+  "_sendWindowStateReadyEvent",
+  "_sessionInitialized",
+  "_sessionStartTime",
+  "_setFindbarData",
+  "_setTabLabel",
+  "_setTabProgressListener",
+  "_setWindowStateBusy",
+  "_setWindowStateBusyValue",
+  "_setWindowStateReady",
+  "_setupInitialBrowserAndTab",
+  "_shouldExposeContentTitle",
+  "_shouldExposeContentTitlePbm",
+  "_shouldRestoreLastSession",
+  "_shouldSaveTab",
+  "_shouldSaveTabState",
+  "_showTabCardPreview",
+  "_startMultiSelectChange",
+  "_startRemoveTabs",
+  "_startRemoveTabsReturnValue",
+  "_statesToRestore",
+  "_swapBrowserDocShells",
+  "_swapRegisteredOpenURIs",
+  "_switchToNextMultiSelectedTab",
+  "_tPos",
+  "_tabClosingByWindowMap",
+  "_tabContextMenuTranslated",
+  "_tabGroupsEnabled",
+  "_tabInfo",
+  "_tabNotificationDeck",
+  "_tabStateRestorePromises",
+  "_tabStateToRestore",
+  "_tabsRestoringCount",
+  "_tabsRestoringCount--",
+  "_trimSavedTabGroupMetadataInClosedWindow",
+  "_uniquePanelIDCounter",
+  "_updateMultiselectedTabCloseButtonTooltip",
+  "_updatePrefsForExistingRollout",
+  "_updateSessionStartTime",
+  "_updateTabBarForPinnedTabs",
+  "_updateTabsAfterInsert",
+  "_updateVisibleNotificationBox",
+  "_updateWindowFeatures",
+  "_updateWindowRestoreState",
+  "_verifyRolloutPrefs",
+  "_waitForStateStop",
+  "_windowBusyStates",
+  "a3c6a89",
+  "aForStorage",
+  "action-log-checked-world-cup-live",
+  "action-log-checking-world-cup-live",
+  "action-log-searched-world-cup-matches",
+  "action-log-searching-world-cup-matches",
+  "add-",
+  "addon-branch",
+  "addon-does-not-exist",
+  "addon-id-changed",
+  "addon-id-mismatch",
+  "addon-rollback",
+  "addon-rollout",
+  "addon-study",
+  "addonObj",
+  "addon_rollback",
+  "addon_rollout",
+  "address-capture-never-save-button",
+  "adjustedPosition",
+  "aiwindow-has-nav-forward",
+  "aiwindow-new-window",
+  "allowsWidget",
+  "appendAddonID",
+  "appendAddonSubsectionTitle",
+  "appendHeadingName",
+  "applyDynamicTypeViewUpdate",
+  "applyNormandyChanges",
+  "appmenu-referrals",
+  "appmenuitem-share-firefox-title",
+  "arguments-invalid",
+  "arguments_invalid",
+  "arrray",
+  "attrsToRemove",
+  "book-keeping",
+  "briefing",
+  "briefing-card",
+  "briefing-card-context-menu-button",
+  "briefing-card-header",
+  "briefing-card-headline",
+  "briefing-card-headline-footer",
+  "briefing-card-headline-icon",
+  "briefing-card-headline-link",
+  "briefing-card-headline-source",
+  "briefing-card-headline-title",
+  "briefing-card-headlines",
+  "briefing-card-menu",
+  "briefing-card-timestamp",
+  "briefing-card-title",
+  "briefingHeadlines",
+  "briefingLastUpdated",
+  "capabilities_mismatch",
+  "capability-mismatch",
+  "cbInstall",
+  "changeThickness",
+  "chromeclass-directories",
+  "chromeclass-location",
+  "chromeclass-menubar",
+  "chromehidden",
+  "colorVar",
+  "commited",
+  "configureScheduleData",
+  "conflictError",
+  "conflicting-addon-id",
+  "conflictingPrefs",
+  "conflictingRollout",
+  "console-log",
+  "construct-stylesheets",
+  "createAddonSection",
+  "createFreeOutlines",
+  "createOutlines",
+  "d553f8-709f-4713-892b-c46926003d23",
+  "daily-briefing",
+  "dailyBrief",
+  "dailyBriefEnabled",
+  "dailyBriefSectionId",
+  "dailyBriefing",
+  "debounceScroll",
+  "deviceAppearanceHandler",
+  "dialog-actions",
+  "dictMap",
+  "disableLaunchOnLoginPrompt",
+  "docPageInfos",
+  "dotted-path",
+  "down-level",
+  "downloadDeferred",
+  "ds-card-daily-brief-topic",
+  "dummyOperatorList",
+  "encoderDetails",
+  "encoderReady",
+  "encoderRevision",
+  "endHighlight",
+  "endpointBase",
+  "errorExtra",
+  "exifOffsets",
+  "existingManagedPrefs",
+  "existingPrefType",
+  "existingProbabilities",
+  "existingPrompts",
+  "existingRows",
+  "exp-highpop",
+  "experimentDocumentUrl",
+  "experimentPromises",
+  "extensionDetails",
+  "extensions-panel-empty-illustration",
+  "extraThickness",
+  "extrachrome",
+  "extractStructuredDataTypes",
+  "fallbackOptions",
+  "feature-detect",
+  "fetch-figma-variables",
+  "fetchMatches",
+  "filereader",
+  "filter-error",
+  "filter-mismatch",
+  "filter_mismatch",
+  "filteredTimeZones",
+  "focusOutlines",
+  "footerItem",
+  "for-of",
+  "form-helper-text",
+  "form-textarea",
+  "formDataUpdatePromise",
+  "formattedURL",
+  "from-width",
+  "fromClip",
+  "gBestOnnxBackend",
+  "general-opt-out",
+  "getAddonStudyList",
+  "getBriefingData",
+  "getContextById",
+  "getFailedInitializationResult",
+  "getFormFieldClassifications",
+  "getFormMetadata",
+  "getLocalized",
+  "getMoreURL",
+  "getPreferenceStudyList",
+  "getRawData",
+  "getRelevantTabData",
+  "getRelevantTabsForForms",
+  "getRotation",
+  "getURIUtils",
+  "glyphStream",
+  "gmpPlugins",
+  "gmpPluginsPromise",
+  "grew",
+  "groupTabsButton",
+  "groupTabsEnabled",
+  "handleAlertInput",
+  "handleFrequencyChange",
+  "handleMonitorNameInput",
+  "handlePendingUrlInput",
+  "handlePendingUrlKeydown",
+  "handleTimeChange",
+  "handleWeekdayChange",
+  "hasAddonData",
+  "hasBriefingHeadlines",
+  "hasNoPendingError",
+  "hasUsedPort",
+  "hash_algorithm",
+  "headDetails",
+  "headReady",
+  "headRevision",
+  "headline-counter",
+  "headlineCount",
+  "helpus-referrals",
+  "highlightDiv",
+  "highlightId",
+  "highlightMove",
+  "highlightOutlines",
+  "iconLetter",
+  "idMatches",
+  "idOrCityMatch",
+  "idsByName",
+  "inference-child",
+  "initEncoderPromise",
+  "initHeadPromise",
+  "initializationResults",
+  "initializeController",
+  "initializeDocument",
+  "install-failure",
+  "installDeferred",
+  "installedId",
+  "isCurrentTrackAvailable",
+  "isCurrentUpdate",
+  "isDailyBrief",
+  "isFreeHighlight",
+  "isHeadline",
+  "isHighPopulation",
+  "isInitializationSuccessful",
+  "isKeyboardAccess",
+  "isNewWindow",
+  "isOption",
+  "isOrtUnavailable",
+  "isPasswordInput",
+  "isPastShutdownConfirmed",
+  "isTelemetryEnvironmentEnabled",
+  "isWebVTTSupported",
+  "isnt",
+  "launch-on-login-infobar-confirm-button",
+  "launch-on-login-infobar-final-message",
+  "launch-on-login-infobar-final-reject-button",
+  "launch-on-login-infobar-message",
+  "launch-on-login-infobar-reject-button",
+  "launch-on-login-learnmore",
+  "leaderboardPressed",
+  "level--",
+  "lightweightThemes",
+  "loadCharProcsPromise",
+  "locationBarHidden",
+  "locationbar",
+  "make-firefox-automatically-open-when-you-start",
+  "markedContentData",
+  "maxJPXArea",
+  "memories-relevant-context",
+  "menu-application-referrals",
+  "menuOption",
+  "mergedProbabilities",
+  "mergedPrompts",
+  "messaging_experiment",
+  "metadata-mismatch",
+  "metod",
+  "mid-run",
+  "migration-removing-unbranched-action",
+  "migration02RemoveOldAddonStudyAction",
+  "milliseconds-since-epoch",
+  "modal-container",
+  "modal-content",
+  "modal-header",
+  "modal-title",
+  "monitorSchedule",
+  "moz-urlbars",
+  "mozUrlbar",
+  "multi-preference-experiment",
+  "multi-word",
+  "newDeadline",
+  "newFactor",
+  "newPrefSpecs",
+  "newRollout",
+  "newtab-clock-widget-search-no-results",
+  "newtab-daily-briefing-card-menu-dismiss",
+  "newtab-daily-briefing-card-timestamp",
+  "newtab-daily-briefing-card-title",
+  "newtab-stocks-menu-search",
+  "newtab_leaderboard",
+  "no-downgrade",
+  "no-recipes",
+  "notsignedin",
+  "novaMode",
+  "novaTranslate",
+  "nsITextToSubURI",
+  "nsURI",
+  "observePrefChange",
+  "oldPrefSpec",
+  "oldPrefSpecs",
+  "on-",
+  "onFailedInstall",
+  "onInitialize",
+  "onSuggestionFocus",
+  "opa",
+  "opt-out-study",
+  "optimistically",
+  "otherWindowGBrowser",
+  "outerHash",
+  "outlineId",
+  "outlinerForOutline",
+  "overrideContents",
+  "pageUrlErrors",
+  "personalbar",
+  "pictureStyle",
+  "piggy",
+  "piping",
+  "pre-fetched",
+  "pref-",
+  "pref-study",
+  "preference-rollback",
+  "preference-rollout",
+  "preferenceStudyDescription",
+  "preference_rollback",
+  "preferences-etp-custom-cookie-behavior-block-cross-site-cookies",
+  "prepareForSync",
+  "printui-landscape",
+  "printui-portrait",
+  "re-sample",
+  "realization",
+  "reckoned",
+  "recommendation_id",
+  "redactNewTabPingEnabled",
+  "redacted",
+  "referrals-section-header",
+  "reject-and-isolate-cookies",
+  "releaseReservedSpace",
+  "removeAddonStudy",
+  "removePreferenceStudy",
+  "renderAddonsObject",
+  "renderKeyValueObject",
+  "reportEnrollError",
+  "reportUpdateError",
+  "resetController",
+  "resolveViewUpdate",
+  "rollbacks",
+  "rolloutPrefType",
+  "rolloutSlug",
+  "rotateBbox",
+  "safeErrorMessage",
+  "sanitizedPreferenceName",
+  "sanitizedPreferenceValue",
+  "savedThickness",
+  "sectionRecs",
+  "securty",
+  "seenExperimentSlugs",
+  "seenRecipeIds",
+  "sendToWidget",
+  "sentinal",
+  "serializeBoxes",
+  "serializeOutlines",
+  "setColorAndOpacity",
+  "setContextMenuClassNames",
+  "setIsKeyboardAccess",
+  "setShowContextMenu",
+  "setShowTimestamp",
+  "setThickness",
+  "setTimeAgo",
+  "setting_styles",
+  "shouldMarkHeadlines",
+  "shouldRenderWidget",
+  "shouldRequestUpdate",
+  "shouldShowBriefingCard",
+  "shouldShowLabels",
+  "showTimestamp",
+  "signature-error",
+  "single-preference-experiment",
+  "smartwindow-group-tabs-button-inner",
+  "ss_duplicateTab",
+  "ss_forgetClosedTab",
+  "ss_forgetClosedTabById",
+  "ss_forgetClosedTabGroup",
+  "ss_forgetClosedWindow",
+  "ss_forgetClosedWindowById",
+  "ss_getBrowserState",
+  "ss_getClosedTabCount",
+  "ss_getClosedTabCountForWindow",
+  "ss_getClosedTabCountFromClosedWindows",
+  "ss_getClosedTabData",
+  "ss_getClosedTabDataForWindow",
+  "ss_getClosedTabDataFromClosedWindows",
+  "ss_getClosedTabGroups",
+  "ss_getClosedWindowCount",
+  "ss_getClosedWindowData",
+  "ss_getTabState",
+  "ss_getWindowById",
+  "ss_getWindowState",
+  "ss_init",
+  "ss_popLastClosedAction",
+  "ss_resetLastClosedActions",
+  "ss_restoreLastSession",
+  "ss_setBrowserState",
+  "ss_setTabState",
+  "ss_setWindowState",
+  "ss_undoCloseTab",
+  "ss_undoCloseWindow",
+  "ss_undoClosedTabFromClosedWindow",
+  "ssi_capClosedWindows",
+  "ssi_changeWindowStateBusyValue",
+  "ssi_clearRestoringWindows",
+  "ssi_collectWindowData",
+  "ssi_duplicateTab",
+  "ssi_forgetClosedTab",
+  "ssi_forgetClosedTabGroup",
+  "ssi_forgetClosedWindow",
+  "ssi_forgetSavedTabGroup",
+  "ssi_generateWindowID",
+  "ssi_getBrowserState",
+  "ssi_getClonedDataForWindow",
+  "ssi_getClosedTabCountForWindow",
+  "ssi_getClosedTabCountFromClosedWindows",
+  "ssi_getClosedTabData",
+  "ssi_getClosedTabDataForWindow",
+  "ssi_getClosedTabDataFromClosedWindows",
+  "ssi_getClosedTabForUnifiedIndex",
+  "ssi_getClosedTabGroups",
+  "ssi_getClosedWindowCount",
+  "ssi_getClosedWindowData",
+  "ssi_getClosedWindowDataByClosedId",
+  "ssi_getStateForClosedTabsAndClosedGroupTabs",
+  "ssi_getTabState",
+  "ssi_getTopWindow",
+  "ssi_getWindowById",
+  "ssi_getWindowDimension",
+  "ssi_getWindowState",
+  "ssi_getWindowStateData",
+  "ssi_handleClosedWindows",
+  "ssi_handleEvent",
+  "ssi_initRestoringState",
+  "ssi_isCmdLineEmpty",
+  "ssi_isWindowLoaded",
+  "ssi_needsRestorePage",
+  "ssi_observe",
+  "ssi_onClose",
+  "ssi_onLastWindowCloseGranted",
+  "ssi_onPrefChange",
+  "ssi_onPurgeDomainData",
+  "ssi_onPurgeSessionHistory",
+  "ssi_onQuitApplication",
+  "ssi_onQuitApplicationGranted",
+  "ssi_onTabAdd",
+  "ssi_onTabBrowserInserted",
+  "ssi_onTabClose",
+  "ssi_onTabGroupRemoveRequested",
+  "ssi_onTabHide",
+  "ssi_onTabRemove",
+  "ssi_onTabSelect",
+  "ssi_onTabShow",
+  "ssi_openWindowWithState",
+  "ssi_prepDataForDeferredRestore",
+  "ssi_prepWindowToRestoreInto",
+  "ssi_restoreDimensions",
+  "ssi_restoreLastSession",
+  "ssi_restoreNextTab",
+  "ssi_restoreWindow",
+  "ssi_restoreWindowFeatures",
+  "ssi_restoreWindows",
+  "ssi_sendRestoreCompletedNotifications",
+  "ssi_sendWindowStateBusyEvent",
+  "ssi_sendWindowStateReadyEvent",
+  "ssi_setBrowserState",
+  "ssi_setWindowState",
+  "ssi_setWindowStateBusy",
+  "ssi_setWindowStateReady",
+  "ssi_shouldSaveTab",
+  "ssi_shouldSaveTabState",
+  "ssi_shouldSaveTabsToGroup",
+  "ssi_undoCloseTab",
+  "ssi_undoCloseWindow",
+  "ssi_undoClosedTabFromClosedWindow",
+  "ssi_uninit",
+  "ssi_updateSessionStartTime",
+  "ssi_updateWindowFeatures",
+  "startHighlighting",
+  "stocks-title",
+  "study-",
+  "studyName",
+  "studyPromises",
+  "subclassers",
+  "swgt-swatch",
+  "tab-like",
+  "targetScale",
+  "telemetry-only",
+  "telemetryAddonBuilder",
+  "textbox-contextmenu-reveal-password",
+  "tilesWithFormat",
+  "time-input",
+  "timeAgo",
+  "timeSinceUpdate",
+  "to-width",
+  "toClip",
+  "toggle-group",
+  "toggle-group-input",
+  "toggle-group-label",
+  "toggle-group-label-iconic",
+  "toggleContextMenu",
+  "toggleContextMenuStyleSwitch",
+  "transpilation",
+  "trigeringPrincipal",
+  "trimWorldCupMatch",
+  "trump",
+  "undoNormandyChanges",
+  "uniffi_autofill_fn_method_addressesbridgedengine_prepare_for_sync",
+  "uniffi_autofill_fn_method_addressesbridgedengine_set_last_sync",
+  "uniffi_logins_fn_method_loginsbridgedengine_set_last_sync",
+  "uniffi_tabs_fn_method_tabsbridgedengine_prepare_for_sync",
+  "uniffi_tabs_fn_method_tabsbridgedengine_set_last_sync",
+  "uniffi_webext_storage_fn_method_webextstoragebridgedengine_prepare_for_sync",
+  "uniffi_webext_storage_fn_method_webextstoragebridgedengine_set_last_sync",
+  "uninstall-failed",
+  "unobtrusive",
+  "updateFailed",
+  "updateFormData",
+  "upgrade-required",
+  "url-chip",
+  "urlbar-result-menu-dont-show-flight-status",
+  "urlbar-result-menu-dont-show-sports",
+  "urlbar-searchbar",
+  "userSelectedTabs",
+  "using-constructed-stylesheets",
+  "using_the_lifecycle_callbacks",
+  "verifyActorForContext",
+  "versionMatches",
+  "view-time",
+  "viewAreaElementScrolled",
+  "waitForAutocompleteResultAt",
+  "waitForFormDataUpdate",
+  "waitForUpdate",
+  "wasHovered",
+  "wasNewWindow",
+  "webvtt",
+  "wicg",
+  "widgetsBeforeThisPosition",
+  "worldCupLive",
+  "worldCupMatches",
+  "world_cup_live",
+  "world_cup_matches",
+  "worldcup",
+  "would-be-no-op"
+ ],
+ "ccss_hits": {}
+}

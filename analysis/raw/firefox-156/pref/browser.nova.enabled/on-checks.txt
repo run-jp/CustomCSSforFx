@@ -1,0 +1,27 @@
+## identifiers that vanished entirely (ccss_hits)
+  [chromehidden 3 ['css/toolbars/addonbar_move_bookmarks_toolbar_to_bottom.css', 'css/toolbars/addonbar_move_bookmarks_toolbar_to_bottom_tabs_on_bottom_compatibility.css', 'css/toolbars/addonbar_status_in_addonbar.css']
+## #id / .class gone as that kind (word may survive)
+.tab-icon-stack 1 ['css/tabs/tab_audio_icon.css']
+.urlbarView-body-inner 3 ['css/locationbar/ac_popup_megabar_result_separator.css', 'css/locationbar/megabar_expanding_breakout_disabled.css', 'css/locationbar/urlbar_background_color_dark.css']
+## var() used by CCSS whose definition is gone
+## variables CCSS overrides that Firefox stopped reading
+--panel-background 1 ['css/generalui/popup_menus_menu_background.css']
+## [attr="true"] selectors vs toggleAttribute
+## #id/.class newly hidden by Firefox's own CSS (display: none)
+#nav-bar 76 ['config/color_variables_transparent.css', 'css/appbutton/appbutton_in_titlebar.css', 'css/appbutton/appbutton_in_titlebar_icon_only.css', 'css/appbutton/appbutton_on_navbar_color_aurora.css']
+    hidden by browser/themes/shared/browser-shared.css: :root:is([web-extension-popup-window], [chromeless-window]) #nav-bar
+## layout declarations (position/overflow/display/contain/box-sizing) changed for #id/.class CCSS uses
+#customization-container 2 ['css/tabs/tabs_below_main_content.css', 'css/toolbars/addonbar_move_bookmarks_toolbar_to_bottom.css']
+   - overflow: clip
+#nav-bar 76 ['config/color_variables_transparent.css', 'css/appbutton/appbutton_in_titlebar.css', 'css/appbutton/appbutton_in_titlebar_icon_only.css']
+   + display: none
+#sidebar-container 1 ['css/generalui/sidebar_show_on_hover.css']
+   - position: absolute
+.main-content 2 ['css/aboutpreferences/preferences_alternative_appearance.css', 'css/aboutpreferences/preferences_alternative_appearance_v2.css']
+   + overflow: visible
+.urlbar-input-box 2 ['css/locationbar/ac_popup_megabar_compact_results.css', 'css/locationbar/identitybox_colors.css']
+   + display: flex
+.urlbarView 10 ['css/locationbar/ac_popup_firefox_background_logo.css', 'css/locationbar/ac_popup_megabar_compact_results.css', 'css/locationbar/ac_popup_megabar_result_highlighting_aero.css']
+   + box-sizing: border-box
+   + display: flex
+   ~ display: none   (was block; order changed, .urlbarView in browser/themes/shared/urlbar/view-nova.css)

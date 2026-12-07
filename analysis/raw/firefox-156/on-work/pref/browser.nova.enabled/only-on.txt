@@ -1,0 +1,12 @@
+## #id / .class gone as that kind (word may survive)
+.tab-icon-stack 1 ['css/tabs/tab_audio_icon.css']
+.urlbarView-body-inner 3 ['css/locationbar/ac_popup_megabar_result_separator.css', 'css/locationbar/megabar_expanding_breakout_disabled.css', 'css/locationbar/urlbar_background_color_dark.css']
+## layout declarations (position/overflow/display/contain/box-sizing) changed for #id/.class CCSS uses
+#customization-container 2 ['css/tabs/tabs_below_main_content.css', 'css/toolbars/addonbar_move_bookmarks_toolbar_to_bottom.css']
+   - overflow: clip
+#sidebar-container 1 ['css/generalui/sidebar_show_on_hover.css']
+   - position: absolute
+.urlbarView 10 ['css/locationbar/ac_popup_firefox_background_logo.css', 'css/locationbar/ac_popup_megabar_compact_results.css', 'css/locationbar/ac_popup_megabar_result_highlighting_aero.css']
+   + box-sizing: border-box
+   + display: flex
+   ~ display: none   (was block; order changed, .urlbarView in browser/themes/shared/urlbar/view-nova.css)

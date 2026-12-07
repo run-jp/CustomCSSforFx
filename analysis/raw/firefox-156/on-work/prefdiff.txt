@@ -1,0 +1,31 @@
+## release default changed
+  browser.autocomplete.removeRecords.enabled: (none) -> false
+  browser.contentblocking.reject-and-isolate-cookies.preferences.ui.enabled: true -> (none)
+  browser.ipProtection.hasSeenFeature: (none) -> false
+  browser.ipProtection.l10nGateVersion: (none) -> 0
+  browser.ml.linkPreview.smokeTest.lastBuildID: (none) -> ""
+  browser.netError.searchCTA.connectivityFreshnessMs: (none) -> 60000
+  browser.netError.searchCTA.connectivityRecheckTimeoutMs: (none) -> 3000
+  browser.promo.relay.enabled: (none) -> true
+  browser.smartwindow.agent.toolbar.enabled: (none) -> false
+  browser.smartwindow.aiTabHistory.logLevel: (none) -> "Error"
+  browser.smartwindow.aiTabStore.logLevel: (none) -> "Error"
+  browser.smartwindow.aitab.enabled: (none) -> false
+  browser.smartwindow.aitab.viewerURL: (none) -> ""
+  browser.smartwindow.worldcup.enabled: false -> (none)
+  browser.smartwindow.worldcup.endpointURL: "https://merino.services.mozilla.com" -> (none)
+  browser.smartwindow.worldcup.timeoutMs: 2000 -> (none)
+  browser.startup.windowsLaunchOnLogin.disableLaunchOnLoginPrompt: (unresolved) -> (none)
+  browser.urlbar.newtab.featureGate: (none) -> false
+  browser.urlbar.searchModeSwitcher.skipTabStop: (none) -> false
+  identity.fxaccounts.pairing.version: (none) -> 1
+  identity.fxaccounts.telemetry.clientInfoPing.enabled: (none) -> true
+  lightweightThemes.getMoreURL: "https://addons.mozilla.org/%LOCALE%/firefox/themes" -> (none)
+## Nightly/early-beta default changed (release unchanged)
+  browser.contentblocking.reject-and-isolate-cookies.preferences.ui.enabled: true -> (none)
+  browser.netError.searchCTA.enabled: false -> true
+  browser.smartwindow.worldcup.enabled: false -> (none)
+  browser.smartwindow.worldcup.endpointURL: "https://merino.services.mozilla.com" -> (none)
+  browser.smartwindow.worldcup.timeoutMs: 2000 -> (none)
+  browser.startup.windowsLaunchOnLogin.disableLaunchOnLoginPrompt: (unresolved) -> (none)
+  lightweightThemes.getMoreURL: "https://addons.mozilla.org/%LOCALE%/firefox/themes" -> (none)

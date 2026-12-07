@@ -1,0 +1,71 @@
+## borrowed (CCSS reads, never sets: its look follows these changes)
+--button-text-color  [1 CCSS files: addonlists_show_buttons_instead_of_menu_popup.css]
+   - var(--urlbar-box-text-color)
+   + 
+--toolbarbutton-background-color-active  [1 CCSS files: toolbar_mode_icons_and_text.css]
+   - 
+   + var(--button-background-color-ghost-active)
+   resolved - #5a0002 | #f5f5f5 | #fafafa | <cycle --button-background-color> | SelectedItem | color-mix(in srgb, black 15%, transparent) | color-mix(in srgb, currentColor 13%, transparent) | color-mix(in srgb, currentColor 14%, transparent) | color-mix(in srgb, currentColor 15%, transparent)
+   resolved + color-mix(in srgb, currentColor 21%, #171519) | color-mix(in srgb, currentColor 21%, #23222b) | color-mix(in srgb, currentColor 21%, #25003e) | color-mix(in srgb, currentColor 21%, #42414d) | color-mix(in srgb, currentColor 21%, #a4000f) | color-mix(in srgb, currentColor 21%, Canvas) | color-mix(in srgb, currentColor 21%, light-dark(#F7F6FB, #131215)) | color-mix(in srgb, currentColor 21%, light-d
+--urlbarView-second-line-indent  [1 CCSS files: ac_popup_megabar_title_and_url_two_lines.css]
+   (definition text unchanged)
+   resolved - calc(0 + calc( calc((calc(max(26px, 1.4em) - 2 * (max(env(hairline), round(down, 1px, env(hairline))) + round(nearest, 0.125rem + calc(2 * max(env(hairline), round(down, 1px, env(hairline)))), 1px))) - 16px) / 2) + 4px + ((28px - 24px) / 2) ) + 12px) | calc(0 + calc( calc((calc(max(26px, 1.4em) - 2 * (max(env(hairline), round(down, 1px, env(hairline))) + round(nearest, 0.125rem + calc(2 * max(env(
+   resolved + calc(0 + calc( calc((calc(52px - 2 * (max(env(hairline), round(down, 1px, env(hairline))) + calc((52px - <cycle --urlbar-basic-component-size>) / 2))) - 16px) / 2) + 4px + ((28px - 24px) / 2) ) + 12px) | calc(0 + calc( calc((calc(52px - 2 * (max(env(hairline), round(down, 1px, env(hairline))) + calc((52px - <cycle --urlbar-basic-component-size>) / 2))) - 16px) / 2) + 4px + ((28px - 24px) / 2) ) + 
+--button-background-color-ghost-hover  [1 CCSS files: tab_audio_icon.css]
+   - 
+   + var(--button-background-color-active)
+   resolved - 
+   resolved + #3e0200 | ButtonFace | color-mix(in srgb, black 25%, transparent)
+   (only new values: probably a new context such as a new page, theme or window type)
+--toolbarbutton-background-color-hover  [1 CCSS files: toolbar_mode_icons_and_text.css]
+   - 
+   + var(--button-background-color-ghost-hover)
+   resolved - 
+   resolved + color-mix(in srgb, currentColor 14%, #171519) | color-mix(in srgb, currentColor 14%, #23222b) | color-mix(in srgb, currentColor 14%, #25003e) | color-mix(in srgb, currentColor 14%, #42414d) | color-mix(in srgb, currentColor 14%, #a4000f) | color-mix(in srgb, currentColor 14%, Canvas) | color-mix(in srgb, currentColor 14%, light-dark(#F7F6FB, #131215)) | color-mix(in srgb, currentColor 14%, light-d
+   (only new values: probably a new context such as a new page, theme or window type)
+--urlbar-height  [1 CCSS files: megabar_expanding_breakout_disabled.css]
+   - 
+   + 52px
+   (only new values: probably a new context such as a new page, theme or window type)
+--urlbar-input-container-padding  [1 CCSS files: megabar_expanding_breakout_disabled.css]
+   - 
+   + calc((var(--urlbar-height) - var(--urlbar-basic-component-size)) / 2)
+   resolved - 
+   resolved + calc((52px - calc(52px - 2 * (max(env(hairline), round(down, 1px, env(hairline))) + <cycle --urlbar-input-container-padding>))) / 2) | calc((52px - calc(52px - 2 * <cycle --urlbar-input-container-padding>)) / 2) | calc((52px - calc(max(26px, 1.4em) - 2 * (max(env(hairline), round(down, 1px, env(hairline))) + <cycle --urlbar-input-container-padding>))) / 2) | calc((52px - calc(max(26px, 1.4em) - 2 
+   (only new values: probably a new context such as a new page, theme or window type)
+## overridden (CCSS sets these itself)
+--background-color-canvas  [2 CCSS files]
+   (definition text unchanged)
+   resolved - #5a0002 | #fafafa | <cycle --button-background-color> | SelectedItem | SelectedItemText | color-mix(in srgb, black 15%, transparent) | color-mix(in srgb, currentColor 14%, transparent)
+   resolved + color-mix(in srgb, currentColor 15%, transparent) | color-mix(in srgb, currentColor 7%, transparent) | hsla(0, 0%, 40%, 0.85) | inherit | light-dark(#F5ECFF, #171519) | light-dark(#F5ECFF, #23222b) | light-dark(#F5ECFF, #271C48)
+--button-background-color-hover  [1 CCSS files]
+   - var(--button-background-color)
+   + 
+   resolved - #f5f5f5 | #fafafa | <cycle --button-background-color-hover> | <cycle --button-background-color> | ButtonFace | color-mix(in srgb, currentColor 13%, transparent) | color-mix(in srgb, currentColor 15%, transparent) | color-mix(in srgb, currentColor 7%, transparent) | light-dark(#F5ECFF, #171519) | light-dark(#F5ECFF, #23222b) | light-dark(oklch(97% 0.05 290), #171519) | light-dark(oklch(97% 0.05 290
+   resolved + 
+--button-border  [1 CCSS files]
+   - none
+   + 
+   resolved - none
+   resolved + 
+--button-icon-fill  [1 CCSS files]
+   - 
+   + var(--button-text-color) | var(--button-text-color-disabled) | var(--panel-icon-fill)
+   resolved - #5a0002 | #fafafa | <cycle --button-background-color> | SelectedItemText | color-mix(in srgb, black 15%, transparent) | color-mix(in srgb, black 20%, AccentColor) | color-mix(in srgb, black 20%, ButtonText) | color-mix(in srgb, black 20%, light-dark(#3246B0, #4CC4E1)) | color-mix(in srgb, black 20%, light-dark(#3246B0, oklch(76% 0.14 205))) | color-mix(in srgb, black 20%, light-dark(#67666A, #2524
+   resolved + <cycle --button-background-color-primary-hover> | GrayText | color-mix(in srgb, currentColor 7%, transparent) | light-dark(#42121F, #FFD9DF) | light-dark(#42121F, oklch(90% 0.1 15)) | light-dark(#5939A8, #B89CFF) | light-dark(#5939A8, oklch(76% 0.2 290)) | light-dark(#961E3D, #FF8998) | light-dark(#961E3D, oklch(76% 0.17 15)) | light-dark(#C52D4F, #FF8998) | light-dark(#C52D4F, oklch(76% 0.17 15))
+--button-size-icon-small  [1 CCSS files]
+   - var(--size-item-medium)
+   + 
+--button-text-color-hover  [1 CCSS files]
+   - var(--urlbar-box-text-color-hover)
+   + 
+--panel-background-color  [1 CCSS files]
+   (definition text unchanged)
+   resolved - #5a0002 | #fafafa | <cycle --button-background-color> | SelectedItem | SelectedItemText | color-mix(in srgb, black 15%, transparent) | color-mix(in srgb, currentColor 14%, transparent)
+   resolved + ButtonText | color-mix(in srgb, currentColor 7%, transparent) | light-dark(#764EDD, #9871FF) | light-dark(#764EDD, oklch(69% 0.22 290)) | light-dark(#961E3D, #FF8998) | light-dark(#961E3D, oklch(76% 0.17 15)) | light-dark(#C52D4F, #FF8998)
+--button-font-size-small  [1 CCSS files]
+   - 
+   + none
+   resolved - 
+   resolved + none
+   (only new values: probably a new context such as a new page, theme or window type)

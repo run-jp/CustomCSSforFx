@@ -1,0 +1,24 @@
+## identifiers that vanished entirely (ccss_hits)
+  --urlbarView-second-line-indent 1 ['css/locationbar/ac_popup_megabar_title_and_url_two_lines.css']
+## #id / .class gone as that kind (word may survive)
+.urlbarView-body-inner 3 ['css/locationbar/ac_popup_megabar_result_separator.css', 'css/locationbar/megabar_expanding_breakout_disabled.css', 'css/locationbar/urlbar_background_color_dark.css']
+.urlbarView-userContext-icon 1 ['css/locationbar/ac_popup_megabar_title_and_url_two_lines.css']
+.urlbarView-userContext-iconMode 1 ['css/locationbar/ac_popup_megabar_title_and_url_two_lines.css']
+.urlbarView-userContext-textMode 1 ['css/locationbar/ac_popup_megabar_title_and_url_two_lines.css']
+## var() used by CCSS whose definition is gone
+--urlbarView-second-line-indent  1 ['css/locationbar/ac_popup_megabar_title_and_url_two_lines.css']
+## #id/.class newly hidden by Firefox's own CSS (display: none)
+#appMenu-fxa-label2 2 ['css/appbutton/appbutton_popup_icons.css', 'css/appbutton/appbutton_popup_icons_colorized.css']
+    hidden by browser/themes/shared/customizableui/panelUI-shared.css: #appMenu-fxa-status2:not([fxastatus]) > #appMenu-fxa-label2
+## layout declarations (position/overflow/display/contain/box-sizing) changed for #id/.class CCSS uses
+#browser 2 ['css/tabs/tabs_below_main_content.css', 'css/toolbars/addonbar_move_bookmarks_toolbar_to_bottom.css']
+   + box-sizing: border-box
+   + display: flex
+.panel-header 2 ['css/buttons/unified_extensions_button_popup_icons_only.css', 'css/buttons/unified_extensions_button_popup_icons_only_horizontal.css']
+   + overflow: hidden
+   + position: absolute
+.urlbarView 10 ['css/locationbar/ac_popup_firefox_background_logo.css', 'css/locationbar/ac_popup_megabar_compact_results.css', 'css/locationbar/ac_popup_megabar_result_highlighting_aero.css']
+   + box-sizing: border-box
+   + display: flex
+.urlbarView-row-body-top 1 ['css/locationbar/ac_popup_megabar_title_and_url_two_lines.css']
+   + display: grid

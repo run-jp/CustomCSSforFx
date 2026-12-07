@@ -1,0 +1,50 @@
+# sidebar.revamp
+## files mentioning it (23)
+   browser/app/profile/firefox.js
+   browser/base/content/browser-sets.js
+   browser/base/content/browser.js
+   browser/base/content/webext-panels.css
+   browser/base/content/webext-panels.js
+   browser/components/ProfileDataUpgrader.sys.mjs
+   browser/components/aboutwelcome/content/aboutwelcome.bundle.js
+   browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.bundle.js
+   browser/components/customizableui/CustomizableUI.sys.mjs
+   browser/components/customizableui/CustomizableWidgets.sys.mjs
+   browser/components/customizableui/ToolbarContextMenu.sys.mjs
+   browser/components/genai/GenAI.sys.mjs
+   browser/components/genai/chat.css
+   browser/components/genai/chat.js
+   browser/components/preferences/config/tabs-browsing.mjs
+   browser/components/sidebar/SidebarManager.sys.mjs
+   browser/components/sidebar/browser-sidebar.js
+   browser/themes/shared/browser-colors.css
+   browser/themes/shared/places/sidebar.css
+   browser/themes/shared/sidebar.css
+   browser/themes/shared/tabbrowser/content-area.css
+   browser/themes/shared/toolbarbutton-icons.css
+   toolkit/components/messaging-system/lib/SpecialMessageActions.sys.mjs
+## CSS, pref on: 8 identifiers, 5 used by CCSS
+   #navigator-toolbox                            css/appbutton/appbutton_in_titlebar.css css/appbutton/appbutton_in_titlebar_autocolor.css css/appbutton/appbutton_in_titlebar_autocolor57p.css css/appbutton/appbutton_in_titlebar_icon_only.css …+55
+   #sidebar                                      css/generalui/sidebar_appearance_dark.css css/generalui/sidebar_appearance_dark_v2.css css/generalui/sidebar_appearance_grey.css css/generalui/sidebar_appearance_grey_v2.css …+4
+   #sidebar-box                                  css/generalui/sidebar_header_icons_colorized.css css/generalui/sidebar_header_lwtheme.css css/generalui/sidebar_show_on_hover.css css/generalui/sidebar_width_unrestricted.css
+   #sidebar-button                               css/buttons/custom_backforward_connected_to_location_bar.css css/buttons/icons_colorized.css css/buttons/icons_custom_icons.css css/buttons/icons_custom_icons_crystal.css …+18
+   .browserContainer                             css/generalui/findbar_close_at_findbars_start.css css/generalui/findbar_compact.css css/generalui/findbar_on_top.css css/toolbars/addonbar_move_bookmarks_toolbar_to_bottom_tabs_on_bottom_compatibility.css …+1
+## CSS, pref off: 6 identifiers, 3 used by CCSS
+   #sidebar-box                                  css/generalui/sidebar_header_icons_colorized.css css/generalui/sidebar_header_lwtheme.css css/generalui/sidebar_show_on_hover.css css/generalui/sidebar_width_unrestricted.css
+   #sidebar-button                               css/buttons/custom_backforward_connected_to_location_bar.css css/buttons/icons_colorized.css css/buttons/icons_custom_icons.css css/buttons/icons_custom_icons_crystal.css …+18
+   #sidebar-container                            css/generalui/sidebar_show_on_hover.css
+## CSS, either way (another condition decides): 0 identifiers, 0 used by CCSS
+## JS in those files: 13 identifiers, 3 used by CCSS
+   #browser                                      css/tabs/tabs_below_main_content.css css/toolbars/addonbar_move_bookmarks_toolbar_to_bottom.css
+   #sidebar-container                            css/generalui/sidebar_show_on_hover.css
+   #sidebar-header                               css/generalui/sidebar_appearance_dark.css css/generalui/sidebar_appearance_dark_v2.css css/generalui/sidebar_appearance_grey.css css/generalui/sidebar_appearance_grey_v2.css …+3
+## blocks that depend on another condition too (6)
+   browser/themes/shared/browser-colors.css (off): off: not ((forced-colors) or (-moz-native-theme))
+   browser/themes/shared/tabbrowser/content-area.css (on): on: not -moz-pref("browser.nova.enabled") and -moz-pref("sidebar.position_start")
+   browser/themes/shared/tabbrowser/content-area.css (on): on: not -moz-pref("browser.nova.enabled") and not -moz-pref("sidebar.position_start")
+   browser/themes/shared/tabbrowser/content-area.css (on): on: not -moz-pref("browser.nova.enabled")
+   browser/themes/shared/toolbarbutton-icons.css (on): on: -moz-pref("sidebar.verticalTabs")
+   browser/themes/shared/toolbarbutton-icons.css (on): on: -moz-pref("sidebar.verticalTabs")
+## identifiers only on the pref-on side or in its JS that CCSS does not use (12):
+   #customizationMenuSeparator #mainKeyset #sidebar-splitter #sidebar-switcher-megalist #sidebarRevampSeparator #tabbrowser-tabbox #toolbar-context-customize-sidebar #toolbar-context-toggle-vertical-tabs #webext-panels-browser .customize-context-moveToPanel .customize-context-removeFromToolbar .sidebar-splitter
+

@@ -1,0 +1,98 @@
+## borrowed (CCSS reads, never sets: its look follows these changes)
+--button-text-color  [1 CCSS files: addonlists_show_buttons_instead_of_menu_popup.css]
+   - var(--urlbar-box-text-color)
+   + 
+--button-background-color-ghost-hover  [1 CCSS files: tab_audio_icon.css]
+   - 
+   + var(--button-background-color-active)
+   resolved - 
+   resolved + #3e0200 | color-mix(in srgb, black 25%, transparent) | color-mix(in srgb, currentColor 21%, transparent) | color-mix(in srgb, currentColor 45%, transparent) | light-dark(#B6AAD9, #9687C0) | light-dark(#B6AAD9, #9687c0) | light-dark(#b6aad9, #9687C0) | light-dark(#b6aad9, #9687c0) | light-dark(color-mix(in srgb, #764EDD 25%, transparent), color-mix(in srgb, white 15%, transparent)) | light-dark(col
+   (only new values: probably a new context such as a new page, theme or window type)
+--toolbarbutton-background-color-active  [1 CCSS files: toolbar_mode_icons_and_text.css]
+   - 
+   + var(--button-background-color-ghost-active)
+   resolved - 
+   resolved + color-mix(in srgb, currentColor 21%, #25003e) | color-mix(in srgb, currentColor 21%, #42414d) | color-mix(in srgb, currentColor 21%, #a4000f) | color-mix(in srgb, currentColor 21%, Canvas) | color-mix(in srgb, currentColor 21%, light-dark(#F7F6FB, #131215)) | color-mix(in srgb, currentColor 21%, light-dark(#FCFBFF, #121114)) | color-mix(in srgb, currentColor 21%, light-dark(#FCFBFF, #1c1b22)) | co
+   (only new values: probably a new context such as a new page, theme or window type)
+--toolbarbutton-background-color-hover  [1 CCSS files: toolbar_mode_icons_and_text.css]
+   - 
+   + var(--button-background-color-ghost-hover)
+   resolved - 
+   resolved + color-mix(in srgb, currentColor 14%, #25003e) | color-mix(in srgb, currentColor 14%, #42414d) | color-mix(in srgb, currentColor 14%, #a4000f) | color-mix(in srgb, currentColor 14%, Canvas) | color-mix(in srgb, currentColor 14%, light-dark(#F7F6FB, #131215)) | color-mix(in srgb, currentColor 14%, light-dark(#FCFBFF, #121114)) | color-mix(in srgb, currentColor 14%, light-dark(#FCFBFF, #1c1b22)) | co
+   (only new values: probably a new context such as a new page, theme or window type)
+--urlbar-height  [1 CCSS files: megabar_expanding_breakout_disabled.css]
+   - 
+   + 52px
+   (only new values: probably a new context such as a new page, theme or window type)
+--urlbar-input-container-padding  [1 CCSS files: megabar_expanding_breakout_disabled.css]
+   - 
+   + calc((var(--urlbar-height) - var(--urlbar-basic-component-size)) / 2)
+   resolved - 
+   resolved + calc((52px - calc(52px - 2 * <cycle --urlbar-input-container-padding>)) / 2) | calc((52px - calc(max(28px, 1.4em) - 2 * <cycle --urlbar-input-container-padding>)) / 2) | calc((52px - calc(max(32px, 1.4em) - 2 * <cycle --urlbar-input-container-padding>)) / 2) | calc((52px - calc(max(34px, 1.4em) - 2 * <cycle --urlbar-input-container-padding>)) / 2) | calc((max(28px, 1.4em) - calc(52px - 2 * <cycle 
+   (only new values: probably a new context such as a new page, theme or window type)
+## overridden (CCSS sets these itself)
+--button-background-color-hover  [1 CCSS files]
+   - var(--button-background-color)
+   + 
+   resolved - #f5f5f5 | ButtonFace | color-mix(in srgb, currentColor 13%, transparent) | color-mix(in srgb, currentColor 15%, transparent) | color-mix(in srgb, currentColor 7%, transparent) | light-dark(#69172D, #FFB6BF) | light-dark(#69172D, #ffb6bf) | light-dark(#69172D, oklch(83% 0.14 15)) | light-dark(#69172d, #FFB6BF) | light-dark(#69172d, #ffb6bf) | light-dark(#F5ECFF, #171519) | light-dark(#F5ECFF, #2322
+   resolved + light-dark(oklch(55% 0.24 290), #B89CFF) | light-dark(oklch(55% 0.24 290), #b89cff) | light-dark(oklch(55% 0.24 290), oklch(76% 0.2 290)) | rgba(255, 255, 255, 0.8)
+--button-border  [1 CCSS files]
+   - none
+   + 
+   resolved - none
+   resolved + 
+--button-size-icon-small  [1 CCSS files]
+   - var(--size-item-medium)
+   + 
+--button-text-color-hover  [1 CCSS files]
+   - var(--urlbar-box-text-color-hover)
+   + 
+--panel-background  [1 CCSS files]
+   - transparent
+   + 
+--panel-background-color  [1 CCSS files]
+   (definition text unchanged)
+   resolved - light-dark(#961e3d, #ff8998)
+   resolved + ButtonText
+--button-font-size-small  [1 CCSS files]
+   - 
+   + none
+   resolved - 
+   resolved + none
+   (only new values: probably a new context such as a new page, theme or window type)
+--button-icon-fill  [1 CCSS files]
+   - 
+   + var(--button-text-color) | var(--button-text-color-disabled) | var(--panel-icon-fill)
+   resolved - 
+   resolved + GrayText | light-dark(oklch(34% 0.14 290), #FCFBFF) | light-dark(oklch(34% 0.14 290), #fbfbfe) | light-dark(oklch(34% 0.14 290), #fcfbff) | light-dark(rgb(21, 20, 26), rgb(251, 251, 254))
+   (only new values: probably a new context such as a new page, theme or window type)
+--button-padding  [1 CCSS files]
+   (definition text unchanged)
+   resolved - 
+   resolved + 0.25rem 8px
+   (only new values: probably a new context such as a new page, theme or window type)
+--button-size-icon  [4 CCSS files]
+   (definition text unchanged)
+   resolved - 
+   resolved + 41px
+   (only new values: probably a new context such as a new page, theme or window type)
+--panel-menuitem-padding  [1 CCSS files]
+   (definition text unchanged)
+   resolved - 
+   resolved + 0.25rem 8px
+   (only new values: probably a new context such as a new page, theme or window type)
+--panel-padding  [1 CCSS files]
+   - 
+   + var(--space-large) var(--space-small) 0
+   resolved - 
+   resolved + 1rem 0.5rem 0
+   (only new values: probably a new context such as a new page, theme or window type)
+--tab-min-height  [8 CCSS files]
+   - 
+   + 41px
+   (only new values: probably a new context such as a new page, theme or window type)
+--toolbarbutton-padding-inner  [2 CCSS files]
+   (definition text unchanged)
+   resolved - 
+   resolved + calc((41px - 16px) / 2)
+   (only new values: probably a new context such as a new page, theme or window type)
