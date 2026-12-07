@@ -4,6 +4,7 @@
 
 
 /* remove search indicators '+' sign */
+/* the new search bar draws its '+' sign with ::part(button)::after, which user styles cannot reach: it stays visible there */
 .searchbar-search-button[addengines=true]::after,
 .searchbar-search-button[addengines=true] > .searchbar-search-icon-overlay {
   visibility: hidden !important;
