@@ -49,7 +49,7 @@
 | 15 ケースの撮影(A = 153 + 153 のタグ、B = 154 + 153 のタグ、C = 154 + `f7561ae`) | A → B は最初の対応と同じ Firefox 側の変化(タブ列、アドレスバー、設定・アドオン画面の選択中のカテゴリー、その他のツール、ブックマークメニュー、タブの右クリックメニュー)。B → C はアドレスバーの間隔(パッチ 2)、設定・アドオン画面の選択中のカテゴリー(パッチ 1)、その他のツール(パッチ 3)だけ。`default` の `window` などの窓の縁の差は、撮影の背景(デスクトップ)の差。ja も同じで、`menubar` の差はメニューの後ろのアドレスバーの間隔 |
 | 計算済みスタイル(`default`、`--sizes`) | A → B は Firefox View ボタン、リロード・停止ボタンのアニメーション、タブの幅、`#urlbar-input` の高さだけ。B → C は差なし(識別子の増減はパッチ 3・4 の名前だけ) |
 | 設定画面の検索欄のフォーカスの枠 | 154 で外側に 2px 離れた(`outline-offset: 0` → `2px`)。CustomCSSforFx なし(`toolkit.legacyUserProfileCustomizations.stylesheets` を false)でも同じなので Firefox 側の変化 |
-| ハイコントラスト(`ui.useAccessibilityTheme=1`、明るい・暗いシステム配色) | `classic_squared_tabs`、`_australized`、`default_tabs_with_colors` のタブの色と文字色が 153 のタグの 153 と同じ。`toolbar_mode_icons_and_text` の文字の枠も 154 で消えている |
+| ハイコントラスト(`ui.useAccessibilityTheme=1`、明るい・暗いシステム配色) | `classic_squared_tabs`、`_australized`、`default_tabs_with_colors` のタブの色と文字色が 153 のタグの 153 と同じ。`toolbar_mode_icons_and_text` の文字の枠も 154 で消えている。Windows のコントラストテーマでの実機確認はしていない。154 はこの設定での再現で足りると判断した |
 | `selector_check.js` | en・ja とも 0 件 |
 | `undefvarcheck.py`、`oldvars.py` | 0 件 |
 | `deadcheck.py --markup` | 残るのは実行時に組み立てる名前(`wrapper-firefox-view-button`、`category-*`、`urlbarView-button-*`、`urlbarView-dynamic-*`)、拡張機能の id、ほかのモジュールで定義する CCSS 自身の設定用の変数だけ。どれも 153 のツリーでも出る |
