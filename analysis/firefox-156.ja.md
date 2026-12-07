@@ -4,11 +4,12 @@
 
 ## 結論
 
-- **156 の重さ:中(崩れ 2 件と、何にも効かない宣言 1 件を修正)。** 155 の対応タグ `firefox-155-2026-12-07` の上に積む。
+- **156 の重さ:中(崩れ 3 件と、何にも効かない宣言 1 件を修正)。** 155 の対応タグ `firefox-155-2026-12-07` の上に積む。
 - **直したもの**
   1. **ポップアップの窓にブックマークツールバーが出る**:ルート要素の `chromehidden` 属性がなくなり、`toolbar=no` の窓には `[popup-window]` が付く。`#main-window:not([chromehidden*="toolbar"])` がすべての窓に当たり、ポップアップの窓の下端に高さ 25px のツールバーが出た。`#main-window:not([popup-window])` に置き換えた(パッチ 1)。
   2. **戻るボタンが横長の楕円になる**(`custom_backforward_connected`、`custom_backforward_connected_to_location_bar`、`_alt` 併用でも同じ。`toolbar_mode_icons_and_text` と併用したとき):アイコンの `width: 100%` と `height: 100%` から、156 ではボタンの幅が 57 → 89px、アイコンが 53 → 85px に広がり、後ろのボタンとアドレスバーが 32px 右へずれた。アイコンを `align-self: stretch` と `aspect-ratio: 1` で大きさを決めるように変えた(パッチ 3)。
   3. **`popup_menus_menu_background` の `--panel-background`**:156 では Firefox のどこからも読まれない。2 行を消した(パッチ 2)。
+  4. **ポップアップの窓の下端に空の帯が出る**(`addonbar_move_bookmarks_toolbar_to_bottom` で 25px、`tabs_below_main_content` で 28px。155 のタグを 155 で見ても同じ):`#browser` の `margin-bottom` がすべての窓に当たり、ブックマークツールバーやタブ列を出さないポップアップの窓(`toolbar` なしの窓、拡張機能のポップアップの窓、chromeless の窓)にも余白が残った。`#main-window:not([popup-window])` に限った(パッチ 4・5)。
 - **崩れでなかったもの**:調査のときに崩れ 2 とした「アドレスバーの検索エンジンの一覧の背景」。156 では一覧(`panel-list`)が XUL の `panel` に入り(`[inxulpanel]`)、背景は `panel` の `::part(content)` が `--panel-background-color` で塗る。モジュールの `Menu` はそこに当たっている(実機で `rgba(255, 255, 255, 0.6)`、155 と同じ値)。155 は一覧自身も同じ色を重ねて塗っていたので、ブックマークツールバーの上に重なる部分だけ 156 のほうが少し透けて見える(1 枚分)。ほかのメニューと同じ塗り方で、Firefox 側の変化。調査のときの `light-dark(#ffffff, #23222b)` は、一覧の変数の値で、156 では何も塗らない。
 - **Firefox 側の変化(CustomCSSforFx なしでも同じ、修正不要)**:アドレスバーの検索モードの切り替えボタンが 2px 広く文字が右へ、サイドバーのランチャーで選択中のボタンの背景が薄く、ページ内検索の入力欄の色(dark)、ページの横スクロールバーのつまみの長さ、履歴パネルの同期の案内の位置。`scratch-bare` で 155 と 156 を撮って確かめた。
 - **崩れでないと確かめたもの**:`--toolbarbutton-background-color-hover` / `-active` と `--button-background-color-ghost-hover` の値(`toolbar_mode_icons_and_text`、`tab_audio_icon`、ライト・ダークとも 155 と同じ)、`preferences_alternative_appearance_v2`(設定画面の差 36px、文字の描画の揺れ)、`.urlbarView` の `display`(候補の行の位置と大きさは 155 と同じ)、履歴のパネルの「(空)」の項目(下の「手順とツールの抜け」)。
@@ -20,6 +21,8 @@
 | 1 | `[chromehidden*="toolbar"]` を `[popup-window]` に | `addonbar_move_bookmarks_toolbar_to_bottom`、`addonbar_move_bookmarks_toolbar_to_bottom_tabs_on_bottom_compatibility`、`addonbar_status_in_addonbar`(5 規則) | `babb538` |
 | 2 | 読まれなくなった `--panel-background` を削除 | `popup_menus_menu_background.css` | `d039fe6` |
 | 3 | 戻るボタンのアイコンを `width: auto; height: auto; align-self: stretch; aspect-ratio: 1` に | `custom_backforward_connected`、`custom_backforward_connected_to_location_bar` | `03dee27` |
+| 4 | `#browser` の下の余白を `[popup-window]` の窓では付けない | `addonbar_move_bookmarks_toolbar_to_bottom` | `0fefe5d` |
+| 5 | 同上 | `tabs_below_main_content` | `be074df` |
 
 ツールと手順:`147c16b`(下の「手順とツールの抜け」)。
 
@@ -40,6 +43,7 @@ Windows 11 実機の Firefox 156.0.1 と 155.0.1(en-US と ja。156 のインス
 | `menu_sweep.py`(C、en・ja) | en・ja とも文字のずれ 0 件 |
 | ポップアップの窓(`scene.py run`、`toolbar=no` の窓を開く) | 3 モジュールとも、C のポップアップの窓は `[popup-window]` が付いて `#PersonalToolbar` が `display: none`、主の窓は 155 と同じ位置と大きさ(下端 727px・高さ 25px、併用時 700px、`addonbar_status_in_addonbar` は上端 67px・高さ 30px と `::before`) |
 | 検索エンジンの一覧(`popup_menus_menu_background` を有効) | 上の「崩れでなかったもの」。155・156 とも `panel` の塗りは `Menu`。白の上の画素は同じで、ブックマークツールバーに重なる部分だけ 1 枚分薄い |
+| ポップアップの窓(`scene.py run`、chromeless の窓と拡張機能のポップアップの窓を開く。en・ja) | 同梱の既定構成では `#nav-bar`・`#PersonalToolbar`・メニューバーが CSS なしと同じく `display: none` で、`#browser` の位置と大きさも同じ。パッチ 4・5 の前は、モジュールを有効にすると `#browser` の高さが CSS なしの 499px(拡張機能の窓は 460px)から 474 / 471px(435 / 432px)に縮んだ。パッチ後は CSS なしと同じ。主の窓の `#browser`・タブ列・ブックマークツールバーの位置と大きさはパッチの前後で同じ |
 | 戻るボタン(`scene.py run`、ボタンとアイコンの位置と大きさ) | `custom_backforward_connected` / `_to_location_bar` を、それぞれ単独、`toolbar_mode_icons_and_text` 併用、`_alt` も併用で測った。C はどれも 155 と同じ(併用時ボタン 57 × 89px、アイコン 53 × 53px、アドレスバーの位置も同じ)。`browser.uidensity` 1・2 でも 155 と同じ(アイコン 53 × 53px、単独では 36 / 44px)。`toolbar_mode_icons_and_text` だけのときも変わらない |
 | `syntaxcheck.js`(タグ → `03dee27`) | 変えた 6 ファイルとも規則の数は同じ |
 | `undefvarcheck.py` | 0 件 |
@@ -60,6 +64,7 @@ Windows 11 実機の Firefox 156.0.1 と 155.0.1(en-US と ja。156 のインス
 - パッチ 1:`chromehidden` を名指す規則は `current/` に残っていない(`samepattern.py`、`git grep`)。CCSS がルート要素(`#main-window`、`:root`)で見る属性(`uidensity`、`lwtheme`、`customizing`、`privatebrowsingmode`、`sizemode`、`lwtheme-brighttext`、`inDOMFullscreen`、`popup-window`、`lwt-toolbar-field`)は、どれも 156 のソースにある。
 - パッチ 2:CCSS が入れても Firefox も CCSS も読まない変数は、`deadcheck.py --markup` で 155 と同じ(増えていない)。`--panel-background` を宣言する規則はほかにない。
 - パッチ 3:`.toolbarbutton-icon` に `%` の幅と高さを両方付ける規則はこの 2 モジュールだけ。`%` の幅だけの `#forward-button` のアイコンは 156 でも 155 と同じ大きさ(上の測定)。`current/` のほかの `%` の幅(about: のページ、アドレスバーの候補、ブックマークツールバーの位置、複数段のタブの `stack`)は画像の部品ではなく、15 ケースの撮影に含まれる。
+- パッチ 4・5:`#browser`、`#customization-container`、`#tabbrowser-tabbox`、`#appcontent` と、ルート要素・ツールボックス・サイドバーに余白を付ける規則を全モジュールから洗い出した。ポップアップの窓に当たって場所を取るのはこの 2 か所だけ(ほかは変数の定義と、ポップアップの窓に付かない `[customtitlebar]` の条件付き)。
 
 **Nova で崩れる項目**(`browser.nova.enabled` は正式版で既定で無効。Nova が既定で有効になる版で直す)
 
