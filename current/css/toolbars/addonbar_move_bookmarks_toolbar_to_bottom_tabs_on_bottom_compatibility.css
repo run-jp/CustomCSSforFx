@@ -3,10 +3,10 @@
 /****************************************************************************************/
 
 
-#main-window:not([chromehidden*="toolbar"]) #navigator-toolbox > #PersonalToolbar {
+#main-window:not([popup-window]) #navigator-toolbox > #PersonalToolbar {
   bottom: 27px !important;
 }
 
-#main-window:not([chromehidden*="toolbar"]) :is(.browserContainer) :is(findbar){
+#main-window:not([popup-window]) :is(.browserContainer) :is(findbar){
   margin-bottom: 27px !important;
 }

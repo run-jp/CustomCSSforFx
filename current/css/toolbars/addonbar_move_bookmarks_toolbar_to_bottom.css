@@ -12,7 +12,7 @@
 }
 
 /* move bookmarks toolbar to bottom + style bookmarks toolbar */
-#main-window:not([chromehidden*="toolbar"]) #navigator-toolbox #PersonalToolbar {
+#main-window:not([popup-window]) #navigator-toolbox #PersonalToolbar {
   -moz-window-dragging: no-drag;
   display: flex !important;
   position: fixed !important;
@@ -89,7 +89,7 @@
   font-size: 9px !important;
 }
 
-#main-window:not([chromehidden*="toolbar"]) #navigator-toolbox > #PersonalToolbar {
+#main-window:not([popup-window]) #navigator-toolbox > #PersonalToolbar {
   border-top: 1px solid rgba(204,204,204,0.8) !important;
 }
 
