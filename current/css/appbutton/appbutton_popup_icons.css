@@ -151,19 +151,64 @@
   content: url("chrome://global/skin/icons/close.svg");
 }
 
-#appMenu-create-profile-button > .toolbarbutton-icon {
+#appMenu-create-profile-button > .toolbarbutton-icon,
+#PanelUI-fxa-menu-create-profile-button > .toolbarbutton-icon {
   width: 20px !important; /* Firefox sets 16px on this icon, which would leave no room for the padding */
   -moz-context-properties: fill;
   list-style-image: url("chrome://global/skin/icons/users.svg");
   padding-inline-end: 4px;
   fill: currentColor;
 }
-:is(#appMenu-create-profile-button > .toolbarbutton-icon) > .menu-icon,
-:is(#appMenu-create-profile-button > .toolbarbutton-icon).menu-icon {
+:is(#appMenu-create-profile-button > .toolbarbutton-icon, #PanelUI-fxa-menu-create-profile-button > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu-create-profile-button > .toolbarbutton-icon, #PanelUI-fxa-menu-create-profile-button > .toolbarbutton-icon).menu-icon {
   content: url("chrome://global/skin/icons/users.svg");
 }
-#appMenu-create-profile-button > .toolbarbutton-text {
+#appMenu-create-profile-button > .toolbarbutton-text,
+#PanelUI-fxa-menu-create-profile-button > .toolbarbutton-text {
   padding-inline-start: 0 !important; /* Firefox puts a gap before the text of iconic items */
+}
+
+/* the avatar of the profile in use takes the place of an icon; Firefox draws it larger */
+#appMenu-profiles-button > .toolbarbutton-icon {
+  width: 20px !important;
+  height: 16px !important;
+  padding-inline-end: 4px;
+}
+#appMenu-profiles-button > .toolbarbutton-text {
+  padding-inline-start: 0 !important;
+}
+
+#PanelUI-fxa-menu-all-profiles-button > .toolbarbutton-icon {
+  -moz-context-properties: fill;
+  list-style-image: url("chrome://browser/skin/menu.svg");
+  padding-inline-end: 4px;
+  fill: currentColor;
+}
+:is(#PanelUI-fxa-menu-all-profiles-button > .toolbarbutton-icon) > .menu-icon,
+:is(#PanelUI-fxa-menu-all-profiles-button > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/menu.svg");
+}
+
+#PanelUI-fxa-menu-all-profiles-manage-button > .toolbarbutton-icon {
+  -moz-context-properties: fill;
+  list-style-image: url("chrome://global/skin/icons/settings.svg");
+  padding-inline-end: 4px;
+  fill: currentColor;
+}
+:is(#PanelUI-fxa-menu-all-profiles-manage-button > .toolbarbutton-icon) > .menu-icon,
+:is(#PanelUI-fxa-menu-all-profiles-manage-button > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/skin/icons/settings.svg");
+}
+
+#PanelUI-fxa-menu-all-profiles-create-button > .toolbarbutton-icon {
+  -moz-context-properties: fill;
+  list-style-image: url("chrome://global/skin/icons/users.svg");
+  padding-inline-end: 4px;
+  fill: currentColor;
+}
+:is(#PanelUI-fxa-menu-all-profiles-create-button > .toolbarbutton-icon) > .menu-icon,
+:is(#PanelUI-fxa-menu-all-profiles-create-button > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/skin/icons/users.svg");
 }
 
 #appMenu-referrals-button > .toolbarbutton-icon {
