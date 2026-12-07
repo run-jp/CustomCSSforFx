@@ -4,12 +4,12 @@
 
 ## 結論
 
-- **154 の重さ:軽。master パッチ 5 本(CSS のコミット 5)。** 対応完了。153 のタグを `firefox-153-2026-12-06`(`91fa982`)に付け直したので、その上でやり直した(下の「やり直し」)。
+- **154 の重さ:軽。master パッチ 5 本(CSS のコミット 5)。** 対応完了。153 の対応タグ `firefox-153-2026-12-07`(`89e537d`)の上でやり直した(下の「やり直し」)。改名された変数の古い名前は、153 の `8a77081` で消した(153 のメモのパッチ 15)。
   1. **設定・アドオン画面のカテゴリーの選択中の文字色**:154 で `moz-page-nav-button` の選択中の文字色が、`--page-nav-button-indicator-color` から新しい `--page-nav-button-text-color-selected` に分かれた(左の帯の色は `--page-nav-button-indicator-background-color` に改名)。既定で有効な `preferences_alternative_appearance.css`(と `_v2`)、`addons_manager_alternative_appearance.css` は前者で文字色を決めていたので、選択中のカテゴリーの文字が青(アクセントの色)になった。古い変数の指定を新しい変数に置き換えた(154 に古い変数はない)。帯は CustomCSSforFx が幅 0 にしているので、改名の影響はない。
   2. **アドレスバーの URL の前の間隔が倍になった**:153 では、サイト情報と URL の間の間隔がサイト情報の `margin-inline-end: var(--urlbar-input-gap)` だった(153 のパッチ 6 で、`ac_popup_megabar_compact_results.css` もこれを使う)。154 で Firefox は同じ間隔を `.urlbar-input-box` の `margin-inline-start` に移した。CustomCSSforFx がサイト情報の側にも入れているので、ページを開いた状態で間隔が 2 倍(6.22px → 12.43px)になった。ページを開いた状態(`pageproxystate="valid"`)だけ `.urlbar-input-box` の側を差し引いた。入力中はサイト情報が隠れて Firefox の間隔だけになるので、そのまま残す。
   3. **その他のツールに増えた「Edit PDF…」**(`#appmenu-edit-pdf-button`):アイコンがなく、文字が上の項目とそろわなかった。`appbutton_popup_icons.css` に `chrome://global/skin/icons/edit.svg` のアイコン、`appbutton_popup_icons_colorized.css` で同じ組の色を付けた。
   4. **154 に要素がなくなった規則**:アカウントのパネルの作り直しで、「今すぐ同期」「端末を接続」「同期の設定」「タブを送信」のボタン(`#PanelUI-fxa-menu-syncnow-button`、`-connect-device-button`、`-sync-prefs-button`、`-sendtab-button`)がなくなった。名前は Firefox の CSS にだけ残り、どの要素にも当たらない。`appbutton_popup_icons(_colorized)` と `send_to_device_menuitems_hidden` の規則を消した(`tools/prune_dead.py`)。
-  5. **改名された変数の古い名前**:`--toolbar-start-end-padding`(152 で `--toolbar-padding-inline` に改名)、`--tab-selected-bgcolor`(152 で `--tab-background-color-selected` に改名)、`--in-content-page-background`(143 で廃止)が、新しい名前の指定と並んで残っていた。効いていたのは新しい名前の側で、古い名前の行は何にも効いていない。消した(`tools/prune_dead.py --decl`)。153 のタグにも同じ行がある。
+  5. **作り直されたアカウントのパネルと、≡ メニューの新しい項目**:アカウントのパネルに増えた項目(同期の状態、「今すぐ同期」の印、同期の設定、端末の追加・管理、見つからない端末の案内、端末の一覧の「すべてのタブを見る」「このページを送信」、「Get Firefox mobile」)と、≡ メニューの新しい項目(プロフィールの作成、プロフィールの一覧のパネルの 3 項目、友だちに紹介 `#appMenu-referrals-button`)にアイコンがなく、文字がほかの項目とそろわなかった。`appbutton_popup_icons.css` にアイコン、`appbutton_popup_icons_colorized.css` で同じ組の色を付けた。プロフィールのアバター(`#appMenu-profiles-button`)と 154 で増えたプロフィールの作成のボタンは、箱を 20×16px にし、Firefox が iconic な項目の文字の前に入れる 6px を消した。プロフィールの項目は、撮影用プロフィールを `profiles.ini` に登録して出した(下の「状態によってだけ出る項目」)。
 - そのほかの Firefox の変化(Firefox View ボタンが新しいプロファイルのタブ列から外れた、アカウントのパネルの作り直し、全体の `:where([hidden]) { display: none !important }`、リロード・停止ボタンのアニメーションの廃止、ブックマークの文字の `display` が `flex` → `block`)は、実機で確かめて崩れがなかった。
 
 ## この段で入れたパッチ
@@ -20,7 +20,7 @@
 | 2 | `#urlbar[pageproxystate="valid"] .urlbar-input-box` の `margin-inline-start` を `0` に | `ac_popup_megabar_compact_results.css` |
 | 3 | `#appmenu-edit-pdf-button` のアイコンと色 | `appbutton_popup_icons.css`、`appbutton_popup_icons_colorized.css` |
 | 4 | アカウントのパネルのなくなったボタンの規則を削除 | `appbutton_popup_icons.css`、`appbutton_popup_icons_colorized.css`、`send_to_device_menuitems_hidden.css` |
-| 5 | 改名された変数の古い名前の指定を削除 | `buttons_on_navbar_*`(8 ファイル)、`custom_backforward_connected_to_location_bar.css`、`classic_squared_tabs(_australized).css`、`default_tabs_photon(_alt).css`、`addons_manager_alternative_appearance(_aero).css` |
+| 5 | アカウントのパネルと ≡ メニューの新しい項目のアイコンと色、プロフィールの項目の箱 | `appbutton_popup_icons.css`、`appbutton_popup_icons_colorized.css` |
 
 ## 台帳
 
@@ -39,7 +39,8 @@
 153 のタグを `firefox-153-2026-12-06`(`91fa982`)に付け直したので、`work` に `master` を取り込み(`current/` は `91fa982` と同じ)、その上で 154 の修正を当て直した。
 
 - パッチ 1〜3 は当て直し、154 だけを対象にする形に直した。パッチ 1 は古い変数の指定を残さず新しい変数に移し、パッチ 2 は 152 以前のための式をやめて `0` にした。
-- パッチ 4・5 はこの段で足した。パッチ 4 は `tools/deadcheck.py --markup`(Firefox の CSS にだけ残る名前も出す)、パッチ 5 は `tools/oldvars.py`(前の版の Firefox にだけあった変数名)で見つけた。どちらも、CCSS が自分で宣言して読む名前や Firefox の CSS に残る名前なので、`undefvarcheck.py` と以前の `deadcheck.py` には出なかった。
+- パッチ 4・5 はこの段で足した。パッチ 4 は `tools/deadcheck.py --markup`(Firefox の CSS にだけ残る名前も出す)で見つけた。CCSS が自分で宣言して読む名前や Firefox の CSS に残る名前なので、`undefvarcheck.py` と以前の `deadcheck.py` には出なかった。`tools/oldvars.py`(前の版の Firefox にだけあった変数名)で見つけた古い変数名は、153 の名前なので 153 で消した。パッチ 5 はサインインしたプロフィールと `profiles.ini` の登録で見つけた。
+- `master` は `firefox-153-2026-12-07`(`89e537d`)の上に、パッチ 1〜5 を `edd2a97`、`177441b`、`56c8122`、`f2358bc`、`e368fb8` として積んだ。
 - 最初の対応で入れた `addonlists_show_buttons_instead_of_menu_popup` の 154 の修正(`panel-list` の `--panel-padding-block`)は当て直さなかった。153 のやり直しでこのモジュールを書き直し、`panel-list` は `position: absolute` で行の高さに入らない。オプション(と `_compact_view`、`_more_compact_view` の組)を有効にしてテーマの一覧を 153 のタグの 153、154、修正後の 154 で測ると、カードの高さは 149 / 43 / 24px でどれも同じ、説明文も 153 と同じ位置に出る。`panel-list` の上下の余白は 7.5px → 4px に変わったが、高さには効かない。
 
 ### 確認(153.0.4 / 154.0.1、en-US と ja)
@@ -53,9 +54,17 @@
 | `selector_check.js` | en・ja とも 0 件 |
 | `undefvarcheck.py`、`oldvars.py` | 0 件 |
 | `deadcheck.py --markup` | 残るのは実行時に組み立てる名前(`wrapper-firefox-view-button`、`category-*`、`urlbarView-button-*`、`urlbarView-dynamic-*`)、拡張機能の id、ほかのモジュールで定義する CCSS 自身の設定用の変数だけ。どれも 153 のツリーでも出る |
-| `syntaxcheck.js`(153 のタグ → `f7561ae`) | ルール数が減ったのは `appbutton_popup_icons.css`(120 → 117。パッチ 4 で 5 つ消し、パッチ 3 で 2 つ足した)だけ |
+| `syntaxcheck.js`(`89e537d` → `e368fb8`) | 7 ファイルで、ルール数が減ったものはない。`appbutton_popup_icons.css` は 134 → 156(パッチ 4 で消し、パッチ 3・5 で足した)、`ac_popup_megabar_compact_results.css` は 7 → 8 |
 | `check-step.sh` | 修正後(`on-work/`)を含めて回し直した。最初の対応から増えた項目は、153 のやり直しで書き直した about:addons のモジュールが使う変数(下の表)。アカウントのパネルの名前と `--page-nav-button-indicator-color` は、修正後の結果から消えた |
 | 外部の報告 | `Aris-t2/CustomCSSforFx` の Issues に、最初の対応のあとで増えた 154 の報告はない |
+
+
+### 状態によってだけ出る項目
+
+- **プロフィールの項目**:撮影用プロフィールは `-profile` で起動していて、`profiles.ini` に何もないと `SelectableProfileService` が無効になり、≡ メニューとアカウントのパネルにプロフィールの項目が出なかった。撮影用プロフィールを `profiles.ini` に登録して出した。154 では、プロフィールがないときのボタンが「プロフィールを作成」(`#appMenu-create-profile-button`、`#PanelUI-fxa-menu-create-profile-button`)になり、プロフィールの一覧のパネル(`#PanelUI-all-profiles`)が増えた。
+- **サインインした状態**:使い捨てのプロフィールでアカウントにサインインし、ツールバーのアカウントのボタンからパネルを開いた(パネルのプロフィールの項目は、≡ メニューから開いたときは Firefox が隠す)。同期の状態、同期の設定、端末の一覧、「すべてのタブを見る」「このページを送信」、「Get Firefox mobile」を、CustomCSSforFx の有無と色付きアイコンのオプションで撮り、文字の位置を測った。同期を設定したときだけ出る項目は JS で出した。撮った画像にはアカウントのメールアドレスが写るので、リポジトリに置いていない。
+- **≡ メニューの全項目**:`tools/visual/menu_sweep.py` で、≡ メニューのすべてのパネル(まだ開いていないパネルも)のすべての項目を出し、文字の始まりをアイコンのオプションの有無で比べた。`e368fb8` で en-US と ja とも 0 件。状態によってだけ出る項目(新しいクラシックウィンドウ、タブグループ、チャットの履歴、拡張機能、翻訳)は 153 にもあるので、153 で直した(153 のメモのパッチ 16・17)。
+- **撮影の設定で出ない画面**(`e368fb8` と、すべてのオプションを外した状態を en-US で比べた):複数のタブを閉じるときの確認、≡ メニューのボタンに向けた機能の案内、ページの翻訳のパネル、初回起動の画面、情報バー、更新のバナー。どれも崩れはない。機能の案内は、153 と同じく「Firefox」ボタンの左下に出る。
 
 ## 実機での確認結果
 
@@ -87,7 +96,7 @@ C の画像(`dark` を含む)を一通り目で見て、新しい崩れはなか
 
 ### 操作や設定を切り替えた状態の確認
 
-1. **アカウントのパネル**:154 で作り直され、「今すぐ同期」「端末を接続」「同期の設定」「タブを送信」のボタンがなくなり、同期の状態のボタン、「Get Firefox mobile」、端末の一覧が増えた。153 と 154 をサインアウトの状態で撮り、154 ではサインインのときだけ出る項目を JS で出して、CustomCSSforFx ありとなしで比べた。違いは「Sign out」に CustomCSSforFx のアイコンが付くことだけで、崩れはない。消えた id の規則は当たらなくなっただけ(下の表)。サインインした状態そのものは、アカウントがないので見ていない。
+1. **アカウントのパネル**:154 で作り直され、「今すぐ同期」「端末を接続」「同期の設定」「タブを送信」のボタンがなくなり、同期の状態のボタン、「Get Firefox mobile」、端末の一覧が増えた。消えた id の規則は当たらなくなっただけ(下の表)。増えた項目は、サインインしたプロフィールで確かめてパッチ 5 で直した(下の「状態によってだけ出る項目」)。
 2. **Firefox View ボタンを戻した状態**:新しいプロファイルで外れても、使っていた利用者のプロファイルには残る。ボタンをタブ列に戻し、既定の構成(`classic_squared_tabs` を含む)、`firefox_view_button_alternative_icon`、`default_tabs_photon`、`tabs_multiple_lines`、`tabs_below_navigation_toolbar`、`icons_colorized` を 1 つずつ有効にして、153 と 154 で撮った。ボタンの位置と大きさ(20 × 27px、`tabs_multiple_lines` で 28px)と見た目は 153 と同じ。
 3. **ブックマークツールバーの文字**(`.bookmark-item > .toolbarbutton-text` の `display` が `flex` → `block`):オプションなし、`toolbar_mode_icons_and_text`、`toolbar_mode_text`、`bookmarks_toolbar_multiple_lines`、`buttons_on_bookmarks_toolbar_classic_appearance` で、153 と 154 の項目と文字の位置・大きさを測った。どれも 153 と同じ。
 4. **about:addons のテーマのボタン**(`addonlists_show_buttons_instead_of_menu_popup`、`userContent.css` のオプションで既定では無効。静的チェックの `--button-text-color`):テーマの一覧を開き、`moz-button` の文字色を 153 と 154 で測った。同じ(`rgb(21, 20, 26)`、無効のボタンは `rgb(128, 128, 128)`)。画面も画素単位で同じ。
@@ -190,12 +199,12 @@ C の画像(`dark` を含む)を一通り目で見て、新しい崩れはなか
 - **`--page-nav-button-*`**:`current/` で使う 9 ファイルのうち、選択中の文字色を入れるのはパッチ 1 の 3 ファイルだけ。`addons_manager_alternative_appearance_compact_categories.css` などは幅・余白・表示だけで、変わった変数を使わない。
 - **アドレスバーの間隔**:`--urlbar-input-gap` と `.urlbar-input-box` を使うのは、パッチ 2 のファイルと `identitybox_colors.css`(`border-image` を消すだけ)。`identitybox_labels_hidden` を有効にした間隔は上のとおり。
 - **全体の `[hidden]` の規則**:Firefox の `!important`(作者のスタイル)は、CCSS の `!important`(利用者のスタイル)に負ける。影響するのは `!important` のない `display` の指定だけで、`current/` の 15 件はどれも `[hidden]` になる要素を対象にしていない。
-- **新しいメニュー項目のアイコン**:154 で増えた項目のうち、CCSS がアイコンを付けるメニューにあるのは「Edit PDF…」(パッチ 3)だけ。`#menu_editPDF`(メニューバー)とブックマークメニューの項目は、アイコンを付けるモジュールのないメニュー。`#appMenu-referrals-button` は正式版で隠れている。
+- **新しいメニュー項目のアイコン**:154 で増えた項目のうち、CCSS がアイコンを付けるメニューにあるのは、「その他のツール」の「Edit PDF…」(パッチ 3)と、アカウントのパネルと ≡ メニューの項目(パッチ 5)。アカウントのパネルと、状態によってだけ出る ≡ メニューの項目は、撮影の状態では出ない。`menu_sweep.py` で全項目を出して、アイコンのオプションの有無で文字の始まりを比べ、en-US と ja とも 0 件にした(`#appMenu-referrals-button` は正式版で隠れているが、設定で出るので付けた)。`#menu_editPDF`(メニューバー)とブックマークメニューの項目は、アイコンを付けるモジュールのないメニュー。
 
 ## 未観測の範囲
 
 - macOS と Linux は確かめていない(これまでと同じ)。
-- アカウントにサインインした状態のパネル(項目を JS で出して見た)。
+- 同期を設定した状態のアカウントのパネル(サインインまでは確かめた。同期を設定したときだけ出る項目は JS で出して見た)。
 
 ## 手順への反映
 

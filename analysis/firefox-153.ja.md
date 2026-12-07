@@ -4,7 +4,7 @@
 
 ## 結論
 
-- **153 の重さ:中。master パッチ 11 本(CSS のコミット 11)、やり直しで CSS のコミット 24。**
+- **153 の重さ:中。master パッチ 11 本(CSS のコミット 11)、やり直しで CSS のコミット 27。**
   1. **アドオン画面のカテゴリー一覧の作り直し**:153 で about:addons の左の一覧(`categories-box`)が、設定画面と同じ `moz-page-nav` / `moz-page-nav-button` になった。既定で有効な `addons_manager_alternative_appearance.css` の色(選択中・ホバーの背景、色付きのアイコン)が当たらなくなり、`addons_manager_alternative_appearance_compact_categories.css`(アイコンだけの細い一覧)は幅 8px につぶれた。カテゴリーを常に表示・最後に置く・隠すオプション 4 つ(`availableupdates_category_always_visible`、`availableupdates_category_last_category`、`recentupdates_category_always_visible`、`recommendations_category_always_hidden`)も当たらなくなった。新しい要素に、`--page-nav-button-*` の変数と、Shadow DOM の中で完結するセレクター(`img.page-nav-icon[src=…]`、`.page-nav-icon + slot` など)で当て直した。
   2. **一覧の下のリンクの作り直し**:同じ作り直しで、「アドオンのサポート」(`#help-button`)が `moz-page-nav-button[support-page="addons-help"]` になった。`addons_support_always_hidden.css` で新しい要素も隠した。
   3. **テーマの「有効にする」ボタン**:`moz-button` になった。`addonlists_show_buttons_instead_of_menu_popup.css` で、文字が「Enabl」で切れ、枠と色がずれた。`moz-button` の変数(`--button-border` など)で 152 と同じ見た目に戻した。
@@ -245,6 +245,26 @@ C の画像を見直して、パッチ 7 の検索バーの崩れが `dark` の 
   - 変わったのは次だけで、どれも上の修正の意図どおり。about:addons(8)。タブ一覧のボタンの位置(`tabs_toolbar_adjustments` が `.titlebar-spacer` を 0 幅にし、`.titlebar-buttonbox-container` の前を 2px にした。`tabs-compact` と `transparent` では 40px の空きがなくなった)。サブメニューの矢印(`popup_compact_menus`)。タブの区切り線(`multirow`、`my-local-setup`)。`transparent` と `my-local-setup` のメニューバーの文字の影(`color_variables_transparent` の `#main-window:not([lwtheme])` の規則が 5 で効くようになった)。
   - styleprobe の差は、タブの幅が 1px、`.toolbar-items` が 2px(既定の構成)または 38px(`tabs-compact`、`transparent`)広がったことと、`.titlebar-spacer` の幅が 40 → 0px になったことだけ。
 
+### 状態によってだけ出る項目(2026-12-07)
+
+154 の作業で、プロフィールを `profiles.ini` に登録すると ≡ メニューとアカウントのパネルにプロフィールの項目が出ることがわかった。撮影用プロフィールは `-profile` で起動していて、`profiles.ini` に何もないと `SelectableProfileService` が無効になり、この項目が出ていなかった。撮影用プロフィールを登録し、状態によってだけ出る項目を 153 でも確かめた。
+
+| # | master のコミット | 内容 |
+| --- | --- | --- |
+| 15 | `8a77081` | 改名された変数の古い名前:`--toolbar-start-end-padding`(152 で `--toolbar-padding-inline`)、`--tab-selected-bgcolor`(152 で `--tab-background-color-selected`)、`--in-content-page-background`(143 で廃止)が、新しい名前の指定と並んで残っていた。効いていたのは新しい名前の側で、古い名前の行は何にも効いていない。消した(15 ファイル、`tools/prune_dead.py --decl`。`tools/oldvars.py` で見つけた) |
+| 16 | `1c09043` | ≡ メニューの「プロフィール」(`#appMenu-profiles-button`、`#appMenu-empty-profiles-button`)と、アカウントのパネルのプロフィールの項目(`#PanelUI-fxa-menu-profiles-button`、`#PanelUI-fxa-menu-empty-profiles-button`):アイコンがない、または Firefox のアバターの幅(16px)のままで、文字がほかの項目とそろわなかった。項目がないときのボタンに `chrome://browser/skin/fxa/avatar-empty.svg`(153 に `users.svg` はない)、アバターの箱を 20×16px にし、Firefox が iconic な項目の文字の前に入れる 6px を消した |
+| 17 | `5d7bbdd` | 状態によってだけ出る ≡ メニューの項目にアイコンがなく、文字がずれていた:「新しいクラシックウィンドウ」(`#appMenu-new-classic-window-button`)、「タブグループ」(`#appMenu-tab-groups-button`)、チャットの履歴(`#appMenu-chats-history-button`)、拡張機能ボタンをツールバーから外したときの「拡張機能」(`#appMenu-unified-extensions-button`)、翻訳(`#appmenu-abouttranslations-button`)。アイコンと色を足した。翻訳のアイコン(`translations.svg`)は 17px 幅で、「ページを翻訳」(`#appMenu-translate-button`)の文字が 1px ずれていたので、箱を 20×16px にした |
+
+`89e537d` は `tools/fork_header.py firefox-153-2026-12-07` でヘッダーを更新したコミット。
+
+- **≡ メニューの項目の並び**:`tools/visual/menu_sweep.py`(新規)で、≡ メニューのすべてのパネル(まだ開いていないパネルも)のすべての項目を出し、文字の始まりを CustomCSSforFx のアイコンのオプションの有無で比べた。`firefox-153-2026-12-06` では en-US で 8 項目(プロフィールの項目 2、16・17 の項目 6)がずれていた。`89e537d` では en-US と ja とも 0 件。
+- **アカウントのパネル**:サインインしたプロフィールでツールバーのアカウントのボタンからパネルを開き、プロフィールの項目が 16 のとおりそろうことを確かめた(このパネルのプロフィールの項目は、≡ メニューから開いたときは Firefox が隠す)。
+- **15 ケースの撮影**:`firefox-153-2026-12-06` と `89e537d` を 153 の en-US と ja で撮った。差は全ケースの `appmenu` の「プロフィール」の項目だけで、アイコンが付いて文字がほかの項目とそろった(16)。
+- **`selector_check.js`**:`89e537d` で en-US と ja とも 0 件。
+- **`syntaxcheck.js`**(`firefox-153-2026-12-06` → `89e537d`):ルール数が減ったファイルはない。`appbutton_popup_icons.css` は 120 → 134。
+- **`deadcheck.py --markup`**:`89e537d` と `firefox-153-2026-12-06` で同じ 26 行(実行時に組み立てる名前など)で、`appbutton_popup_icons(_colorized)` の行はない。
+- **撮影の設定で出ない画面**(`89e537d` と、すべてのオプションを外した状態を en-US で比べた):複数のタブを閉じるときの確認、≡ メニューのボタンに向けた機能の案内(feature callout)、ページの翻訳のパネル、初回起動の画面(about:welcome。撮影の設定ではポリシーで無効なので、その場で有効にした)、情報バー、更新のバナー。どれも崩れはない。CustomCSSforFx では ≡ メニューのボタンがタブ列の左の「Firefox」ボタンになるので、機能の案内はボタンの左下に出る(案内の位置は Firefox がメッセージごとに決め、画面の左端では矢印を隠して横にずらす)。
+
 ## 未観測の範囲
 
 - macOS と Linux は確かめていない(これまでと同じ)。
@@ -265,3 +285,5 @@ C の画像を見直して、パッチ 7 の検索バーの崩れが `dark` の 
 - `tools/visual/selector_check.js`(新規):Firefox が読めないセレクターと、未知のメディア特性を一覧にする。未知のメディア特性は `@media` の構文を壊さず、`matchMedia().media` には出ないので、特性ごとに `(f: v)` と `not (f: v)` のどちらも偽になるものを拾う。
 - 手順書 5.4:効いていない規則は書き換えて効くようにし、対象がないものと効かせると崩れるものは消すこと、効くようにした規則が同じファイルの `@media` 版と食い違わないか確かめることを足した。5.5:`selector_check.js` が 0 件になるまで直すことを足した。6 章:軽量テーマ用の規則を、暗い・明るい・背景画像のあるテーマで修正の前後で比べることを足し、組み込みのダークテーマの行の `@media` を `prefers-color-scheme` だけにした。
 - `tools/undefvarcheck.py`(新規)と手順書 5.5:フォールバックのない `var()` で、Firefox も CCSS も定義しない名前を一覧にする。13 の途中の版が 152 で消えた `--toolbar-color` を使い、規則は残ったまま色だけが継承値に変わった。`selector_check.js` や `syntaxcheck.js` には出ないので足した。修正後の master は 0 件、その途中の版は 2 件。
+- `tools/visual/menu_sweep.py`(新規)と手順書 5.5「状態によってだけ出る項目」:撮影用プロフィールを版ごとに `profiles.ini` に登録すること、≡ メニューの項目の並びを en-US と ja で 0 件まで直すこと、撮影の設定で出ない画面を CustomCSSforFx の有無で見ることを足した。プロフィールの項目は登録しないと出ず、15 ケースの撮影にも写らなかった。
+- `tools/visual/vislib.py`:プロフィールを最後に使った Firefox より古い Firefox で起動しようとしたら止めるようにした。古い Firefox はダイアログで止まり、撮影が進まない。
