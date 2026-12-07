@@ -103,8 +103,8 @@
   align-items: center !important;
 }
 
-#main-window:not([inDOMFullscreen="true"],[sizemode="fullscreen"]) #browser,
-#main-window:not([inDOMFullscreen="true"],[sizemode="fullscreen"]) #customization-container {
+#main-window:not([inDOMFullscreen="true"],[sizemode="fullscreen"],[popup-window]) #browser,
+#main-window:not([inDOMFullscreen="true"],[sizemode="fullscreen"],[popup-window]) #customization-container {
   margin-bottom: var(--addonbar_height) !important; 
 }
 
