@@ -348,3 +348,11 @@ def start_fx(fx, profile):
     if m and int(m.group(1)) > want_major:
         raise SystemExit(f'{profile} was last used by Firefox {m.group(1)}; Firefox {want_major} would stop at a dialog: use a profile of that version')
     return subprocess.Popen([exe, '-profile', profile, '-no-remote', '-marionette', '-remote-allow-system-access'])
+
+
+def pref_line(kv):
+    """'name=value' (value as in user.js: true, 3, "text") -> a user_pref() line for user.js."""
+    k, sep, v = kv.partition('=')
+    if not sep or not re.fullmatch(r'[\w.-]+', k) or not v.strip():
+        raise SystemExit(f'--pref wants name=value, got {kv!r}')
+    return f'user_pref("{k}", {v.strip()});\n'

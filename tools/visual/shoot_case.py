@@ -20,7 +20,12 @@ ap.add_argument('--template', default='', help='a profile made by --make-templat
                 'copied instead of the 1st start')
 ap.add_argument('--make-template', default='', metavar='DIR',
                 help='only the 1st start (user.js, the case theme, test data, no CCSS) into DIR, then stop')
+ap.add_argument('--pref', action='append', default=[], metavar='NAME=VALUE',
+                help='a pref added to user.js for the whole case (repeat the flag); also part of the template check')
 a = ap.parse_args()
+user_js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'user.js'), encoding='utf-8').read()
+for pv in a.pref:
+    user_js += '\n' + V.pref_line(pv)
 
 V.assert_outside_repo(a.out_dir)
 d = cases.get(a.case)
@@ -38,7 +43,7 @@ os.makedirs(a.out_dir, exist_ok=True)
 written = []
 prof = a.make_template or os.path.join(V.WORK, 'profiles', f'vis-fx{a.fx}')
 want = {'fx': a.fx, 'theme': d.get('theme', ''),
-        'user.js': open(os.path.join(V.HERE, 'user.js'), encoding='utf-8').read()}
+        'user.js': user_js}
 if a.make_template and os.path.isdir(prof) and os.listdir(prof) \
         and not os.path.isfile(os.path.join(prof, TEMPLATE_MARK)):
     # only an earlier template (it has the mark) is replaced; any other folder is left alone
@@ -59,7 +64,8 @@ if a.template:
     os.remove(os.path.join(prof, TEMPLATE_MARK))
 else:
     os.makedirs(prof)
-    shutil.copy(os.path.join(V.HERE, 'user.js'), os.path.join(prof, 'user.js'))
+    with open(os.path.join(prof, 'user.js'), 'w', encoding='utf-8', newline='') as f:
+        f.write(user_js)
     # the theme is chosen before the first start (switching it in a running window left the bookmarks toolbar half drawn)
     if d.get('theme'):
         with open(os.path.join(prof, 'user.js'), 'a', encoding='utf-8') as f:

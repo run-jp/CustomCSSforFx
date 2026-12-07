@@ -32,7 +32,12 @@ ap.add_argument('--timeout', type=int, default=300, help='seconds per case')
 ap.add_argument('--replace', action='store_true', help='delete an existing output folder first')
 ap.add_argument('--no-template', action='store_true',
                 help='start every case from an empty profile (two starts a case) instead of a copy of a prepared one')
+ap.add_argument('--pref', action='append', default=[], metavar='NAME=VALUE',
+                help='a pref for every case of this run (repeat the flag); written to planned.json')
 a = ap.parse_args()
+for pv in a.pref:
+    V.pref_line(pv)  # stop on a malformed pref before anything starts
+PREF_ARGS = [x for pv in a.pref for x in ('--pref', pv)]
 
 label = a.label or re.sub(r'[^\w.-]', '_', a.rev)
 out = a.out or os.path.join(V.WORK, 'visual', f'fx{a.fx}-{label}')
@@ -56,7 +61,7 @@ with open(os.path.join(out, MARK), 'w', encoding='utf-8') as f:
 # out on purpose (--cases) from one the run never reached (review, 2026-12-05: a run stopped
 # after one of two cases compared as "one side only" with exit code 0)
 with open(os.path.join(out, V.PLANNED + '.tmp'), 'w', encoding='utf-8') as f:
-    json.dump({'cases': todo, 'fx': a.fx, 'rev': a.rev}, f, ensure_ascii=False, indent=2)
+    json.dump({'cases': todo, 'fx': a.fx, 'rev': a.rev, 'prefs': a.pref}, f, ensure_ascii=False, indent=2)
 os.replace(os.path.join(out, V.PLANNED + '.tmp'), os.path.join(out, V.PLANNED))
 start = time.time()
 env = dict(os.environ, PYTHONIOENCODING='utf-8')
@@ -91,7 +96,7 @@ if not a.no_template:
         with tempfile.TemporaryDirectory(prefix='ccss-tpl-') as tmp, open(tlog, 'w', encoding='utf-8') as lo:
             rc = subprocess.run([sys.executable, '-I', '-u', os.path.join(V.HERE, 'shoot_case.py'),
                                  '--case', c, '--rev', a.rev, '--fx', a.fx, '--out-dir', os.path.join(tmp, 'o'),
-                                 '--make-template', tp], stdout=lo, stderr=subprocess.STDOUT, env=env,
+                                 '--make-template', tp] + PREF_ARGS, stdout=lo, stderr=subprocess.STDOUT, env=env,
                                 creationflags=subprocess.CREATE_NO_WINDOW, timeout=a.timeout).returncode
         if rc:
             V.stop_fx()
@@ -114,7 +119,7 @@ for c in todo:
             shutil.rmtree(cd)
         with open(logp, 'w', encoding='utf-8') as lo, open(logp + '.err', 'w', encoding='utf-8') as le:
             p = subprocess.Popen([sys.executable, '-I', '-u', os.path.join(V.HERE, 'shoot_case.py'),
-                                  '--case', c, '--rev', a.rev, '--fx', a.fx, '--out-dir', cd]
+                                  '--case', c, '--rev', a.rev, '--fx', a.fx, '--out-dir', cd] + PREF_ARGS
                                  + (['--template', templates[cases.get(c).get('theme', '')]] if templates else []),
                                  stdout=lo, stderr=le, env=env, creationflags=subprocess.CREATE_NO_WINDOW)
             try:
