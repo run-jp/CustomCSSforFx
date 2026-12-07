@@ -171,13 +171,12 @@ toolbar .toolbarbutton-1[type="menu-button"] toolbarbutton[disabled] .toolbarbut
   padding: 0 3px !important;
 }
 
-toolbar:not(#nav-bar) :is(#back-button,#forward-button,#home-button,#stop-button,#reload-button,#history-panelmenu,
-	#add-ons-button,#unified-extensions-button,#open-file-button,#save-page-button,#sync-button,#feed-button,#characterencoding-button,#e10s-button,
+toolbar:not(#nav-bar) :is(#back-button,#forward-button,#home-button,#stop-button,#reload-button,#history-panelmenu,#unified-extensions-button,#open-file-button,#save-page-button,#sync-button,#characterencoding-button,
 	#new-window-button,#new-tab-button,#privatebrowsing-button,#find-button,#print-button,#fullscreen-button,#developer-button,
 	#preferences-button,#cut-button,#copy-button,#paste-button,#zoom-out-button,#zoom-in-button,#email-link-button,#sidebar-button,#developer-button,
 	#library-button,#bookmarks-toolbar-placeholder,#nav-bar-overflow-button,#alltabs-button) .toolbarbutton-icon,
 toolbar:not(#nav-bar) #bookmarks-menu-button > .toolbarbutton-icon,
-toolbar:not(#nav-bar) :is(#panic-button,#pocket-button):not([open]) .toolbarbutton-icon {
+toolbar:not(#nav-bar) :is(#panic-button):not([open]) .toolbarbutton-icon {
   max-width: unset !important;
   max-height: unset !important;
 }
