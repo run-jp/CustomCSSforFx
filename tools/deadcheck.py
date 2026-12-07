@@ -2,7 +2,9 @@ import os,re,sys
 # usage: deadcheck.py <CCSS current/> <Firefox tree> [--all] [--markup]
 # Lists selectors / var() names in CCSS modules that do not appear anywhere in the Firefox tree.
 # --markup: an id or class counts only when a file other than CSS names it (markup or script);
-# a name left only in Firefox's own CSS belongs to no element. It also lists the custom
+# a name left only in Firefox's own CSS, or only in CustomizableUI.sys.mjs (which also lists removed
+# widgets to drop them from saved toolbars; widgets that DevTools adds, such as developer-button, show
+# up too when the tree has no devtools/), belongs to no element. It also lists the custom
 # properties a module sets that neither Firefox nor CCSS reads.
 ccss,ff=sys.argv[1:3]
 ALL='--all' in sys.argv[3:]
@@ -14,7 +16,8 @@ for d,_,fs in os.walk(ff):
         try: w=re.findall(r'--[\w-]+|[A-Za-z_][\w-]*',open(os.path.join(d,f),encoding='utf-8',errors='ignore').read())
         except: continue
         words.update(w)
-        if not f.endswith('.css'): markup.update(w)
+        # CustomizableUI.sys.mjs also names removed widgets, to drop them from saved toolbars
+        if not f.endswith('.css') and f!='CustomizableUI.sys.mjs': markup.update(w)
 def imports(path):
     t=re.sub(r'/\*.*?\*/','',open(path,encoding='utf-8').read(),flags=re.S)
     return [os.path.normpath(os.path.join(os.path.dirname(path),m)) for m in re.findall(r'@import\s+(?:url\()?"([^"]+)"',t)]

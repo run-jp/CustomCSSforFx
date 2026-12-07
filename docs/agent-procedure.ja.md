@@ -206,6 +206,7 @@ fi
 
 - 撮影用のプロファイルは、`%APPDATA%\Mozilla\Firefox\profiles.ini` に版ごとの名前で登録してから使います。登録していないプロファイルでは、普通の起動で出る項目(アプリメニューやアカウントのパネルのプロファイルの項目など)が出ません。一つのプロファイルを複数の版で使いません(新しい版で使ったプロファイルは古い版で開けず、`vislib.py` は起動しないで止まります)。登録したものは作業フォルダーに記録し、消せるようにします。
 - アプリメニューの全画面を `visual/menu_sweep.py` で、修正後のコミットについて英語版と日本語版の両方で調べ、`out of line: 0` を確かめます。隠れている項目もすべて表示させ、`appbutton_popup_icons` の有無で文字の位置を比べるツールです。アカウントのパネルの項目は、テスト用のアカウントでサインインしたプロファイルで調べます。
+- アイコンを足したら `python3 -I tools/colorized_pair_check.py` を実行し、アイコンのモジュールにあって `_colorized` のモジュールにない id を確かめます。一覧に残すのは、色を付けない理由がある id(パネルの入れ物など)だけです。
 - 撮影用の設定(`tools/visual/user.js`)で止めている画面(通知の帯、更新のお知らせなど)は、その画面に当たる規則を変えたとき、または版の差分がその画面に及ぶときに、表示させて CustomCSSforFx のある・なしで比べます。
 
 ### 5.6 記録する
@@ -296,7 +297,8 @@ python3 -I tools/triage.py .work/out/firefox-NNN analysis/firefox-NNN.ja.md
 | `visual/menu_sweep.py` | アプリメニューの全画面で、`appbutton_popup_icons` のアイコンで文字の位置がずれる項目の一覧(状態によってだけ出る項目も表示させる) |
 | `visual/selector_check.js` | Firefox が読めないセレクターと未知のメディア特性の一覧(`scene.py run --js` で実行) |
 | `undefvarcheck.py` | フォールバックのない `var()` で、Firefox も CCSS も定義しない名前の一覧 |
-| `deadcheck.py` | Firefox のソースのどこにもないセレクター・変数の棚卸し(`--markup` で Firefox の CSS にだけ残る名前と、誰も読まない変数も) |
+| `deadcheck.py` | Firefox のソースのどこにもないセレクター・変数の棚卸し(`--markup` で Firefox の CSS にだけ残る名前、`CustomizableUI.sys.mjs` の移行の処理にだけ残る名前、誰も読まない変数も) |
+| `colorized_pair_check.py` | アイコンのモジュールにあって、対の `_colorized` のモジュールに色のない id の一覧 |
 | `prune_dead.py` | 一覧の名前の規則を消す(`--decl` で変数の宣言の行も) |
 | `oldvars.py` | 前の版の Firefox にだけあった変数名(改名の古い名前)の一覧 |
 | `migrate_menuitem_icon.py` / `menuicon_content.py` / `rename_vars.py` / `compat_vars.py` / `pinned_tabs_container.py` / `searchbar_new.py` / `trust_panel.py` / `media_feature_rewrite.py` / `lwtheme_selector_rewrite.py` | 一括書き換え（`migrate_menuitem_icon.py` の出力は相対 URL が効かないため、続けて `menuicon_content.py` で置き換える） |
