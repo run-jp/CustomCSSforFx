@@ -14,8 +14,8 @@
 H=$(cd "$(dirname "$0")" && pwd); . "$H/checklib.sh"; a=$1; b=$2; c=$3; o=$4/$5; p=$5
 need_tree "$a" "$b"; need_ccss "$c"; mkdir -p "$o"
 for m in on off; do
-  python3 -I "$H/pref_resolve.py" "$a" "$o/old-$m" --release "$p=$m" > "$o/resolve-old-$m.txt"
-  python3 -I "$H/pref_resolve.py" "$b" "$o/new-$m" --release "$p=$m" > "$o/resolve-new-$m.txt"
+  resolve_tree "$a" "$o/old-$m" "$o/resolve-old-$m.txt" "$p=$m"
+  resolve_tree "$b" "$o/new-$m" "$o/resolve-new-$m.txt" "$p=$m"
   run_into "$o/$m-checks.txt" bash "$H/check.sh" "$o/old-$m" "$o/new-$m" "$c" "$o/$m.json"
   run_into "$o/$m-vardiff.txt" python3 -I "$H/vardiff.py" "$o/old-$m" "$o/new-$m" "$c"
 done

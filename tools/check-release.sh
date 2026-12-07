@@ -14,9 +14,9 @@ H=$(cd "$(dirname "$0")" && pwd); . "$H/checklib.sh"; a=$1; b=$2; c=$3; o=$4
 need_tree "$a" "$b"; need_ccss "$c"; mkdir -p "$o"
 python3 -I "$H/prefdiff.py" "$a" "$b" > "$o/prefdiff.txt"
 flipped=$(awk '/^## release/{s=1;next} /^##/{s=0} s&&/^  /{sub(/^  /,"");sub(/:.*/,"");print}' "$o/prefdiff.txt" | paste -sd, -)
-python3 -I "$H/jshiddencheck.py" "$a" "$b" "$c" ${flipped:+--prefs "$flipped"} > "$o/jshidden.txt"
-python3 -I "$H/pref_resolve.py" "$a" "$o/old-release" --release > "$o/resolve-old.txt"
-python3 -I "$H/pref_resolve.py" "$b" "$o/new-release" --release > "$o/resolve-new.txt"
-run_into "$o/release-checks.txt" bash "$H/check.sh" "$o/old-release" "$o/new-release" "$c" "$o/release.json"
-run_into "$o/release-vardiff.txt" python3 -I "$H/vardiff.py" "$o/old-release" "$o/new-release" "$c"
+python3 -I "$H/jshiddencheck.py" "$a" "$b" "$c" ${flipped:+--prefs "$flipped"} > "$o/jshidden.txt"; tick prefdiff-jshidden
+resolve_tree "$a" "$o/old-release" "$o/resolve-old.txt"
+resolve_tree "$b" "$o/new-release" "$o/resolve-new.txt"; tick release-resolve
+run_into "$o/release-checks.txt" bash "$H/check.sh" "$o/old-release" "$o/new-release" "$c" "$o/release.json"; tick release-checks
+run_into "$o/release-vardiff.txt" python3 -I "$H/vardiff.py" "$o/old-release" "$o/new-release" "$c"; tick release-vardiff
 echo "wrote $o/{prefdiff,jshidden,release-checks,release-vardiff}.txt"

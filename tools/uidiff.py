@@ -19,6 +19,12 @@ CLS=re.compile(r'(?<![\w-])\.([A-Za-z_][\w-]*)')
 VARDEF=re.compile(r'(--[\w-]+)\s*:')
 WORD=re.compile(r'--[\w-]+|[A-Za-z_][\w-]*')
 def strip_comments(s): return re.sub(r'/\*.*?\*/','',s,flags=re.S)
+BRACE=re.compile(r'([{}])')
+def selector_texts(t):
+    # the same strings as re.findall(r'([^{}]+)\{', t), in linear time: each non-empty run
+    # between braces that a '{' follows (the regex took ~12 s a tree on 154)
+    p=BRACE.split(t)
+    return [p[i] for i in range(0,len(p)-1,2) if p[i] and p[i+1]=='{']
 def collect(root):
     ids,cssids,classes,vardefs,words={},{},{},{},set()
     for rel,txt in walk(root):
@@ -28,7 +34,7 @@ def collect(root):
         if rel.endswith('.css'):
             t=strip_comments(txt)
             # selectors only: text before '{'
-            for blk in re.findall(r'([^{}]+)\{',t):
+            for blk in selector_texts(t):
                 if ':' in blk and ';' in blk: blk=blk.split(';')[-1]
                 for m in CSSID.findall(blk):
                     if not re.fullmatch(r'[0-9a-fA-F]{3,8}',m): cssids.setdefault(m,set()).add(rel)
@@ -47,7 +53,7 @@ for rel,txt in walk(ccss):
     if not rel.endswith('.css'): continue
     t=strip_comments(txt)
     toks=set()
-    for blk in re.findall(r'([^{}]+)\{',t):
+    for blk in selector_texts(t):
         if ':' in blk and ';' in blk: blk=blk.split(';')[-1]
         toks.update('#'+m for m in CSSID.findall(blk) if not re.fullmatch(r'[0-9a-fA-F]{3,8}',m))
         toks.update('.'+m for m in CLS.findall(blk))

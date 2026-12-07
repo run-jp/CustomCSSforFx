@@ -10,7 +10,10 @@
 #  4. prefscope.py for every ledger pref that exists in the new tree
 #  4b. refcheck.py: @import / url() paths in CCSS that point to no file
 #  5. triage.py --template: the table of every item, for the step memo (procedure: 記録する)
-# Then read the outputs as described in docs/agent-procedure.ja.md. Update the ledger first if
+# Timing of each part goes to <out dir>/timing.txt. cssdiff.txt and the pref-resolved trees
+# depend only on the Firefox trees and the tools, so they are kept in $CCSS_CACHE (default
+# .work/cache; CCSS_NO_CACHE=1 to recompute) and reused by a rerun on the fixed CSS.
+# Then read the outputs as described in docs/procedure/5-1-static.ja.md. Update the ledger first if
 # step 2 shows a candidate that switches UI, and run this again.
 [ $# -eq 5 ] || { echo "usage: $0 <old tree> <new tree> <CCSS current/> <out dir> <ledger.tsv>" >&2; exit 2; }
 H=$(cd "$(dirname "$0")" && pwd); . "$H/checklib.sh"; a=$1; b=$2; c=$3; o=$4; l=$5
@@ -36,25 +39,37 @@ if [ -z "$CCSS_ALLOW_DRIFT" ] && git -C "$R" rev-parse -q --verify master >/dev/
   fi
 fi
 mkdir -p "$o"
+export TIMING="$o/timing.txt"; rm -f "$TIMING"; _tick=$SECONDS
+if [ -z "$CCSS_NO_CACHE" ]; then export CCSS_CACHE=${CCSS_CACHE:-$R/.work/cache}; mkdir -p "$CCSS_CACHE"; else unset CCSS_CACHE; fi
 # Remove what an earlier run wrote here, so nothing of it is read with this run (review,
 # 2026-12-04: pref/<name>/only-on.txt of a pref no longer in the ledger reached the new
 # triage table). Only this script's own outputs; reruns kept in subfolders (on-master/) stay.
-rm -rf "$o"/{prefdiff,jshidden,release-checks,release-vardiff,resolve-old,resolve-new,cssdiff,prefledger,prefscope,refcheck}.txt   "$o"/release.json "$o"/triage-template.md "$o"/pref "$o"/old-release "$o"/new-release
+rm -rf "$o"/{prefdiff,jshidden,release-checks,release-vardiff,resolve-old,resolve-new,cssdiff,prefledger,prefscope,refcheck}.txt   "$o"/release.json "$o"/triage-template.md "$o"/timing.txt "$o"/pref "$o"/old-release "$o"/new-release
 bash "$H/check-release.sh" "$a" "$b" "$c" "$o" >/dev/null
-rm -rf "$o"/old-release "$o"/new-release
-python3 -I "$H/cssdiff.py" "$a" "$b" > "$o/cssdiff.txt"
-python3 -I "$H/prefledger.py" "$a" "$b" "$l" > "$o/prefledger.txt"
-for p in $(awk '/^## ledger/{s=1;next} /^##/{s=0} s&&/=> (nightly-on|release-flip)/{print $1}' "$o/prefledger.txt"); do
-  bash "$H/check-pref.sh" "$a" "$b" "$c" "$o/pref" "$p" >/dev/null
+rm -rf "$o"/old-release "$o"/new-release; _tick=$SECONDS  # check-release.sh wrote its own lines
+if [ -n "$CCSS_CACHE" ]; then
+  k=$( (cache_key "$H/cssdiff.py" "$H/hiddencheck.py" "$a" "$b") ); f="$CCSS_CACHE/cssdiff-$k.txt"
+  [ -f "$f" ] || { python3 -I "$H/cssdiff.py" "$a" "$b" > "$f.tmp"; mv "$f.tmp" "$f"; }
+  cp "$f" "$o/cssdiff.txt"
+else python3 -I "$H/cssdiff.py" "$a" "$b" > "$o/cssdiff.txt"; fi
+tick cssdiff
+python3 -I "$H/prefledger.py" "$a" "$b" "$l" > "$o/prefledger.txt"; tick prefledger
+# the prefs run side by side (each has its own folder); wait stops the script if any failed
+prefs=$(awk '/^## ledger/{s=1;next} /^##/{s=0} s&&/=> (nightly-on|release-flip)/{print $1}' "$o/prefledger.txt")
+pids=(); for p in $prefs; do bash "$H/check-pref.sh" "$a" "$b" "$c" "$o/pref" "$p" >/dev/null & pids+=($!); done
+for pid in "${pids[@]}"; do wait "$pid"; done
+for p in $prefs; do
   for m in on off off-to-on; do python3 -I "$H/onlyin.py" "$o/pref/$p/$m-checks.txt" "$o/release-checks.txt" > "$o/pref/$p/only-$m.txt"; done
 done
+tick "pref($(echo $prefs | wc -w))"
 ps=$(awk '/^## ledger/{s=1;next} /^##/{s=0} s&&/=>/&&!/=> (absent|old-gone)/{print $1}' "$o/prefledger.txt")
-[ -n "$ps" ] && python3 -I "$H/prefscope.py" "$b" "$c" $ps > "$o/prefscope.txt"
+[ -n "$ps" ] && python3 -I "$H/prefscope.py" "$b" "$c" $ps > "$o/prefscope.txt"; tick prefscope
 # refcheck.py exits 1 both when it lists missing files and when it crashes; only the
 # first (its last line is "(N missing)") is a result to triage
 rc=0; python3 -I "$H/refcheck.py" "$c" > "$o/refcheck.txt" || rc=$?
 [ $rc -eq 0 ] || tail -n 1 "$o/refcheck.txt" | grep -q ' missing)$' || { echo "error: refcheck.py failed (exit $rc)" >&2; exit 1; }
-python3 -I "$H/triage.py" --template "$o" > "$o/triage-template.md"
+tick refcheck
+python3 -I "$H/triage.py" --template "$o" > "$o/triage-template.md"; tick triage
 printf '%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$a" "$b" "$c" "$l" > "$o/check-step.done"
 echo "wrote $o: prefdiff jshidden release-checks release-vardiff prefledger prefscope refcheck triage-template check-step.done, pref/<name>/"
 cat "$o/prefledger.txt"
