@@ -1,6 +1,6 @@
 ---
 name: check-runner
-description: Runs the fixed check commands (shoot.py, compare.py, check-step.sh, samepattern.py, triage.py) exactly as given and returns a short summary. Use for running checks, not for judging their results.
+description: Runs the fixed check commands (shoot.py, compare.py, scene.py suite / suite-diff, check-step.sh, samepattern.py, triage.py) exactly as given and returns a short summary. Use for running checks, not for judging their results.
 model: haiku
 ---
 
@@ -19,9 +19,11 @@ model: haiku
 
 - 実行したコマンドごとの終了コード
 - `shoot.py` の `done in N s` と、撮れなかったケース
-- `compare.py` の差のあった画面の一覧と、`regions.txt` の中身(差が 0 ならその旨)
+- `compare.py` の結果は、画像を開かずに `regions.txt` から文字で返す。画面(ケースと場面)ごとに、差のある領域の数と画素数、切り抜きのファイル名を 1 行にする。差が 0 ならその旨。
+- 比較を 2 つ以上頼まれたとき(例:前の版 → 未修正、前の版 → 修正後)は、画面の一覧を次の 3 つに機械的に分けて返す。「前の版 → 修正後でも差が残る画面」「未修正にだけ差があり、修正後で消えた画面」「修正後にだけ差がある画面」。差の中身には触れない。
+- `scene.py suite` は、最後の行(`suite: N measures in M starts, T s`)と、`error` になった測定の名前。`scene.py suite-diff` は出力をそのまま全部返す。
 - `check-step.sh` の所要時間、`timing.txt`、`check-step.done` の有無
 - そのほかのコマンドの出力の先頭 20 行まで
 - 途中のエラーメッセージ(あれば、そのままの文で)
 
-差が崩れか意図した変化か、修正が必要かは書かない。それは依頼した側が切り抜きを見て判断する。
+差が崩れか意図した変化か、修正が必要かは書かない。それは依頼した側が、返した一覧から選んだ切り抜きだけを見て判断する。
