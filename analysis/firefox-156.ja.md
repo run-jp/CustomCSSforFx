@@ -1,6 +1,6 @@
 # Firefox 155 → 156
 
-手順書 `docs/agent-procedure.ja.md` で進めている。調査と修正まで済み。記録と公開は次のセッションで行う。
+手順書 `docs/agent-procedure.ja.md` で進めた。対応完了。
 
 ## 結論
 
@@ -44,7 +44,7 @@ Windows 11 実機の Firefox 156.0.1 と 155.0.1(en-US と ja。156 のインス
 | `syntaxcheck.js`(タグ → `03dee27`) | 変えた 6 ファイルとも規則の数は同じ |
 | `undefvarcheck.py` | 0 件 |
 | `deadcheck.py --markup --all` | 156 で C を見た結果は、155 のタグを 155 で見た結果と同じ 47 行(実行時に組み立てる名前と、カスタマイズの部品の id) |
-| `check-step.sh`(修正後) | 完走(401 s、`check-step.done` あり)。出力は `.work/out/firefox-156-fix/`。仕分けは記録のセッションで行う |
+| `check-step.sh`(修正前・修正後) | どちらも完走(`check-step.done` あり、修正後は 401 s)。生データは `analysis/raw/firefox-156/`(修正後は `on-work/`)。両方の全 112 項目を下の「機械チェックの仕分け」で仕分け、`triage.py` は終了コード 0 |
 | 外部の報告 | `r/FirefoxCSS` で `CustomCSSforFx` を新しい順に検索し、156 の時期の投稿を読んだ。156 固有の報告はない(下の表) |
 
 `r/FirefoxCSS` の 156 の時期の投稿:
@@ -83,13 +83,130 @@ Windows 11 実機の Firefox 156.0.1 と 155.0.1(en-US と ja。156 のインス
 
 ## 未確認・判断待ち
 
-- 修正と修正後の確認は済み。残る判断待ちはない。
-- 記録のセッション(5.6〜5.8)で、`check-step.sh`(修正後)の結果をもとに「機械チェックの仕分け」を作り、`triage.py` で確かめる。
+- なし。Nova を有効にしたときだけの崩れ 3 件は「Nova で崩れる項目」に記録し、Nova が正式版で既定で有効になる版で直す。
 
 ## 作業時間とトークン
 
 | 段階 | 時間 | トークン |
 | --- | --- | --- |
 | 2. 修正(2026-12-07 14:23〜15:45 UTC) | 約 1 時間 20 分(うち最終の確認の実行が約 55 分) | 主のモデル:会話の文脈で約 28 万。軽いモデル(最終の確認の実行):約 7 万 |
+| 3. 記録と公開(2026-12-07 16:07〜16:35 UTC) | 約 30 分 | 主のモデル:会話の文脈で約 10 万。軽いモデル:使わず |
 
 155 は段階に分けておらず、段階ごとの時間とトークンの記録がないので、比べられない。
+
+## 機械チェックの仕分け
+
+| 項目 | 出どころ | 扱い | メモ |
+| --- | --- | --- | --- |
+| `[chromehidden` | checks:gone | パッチ | ルート要素の `chromehidden` がなくなった。パッチ 1 |
+| `--panel-background` | checks:varuse | パッチ | Firefox が読まなくなった。パッチ 2 |
+| `#nav-bar` | checks:hidden | 影響なし | 隠すのは拡張機能のポップアップの窓と chromeless の窓(`[web-extension-popup-window]`、`[chromeless-window]`)だけ。CCSS に `#nav-bar` 自身の `display`・`visibility` を変える規則はない。どちらの窓も `toolbar` なしで開くので `[popup-window]` も付き、パッチ 1 の条件に入る(ソース) |
+| `#nav-bar` | checks:layout | 影響なし | 同上 |
+| `.main-content` | checks:layout | 実機で確認 | about:preferences の `overflow: visible`。`preferences_alternative_appearance`(既定構成の about: の撮影)は 155 と同じ、`_v2` は差 36px が文字の描画の揺れだけ(実機確認の表) |
+| `.urlbar-input-box` | checks:layout | 実機で確認 | `display: flex` の明示。`identitybox_colors` と `ac_popup_megabar_compact_results` は `urlbar` と `my-local-setup` の撮影で 155 と同じ(Firefox 側の変化を除く) |
+| `.urlbarView` | checks:layout | 実機で確認 | `display` の宣言の順序が変わった。候補の行の位置と大きさは 155 と同じ(`urlbar` の撮影と suite の測定) |
+| `--button-text-color` | vardiff:borrowed | 影響なし | `.searchmode-switcher`(アドレスバーの検索モードの切り替えボタン)の中の定義が消えただけ。CCSS がこの変数を使うのは about:addons で、そこでの定義は 155 と同じ |
+| `--toolbarbutton-background-color-active` | vardiff:borrowed | 実機で確認 | `--button-background-color-ghost-active` をたどるようになった。`toolbar_mode_icons_and_text` で読む値はライト・ダークとも 155 と同じ(実機) |
+| `--urlbarView-second-line-indent` | vardiff:borrowed | 実機で確認 | 定義は同じで、たどった先の `--urlbar-basic-component-size` が変わった。`ac_popup_megabar_title_and_url_two_lines` は `urlbar` の撮影で 155 と同じ。Nova での崩れは「Nova で崩れる項目」 |
+| `--button-background-color-ghost-hover` | vardiff:borrowed | 実機で確認 | 新しい定義はフォームの自動補完の行(`autocomplete-row-item`)の中だけ。`tab_audio_icon` で読む値は 155 と同じ(実機) |
+| `--toolbarbutton-background-color-hover` | vardiff:borrowed | 実機で確認 | 同上(`--button-background-color-ghost-hover`)。値は 155 と同じ(実機) |
+| `--urlbar-height` | vardiff:borrowed | 影響なし | 新しい定義は新しいタブのページの `moz-urlbar`(コンテンツの中)だけ。`megabar_expanding_breakout_disabled` が効くツールバーのアドレスバーは `my-local-setup` の撮影で 155 と同じ |
+| `--urlbar-input-container-padding` | vardiff:borrowed | 影響なし | 同上 |
+| `--background-color-canvas` | vardiff:overridden | 影響なし | 定義は同じで、たどった先のテーマや新しい文脈の値が増えただけ。`addons_manager_alternative_appearance` は about: の撮影(default・dark・alpenglow)で 155 と同じ |
+| `--button-background-color-hover` | vardiff:overridden | 影響なし | `.searchmode-switcher`(アドレスバーの検索モードの切り替えボタン)の中の定義が消えただけ。CCSS がこの変数を使うのは about:addons で、そこでの定義は 155 と同じ |
+| `--button-border` | vardiff:overridden | 影響なし | `.searchmode-switcher`(アドレスバーの検索モードの切り替えボタン)の中の定義が消えただけ。CCSS がこの変数を使うのは about:addons で、そこでの定義は 155 と同じ |
+| `--button-icon-fill` | vardiff:overridden | 影響なし | 新しい文脈の値が増えただけ。`tab_audio_icon_colorized` は `my-local-setup` の撮影で 155 と同じ |
+| `--button-size-icon-small` | vardiff:overridden | 実機で確認 | トークンの既定値が `--button-min-height-small` をたどるようになった。`tab_audio_icon` は自分で 22px を入れ、アイコンの大きさは 155 と同じ(実機) |
+| `--button-text-color-hover` | vardiff:overridden | 影響なし | `.searchmode-switcher`(アドレスバーの検索モードの切り替えボタン)の中の定義が消えただけ。CCSS がこの変数を使うのは about:addons で、そこでの定義は 155 と同じ |
+| `--panel-background` | vardiff:overridden | パッチ | 同上。パッチ 2 |
+| `--panel-background-color` | vardiff:overridden | 実機で確認 | 定義は同じで、たどった先の値が増えただけ。`popup_menus_menu_background` の塗りは 155 と同じ `Menu`(実機。結論の「崩れでなかったもの」) |
+| `--button-font-size-small` | vardiff:overridden | 影響なし | 新しい定義は印刷のダイアログの `#orientation-control` の中だけ。CCSS が入れるのは about:addons のボタン |
+| `browser.theme.native-theme` | ledger:unresolved | 誤検出 | 155 と同じ。既定値がない |
+| `browser.design-tokens.nova` | ledger:unresolved | 誤検出 | 155 と同じ。参照はコメントだけ |
+| `browser.privateWindowRedesign.enabled` | ledger:unresolved | 影響なし | 156 で増えた参照は案内のメッセージの表示条件(`OnboardingMessageProvider`)だけ。既定値も CSS の分岐もない |
+| `--urlbarView-second-line-indent` | pref:browser.nova.enabled:off-to-on:gone | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `.urlbarView-body-inner` | pref:browser.nova.enabled:off-to-on:kind | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `.urlbarView-userContext-icon` | pref:browser.nova.enabled:off-to-on:kind | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `.urlbarView-userContext-iconMode` | pref:browser.nova.enabled:off-to-on:kind | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `.urlbarView-userContext-textMode` | pref:browser.nova.enabled:off-to-on:kind | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--urlbarView-second-line-indent` | pref:browser.nova.enabled:off-to-on:vardef | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `#appMenu-fxa-label2` | pref:browser.nova.enabled:off-to-on:hidden | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `#browser` | pref:browser.nova.enabled:off-to-on:layout | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `.panel-header` | pref:browser.nova.enabled:off-to-on:layout | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `.urlbarView` | pref:browser.nova.enabled:off-to-on:layout | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `.urlbarView-row-body-top` | pref:browser.nova.enabled:off-to-on:layout | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `.tab-icon-stack` | pref:browser.nova.enabled:on:kind | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `.urlbarView-body-inner` | pref:browser.nova.enabled:on:kind | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `#customization-container` | pref:browser.nova.enabled:on:layout | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `#sidebar-container` | pref:browser.nova.enabled:on:layout | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `.urlbarView` | pref:browser.nova.enabled:on:layout | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `#sidebar-box` | pref:sidebar.revamp:off-to-on:layout | 影響なし | `sidebar.revamp` の中の `position: relative` で、155 と同じ規則。`sidebar-bars` の撮影は Firefox 側の変化だけ |
+| `#sidebar-header` | pref:sidebar.revamp:jshidden | 影響なし | 155 と同じ分岐。`sidebar-bars` の撮影は Firefox 側の変化だけ |
+| `#sidebar-header` | pref:sidebar.updatedBookmarks.enabled:jshidden | 影響なし | 同上 |
+| `--button-background-color-ghost-hover` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbarbutton-background-color-active` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbarbutton-background-color-hover` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--urlbar-input-container-padding` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--button-background-color-hover` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--panel-background-color` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--button-icon-fill` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--button-padding` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--button-size-icon` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--panel-menuitem-padding` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--panel-padding` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--tab-min-height` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbarbutton-padding-inner` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--button-background-color-ghost-hover` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--button-text-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--chrome-content-separator-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--focus-outline-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--link-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbar-background-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbarbutton-background-color-active` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbarbutton-background-color-hover` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--urlbar-height` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--urlbar-input-container-padding` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--urlbarView-second-line-indent` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--tabs-navbar-separator-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbar-text-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--background-color-canvas` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--button-background-color-hover` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--button-border` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--button-border-color-ghost` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--button-icon-fill` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--button-size-icon` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--button-text-color-hover` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--content-search-handoff-ui-caret-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--content-search-handoff-ui-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--content-search-handoff-ui-fill` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--icon-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--message-bar-background-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--newtab-text-primary-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--newtab-text-secondary-text` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--page-nav-button-background-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--page-nav-button-background-color-hover` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--page-nav-button-text-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--page-nav-button-text-color-hover` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--page-nav-button-text-color-selected` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--panel-background-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--panel-text-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--tab-background-color-selected` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--tab-min-height` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbar-field-background-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbar-field-background-color-focus` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbar-field-border-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbar-field-border-color-focus` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbar-field-text-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbar-field-text-color-focus` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbarbutton-padding-inner` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--button-padding` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--content-search-handoff-ui-background-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--page-nav-button-background-color-selected` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--page-nav-button-indicator-width` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--panel-border-radius` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--panel-menuitem-padding` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--panel-padding` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--tab-loading-fill` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化(正式版では既定で無効)。Nova を有効にした撮影(B → C、en・ja)で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--chrome-content-separator-color` | pref:sidebar.revamp:off-to-on-vardiff | 影響なし | 155 と同じ分岐。`sidebar-bars` の撮影は Firefox 側の変化だけ |
+| `--button-border` | pref:sidebar.revamp:off-to-on-vardiff | 影響なし | 155 と同じ分岐。`sidebar-bars` の撮影は Firefox 側の変化だけ |
+| `--button-border-color-ghost` | pref:sidebar.revamp:off-to-on-vardiff | 影響なし | 155 と同じ分岐。`sidebar-bars` の撮影は Firefox 側の変化だけ |
