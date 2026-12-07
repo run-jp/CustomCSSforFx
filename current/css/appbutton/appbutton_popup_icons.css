@@ -87,6 +87,30 @@
   content: url("chrome://global/skin/icons/close.svg");
 }
 
+#appMenu-empty-profiles-button > .toolbarbutton-icon,
+#PanelUI-fxa-menu-empty-profiles-button > .toolbarbutton-icon {
+  -moz-context-properties: fill;
+  list-style-image: url("chrome://browser/skin/fxa/avatar-empty.svg");
+  padding-inline-end: 4px;
+  fill: currentColor;
+}
+:is(#appMenu-empty-profiles-button > .toolbarbutton-icon, #PanelUI-fxa-menu-empty-profiles-button > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu-empty-profiles-button > .toolbarbutton-icon, #PanelUI-fxa-menu-empty-profiles-button > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/fxa/avatar-empty.svg");
+}
+
+/* the avatar of the profile in use takes the place of an icon */
+#appMenu-profiles-button > .toolbarbutton-icon,
+#PanelUI-fxa-menu-profiles-button > .toolbarbutton-icon {
+  width: 20px !important;
+  height: 16px !important;
+  padding-inline-end: 4px;
+}
+#appMenu-profiles-button > .toolbarbutton-text,
+#PanelUI-fxa-menu-profiles-button > .toolbarbutton-text {
+  padding-inline-start: 0 !important; /* Firefox puts a gap before the text of iconic items */
+}
+
 #appMenu-new-tab-button2 > .toolbarbutton-icon {
   -moz-context-properties: fill;
   list-style-image: url("chrome://browser/skin/new-tab.svg");
