@@ -1,0 +1,3 @@
+## hides in JS files that mention: sidebar.revamp
+#sidebar-header 7 ['css/generalui/sidebar_appearance_dark.css', 'css/generalui/sidebar_appearance_dark_v2.css', 'css/generalui/sidebar_appearance_grey.css'] <- browser/components/sidebar/browser-sidebar.js (sidebar.revamp): getElementById("sidebar-header").hidden = true
+#sidebar-header 7 ['css/generalui/sidebar_appearance_dark.css', 'css/generalui/sidebar_appearance_dark_v2.css', 'css/generalui/sidebar_appearance_grey.css'] <- browser/components/sidebar/browser-sidebar.js (sidebar.revamp): getElementById("sidebar-header").hidden = false

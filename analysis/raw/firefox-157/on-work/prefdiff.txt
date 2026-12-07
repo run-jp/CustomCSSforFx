@@ -1,0 +1,36 @@
+## release default changed
+  app.backgroundNotifications.receivePushMessages.perMessageTimeoutMs: (none) -> (unresolved)
+  app.backgroundNotifications.receivePushMessages.totalTimeoutMs: (none) -> (unresolved)
+  browser.discovery.containers.enabled: true -> (none)
+  browser.discovery.sites: "addons.mozilla.org" -> (none)
+  browser.highlightToSearch.copy.enabled: (none) -> true
+  browser.highlightToSearch.enabled: (none) -> true
+  browser.highlightToSearch.featureGate: (none) -> false
+  browser.highlightToSearch.search.enabled: (none) -> true
+  browser.ipProtection.openedPanelWithLocation: false -> (none)
+  browser.netError.searchCTA.decisionTimeoutMs: (none) -> 300
+  browser.newtabpage.activity-stream.discoverystream.locale-list-config: "" -> (none)
+  browser.newtabpage.activity-stream.discoverystream.region-stories-config: "US,DE,CA,GB,IE,CH,AT,BE,IN,FR,IT,ES" -> (none)
+  browser.nova.enabled: false -> true
+  browser.resourceMonitor.enabled: (none) -> false
+  browser.search.separatePrivateDefault.featureGate: (none) -> false
+  browser.search.separatePrivateDefault.ui.enabled: false -> (none)
+  browser.smartwindow.agent.monitorAnnouncement: (none) -> false
+  browser.smartwindow.conversationHistory.logLevel: (none) -> "Error"
+  browser.smartwindow.conversationStore.logLevel: (none) -> "Error"
+  browser.urlbar.searchModeSwitcher.skipTabStop: false -> true
+  devtools.inspector.split-orientation: (none) -> "auto"
+  privacy.globalprivacycontrol.functionality.enabled: true -> (none)
+  sidebar.revamp: false -> true
+  toolkit.telemetry.updatePing.enabled: true -> (none)
+## Nightly/early-beta default changed (release unchanged)
+  browser.contentblocking.report.privacy_metrics.enabled: true -> false
+  browser.discovery.containers.enabled: true -> (none)
+  browser.discovery.sites: "addons.mozilla.org" -> (none)
+  browser.ipProtection.openedPanelWithLocation: false -> (none)
+  browser.newtabpage.activity-stream.discoverystream.locale-list-config: "en-US,en-CA,en-GB" -> (none)
+  browser.newtabpage.activity-stream.discoverystream.region-stories-config: "US,DE,CA,GB,IE,CH,AT,BE,IN,FR,IT,ES" -> (none)
+  browser.search.separatePrivateDefault.ui.enabled: false -> (none)
+  browser.tabs.remote.enforceRemoteTypeRestrictions: (unresolved) -> (none)
+  privacy.globalprivacycontrol.functionality.enabled: true -> (none)
+  toolkit.telemetry.updatePing.enabled: true -> (none)

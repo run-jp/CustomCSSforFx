@@ -1,0 +1,288 @@
+## borrowed (CCSS reads, never sets: its look follows these changes)
+--button-background-color-ghost-hover  [1 CCSS files: tab_audio_icon.css]
+   - var(--button-background-color-active)
+   + color-mix(in srgb, currentColor 15%, transparent) | color-mix(in srgb, currentColor 17%, transparent)
+   resolved - #3e0200 | ButtonFace | color-mix(in srgb, #0c0c0d 10%, #171519) | color-mix(in srgb, #0c0c0d 10%, light-dark(#F7F6FB, #131215)) | color-mix(in srgb, #0c0c0d 10%, light-dark(#FCFBFF, #121114)) | color-mix(in srgb, #0c0c0d 10%, light-dark(#FCFBFF, #1c1b22)) | color-mix(in srgb, #0c0c0d 10%, light-dark(#fbfbfe, #121114)) | color-mix(in srgb, #0c0c0d 10%, light-dark(#fbfbfe, #1c1b22)) | color-mix(in s
+   resolved + ButtonText | color-mix(in srgb, #0c0c0d 10%, #764EDD) | color-mix(in srgb, #0c0c0d 10%, #D4C1FF) | color-mix(in srgb, #0c0c0d 10%, <cycle --background-color-box>) | color-mix(in srgb, #0c0c0d 10%, <cycle --button-background-color-primary>) | color-mix(in srgb, #0c0c0d 10%, AccentColor) | color-mix(in srgb, #0c0c0d 10%, ButtonText) | color-mix(in srgb, #0c0c0d 10%, Field) | color-mix(in srgb, #0c0c
+--button-text-color  [1 CCSS files: addonlists_show_buttons_instead_of_menu_popup.css]
+   - light-dark(var(--color-violet-90), var(--color-gray-0))
+   + 
+   resolved - #180E30 | #F2F0F8 | light-dark(#15141a, #FCFBFF) | light-dark(#161423, #D4C1FF) | light-dark(#161423, #EADDFF) | light-dark(#161423, #FCFBFF) | light-dark(#161423, #fbfbfe) | light-dark(#161423, oklch(83% 0.17 290)) | light-dark(#161423, oklch(90% 0.13 290)) | light-dark(#ffffff, #515054) | light-dark(oklch(34% 0.14 290), #D4C1FF) | light-dark(oklch(34% 0.14 290), #FCFBFF) | light-dark(oklch(34% 0
+   resolved + light-dark(oklch(34% 0.14 290), oklch(90% 0.13 290)) | rgb(21, 20, 26) | rgb(251, 251, 254) | white
+--chrome-content-separator-color  [1 CCSS files: default_tabs_photon.css]
+   - ThreeDShadow | light-dark(rgb(204, 204, 204), hsl(240, 5%, 5%))
+   + 
+   resolved - ThreeDShadow | light-dark(#EADDFF, #764EDD) | light-dark(#EADDFF, oklch(1 0 0 / 30%)) | light-dark(#EADDFF, oklch(62% 0.24 290)) | light-dark(oklch(90% 0.13 290), #764EDD) | light-dark(rgb(204, 204, 204), hsl(240, 5%, 5%)) | light-dark(rgba(0, 0, 0, 6%), rgba(255, 255, 255, 4%))
+   resolved + 
+--focus-outline-color  [2 CCSS files: urlbar_background_old_colors.css, urlbar_background_old_colors_lwtheme.css]
+   (definition text unchanged)
+   resolved - light-dark(#15141a, #FCFBFF) | light-dark(#161423, #D4C1FF) | light-dark(#161423, #FCFBFF) | light-dark(#161423, #fbfbfe) | light-dark(#3246B0, #4CC4E1) | light-dark(#3246B0, oklch(76% 0.14 205)) | light-dark(#67666A, #252428) | light-dark(#67666A, #5b5b66) | light-dark(#764EDD, #B89CFF) | light-dark(#764EDD, oklch(76% 0.2 290)) | light-dark(#bfbfc9, #252428) | light-dark(#ffffff, #515054) | light
+   resolved + #15141a | <cycle --text-color>
+--link-color  [1 CCSS files: ac_popup_megabar_title_and_url_two_lines.css]
+   - 
+   + var(--color-violet-20)
+   resolved - light-dark(#3246B0, #4CC4E1) | light-dark(#3246B0, oklch(76% 0.14 205)) | light-dark(#3E2976, #B89CFF) | light-dark(#3E2976, oklch(76% 0.2 290)) | light-dark(#67666A, #252428) | light-dark(#67666A, #5b5b66) | light-dark(#764EDD, #B89CFF) | light-dark(#764EDD, oklch(76% 0.2 290)) | light-dark(#bfbfc9, #252428) | light-dark(oklch(48% 0.2 290), #B89CFF) | light-dark(oklch(55% 0.24 260), #4CC4E1) | li
+   resolved + oklch(83% 0.17 290)
+--space-small  [2 CCSS files: preferences_alternative_appearance.css, preferences_alternative_appearance_v2.css]
+   - var(--dimension-relative-050)
+   + 0.5rem
+--toolbar-background-color  [12 CCSS files]
+   - Canvas | var(--background-color-box)
+   + 
+   resolved - #171519 | #23222b | #25003e | #42414d | #a4000f | Canvas | light-dark(#F7F6FB, #131215) | light-dark(#FCFBFF, #121114) | light-dark(#FCFBFF, #1c1b22) | light-dark(#fbfbfe, #121114) | light-dark(#fbfbfe, #1c1b22) | light-dark(#ffffff, #121114) | light-dark(#ffffff, #171519) | …
+   resolved + 
+--toolbar-text-color  [5 CCSS files]
+   (definition text unchanged)
+   resolved - light-dark(#15141a, #FCFBFF)
+   resolved + 
+--toolbarbutton-background-color-active  [1 CCSS files: toolbar_mode_icons_and_text.css]
+   - light-dark(rgba(117, 102, 159, 40%), rgba(182, 170, 217, 40%)) | var(--button-background-color-active)
+   + 
+   resolved - #3e0200 | ButtonFace | SelectedItemText | color-mix(in srgb, black 25%, transparent) | color-mix(in srgb, currentColor 21%, #171519) | color-mix(in srgb, currentColor 21%, light-dark(#F7F6FB, #131215)) | color-mix(in srgb, currentColor 21%, light-dark(#FCFBFF, #121114)) | color-mix(in srgb, currentColor 21%, light-dark(#FCFBFF, #1c1b22)) | color-mix(in srgb, currentColor 21%, light-dark(#fbfbfe, #
+   resolved + color-mix(in srgb, currentColor 21%, #764EDD) | color-mix(in srgb, currentColor 21%, #D4C1FF) | color-mix(in srgb, currentColor 21%, <cycle --background-color-box>) | color-mix(in srgb, currentColor 21%, <cycle --button-background-color-primary>) | color-mix(in srgb, currentColor 21%, AccentColor) | color-mix(in srgb, currentColor 21%, ButtonText) | color-mix(in srgb, currentColor 21%, Field) | co
+--toolbarbutton-background-color-hover  [1 CCSS files: toolbar_mode_icons_and_text.css]
+   - light-dark(rgba(117, 102, 159, 25%), rgba(182, 170, 217, 25%)) | var(--button-background-color-hover)
+   + 
+   resolved - #5a0002 | SelectedItem | SelectedItemText | color-mix(in srgb, black 15%, transparent) | color-mix(in srgb, currentColor 14%, #171519) | color-mix(in srgb, currentColor 14%, light-dark(#F7F6FB, #131215)) | color-mix(in srgb, currentColor 14%, light-dark(#FCFBFF, #121114)) | color-mix(in srgb, currentColor 14%, light-dark(#FCFBFF, #1c1b22)) | color-mix(in srgb, currentColor 14%, light-dark(#fbfbfe,
+   resolved + color-mix(in srgb, currentColor 14%, #764EDD) | color-mix(in srgb, currentColor 14%, #D4C1FF) | color-mix(in srgb, currentColor 14%, <cycle --background-color-box>) | color-mix(in srgb, currentColor 14%, <cycle --button-background-color-primary>) | color-mix(in srgb, currentColor 14%, AccentColor) | color-mix(in srgb, currentColor 14%, ButtonText) | color-mix(in srgb, currentColor 14%, Field) | co
+--urlbar-height  [1 CCSS files: megabar_expanding_breakout_disabled.css]
+   - 52px
+   + 
+--urlbar-input-container-padding  [1 CCSS files: megabar_expanding_breakout_disabled.css]
+   - calc((var(--urlbar-height) - var(--urlbar-basic-component-size)) / 2) | round(nearest, var(--space-xxsmall) + var(--urlbar-input-container-border-width-breakout), 1px)
+   + 10px | round(nearest, var(--space-xxsmall) + var(--urlbar-input-container-border-width-open), 1px)
+   resolved - calc((52px - calc(52px - 2 * (max(env(hairline), round(down, 1px, env(hairline))) + <cycle --urlbar-input-container-padding>))) / 2) | calc((52px - calc(52px - 2 * <cycle --urlbar-input-container-padding>)) / 2) | calc((52px - calc(max(26px, 1.4em) - 2 * (max(env(hairline), round(down, 1px, env(hairline))) + <cycle --urlbar-input-container-padding>))) / 2) | calc((52px - calc(max(26px, 1.4em) - 2 
+   resolved + 10px
+--urlbarView-second-line-indent  [1 CCSS files: ac_popup_megabar_title_and_url_two_lines.css]
+   (definition text unchanged)
+   resolved - calc(0 + calc( calc((calc(52px - 2 * (max(env(hairline), round(down, 1px, env(hairline))) + calc((52px - <cycle --urlbar-basic-component-size>) / 2))) - 16px) / 2) + 4px + ((28px - 24px) / 2) ) + 12px) | calc(0 + calc( calc((calc(52px - 2 * (max(env(hairline), round(down, 1px, env(hairline))) + calc((52px - <cycle --urlbar-basic-component-size>) / 2))) - 16px) / 2) + 4px + ((28px - 24px) / 2) ) + 
+   resolved + calc(0 + calc( calc((calc(max(26px, 1.4em) - 2 * (max(env(hairline), round(down, 1px, env(hairline))) + 10px)) - 16px) / 2) + 4px + ((28px - 24px) / 2) ) + 12px) | calc(0 + calc( calc((calc(max(26px, 1.4em) - 2 * (max(env(hairline), round(down, 1px, env(hairline))) + 10px)) - 16px) / 2) + 4px + ((28px - 24px) / 2) ) + 16px) | calc(0 + calc( calc((calc(max(26px, 1.4em) - 2 * (max(env(hairline), rou
+## overridden (CCSS sets these itself)
+--background-color-canvas  [2 CCSS files]
+   - light-dark(var(--color-gray-05), var(--color-gray-85))
+   + 
+   resolved - #171519 | light-dark(#F5ECFF, #171519) | light-dark(#F5ECFF, #23222b) | light-dark(#F5ECFF, #271C48) | light-dark(#F7F6FB, #131215) | light-dark(#FCFBFF, #121114) | light-dark(#FCFBFF, #1c1b22) | light-dark(#fbfbfe, #121114) | light-dark(#ffffff, #121114)
+   resolved + light-dark(#ffffff, #23222b) | light-dark(#ffffff, rgb(66, 65, 77)) | light-dark(color-mix(in srgb, oklch(62% 0.24 290) 15%, transparent), oklch(20% 0.05 290))
+--button-background-color-hover  [1 CCSS files]
+   - light-dark(var(--color-violet-desaturated-20), var(--color-violet-desaturated-50))
+   + 
+   resolved - color-mix(in srgb, currentColor 14%, #171519) | color-mix(in srgb, currentColor 14%, light-dark(#F7F6FB, #131215)) | color-mix(in srgb, currentColor 14%, light-dark(#FCFBFF, #121114)) | color-mix(in srgb, currentColor 14%, light-dark(#FCFBFF, #1c1b22)) | color-mix(in srgb, currentColor 14%, light-dark(#fbfbfe, #121114)) | color-mix(in srgb, currentColor 14%, light-dark(#fbfbfe, #1c1b22)) | color-m
+   resolved + color-mix(in srgb, currentColor 14%, #764EDD) | color-mix(in srgb, currentColor 14%, #D4C1FF) | color-mix(in srgb, currentColor 14%, <cycle --background-color-box>) | color-mix(in srgb, currentColor 14%, <cycle --button-background-color-primary>) | color-mix(in srgb, currentColor 14%, AccentColor) | color-mix(in srgb, currentColor 14%, ButtonText) | color-mix(in srgb, currentColor 14%, Field) | co
+--button-border  [1 CCSS files]
+   (definition text unchanged)
+   resolved - 1px solid 1px solid ThreeDShadow | 1px solid 1px solid light-dark(#EADDFF, #764EDD) | 1px solid 1px solid light-dark(#EADDFF, oklch(1 0 0 / 30%)) | 1px solid 1px solid light-dark(#EADDFF, oklch(62% 0.24 290)) | 1px solid 1px solid light-dark(oklch(90% 0.13 290), #764EDD) | 1px solid 1px solid light-dark(rgb(204, 204, 204), hsl(240, 5%, 5%)) | 1px solid 1px solid light-dark(rgba(0, 0, 0, 6%), rgba(
+   resolved + 1px solid 1px solid transparent | 1px solid ButtonBorder | 1px solid CanvasText | 1px solid color-mix(in srgb, FieldText 65%, transparent) | 1px solid color-mix(in srgb, currentColor 50%, transparent) | 1px solid color-mix(in srgb, white 20%, transparent) | 1px solid light-dark(#bfbfc9, #5b5b66)
+--button-border-color-ghost  [1 CCSS files]
+   - transparent
+   + var(--color-accent-primary)
+   resolved - 1px solid ThreeDShadow | 1px solid light-dark(#EADDFF, #764EDD) | 1px solid light-dark(#EADDFF, oklch(1 0 0 / 30%)) | 1px solid light-dark(#EADDFF, oklch(62% 0.24 290)) | 1px solid light-dark(oklch(90% 0.13 290), #764EDD) | 1px solid light-dark(rgb(204, 204, 204), hsl(240, 5%, 5%)) | 1px solid light-dark(rgba(0, 0, 0, 6%), rgba(255, 255, 255, 4%)) | light-dark(#3246B0, #4CC4E1) | light-dark(#3246B
+   resolved + 1px solid transparent | ButtonBorder | CanvasText | color-mix(in srgb, FieldText 65%, transparent) | color-mix(in srgb, currentColor 50%, transparent) | color-mix(in srgb, white 20%, transparent)
+--button-border-radius  [2 CCSS files]
+   - var(--border-radius-xlarge)
+   + var(--tab-border-radius)
+   resolved - 12px
+   resolved + <cycle --button-border-radius>
+--button-icon-fill  [1 CCSS files]
+   - var(--button-text-color) | var(--button-text-color-disabled) | var(--color-gray-0) | var(--color-gray-70) | var(--icon-color)
+   + light-dark(var(--color-violet-desaturated-90), currentColor)
+   resolved - #252428 | #5b5b66 | #FCFBFF | #f5f5f5 | #fbfbfe | ButtonFace | color-mix(in srgb, black 10%, light-dark(#3246B0, #4CC4E1)) | color-mix(in srgb, black 10%, light-dark(#3246B0, oklch(76% 0.14 205))) | color-mix(in srgb, black 10%, light-dark(#67666A, #252428)) | color-mix(in srgb, black 10%, light-dark(#67666A, #5b5b66)) | color-mix(in srgb, black 10%, light-dark(#764EDD, #B89CFF)) | color-mix(in sr
+   resolved + #15141a | #764EDD | #D4C1FF | <cycle --button-background-color-destructive> | <cycle --button-background-color-primary> | <cycle --button-text-color> | <cycle --text-color> | AccentColor | SelectedItemText | color-mix(in srgb, black 10%, light-dark(#bfbfc9, #5b5b66)) | color-mix(in srgb, black 10%, light-dark(oklch(55% 0.24 260), oklch(76% 0.14 205))) | light-dark(#5b5b66, #fbfbfe) | light-dark(#b
+--button-min-height-small  [1 CCSS files]
+   - 24px
+   + var(--tab-content-button-size)
+   resolved - 
+   resolved + 20px
+--button-padding  [1 CCSS files]
+   (definition text unchanged)
+   resolved - 4px 8px
+   resolved + 6px 8px
+--button-size-icon-small  [1 CCSS files]
+   - 24px
+   + var(--tab-content-button-size)
+   resolved - 
+   resolved + 20px
+--button-text-color-hover  [1 CCSS files]
+   - 
+   + var(--panel-list-text-color)
+   resolved - light-dark(#15141a, #FCFBFF) | light-dark(#161423, #D4C1FF) | light-dark(#161423, #FCFBFF) | light-dark(#161423, #fbfbfe) | light-dark(#161423, oklch(83% 0.17 290)) | light-dark(#ffffff, #515054) | light-dark(oklch(34% 0.14 290), #D4C1FF) | light-dark(oklch(34% 0.14 290), #FCFBFF) | light-dark(oklch(34% 0.14 290), #fbfbfe)
+   resolved + #15141a | <cycle --button-text-color> | <cycle --text-color> | <unset --newtab-text-primary-color> | light-dark(oklch(34% 0.14 290), oklch(90% 0.13 290))
+--content-search-handoff-ui-background-color  [1 CCSS files]
+   - var(--newtab-background-color-secondary)
+   + 
+   resolved - #42414d | #ffffff | Canvas | SelectedItemText | light-dark(#ffffff, #42414d)
+   resolved + 
+--content-search-handoff-ui-caret-color  [1 CCSS files]
+   - var(--newtab-text-primary-color)
+   + 
+   resolved - #0c0c0d | #f9f9fa | #ffffff | CanvasText | color-mix(in srgb, #15141a 60%, transparent) | currentColor | inherit | light-dark(#15141a, #FCFBFF) | light-dark(#15141a, #fbfbfe) | light-dark(#161423, #D4C1FF) | light-dark(#161423, #FCFBFF) | light-dark(#161423, #fbfbfe) | …
+   resolved + 
+--content-search-handoff-ui-color  [1 CCSS files]
+   - var(--newtab-text-primary-color)
+   + 
+   resolved - #0c0c0d | #f9f9fa | #ffffff | CanvasText | color-mix(in srgb, #15141a 60%, transparent) | currentColor | inherit | light-dark(#15141a, #FCFBFF) | light-dark(#15141a, #fbfbfe) | light-dark(#161423, #D4C1FF) | light-dark(#161423, #FCFBFF) | light-dark(#161423, #fbfbfe) | …
+   resolved + 
+--content-search-handoff-ui-fill  [1 CCSS files]
+   - var(--newtab-text-secondary-color)
+   + 
+   resolved - SelectedItem | color-mix(in srgb, #0c0c0d 70%, transparent) | color-mix(in srgb, #f9f9fa 70%, transparent) | color-mix(in srgb, #ffffff 70%, transparent) | color-mix(in srgb, ButtonText 70%, transparent) | color-mix(in srgb, CanvasText 70%, transparent) | color-mix(in srgb, color-mix(in srgb, #15141a 60%, transparent) 70%, transparent) | color-mix(in srgb, currentColor 70%, transparent) | color-mi
+   resolved + 
+--icon-color  [2 CCSS files]
+   (definition text unchanged)
+   resolved - light-dark(#15141a, #FCFBFF) | light-dark(#161423, #D4C1FF) | light-dark(#161423, #FCFBFF) | light-dark(#161423, #fbfbfe) | light-dark(#252428, #FCFBFF) | light-dark(#252428, #fbfbfe) | light-dark(#5b5b66, #FCFBFF)
+   resolved + #15141a | <cycle --text-color> | SelectedItemText | light-dark(#ffffff, #15141a)
+--main-margin-start  [2 CCSS files]
+   - 16px | 28px
+   + var(--space-large) | var(--space-xlarge)
+   resolved - 16px | 28px
+   resolved + 1.5rem | 1rem
+--message-bar-background-color  [1 CCSS files]
+   - var(--background-color-box)
+   + 
+   resolved - #171519 | light-dark(#C4F1E0, #004933) | light-dark(#C4F1E0, oklch(48% 0.2 145)) | light-dark(#EADDFF, #3E2976) | light-dark(#EADDFF, oklch(48% 0.2 290)) | light-dark(#ECF3F8, #111524) | light-dark(#ECF3F8, oklch(34% 0.14 260)) | light-dark(#ECF4F1, #001E12) | light-dark(#ECF4F1, oklch(34% 0.14 145)) | light-dark(#F7F6FB, #131215) | light-dark(#F9F5E6, #270F00) | light-dark(#F9F5E6, oklch(34% 0.17
+   resolved + #f5f5f5 | <cycle --background-color-canvas> | ButtonFace | Field | Menu | color-mix(in srgb, currentColor 13%, transparent) | color-mix(in srgb, currentColor 15%, transparent) | color-mix(in srgb, currentColor 7%, transparent)
+--newtab-background-card  [1 CCSS files]
+   - color-mix(in srgb, var(--color-white) 85%, transparent) | rgba(66, 65, 77, 0.85)
+   + 
+   resolved - color-mix(in srgb, #ffffff 85%, transparent) | rgba(66, 65, 77, 0.85)
+   resolved + 
+--newtab-background-color  [2 CCSS files]
+   - #2B2A33 | #F9F9FB
+   + 
+--newtab-background-color-secondary  [2 CCSS files]
+   - #42414d | SelectedItemText | var(--color-white)
+   + 
+   resolved - #42414d | #ffffff | SelectedItemText
+   resolved + 
+--newtab-element-active-color  [1 CCSS files]
+   - color-mix(in srgb, var(--newtab-background-color) 60%, var(--color-white)) | color-mix(in srgb, var(--newtab-background-color) 80%, #000)
+   + 
+   resolved - color-mix(in srgb, #2B2A33 60%, #ffffff) | color-mix(in srgb, #2B2A33 80%, #000) | color-mix(in srgb, #F9F9FB 60%, #ffffff) | color-mix(in srgb, #F9F9FB 80%, #000) | color-mix(in srgb, Canvas 60%, #ffffff) | color-mix(in srgb, Canvas 80%, #000) | color-mix(in srgb, light-dark(#f9f9fb, #2b2a33) 60%, #ffffff) | color-mix(in srgb, light-dark(#f9f9fb, #2b2a33) 80%, #000)
+   resolved + 
+--newtab-element-hover-color  [1 CCSS files]
+   - color-mix(in srgb, var(--newtab-background-color) 80%, var(--color-white)) | color-mix(in srgb, var(--newtab-background-color) 90%, #000)
+   + 
+   resolved - color-mix(in srgb, #2B2A33 80%, #ffffff) | color-mix(in srgb, #2B2A33 90%, #000) | color-mix(in srgb, #F9F9FB 80%, #ffffff) | color-mix(in srgb, #F9F9FB 90%, #000) | color-mix(in srgb, Canvas 80%, #ffffff) | color-mix(in srgb, Canvas 90%, #000) | color-mix(in srgb, light-dark(#f9f9fb, #2b2a33) 80%, #ffffff) | color-mix(in srgb, light-dark(#f9f9fb, #2b2a33) 90%, #000) | light-dark( color-mix(in srg
+   resolved + light-dark( color-mix(in srgb, light-dark(#f9f9fb, #2b2a33) 90%, #000), color-mix(in srgb, Canvas 80%, #fff) ) | light-dark( color-mix(in srgb, light-dark(#f9f9fb, #2b2a33) 90%, #000), color-mix(in srgb, light-dark(#f9f9fb, #2b2a33) 80%, #fff) )
+--newtab-element-secondary-active-color  [1 CCSS files]
+   - color-mix(in srgb, currentColor 25%, transparent) | color-mix(in srgb, currentColor 30%, transparent)
+   + 
+--newtab-element-secondary-color  [1 CCSS files]
+   - color-mix(in srgb, currentColor 10%, transparent) | color-mix(in srgb, currentColor 5%, transparent)
+   + 
+--newtab-element-secondary-hover-color  [1 CCSS files]
+   - color-mix(in srgb, currentColor 12%, transparent) | color-mix(in srgb, currentColor 17%, transparent)
+   + 
+--newtab-primary-element-text-color  [1 CCSS files]
+   - #2b2a33 | var(--color-white)
+   + 
+   resolved - #2b2a33 | #ffffff
+   resolved + 
+--newtab-text-primary-color  [2 CCSS files]
+   - var(--text-color)
+   + 
+   resolved - #0c0c0d | #f9f9fa | #ffffff | ButtonText | CanvasText | color-mix(in srgb, #15141a 60%, transparent) | currentColor | inherit | light-dark(#15141a, #FCFBFF) | light-dark(#15141a, #fbfbfe) | light-dark(#161423, #D4C1FF) | light-dark(#161423, #FCFBFF) | light-dark(#161423, #fbfbfe) | …
+   resolved + 
+--newtab-text-secondary-text  [1 CCSS files]
+   - #000 | #FBFBFEB0 | #FFF | var(--text-color-deemphasized)
+   + 
+   resolved - #000 | #737373 | #FBFBFEB0 | #FFF | #ffffff | ButtonText | color-mix(in srgb, #15141a 69%, transparent) | color-mix(in srgb, currentColor 69%, transparent) | currentColor | inherit | light-dark(#15141a, #FCFBFF) | light-dark(#15141a, #fbfbfe) | light-dark(#161423, #D4C1FF) | light-dark(#161423, #FCFBFF) | light-dark(#161423, #fbfbfe) | light-dark(#161423, oklch(83% 0.17 290)) | …
+   resolved + 
+--newtab-wordmark-color  [2 CCSS files]
+   - light-dark(#20123A, #fbfbfe)
+   + 
+--page-nav-button-background-color  [2 CCSS files]
+   (definition text unchanged)
+   resolved - #171519 | color-mix(in srgb, #F5ECFF 87%, transparent) | color-mix(in srgb, oklch(97% 0.05 290) 87%, transparent) | light-dark(#F7F6FB, #131215) | light-dark(#FCFBFF, #121114) | light-dark(#FCFBFF, #1c1b22)
+   resolved + #764EDD | #D4C1FF | <cycle --background-color-box> | <cycle --button-background-color-primary> | AccentColor | ButtonText
+--page-nav-button-background-color-hover  [3 CCSS files]
+   (definition text unchanged)
+   resolved - color-mix(in srgb, currentColor 14%, #171519) | color-mix(in srgb, currentColor 14%, light-dark(#F7F6FB, #131215)) | color-mix(in srgb, currentColor 14%, light-dark(#FCFBFF, #121114)) | color-mix(in srgb, currentColor 14%, light-dark(#FCFBFF, #1c1b22)) | color-mix(in srgb, currentColor 14%, light-dark(#fbfbfe, #121114)) | color-mix(in srgb, currentColor 14%, light-dark(#fbfbfe, #1c1b22)) | color-m
+   resolved + color-mix(in srgb, currentColor 14%, #764EDD) | color-mix(in srgb, currentColor 14%, #D4C1FF) | color-mix(in srgb, currentColor 14%, <cycle --background-color-box>) | color-mix(in srgb, currentColor 14%, <cycle --button-background-color-primary>) | color-mix(in srgb, currentColor 14%, AccentColor) | color-mix(in srgb, currentColor 14%, ButtonText) | color-mix(in srgb, currentColor 14%, Field) | co
+--page-nav-button-text-color  [2 CCSS files]
+   (definition text unchanged)
+   resolved - light-dark(#161423, #EADDFF) | light-dark(#161423, #F5ECFF) | light-dark(#161423, oklch(90% 0.13 290)) | light-dark(#161423, oklch(97% 0.05 290)) | light-dark(#252428, #ffffff) | light-dark(oklch(34% 0.14 290), #EADDFF) | light-dark(oklch(34% 0.14 290), #F5ECFF) | light-dark(oklch(34% 0.14 290), oklch(90% 0.13 290)) | light-dark(oklch(34% 0.14 290), oklch(97% 0.05 290)) | revert
+   resolved + #0c0c0d | #15141a | #f9f9fa | #ffffff | <cycle --button-text-color-ghost> | <cycle --button-text-color> | CanvasText | color-mix(in srgb, #15141a 60%, transparent) | currentColor | light-dark(#15141a, #fbfbfe)
+--page-nav-button-text-color-hover  [3 CCSS files]
+   (definition text unchanged)
+   resolved - light-dark(#161423, #D4C1FF) | light-dark(#161423, #EADDFF) | light-dark(#161423, #F5ECFF) | light-dark(#161423, oklch(83% 0.17 290)) | light-dark(#161423, oklch(90% 0.13 290)) | light-dark(#161423, oklch(97% 0.05 290)) | light-dark(#252428, #ffffff) | light-dark(oklch(34% 0.14 290), #D4C1FF) | light-dark(oklch(34% 0.14 290), #EADDFF) | light-dark(oklch(34% 0.14 290), #F5ECFF)
+   resolved + #0c0c0d | #15141a | #f9f9fa | #ffffff | <cycle --button-text-color-ghost> | <cycle --button-text-color> | CanvasText | color-mix(in srgb, #15141a 60%, transparent) | currentColor | light-dark(#15141a, #fbfbfe)
+--page-nav-button-text-color-selected  [3 CCSS files]
+   (definition text unchanged)
+   resolved - light-dark(#3246B0, #4CC4E1) | light-dark(#3246B0, oklch(76% 0.14 205)) | light-dark(#67666A, #252428) | light-dark(#67666A, #5b5b66) | light-dark(#764EDD, #B89CFF) | light-dark(#764EDD, oklch(76% 0.2 290)) | light-dark(#bfbfc9, #252428) | light-dark(oklch(55% 0.24 260), #4CC4E1) | light-dark(oklch(62% 0.24 290), #B89CFF) | …
+   resolved + 
+--panel-background-color  [1 CCSS files]
+   - var(--popup-background-color)
+   + 
+   resolved - #171519 | light-dark(#764EDD, #9871FF) | light-dark(#764EDD, oklch(69% 0.22 290)) | light-dark(#961E3D, #FF8998) | light-dark(#961E3D, oklch(76% 0.17 15)) | light-dark(#C52D4F, #FF8998) | light-dark(#F7F6FB, #131215) | light-dark(#FCFBFF, #121114) | light-dark(#FCFBFF, #1c1b22) | light-dark(#fbfbfe, #121114) | light-dark(#ffffff, #121114) | light-dark(#ffffff, #171519)
+   resolved + <cycle --button-background-color-primary> | <cycle --panel-background-color> | AccentColor | light-dark(#bfbfc9, #5b5b66) | light-dark(#ffffff, #1c1b22) | light-dark(linear-gradient(97deg, #8341ca -31.39%, #656fff 90.52%), linear-gradient(64deg, #4e2e9d -5.71%, #c1a9ff 122.83%)) | light-dark(oklch(55% 0.21 15), oklch(76% 0.17 15)) | light-dark(oklch(55% 0.24 260), oklch(76% 0.14 205)) | light-dark
+--panel-border-radius  [1 CCSS files]
+   (definition text unchanged)
+   resolved - 24px
+   resolved + 
+--panel-menuitem-margin  [1 CCSS files]
+   - var(--panel-menuitem-margin-block) var(--panel-menuitem-margin-inline)
+   + 0 var(--panel-menuitem-margin-inline)
+--panel-menuitem-padding  [1 CCSS files]
+   (definition text unchanged)
+   resolved - 4px 8px
+   resolved + 6px 8px
+--panel-text-color  [1 CCSS files]
+   (definition text unchanged)
+   resolved - light-dark(#000000, #FCFBFF) | light-dark(#000000, #fbfbfe) | light-dark(#15141a, #FCFBFF) | light-dark(#161423, #D4C1FF) | light-dark(#161423, #FCFBFF) | light-dark(#161423, #fbfbfe) | light-dark(#ffffff, #252428) | light-dark(#ffffff, #5b5b66)
+   resolved + #15141a | -moz-DialogText | <cycle --text-color> | SelectedItemText
+--sidebar-width  [2 CCSS files]
+   (definition text unchanged)
+   resolved - calc(118px - 16px) | calc(118px - 28px)
+   resolved + calc(118px - 1.5rem) | calc(118px - 1rem)
+--tab-background-color-selected  [4 CCSS files]
+   - 
+   + SelectedItem
+   resolved - #171519 | #23222b | #25003e | #42414d | #a4000f | Canvas | light-dark(#F7F6FB, #131215) | light-dark(#FCFBFF, #121114) | light-dark(#FCFBFF, #1c1b22) | light-dark(#fbfbfe, #121114) | light-dark(#fbfbfe, #1c1b22) | …
+   resolved + #ffffff | SelectedItem | light-dark(oklch(1 0 0 / 60%), oklch(1 0 0 / 20%)) | oklch(1 0 0 / 40%)
+--tab-loading-fill  [2 CCSS files]
+   (definition text unchanged)
+   resolved - #455FE7
+   resolved + 
+--tab-min-height  [8 CCSS files]
+   - 24px
+   + 
+--toolbar-field-background-color  [3 CCSS files]
+   - var(--toolbar-background-color)
+   + 
+   resolved - #171519 | #23222b | #25003e | #42414d | #a4000f | Canvas | color-mix(in srgb, -moz-dialog 85%, #ffffff) | light-dark(#F7F6FB, #131215) | light-dark(#FCFBFF, #121114) | light-dark(#FCFBFF, #1c1b22) | light-dark(#f9f9fb, rgb(43, 42, 51)) | light-dark(#fbfbfe, #121114) | light-dark(#fbfbfe, #1c1b22) | …
+   resolved + 
+--toolbar-field-background-color-focus  [2 CCSS files]
+   - var(--background-color-box)
+   + 
+   resolved - #171519 | #23222b | #25003e | #42414d | #a4000f | Canvas | light-dark(#F7F6FB, #131215) | light-dark(#FCFBFF, #121114) | light-dark(#FCFBFF, #1c1b22) | light-dark(#fbfbfe, #121114) | light-dark(#fbfbfe, #1c1b22) | light-dark(#ffffff, #121114) | light-dark(#ffffff, #171519) | …
+   resolved + 
+--toolbar-field-border-color  [2 CCSS files]
+   - ButtonText | light-dark(var(--color-gray-20), var(--color-gray-60))
+   + var(--input-text-border-color)
+   resolved - color-mix(in srgb, currentColor 15%, #3F3E42) | light-dark(#15141a, #FCFBFF) | light-dark(#161423, #D4C1FF) | light-dark(#D6D5DA, #3F3E42) | light-dark(#D6D5DA, #8f8f9d) | light-dark(#f0f0f4, #3F3E42) | light-dark(#f0f0f4, #8f8f9d)
+   resolved + #15141a | #e1e1e2 | 1px solid CanvasText | 1px solid color-mix(in srgb, currentColor 41%, transparent) | 1px solid light-dark(color-mix(in srgb, currentColor 10%, transparent), color-mix(in srgb, currentColor 6%, transparent)) | 1px solid light-dark(oklch(90% 0.13 290), oklch(1 0 0 / 30%)) | 1px solid light-dark(oklch(90% 0.13 290), oklch(62% 0.24 290)) | 1px solid transparent | <cycle --text-colo
+--toolbar-field-border-color-focus  [2 CCSS files]
+   (definition text unchanged)
+   resolved - color-mix(in srgb, light-dark(#3246B0, #4CC4E1) 50%, transparent) | color-mix(in srgb, light-dark(#3246B0, oklch(76% 0.14 205)) 50%, transparent) | color-mix(in srgb, light-dark(#67666A, #252428) 50%, transparent) | color-mix(in srgb, light-dark(#67666A, #5b5b66) 50%, transparent) | color-mix(in srgb, light-dark(#764EDD, #B89CFF) 50%, transparent) | color-mix(in srgb, light-dark(#764EDD, oklch(76%
+   resolved + #0c0c0d | #15141a | #f9f9fa | #ffffff | <cycle --text-color> | CanvasText | SelectedItemText | color-mix(in srgb, #0c0c0d 50%, transparent) | color-mix(in srgb, #15141a 50%, transparent) | color-mix(in srgb, #15141a 60%, transparent) | color-mix(in srgb, #f9f9fa 50%, transparent) | color-mix(in srgb, #ffffff 50%, transparent) | color-mix(in srgb, <cycle --text-color> 50%, transparent) | color-mix(
+--toolbar-field-text-color  [2 CCSS files]
+   - light-dark(var(--color-violet-desaturated-70), var(--color-violet-desaturated-10)) | var(--text-color)
+   + var(--input-text-color)
+   resolved - light-dark(#15141a, #FCFBFF) | light-dark(#161423, #D4C1FF) | light-dark(#161423, #FCFBFF) | light-dark(#161423, #fbfbfe) | light-dark(#3E315F, #E7E1F8)
+   resolved + #15141a | -moz-DialogText | <cycle --text-color> | SelectedItemText
+--toolbar-field-text-color-focus  [2 CCSS files]
+   - var(--toolbar-field-text-color)
+   + var(--input-text-color)
+   resolved - light-dark(#000000, #FCFBFF) | light-dark(#15141a, #FCFBFF) | light-dark(#15141a, #fbfbfe) | light-dark(#161423, #D4C1FF) | light-dark(#161423, #FCFBFF)
+   resolved + #15141a | -moz-DialogText | <cycle --text-color> | SelectedItemText
+--toolbar-padding-inline  [9 CCSS files]
+   - 6px
+   + 
+--toolbarbutton-border-radius  [3 CCSS files]
+   (definition text unchanged)
+   resolved - 12px
+   resolved + <cycle --toolbarbutton-border-radius>
+--toolbarbutton-padding-inner  [2 CCSS files]
+   (definition text unchanged)
+   resolved - calc((24px - 16px) / 2)
+   resolved + 

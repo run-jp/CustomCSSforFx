@@ -1,0 +1,69 @@
+## identifiers that vanished entirely (ccss_hits)
+  --urlbar-width 1 ['css/locationbar/megabar_expanding_breakout_disabled.css']
+  --urlbarView-second-line-indent 1 ['css/locationbar/ac_popup_megabar_title_and_url_two_lines.css']
+  .icon-wrapper 1 ['css/aboutnewtab/top_sites_larger_favicons.css']
+  .top-site-outer 1 ['css/aboutnewtab/top_sites_larger_favicons.css']
+  [breakout 5 ['css/generalui/increase_ui_font_size.css', 'css/locationbar/ac_popup_megabar_compact_results.css', 'css/locationbar/ac_popup_megabar_result_separator.css', 'css/locationbar/megabar_expanding_breakout_disabled.css']
+  [breakout-extend 4 ['css/buttons/custom_backforward_connected_to_location_bar.css', 'css/locationbar/ac_popup_megabar_compact_results.css', 'css/locationbar/megabar_expanding_breakout_disabled.css', 'css/locationbar/urlbar_restore_visible_border.css']
+## #id / .class gone as that kind (word may survive)
+.context-menu 1 ['css/aboutnewtab/dark_appearance.css']
+.tile 1 ['css/aboutnewtab/top_sites_larger_favicons.css']
+.urlbarView-userContext-icon 1 ['css/locationbar/ac_popup_megabar_title_and_url_two_lines.css']
+.urlbarView-userContext-iconMode 1 ['css/locationbar/ac_popup_megabar_title_and_url_two_lines.css']
+.urlbarView-userContext-textMode 1 ['css/locationbar/ac_popup_megabar_title_and_url_two_lines.css']
+## var() used by CCSS whose definition is gone
+--urlbarView-second-line-indent  1 ['css/locationbar/ac_popup_megabar_title_and_url_two_lines.css']
+## variables CCSS overrides that Firefox stopped reading
+--newtab-background-card 1 ['css/aboutnewtab/dark_appearance.css']
+--newtab-element-secondary-active-color 1 ['css/aboutnewtab/dark_appearance.css']
+--newtab-element-secondary-color 1 ['css/aboutnewtab/dark_appearance.css']
+--newtab-element-secondary-hover-color 1 ['css/aboutnewtab/dark_appearance.css']
+--newtab-primary-element-text-color 1 ['css/aboutnewtab/dark_appearance.css']
+--newtab-text-secondary-text 1 ['css/aboutnewtab/dark_appearance.css']
+--newtab-wordmark-color 2 ['css/aboutnewtab/dark_appearance.css', 'css/aboutnewtab/dark_appearance_alternative_background.css']
+## [attr="true"] selectors vs toggleAttribute
+## #id/.class newly hidden by Firefox's own CSS (display: none)
+#appMenu-fxa-label2 2 ['css/appbutton/appbutton_popup_icons.css', 'css/appbutton/appbutton_popup_icons_colorized.css']
+    hidden by browser/themes/shared/customizableui/panelUI-shared.css: #appMenu-fxa-status2:not([fxastatus]) > #appMenu-fxa-label2
+.addon-description 4 ['css/aboutaddons/addonlists_compact.css', 'css/aboutaddons/addonlists_compact_more_compact.css', 'css/aboutaddons/addonlists_show_buttons_instead_of_menu_popup.css', 'css/aboutaddons/addonlists_show_buttons_instead_of_menu_popup_more_compact_view.css']
+    hidden by toolkit/mozapps/extensions/content/aboutaddons.css: addon-list[type="theme"] addon-card .addon-description
+.search-label 2 ['css/aboutaddons/addons_manager_alternative_appearance.css', 'css/aboutnewtab/dark_appearance.css']
+    hidden by toolkit/mozapps/extensions/content/aboutaddons.css: .main-search .search-label
+## layout declarations (position/overflow/display/contain/box-sizing) changed for #id/.class CCSS uses
+#browser 2 ['css/tabs/tabs_below_main_content.css', 'css/toolbars/addonbar_move_bookmarks_toolbar_to_bottom.css']
+   + box-sizing: border-box
+   + display: flex
+#search-container 11 ['css/aboutconfig/aboutconfig_compact_appearance.css', 'css/aboutpreferences/preferences_alternative_appearance.css', 'css/aboutpreferences/preferences_alternative_appearance_v2.css']
+   + display: flex
+#sidebar-box 4 ['css/generalui/sidebar_header_icons_colorized.css', 'css/generalui/sidebar_header_lwtheme.css', 'css/generalui/sidebar_show_on_hover.css']
+   + position: relative
+.addon-description 4 ['css/aboutaddons/addonlists_compact.css', 'css/aboutaddons/addonlists_compact_more_compact.css', 'css/aboutaddons/addonlists_show_buttons_instead_of_menu_popup.css']
+   + display: none
+.close-icon 13 ['css/aboutpreferences/preferences_alternative_appearance.css', 'css/aboutpreferences/preferences_alternative_appearance_v2.css', 'css/generalui/close_icon_firefox3.css']
+   - position: absolute
+.icon 2 ['css/aboutnewtab/dark_appearance.css', 'css/generalui/notification_old_size.css']
+   - display: inline-table
+.meta 2 ['css/aboutlogins/aboutlogins_alternative_appearance.css', 'css/aboutlogins/aboutlogins_alternative_appearance_aero.css']
+   - display: contents
+.panel-header 2 ['css/buttons/unified_extensions_button_popup_icons_only.css', 'css/buttons/unified_extensions_button_popup_icons_only_horizontal.css']
+   + overflow: hidden
+   + position: absolute
+.search-wrapper 1 ['css/aboutnewtab/dark_appearance.css']
+   - display: flex
+   - display: grid
+   - position: fixed
+   - position: sticky
+.searchmode-switcher 1 ['css/locationbar/urlbar_searchmode_switcher_hidden.css']
+   + display: flex
+.tab-content 13 ['config/custom_tab_color_settings.css', 'css/tabs/classic_squared_tabs.css', 'css/tabs/classic_squared_tabs_australized.css']
+   + contain: size layout
+.urlbarView 10 ['css/locationbar/ac_popup_firefox_background_logo.css', 'css/locationbar/ac_popup_megabar_compact_results.css', 'css/locationbar/ac_popup_megabar_result_highlighting_aero.css']
+   - display: flex
+   + box-sizing: border-box
+.urlbarView-body-outer 1 ['css/locationbar/ac_popup_megabar_compact_results.css']
+   - overflow-y: auto
+   + display: flex
+.urlbarView-row 12 ['css/locationbar/ac_popup_megabar_compact_results.css', 'css/locationbar/ac_popup_megabar_result_highlighting_aero.css', 'css/locationbar/ac_popup_megabar_result_separator.css']
+   + position: relative
+.urlbarView-row-body-top 1 ['css/locationbar/ac_popup_megabar_title_and_url_two_lines.css']
+   + display: grid
