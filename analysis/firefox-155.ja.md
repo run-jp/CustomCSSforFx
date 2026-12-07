@@ -63,12 +63,27 @@ Windows 11 実機の Firefox 155.0.1 と 154.0.1(en-US と ja。155 のインス
 | Firefox 155, the highlighted text lost in the address bar(`general_toolbar_colors`) | アドレスバーで選んだ文字に背景が付かない。CSS を使わない新しいプロファイルでも起き、154 beta から出た Firefox の不具合(`r/firefox` の「Highlighting URL bar doesn't show up」)。155.0.1 の実機では CustomCSSforFx のあり・なしとも選択の背景が出る。直さない |
 | Classic Theme Working On Firefox 155.0.1 | 別のテーマの紹介で、崩れの報告ではない |
 
-## 残した項目
+**同じ型の洗い出し**
+
+- パッチ 1:`order` で `.browserContainer` の子の順を変える規則は `findbar_on_top` のほかにない(`samepattern.py`)。
+- パッチ 2:`titlebar-spacer[type="post-tabs"]` を名指す規則は 6 モジュールすべてを `post_tabs_spring.py` で置き換えた。`pre-tabs` の規則は 155 でも要素があり、変えていない。
+- パッチ 3:`deadcheck.py --markup --all` で 154 との差を全モジュールで見た。
+- パッチ 4:`arrowscrollbox` のあふれ方を変える規則はこのモジュールだけ。
+- パッチ 5:≡ メニューのヘルプの項目に色やアイコンを付けるモジュールは `appbutton_popup_icons(_colorized)` だけ。
+- パッチ 6:ダウンロードの進行表示に `background-size` を付ける規則はこのモジュールだけ(`buttons_on_navbar_*` のほかの大きさにはない)。
+
+**手順への反映**(`14babb6`)
+
+- `deadcheck.py` は JS の識別子にだけ出る名前(`viewSource`)と属性値のセレクターの名前を見落とす。消えたウィンドウや属性値は `menu_sweep.py` と実機の DOM で確かめる。
+- ≡ メニューに増えた項目は `menu_sweep.py` でしか見つからない。毎版回す。
+- ダウンロードの表示を確かめるときは `browser.download.autohideButton` を false にする。
+
+## 未確認・判断待ち
 
 - **Nova**:Nightly で既定になった(正式版は既定で無効)。CustomCSSforFx には Nova 用の規則がない。Nova が正式版で既定で有効になる版(157 の見込み)で、下の「Nova で崩れる項目」をすべて直す。
 - **新しい検索バーの「+」の印**:`searchbar_glassplus_indicator_hidden` で隠せない。`::part()` は利用者のスタイルで無視される(155 で確認)。隠せないことをモジュールに注記した(`5cd091f`)。シャドウツリーの中を広く当てる規則は足さない。
 
-## Nova で崩れる項目
+**Nova で崩れる項目**
 
 `browser.nova.enabled` を true にした撮影(A・B・C・修正後、en・ja、`run-155/` の `na`・`nb`・`nc`・`nc2`)と個別の確認で見つけたもの。154 でも同じ。Nova が正式版で既定で有効になる版(157 の見込み)で直す。
 
@@ -218,18 +233,3 @@ Windows 11 実機の Firefox 155.0.1 と 154.0.1(en-US と ja。155 のインス
 | `--button-border` | pref:sidebar.revamp:off-to-on-vardiff | 影響なし | 154 と同じ分岐。sidebar の撮影は 154 と同じ |
 | `--button-border-color-ghost` | pref:sidebar.revamp:off-to-on-vardiff | 影響なし | 154 と同じ分岐。sidebar の撮影は 154 と同じ |
 | `#appMenu_help_reportBrokenSite` | checks:kind | 誤検出 | JS が `"appMenu_" + node.id` で作る id。155 からヘルプのパネルに出る(パッチ 5)。menu_sweep で要素を確認 |
-
-## 同じ型の洗い出し
-
-- パッチ 1:`order` で `.browserContainer` の子の順を変える規則は `findbar_on_top` のほかにない(`samepattern.py`)。
-- パッチ 2:`titlebar-spacer[type="post-tabs"]` を名指す規則は 6 モジュールすべてを `post_tabs_spring.py` で置き換えた。`pre-tabs` の規則は 155 でも要素があり、変えていない。
-- パッチ 3:`deadcheck.py --markup --all` で 154 との差を全モジュールで見た。
-- パッチ 4:`arrowscrollbox` のあふれ方を変える規則はこのモジュールだけ。
-- パッチ 5:≡ メニューのヘルプの項目に色やアイコンを付けるモジュールは `appbutton_popup_icons(_colorized)` だけ。
-- パッチ 6:ダウンロードの進行表示に `background-size` を付ける規則はこのモジュールだけ(`buttons_on_navbar_*` のほかの大きさにはない)。
-
-## 手順への反映
-
-- `deadcheck.py` は JS の識別子にだけ出る名前(`viewSource`)と属性値のセレクターの名前を見落とす。消えたウィンドウや属性値は `menu_sweep.py` と実機の DOM で確かめる。
-- ≡ メニューに増えた項目は `menu_sweep.py` でしか見つからない。毎版回す。
-- ダウンロードの表示を確かめるときは `browser.download.autohideButton` を false にする。
