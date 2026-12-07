@@ -75,11 +75,11 @@
   content: url("../../image/icons_fx3_tango/history.png") !important;
 }
 
-#add-ons-button,#unified-extensions-button {
+#unified-extensions-button {
   list-style-image: url("../../image/icons_fx3_tango/addons.png") !important;
 }
-:is(#add-ons-button,#unified-extensions-button) > .menu-icon,
-:is(#add-ons-button,#unified-extensions-button).menu-icon {
+:is(#unified-extensions-button) > .menu-icon,
+:is(#unified-extensions-button).menu-icon {
   content: url("../../image/icons_fx3_tango/addons.png") !important;
 }
 
@@ -283,10 +283,3 @@
   content: url("../../image/icons_fx3_tango/panic.png") !important;
 }
 
-#save-to-pocket-button:not([open]) {
-  list-style-image: url("../../image/icons_fx3_tango/savetopocket.png") !important;
-}
-:is(#save-to-pocket-button:not([open])) > .menu-icon,
-:is(#save-to-pocket-button:not([open])).menu-icon {
-  content: url("../../image/icons_fx3_tango/savetopocket.png") !important;
-}

@@ -6,23 +6,20 @@
 /******* button icon colors ******/
 
 /* red */
-:is(#e10s-button,#panic-button,#cut-button,#zoom-out-button,#stop-button,#logins-button),
-#pocket-button:not([open]),
+:is(#panic-button,#cut-button,#zoom-out-button,#stop-button,#logins-button),
 .tab-close-button:hover,
 #stop-button .toolbarbutton-animatable-image,
 #stop-reload-button[animate] > #reload-button[displaystop] + #stop-button > .toolbarbutton-animatable-box > .toolbarbutton-animatable-image{
   fill: red !important;
 }
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#e10s-button,#panic-button,#cut-button,#zoom-out-button,#stop-button,#logins-button),
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #pocket-button:not([open]),
+:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#panic-button,#cut-button,#zoom-out-button,#stop-button,#logins-button),
 :root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) .tab-close-button:hover,
 :root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #stop-button .toolbarbutton-animatable-image,
 :root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #stop-reload-button[animate] > #reload-button[displaystop] + #stop-button > .toolbarbutton-animatable-box > .toolbarbutton-animatable-image {
   fill: #ff5a5a !important;
 }
 @media (-moz-content-prefers-color-scheme: dark) {
-	:root[lwtheme]:not([style*='--lwt-header-image']) :is(#e10s-button,#panic-button,#cut-button,#zoom-out-button,#stop-button,#logins-button),
-	:root[lwtheme]:not([style*='--lwt-header-image']) #pocket-button:not([open]),
+	:root[lwtheme]:not([style*='--lwt-header-image']) :is(#panic-button,#cut-button,#zoom-out-button,#stop-button,#logins-button),
 	:root[lwtheme]:not([style*='--lwt-header-image']) .tab-close-button:hover,
 	:root[lwtheme]:not([style*='--lwt-header-image']) #stop-button .toolbarbutton-animatable-image,
 	:root[lwtheme]:not([style*='--lwt-header-image']) #stop-reload-button[animate] > #reload-button[displaystop] + #stop-button > .toolbarbutton-animatable-box > .toolbarbutton-animatable-image {
@@ -50,23 +47,23 @@
 }
 
 /*green*/
-:is(#add-ons-button,#unified-extensions-button,#search-go-button,.search-go-button,#urlbar-go-button,.urlbar-go-button,#paste-button,#email-link-button,#reload-button,#import-button),
+:is(#unified-extensions-button,#search-go-button,.search-go-button,#urlbar-go-button,.urlbar-go-button,#paste-button,#email-link-button,#reload-button,#import-button),
 #reload-button .toolbarbutton-animatable-image {
   fill: green !important;
 }
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#add-ons-button,#unified-extensions-button,#search-go-button,.search-go-button,#urlbar-go-button,.urlbar-go-button,#paste-button,#email-link-button,#reload-button,#import-button),
+:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#unified-extensions-button,#search-go-button,.search-go-button,#urlbar-go-button,.urlbar-go-button,#paste-button,#email-link-button,#reload-button,#import-button),
 :root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #reload-button .toolbarbutton-animatable-image {
   fill: lightgreen !important;
 }
 @media (-moz-content-prefers-color-scheme: dark) {
-	:root[lwtheme]:not([style*='--lwt-header-image']) :is(#add-ons-button,#unified-extensions-button,#search-go-button,.search-go-button,#urlbar-go-button,.urlbar-go-button,#paste-button,#email-link-button,#reload-button,#import-button),
+	:root[lwtheme]:not([style*='--lwt-header-image']) :is(#unified-extensions-button,#search-go-button,.search-go-button,#urlbar-go-button,.urlbar-go-button,#paste-button,#email-link-button,#reload-button,#import-button),
 	:root[lwtheme]:not([style*='--lwt-header-image']) #reload-button .toolbarbutton-animatable-image {
 	  fill: lightgreen !important;
 	}
 }
 
 /*orange*/
-:is(#open-file-button,#home-button,#feed-button,#reset-pbm-toolbar-button){
+:is(#open-file-button,#home-button,#reset-pbm-toolbar-button){
   fill: orange !important;
 }
 

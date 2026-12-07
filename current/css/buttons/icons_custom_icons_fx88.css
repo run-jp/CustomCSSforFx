@@ -72,11 +72,11 @@
   content: url("../../image/icons_fx88/history.svg") !important;
 }
 
-#add-ons-button,#unified-extensions-button {
+#unified-extensions-button {
   list-style-image: url("../../image/icons_fx88/addons.svg") !important;
 }
-:is(#add-ons-button,#unified-extensions-button) > .menu-icon,
-:is(#add-ons-button,#unified-extensions-button).menu-icon {
+:is(#unified-extensions-button) > .menu-icon,
+:is(#unified-extensions-button).menu-icon {
   content: url("../../image/icons_fx88/addons.svg") !important;
 }
 
@@ -280,13 +280,6 @@
   content: url("../../image/icons_fx88/panic.svg") !important;
 }
 
-#save-to-pocket-button:not([open]) {
-  list-style-image: url("../../image/icons_fx88/savetopocket.svg") !important;
-}
-:is(#save-to-pocket-button:not([open])) > .menu-icon,
-:is(#save-to-pocket-button:not([open])).menu-icon {
-  content: url("../../image/icons_fx88/savetopocket.svg") !important;
-}
 
 #import-button {
   list-style-image: url("../../image/icons_fx88/import.svg") !important;
