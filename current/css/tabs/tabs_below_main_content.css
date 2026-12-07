@@ -32,8 +32,8 @@
   width: 100%;
 }
 
-#main-window:not([inDOMFullscreen="true"]) #browser,
-#main-window:not([inDOMFullscreen="true"]) #customization-container {
+#main-window:not([inDOMFullscreen="true"],[popup-window]) #browser,
+#main-window:not([inDOMFullscreen="true"],[popup-window]) #customization-container {
   margin-bottom: var(--tab_below_main_content_bottom_margin) !important;
 }
 
