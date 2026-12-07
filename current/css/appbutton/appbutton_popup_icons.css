@@ -929,6 +929,17 @@
   content: url("chrome://global/skin/icons/info.svg");
 }
 
+#appMenu_help_reportBrokenSite > .toolbarbutton-icon {
+  -moz-context-properties: fill;
+  list-style-image: url("chrome://global/skin/icons/trending.svg");
+  padding-inline-end: 4px;
+  fill: currentColor;
+}
+:is(#appMenu_help_reportBrokenSite > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu_help_reportBrokenSite > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/skin/icons/trending.svg");
+}
+
 #appMenu_aboutName > .toolbarbutton-icon {
   -moz-context-properties: fill;
   list-style-image: url("chrome://global/skin/icons/help.svg");
