@@ -362,9 +362,13 @@
 
 /* remove titlebar placerholders */
 
-:is(#TabsToolbar,#vertical-tabs) .titlebar-spacer[type="pre-tabs"],
-:is(#TabsToolbar,#vertical-tabs) .titlebar-spacer[type="post-tabs"] {
+:is(#TabsToolbar,#vertical-tabs) .titlebar-spacer[type="pre-tabs"] {
   display: none !important;
+}
+
+#main-window:not([customizing]) #TabsToolbar toolbarspring {
+  flex: 0 0 0 !important;
+  min-width: 0 !important;
 }
 
 /* make sure toolbar buttons do not increase toolbar height */

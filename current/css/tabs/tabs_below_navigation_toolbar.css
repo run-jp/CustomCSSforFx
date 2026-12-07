@@ -84,9 +84,13 @@
 #TabsToolbar .titlebar-buttonbox-container,
 #TabsToolbar #window-controls,
 #TabsToolbar *[type="caption-buttons"],
-#TabsToolbar *[type="pre-tabs"],
-#TabsToolbar *[type="post-tabs"] {
+#TabsToolbar *[type="pre-tabs"] {
   display: none;
+}
+
+#main-window:not([customizing]) #TabsToolbar toolbarspring {
+  flex: 0 0 0 !important;
+  min-width: 0 !important;
 }
 
 /* lw themes support */
