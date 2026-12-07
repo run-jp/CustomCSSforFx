@@ -19,10 +19,10 @@
   fill: #ff5a5a !important;
 }
 @media (-moz-content-prefers-color-scheme: dark) {
-	:root[lwtheme]:not([style*='--lwt-header-image']) :is(#panic-button,#cut-button,#zoom-out-button,#stop-button,#logins-button),
-	:root[lwtheme]:not([style*='--lwt-header-image']) .tab-close-button:hover,
-	:root[lwtheme]:not([style*='--lwt-header-image']) #stop-button .toolbarbutton-animatable-image,
-	:root[lwtheme]:not([style*='--lwt-header-image']) #stop-reload-button[animate] > #reload-button[displaystop] + #stop-button > .toolbarbutton-animatable-box > .toolbarbutton-animatable-image {
+	:root:not([style*='--lwt-header-image']) :is(#panic-button,#cut-button,#zoom-out-button,#stop-button,#logins-button),
+	:root:not([style*='--lwt-header-image']) .tab-close-button:hover,
+	:root:not([style*='--lwt-header-image']) #stop-button .toolbarbutton-animatable-image,
+	:root:not([style*='--lwt-header-image']) #stop-reload-button[animate] > #reload-button[displaystop] + #stop-button > .toolbarbutton-animatable-box > .toolbarbutton-animatable-image {
 	  fill: #ff5a5a !important;
 	}
 }
@@ -39,9 +39,9 @@
   fill: #00d2ff !important; 
 }
 @media (-moz-content-prefers-color-scheme: dark) {
-	:root[lwtheme]:not([style*='--lwt-header-image']) toolbar:not(#TabsToolbar) :is(.scrollbutton-up,.scrollbutton-down,#new-tab-button,#alltabs-button),
-	:root[lwtheme]:not([style*='--lwt-header-image']) #downloads-button[indicator="true"]:not([attention="success"]) #downloads-indicator-icon,
-	:root[lwtheme]:not([style*='--lwt-header-image']) :is(#save-page-button,#back-button,#forward-button,#new-window-button,.search-go-button,#downloads-button,#zoom-in-button,#copy-button,#find-button,#sidebar-button,#fullscreen-button,#password-notification-icon,#sync-button) {
+	:root:not([style*='--lwt-header-image']) toolbar:not(#TabsToolbar) :is(.scrollbutton-up,.scrollbutton-down,#new-tab-button,#alltabs-button),
+	:root:not([style*='--lwt-header-image']) #downloads-button[indicator="true"]:not([attention="success"]) #downloads-indicator-icon,
+	:root:not([style*='--lwt-header-image']) :is(#save-page-button,#back-button,#forward-button,#new-window-button,.search-go-button,#downloads-button,#zoom-in-button,#copy-button,#find-button,#sidebar-button,#fullscreen-button,#password-notification-icon,#sync-button) {
 	  fill: #00d2ff !important; 
 	}
 }
@@ -56,8 +56,8 @@
   fill: lightgreen !important;
 }
 @media (-moz-content-prefers-color-scheme: dark) {
-	:root[lwtheme]:not([style*='--lwt-header-image']) :is(#unified-extensions-button,#search-go-button,.search-go-button,#urlbar-go-button,.urlbar-go-button,#paste-button,#email-link-button,#reload-button,#import-button),
-	:root[lwtheme]:not([style*='--lwt-header-image']) #reload-button .toolbarbutton-animatable-image {
+	:root:not([style*='--lwt-header-image']) :is(#unified-extensions-button,#search-go-button,.search-go-button,#urlbar-go-button,.urlbar-go-button,#paste-button,#email-link-button,#reload-button,#import-button),
+	:root:not([style*='--lwt-header-image']) #reload-button .toolbarbutton-animatable-image {
 	  fill: lightgreen !important;
 	}
 }
@@ -75,7 +75,7 @@
   fill: #ff00ff !important;
 }
 @media (-moz-content-prefers-color-scheme: dark) {
-	:root[lwtheme]:not([style*='--lwt-header-image']) :is(#history-panelmenu,#library-button,#privatebrowsing-button,#print-button,#fxa-toolbar-menu-button) {
+	:root:not([style*='--lwt-header-image']) :is(#history-panelmenu,#library-button,#privatebrowsing-button,#print-button,#fxa-toolbar-menu-button) {
 	  fill: #ff00ff !important;
 	}
 }
@@ -89,7 +89,7 @@
   fill: #64a3e2 !important;
 }
 @media (-moz-content-prefers-color-scheme: dark) {
-	:root[lwtheme]:not([style*='--lwt-header-image']) :is(#PanelUI-menu-button,#nav-bar-overflow-button,#bookmarks-menu-button,#bookmarks-toolbar-placeholder,#screenshot-button,#firefox-view-button) {
+	:root:not([style*='--lwt-header-image']) :is(#PanelUI-menu-button,#nav-bar-overflow-button,#bookmarks-menu-button,#bookmarks-toolbar-placeholder,#screenshot-button,#firefox-view-button) {
 	  fill: #64a3e2 !important;
 	}
 }
@@ -102,7 +102,7 @@
   fill: lightgrey !important;
 }
 @media (-moz-content-prefers-color-scheme: dark) {
-	:root[lwtheme]:not([style*='--lwt-header-image']) :is(#developer-button,#preferences-button,#characterencoding-button) {
+	:root:not([style*='--lwt-header-image']) :is(#developer-button,#preferences-button,#characterencoding-button) {
 	  fill: lightgrey !important;
 	}
 }

@@ -60,7 +60,7 @@
 	}
 
 	@media (-moz-content-prefers-color-scheme: dark) {
-		:root[lwtheme]:not([style*='--lwt-header-image']) #main-menubar > menu:not(:is(:hover,[open],[_moz-menuactive])) > :is(label,description) {
+		:root:not([style*='--lwt-header-image']) #main-menubar > menu:not(:is(:hover,[open],[_moz-menuactive])) > :is(label,description) {
 		  color: white !important;
 		}
 	}
