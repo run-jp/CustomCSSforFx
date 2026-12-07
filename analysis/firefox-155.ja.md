@@ -86,7 +86,7 @@ Windows 11 実機の Firefox 155.0.1 と 154.0.1(en-US と ja。155 のインス
 | `#appMenu-report-broken-site-button` | checks:gone | パッチ | ≡ メニューの項目がなくなった。パッチ 3 で規則を消した |
 | `#fxa-manage-account-button` | checks:gone | パッチ | アカウントのパネルの作り直しで消えた。パッチ 3 |
 | `.settings-redesign-promo` | checks:gone | パッチ | 設定画面の案内が消えた。パッチ 3 |
-| `addengines` | checks:attr | 判断が要る | 増えた `toggleAttribute` は新しい検索バーの切り替えボタンの「+」の印。`::part()` が利用者のスタイルで効かないため、`searchbar_glassplus_indicator_hidden` で隠せない(実機で確認) |
+| `addengines` | checks:attr | 実機で確認 | 増えた `toggleAttribute` は新しい検索バーの切り替えボタンの「+」の印。`::part()` が利用者のスタイルで効かないため、`searchbar_glassplus_indicator_hidden` で隠せない。隠せないことをモジュールに注記した(`5cd091f`) |
 | `#sidebar-box` | checks:hidden | 影響なし | 隠すのは AI ウィンドウの初回の画面だけ |
 | `#sidebar-container` | checks:hidden | 影響なし | 同上 |
 | `#sidebar-container` | checks:layout | 影響なし | 同上 |
@@ -121,97 +121,97 @@ Windows 11 実機の Firefox 155.0.1 と 154.0.1(en-US と ja。155 のインス
 | `--button-padding` | vardiff:overridden | 影響なし | 定義は同じか、たどった先の Nova・AI ウィンドウ・テーマの値が変わっただけ。15 ケースの撮影(default・dark・alpenglow を含む)は 154 と同じ |
 | `browser.theme.native-theme` | ledger:unresolved | 誤検出 | 154 と同じ。既定値がない |
 | `browser.design-tokens.nova` | ledger:unresolved | 誤検出 | 154 と同じ。参照はコメントだけ |
-| `--urlbarView-second-line-indent` | pref:browser.nova.enabled:off-to-on:gone | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `.urlbarView-userContext-icon` | pref:browser.nova.enabled:off-to-on:kind | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `.urlbarView-userContext-iconMode` | pref:browser.nova.enabled:off-to-on:kind | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `.urlbarView-userContext-textMode` | pref:browser.nova.enabled:off-to-on:kind | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--urlbarView-second-line-indent` | pref:browser.nova.enabled:off-to-on:vardef | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `#appMenu-fxa-label2` | pref:browser.nova.enabled:off-to-on:hidden | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `#browser` | pref:browser.nova.enabled:off-to-on:layout | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `#customization-container` | pref:browser.nova.enabled:off-to-on:layout | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `#sidebar-container` | pref:browser.nova.enabled:off-to-on:layout | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `.panel-header` | pref:browser.nova.enabled:off-to-on:layout | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `.tab-context-line` | pref:browser.nova.enabled:off-to-on:layout | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `.urlbarView-row-body-top` | pref:browser.nova.enabled:off-to-on:layout | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `.urlbarView-userContext-icon` | pref:browser.nova.enabled:on:kind | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `.urlbarView-userContext-iconMode` | pref:browser.nova.enabled:on:kind | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `.urlbarView-userContext-textMode` | pref:browser.nova.enabled:on:kind | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `.panel-header` | pref:browser.nova.enabled:on:layout | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `.tab-context-line` | pref:browser.nova.enabled:on:layout | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
+| `--urlbarView-second-line-indent` | pref:browser.nova.enabled:off-to-on:gone | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `.urlbarView-userContext-icon` | pref:browser.nova.enabled:off-to-on:kind | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `.urlbarView-userContext-iconMode` | pref:browser.nova.enabled:off-to-on:kind | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `.urlbarView-userContext-textMode` | pref:browser.nova.enabled:off-to-on:kind | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--urlbarView-second-line-indent` | pref:browser.nova.enabled:off-to-on:vardef | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `#appMenu-fxa-label2` | pref:browser.nova.enabled:off-to-on:hidden | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `#browser` | pref:browser.nova.enabled:off-to-on:layout | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `#customization-container` | pref:browser.nova.enabled:off-to-on:layout | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `#sidebar-container` | pref:browser.nova.enabled:off-to-on:layout | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `.panel-header` | pref:browser.nova.enabled:off-to-on:layout | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `.tab-context-line` | pref:browser.nova.enabled:off-to-on:layout | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `.urlbarView-row-body-top` | pref:browser.nova.enabled:off-to-on:layout | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `.urlbarView-userContext-icon` | pref:browser.nova.enabled:on:kind | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `.urlbarView-userContext-iconMode` | pref:browser.nova.enabled:on:kind | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `.urlbarView-userContext-textMode` | pref:browser.nova.enabled:on:kind | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `.panel-header` | pref:browser.nova.enabled:on:layout | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `.tab-context-line` | pref:browser.nova.enabled:on:layout | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
 | `#sidebar-box` | pref:sidebar.revamp:on:layout | 影響なし | 154 と同じ分岐。sidebar の撮影は 154 と同じ |
-| `#sidebar-header` | pref:browser.nova.enabled:jshidden | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
+| `#sidebar-header` | pref:browser.nova.enabled:jshidden | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
 | `#sidebar-header` | pref:sidebar.revamp:jshidden | 影響なし | 154 と同じ分岐。sidebar の撮影は 154 と同じ |
 | `#sidebar-header` | pref:sidebar.updatedBookmarks.enabled:jshidden | 影響なし | 154 と同じ分岐。sidebar の撮影は 154 と同じ |
-| `--button-background-color-ghost-hover` | pref:browser.nova.enabled:on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--focus-outline-color` | pref:browser.nova.enabled:on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--link-color` | pref:browser.nova.enabled:on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--toolbarbutton-background-color-active` | pref:browser.nova.enabled:on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--toolbarbutton-background-color-hover` | pref:browser.nova.enabled:on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--tabs-navbar-separator-color` | pref:browser.nova.enabled:on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--urlbar-height` | pref:browser.nova.enabled:on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--background-color-canvas` | pref:browser.nova.enabled:on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--button-background-color-hover` | pref:browser.nova.enabled:on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--button-border` | pref:browser.nova.enabled:on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--button-border-color-ghost` | pref:browser.nova.enabled:on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--button-icon-fill` | pref:browser.nova.enabled:on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--page-nav-button-background-color-hover` | pref:browser.nova.enabled:on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--page-nav-button-background-color-selected` | pref:browser.nova.enabled:on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--page-nav-button-text-color-hover` | pref:browser.nova.enabled:on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--page-nav-button-text-color-selected` | pref:browser.nova.enabled:on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--panel-border-radius` | pref:browser.nova.enabled:on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--tab-loading-fill` | pref:browser.nova.enabled:on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--toolbar-field-border-color-focus` | pref:browser.nova.enabled:on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--button-padding` | pref:browser.nova.enabled:on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--panel-background-color` | pref:browser.nova.enabled:on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--button-background-color-ghost-hover` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--button-text-color` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--chrome-content-separator-color` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--focus-outline-color` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--link-color` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--toolbar-background-color` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--toolbarbutton-background-color-active` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--toolbarbutton-background-color-hover` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--urlbar-input-container-padding` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--urlbarView-second-line-indent` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--tabs-navbar-separator-color` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--toolbar-text-color` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--urlbar-height` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--background-color-canvas` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--button-background-color-hover` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--button-border` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--button-border-color-ghost` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--button-icon-fill` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--button-size-icon` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--button-text-color-hover` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--content-search-handoff-ui-caret-color` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--content-search-handoff-ui-color` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--content-search-handoff-ui-fill` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--icon-color` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--message-bar-background-color` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--newtab-text-primary-color` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--newtab-text-secondary-text` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--page-nav-button-background-color` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--page-nav-button-background-color-hover` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--page-nav-button-text-color` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--page-nav-button-text-color-hover` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--page-nav-button-text-color-selected` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--panel-background-color` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--panel-text-color` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--tab-background-color-selected` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--tab-min-height` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--toolbar-field-background-color` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--toolbar-field-background-color-focus` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--toolbar-field-border-color` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--toolbar-field-border-color-focus` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--toolbar-field-text-color` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--toolbar-field-text-color-focus` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--toolbarbutton-padding-inner` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--content-search-handoff-ui-background-color` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--page-nav-button-background-color-selected` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--page-nav-button-indicator-width` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--panel-border-radius` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--panel-padding` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
-| `--tab-loading-fill` | pref:browser.nova.enabled:off-to-on-vardiff | 判断が要る | Nova を有効にしたときの変化。CustomCSSforFx は Nova に対応していない(結論の「判断が要る」) |
+| `--button-background-color-ghost-hover` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--focus-outline-color` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--link-color` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbarbutton-background-color-active` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbarbutton-background-color-hover` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--tabs-navbar-separator-color` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--urlbar-height` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--background-color-canvas` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--button-background-color-hover` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--button-border` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--button-border-color-ghost` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--button-icon-fill` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--page-nav-button-background-color-hover` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--page-nav-button-background-color-selected` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--page-nav-button-text-color-hover` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--page-nav-button-text-color-selected` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--panel-border-radius` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--tab-loading-fill` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbar-field-border-color-focus` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--button-padding` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--panel-background-color` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--button-background-color-ghost-hover` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--button-text-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--chrome-content-separator-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--focus-outline-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--link-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbar-background-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbarbutton-background-color-active` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbarbutton-background-color-hover` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--urlbar-input-container-padding` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--urlbarView-second-line-indent` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--tabs-navbar-separator-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbar-text-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--urlbar-height` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--background-color-canvas` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--button-background-color-hover` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--button-border` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--button-border-color-ghost` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--button-icon-fill` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--button-size-icon` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--button-text-color-hover` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--content-search-handoff-ui-caret-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--content-search-handoff-ui-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--content-search-handoff-ui-fill` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--icon-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--message-bar-background-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--newtab-text-primary-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--newtab-text-secondary-text` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--page-nav-button-background-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--page-nav-button-background-color-hover` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--page-nav-button-text-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--page-nav-button-text-color-hover` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--page-nav-button-text-color-selected` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--panel-background-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--panel-text-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--tab-background-color-selected` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--tab-min-height` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbar-field-background-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbar-field-background-color-focus` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbar-field-border-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbar-field-border-color-focus` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbar-field-text-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbar-field-text-color-focus` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--toolbarbutton-padding-inner` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--content-search-handoff-ui-background-color` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--page-nav-button-background-color-selected` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--page-nav-button-indicator-width` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--panel-border-radius` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--panel-padding` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
+| `--tab-loading-fill` | pref:browser.nova.enabled:off-to-on-vardiff | 実機で確認 | Nova を有効にしたときの変化。Nova を有効にした撮影で見た崩れは「Nova で崩れる項目」に載せ、正式版で既定で有効になる版で直す |
 | `--button-border` | pref:sidebar.revamp:on-vardiff | 影響なし | 154 と同じ分岐。sidebar の撮影は 154 と同じ |
 | `--button-border-color-ghost` | pref:sidebar.revamp:on-vardiff | 影響なし | 154 と同じ分岐。sidebar の撮影は 154 と同じ |
 | `--chrome-content-separator-color` | pref:sidebar.revamp:off-to-on-vardiff | 影響なし | 154 と同じ分岐。sidebar の撮影は 154 と同じ |
