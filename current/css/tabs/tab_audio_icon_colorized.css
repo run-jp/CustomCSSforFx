@@ -33,16 +33,16 @@
 }
 
 @media (prefers-color-scheme: dark) {
-	:root[lwtheme]:not([style*='--lwt-header-image']) .tab-audio-button[soundplaying] {
+	:root:not([style*='--lwt-header-image']) .tab-audio-button[soundplaying] {
 	  --button-icon-fill: lightgreen !important;
 	}
-	:root[lwtheme]:not([style*='--lwt-header-image']) .tab-audio-button[muted] {
+	:root:not([style*='--lwt-header-image']) .tab-audio-button[muted] {
 	  --button-icon-fill: #ff5a5a !important;
 	}
-	:root[lwtheme]:not([style*='--lwt-header-image']) .tab-audio-button[activemedia-blocked] {
+	:root:not([style*='--lwt-header-image']) .tab-audio-button[activemedia-blocked] {
 	  --button-icon-fill: orange !important;
 	}
-	:root[lwtheme]:not([style*='--lwt-header-image']) .tab-audio-button[soundplaying-scheduledremoval]:not([muted]) {
+	:root:not([style*='--lwt-header-image']) .tab-audio-button[soundplaying-scheduledremoval]:not([muted]) {
 	  --button-icon-fill: 4d9aff !important;
 	}
 }
@@ -69,13 +69,13 @@
 }
 
 @media (prefers-color-scheme: dark) {
-	:root[lwtheme]:not([style*='--lwt-header-image']) .tab-icon-overlay[soundplaying] {
+	:root:not([style*='--lwt-header-image']) .tab-icon-overlay[soundplaying] {
 	  fill: lightgreen !important;
 	}
-	:root[lwtheme]:not([style*='--lwt-header-image']) .tab-icon-overlay[muted] {
+	:root:not([style*='--lwt-header-image']) .tab-icon-overlay[muted] {
 	  fill: #ff5a5a !important;
 	}
-	:root[lwtheme]:not([style*='--lwt-header-image']) .tab-icon-overlay[activemedia-blocked] {
+	:root:not([style*='--lwt-header-image']) .tab-icon-overlay[activemedia-blocked] {
 	  fill: orange !important;
 	}
 }

@@ -31,10 +31,10 @@
 
 @media (-moz-content-prefers-color-scheme: dark) {
 	
-	:root[lwtheme]:not([style*='--lwt-header-image']) #urlbar #reader-mode-button-icon{
+	:root:not([style*='--lwt-header-image']) #urlbar #reader-mode-button-icon{
 	  fill: #00d2ff !important;
 	}
-	:root[lwtheme]:not([style*='--lwt-header-image']) #urlbar #reader-mode-button-icon:-moz-any(:hover,:hover:active,[open]) {
+	:root:not([style*='--lwt-header-image']) #urlbar #reader-mode-button-icon:-moz-any(:hover,:hover:active,[open]) {
 	  fill: #00fcff !important;
 	}
 
