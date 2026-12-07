@@ -11,29 +11,48 @@
 #urlbar .urlbarView-url {
   position: absolute !important;
   display: block !important;
-  min-width: calc(100% - 24px) !important;
-  width: calc(100% - 24px) !important;
+  /* 24px + 10px + width: up to the row's end (the result list scrolls sideways when it sticks out) */
+  min-width: calc(100% - 34px) !important;
+  width: calc(100% - 34px) !important;
   left: 24px !important;
   padding-inline-start: 10px !important;
 }
 
-#urlbar .urlbarView-row[type="switchtab"][has-url] .urlbarView-no-wrap .urlbarView-action,
 #urlbar .urlbarView-row:not([has-url]) .urlbarView-no-wrap .urlbarView-action {
   position: absolute !important;
   /*display: block !important;*/
   left: 24px !important;
 }
 
-/* switch-to-tab results: Firefox hides their URL; show it, and put the button at the end of the row */
-#urlbar .urlbarView:not([action-override]) .urlbarView-row[type="switchtab"] > .urlbarView-row-inner > .urlbarView-url {
-  visibility: visible !important;
-  min-width: unset !important;
-  width: calc(100% - 24px - 140px) !important;
+/* the url is out of the flow and the title hidden: keep a line's height so the url starts at its top (Nova) */
+@media -moz-pref("browser.nova.enabled") {
+  #urlbar .urlbarView-row-body-top {
+    min-height: 1lh !important;
+  }
 }
 
-#urlbar .urlbarView-row[type="switchtab"]:is([has-url], :not([has-url])) .urlbarView-no-wrap .urlbarView-action {
-  left: auto !important;
-  inset-inline-end: 8px !important;
+/* switch-to-tab results: Firefox hides their URL; show it, and put the button at the end of the row */
+#urlbar .urlbarView:not([action-override]) .urlbarView-row[type="switchtab"] :is(.urlbarView-row-inner, .urlbarView-row-body-top) > .urlbarView-url {
+  visibility: visible !important;
+  min-width: unset !important;
+  width: calc(100% - 34px - 140px) !important;
+}
+
+/* the container label and the button follow each other at the row's end */
+#urlbar .urlbarView-row[type="switchtab"] .urlbarView-row-body-top {
+  width: 100% !important;
+}
+#urlbar .urlbarView-row[type="switchtab"] .urlbarView-row-inner :is(.urlbarView-no-wrap, .urlbarView-row-body-top-no-wrap) {
+  flex: 1 1 auto !important;
+  max-width: none !important; /* Nova: max-content */
+
+  > .urlbarView-action {
+    position: static !important;
+  }
+
+  > .urlbarView-tags {
+    margin-inline-end: auto !important;
+  }
 }
 
 /* do not hide actiontype item */
