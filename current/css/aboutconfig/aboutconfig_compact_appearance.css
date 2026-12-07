@@ -53,24 +53,9 @@
 	  transform: scale(0.8) !important;
 	}
 
-	#search-container * {
-	  min-height: unset !important;
-	  padding-top: unset !important;
-	  padding-bottom: unset !important;
-	  margin-top: unset !important;
-	  margin-bottom: unset !important;
-	}
-
-	#search-container {
-	  padding: 0 !important;
-	}
-	
-	#search-container, #about-config-search:focus,
-	#search-container, #about-config-search[focused] {
-	  box-shadow: unset !important;
-	}
-
-	#search-container, #about-config-search:-moz-ui-invalid:focus {
+	#about-config-search:focus,
+	#about-config-search[focused],
+	#about-config-search:-moz-ui-invalid:focus {
 	  box-shadow: unset !important;
 	}
 	
