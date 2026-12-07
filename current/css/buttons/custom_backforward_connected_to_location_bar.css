@@ -138,32 +138,41 @@
 }
 
 /* fix for Fx 133+ */
-#main-window #nav-bar #forward-button[disabled] + #urlbar-container #urlbar:not([breakout-extend]) :is(#urlbar-background, #urlbar > .urlbar-background) {
+#main-window #nav-bar #forward-button[disabled] + #urlbar-container #urlbar:not([popover-open]) :is(#urlbar-background, #urlbar > .urlbar-background) {
   mask-image: linear-gradient(to right, transparent, transparent 4px, currentColor 0px) !important;
   background-color: unset !important;
 }
-#main-window #nav-bar #forward-button[disabled] + #urlbar-container:has(#urlbar:not([breakout-extend])) {
+#main-window #nav-bar #forward-button[disabled] + #urlbar-container:has(#urlbar:not([popover-open])) {
   background-image: linear-gradient(to bottom, transparent, transparent 4px, var(--toolbar-field-background-color) 0px, var(--toolbar-field-background-color) 36px, transparent 36px, transparent) !important;
   border-top-right-radius: 11px !important;
   border-bottom-right-radius: 11px !important;
 }
 
-#main-window[uidensity=compact] #nav-bar #forward-button[disabled] + #urlbar-container #urlbar:not([breakout-extend]) :is(#urlbar-background, #urlbar > .urlbar-background) {
+#main-window[uidensity=compact] #nav-bar #forward-button[disabled] + #urlbar-container #urlbar:not([popover-open]) :is(#urlbar-background, #urlbar > .urlbar-background) {
   mask-image: linear-gradient(to right, transparent, transparent 5px, currentColor 0px) !important;
   background-color: unset !important;
 }
-#main-window[uidensity=compact] #nav-bar #forward-button[disabled] + #urlbar-container:has(#urlbar:not([breakout-extend])) {
+#main-window[uidensity=compact] #nav-bar #forward-button[disabled] + #urlbar-container:has(#urlbar:not([popover-open])) {
   background-image: linear-gradient(to bottom, transparent, transparent 5px, var(--toolbar-field-background-color) 0px, var(--toolbar-field-background-color) 31px, transparent 31px, transparent) !important;
   border-top-right-radius: 12px !important;
   border-bottom-right-radius: 12px !important;
 }
 
-#main-window[uidensity=touch] #nav-bar #forward-button[disabled] + #urlbar-container #urlbar:not([breakout-extend]) :is(#urlbar-background, #urlbar > .urlbar-background) {
+#main-window[uidensity=touch] #nav-bar #forward-button[disabled] + #urlbar-container #urlbar:not([popover-open]) :is(#urlbar-background, #urlbar > .urlbar-background) {
   mask-image: linear-gradient(to right, transparent, transparent 5px, currentColor 0px) !important;
   background-color: unset !important;
 }
-#main-window[uidensity=touch] #nav-bar #forward-button[disabled] + #urlbar-container:has(#urlbar:not([breakout-extend])) {
+#main-window[uidensity=touch] #nav-bar #forward-button[disabled] + #urlbar-container:has(#urlbar:not([popover-open])) {
   background-image: linear-gradient(to bottom, transparent, transparent 5px, var(--toolbar-field-background-color) 0px, var(--toolbar-field-background-color) 39px, transparent 39px, transparent) !important;
   border-top-right-radius: 12px !important;
   border-bottom-right-radius: 12px !important;
+}
+
+/* the container's background follows the address bar's corners, which are rounder with Nova */
+@media -moz-pref("browser.nova.enabled") {
+  /* :not([customizing]) as specific as the [uidensity] rules above */
+  #main-window:not([customizing]) #nav-bar #forward-button[disabled] + #urlbar-container:has(#urlbar:not([popover-open])) {
+    border-top-right-radius: var(--urlbar-border-radius) !important;
+    border-bottom-right-radius: var(--urlbar-border-radius) !important;
+  }
 }
