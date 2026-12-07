@@ -26,6 +26,23 @@
   background-image: url("chrome://browser/skin/tab.svg") !important;
 }
 
+/* panels shown by a pref */
+#sidebar-switcher-genai-chat::before {
+  background-image: url("chrome://global/skin/icons/highlights.svg") !important;
+}
+
+#sidebar-switcher-genai-page-assist::before {
+  background-image: url("chrome://browser/skin/reader-mode.svg") !important;
+}
+
+#sidebar-switcher-megalist::before {
+  background-image: url("chrome://browser/skin/login.svg") !important;
+}
+
+#sidebar-switcher-resourcemonitor::before {
+  background-image: url("chrome://browser/skin/lightning-bolt.svg") !important;
+}
+
 #sidebar-reverse-position::before {
   background-image: url("chrome://devtools/skin/images/tool-network.svg") !important;
   transform: rotate(90deg);

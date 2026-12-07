@@ -76,6 +76,86 @@
 	}
 }
 
+/* violet */
+#sidebar-switcher-genai-chat::before {
+  color: #7542e5 !important;
+  fill: #7542e5 !important;
+  opacity: 1.0 !important;
+}
+
+:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #sidebar-switcher-genai-chat::before {
+  color: #ab71ff !important;
+  fill: #ab71ff !important;
+  opacity: 1.0 !important;
+}
+@media (-moz-content-prefers-color-scheme: dark) {
+	:root[lwtheme]:not([style*='--lwt-header-image']) #sidebar-switcher-genai-chat::before {
+	  color: #ab71ff !important;
+	  fill: #ab71ff !important;
+	  opacity: 1.0 !important;
+	}
+}
+
+/* teal */
+#sidebar-switcher-genai-page-assist::before {
+  color: #008787 !important;
+  fill: #008787 !important;
+  opacity: 1.0 !important;
+}
+
+:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #sidebar-switcher-genai-page-assist::before {
+  color: #00c8c8 !important;
+  fill: #00c8c8 !important;
+  opacity: 1.0 !important;
+}
+@media (-moz-content-prefers-color-scheme: dark) {
+	:root[lwtheme]:not([style*='--lwt-header-image']) #sidebar-switcher-genai-page-assist::before {
+	  color: #00c8c8 !important;
+	  fill: #00c8c8 !important;
+	  opacity: 1.0 !important;
+	}
+}
+
+/* green */
+#sidebar-switcher-megalist::before {
+  color: #058b00 !important;
+  fill: #058b00 !important;
+  opacity: 1.0 !important;
+}
+
+:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #sidebar-switcher-megalist::before {
+  color: #54ffbd !important;
+  fill: #54ffbd !important;
+  opacity: 1.0 !important;
+}
+@media (-moz-content-prefers-color-scheme: dark) {
+	:root[lwtheme]:not([style*='--lwt-header-image']) #sidebar-switcher-megalist::before {
+	  color: #54ffbd !important;
+	  fill: #54ffbd !important;
+	  opacity: 1.0 !important;
+	}
+}
+
+/* orange */
+#sidebar-switcher-resourcemonitor::before {
+  color: #c45a27 !important;
+  fill: #c45a27 !important;
+  opacity: 1.0 !important;
+}
+
+:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #sidebar-switcher-resourcemonitor::before {
+  color: #ffa436 !important;
+  fill: #ffa436 !important;
+  opacity: 1.0 !important;
+}
+@media (-moz-content-prefers-color-scheme: dark) {
+	:root[lwtheme]:not([style*='--lwt-header-image']) #sidebar-switcher-resourcemonitor::before {
+	  color: #ffa436 !important;
+	  fill: #ffa436 !important;
+	  opacity: 1.0 !important;
+	}
+}
+
 #sidebar-menu-close::before {
   color: red !important;
   fill: red !important;
