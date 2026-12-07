@@ -4,14 +4,12 @@
 
 
 :root {
-  --panel-background: Menu !important; /* -moz-Dialog */
   --panel-background-color: Menu !important; /* -moz-Dialog */
   --panel-text-color: MenuText !important; /* -moz-DialogText */
 }
 
 * menupopup,
 :is(menupopup, panel)[type=arrow] {
-  --panel-background: Menu !important; /* -moz-Dialog */
   --panel-background-color: Menu !important; /* -moz-Dialog */
   --panel-text-color: MenuText !important; /* -moz-DialogText */
 }
