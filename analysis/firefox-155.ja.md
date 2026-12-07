@@ -4,7 +4,7 @@
 
 ## 結論
 
-- **155 の重さ:中。CSS のコミット 6 本。** 154 の対応タグ `firefox-154-2026-12-07`(`f977164`)の上に積んだ。新しい検索バーの印が判断待ちで、`r/FirefoxCSS` が未確認のため、対応はまだ完了していない(下の「未確認・判断待ち」)。Nova で崩れるモジュールは一覧に残し、Nova が正式版で既定で有効になる版で直す(下の「Nova で崩れる項目」)。
+- **155 の重さ:中。CSS のコミット 7 本。** 154 の対応タグ `firefox-154-2026-12-07`(`f977164`)の上に積んだ。新しい検索バーの「+」の印は隠せないことをモジュールに注記した。Nova で崩れるモジュールは一覧に残し、Nova が正式版で既定で有効になる版で直す(下の「Nova で崩れる項目」)。
   1. **ページ内検索バーを上に置く設定が効かない**:`.browserContainer` が名前付きの領域を持つ grid になり、検索バーは `grid-area: findbar` で一番下に置かれる。`findbar_on_top` の `order: -1` は効かなくなった。grid の領域の並びを上書きして検索バーを先頭の行にした。`findbar_compact` は 155 で増えた `min-height: var(--findbar-height)` を外した。
   2. **タブ列の右に空きができる**:`#TabsToolbar` から後ろの `titlebar-spacer[type="post-tabs"]` がなくなり(`#nav-bar` の末尾へ移った)、全タブボタンの前に可変スペース(`toolbarspring`、最小 28px、`flex: 1`)が入った。スペーサーを隠していた 6 モジュールで、カスタマイズ中を除いてこのスペースの幅を 0 にした(`tools/post_tabs_spring.py`)。タブ列に置いた可変スペースは、利用者が置いたものも幅 0 になる。
   3. **155 で要素がなくなった規則**:≡ メニューの「Report Broken Site」、アカウントのパネルの旧ヘッダー、設定画面の新デザインの案内、ソース表示のウィンドウ(`#viewSource`)の規則を消した(`tools/prune_dead.py`)。
@@ -23,6 +23,7 @@
 | 4 | 縦のスクロールボックスに `scrollbar-width: auto` | `popup_menupopup_with_scrollbars.css` | `8771c24` |
 | 5 | `#appMenu_help_reportBrokenSite` のアイコンと色 | `appbutton_popup_icons(_colorized)` | `c5789f1` |
 | 6 | ダウンロードの進行表示の `background-size` を削除 | `buttons_on_navbar_huge_48px_size.css` | `6224609` |
+| 7 | 新しい検索バーの「+」の印は隠せないことを注記 | `searchbar_glassplus_indicator_hidden.css` | `5cd091f` |
 
 ツール:`tools/post_tabs_spring.py`(新規、`01c2241`)、`shoot.py --pref`(`8e03cdb`)。
 
@@ -52,13 +53,20 @@ Windows 11 実機の Firefox 155.0.1 と 154.0.1(en-US と ja。155 のインス
 | `deadcheck.py --markup` | 154 との差はパッチ 3 の名前だけ |
 | `syntaxcheck.js`(`f977164` → `6224609`) | 減ったのは `buttons_on_navbar_huge_48px_size.css`(28 → 25、パッチ 6 で消した 3 規則) |
 | `check-step.sh` | 修正後(`on-work/`)を回し直した。増えたのはパッチ 5 の id(下の表) |
-| 外部の報告 | `Aris-t2/CustomCSSforFx#722` の 2026-09-07 の報告をパッチ 4 で直した。同じスレッドの 157・158・161 の報告と Issue #797(157)は、その版で照合する。この fork の Discussions に報告はない。`r/FirefoxCSS` は未確認(下) |
+| 外部の報告 | `Aris-t2/CustomCSSforFx#722` の 2026-09-07 の報告をパッチ 4 で直した。同じスレッドの 157・158・161 の報告と Issue #797(157)は、その版で照合する。この fork の Discussions に報告はない。`r/FirefoxCSS` で `CustomCSSforFx` を新しい順に検索し、155 の時期の投稿を読んだ(下の表) |
 
-## 未確認・判断待ち
+`r/FirefoxCSS` の 155 の時期の投稿:
+
+| 投稿 | 扱い |
+| --- | --- |
+| Move the "Find in Page" search bar to the top(155.0.1、Windows 10) | `findbar_on_top` の `order: -1` が効かない。パッチ 1 で直した崩れと同じ |
+| Firefox 155, the highlighted text lost in the address bar(`general_toolbar_colors`) | アドレスバーで選んだ文字に背景が付かない。CSS を使わない新しいプロファイルでも起き、154 beta から出た Firefox の不具合(`r/firefox` の「Highlighting URL bar doesn't show up」)。155.0.1 の実機では CustomCSSforFx のあり・なしとも選択の背景が出る。直さない |
+| Classic Theme Working On Firefox 155.0.1 | 別のテーマの紹介で、崩れの報告ではない |
+
+## 残した項目
 
 - **Nova**:Nightly で既定になった(正式版は既定で無効)。CustomCSSforFx には Nova 用の規則がない。Nova が正式版で既定で有効になる版(157 の見込み)で、下の「Nova で崩れる項目」をすべて直す。
-- **新しい検索バーの「+」の印**:`searchbar_glassplus_indicator_hidden` で隠せない。`::part()` は利用者のスタイルで無視される(155 で確認)。対応は判断待ち。
-- **`r/FirefoxCSS`**:実機の Edge を操作する許可を待っている。
+- **新しい検索バーの「+」の印**:`searchbar_glassplus_indicator_hidden` で隠せない。`::part()` は利用者のスタイルで無視される(155 で確認)。隠せないことをモジュールに注記した(`5cd091f`)。シャドウツリーの中を広く当てる規則は足さない。
 
 ## Nova で崩れる項目
 
