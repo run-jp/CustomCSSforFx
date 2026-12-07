@@ -8,7 +8,8 @@ some states: profiles, extensions button removed, tab groups, ...), and records 
 item's text. It runs once with the default configuration and once with appbutton_popup_icons and
 appbutton_popup_icons_colorized off. An item is reported when, without the icons, its text starts
 where most items of its view start, and with the icons it does not. History and bookmark entries
-(with their site icons, where Firefox puts the text elsewhere) are left out. Exit code 1 when an
+(with their site icons, where Firefox puts the text elsewhere) are left out, and so is every item
+inside the list of a Places view, such as the disabled "(Empty)" item of a history list with no entries yet. Exit code 1 when an
 item is reported.
 
 <profile> is a folder under <work>\\profiles; register it in profiles.ini (procedure: 撮影用の
@@ -33,6 +34,7 @@ SWEEP = r"""return (async()=>{ const d=w.document; const vid='%s';
   for (const b of v.querySelectorAll('toolbarbutton')) { const t=b.querySelector(':scope > .toolbarbutton-text'); if (!t) continue;
     const br=b.getBoundingClientRect(); if (br.width<=0 || br.height<=0 || (!t.textContent && !b.getAttribute('label'))) continue;
     if (b.classList.contains('subviewbutton-back') || b.classList.contains('bookmark-item') || b.closest('.toolbaritem-combined-buttons')) continue;
+    const pr=v._placesView && v._placesView._rootElt; if (pr && pr.contains(b)) continue;
     out.push([b.id || b.className, Math.round(t.getBoundingClientRect().x + parseFloat(w.getComputedStyle(t).paddingInlineStart) - x0)]); }
   return JSON.stringify(out); })();"""
 

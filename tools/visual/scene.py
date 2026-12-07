@@ -468,8 +468,12 @@ def cmd_compose(a):
 
 def cmd_reset(a):
     """Make the scene profile <work>\\profiles\\fx<fx> anew, with only tools/visual/user.js in it: run it
-    before the next scenes when one left a theme, prefs or add-ons behind (review, 2026-12-05)."""
-    prof = os.path.join(V.WORK, 'profiles', f'fx{a.fx}')
+    before the next scenes when one left a theme, prefs or add-ons behind."""
+    reset_profile(a.fx)
+
+
+def reset_profile(fx):
+    prof = os.path.join(V.WORK, 'profiles', f'fx{fx}')
     V.stop_fx()
     if os.path.isdir(prof):
         shutil.rmtree(prof)
@@ -477,7 +481,7 @@ def cmd_reset(a):
     shutil.copy(os.path.join(V.HERE, 'user.js'), os.path.join(prof, 'user.js'))
     # one start to take in the bookmarks of policies.json: the last one arrives only at the next
     # start, and start() above needs all of them
-    V.start_fx(a.fx, prof)
+    V.start_fx(fx, prof)
     mn = V.Marionette(tries=60)
     n = mn.js("""return (async () => {
   for (let i = 0; i < 100 && !w.gBrowserInit?.delayedStartupFinished; i++) await sleep(100);
@@ -509,8 +513,10 @@ return g.tabs.length;"""
 
 def cmd_suite(a):
     """Run the fixed measurements of scenes/suite.json for one CCSS revision. Measures with the same
-    enable / disable / pref share one Firefox start. Writes <out>.json (results by measure) and the
-    captures <work>/shots/<tag>-<measure>.png. user.js and prefs.js are put back afterwards."""
+    enable / disable / pref share one Firefox start. The scene profile is made anew first (as reset
+    does), so that toolbars, history and prefs left by earlier runs do not change the values; pass
+    --keep-profile to skip that. Writes <out>.json (results by measure) and the captures
+    <work>/shots/<tag>-<measure>.png. user.js and prefs.js are put back afterwards."""
     with open(os.path.join(SCENES, 'suite.json'), encoding='utf-8') as f:
         ms = json.load(f)['measures']
     if a.only:
@@ -524,6 +530,8 @@ def cmd_suite(a):
         key = (tuple(m.get('enable', [])), tuple(m.get('disable', [])), tuple(m.get('pref', [])))
         groups.setdefault(key, []).append(m)
     results = {}
+    if not a.keep_profile:
+        reset_profile(a.fx)
     saved = newui_save(a)
     t0 = time.time()
     try:
@@ -648,6 +656,7 @@ p.add_argument('--rev', default='master', help='CCSS revision (default: master)'
 p.add_argument('--tag', required=True, help='prefix of the capture names, e.g. b or c')
 p.add_argument('--out', required=True, help='results JSON (outside the repository)')
 p.add_argument('--only', nargs='+', default=[], help='run only these measures')
+p.add_argument('--keep-profile', action='store_true', help='use the scene profile as it is (default: make it anew first)')
 p = command('suite-diff', cmd_suite_diff, ff=False)
 p.add_argument('a')
 p.add_argument('b')
