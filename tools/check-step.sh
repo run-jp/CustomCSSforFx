@@ -48,8 +48,8 @@ rm -rf "$o"/{prefdiff,jshidden,release-checks,release-vardiff,resolve-old,resolv
 bash "$H/check-release.sh" "$a" "$b" "$c" "$o" >/dev/null
 rm -rf "$o"/old-release "$o"/new-release; _tick=$SECONDS  # check-release.sh wrote its own lines
 if [ -n "$CCSS_CACHE" ]; then
-  k=$( (cache_key "$H/cssdiff.py" "$H/hiddencheck.py" "$a" "$b") ); f="$CCSS_CACHE/cssdiff-$k.txt"
-  [ -f "$f" ] || { python3 -I "$H/cssdiff.py" "$a" "$b" > "$f.tmp"; mv "$f.tmp" "$f"; }
+  k=$( (tools_key; cache_key "$a" "$b") | sha256sum | cut -c1-16 ); f="$CCSS_CACHE/cssdiff-$k.txt"
+  [ -f "$f" ] || { tmp=$(mktemp "$CCSS_CACHE/tmp.XXXXXX"); python3 -I "$H/cssdiff.py" "$a" "$b" > "$tmp"; mv -f "$tmp" "$f"; }
   cp "$f" "$o/cssdiff.txt"
 else python3 -I "$H/cssdiff.py" "$a" "$b" > "$o/cssdiff.txt"; fi
 tick cssdiff

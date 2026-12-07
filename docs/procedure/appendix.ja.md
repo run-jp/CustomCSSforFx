@@ -24,7 +24,7 @@
 | `uidiff.py` / `kindcheck.py` / `vardefcheck.py` / `varusecheck.py` / `attrcheck.py` / `vardiff.py` | 識別子・変数・属性のチェック |
 | `refcheck.py` | 画像や CSS への参照切れ |
 | `cssdiff_index.py` | `cssdiff.txt` の索引。ファイルごとの行範囲と増減、CustomCSSforFx と共通の名前 |
-| `samepattern.py` | 修正で変えた行の名前を、ほかに使っているモジュールの一覧(既定で有効なものに印)。同じ書き方・同じ原因の洗い出しに使う |
+| `samepattern.py` | 修正で変えた行の名前を、ほかに使っているモジュールの一覧(既定で有効なものに印)。同じ書き方・同じ原因の洗い出しに使う。宣言だけを変えた行はそのルールのセレクターも、消したファイルは旧版の名前も拾う。`--all` で省略せずに全モジュールを出す |
 | `onlyin.py` / `triage.py` | 設定ごとの比較にだけ出る項目の抽出、メモの仕分けの検証 |
 | `syntaxcheck.js` | 変えたファイルのルール数を Chromium で比べる（`@import` は数えない。追加したファイルは一覧に出すだけ） |
 | `visual/shoot.py` / `visual/compare.py` / `visual/scene.py` / `visual/styleprobe.py` | 実機の撮影と比較、操作の撮影、計算済みスタイルの比較 |

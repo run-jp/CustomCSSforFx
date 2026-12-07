@@ -37,17 +37,26 @@ cache_key() {
 # tick <name>: appends the seconds since the last tick to $TIMING (when set)
 tick() { [ -n "$TIMING" ] || return 0; echo "$1 $((SECONDS-${_tick:-0}))s" >> "$TIMING"; _tick=$SECONDS; }
 
+# tools_key: the Python tools in tools/ as one key part. Every one counts, not only the one a
+# step calls, so a module it loads indirectly (pref_resolve.py loads prefdiff_parse.py through
+# __import__) cannot leave an old result in the cache.
+tools_key() { cache_key "$H"/*.py; }
+
+# cache_put <tmp> <dest>: moves a finished <tmp> to <dest> unless another run got there first
+# (then <tmp> is dropped). <tmp> is per run (mktemp), so runs side by side never share one.
+cache_put() { mv -T "$1" "$2" 2>/dev/null || rm -rf "$1"; }
+
 # resolve_tree <tree> <dest> <log> [pref=value]: pref_resolve.py --release, from the cache in
-# $CCSS_CACHE when the tree, the pref and the resolver are the same as an earlier run
+# $CCSS_CACHE when the tree, the pref and the tools are the same as an earlier run
 resolve_tree() {
   local t=$1 d=$2 log=$3; shift 3
   if [ -z "$CCSS_CACHE" ]; then python3 -I "$H/pref_resolve.py" "$t" "$d" --release "$@" > "$log"; return; fi
-  local k; k=$(cache_key "$H/pref_resolve.py" "$H/mediaq.py" "$t"; echo "$*")
+  local k; k=$(tools_key; cache_key "$t"; echo "$*")
   k=$(echo "$k" | sha256sum | cut -c1-16); local c="$CCSS_CACHE/resolved-$k"
   if [ ! -f "$c/done" ]; then
-    rm -rf "$c" "$c.tmp"; mkdir -p "$c.tmp"
-    python3 -I "$H/pref_resolve.py" "$t" "$c.tmp/tree" --release "$@" > "$c.tmp/log"
-    touch "$c.tmp/done"; mv "$c.tmp" "$c"
+    rm -rf "$c"; local tmp; tmp=$(mktemp -d "$CCSS_CACHE/tmp.XXXXXX")
+    python3 -I "$H/pref_resolve.py" "$t" "$tmp/tree" --release "$@" > "$tmp/log"
+    touch "$tmp/done"; cache_put "$tmp" "$c"
   fi
   rm -rf "$d"; cp -a "$c/tree" "$d"; cp "$c/log" "$log"
 }
