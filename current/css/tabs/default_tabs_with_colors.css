@@ -65,3 +65,9 @@
     background-image: linear-gradient(var(--toolbar-background-color), var(--toolbar-background-color)) !important;
   }
 }
+
+/* the selected tab's own background paints its first layer in the border area only
+   (Nova): let the colors cover the whole tab */
+.tabbrowser-tab > .tab-stack > .tab-background:is([selected],[multiselected]) {
+  background-clip: border-box !important;
+}

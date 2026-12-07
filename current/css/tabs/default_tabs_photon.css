@@ -23,6 +23,7 @@
 .tab-background {
   border-radius: 0px !important;
   margin-block: 0px !important;
+  border: 0 !important; /* Nova: transparent border for its gradient outline */
 }
 
 /* not with dark themes: the light active tab color would hide the light tab text
@@ -89,6 +90,14 @@
 .tabbrowser-tab[usercontextid] > .tab-stack > .tab-background > .tab-context-line {
   margin: unset !important;
   background-color: var(--identity-icon-color) !important;
+}
+
+/* Nova draws the container line as an inset stroke with borders: full width at the top edge */
+@media -moz-pref("browser.nova.enabled") {
+  .tabbrowser-tab[usercontextid] > .tab-stack > .tab-background > .tab-context-line {
+    width: 100% !important;
+    border-block: 0 !important;
+  }
 }
 
 /* border between navigation toolbar and tabs toolbar */
@@ -288,4 +297,10 @@
    lowers: keep the 10px of Fx 151 and older */
 :root:not([uidensity=compact], [sidebar-expand-on-hover]) .tab-content[pinned] {
   padding: 0 10px !important;
+}
+
+/* the selected tab's own background paints its first layer in the border area only
+   (Nova): let the colors cover the whole tab */
+.tabbrowser-tab > .tab-stack > .tab-background:is([selected],[multiselected]) {
+  background-clip: border-box !important;
 }
