@@ -1,0 +1,36 @@
+<!-- 手順書の章。毎回読む核は ../agent-procedure.ja.md -->
+
+## 付録 静的チェックの限界
+
+- `cssdiff.py` と `propdiff.py` は同じファイル、条件、セレクター、プロパティの範囲で宣言順と `!important` を比較する。詳細度、ファイル間の順序、`@layer` の優先順位、`@scope` を含むカスケード全体は Firefox で確かめる。
+- `pref_resolve.py` が解決するのは `-moz-pref()`。`@supports`、`@container`、`-moz-platform` などの条件は残る。`prefscope.py` に他の条件への依存が出た場合は、その条件を含めて確認する。
+- `firefox.js` で解釈できない分岐や、プラットフォームによって結果が変わる設定は未解決になる。取得対象外の `StaticPrefList.yaml` などで決まる値も実装や実機で確認する。
+- JavaScript の属性・非表示チェックは特定の書き方を拾う。CSS 上のクラスの消失は、マークアップからの消失と区別して確認する。
+- `syntaxcheck.js` のルール数に `@import` は含まれない。`refcheck.py` は参照先のファイルがあるかを見るだけなので、有効な `@import` を消したりコメントにしたりしても、どちらのツールにも出ない。`@import` の変更は Firefox で確かめる。
+- `vardiff.py` は変数をたどった値の文字列を比較する。画面上で色が同じか、寸法が適切かは Firefox で確認する。
+
+## 付録 ツール一覧
+
+| ツール | 用途 |
+| --- | --- |
+| `fetch-trees.sh` | Firefox のソースをバージョンごとに取得する |
+| `check-step.sh` | 静的チェックをまとめて実行する（`check-release.sh`、`check-pref.sh`、`check.sh` を呼ぶ。共通部分は `checklib.sh`） |
+| `release-zip.sh` | 対応タグからリリース用の zip を作る（ヘッダーと元のプロジェクトの URL を確かめる） |
+| `fork_header.py` | リリースのヘッダーを書き、配布物の元のプロジェクトの URL を書き換える（`--check` で確かめるだけ） |
+| `prefdiff.py` / `prefdiff_parse.py` | `firefox.js` の既定値の変化（正式版と Nightly） |
+| `prefledger.py` / `prefscope.py` | 台帳の設定の状態と候補、設定が切り替える CSS と当たっているモジュール |
+| `pref_resolve.py` / `mediaq.py` | CSS の `-moz-pref()` を設定値で解決したツリーを作る |
+| `cssdiff.py` / `propdiff.py` / `hiddencheck.py` / `jshiddencheck.py` | Firefox の CSS の差分、レイアウト・非表示の変化、JavaScript が隠す要素 |
+| `uidiff.py` / `kindcheck.py` / `vardefcheck.py` / `varusecheck.py` / `attrcheck.py` / `vardiff.py` | 識別子・変数・属性のチェック |
+| `refcheck.py` | 画像や CSS への参照切れ |
+| `onlyin.py` / `triage.py` | 設定ごとの比較にだけ出る項目の抽出、メモの仕分けの検証 |
+| `syntaxcheck.js` | 変えたファイルのルール数を Chromium で比べる（`@import` は数えない。追加したファイルは一覧に出すだけ） |
+| `visual/shoot.py` / `visual/compare.py` / `visual/scene.py` / `visual/styleprobe.py` | 実機の撮影と比較、操作の撮影、計算済みスタイルの比較 |
+| `visual/menu_sweep.py` | アプリメニューの全画面で、`appbutton_popup_icons` のアイコンで文字の位置がずれる項目の一覧(状態によってだけ出る項目も表示させる) |
+| `visual/selector_check.js` | Firefox が読めないセレクターと未知のメディア特性の一覧(`scene.py run --js` で実行) |
+| `undefvarcheck.py` | フォールバックのない `var()` で、Firefox も CCSS も定義しない名前の一覧 |
+| `deadcheck.py` | Firefox のソースのどこにもないセレクター・変数の棚卸し(`--markup` で Firefox の CSS にだけ残る名前、`CustomizableUI.sys.mjs` の移行の処理にだけ残る名前、誰も読まない変数も) |
+| `colorized_pair_check.py` | アイコンのモジュールにあって、対の `_colorized` のモジュールに色のない id の一覧 |
+| `prune_dead.py` | 一覧の名前の規則を消す(`--decl` で変数の宣言の行も) |
+| `oldvars.py` | 前の版の Firefox にだけあった変数名(改名の古い名前)の一覧 |
+| `migrate_menuitem_icon.py` / `menuicon_content.py` / `rename_vars.py` / `compat_vars.py` / `pinned_tabs_container.py` / `searchbar_new.py` / `trust_panel.py` / `media_feature_rewrite.py` / `lwtheme_selector_rewrite.py` | 一括書き換え（`migrate_menuitem_icon.py` の出力は相対 URL が効かないため、続けて `menuicon_content.py` で置き換える） |

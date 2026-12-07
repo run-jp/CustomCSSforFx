@@ -497,7 +497,7 @@ def cmd_reset(a):
 
 
 # ---------------------------------------------------------------- arguments
-ap = argparse.ArgumentParser(description='Capture a scene the fixed cases do not show. See docs/agent-procedure.ja.md, the section on checking operations and settings.')
+ap = argparse.ArgumentParser(description='Capture a scene the fixed cases do not show. See docs/procedure/5-5-scene-style.ja.md.')
 sub = ap.add_subparsers(dest='cmd', required=True)
 
 

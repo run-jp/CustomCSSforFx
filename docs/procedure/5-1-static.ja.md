@@ -1,0 +1,43 @@
+<!-- 手順書の章。毎回読む核は ../agent-procedure.ja.md -->
+
+## 5. 作業手順
+
+### 5.1 静的チェックを実行する
+
+```bash
+tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 analysis/pref-ledger.tsv
+```
+
+終了コードが 0 で、`wrote …` が表示され、出力先に `check-step.done` があることを確認します。実行開始時には `check-step.started` が作られ、前回の完了マーカーと、その回の出力先にある前回結果が取り除かれます。修正前後の結果を保存するには、別の出力先で実行します。
+
+| 調べること | 見る出力やツール |
+| --- | --- |
+| 正式版と Nightly の既定値の変化、JavaScript が隠す要素 | `prefdiff.py`、`jshiddencheck.py` |
+| 識別子・属性・CSS 変数の定義や使用箇所、非表示・レイアウトの変化 | `release-checks.txt` |
+| Firefox から参照する変数の値の変化 | `release-vardiff.txt`。特に `borrowed` の解決済みの値 |
+| Firefox の CSS ルール、宣言の順序、読み込み順序の変化 | `cssdiff.txt` |
+| 台帳の状態と設定ごとの影響 | `prefledger.txt`、`pref/<設定名>/`。有効同士、無効同士、無効 → 有効の差を確認 |
+| CustomCSSforFx の画像や CSS への参照切れ | `refcheck.txt`。コメントで無効になっている選択肢も対象 |
+
+### 5.2 UI 設定の台帳を更新する
+
+台帳で追うのは、Firefox の UI の切り替えに使われ、正式版の既定値が変わり得る設定（pref）です。新規候補は `prefledger.txt` の `candidates` から拾い、`python3 -I tools/prefscope.py .work/trees/N+1 current <設定名>` の結果で関係する UI とモジュールを確認します。台帳の書式は設定名、タブ、メモです。メモには切り替わる UI と登録時のバージョンを書きます。追記したら静的チェックを再実行します。
+
+利用者が選ぶ UI（縦タブなど）は、その UI に対応するモジュールの検証条件として扱います。通信やテレメトリなど、対象 UI に関係しない設定は台帳への登録対象外です。
+
+| 状態 | 確認すること |
+| --- | --- |
+| `absent` / `off` | 設定がないか、既定で無効。次のバージョンでも追跡する |
+| `nightly-on` | Nightly の既定で有効。新 UI 向けのルールを準備する |
+| `release-flip` | 今回の正式版で既定が有効になった。準備したルールで足りるか確認する |
+| `release-on` | 以前から正式版で有効。正式版の比較で追う |
+| `old-gone` | UI ファイルから設定の参照が消えた。`check-step.sh` はこの設定の比較を作らないので、`tools/check-pref.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1/manual-old-gone <設定名>` を個別に実行し（`check-step.sh` が作り直す `pref/` には出さない。生データと一緒に `analysis/raw/` に写し、作業メモから参照する）、無効側の出力（`off-checks.txt`、`off-vardiff.txt`）と実装を読んで、旧 UI 専用ルールを削除できるか判断する |
+| `unresolved` | 既定値を決められない。実装、`firefox.js`、`prefscope.txt`、実機の設定を確かめる |
+
+### 5.3 ソースの差分を読む
+
+CSS は `cssdiff.txt`、マークアップはソースの差分を読みます。識別子が残っていても、親子関係、タグ名、擬似要素、JavaScript が生成する部品が変わることがあります。
+
+- ブラウザの CSS は `browser/themes/shared/` のツールバー、タブ、アドレスバー、サイドバー、メニュー、パネルを確認する。
+- 共通の CSS は `toolkit/themes/shared/` のメニュー、ポップアップ、共通ルール、デザインシステムの変数を確認する。
+- マークアップは `navigator-toolbox.inc.xhtml` と `browser.xhtml` 周辺を確認する。新 UI が有効になるバージョンでは、`prefscope.txt` が挙げるファイルと該当する JavaScript の分岐も読む。

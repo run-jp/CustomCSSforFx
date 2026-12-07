@@ -2,7 +2,7 @@
 
 このリポジトリは [CustomCSSforFx](https://github.com/Aris-t2/CustomCSSforFx) の非公式な個人用 fork です。Firefox の更新に合わせて CSS を保守します。
 
-作業を始める前に [Firefox 対応の AI 向け手順書](docs/agent-procedure.ja.md) を通読してください。実行コマンド、実機での確認範囲、作業の完了条件は手順書にまとめています。
+作業を始める前に [Firefox 対応の AI 向け手順書](docs/agent-procedure.ja.md)(1〜4 章と工程の表)を通読してください。作業の完了条件はそこに、各工程の実行コマンドと実機での確認範囲は `docs/procedure/` の章にまとめています。章は、その工程に入るときに該当するものだけを読みます。
 
 ## ブランチとファイル
 
