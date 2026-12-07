@@ -4,7 +4,7 @@
 
 ## 結論
 
-- **155 の重さ:中。CSS のコミット 6 本。** 154 の対応タグ `firefox-154-2026-12-07`(`f977164`)の上に積んだ。Nova と新しい検索バーの印の 2 件が判断待ちで、対応はまだ完了していない(下の「未確認・判断待ち」)。
+- **155 の重さ:中。CSS のコミット 6 本。** 154 の対応タグ `firefox-154-2026-12-07`(`f977164`)の上に積んだ。新しい検索バーの印が判断待ちで、`r/FirefoxCSS` が未確認のため、対応はまだ完了していない(下の「未確認・判断待ち」)。Nova で崩れるモジュールは一覧に残し、Nova が正式版で既定で有効になる版で直す(下の「Nova で崩れる項目」)。
   1. **ページ内検索バーを上に置く設定が効かない**:`.browserContainer` が名前付きの領域を持つ grid になり、検索バーは `grid-area: findbar` で一番下に置かれる。`findbar_on_top` の `order: -1` は効かなくなった。grid の領域の並びを上書きして検索バーを先頭の行にした。`findbar_compact` は 155 で増えた `min-height: var(--findbar-height)` を外した。
   2. **タブ列の右に空きができる**:`#TabsToolbar` から後ろの `titlebar-spacer[type="post-tabs"]` がなくなり(`#nav-bar` の末尾へ移った)、全タブボタンの前に可変スペース(`toolbarspring`、最小 28px、`flex: 1`)が入った。スペーサーを隠していた 6 モジュールで、カスタマイズ中を除いてこのスペースの幅を 0 にした(`tools/post_tabs_spring.py`)。タブ列に置いた可変スペースは、利用者が置いたものも幅 0 になる。
   3. **155 で要素がなくなった規則**:≡ メニューの「Report Broken Site」、アカウントのパネルの旧ヘッダー、設定画面の新デザインの案内、ソース表示のウィンドウ(`#viewSource`)の規則を消した(`tools/prune_dead.py`)。
@@ -30,7 +30,7 @@
 
 | pref | 正式版 | Nightly | 段階 |
 | --- | --- | --- | --- |
-| `browser.nova.enabled` | false | false → true | nightly-on(判断待ち) |
+| `browser.nova.enabled` | false | false → true | nightly-on(崩れの一覧は「Nova で崩れる項目」) |
 | `sidebar.revamp.round-content-area` | true → なし | true → なし | old-gone。CustomCSSforFx に分岐はない(`manual-old-gone/`)。角の丸めは `sidebar.revamp` だけで決まるようになった |
 | `sidebar.revamp`、`sidebar.updatedBookmarks.enabled` | false | true | nightly-on(154 と同じ) |
 
@@ -43,7 +43,7 @@ Windows 11 実機の Firefox 155.0.1 と 154.0.1(en-US と ja。155 のインス
 | 確認 | 結果 |
 | --- | --- |
 | 15 ケースの撮影、en・ja | A → B は上の Firefox の変化とパッチ 1・2・4〜6 の崩れ。A → C は Firefox の変化だけで、複数段のタブは 154 と画素単位で同じ。`default` の本文の差は文字の描画の揺れ |
-| Nova を有効にした撮影(A・B・C、en・ja) | B → C はパッチの範囲だけ。A → B の差(ウィンドウの内側の余白、ツールバーの高さ、ブックマークの間隔)は CustomCSSforFx なしでも同じ。アドレスバーの候補の崩れは 154 からある(判断待ち) |
+| Nova を有効にした撮影(A・B・C、en・ja) | B → C はパッチの範囲だけ。A → B の差(ウィンドウの内側の余白、ツールバーの高さ、ブックマークの間隔)は CustomCSSforFx なしでも同じ。アドレスバーの候補の崩れは 154 からある(下の「Nova で崩れる項目」) |
 | 計算済みスタイル(`default`、`--sizes`) | A → C はなくなった要素、`.browserContainer` の grid、`#urlbar` の `contain` だけ。タブの幅は 154 と同じ 198px |
 | 個別の測定(`scene.py run`) | 検索バー:開くと上端 97px・高さ 22px、閉じても本文の位置は 98px(154 と同じ)。タブ列:全タブボタンの前の幅 0、最後のタブの位置と複数段の折り返しが 154 と同じ。スクロールバー:90 項目のブックマークでスクロールバーの幅 17px(154 と同じ)。ダウンロード:輪と円グラフが通常・大きいボタンとも出る。アドレスバーの高さ 32 / 66px(154 と同じ) |
 | `0 0 1px` の影 | `default_tabs_photon` の選択中のタブの縁が薄くなった。計算値と位置は 154 と同じで、CustomCSSforFx に関係のない要素に同じ影を付けても 198 → 221 と薄くなる。Firefox の描画の変化 |
@@ -56,9 +56,20 @@ Windows 11 実機の Firefox 155.0.1 と 154.0.1(en-US と ja。155 のインス
 
 ## 未確認・判断待ち
 
-- **Nova**:Nightly で既定になった。CustomCSSforFx には Nova 用の規則がなく、Nova ではアドレスバーの候補の行が `.urlbarView-row-body` で組まれるため、`ac_popup_megabar_title_and_url_50percent_width`(既定で有効)はタイトルと URL が重なり、`ac_popup_megabar_title_and_url_two_lines` は検索の行が縦に割れる(154 でも同じ)。対応の範囲は判断待ち。
+- **Nova**:Nightly で既定になった(正式版は既定で無効)。CustomCSSforFx には Nova 用の規則がない。Nova が正式版で既定で有効になる版(157 の見込み)で、下の「Nova で崩れる項目」をすべて直す。
 - **新しい検索バーの「+」の印**:`searchbar_glassplus_indicator_hidden` で隠せない。`::part()` は利用者のスタイルで無視される(155 で確認)。対応は判断待ち。
 - **`r/FirefoxCSS`**:実機の Edge を操作する許可を待っている。
+
+## Nova で崩れる項目
+
+`browser.nova.enabled` を true にした撮影(A・B・C・修正後、en・ja、`run-155/` の `na`・`nb`・`nc`・`nc2`)と個別の確認で見つけたもの。154 でも同じ。Nova が正式版で既定で有効になる版(157 の見込み)で直す。
+
+| モジュール | 崩れ |
+| --- | --- |
+| `ac_popup_megabar_title_and_url_50percent_width`(既定で有効) | アドレスバーの候補の行が `.urlbarView-row-body` で組まれ、タイトルと URL の間が詰まって続けて表示され、長いタイトルでは重なる |
+| `ac_popup_megabar_title_and_url_two_lines` | 検索の候補の行(虫眼鏡と語)が縦に割れ、行の高さがそろわない |
+
+崩れではないが、その版で合わせ直す見た目:Nova はウィンドウの内側に余白と枠を付け、ツールバーを高くし、ブックマークの間隔を広げる(CustomCSSforFx なしでも同じ)。タブ、ツールバー、ブックマークのモジュールはこの寸法に合わせていない。
 
 ## 機械チェックの仕分け
 
