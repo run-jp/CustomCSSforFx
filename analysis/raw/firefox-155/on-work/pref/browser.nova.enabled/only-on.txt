@@ -1,0 +1,11 @@
+## #id / .class gone as that kind (word may survive)
+.urlbarView-userContext-icon 1 ['css/locationbar/ac_popup_megabar_title_and_url_two_lines.css']
+.urlbarView-userContext-iconMode 1 ['css/locationbar/ac_popup_megabar_title_and_url_two_lines.css']
+.urlbarView-userContext-textMode 1 ['css/locationbar/ac_popup_megabar_title_and_url_two_lines.css']
+## layout declarations (position/overflow/display/contain/box-sizing) changed for #id/.class CCSS uses
+.panel-header 2 ['css/buttons/unified_extensions_button_popup_icons_only.css', 'css/buttons/unified_extensions_button_popup_icons_only_horizontal.css']
+   + overflow: hidden
+   + position: absolute
+.tab-context-line 5 ['css/tabs/default_tabs_no_tab_line.css', 'css/tabs/default_tabs_photon.css', 'css/tabs/default_tabs_photon_alt.css']
+   - position: relative
+   + position: absolute

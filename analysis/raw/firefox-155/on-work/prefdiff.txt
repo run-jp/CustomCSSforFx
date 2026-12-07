@@ -1,0 +1,62 @@
+## release default changed
+  browser.aboutaddons.novaThemesPickerEnabled: (none) -> true
+  browser.ctrlTab.maxPreviews: (none) -> 7
+  browser.ipProtection.features.siteInclusions: (none) -> false
+  browser.ml.onnxNativeAvailabilityReported: (none) -> false
+  browser.netError.searchCTA.enabled: (none) -> false
+  browser.newtabpage.activity-stream.discoverystream.thumbsUpDown.locale-thumbs-config: "en-US, en-GB, en-CA" -> (none)
+  browser.newtabpage.activity-stream.discoverystream.thumbsUpDown.region-thumbs-config: "US" -> (none)
+  browser.newtabpage.activity-stream.discoverystream.thumbsUpDown.searchTopsitesCompact: true -> (none)
+  browser.promo.cookiebanners.enabled: false -> (none)
+  browser.promo.focus.disallowed_regions: "cn" -> (none)
+  browser.promo.focus.enabled: true -> (none)
+  browser.referrals.code: "" -> (none)
+  browser.referrals.pingSubmitted: (none) -> false
+  browser.shell.checkDefaultPDF: (unresolved) -> (none)
+  browser.smartwindow.agent.enabled: (none) -> true
+  browser.smartwindow.agent.supportedRegions: (none) -> "US,CA"
+  browser.smartwindow.autoTabGrouping.preloadModels: (none) -> true
+  browser.smartwindow.endpoint: "https://mlpa-prod-prod-mozilla.global.ssl.fastly.net/v1" -> "https://mlpa-prod-prod-mozilla.freetls.fastly.net/v1"
+  browser.smartwindow.firstrun.explainerURL: "https://www.firefox.com/en-US/smart-window/?v=product" -> "https://www.firefox.com/smart-window/?v=product"
+  browser.smartwindow.mistralRelease: false -> true
+  browser.smartwindow.searchQuery.endpointURL: "https://mlpa-prod-prod-mozilla.global.ssl.fastly.net/v1/search" -> "https://mlpa-prod-prod-mozilla.freetls.fastly.net/v1/search"
+  browser.smartwindow.searchTheWebFast: (none) -> true
+  browser.smartwindow.smartformfill.disallowedRegions: (none) -> "FR"
+  browser.smartwindow.smartformfill.enabled: (none) -> false
+  browser.smartwindow.worldcup.enabled: true -> false
+  browser.tabs.groups.onboardingCallouts.enabled: (none) -> false
+  browser.tabs.groups.smart.agglomerativeThresholdInt: 825 -> 650
+  browser.touchmode.auto: true -> false
+  browser.translation.neverForLanguages: "" -> (none)
+  browser.urlbar.deduplication.thresholdDays: 0 -> (none)
+  browser.urlbar.share-button.enabled: (none) -> false
+  browser.urlbar.trackerCount.enabled: (none) -> true
+  browser.urlbar.trackerCount.featureGate: (none) -> false
+  browser.urlbar.trimWww: (none) -> false
+  cookiebanners.ui.desktop.showCallout: false -> (none)
+  media.videocontrols.picture-in-picture.playback-speed.enabled: (none) -> false
+  places.semanticHistory.embeddingType: "static" -> ""
+  places.semanticHistory.multilingualEmbeddingRegions: (none) -> "[[\"FR\",[\"en-*\",\"fr-*\"]],[\"*\",[\"fr-*\"]]]"
+  places.semanticHistory.supportedRegions: "[[\"AU\",[\"en-*\"]],[\"CA\",[\"en-*\"]],[\"GB\",[\"en-*\"]],[\"IE\",[\"en-*\"]],[\"NZ\",[\"en-*\"]],[\"PH\",[\"en-*\"]],[\"US\",[\"en-*\"]]]" -> "[[\"AU\",[\"en-*\"]],[\"CA\",[\"en-*\"]],[\"GB\",[\"en-*\"]],[\"IE\",[\"en-*\"]],[\"NZ\",[\"en-*\"]],[\"PH\",[\"en-*\"]],[\"US\",[\"en-*\"]],[\"FR\",[\"en-*\",\"fr-*\"]]]"
+  sidebar.openTabsPanel.hoverPreview.enabled: (none) -> true
+  sidebar.openTabsPanel.sortOption: (none) -> "tabStripOrder"
+  sidebar.revamp.round-content-area: true -> (none)
+  ui.new-webcompat-reporter.send-more-info-link: false -> (none)
+## Nightly/early-beta default changed (release unchanged)
+  app.normandy.test-prefs.bool: false -> (none)
+  app.normandy.test-prefs.integer: 0 -> (none)
+  app.normandy.test-prefs.string: "" -> (none)
+  browser.newtabpage.activity-stream.discoverystream.thumbsUpDown.locale-thumbs-config: "en-US, en-GB, en-CA" -> (none)
+  browser.newtabpage.activity-stream.discoverystream.thumbsUpDown.region-thumbs-config: "US, CA" -> (none)
+  browser.newtabpage.activity-stream.discoverystream.thumbsUpDown.searchTopsitesCompact: true -> (none)
+  browser.nova.enabled: false -> true
+  browser.promo.cookiebanners.enabled: false -> (none)
+  browser.promo.focus.disallowed_regions: "cn" -> (none)
+  browser.promo.focus.enabled: true -> (none)
+  browser.referrals.code: "" -> (none)
+  browser.shell.checkDefaultPDF: (unresolved) -> (none)
+  browser.translation.neverForLanguages: "" -> (none)
+  browser.urlbar.deduplication.thresholdDays: 0 -> (none)
+  cookiebanners.ui.desktop.showCallout: false -> (none)
+  sidebar.revamp.round-content-area: true -> (none)
+  ui.new-webcompat-reporter.send-more-info-link: true -> (none)

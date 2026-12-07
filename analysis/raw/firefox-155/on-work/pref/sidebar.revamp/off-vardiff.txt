@@ -1,0 +1,120 @@
+## borrowed (CCSS reads, never sets: its look follows these changes)
+--button-background-color-ghost-hover  [1 CCSS files: tab_audio_icon.css]
+   - light-dark( color-mix(in srgb, var(--color-violet-60) 15%, transparent), color-mix(in srgb, var(--color-violet-30) 24%, transparent) ) | var(--memories-accent-bg-hover)
+   + color-mix(in srgb, var(--text-color) 10%, var(--background-color-box)) | var(--overflow-more-background-color-hover)
+   resolved - color-mix( in srgb, currentColor 14%, transparent ) | color-mix(in srgb, currentColor 14%, ButtonText) | color-mix(in srgb, currentColor 14%, light-dark(#ffffff, #1c1b22)) | color-mix(in srgb, currentColor 21%, ButtonText) | color-mix(in srgb, currentColor 21%, light-dark(#ffffff, #1c1b22)) | light-dark( color-mix(in srgb, #5939A8 15%, transparent), color-mix(in srgb, #B89CFF 24%, transparent) ) |
+   resolved + color-mix(in srgb, #0c0c0d 10%, #171519) | color-mix(in srgb, #0c0c0d 10%, #23222b) | color-mix(in srgb, #0c0c0d 10%, #25003e) | color-mix(in srgb, #0c0c0d 10%, #42414d) | color-mix(in srgb, #0c0c0d 10%, #a4000f) | color-mix(in srgb, #0c0c0d 10%, Canvas) | color-mix(in srgb, #0c0c0d 10%, light-dark(#F7F6FB, #131215)) | color-mix(in srgb, #0c0c0d 10%, light-dark(#FCFBFF, #121114)) | color-mix(in sr
+--focus-outline-color  [2 CCSS files: urlbar_background_old_colors.css, urlbar_background_old_colors_lwtheme.css]
+   (definition text unchanged)
+   resolved - light-dark(#0060df, #0df) | light-dark(oklch(62% 0.24 290), oklch(76% 0.2 290))
+   resolved + light-dark(#67666A, #252428) | light-dark(#67666A, #5b5b66) | light-dark(#bfbfc9, #252428) | light-dark(#bfbfc9, #5b5b66)
+--link-color  [1 CCSS files: ac_popup_megabar_title_and_url_two_lines.css]
+   (definition text unchanged)
+   resolved - light-dark(#0060df, #0df) | light-dark(oklch(62% 0.24 290), oklch(76% 0.2 290))
+   resolved + light-dark(#67666A, #252428) | light-dark(#67666A, #5b5b66) | light-dark(#bfbfc9, #252428) | light-dark(#bfbfc9, #5b5b66) | …
+--toolbar-background-color  [12 CCSS files]
+   (definition text unchanged)
+   resolved - ButtonText | light-dark(#ffffff, #1c1b22)
+   resolved + #171519 | #23222b
+--toolbarbutton-background-color-active  [1 CCSS files: toolbar_mode_icons_and_text.css]
+   (definition text unchanged)
+   resolved - color-mix( in srgb, currentColor 21%, transparent ) | color-mix(in srgb, currentColor 21%, transparent) | color-mix(in srgb, currentColor 45%, transparent) | light-dark(#B6AAD9, #9687C0) | light-dark(color-mix(in srgb, #764EDD 25%, transparent), color-mix(in srgb, white 15%, transparent)) | light-dark(color-mix(in srgb, oklch(62% 0.24 290) 25%, transparent), color-mix(in srgb, white 15%, transpare
+   resolved + #5a0002 | #f5f5f5 | #fafafa | <cycle --button-background-color> | SelectedItem | color-mix(in srgb, black 15%, transparent) | color-mix(in srgb, currentColor 13%, transparent) | color-mix(in srgb, currentColor 14%, transparent) | color-mix(in srgb, currentColor 15%, transparent)
+--toolbarbutton-background-color-hover  [1 CCSS files: toolbar_mode_icons_and_text.css]
+   (definition text unchanged)
+   resolved - color-mix( in srgb, currentColor 14%, transparent )
+   resolved + light-dark(#D2C8EC, #75669F)
+--urlbar-height  [1 CCSS files: megabar_expanding_breakout_disabled.css]
+   - 
+   + max(26px, 1.4em) | max(28px, 1.4em) | max(32px, 1.4em) | max(34px, 1.4em)
+   (only new values: probably a new context such as a new page, theme or window type)
+## overridden (CCSS sets these itself)
+--background-color-canvas  [2 CCSS files]
+   - var(--color-canvas)
+   + 
+   resolved - ButtonText | color-mix( in srgb, currentColor 14%, transparent ) | light-dark(white, #1c1b22)
+   resolved + color-mix(in srgb, currentColor 14%, transparent)
+--button-background-color-hover  [1 CCSS files]
+   - color-mix( in srgb, currentColor 14%, transparent )
+   + 
+   resolved - color-mix( in srgb, currentColor 14%, transparent ) | color-mix(in srgb, currentColor 14%, ButtonText) | color-mix(in srgb, currentColor 14%, light-dark(#ffffff, #1c1b22))
+   resolved + color-mix(in srgb, currentColor 14%, #171519) | color-mix(in srgb, currentColor 14%, #23222b)
+--button-border  [1 CCSS files]
+   - 
+   + 1px solid transparent
+   resolved - 1px solid #8f8f9d
+   resolved + 1px solid 1px solid light-dark(rgba(0, 0, 0, 6%), rgba(255, 255, 255, 4%)) | 1px solid transparent
+--button-border-color-ghost  [1 CCSS files]
+   - var(--memories-accent-border)
+   + 
+   resolved - #8f8f9d | <cycle --button-border-color-ghost> | light-dark(#0060df, #0df) | light-dark(oklch(62% 0.24 290), #B89CFF) | light-dark(oklch(62% 0.24 290), oklch(76% 0.2 290))
+   resolved + 1px solid light-dark(rgba(0, 0, 0, 6%), rgba(255, 255, 255, 4%)) | light-dark(#67666A, #252428) | light-dark(#67666A, #5b5b66) | light-dark(#bfbfc9, #252428) | light-dark(#bfbfc9, #5b5b66)
+--button-border-radius  [2 CCSS files]
+   (definition text unchanged)
+   resolved - <cycle --button-border-radius>
+   resolved + 
+--button-icon-fill  [1 CCSS files]
+   - light-dark(var(--color-black), var(--color-white)) | light-dark(var(--color-black-alpha-40), var(--color-white-alpha-20)) | var(--aiwindow-memories-icon-fill) | var(--aiwindow-text-accent)
+   + var(--ai-chat-grid-button-icon-fill) | var(--ai-chat-grid-button-icon-fill-transparent) | var(--button-background-color-destructive) | var(--button-background-color-destructive-active) | var(--button-background-color-destructive-disabled) | var(--button-background-color-destructive-hover) | var(--chat-assistant-footer-button-icon-fill) | var(--chat-assistant-footer-button-icon-fill-hover)
+   resolved - light-dark(#161423, #ffffff) | light-dark(oklch(34% 0.14 290), #ffffff)
+   resolved + #3E2976 | #5939A8 | #5a0002 | #9871FF | #B89CFF | #f5f5f5 | #fafafa | <cycle --button-background-color-destructive-active> | <cycle --button-background-color-destructive-hover> | <cycle --button-background-color> | ButtonFace | SelectedItem | SelectedItemText | color-mix(in srgb, black 10%, AccentColor) | color-mix(in srgb, black 10%, ButtonText) | color-mix(in srgb, black 10%, light-dark(#3246B0,
+--icon-size  [2 CCSS files]
+   - var(--size-item-xsmall)
+   + 
+--message-bar-background-color  [1 CCSS files]
+   (definition text unchanged)
+   resolved - ButtonText | light-dark(#ffffff, #1c1b22)
+   resolved + #171519 | #23222b
+--page-nav-button-background-color  [2 CCSS files]
+   (definition text unchanged)
+   resolved - ButtonText | light-dark(#fbfbfe, #121114)
+   resolved + #171519 | #23222b
+--page-nav-button-background-color-hover  [3 CCSS files]
+   (definition text unchanged)
+   resolved - color-mix(in srgb, currentColor 14%, ButtonText) | color-mix(in srgb, currentColor 14%, light-dark(#ffffff, #1c1b22))
+   resolved + color-mix(in srgb, currentColor 14%, #171519) | color-mix(in srgb, currentColor 14%, #23222b)
+--page-nav-button-text-color-hover  [3 CCSS files]
+   (definition text unchanged)
+   resolved - light-dark(oklch(34% 0.14 290), oklch(90% 0.13 290)) | light-dark(oklch(34% 0.14 290), oklch(97% 0.05 290)) | revert
+   resolved + light-dark(#161423, #D4C1FF) | light-dark(#161423, oklch(83% 0.17 290)) | light-dark(oklch(34% 0.14 290), #D4C1FF)
+--page-nav-button-text-color-selected  [3 CCSS files]
+   (definition text unchanged)
+   resolved - light-dark(#0060df, #0df) | light-dark(oklch(62% 0.24 290), oklch(76% 0.2 290))
+   resolved + light-dark(#67666A, #252428) | light-dark(#67666A, #5b5b66) | light-dark(#bfbfc9, #252428) | light-dark(#bfbfc9, #5b5b66) | …
+--panel-background-color  [1 CCSS files]
+   - 
+   + var(--popup-background-color)
+   resolved - ButtonText | color-mix( in srgb, currentColor 14%, transparent ) | light-dark(#ffffff, #1c1b22)
+   resolved + #171519 | #23222b | color-mix(in srgb, currentColor 15%, transparent)
+--panel-border-radius  [1 CCSS files]
+   - var(--border-radius-large)
+   + var(--popup-border-radius)
+   resolved - 16px
+   resolved + 24px
+--tab-background-color-selected  [4 CCSS files]
+   (definition text unchanged)
+   resolved - ButtonText | light-dark(#ffffff, #121114)
+   resolved + #171519 | #23222b
+--toolbar-field-background-color  [3 CCSS files]
+   (definition text unchanged)
+   resolved - ButtonText | light-dark(#ffffff, #121114)
+   resolved + #171519 | #23222b
+--toolbar-field-background-color-focus  [2 CCSS files]
+   (definition text unchanged)
+   resolved - ButtonText | light-dark(#ffffff, #1c1b22)
+   resolved + #171519 | #23222b
+--toolbar-field-border-color-focus  [2 CCSS files]
+   - #FFF | SelectedItem
+   + 
+   resolved - #0c0c0d | #FFF | #f9f9fa | #ffffff | CanvasText | SelectedItem | color-mix(in srgb, #0c0c0d 50%, transparent) | color-mix(in srgb, #15141a 60%, transparent) | color-mix(in srgb, #f9f9fa 50%, transparent) | color-mix(in srgb, #ffffff 50%, transparent) | color-mix(in srgb, CanvasText 50%, transparent) | color-mix(in srgb, color-mix(in srgb, #15141a 60%, transparent) 50%, transparent) | color-mix(in 
+   resolved + color-mix(in srgb, light-dark(#3246B0, #4CC4E1) 50%, transparent) | color-mix(in srgb, light-dark(#3246B0, oklch(76% 0.14 205)) 50%, transparent) | color-mix(in srgb, light-dark(#67666A, #252428) 50%, transparent) | color-mix(in srgb, light-dark(#67666A, #5b5b66) 50%, transparent) | color-mix(in srgb, light-dark(#764EDD, #B89CFF) 50%, transparent) | color-mix(in srgb, light-dark(#764EDD, oklch(76%
+--toolbarbutton-border-radius  [3 CCSS files]
+   (definition text unchanged)
+   resolved - <cycle --button-border-radius>
+   resolved + 
+--button-padding  [1 CCSS files]
+   - 
+   + var(--space-xsmall) var(--space-small)
+   resolved - 
+   resolved + 0.25rem 0.5rem | 4px 0.5rem
+   (only new values: probably a new context such as a new page, theme or window type)

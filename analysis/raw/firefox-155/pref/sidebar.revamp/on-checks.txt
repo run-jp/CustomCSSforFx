@@ -1,0 +1,23 @@
+## identifiers that vanished entirely (ccss_hits)
+  #appMenu-report-broken-site-button 2 ['css/appbutton/appbutton_popup_icons.css', 'css/appbutton/appbutton_popup_icons_colorized.css']
+  #fxa-manage-account-button 2 ['css/appbutton/appbutton_popup_icons.css', 'css/appbutton/appbutton_popup_icons_colorized.css']
+  .settings-redesign-promo 1 ['css/aboutpreferences/preferences_alternative_appearance_v2.css']
+## #id / .class gone as that kind (word may survive)
+## var() used by CCSS whose definition is gone
+## variables CCSS overrides that Firefox stopped reading
+## [attr="true"] selectors vs toggleAttribute
+addengines value-uses 3->3 toggleAttribute 0->1  CCSS files 1
+## #id/.class newly hidden by Firefox's own CSS (display: none)
+#sidebar-box 4 ['css/generalui/sidebar_header_icons_colorized.css', 'css/generalui/sidebar_header_lwtheme.css', 'css/generalui/sidebar_show_on_hover.css', 'css/generalui/sidebar_width_unrestricted.css']
+    hidden by browser/themes/shared/browser-shared.css: :root[ai-window][aiwindow-first-run] #sidebar-box
+#sidebar-container 1 ['css/generalui/sidebar_show_on_hover.css']
+    hidden by browser/themes/shared/browser-shared.css: :root[ai-window][aiwindow-first-run] #sidebar-container
+## layout declarations (position/overflow/display/contain/box-sizing) changed for #id/.class CCSS uses
+#sidebar-box 4 ['css/generalui/sidebar_header_icons_colorized.css', 'css/generalui/sidebar_header_lwtheme.css', 'css/generalui/sidebar_show_on_hover.css']
+   + display: none
+#sidebar-container 1 ['css/generalui/sidebar_show_on_hover.css']
+   + display: none
+#tabs-newtab-button 28 ['config/custom_tab_color_settings.css', 'css/buttons/icons_custom_icons.css', 'css/buttons/icons_custom_icons_crystal.css']
+   + position: relative
+.browserContainer 5 ['css/generalui/findbar_close_at_findbars_start.css', 'css/generalui/findbar_compact.css', 'css/generalui/findbar_on_top.css']
+   + display: grid
