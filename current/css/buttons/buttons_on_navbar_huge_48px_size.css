@@ -37,14 +37,10 @@
   height: 36px !important;
 }
 #main-window[uidensity=compact]:not([customizing]) #nav-bar-customization-target #downloads-indicator-progress-inner {
-  background-size: 36px 36px !important;
   animation-name: indicatorArrowProgressN !important;
 }
 #downloads-indicator-progress-inner:-moz-locale-dir(rtl) {
   animation-name: indicatorArrowProgressRTLN !important;
-}
-#main-window[uidensity=compact]:not([customizing]) #nav-bar-customization-target #downloads-indicator-progress-outer {
-  background-size: 36px 36px !important;
 }
 
 
@@ -59,14 +55,10 @@
   height: 36px !important;
 }
 #main-window:not([uidensity=compact]):not([uidensity=touch]) :not([customizing]) #nav-bar-customization-target #downloads-indicator-progress-inner {
-  background-size: 36px 36px !important;
   animation-name: indicatorArrowProgressN !important;
 }
 #downloads-indicator-progress-inner:-moz-locale-dir(rtl) {
   animation-name: indicatorArrowProgressRTLN !important;
-}
-#main-window:not([uidensity=compact]):not([uidensity=touch]):not([customizing]) #nav-bar-customization-target #downloads-indicator-progress-outer {
-  background-size: 36px 36px !important;
 }
 
 /* touch */
@@ -80,14 +72,10 @@
   height: 30px !important;
 }
 #main-window[uidensity=touch]:not([customizing]) #nav-bar-customization-target #downloads-indicator-progress-inner {
-  background-size: 30px 30px !important;
   animation-name: indicatorArrowProgressTN !important;
 }
 #downloads-indicator-progress-inner:-moz-locale-dir(rtl) {
   animation-name: indicatorArrowProgressTRTLN !important;
-}
-#main-window[uidensity=touch]:not([customizing]) #nav-bar-customization-target #downloads-indicator-progress-outer {
-  background-size: 30px 30px !important;
 }
 
 
