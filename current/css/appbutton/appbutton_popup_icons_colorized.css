@@ -6,57 +6,57 @@
 /* blue */
 #appMenu-fxa-label2::before,
 #fxa-manage-account-button::before,
-:is(#appMenu-new-window-button2,#appMenu-downloads-button,#appMenu-save-file-button2,#appMenu-zoomEnlarge-button2,#appMenu_aboutName,#PanelUI-fxa-menu-secure-sync-settings,#PanelUI-fxa-menu-create-profile-button,#PanelUI-fxa-menu-all-profiles-create-button) > .toolbarbutton-icon {
+:is(#appMenu-new-window-button2,#appMenu-downloads-button,#appMenu-save-file-button2,#appMenu-zoomEnlarge-button2,#appMenu_aboutName,#appMenu-new-classic-window-button,#PanelUI-fxa-menu-secure-sync-settings,#PanelUI-fxa-menu-create-profile-button,#PanelUI-fxa-menu-all-profiles-create-button) > .toolbarbutton-icon {
   fill: #4169e1 !important; 
 }
 
 :root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #fxa-manage-account-button::before,
 :root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #appMenu-fxa-label2::before,
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#appMenu-new-window-button2,#appMenu-downloads-button,#appMenu-save-file-button2,#appMenu-zoomEnlarge-button2,#appMenu_aboutName,#PanelUI-fxa-menu-secure-sync-settings,#PanelUI-fxa-menu-create-profile-button,#PanelUI-fxa-menu-all-profiles-create-button) > .toolbarbutton-icon {
+:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#appMenu-new-window-button2,#appMenu-downloads-button,#appMenu-save-file-button2,#appMenu-zoomEnlarge-button2,#appMenu_aboutName,#appMenu-new-classic-window-button,#PanelUI-fxa-menu-secure-sync-settings,#PanelUI-fxa-menu-create-profile-button,#PanelUI-fxa-menu-all-profiles-create-button) > .toolbarbutton-icon {
   fill: #00d2ff !important; 
 }
 
 @media (-moz-content-prefers-color-scheme: dark) {
 	:root[lwtheme]:not([style*='--lwt-header-image']) #fxa-manage-account-button::before,
 	:root[lwtheme]:not([style*='--lwt-header-image']) #appMenu-fxa-label2::before,
-	:root[lwtheme]:not([style*='--lwt-header-image']) :is(#appMenu-new-window-button2,#appMenu-downloads-button,#appMenu-save-file-button2,#appMenu-zoomEnlarge-button2,#appMenu_aboutName,#PanelUI-fxa-menu-secure-sync-settings,#PanelUI-fxa-menu-create-profile-button,#PanelUI-fxa-menu-all-profiles-create-button) > .toolbarbutton-icon {
+	:root[lwtheme]:not([style*='--lwt-header-image']) :is(#appMenu-new-window-button2,#appMenu-downloads-button,#appMenu-save-file-button2,#appMenu-zoomEnlarge-button2,#appMenu_aboutName,#appMenu-new-classic-window-button,#PanelUI-fxa-menu-secure-sync-settings,#PanelUI-fxa-menu-create-profile-button,#PanelUI-fxa-menu-all-profiles-create-button) > .toolbarbutton-icon {
 	  fill: #00d2ff !important; 
 	}
 }
 
 /* purple */
-:is(#appMenu-new-private-window-button2,#appMenu-history-button,#appMenuSearchHistory,#appMenu-print-button2,#appMenu-translate-button,#PanelUI-fxa-device-view-all-tabs,#PanelUI-fxa-menu-all-profiles-button) > .toolbarbutton-icon,
+:is(#appMenu-new-private-window-button2,#appMenu-history-button,#appMenuSearchHistory,#appMenu-print-button2,#appMenu-chats-history-button,#appMenu-translate-button,#PanelUI-fxa-device-view-all-tabs,#PanelUI-fxa-menu-all-profiles-button) > .toolbarbutton-icon,
 #PanelUI-history :is(#appMenuRecentlyClosedTabs,#appMenuRecentlyClosedWindows,#appMenu-restoreSession) > .toolbarbutton-icon {
   fill: #800080 !important;
 }
 
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#appMenu-new-private-window-button2,#appMenu-history-button,#appMenuSearchHistory,#appMenu-print-button2,#appMenu-translate-button,#PanelUI-fxa-device-view-all-tabs,#PanelUI-fxa-menu-all-profiles-button) > .toolbarbutton-icon,
+:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#appMenu-new-private-window-button2,#appMenu-history-button,#appMenuSearchHistory,#appMenu-print-button2,#appMenu-chats-history-button,#appMenu-translate-button,#PanelUI-fxa-device-view-all-tabs,#PanelUI-fxa-menu-all-profiles-button) > .toolbarbutton-icon,
 :root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #PanelUI-history :is(#appMenuRecentlyClosedTabs,#appMenuRecentlyClosedWindows,#appMenu-restoreSession) > .toolbarbutton-icon {
   fill: #ff00ff !important;
 }
 
 @media (-moz-content-prefers-color-scheme: dark) {
-	:root[lwtheme]:not([style*='--lwt-header-image']) :is(#appMenu-new-private-window-button2,#appMenu-history-button,#appMenuSearchHistory,#appMenu-print-button2,#PanelUI-fxa-device-view-all-tabs,#PanelUI-fxa-menu-all-profiles-button) > .toolbarbutton-icon,
+	:root[lwtheme]:not([style*='--lwt-header-image']) :is(#appMenu-new-private-window-button2,#appMenu-history-button,#appMenuSearchHistory,#appMenu-print-button2,#appMenu-chats-history-button,#PanelUI-fxa-device-view-all-tabs,#PanelUI-fxa-menu-all-profiles-button) > .toolbarbutton-icon,
 	:root[lwtheme]:not([style*='--lwt-header-image']) #PanelUI-history :is(#appMenuRecentlyClosedTabs,#appMenuRecentlyClosedWindows,#appMenu-restoreSession) > .toolbarbutton-icon {
 	  fill: #ff00ff !important;
 	}
 }
 
 /* dark blue */
-:is(#appMenu-bookmarks-button,#appMenu-find-button2,#appMenu-more-button2,#appMenu-help-button2,#appmenu-moreTools-button,#appmenu-edit-pdf-button,#panelMenu_showAllBookmarks,#PanelUI-historyMore,#appMenu_menu_openHelp,#PanelUI-fxa-menu-secure-sync-device-missing,#PanelUI-fxa-menu-all-devices-device-missing) > .toolbarbutton-icon,
+:is(#appMenu-bookmarks-button,#appMenu-find-button2,#appMenu-more-button2,#appMenu-help-button2,#appmenu-moreTools-button,#appmenu-abouttranslations-button,#appMenu-tab-groups-button,#appmenu-edit-pdf-button,#panelMenu_showAllBookmarks,#PanelUI-historyMore,#appMenu_menu_openHelp,#PanelUI-fxa-menu-secure-sync-device-missing,#PanelUI-fxa-menu-all-devices-device-missing) > .toolbarbutton-icon,
 :is(#appMenu-zoom-controls)::before,
 #PanelUI-bookmarks :is(#panelMenuBookmarkThisPage,#panelMenu_searchBookmarks) > .toolbarbutton-icon {
   fill: #336699 !important;
 }
 
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#appMenu-bookmarks-button,#appMenu-find-button2,#appMenu-more-button2,#appMenu-help-button2,#appmenu-moreTools-button,#appmenu-edit-pdf-button,#panelMenu_showAllBookmarks,#PanelUI-historyMore,#appMenu_menu_openHelp,#PanelUI-fxa-menu-secure-sync-device-missing,#PanelUI-fxa-menu-all-devices-device-missing) > .toolbarbutton-icon,
+:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#appMenu-bookmarks-button,#appMenu-find-button2,#appMenu-more-button2,#appMenu-help-button2,#appmenu-moreTools-button,#appmenu-abouttranslations-button,#appMenu-tab-groups-button,#appmenu-edit-pdf-button,#panelMenu_showAllBookmarks,#PanelUI-historyMore,#appMenu_menu_openHelp,#PanelUI-fxa-menu-secure-sync-device-missing,#PanelUI-fxa-menu-all-devices-device-missing) > .toolbarbutton-icon,
 :root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#appMenu-zoom-controls)::before,
 :root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #PanelUI-bookmarks :is(#panelMenuBookmarkThisPage,#panelMenu_searchBookmarks) > .toolbarbutton-icon {
   fill: #64a3e2 !important;
 }
 
 @media (-moz-content-prefers-color-scheme: dark) {
-	:root[lwtheme]:not([style*='--lwt-header-image']) :is(#appMenu-bookmarks-button,#appMenu-find-button2,#appMenu-more-button2,#appMenu-help-button2,#appmenu-moreTools-button,#appmenu-edit-pdf-button,#panelMenu_showAllBookmarks,#PanelUI-historyMore,#appMenu_menu_openHelp,#PanelUI-fxa-menu-secure-sync-device-missing,#PanelUI-fxa-menu-all-devices-device-missing) > .toolbarbutton-icon,
+	:root[lwtheme]:not([style*='--lwt-header-image']) :is(#appMenu-bookmarks-button,#appMenu-find-button2,#appMenu-more-button2,#appMenu-help-button2,#appmenu-moreTools-button,#appmenu-abouttranslations-button,#appMenu-tab-groups-button,#appmenu-edit-pdf-button,#panelMenu_showAllBookmarks,#PanelUI-historyMore,#appMenu_menu_openHelp,#PanelUI-fxa-menu-secure-sync-device-missing,#PanelUI-fxa-menu-all-devices-device-missing) > .toolbarbutton-icon,
 	:root[lwtheme]:not([style*='--lwt-header-image']) :is(#appMenu-zoom-controls)::before,
 	:root[lwtheme]:not([style*='--lwt-header-image']) #PanelUI-bookmarks :is(#panelMenuBookmarkThisPage,#panelMenu_searchBookmarks) > .toolbarbutton-icon {
 	  fill: #64a3e2 !important;
@@ -82,16 +82,16 @@
 }
 
 /* green */
-:is(#appMenu-extensions-themes-button,#appMenu_feedbackPage,#PanelUI-fxa-device-send-current-page,#appMenu-referrals-button) > .toolbarbutton-icon {
+:is(#appMenu-extensions-themes-button,#appMenu_feedbackPage,#appMenu-unified-extensions-button,#PanelUI-fxa-device-send-current-page,#appMenu-referrals-button) > .toolbarbutton-icon {
   fill: green !important;
 }
 
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#appMenu-extensions-themes-button,#appMenu_feedbackPage,#PanelUI-fxa-device-send-current-page,#appMenu-referrals-button) > .toolbarbutton-icon {
+:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#appMenu-extensions-themes-button,#appMenu_feedbackPage,#appMenu-unified-extensions-button,#PanelUI-fxa-device-send-current-page,#appMenu-referrals-button) > .toolbarbutton-icon {
   fill: lightgreen !important;
 }
 
 @media (-moz-content-prefers-color-scheme: dark) {
-	:root[lwtheme]:not([style*='--lwt-header-image']) :is(#appMenu-extensions-themes-button,#appMenu_feedbackPage,#PanelUI-fxa-device-send-current-page,#appMenu-referrals-button) > .toolbarbutton-icon {
+	:root[lwtheme]:not([style*='--lwt-header-image']) :is(#appMenu-extensions-themes-button,#appMenu_feedbackPage,#appMenu-unified-extensions-button,#PanelUI-fxa-device-send-current-page,#appMenu-referrals-button) > .toolbarbutton-icon {
 	  fill: lightgreen !important;
 	}
 }

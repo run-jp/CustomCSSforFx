@@ -222,6 +222,65 @@
   content: url("chrome://browser/skin/share.svg");
 }
 
+#appMenu-new-classic-window-button > .toolbarbutton-icon {
+  -moz-context-properties: fill;
+  list-style-image: url("chrome://browser/skin/window.svg");
+  padding-inline-end: 4px;
+  fill: currentColor;
+}
+:is(#appMenu-new-classic-window-button > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu-new-classic-window-button > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/window.svg");
+}
+
+#appMenu-tab-groups-button > .toolbarbutton-icon {
+  -moz-context-properties: fill;
+  list-style-image: url("chrome://browser/skin/tabbrowser/tab-groups.svg");
+  padding-inline-end: 4px;
+  fill: currentColor;
+}
+:is(#appMenu-tab-groups-button > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu-tab-groups-button > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/tabbrowser/tab-groups.svg");
+}
+
+#appMenu-chats-history-button > .toolbarbutton-icon {
+  width: 20px !important;
+  height: 16px !important;
+  -moz-context-properties: fill;
+  list-style-image: url("chrome://browser/skin/smart-window-mono.svg");
+  padding-inline-end: 4px;
+  fill: currentColor;
+}
+:is(#appMenu-chats-history-button > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu-chats-history-button > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/smart-window-mono.svg");
+}
+
+#appMenu-unified-extensions-button > .toolbarbutton-icon {
+  -moz-context-properties: fill;
+  list-style-image: url("chrome://mozapps/skin/extensions/extension.svg");
+  padding-inline-end: 4px;
+  fill: currentColor;
+}
+:is(#appMenu-unified-extensions-button > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu-unified-extensions-button > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://mozapps/skin/extensions/extension.svg");
+}
+
+#appmenu-abouttranslations-button > .toolbarbutton-icon {
+  width: 20px !important;
+  height: 16px !important;
+  -moz-context-properties: fill;
+  list-style-image: url("chrome://browser/skin/translations.svg");
+  padding-inline-end: 4px;
+  fill: currentColor;
+}
+:is(#appmenu-abouttranslations-button > .toolbarbutton-icon) > .menu-icon,
+:is(#appmenu-abouttranslations-button > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/translations.svg");
+}
+
 #appMenu-new-tab-button2 > .toolbarbutton-icon {
   -moz-context-properties: fill;
   list-style-image: url("chrome://browser/skin/new-tab.svg");
@@ -356,6 +415,8 @@
 }
 
 #appMenu-translate-button  > .toolbarbutton-icon {
+  width: 20px !important;
+  height: 16px !important;
   -moz-context-properties: fill;
   list-style-image: url("chrome://browser/skin/translations.svg");
   padding-inline-end: 4px;
