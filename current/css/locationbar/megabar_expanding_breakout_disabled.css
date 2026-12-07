@@ -3,42 +3,29 @@
 /****************************************************************************************/
 
 
-/* Megabar: disable breakout / expanding onto toolbar *********************************************/
-#urlbar[breakout][breakout-extend] {
-  margin-left: 0 !important;
-  width: var(--urlbar-width) !important;
-  margin-top: calc((var(--urlbar-container-height) - var(--urlbar-height)) / 2) !important;
-
-
-  > .urlbar-input-container {
-    height: var(--urlbar-height) !important;
-    padding-block: var(--urlbar-input-container-padding) !important;
-    padding-inline: var(--urlbar-input-container-padding) !important;
-  }
+/* Megabar: do not let the address bar grow over the toolbar while the results are open ******/
+:root {
+  --urlbar-background-overhang-open: 0px !important;
 }
 
-#urlbar[breakout][breakout-extend] > :is(#urlbar-background, #urlbar > .urlbar-background) {
+#urlbar {
+  --urlbar-input-growth-open-inline: 0px !important;
+  --urlbar-input-growth-open-block: 0px !important;
+}
+
+#urlbar[popover-open] > .urlbar-background {
   animation-name: unset !important;
 }
 
-#urlbar[breakout][breakout-extend] > :is(#urlbar-input-container,.urlbar-input-container) {
-  height: var(--urlbar-height) !important;
-  padding-block: 1px !important;
-  padding-inline: 1px !important;
-  border-bottom-left-radius: 0px !important;
-  border-bottom-right-radius: 0px !important;
-}
-
 /* disable result item roundness */
-#urlbar[breakout] .urlbarView-row-inner {
+#urlbar .urlbarView-row-inner {
   border-radius: 0px !important;
 }
 
-/* disable 'breakout' animation */
-#urlbar[breakout],
-#urlbar[breakout] * {
+/* disable the opening animation */
+#urlbar[popover-open],
+#urlbar[popover-open] * {
   animation: unset !important;
-  duration: 0s !important;
   animation-duration: 0s !important;
 }
 
