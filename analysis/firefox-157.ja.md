@@ -15,7 +15,8 @@
   7. **`aboutconfig_compact_appearance` の `#search-container`**:about:config にない id(about:preferences のもの)。規則を消した(パッチ 7)。
   8. **`aboutnewtab/dark_appearance` の `#snippets`、`#snippet`、`#searchIcon`**:新しいタブページにない。消した(パッチ 8)。`#searchSubmit` と `#searchSuggestionTable` は検索欄のシャドウ DOM の中にあり、`userContent.css` の規則が当たる(実機で `fill`・背景を測定)ので残した。
 - **Firefox 側の変化(修正不要)**:Nova 無効でも、はみ出すタイトルの端を Firefox が薄くする(`[overflow]` のマスク)。縦のタブ(展開)の高さが 2px 減る(`contain: size layout`)。about:preferences の検索欄が `display: flex` になり、管理の通知との間隔が変わる。
-- **判断待ち**:新しいサイドバーでは `sidebar_header_icons`(_colorized)が当たる見出しを JS が隠す。切り替えのパネル(`sidebar.visibility=hide-launcher` のときに出る)に規則を足すかは依頼者の判断待ち(下の「未確認・判断待ち」)。
+  9. **`sidebar_header_icons`(_colorized)の旧サイドバーのメニューで、設定で出るパネルにアイコンがない**:AI チャットボット、ページアシスタント、パスワード、リソースモニター(`#sidebar-switcher-genai-chat`、`-genai-page-assist`、`-megalist`、`-resourcemonitor`)。Firefox のパネルのアイコンと色を足した(パッチ 9)。
+  10. **新しいサイドバーでは `sidebar_header_icons`(_colorized)が効かない**:JS が見出し `#sidebar-header` を隠す。`sidebar.visibility=hide-launcher`(横のタブでランチャーを隠す)のときだけ、各パネルの見出しにパネルの一覧(`sidebar-panel-switcher` の `panel-list`)が出る。項目には id も属性もないので、一覧での位置でアイコンを付ける。位置は、設定で出るパネル(`browser.ml.chat.enabled`、`browser.ml.pageAssist.enabled`、`sidebar.openTabsPanel.enabled`、`browser.contextual-password-manager.enabled`、`browser.resourceMonitor.enabled`)の有無でずれるので、`-moz-pref()` の組み合わせごとに書く(`tools/sidebar_switcher_icons.py` が生成)。アイコンは `--panel-item-icon`、色は `--panel-item-fill`。選択中のパネルは Firefox のチェックの印のまま(パッチ 10)。依頼者の採否の確認待ち(下の「未確認・判断待ち」)。
 
 ## パッチ
 
@@ -29,8 +30,10 @@
 | 6 | 検索欄の最小の高さと内側の余白(Nova) | `findbar_compact` | `e3f3dd6` |
 | 7 | about:config にない `#search-container` の規則を削除 | `aboutconfig_compact_appearance` | `f1e7003` |
 | 8 | 新しいタブページにない id の規則を削除 | `aboutnewtab/dark_appearance` | `7229bd7` |
+| 9 | 旧サイドバーのメニューの、設定で出るパネルのアイコンと色 | `sidebar_header_icons`、`_colorized` | `0e6bde4` |
+| 10 | 新しいサイドバーのパネルの一覧(`hide-launcher`)のアイコンと色 | `sidebar_header_icons`、`_colorized`、`userChrome.css` の説明 | `96509dc` |
 
-ツールと手順:`f6400cb`(`newtab_files.py`)、`0abd50b`(手順書 6 章)。
+ツールと手順:`f6400cb`(`newtab_files.py`)、`0abd50b`(手順書 6 章)、`afd8529`(`sidebar_switcher_icons.py`、パッチ 10 の生成)。
 
 ## 設定と影響
 
@@ -87,13 +90,26 @@ Windows 11 実機の Firefox 157.0.1 と 156.0.1(en-US と ja)。A = 156 + タ�
 
 ## 未確認・判断待ち
 
-- 新しいサイドバーの切り替えのパネルに `sidebar_header_icons` の規則を足すか(依頼者の判断待ち)。
+- パッチ 10(新しいサイドバーのパネルの一覧のアイコン)を残すか。依頼者の指示は「付ける」、そのあとの選択は「付けない」で、選択は位置で決めると設定でずれるという見立てに基づく。設定の組み合わせごとに書いて、ずれないことを実機で確かめたので、残すか外すかを依頼者に確かめる。外すときは `96509dc` と `afd8529` を落とす。
+
+**サイドバーのアイコンの実機確認**(157.0.1 英語版・日本語版)
+
+| 構成 | 結果 |
+| --- | --- |
+| 旧サイドバー(`sidebar.revamp=false`)、en・ja、_colorized あり・なし | 全項目にアイコン。AI チャットボット、パスワード、ページアシスタント、リソースモニターにも付き、色も付く |
+| `hide-launcher`、既定の設定、en・ja、_colorized あり・なし | AI チャットボット、他の端末からのタブ、ブックマーク、パスワード、サイドバーをカスタマイズにアイコン。選択中の履歴はチェックの印 |
+| `hide-launcher`、AI チャットボット無効 | 位置がずれずに正しいアイコン |
+| `hide-launcher`、設定で出るパネルを全部有効 | 9 項目すべて正しいアイコン |
+| `hide-launcher`、AI チャットボットとパスワード無効、リソースモニター有効 | 正しいアイコン |
+| `hide-launcher`、ダークテーマ、_colorized | ダーク用の色 |
+| 既定(縦のランチャー) | 一覧は出ない(Firefox の作り)。モジュールは何もしない |
 
 ## 作業時間とトークン
 
 | 段階 | 時間 | トークン |
 | --- | --- | --- |
 | 1・2. 確認と修正(2026-12-07 16:46〜21:55 UTC) | 約 5 時間 10 分(利用上限での停止を含む。最終の確認の実行が約 40 分) | 主のモデル:会話の文脈で約 35 万(途中で 1 回要約)。軽いモデル:約 42 万(check-step 2 回、撮影 2 回、最終の確認 1 回) |
+| サイドバーのアイコン(パッチ 9・10、23:29〜23:50 UTC) | 約 20 分 | 主のモデル:約 6 万。軽いモデルは使わず、実機の確認は主のモデルで実行 |
 
 156 の修正の段階は約 1 時間 20 分、主のモデル約 28 万、軽いモデル約 7 万。
 
@@ -207,12 +223,12 @@ Windows 11 実機の Firefox 157.0.1 と 156.0.1(en-US と ja)。A = 156 + タ�
 | `--panel-menuitem-padding` | vardiff:overridden | 影響なし | CCSS が自分で値を入れる。Firefox 側の定義の変化(主に Nova の既定化)は上書きされ、Firefox が読まなくなった変数は最終の check-step の varuse に出ていない |
 | `--panel-padding` | vardiff:overridden | 影響なし | CCSS が自分で値を入れる。Firefox 側の定義の変化(主に Nova の既定化)は上書きされ、Firefox が読まなくなった変数は最終の check-step の varuse に出ていない |
 | `--toolbarbutton-border-radius` | vardiff:overridden | 影響なし | CCSS が自分で値を入れる。Firefox 側の定義の変化(主に Nova の既定化)は上書きされ、Firefox が読まなくなった変数は最終の check-step の varuse に出ていない |
-| `#sidebar-header` | jshidden | 判断が要る | 新しいサイドバー(157 で既定)では JS が見出しを隠し、`sidebar_header_icons`(_colorized)が効かない。切り替えのパネル(`sidebar.visibility=hide-launcher`)に規則を足すかは依頼者の判断待ち |
+| `#sidebar-header` | jshidden | パッチ | 新しいサイドバー(157 で既定)では JS が見出しを隠す。`hide-launcher` のパネルの一覧に規則を足した(パッチ 10、採否の確認待ち) |
 | `browser.theme.native-theme` | ledger:unresolved | 誤検出 | 156 と同じ。既定値がない |
 | `browser.design-tokens.nova` | ledger:unresolved | 誤検出 | 156 と同じ。参照はコメントだけ |
 | `browser.privateWindowRedesign.enabled` | ledger:unresolved | 影響なし | 156 と同じ。既定値も CSS の分岐もない |
 | `.urlbarView` | pref:browser.nova.enabled:on:layout | 実機で確認 | 同上 |
-| `#sidebar-header` | pref:sidebar.revamp:jshidden | 判断が要る | 同上 |
+| `#sidebar-header` | pref:sidebar.revamp:jshidden | パッチ | 同上 |
 | `#sidebar-header` | pref:sidebar.updatedBookmarks.enabled:jshidden | 影響なし | 正式版では無効のまま(台帳) |
 | `--button-background-color-ghost-hover` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova の有無で値が変わる。最終の撮影で Nova 有効(既定、`cf-en`・`cf-ja`)と無効(`cfoff-en`)の両方を見た |
 | `--button-text-color` | pref:browser.nova.enabled:on-vardiff | 実機で確認 | Nova の有無で値が変わる。最終の撮影で Nova 有効(既定、`cf-en`・`cf-ja`)と無効(`cfoff-en`)の両方を見た |
