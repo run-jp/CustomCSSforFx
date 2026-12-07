@@ -175,3 +175,28 @@
 	  opacity: 1.0 !important;
 	}
 }
+
+/* new sidebar: the panel switcher of sidebar.visibility "hide-launcher" (colours used by
+   sidebar_header_icons.css) */
+@media -moz-pref("sidebar.visibility", "hide-launcher") {
+  .switcher-button + panel-list {
+    --ccss-sidebar-bookmarks-icon-color: #336699;
+    --ccss-sidebar-history-icon-color: #800080;
+    --ccss-sidebar-tabs-icon-color: #4169e1;
+    --ccss-sidebar-resourcemonitor-icon-color: #c45a27;
+    --ccss-sidebar-passwords-icon-color: #058b00;
+    --ccss-sidebar-pageassist-icon-color: #008787;
+    --ccss-sidebar-aichat-icon-color: #7542e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    .switcher-button + panel-list {
+      --ccss-sidebar-bookmarks-icon-color: #64a3e2;
+      --ccss-sidebar-history-icon-color: #ff00ff;
+      --ccss-sidebar-tabs-icon-color: #00d2ff;
+      --ccss-sidebar-resourcemonitor-icon-color: #ffa436;
+      --ccss-sidebar-passwords-icon-color: #54ffbd;
+      --ccss-sidebar-pageassist-icon-color: #00c8c8;
+      --ccss-sidebar-aichat-icon-color: #ab71ff;
+    }
+  }
+}

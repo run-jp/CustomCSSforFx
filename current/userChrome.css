@@ -814,7 +814,8 @@
    
    [!] sidebar_header_icons.css adds icons to the popup
    [!] sidebar_header_* options style the header of the old sidebar (sidebar.revamp = false);
-       they have no effect with the new sidebar
+       with the new sidebar only sidebar_header_icons(_colorized).css has an effect: on the
+       panel list of the panel header with sidebar.visibility = "hide-launcher"
 */
 
 /* @import "./css/generalui/sidebar_items_compact.css"; /**/
