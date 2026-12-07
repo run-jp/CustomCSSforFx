@@ -29,6 +29,7 @@
 | `syntaxcheck.js` | 変えたファイルのルール数を Chromium で比べる（`@import` は数えない。追加したファイルは一覧に出すだけ） |
 | `visual/shoot.py` / `visual/compare.py` / `visual/scene.py` / `visual/styleprobe.py` | 実機の撮影と比較、操作の撮影、計算済みスタイルの比較 |
 | `visual/menu_sweep.py` | アプリメニューの全画面で、`appbutton_popup_icons` のアイコンで文字の位置がずれる項目の一覧(状態によってだけ出る項目も表示させる) |
+| `visual/scene.py suite` / `suite-diff`、`visual/scenes/` | 版ごとに回す決まった測定(`scenes/suite.json`)を、オプションの組み合わせごとに 1 回の起動で行い、2 つの結果の違う値だけを出す |
 | `visual/selector_check.js` | Firefox が読めないセレクターと未知のメディア特性の一覧(`scene.py run --js` で実行) |
 | `undefvarcheck.py` | フォールバックのない `var()` で、Firefox も CCSS も定義しない名前の一覧 |
 | `deadcheck.py` | Firefox のソースのどこにもないセレクター・変数の棚卸し(`--markup` で Firefox の CSS にだけ残る名前、`CustomizableUI.sys.mjs` の移行の処理にだけ残る名前、誰も読まない変数も) |
