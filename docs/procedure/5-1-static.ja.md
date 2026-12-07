@@ -8,14 +8,14 @@
 tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 analysis/pref-ledger.tsv
 ```
 
-終了コードが 0 で、`wrote …` が表示され、出力先に `check-step.done` があることを確認します。実行開始時には `check-step.started` が作られ、前回の完了マーカーと、その回の出力先にある前回結果が取り除かれます。修正前後の結果を保存するには、別の出力先で実行します。
+終了コードが 0 で、`wrote …` が表示され、出力先に `check-step.done` があることを確認します。実行開始時には `check-step.started` が作られ、前回の完了マーカーと、その回の出力先にある前回結果が取り除かれます。修正前後の結果を保存するには、別の出力先で実行します。各段の所要時間は出力先の `timing.txt` に出ます。`cssdiff.txt` と設定を解決した Firefox のツリーは、ツリーとツールが同じなら `.work/cache/` から再利用されます(`CCSS_NO_CACHE=1` で作り直す)。
 
 | 調べること | 見る出力やツール |
 | --- | --- |
 | 正式版と Nightly の既定値の変化、JavaScript が隠す要素 | `prefdiff.py`、`jshiddencheck.py` |
 | 識別子・属性・CSS 変数の定義や使用箇所、非表示・レイアウトの変化 | `release-checks.txt` |
 | Firefox から参照する変数の値の変化 | `release-vardiff.txt`。特に `borrowed` の解決済みの値 |
-| Firefox の CSS ルール、宣言の順序、読み込み順序の変化 | `cssdiff.txt` |
+| Firefox の CSS ルール、宣言の順序、読み込み順序の変化 | `cssdiff.txt`(索引は `cssdiff_index.py`) |
 | 台帳の状態と設定ごとの影響 | `prefledger.txt`、`pref/<設定名>/`。有効同士、無効同士、無効 → 有効の差を確認 |
 | CustomCSSforFx の画像や CSS への参照切れ | `refcheck.txt`。コメントで無効になっている選択肢も対象 |
 
@@ -36,7 +36,7 @@ tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 
 
 ### 5.3 ソースの差分を読む
 
-CSS は `cssdiff.txt`、マークアップはソースの差分を読みます。識別子が残っていても、親子関係、タグ名、擬似要素、JavaScript が生成する部品が変わることがあります。
+CSS は `cssdiff.txt`、マークアップはソースの差分を読みます。`cssdiff.txt` は全体を読まず、先に `python3 -I tools/cssdiff_index.py <出力先>/cssdiff.txt current` の索引を読みます。CustomCSSforFx と同じ名前を含むファイルは、索引の行範囲を `sed -n` で読むか、ファイル名の一部を引数に足して共通の名前と使っているモジュールを出します。共通の名前を含まないファイルは、ファイル名と増減の数で、CustomCSSforFx が扱う UI に関係するかを判断し、関係するものだけを読みます。識別子が残っていても、親子関係、タグ名、擬似要素、JavaScript が生成する部品が変わることがあります。
 
 - ブラウザの CSS は `browser/themes/shared/` のツールバー、タブ、アドレスバー、サイドバー、メニュー、パネルを確認する。
 - 共通の CSS は `toolkit/themes/shared/` のメニュー、ポップアップ、共通ルール、デザインシステムの変数を確認する。
