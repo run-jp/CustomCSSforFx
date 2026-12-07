@@ -83,7 +83,10 @@ if not a.no_template:
         th = cases.get(c).get('theme', '')
         if th in templates:
             continue
-        tp = os.path.join(V.WORK, 'profiles', f'vis-template-fx{a.fx}-{len(templates)}')
+        # a new empty folder per run, so a template never replaces anything (shoot_case.py refuses
+        # a non-empty folder that is not a template)
+        os.makedirs(os.path.join(V.WORK, 'profiles'), exist_ok=True)
+        tp = tempfile.mkdtemp(prefix=f'vis-template-fx{a.fx}-', dir=os.path.join(V.WORK, 'profiles'))
         tlog = os.path.join(out, f'template-{len(templates)}.log')
         with tempfile.TemporaryDirectory(prefix='ccss-tpl-') as tmp, open(tlog, 'w', encoding='utf-8') as lo:
             rc = subprocess.run([sys.executable, '-I', '-u', os.path.join(V.HERE, 'shoot_case.py'),
@@ -92,6 +95,8 @@ if not a.no_template:
                                 creationflags=subprocess.CREATE_NO_WINDOW, timeout=a.timeout).returncode
         if rc:
             V.stop_fx()
+            for x in list(templates.values()) + [tp]:
+                shutil.rmtree(x, ignore_errors=True)
             raise SystemExit(f'could not make the profile template for theme "{th or "default"}" (exit {rc}); see {tlog}')
         templates[th] = tp
         print(f'[template] theme {th or "default"} -> {tp}', flush=True)

@@ -39,6 +39,10 @@ written = []
 prof = a.make_template or os.path.join(V.WORK, 'profiles', f'vis-fx{a.fx}')
 want = {'fx': a.fx, 'theme': d.get('theme', ''),
         'user.js': open(os.path.join(V.HERE, 'user.js'), encoding='utf-8').read()}
+if a.make_template and os.path.isdir(prof) and os.listdir(prof) \
+        and not os.path.isfile(os.path.join(prof, TEMPLATE_MARK)):
+    # only an earlier template (it has the mark) is replaced; any other folder is left alone
+    raise SystemExit(f'{prof} exists, is not empty and is not a template made by --make-template: give a new folder')
 V.stop_fx()
 if os.path.exists(prof):
     shutil.rmtree(prof)

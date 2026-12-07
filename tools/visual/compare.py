@@ -8,6 +8,7 @@
 # sets whose case.json has no file list are trusted only when no scene failed.
 # A scene that only one side captured also ends the run with exit code 1 (since 2026-12-05).
 import argparse
+import hashlib
 import html
 import json
 import os
@@ -27,6 +28,8 @@ ap.add_argument('--out', required=True, help='report folder (index.html + img/)'
 ap.add_argument('--label-a', default='')
 ap.add_argument('--label-b', default='')
 ap.add_argument('--tolerance', type=int, default=24)
+ap.add_argument('--cases', default='', help='comma-separated: compare only these cases; each must be captured on both '
+                'sides (for a C shot again for some cases against a full B). The final check compares every case.')
 a = ap.parse_args()
 V.assert_outside_repo(a.out)
 for side in (a.a, a.b):
@@ -76,6 +79,18 @@ def regions(mask):
         pb = part.getbbox()  # tight box of the changed pixels in the area
         out.append((x0 + pb[0], y0 + pb[1], x0 + pb[2] - 1, y0 + pb[3] - 1, part.histogram()[255]))
     return sorted(out, key=lambda r: -r[4])
+
+
+def region_sig(pa, pb, regs):
+    """The areas and what A and B show in each: scenes group only when both are the same."""
+    out = []
+    with Image.open(pa) as ia, Image.open(pb) as ib:
+        ia, ib = ia.convert('RGB'), ib.convert('RGB')
+        for x0, y0, x1, y1, _ in regs:
+            box = (x0, y0, x1 + 1, y1 + 1)
+            out.append((x0, y0, x1, y1, hashlib.sha1(ia.crop(box).tobytes()).hexdigest()[:12],
+                        hashlib.sha1(ib.crop(box).tobytes()).hexdigest()[:12]))
+    return tuple(out)
 
 
 def diff(pa, pb, pout, tol):
@@ -167,8 +182,13 @@ problems = {}  # (case, 'A' or 'B') -> text
 # it, is a capture failure, not "one side only" (review, 2026-12-05). Cases left out with
 # --cases are not planned.
 planned = set()
+only = [c for c in a.cases.split(',') if c]
+for c in only:
+    cases.get(c)
 for side, d in (('A', a.a), ('B', a.b)):
     pl, bad = V.read_planned(d)
+    if only:
+        pl = [c for c in pl or [] if c in only]
     if bad:
         problems[('(set)', side)] = bad
     for c in pl or []:
@@ -176,6 +196,13 @@ for side, d in (('A', a.a), ('B', a.b)):
         if not os.path.isdir(os.path.join(d, c)):
             problems[(c, side)] = '予定していたケースが撮れていない(撮影が途中で止まった)'
 case_list = [c for c in cases.NAMES if os.path.isdir(os.path.join(a.a, c)) or os.path.isdir(os.path.join(a.b, c)) or c in planned]
+if only:
+    # every case asked for must be on both sides; a case missing on one side is a failure here
+    for c in only:
+        for side, d in (('A', a.a), ('B', a.b)):
+            if not os.path.isdir(os.path.join(d, c)):
+                problems[(c, side)] = '--cases で指定したケースがない'
+    case_list = [c for c in cases.NAMES if c in only]
 for c in case_list:
     fa, pra = captured(a.a, c)
     fb, prb = captured(a.b, c)
@@ -201,6 +228,7 @@ for c in case_list:
             dd = diff(pa, pb, os.path.join(img, f'{rid}-d.png'), a.tolerance)
             r['changed'], r['pct'] = dd[0], pct(dd[0], dd[5])
             r['regions'] = dd[6]
+            r['sig'] = region_sig(pa, pb, dd[6])
             if dd[0] > 0:
                 crop(pa, pb, os.path.join(img, f'{rid}-z.png'), *dd[1:5])
                 # one crop per separate area too, so each can be looked at alone (regions.txt)
@@ -287,11 +315,12 @@ changed = [r for r in rows if r['changed'] != 0 and not r.get('failed')]
 groups = {}
 for r in changed:
     if r['changed'] > 0:
-        sig = tuple(g[:4] for g in r['regions'])
+        sig = r['sig']
         groups.setdefault((r['scene'], sig), []).append(r)
 with open(os.path.join(a.out, 'regions.txt'), 'w', encoding='utf-8', newline='\n') as f:
     f.write(f'# changed areas (x0,y0-x1,y1 px, changed px) per scene; crops in img/<case>--<scene>-z<N>.png '
-            f'(-z.png when one area). Scenes with the same areas are one group.\n')
+            f'(-z.png when one area). Scenes are one group only when the areas and what A and B show there are '
+            f'the same; each case\'s own crops are listed.\n')
     for (scene, sig), rs in sorted(groups.items(), key=lambda kv: (kv[0][0], -len(kv[1]))):
         f.write(f'\n{scene}: {len(rs)} case(s): {", ".join(x["case"] for x in rs)}\n')
         one = len(rs[0]['regions']) == 1
@@ -300,6 +329,8 @@ with open(os.path.join(a.out, 'regions.txt'), 'w', encoding='utf-8', newline='\n
             f.write(f'  {g[0]},{g[1]}-{g[2]},{g[3]}  {g[4]} px  {z}\n')
         if len(rs[0]['regions']) > 8:
             f.write(f'  ... {len(rs[0]["regions"]) - 8} more areas (see the -z.png of the whole)\n')
+        if len(rs) > 1:
+            f.write('  same in: ' + ', '.join(f'{x["id"]}-z.png' for x in rs[1:]) + '\n')
 if changed:
     print(f'{"case":<16} {"scene":<20} {"changed":>9} {"pct":>8}')
     for r in changed:
