@@ -11,6 +11,7 @@
 .findbar-container {
   height: unset !important;
 }
-:is(.browserContainer,#viewSource) :is(findbar) {
+:is(.browserContainer) :is(findbar) {
   padding-block:  unset !important;
+  min-height: unset !important;
 }

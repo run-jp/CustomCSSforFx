@@ -3,27 +3,38 @@
 /****************************************************************************************/
 
 
-:is(.browserContainer, #viewSource) .findbar-container :is(spacer) {
+:is(.browserContainer) .findbar-container :is(spacer) {
   visibility: collapse;
 }
 
-:is(.browserContainer, #viewSource) .findbar-closebutton {
+:is(.browserContainer) .findbar-closebutton {
   padding: 0 !important;
   margin: 0 !important;
   margin-inline-end: 2px !important;
 }
 
-:is(.browserContainer, #viewSource) .findbar-closebutton  .toolbarbutton-icon{
+:is(.browserContainer) .findbar-closebutton  .toolbarbutton-icon{
   width: 16px !important;
   height: 16px !important;
 }
 
-:is(.browserContainer, #viewSource) .findbar-textbox {
+:is(.browserContainer) .findbar-textbox {
   font-size: 14px !important;
 }
 
-:is(.browserContainer,#viewSource) :is(findbar) {
-  order: -1 !important;
+/* .browserContainer is a grid with named areas: give the findbar the first row */
+.browserContainer {
+  grid-template-areas:
+    "devtools-side-start      devtools-side-start-splitter findbar                  devtools-side-end-splitter  devtools-side-end"
+    "devtools-side-start      devtools-side-start-splitter notificationbox          devtools-side-end-splitter  devtools-side-end"
+    "devtools-side-start      devtools-side-start-splitter rdm-toolbar              devtools-side-end-splitter  devtools-side-end"
+    "devtools-side-start      devtools-side-start-splitter browserstack             devtools-side-end-splitter  devtools-side-end"
+    "devtools-bottom-splitter devtools-bottom-splitter     devtools-bottom-splitter devtools-bottom-splitter    devtools-bottom-splitter"
+    "devtools-bottom          devtools-bottom              devtools-bottom          devtools-bottom             devtools-bottom" !important;
+  grid-template-rows: auto auto var(--rdm-toolbar-height, 0) minmax(var(--content-area-min-size), 1fr) auto auto !important;
+}
+
+:is(.browserContainer) :is(findbar) {
   margin-top: -1px !important;
   box-shadow: unset !important;
   border: 1px solid #e1e1e2 !important;
@@ -33,14 +44,14 @@
   /*background-image: unset !important;*/
 }
 
-:root[lwtheme] :is(.browserContainer,#viewSource) :is(findbar) {
+:root[lwtheme] :is(.browserContainer) :is(findbar) {
   appearance: none !important;
   border-top: 0px solid transparent !important;
   padding-block: 0 !important;
   border: unset !important;
 }
 
-:root[lwtheme] :is(.browserContainer,#viewSource) :is(findbar) .findbar-container {
+:root[lwtheme] :is(.browserContainer) :is(findbar) .findbar-container {
   appearance: none !important;
   /*background-image: linear-gradient(to bottom, var(--toolbar-background-color),var(--toolbar-background-color)) !important;*/*/
   margin-inline-end: -26px !important;
@@ -49,34 +60,34 @@
   padding-inline-start: 26px !important;
 }
 
-:root[lwtheme] :is(.browserContainer,#viewSource) :is(findbar) .findbar-container hbox[anonid="findbar-textbox-wrapper"] {
+:root[lwtheme] :is(.browserContainer) :is(findbar) .findbar-container hbox[anonid="findbar-textbox-wrapper"] {
   padding-inline-start: 8px;
 }
 
-:is(.browserContainer, #viewSource) :is(.findbar-find-status,.found-matches) {
+:is(.browserContainer) :is(.findbar-find-status,.found-matches) {
   margin-inline-start: 4px !important;
   margin-inline-end: 4px !important;
   font-weight: bold !important;
 }
 
-:is(.browserContainer, #viewSource) .findbar-find-status {
+:is(.browserContainer) .findbar-find-status {
   font-style: italic !important;
 }
 
-:root[lwtheme]:not([lwtheme-brighttext]) :is(.browserContainer, #viewSource) .findbar-find-status {
+:root[lwtheme]:not([lwtheme-brighttext]) :is(.browserContainer) .findbar-find-status {
   color: red !important;
 }
 
-:root[lwtheme]:not([lwtheme-brighttext]) :is(.browserContainer, #viewSource) .found-matches {
+:root[lwtheme]:not([lwtheme-brighttext]) :is(.browserContainer) .found-matches {
   color: green !important;
 }
 
-:root[lwtheme][lwtheme-brighttext] :is(.browserContainer, #viewSource) :is(.findbar-find-status,.found-matches) {
+:root[lwtheme][lwtheme-brighttext] :is(.browserContainer) :is(.findbar-find-status,.found-matches) {
   color: white !important;
 }
 
 @media (-moz-content-prefers-color-scheme: dark) {
-	:root[lwtheme] :is(.browserContainer, #viewSource) :is(.findbar-find-status,.found-matches) {
+	:root[lwtheme] :is(.browserContainer) :is(.findbar-find-status,.found-matches) {
 	  color: white !important;
 	}
 }
