@@ -4,7 +4,7 @@
 
 ## 結論
 
-- **153 の重さ:中。master パッチ 11 本(CSS のコミット 11)、やり直しで CSS のコミット 27。**
+- **153 の重さ:中。master パッチ 11 本(CSS のコミット 11)、やり直しで CSS のコミット 28。**
   1. **アドオン画面のカテゴリー一覧の作り直し**:153 で about:addons の左の一覧(`categories-box`)が、設定画面と同じ `moz-page-nav` / `moz-page-nav-button` になった。既定で有効な `addons_manager_alternative_appearance.css` の色(選択中・ホバーの背景、色付きのアイコン)が当たらなくなり、`addons_manager_alternative_appearance_compact_categories.css`(アイコンだけの細い一覧)は幅 8px につぶれた。カテゴリーを常に表示・最後に置く・隠すオプション 4 つ(`availableupdates_category_always_visible`、`availableupdates_category_last_category`、`recentupdates_category_always_visible`、`recommendations_category_always_hidden`)も当たらなくなった。新しい要素に、`--page-nav-button-*` の変数と、Shadow DOM の中で完結するセレクター(`img.page-nav-icon[src=…]`、`.page-nav-icon + slot` など)で当て直した。
   2. **一覧の下のリンクの作り直し**:同じ作り直しで、「アドオンのサポート」(`#help-button`)が `moz-page-nav-button[support-page="addons-help"]` になった。`addons_support_always_hidden.css` で新しい要素も隠した。
   3. **テーマの「有効にする」ボタン**:`moz-button` になった。`addonlists_show_buttons_instead_of_menu_popup.css` で、文字が「Enabl」で切れ、枠と色がずれた。`moz-button` の変数(`--button-border` など)で 152 と同じ見た目に戻した。
@@ -254,8 +254,9 @@ C の画像を見直して、パッチ 7 の検索バーの崩れが `dark` の 
 | 15 | `8a77081` | 改名された変数の古い名前:`--toolbar-start-end-padding`(152 で `--toolbar-padding-inline`)、`--tab-selected-bgcolor`(152 で `--tab-background-color-selected`)、`--in-content-page-background`(143 で廃止)が、新しい名前の指定と並んで残っていた。効いていたのは新しい名前の側で、古い名前の行は何にも効いていない。消した(15 ファイル、`tools/prune_dead.py --decl`。`tools/oldvars.py` で見つけた) |
 | 16 | `1c09043` | ≡ メニューの「プロフィール」(`#appMenu-profiles-button`、`#appMenu-empty-profiles-button`)と、アカウントのパネルのプロフィールの項目(`#PanelUI-fxa-menu-profiles-button`、`#PanelUI-fxa-menu-empty-profiles-button`):アイコンがない、または Firefox のアバターの幅(16px)のままで、文字がほかの項目とそろわなかった。項目がないときのボタンに `chrome://browser/skin/fxa/avatar-empty.svg`(153 に `users.svg` はない)、アバターの箱を 20×16px にし、Firefox が iconic な項目の文字の前に入れる 6px を消した |
 | 17 | `5d7bbdd` | 状態によってだけ出る ≡ メニューの項目にアイコンがなく、文字がずれていた:「新しいクラシックウィンドウ」(`#appMenu-new-classic-window-button`)、「タブグループ」(`#appMenu-tab-groups-button`)、チャットの履歴(`#appMenu-chats-history-button`)、拡張機能ボタンをツールバーから外したときの「拡張機能」(`#appMenu-unified-extensions-button`)、翻訳(`#appmenu-abouttranslations-button`)。アイコンと色を足した。翻訳のアイコン(`translations.svg`)は 17px 幅で、「ページを翻訳」(`#appMenu-translate-button`)の文字が 1px ずれていたので、箱を 20×16px にした |
+| 18 | `8e2c8e7` | Firefox にもうないツールバーのボタン(`#add-ons-button`、`#e10s-button`、`#feed-button`、`#pocket-button`、`#save-to-pocket-button`)の規則を消した(22 ファイル。既定で有効なのは `icons_colorized.css` だけで、`:is()` の中の id を消しただけ)。名前は `CustomizableUI.sys.mjs` の、保存されたツールバーの配置から消す処理にだけ残り、`deadcheck.py --markup` では生きている名前に数えられていた。153 と 154 で `CustomizableUI.getWidget()` が XUL の未知のウィジェットを返し、要素もないことを確かめた(`#developer-button` は DevTools が足すウィジェットで、残す)。使われなくなった `savetopocket` の画像 18 枚は残した(利用者の CSS が参照しているかもしれないため) |
 
-`89e537d` は `tools/fork_header.py firefox-153-2026-12-07` でヘッダーを更新したコミット。
+`67bbbbb` は `tools/fork_header.py firefox-153-2026-12-07` でヘッダーを更新したコミット。下の確認の `89e537d` は、18 の前にヘッダーを更新したコミット(`5d7bbdd` + ヘッダー)。18 は `89e537d` と `67bbbbb` で比べた(下の最後の項目)。
 
 - **≡ メニューの項目の並び**:`tools/visual/menu_sweep.py`(新規)で、≡ メニューのすべてのパネル(まだ開いていないパネルも)のすべての項目を出し、文字の始まりを CustomCSSforFx のアイコンのオプションの有無で比べた。`firefox-153-2026-12-06` では en-US で 8 項目(プロフィールの項目 2、16・17 の項目 6)がずれていた。`89e537d` では en-US と ja とも 0 件。
 - **アカウントのパネル**:サインインしたプロフィールでツールバーのアカウントのボタンからパネルを開き、プロフィールの項目が 16 のとおりそろうことを確かめた(このパネルのプロフィールの項目は、≡ メニューから開いたときは Firefox が隠す)。
@@ -287,3 +288,4 @@ C の画像を見直して、パッチ 7 の検索バーの崩れが `dark` の 
 - `tools/undefvarcheck.py`(新規)と手順書 5.5:フォールバックのない `var()` で、Firefox も CCSS も定義しない名前を一覧にする。13 の途中の版が 152 で消えた `--toolbar-color` を使い、規則は残ったまま色だけが継承値に変わった。`selector_check.js` や `syntaxcheck.js` には出ないので足した。修正後の master は 0 件、その途中の版は 2 件。
 - `tools/visual/menu_sweep.py`(新規)と手順書 5.5「状態によってだけ出る項目」:撮影用プロフィールを版ごとに `profiles.ini` に登録すること、≡ メニューの項目の並びを en-US と ja で 0 件まで直すこと、撮影の設定で出ない画面を CustomCSSforFx の有無で見ることを足した。プロフィールの項目は登録しないと出ず、15 ケースの撮影にも写らなかった。
 - `tools/visual/vislib.py`:プロフィールを最後に使った Firefox より古い Firefox で起動しようとしたら止めるようにした。古い Firefox はダイアログで止まり、撮影が進まない。
+- `tools/deadcheck.py --markup`:`CustomizableUI.sys.mjs` にだけ残る名前も、要素のない名前として数えるようにした(パッチ 18)。このファイルは、なくなったウィジェットを保存されたツールバーの配置から消すため、名前を持ち続ける。Firefox のツリーのうち CSS とテスト以外のどのファイルが名前を挙げるかを CCSS の全 id で調べ、移行の処理にだけ残る名前は 18 の 5 つ(と DevTools の `developer-button`)だけだった。

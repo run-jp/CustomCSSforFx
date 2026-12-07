@@ -4,7 +4,7 @@
 
 ## 結論
 
-- **154 の重さ:軽。master パッチ 5 本(CSS のコミット 5)。** 対応完了。153 の対応タグ `firefox-153-2026-12-07`(`89e537d`)の上でやり直した(下の「やり直し」)。改名された変数の古い名前は、153 の `8a77081` で消した(153 のメモのパッチ 15)。
+- **154 の重さ:軽。master パッチ 5 本(CSS のコミット 5)。** 対応完了。153 の対応タグ `firefox-153-2026-12-07`(`67bbbbb`)の上でやり直した(下の「やり直し」)。改名された変数の古い名前は、153 の `8a77081` で消した(153 のメモのパッチ 15)。
   1. **設定・アドオン画面のカテゴリーの選択中の文字色**:154 で `moz-page-nav-button` の選択中の文字色が、`--page-nav-button-indicator-color` から新しい `--page-nav-button-text-color-selected` に分かれた(左の帯の色は `--page-nav-button-indicator-background-color` に改名)。既定で有効な `preferences_alternative_appearance.css`(と `_v2`)、`addons_manager_alternative_appearance.css` は前者で文字色を決めていたので、選択中のカテゴリーの文字が青(アクセントの色)になった。古い変数の指定を新しい変数に置き換えた(154 に古い変数はない)。帯は CustomCSSforFx が幅 0 にしているので、改名の影響はない。
   2. **アドレスバーの URL の前の間隔が倍になった**:153 では、サイト情報と URL の間の間隔がサイト情報の `margin-inline-end: var(--urlbar-input-gap)` だった(153 のパッチ 6 で、`ac_popup_megabar_compact_results.css` もこれを使う)。154 で Firefox は同じ間隔を `.urlbar-input-box` の `margin-inline-start` に移した。CustomCSSforFx がサイト情報の側にも入れているので、ページを開いた状態で間隔が 2 倍(6.22px → 12.43px)になった。ページを開いた状態(`pageproxystate="valid"`)だけ `.urlbar-input-box` の側を差し引いた。入力中はサイト情報が隠れて Firefox の間隔だけになるので、そのまま残す。
   3. **その他のツールに増えた「Edit PDF…」**(`#appmenu-edit-pdf-button`):アイコンがなく、文字が上の項目とそろわなかった。`appbutton_popup_icons.css` に `chrome://global/skin/icons/edit.svg` のアイコン、`appbutton_popup_icons_colorized.css` で同じ組の色を付けた。
@@ -40,7 +40,7 @@
 
 - パッチ 1〜3 は当て直し、154 だけを対象にする形に直した。パッチ 1 は古い変数の指定を残さず新しい変数に移し、パッチ 2 は 152 以前のための式をやめて `0` にした。
 - パッチ 4・5 はこの段で足した。パッチ 4 は `tools/deadcheck.py --markup`(Firefox の CSS にだけ残る名前も出す)で見つけた。CCSS が自分で宣言して読む名前や Firefox の CSS に残る名前なので、`undefvarcheck.py` と以前の `deadcheck.py` には出なかった。`tools/oldvars.py`(前の版の Firefox にだけあった変数名)で見つけた古い変数名は、153 の名前なので 153 で消した。パッチ 5 はサインインしたプロフィールと `profiles.ini` の登録で見つけた。
-- `master` は `firefox-153-2026-12-07`(`89e537d`)の上に、パッチ 1〜5 を `edd2a97`、`177441b`、`56c8122`、`f2358bc`、`e368fb8` として積んだ。
+- `master` は `firefox-153-2026-12-07`(`67bbbbb`)の上に、パッチ 1〜5 を `c0ea0ec`、`90a3eef`、`99985cd`、`4fac856`、`b3370ad` と `32919b5`(パッチ 5 の続き。≡ メニューの「プロフィールを作成」の色の付け忘れ)として積んだ。
 - 最初の対応で入れた `addonlists_show_buttons_instead_of_menu_popup` の 154 の修正(`panel-list` の `--panel-padding-block`)は当て直さなかった。153 のやり直しでこのモジュールを書き直し、`panel-list` は `position: absolute` で行の高さに入らない。オプション(と `_compact_view`、`_more_compact_view` の組)を有効にしてテーマの一覧を 153 のタグの 153、154、修正後の 154 で測ると、カードの高さは 149 / 43 / 24px でどれも同じ、説明文も 153 と同じ位置に出る。`panel-list` の上下の余白は 7.5px → 4px に変わったが、高さには効かない。
 
 ### 確認(153.0.4 / 154.0.1、en-US と ja)
@@ -54,7 +54,8 @@
 | `selector_check.js` | en・ja とも 0 件 |
 | `undefvarcheck.py`、`oldvars.py` | 0 件 |
 | `deadcheck.py --markup` | 残るのは実行時に組み立てる名前(`wrapper-firefox-view-button`、`category-*`、`urlbarView-button-*`、`urlbarView-dynamic-*`)、拡張機能の id、ほかのモジュールで定義する CCSS 自身の設定用の変数だけ。どれも 153 のツリーでも出る |
-| `syntaxcheck.js`(`89e537d` → `e368fb8`) | 7 ファイルで、ルール数が減ったものはない。`appbutton_popup_icons.css` は 134 → 156(パッチ 4 で消し、パッチ 3・5 で足した)、`ac_popup_megabar_compact_results.css` は 7 → 8 |
+| `syntaxcheck.js`(`67bbbbb` → `f977164`) | 7 ファイルで、ルール数が減ったものはない。`appbutton_popup_icons.css` は 134 → 156(パッチ 4 で消し、パッチ 3・5 で足した)、`ac_popup_megabar_compact_results.css` は 7 → 8 |
+| `colorized_pair_check.py` | `e368fb8` で `#appMenu-create-profile-button` に色がなかった(153 の対の「プロフィール」は青)。`32919b5` で青の組に入れた。残るのは `#appmenu-developer-tools-view`(パネルの入れ物で、中の項目の切り替えのアイコンだけを変える)と、`icons_custom_icons_fx88` の 2 つ(`#downloads-indicator-anchor` は親の `#downloads-button` の色を継ぐ。`#save-to-pocket-button` は 153 のパッチ 18 で消した) |
 | `check-step.sh` | 修正後(`on-work/`)を含めて回し直した。最初の対応から増えた項目は、153 のやり直しで書き直した about:addons のモジュールが使う変数(下の表)。アカウントのパネルの名前と `--page-nav-button-indicator-color` は、修正後の結果から消えた |
 | 外部の報告 | `Aris-t2/CustomCSSforFx` の Issues に、最初の対応のあとで増えた 154 の報告はない |
 
