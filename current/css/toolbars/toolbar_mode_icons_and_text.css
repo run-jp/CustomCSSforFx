@@ -113,6 +113,8 @@ toolbar:not(#TabsToolbar) .toolbarbutton-1:not([type="menu-button"]) .toolbarbut
 toolbar:not(#TabsToolbar) .toolbarbutton-1[type="menu-button"] toolbarbutton .toolbarbutton-text{
   display: flex !important;
   padding: 0 2px !important;
+  /* the label clips its overflow to the button's border-radius, which is round with Nova */
+  border-radius: 0 !important;
 }
 
 toolbar:not(#TabsToolbar) #PlacesChevron .toolbarbutton-text {
