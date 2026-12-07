@@ -4,11 +4,15 @@
 
 
 /* titlebar spacers and caption buttons */
-#TabsToolbar .titlebar-spacer[type="pre-tabs"],
-#TabsToolbar .titlebar-spacer[type="post-tabs"] {
+#TabsToolbar .titlebar-spacer[type="pre-tabs"] {
   min-width: 0 !important;
   width: 0 !important;
   max-width: 0 !important;
+}
+
+#main-window:not([customizing]) #TabsToolbar toolbarspring {
+  flex: 0 0 0 !important;
+  min-width: 0 !important;
 }
 
 #TabsToolbar .titlebar-buttonbox-container {

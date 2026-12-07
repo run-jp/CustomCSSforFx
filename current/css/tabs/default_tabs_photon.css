@@ -241,9 +241,13 @@
   margin: unset !important;
 }
 
-:is(#TabsToolbar,#vertical-tabs) .titlebar-spacer[type="pre-tabs"],
-:is(#TabsToolbar,#vertical-tabs) .titlebar-spacer[type="post-tabs"] {
+:is(#TabsToolbar,#vertical-tabs) .titlebar-spacer[type="pre-tabs"] {
   display: none !important;
+}
+
+#main-window:not([customizing]) #TabsToolbar toolbarspring {
+  flex: 0 0 0 !important;
+  min-width: 0 !important;
 }
 
 #main-window:-moz-window-inactive #titlebar {

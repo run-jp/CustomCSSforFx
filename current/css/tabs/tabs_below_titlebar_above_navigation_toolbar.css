@@ -25,9 +25,13 @@
 #main-window:is([customtitlebar]) #TabsToolbar .private-browsing-indicator,
 #main-window:is([customtitlebar]) #TabsToolbar #window-controls,
 #main-window:is([customtitlebar]) #TabsToolbar *[type="caption-buttons"],
-#main-window:is([customtitlebar]) #TabsToolbar *[type="pre-tabs"],
-#main-window:is([customtitlebar]) #TabsToolbar *[type="post-tabs"] {
+#main-window:is([customtitlebar]) #TabsToolbar *[type="pre-tabs"] {
   display: none !important;
+}
+
+#main-window:not([customizing]) #TabsToolbar toolbarspring {
+  flex: 0 0 0 !important;
+  min-width: 0 !important;
 }
 
 
