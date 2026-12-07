@@ -7,8 +7,7 @@
   --y_padding_before_label_am: 4px !important;
 }
 
-#appMenu-fxa-label2::before,
-#fxa-manage-account-button::before {
+#appMenu-fxa-label2::before {
   content:"" !important;
   display: block !important;
   width: 16px !important;
@@ -381,16 +380,6 @@
   content: url("chrome://global/skin/icons/print.svg");
 }
 
-#appMenu-report-broken-site-button > .toolbarbutton-icon {
-  -moz-context-properties: fill;
-  list-style-image: url("chrome://global/skin/icons/trending.svg");
-  padding-inline-end: 4px;
-  fill: currentColor;
-}
-:is(#appMenu-report-broken-site-button > .toolbarbutton-icon) > .menu-icon,
-:is(#appMenu-report-broken-site-button > .toolbarbutton-icon).menu-icon {
-  content: url("chrome://global/skin/icons/trending.svg");
-}
 
 #appMenu-save-file-button2 > .toolbarbutton-icon {
   -moz-context-properties: fill;
