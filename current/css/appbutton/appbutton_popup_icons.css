@@ -31,6 +31,102 @@
   content: url("chrome://browser/skin/developer.svg");
 }
 
+#PanelUI-fxa-menu-get-firefox-mobile > .toolbarbutton-icon {
+  width: 20px !important; /* Firefox sets 16px on this icon, which would leave no room for the padding */
+  -moz-context-properties: fill;
+  list-style-image: url("chrome://browser/skin/device-phone.svg");
+  padding-inline-end: 4px;
+  fill: currentColor;
+}
+:is(#PanelUI-fxa-menu-get-firefox-mobile > .toolbarbutton-icon) > .menu-icon,
+:is(#PanelUI-fxa-menu-get-firefox-mobile > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/device-phone.svg");
+}
+#PanelUI-fxa-menu-get-firefox-mobile > .toolbarbutton-text {
+  padding-inline-start: 0 !important; /* Firefox puts a gap before the text of iconic items */
+}
+
+#PanelUI-fxa-menu-secure-sync-now::before {
+  content:"" !important;
+  display: block !important;
+  width: 16px !important;
+  height: 16px !important;
+  -moz-context-properties: fill;
+  background-image: url("chrome://browser/skin/sync.svg") !important;
+  background-size: 16px !important;
+  margin-inline-end: 4px !important;
+  fill: currentColor;
+}
+
+#PanelUI-fxa-menu-secure-sync-settings > .toolbarbutton-icon {
+  -moz-context-properties: fill;
+  list-style-image: url("chrome://global/skin/icons/settings.svg");
+  padding-inline-end: 4px;
+  fill: currentColor;
+}
+:is(#PanelUI-fxa-menu-secure-sync-settings > .toolbarbutton-icon) > .menu-icon,
+:is(#PanelUI-fxa-menu-secure-sync-settings > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/skin/icons/settings.svg");
+}
+
+#PanelUI-fxa-menu-secure-sync-add-device > .toolbarbutton-icon,
+#PanelUI-fxa-menu-all-devices-add-device > .toolbarbutton-icon {
+  -moz-context-properties: fill;
+  list-style-image: url("chrome://browser/skin/device-desktop.svg");
+  padding-inline-end: 4px;
+  fill: currentColor;
+}
+:is(#PanelUI-fxa-menu-secure-sync-add-device > .toolbarbutton-icon, #PanelUI-fxa-menu-all-devices-add-device > .toolbarbutton-icon) > .menu-icon,
+:is(#PanelUI-fxa-menu-secure-sync-add-device > .toolbarbutton-icon, #PanelUI-fxa-menu-all-devices-add-device > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/device-desktop.svg");
+}
+
+#PanelUI-fxa-menu-secure-sync-manage-devices > .toolbarbutton-icon,
+#PanelUI-fxa-menu-all-devices-manage-devices > .toolbarbutton-icon {
+  -moz-context-properties: fill;
+  list-style-image: url("chrome://browser/skin/device-phone.svg");
+  padding-inline-end: 4px;
+  fill: currentColor;
+}
+:is(#PanelUI-fxa-menu-secure-sync-manage-devices > .toolbarbutton-icon, #PanelUI-fxa-menu-all-devices-manage-devices > .toolbarbutton-icon) > .menu-icon,
+:is(#PanelUI-fxa-menu-secure-sync-manage-devices > .toolbarbutton-icon, #PanelUI-fxa-menu-all-devices-manage-devices > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/device-phone.svg");
+}
+
+#PanelUI-fxa-menu-secure-sync-device-missing > .toolbarbutton-icon,
+#PanelUI-fxa-menu-all-devices-device-missing > .toolbarbutton-icon {
+  -moz-context-properties: fill;
+  list-style-image: url("chrome://global/skin/icons/help.svg");
+  padding-inline-end: 4px;
+  fill: currentColor;
+}
+:is(#PanelUI-fxa-menu-secure-sync-device-missing > .toolbarbutton-icon, #PanelUI-fxa-menu-all-devices-device-missing > .toolbarbutton-icon) > .menu-icon,
+:is(#PanelUI-fxa-menu-secure-sync-device-missing > .toolbarbutton-icon, #PanelUI-fxa-menu-all-devices-device-missing > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/skin/icons/help.svg");
+}
+
+#PanelUI-fxa-device-view-all-tabs > .toolbarbutton-icon {
+  -moz-context-properties: fill;
+  list-style-image: url("chrome://browser/skin/synced-tabs.svg");
+  padding-inline-end: 4px;
+  fill: currentColor;
+}
+:is(#PanelUI-fxa-device-view-all-tabs > .toolbarbutton-icon) > .menu-icon,
+:is(#PanelUI-fxa-device-view-all-tabs > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/synced-tabs.svg");
+}
+
+#PanelUI-fxa-device-send-current-page > .toolbarbutton-icon {
+  -moz-context-properties: fill;
+  list-style-image: url("chrome://browser/skin/fxa/send.svg");
+  padding-inline-end: 4px;
+  fill: currentColor;
+}
+:is(#PanelUI-fxa-device-send-current-page > .toolbarbutton-icon) > .menu-icon,
+:is(#PanelUI-fxa-device-send-current-page > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/fxa/send.svg");
+}
+
 #appMenu_helpSwitchDevice > .toolbarbutton-icon {
   -moz-context-properties: fill;
   list-style-image: url("chrome://browser/skin/device-desktop.svg");
@@ -53,6 +149,32 @@
 :is(#PanelUI-fxa-menu-account-signout-button > .toolbarbutton-icon) > .menu-icon,
 :is(#PanelUI-fxa-menu-account-signout-button > .toolbarbutton-icon).menu-icon {
   content: url("chrome://global/skin/icons/close.svg");
+}
+
+#appMenu-create-profile-button > .toolbarbutton-icon {
+  width: 20px !important; /* Firefox sets 16px on this icon, which would leave no room for the padding */
+  -moz-context-properties: fill;
+  list-style-image: url("chrome://global/skin/icons/users.svg");
+  padding-inline-end: 4px;
+  fill: currentColor;
+}
+:is(#appMenu-create-profile-button > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu-create-profile-button > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://global/skin/icons/users.svg");
+}
+#appMenu-create-profile-button > .toolbarbutton-text {
+  padding-inline-start: 0 !important; /* Firefox puts a gap before the text of iconic items */
+}
+
+#appMenu-referrals-button > .toolbarbutton-icon {
+  -moz-context-properties: fill;
+  list-style-image: url("chrome://browser/skin/share.svg");
+  padding-inline-end: 4px;
+  fill: currentColor;
+}
+:is(#appMenu-referrals-button > .toolbarbutton-icon) > .menu-icon,
+:is(#appMenu-referrals-button > .toolbarbutton-icon).menu-icon {
+  content: url("chrome://browser/skin/share.svg");
 }
 
 #appMenu-new-tab-button2 > .toolbarbutton-icon {
