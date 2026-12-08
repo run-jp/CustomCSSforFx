@@ -88,9 +88,41 @@ Windows 11 実機の Firefox 158.0.1 と 157.0.1(en-US と ja)。A = 157 + `fire
 
 新しい検索バー(`#searchbar-new`、ツールバーに追加して確認)の候補の一覧も同じ 2 つの箱で描かれ、`urlbar_background_color_dark` で下半分が白のまま残っていた。色の 2 モジュールと `urlbar_border_roundness` を検索バーにも当てた(`7316a79`)。修正後は Nova 有効・無効とも、黒の上下、10px の角が上下で一致。`urlbar_restore_visible_border` は検索バーが開いているときは枠を付けないので、上下とも Firefox の枠のまま。
 
+## Nova 有効時の見た目(既定で有効の 3 モジュール)
+
+Nova 有効の Firefox に入れても、形(角の丸み、寸法)と色を Nova 無効のときと同じにする。どれも `@media -moz-pref("browser.nova.enabled")` の中だけで効き、Nova 無効では何も変えない。
+
+| ファイル | 内容 |
+| --- | --- |
+| `generalui/nova_classic_appearance.css`(userChrome) | `tools/nova_classic.py` が 158 のツリーから生成。ブラウザーの窓と、サイドバーのページ(`chrome://browser/content/sidebar/`)。Firefox の CSS で Nova の有無で値が変わる宣言を、Nova 無効の値に戻す。Firefox のカスケード順(レイヤー、詳細度、出現順)をそのまま並べ、詳細度 0(`:where()`)の `!important` で書く |
+| `generalui/nova_classic_appearance_content.css`(userContent) | 同じツールの `content`。about: ページ(設定、アドオン、プライベートブラウジング、Firefox View)。文書ごとに読み込むトークンの組を分ける |
+| `generalui/nova_classic_appearance_extra.css`(userChrome) | 生成で戻せないもの。Nova だけがツールバー群を切り抜く `overflow` |
+
+生成の規則:
+
+- テーマが root の `style` 属性に入れる変数(`LightweightThemeConsumer` と `ThemeVariableMap` の一覧、組み込みテーマの `theme_experiment`)は、属性に値があるときは上書きしない(Alpenglow などの色を保つ)。
+- 部品のトークン(`*.tokens.css` の `:root, :host`)は、その部品の要素(`moz-promo` など)にも書き、部品の CSS の `:host(...)` の上書き(`moz-promo[type="vibrant"]`)をその後に書く。
+- Nova 有効のプライベートウィンドウには Firefox が専用テーマ `firefox-privatewindow@mozilla.org` を付ける(Nova 無効では付けない)。その窓だけに、テーマの属性がないものとしたカスケードを書く。CCSS のモジュールのテーマ属性のセレクターには `tools/private_window_guard.py` で `:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))` を付けた(41 ファイル、515 か所。詳細度は変わらない)。
+
+実機確認(158.0.1、Nova 有効と無効の撮影の比較。差の割合は画面の画素):
+
+| 構成 | 結果 |
+| --- | --- |
+| 既定・ダーク・Alpenglow・ほか 12 構成(en)、既定・ダーク(ja) | ツールバー 2.2%、ほかの場面 0.3〜0.6%。差はアイコンの絵柄と文字の描画の揺れ。about:addons の 15%(ダーク 3%)は拡張機能が空のときの Nova だけの案内カード |
+| `urlbar` 構成 | 候補の 2 行表示は 1.4%(選択中の行の 1px とアイコン) |
+| ハイコントラスト(`ui.useAccessibilityTheme=1`) | 既定と同じ差だけ |
+| プライベートウィンドウ(要素ごとの計算済みスタイルの比較) | 差なし |
+| Nova 無効で、変更の前(`65bc281`)と後の比較(11 構成) | 差なし(Alpenglow の about:addons の文字は、同じ版どうしでも出る撮影の揺れ) |
+
+戻せない差(Firefox の仕組みによる):
+
+- アイコンの絵柄:Firefox の SVG が中で Nova と旧来の絵を切り替える。写しを読み込むと `context-fill` が効かず色が付かない。CCSS のアイコンの設定は使える。
+- 小さい窓の自動のコンパクト表示:Nova では、`browser.uidensity` を利用者が選んでいないとき、窓の高さが小さいと JS が `uidensity="compact"` を付ける(タブレットモードではタッチ)。カスタマイズの「密度」で「標準」を選ぶと止まる。
+- about:addons の案内カードなど、Nova だけにある新しい部品はそのまま。
+- 部品の Shadow DOM の中だけで使う CSS(管理センターの漏洩警告、IP 保護、アプリメニューの案内)は、セレクター(`.card`、`#container`)が窓全体に当たるため生成の対象にしていない。
+
 ## 未確認・判断待ち
 
-- Nova 有効のとき、既定の構成の見た目が Nova 無効と大きく違う(角の丸み、色、寸法)。対応の進め方は判断待ち。
 - #722 の文字の影は、依頼者の判断で「157・158 で再現せず、Firefox 側の描画の変化の可能性。修正不要」と記録した。
 
 ## 外部の報告
