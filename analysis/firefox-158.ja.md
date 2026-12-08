@@ -1,6 +1,6 @@
 # Firefox 157 → 158
 
-手順書 `docs/agent-procedure.ja.md` で進めている。調査のセッション(4 準備、5.1〜5.3、5.5 の A と B、7 外部の報告)と、修正のセッション(5.4、5.5 の修正後の検証、同じ型の洗い出し)まで。記録と公開(5.6〜5.8)は未着手。
+手順書 `docs/agent-procedure.ja.md` で進めている。調査のセッション(4 準備、5.1〜5.3、5.5 の A と B、7 外部の報告)と、修正のセッション(5.4、5.5 の修正後の検証、同じ型の洗い出し)まで。記録と公開(5.6〜5.8)は、記録と `master` への反映、タグの作成まで。push とリリースは依頼を待つ。
 
 ## 結論
 
@@ -77,7 +77,7 @@ Windows 11 実機の Firefox 158.0.1 と 157.0.1(en-US と ja)。A = 157 + `fire
 
 ## 外部の報告
 
-- Aris-t2/CustomCSSforFx の Discussions:2026-10 以降に更新があるのは #722 と #790。158 の報告は #722 の文字の影の 1 件(上の 9)。#722 の 161 の about:addons の報告は 158 では再現しない。153.5 ESR のアドレスバーの色の質問は ESR の追随の前なので扱わない。Issues は #797(157)が最新。この fork の Discussions は 0 件。
+- Aris-t2/CustomCSSforFx の Discussions:2026-10 以降に更新があるのは #722 と #790。158 の報告は #722 の文字の影の 1 件(上の 9)。#722 の 161 の about:addons の報告は 158 では再現しない。153.5 ESR のアドレスバーの色の質問は ESR の追随の前なので扱わない。Issues は #797(157)が最新。この fork の Discussions は 0 件。公開の前(2026-12-08 05 時 UTC)に見直し、Discussions・Issues とも新しい書き込みなし、この fork の Discussions・Issues も 0 件。
 - r/FirefoxCSS(`CustomCSSforFx` で検索、158 の公開期間 2026-10-13〜10-27 の投稿):「Vertical tab spacing?」(157、縦のタブの間隔。Firefox の不具合 bug 2077541 として報告され Nightly で修正)、「Help with CustomCSSforFx?」(サポートの場所の相談。ページ内検索バーが上に出なくなった件は 155 で修正済み)。158 の CCSS の不具合の報告は無し。
 
 ## 作業時間とトークン
@@ -85,3 +85,42 @@ Windows 11 実機の Firefox 158.0.1 と 157.0.1(en-US と ja)。A = 157 + `fire
 | 段階 | 時間 |
 | --- | --- |
 | 1. 調査(2026-12-08 00:25〜01:50 UTC) | 約 1 時間 25 分(check-step 9 分、撮影 40 分、suite と menu_sweep 13 分) |
+
+## 機械チェックの仕分け
+
+初回は `.work/out/firefox-158`(157 のタグの CSS)、修正後は `on-work/`(`318ccf4` の CSS)。どちらも生データを `analysis/raw/firefox-158/` に写した。
+
+| 項目 | 出どころ | 扱い | メモ |
+| --- | --- | --- | --- |
+| `#PanelUI-fxa-menu-setup-sync-button` | checks:gone | パッチ | アカウントのパネルから消えた。パッチ 4。修正後の実行には出ない |
+| `.urlbarView-body-inner` | checks:gone | パッチ | 候補の一覧が `.urlbarView` の直下になった。パッチ 2。修正後の実行には出ない |
+| `.urlbarView-body-outer` | checks:gone | パッチ | 同上。パッチ 2・4 |
+| `--tab-loading-fill` | checks:varuse | パッチ | `--tab-icon-fill-loading` に改名。パッチ 1 |
+| `--tab-loading-fill` | vardiff:overridden | パッチ | 同上。修正後の実行には出ない |
+| `addengines` | checks:attr | 影響なし | 増えた `toggleAttribute` はアドレスバーの検索モードの切り替えボタンの「+」の印。`browser.urlbar.unifiedSearchButton.always`(既定で無効)のときだけ付く。`searchbar_glassplus_indicator_hidden` の対象の古い検索バーの `[addengines=true]` は 157 と同じ |
+| `#back-button` | checks:hidden | 影響なし | 足されたのはミニウィンドウ(`:root[mini-window]`、`browser.mini-window.enabled` は既定で無効)の規則だけ |
+| `#forward-button` | checks:hidden | 影響なし | 同上 |
+| `#page-action-buttons` | checks:hidden | 影響なし | ミニウィンドウの規則と、入力中(`#urlbar[usertyping]`)に箱ごと隠す規則(157 は中の項目を隠していた)。CCSS は `urlbar_background_color` で背景を付けるだけ |
+| `#stop-reload-button` | checks:hidden | 影響なし | ミニウィンドウの規則だけ |
+| `#urlbar-container` | checks:hidden | 影響なし | 同上 |
+| `#back-button` | checks:layout | 影響なし | 同上(`display: none`) |
+| `#forward-button` | checks:layout | 影響なし | 同上 |
+| `#navigator-toolbox` | checks:layout | 影響なし | `position: absolute` はミニウィンドウの規則だけ |
+| `#stop-reload-button` | checks:layout | 影響なし | ミニウィンドウの規則だけ |
+| `.searchmode-switcher` | checks:layout | 影響なし | `position: absolute` は `.urlbar[variant-b]` の中だけ。`urlbar_searchmode_switcher_hidden` は `display: none` で隠す |
+| `--button-background-color-ghost-hover` | vardiff:borrowed | 実機で確認 | `tab_audio_icon` のホバーの色。Windows 用の上書きがなくなった。明るいタブの上ではほぼ同じ色(結論の 8) |
+| `--urlbar-border-radius` | vardiff:borrowed | 実機で確認 | 新しい文脈の値だけ。`custom_backforward_connected_to_location_bar` は修正後の計測(結論の 6)で 157 と同じ |
+| `--urlbar-component-gap` | vardiff:borrowed | パッチ | 158 で足された部品の間隔。パッチ 2 で `ac_popup_megabar_compact_results` と `identitybox_colors` が読む(修正後の実行だけ) |
+| `--button-background-color-hover` | vardiff:overridden | 影響なし | `addons_manager_alternative_appearance` が about:addons に自分の値を入れる。たどった先の色が変わっただけ。about:addons の撮影は配置の差なし |
+| `--button-font-size-small` | vardiff:overridden | 影響なし | 定義は同じで、たどった先の値が増えただけ。CCSS が入れるのは about:addons のボタン |
+| `--message-bar-background-color` | vardiff:overridden | 影響なし | 定義は同じ。about:addons の `.message-bar` が消え、解決した値がなくなった。CCSS は自分の値を入れる |
+| `--newtab-background-card` | vardiff:overridden | 影響なし | Firefox の値が 80% の半透明に。`aboutnewtab/dark_appearance` は自分の値を入れる |
+| `--page-nav-button-background-color-hover` | vardiff:overridden | 影響なし | 定義は同じで、たどった先の色(Nova)が変わっただけ。CCSS の 3 モジュールは自分の値を入れる |
+| `--tab-background-color-selected` | vardiff:overridden | 影響なし | 同上。タブの 4 モジュールは自分の値を入れる。タブ列の撮影と suite は 157 と同じ |
+| `--toolbar-field-border-color` | vardiff:overridden | 影響なし | Firefox の値が `--border-color-deemphasized` に。`urlbar_background_old_colors`(`_lwtheme`)は自分の値を入れる |
+| `--button-font-size` | vardiff:overridden | 影響なし | 新しい文脈の値だけが増えた |
+| `--button-icon-fill` | vardiff:overridden | 影響なし | 同上 |
+| `--button-padding` | vardiff:overridden | 影響なし | 同上 |
+| `--tab-icon-fill-loading` | vardiff:overridden | パッチ | パッチ 1 の新しい名前(修正後の実行だけ)。実機で `#0A84FF` |
+| `browser.theme.native-theme` | ledger:unresolved | 誤検出 | 157 と同じ。`firefox.js` に既定値がない |
+| `#sidebar-header` | pref:sidebar.updatedBookmarks.enabled:jshidden | 影響なし | 正式版では無効のまま(台帳)。設定を有効にした撮影 B → C は修正の差だけ |

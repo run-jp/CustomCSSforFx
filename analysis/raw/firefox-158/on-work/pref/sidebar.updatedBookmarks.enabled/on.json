@@ -1,0 +1,3373 @@
+{
+ "ids_removed": {
+  "DOH_ROLLOUT_CONFIRMATION": [
+   "browser/components/asrouter/modules/CFRMessageProvider.sys.mjs"
+  ],
+  "FACEBOOK_CONTAINER_3": [
+   "browser/components/asrouter/modules/CFRMessageProvider.sys.mjs"
+  ],
+  "FACEBOOK_CONTAINER_ADDON_A": [
+   "browser/components/asrouter/modules/CFRMessageProvider.sys.mjs"
+  ],
+  "GOOGLE_TRANSLATE_3": [
+   "browser/components/asrouter/modules/CFRMessageProvider.sys.mjs"
+  ],
+  "HEARTBEAT_TACTIC_2": [
+   "browser/components/asrouter/modules/CFRMessageProvider.sys.mjs"
+  ],
+  "HOMEPAGE_REMEDIATION_82": [
+   "browser/components/asrouter/modules/CFRMessageProvider.sys.mjs"
+  ],
+  "MILESTONE_MESSAGE": [
+   "browser/components/asrouter/modules/CFRMessageProvider.sys.mjs"
+  ],
+  "MILESTONE_MESSAGE_87": [
+   "browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs"
+  ],
+  "PERSONALIZED_CFR_MESSAGE": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "PREF_OBSERVER_MESSAGE_94": [
+   "browser/components/asrouter/modules/CFRMessageProvider.sys.mjs"
+  ],
+  "PanelUI-fxa-menu-setup-sync-button": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "PanelUI-fxa-menu-setup-sync-container": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "PanelUI-set-up-sync-separator": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "REDDIT_ENHANCEMENT_3": [
+   "browser/components/asrouter/modules/CFRMessageProvider.sys.mjs"
+  ],
+  "SAVE_LOGIN": [
+   "browser/components/asrouter/modules/CFRMessageProvider.sys.mjs"
+  ],
+  "UPDATE_LOGIN": [
+   "browser/components/asrouter/modules/CFRMessageProvider.sys.mjs"
+  ],
+  "WIKIPEDIA_CONTEXT_MENU_SEARCH_3": [
+   "browser/components/asrouter/modules/CFRMessageProvider.sys.mjs"
+  ],
+  "YOUTUBE_ENHANCE_3": [
+   "browser/components/asrouter/modules/CFRMessageProvider.sys.mjs"
+  ],
+  "acorn": [
+   "toolkit/content/license.html"
+  ],
+  "android": [
+   "toolkit/content/license.html"
+  ],
+  "angle": [
+   "toolkit/content/license.html"
+  ],
+  "apache": [
+   "toolkit/content/license.html"
+  ],
+  "apache-llvm": [
+   "toolkit/content/license.html"
+  ],
+  "appMenu-fxa-sign-in-promo-button": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "apple": [
+   "toolkit/content/license.html"
+  ],
+  "apple-password-rules-parser": [
+   "toolkit/content/license.html"
+  ],
+  "arm": [
+   "toolkit/content/license.html"
+  ],
+  "autocomplete-remove-record-button": [
+   "toolkit/components/satchel/AutocompleteRemoveRecord.sys.mjs"
+  ],
+  "babel": [
+   "toolkit/content/license.html"
+  ],
+  "babylon": [
+   "toolkit/content/license.html"
+  ],
+  "boost": [
+   "toolkit/content/license.html"
+  ],
+  "bsd2clause": [
+   "toolkit/content/license.html"
+  ],
+  "bsd3clause": [
+   "toolkit/content/license.html"
+  ],
+  "bspatch": [
+   "toolkit/content/license.html"
+  ],
+  "cairo": [
+   "toolkit/content/license.html"
+  ],
+  "cfr-button": [
+   "browser/base/content/navigator-toolbox.inc.xhtml"
+  ],
+  "cfr-label": [
+   "browser/base/content/navigator-toolbox.inc.xhtml"
+  ],
+  "cfr-label-container": [
+   "browser/base/content/navigator-toolbox.inc.xhtml"
+  ],
+  "cfr-notification-author": [
+   "browser/base/content/popup-notifications.inc.xhtml"
+  ],
+  "cfr-notification-footer": [
+   "browser/base/content/popup-notifications.inc.xhtml"
+  ],
+  "cfr-notification-footer-addon-info": [
+   "browser/base/content/popup-notifications.inc.xhtml"
+  ],
+  "cfr-notification-footer-empty-stars": [
+   "browser/base/content/popup-notifications.inc.xhtml"
+  ],
+  "cfr-notification-footer-filled-stars": [
+   "browser/base/content/popup-notifications.inc.xhtml"
+  ],
+  "cfr-notification-footer-learn-more-link": [
+   "browser/base/content/popup-notifications.inc.xhtml"
+  ],
+  "cfr-notification-footer-text": [
+   "browser/base/content/popup-notifications.inc.xhtml"
+  ],
+  "cfr-notification-footer-text-and-addon-info": [
+   "browser/base/content/popup-notifications.inc.xhtml"
+  ],
+  "cfr-notification-footer-users": [
+   "browser/base/content/popup-notifications.inc.xhtml"
+  ],
+  "cfr-notification-header": [
+   "browser/base/content/popup-notifications.inc.xhtml"
+  ],
+  "cfr-notification-header-image": [
+   "browser/base/content/popup-notifications.inc.xhtml"
+  ],
+  "cfr-notification-header-label": [
+   "browser/base/content/popup-notifications.inc.xhtml"
+  ],
+  "cfr-notification-header-link": [
+   "browser/base/content/popup-notifications.inc.xhtml"
+  ],
+  "cfr-notification-header-stack": [
+   "browser/base/content/popup-notifications.inc.xhtml"
+  ],
+  "chromium": [
+   "toolkit/content/license.html"
+  ],
+  "clocksEnabled": [
+   "browser/extensions/newtab/lib/AboutPreferences.sys.mjs"
+  ],
+  "codemirror": [
+   "toolkit/content/license.html"
+  ],
+  "codemirror6": [
+   "toolkit/content/license.html"
+  ],
+  "contextual-feature-recommendation": [
+   "browser/base/content/navigator-toolbox.inc.xhtml"
+  ],
+  "contextual-feature-recommendation-notification": [
+   "browser/base/content/popup-notifications.inc.xhtml"
+  ],
+  "crosswordEnabled": [
+   "browser/extensions/newtab/lib/AboutPreferences.sys.mjs"
+  ],
+  "cryptogams": [
+   "toolkit/content/license.html"
+  ],
+  "cta-menu-header-description": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "cubic-bezier": [
+   "toolkit/content/license.html"
+  ],
+  "customSettings": [
+   "browser/components/preferences/home.inc.xhtml"
+  ],
+  "d3": [
+   "toolkit/content/license.html"
+  ],
+  "dagre-d3": [
+   "toolkit/content/license.html"
+  ],
+  "diff": [
+   "toolkit/content/license.html"
+  ],
+  "directx": [
+   "toolkit/content/license.html"
+  ],
+  "dtoa": [
+   "toolkit/content/license.html"
+  ],
+  "dxcompiler-deps": [
+   "toolkit/content/license.html"
+  ],
+  "expat": [
+   "toolkit/content/license.html"
+  ],
+  "firebug": [
+   "toolkit/content/license.html"
+  ],
+  "firefox-logo": [
+   "toolkit/components/aboutpdf/content/aboutPDF.html"
+  ],
+  "firefoxHomeCategory": [
+   "browser/components/preferences/home.inc.xhtml"
+  ],
+  "gears-istumbler": [
+   "toolkit/content/license.html"
+  ],
+  "gfx-font-list": [
+   "toolkit/content/license.html"
+  ],
+  "google-bsd": [
+   "toolkit/content/license.html"
+  ],
+  "gyp": [
+   "toolkit/content/license.html"
+  ],
+  "halloc": [
+   "toolkit/content/license.html"
+  ],
+  "harfbuzz": [
+   "toolkit/content/license.html"
+  ],
+  "home-prefs-recent-activity-description": [
+   "browser/extensions/newtab/lib/SectionsManager.sys.mjs"
+  ],
+  "home-prefs-recent-activity-header": [
+   "browser/extensions/newtab/lib/SectionsManager.sys.mjs"
+  ],
+  "home-prefs-recommended-by-description-generic": [
+   "browser/extensions/newtab/lib/AboutPreferences.sys.mjs",
+   "browser/extensions/newtab/lib/SectionsManager.sys.mjs"
+  ],
+  "home-prefs-recommended-by-header-generic": [
+   "browser/extensions/newtab/lib/AboutPreferences.sys.mjs",
+   "browser/extensions/newtab/lib/SectionsManager.sys.mjs"
+  ],
+  "home-prefs-recommended-by-learn-more": [
+   "browser/extensions/newtab/lib/SectionsManager.sys.mjs"
+  ],
+  "home-prefs-weather-learn-more-link": [
+   "browser/extensions/newtab/lib/AboutPreferences.sys.mjs"
+  ],
+  "homeContentsGroup": [
+   "browser/components/preferences/home.inc.xhtml"
+  ],
+  "homeMode": [
+   "browser/components/preferences/home.inc.xhtml"
+  ],
+  "homePageUrl": [
+   "browser/components/preferences/home.inc.xhtml"
+  ],
+  "homePageUrlAutocomplete": [
+   "browser/components/preferences/home.inc.xhtml"
+  ],
+  "homepageAndNewWindowsOption": [
+   "browser/components/preferences/home.inc.xhtml"
+  ],
+  "homepageGroup": [
+   "browser/components/preferences/home.inc.xhtml"
+  ],
+  "hunspell-ee": [
+   "toolkit/content/license.html"
+  ],
+  "hunspell-en": [
+   "toolkit/content/license.html"
+  ],
+  "hunspell-lt": [
+   "toolkit/content/license.html"
+  ],
+  "hunspell-nl": [
+   "toolkit/content/license.html"
+  ],
+  "hunspell-ru": [
+   "toolkit/content/license.html"
+  ],
+  "icu": [
+   "toolkit/content/license.html"
+  ],
+  "immutable": [
+   "toolkit/content/license.html"
+  ],
+  "jemalloc": [
+   "toolkit/content/license.html"
+  ],
+  "jpnic": [
+   "toolkit/content/license.html"
+  ],
+  "jquery": [
+   "toolkit/content/license.html"
+  ],
+  "k_exp": [
+   "toolkit/content/license.html"
+  ],
+  "lgpl": [
+   "toolkit/content/license.html"
+  ],
+  "libcubeb": [
+   "toolkit/content/license.html"
+  ],
+  "libevent": [
+   "toolkit/content/license.html"
+  ],
+  "libffi": [
+   "toolkit/content/license.html"
+  ],
+  "libjingle": [
+   "toolkit/content/license.html"
+  ],
+  "libnestegg": [
+   "toolkit/content/license.html"
+  ],
+  "libsoundtouch": [
+   "toolkit/content/license.html"
+  ],
+  "libyuv": [
+   "toolkit/content/license.html"
+  ],
+  "lic-info": [
+   "toolkit/content/license.html"
+  ],
+  "listsEnabled": [
+   "browser/extensions/newtab/lib/AboutPreferences.sys.mjs"
+  ],
+  "llvm": [
+   "toolkit/content/license.html"
+  ],
+  "lodash": [
+   "toolkit/content/license.html"
+  ],
+  "logo-lockup": [
+   "toolkit/components/aboutpdf/content/aboutPDF.html"
+  ],
+  "logo-row": [
+   "toolkit/components/aboutpdf/content/aboutPDF.html"
+  ],
+  "mit": [
+   "toolkit/content/license.html"
+  ],
+  "mpl": [
+   "toolkit/content/license.html"
+  ],
+  "myspell": [
+   "toolkit/content/license.html"
+  ],
+  "newTabMode": [
+   "browser/components/preferences/home.inc.xhtml"
+  ],
+  "newTabsOption": [
+   "browser/components/preferences/home.inc.xhtml"
+  ],
+  "nicer": [
+   "toolkit/content/license.html"
+  ],
+  "node-md5": [
+   "toolkit/content/license.html"
+  ],
+  "nom": [
+   "toolkit/content/license.html"
+  ],
+  "nrappkit": [
+   "toolkit/content/license.html"
+  ],
+  "nrappkit-cont-1": [
+   "toolkit/content/license.html"
+  ],
+  "nrappkit-cont-2": [
+   "toolkit/content/license.html"
+  ],
+  "nrappkit-cont-3": [
+   "toolkit/content/license.html"
+  ],
+  "openvision": [
+   "toolkit/content/license.html"
+  ],
+  "openvr": [
+   "toolkit/content/license.html"
+  ],
+  "optional-notices": [
+   "toolkit/content/license.html"
+  ],
+  "other-notices": [
+   "toolkit/content/license.html"
+  ],
+  "pictureOfTheDayEnabled": [
+   "browser/extensions/newtab/lib/AboutPreferences.sys.mjs"
+  ],
+  "praton": [
+   "toolkit/content/license.html"
+  ],
+  "praton1": [
+   "toolkit/content/license.html"
+  ],
+  "privacyEnabled": [
+   "browser/extensions/newtab/lib/AboutPreferences.sys.mjs"
+  ],
+  "proprietary-notices": [
+   "toolkit/content/license.html"
+  ],
+  "prosemirror": [
+   "toolkit/content/license.html"
+  ],
+  "qcms": [
+   "toolkit/content/license.html"
+  ],
+  "qrcode-generator": [
+   "toolkit/content/license.html"
+  ],
+  "react": [
+   "toolkit/content/license.html"
+  ],
+  "react-redux": [
+   "toolkit/content/license.html"
+  ],
+  "recentSearchesEnabled": [
+   "browser/extensions/newtab/lib/AboutPreferences.sys.mjs"
+  ],
+  "redux": [
+   "toolkit/content/license.html"
+  ],
+  "restartButtonContainer": [
+   "browser/base/content/aboutRestartRequired.xhtml"
+  ],
+  "sctp": [
+   "toolkit/content/license.html"
+  ],
+  "skia": [
+   "toolkit/content/license.html"
+  ],
+  "snappy": [
+   "toolkit/content/license.html"
+  ],
+  "sports-widget-section": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "sports-widget-toggle": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "sportsWidgetEnabled": [
+   "browser/extensions/newtab/lib/AboutPreferences.sys.mjs"
+  ],
+  "stocksEnabled": [
+   "browser/extensions/newtab/lib/AboutPreferences.sys.mjs"
+  ],
+  "sunsoft": [
+   "toolkit/content/license.html"
+  ],
+  "superfasthash": [
+   "toolkit/content/license.html"
+  ],
+  "support-firefox": [
+   "browser/components/preferences/home.inc.xhtml",
+   "browser/extensions/newtab/lib/AboutPreferences.sys.mjs"
+  ],
+  "sync-description-text": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "sync-status-text": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "template-paneHome": [
+   "browser/components/preferences/home.inc.xhtml"
+  ],
+  "timer": [
+   "browser/extensions/newtab/lib/AboutPreferences.sys.mjs"
+  ],
+  "timerEnabled": [
+   "browser/extensions/newtab/lib/AboutPreferences.sys.mjs"
+  ],
+  "title-text": [
+   "browser/base/content/aboutRestartRequired.xhtml"
+  ],
+  "top": [
+   "toolkit/content/license.html"
+  ],
+  "twemoji": [
+   "toolkit/content/license.html"
+  ],
+  "ucal": [
+   "toolkit/content/license.html"
+  ],
+  "unicase": [
+   "toolkit/content/license.html"
+  ],
+  "unicode": [
+   "toolkit/content/license.html"
+  ],
+  "unicode-v3": [
+   "toolkit/content/license.html"
+  ],
+  "useBookmarkBtn": [
+   "browser/components/preferences/home.inc.xhtml"
+  ],
+  "useCurrentBtn": [
+   "browser/components/preferences/home.inc.xhtml"
+  ],
+  "v8": [
+   "toolkit/content/license.html"
+  ],
+  "validator": [
+   "toolkit/content/license.html"
+  ],
+  "vp8": [
+   "toolkit/content/license.html"
+  ],
+  "vtune": [
+   "toolkit/content/license.html"
+  ],
+  "weatherEnabled": [
+   "browser/extensions/newtab/lib/AboutPreferences.sys.mjs"
+  ],
+  "web-search": [
+   "browser/components/preferences/home.inc.xhtml",
+   "browser/extensions/newtab/lib/AboutPreferences.sys.mjs"
+  ],
+  "webrtc": [
+   "toolkit/content/license.html"
+  ],
+  "widgets-header-context-panel": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "x264": [
+   "toolkit/content/license.html"
+  ],
+  "xdg": [
+   "toolkit/content/license.html"
+  ],
+  "xiph": [
+   "toolkit/content/license.html"
+  ]
+ },
+ "ids_added": {
+  "CARD_STACK_SCREEN_1": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "CARD_STACK_SCREEN_2": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "CAROUSEL": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "PRIVATE_WINDOW_BASICS_SCREEN": [
+   "browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs"
+  ],
+  "PRIVATE_WINDOW_BASICS_SPOTLIGHT": [
+   "browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs"
+  ],
+  "REFRESH_REINSTALLED_PROFILE_INFOBAR": [
+   "browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs"
+  ],
+  "REFRESH_UNUSED_PROFILE_INFOBAR": [
+   "browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs"
+  ],
+  "TEST_HNT_CARD_STACK": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "WELCOME_BACK_SPOTLIGHT": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "about-private-browsing-mask-intro": [
+   "browser/components/privatebrowsing/content/aboutPrivateBrowsing.html"
+  ],
+  "ai-tasks-alert-error-condition-required": [
+   "browser/components/aiwindow/ui/components/agent-monitor-item/agent-monitor-item.mjs"
+  ],
+  "ai-tasks-alert-error-duplicate-url": [
+   "browser/components/aiwindow/ui/components/agent-monitor-item/agent-monitor-item.mjs"
+  ],
+  "ai-tasks-alert-error-invalid-url": [
+   "browser/components/aiwindow/ui/components/agent-monitor-item/agent-monitor-item.mjs"
+  ],
+  "ai-tasks-alert-error-max-urls": [
+   "browser/components/aiwindow/ui/components/agent-monitor-item/agent-monitor-item.mjs"
+  ],
+  "ai-tasks-alert-error-name-required": [
+   "browser/components/aiwindow/ui/components/agent-monitor-item/agent-monitor-item.mjs"
+  ],
+  "ai-tasks-alert-error-no-pages": [
+   "browser/components/aiwindow/ui/components/agent-monitor-item/agent-monitor-item.mjs"
+  ],
+  "appMenu-fxa-sign-in-promo-dismiss-button": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "appMenu-fxa-sign-in-promo-link": [
+   "browser/base/content/appmenu-viewcache.inc.xhtml"
+  ],
+  "autocomplete-delete-record-button": [
+   "toolkit/components/satchel/AutocompleteRemoveRecord.sys.mjs"
+  ],
+  "context-create-aitab": [
+   "browser/base/content/browser-context.inc.xhtml"
+  ],
+  "context-use-mini-window": [
+   "browser/base/content/browser-context.inc.xhtml"
+  ],
+  "context_createAITab": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "context_openTabInMiniWindow": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "copy-action-button": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "credit-card-label-with-security-code": [
+   "browser/extensions/formautofill/content/manageDialog.mjs"
+  ],
+  "details-toggle": [
+   "browser/base/content/aboutRestartRequired.xhtml"
+  ],
+  "feature-card": [
+   "toolkit/components/aboutpdf/content/aboutPDF.html"
+  ],
+  "feature-grid": [
+   "toolkit/components/aboutpdf/content/aboutPDF.html"
+  ],
+  "features-back": [
+   "toolkit/components/aboutpdf/content/aboutPDF.html"
+  ],
+  "features-cta": [
+   "toolkit/components/aboutpdf/content/aboutPDF.html"
+  ],
+  "features-heading": [
+   "toolkit/components/aboutpdf/content/aboutPDF.html"
+  ],
+  "features-intro": [
+   "toolkit/components/aboutpdf/content/aboutPDF.html"
+  ],
+  "features-view": [
+   "toolkit/components/aboutpdf/content/aboutPDF.html"
+  ],
+  "h-canceled": [
+   "browser/components/aiwindow/ui/components/agent-monitor-item/agent-monitor-item.stories.mjs"
+  ],
+  "h-met": [
+   "browser/components/aiwindow/ui/components/agent-monitor-item/agent-monitor-item.stories.mjs"
+  ],
+  "h-not-met": [
+   "browser/components/aiwindow/ui/components/agent-monitor-item/agent-monitor-item.stories.mjs"
+  ],
+  "h-rate-limit": [
+   "browser/components/aiwindow/ui/components/agent-monitor-item/agent-monitor-item.stories.mjs"
+  ],
+  "h-timeout": [
+   "browser/components/aiwindow/ui/components/agent-monitor-item/agent-monitor-item.stories.mjs"
+  ],
+  "main-heading": [
+   "toolkit/components/aboutpdf/content/aboutPDF.html"
+  ],
+  "main-view": [
+   "toolkit/components/aboutpdf/content/aboutPDF.html"
+  ],
+  "mini-window-audio-button": [
+   "browser/base/content/navigator-toolbox.inc.xhtml"
+  ],
+  "mini-window-button": [
+   "browser/components/customizableui/CustomizableWidgets.sys.mjs"
+  ],
+  "mini-window-cancel-button": [
+   "browser/components/screenshots/ScreenshotsOverlayChild.sys.mjs"
+  ],
+  "mini-window-close-button": [
+   "browser/base/content/navigator-toolbox.inc.xhtml"
+  ],
+  "mini-window-restore-button": [
+   "browser/base/content/navigator-toolbox.inc.xhtml"
+  ],
+  "more-actions-button": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "more-details": [
+   "browser/base/content/aboutRestartRequired.xhtml"
+  ],
+  "pause-button": [
+   "browser/components/aiwindow/ui/components/agent-monitor-item/agent-monitor-item.mjs"
+  ],
+  "pdf-notification": [
+   "toolkit/components/aboutpdf/content/aboutPDF.html"
+  ],
+  "pdfjs-document-properties-date-time-string": [
+   "toolkit/components/pdfjs/content/web/viewer.mjs"
+  ],
+  "pop": [
+   "browser/components/screenshots/ScreenshotsOverlayChild.sys.mjs"
+  ],
+  "private-window-basics": [
+   "browser/components/privatebrowsing/content/aboutPrivateBrowsing.html"
+  ],
+  "privateWindowBasicsLinkClick": [
+   "browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs",
+   "browser/components/privatebrowsing/content/aboutPrivateBrowsing.js"
+  ],
+  "reselect-button": [
+   "browser/components/screenshots/ScreenshotsOverlayChild.sys.mjs"
+  ],
+  "restoration-info": [
+   "browser/base/content/aboutRestartRequired.xhtml"
+  ],
+  "screenshots-component-mini-window-button": [
+   "browser/components/screenshots/ScreenshotsOverlayChild.sys.mjs"
+  ],
+  "screenshots-component-mini-window-cancel-button": [
+   "browser/components/screenshots/ScreenshotsOverlayChild.sys.mjs"
+  ],
+  "screenshots-component-reselect-button": [
+   "browser/components/screenshots/ScreenshotsOverlayChild.sys.mjs"
+  ],
+  "scroll-container": [
+   "toolkit/components/aboutpdf/content/aboutPDF.html"
+  ],
+  "search-action-button": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "sidebar-history-sort-by-most-visited": [
+   "browser/base/content/main-popupset.inc.xhtml"
+  ],
+  "solid-color-picker-label": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "split-view": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "tab-groups": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "tabGroupEditor_createAITab": [
+   "browser/components/tabbrowser/content/tabgroup-menu.js"
+  ],
+  "wallpaper-list-title": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "weatherStandalone": [
+   "browser/extensions/newtab/lib/AboutPreferences.sys.mjs"
+  ],
+  "your-images-add-label": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ]
+ },
+ "cssids_removed": {
+  "PanelUI-fxa-menu-setup-sync-button": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "ai-action-button": [
+   "browser/themes/shared/tabbrowser/content-area.css"
+  ],
+  "cfr-button": [
+   "browser/themes/shared/urlbar.css"
+  ],
+  "cfr-label": [
+   "browser/themes/shared/urlbar.css"
+  ],
+  "cfr-label-container": [
+   "browser/themes/shared/urlbar.css"
+  ],
+  "cfr-notification-feature-steps": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "cfr-notification-footer-addon-info": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "cfr-notification-footer-empty-stars": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "cfr-notification-footer-filled-stars": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "cfr-notification-footer-learn-more-link": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "cfr-notification-footer-spacer": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "cfr-notification-footer-text": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "cfr-notification-footer-text-and-addon-info": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "cfr-notification-footer-users": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "cfr-notification-header": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "cfr-notification-header-image": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "cfr-notification-header-label": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "cfr-notification-header-link": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "cfr-notification-header-stack": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "contextual-feature-recommendation": [
+   "browser/themes/shared/urlbar.css"
+  ],
+  "contextual-feature-recommendation-notification": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "cta-menu-header-description": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "firefox-logo": [
+   "toolkit/components/aboutpdf/content/aboutPDF.css"
+  ],
+  "homeContentsGroup": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "homepageAndNewWindowsOption": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "homepageGroup": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "logo-lockup": [
+   "toolkit/components/aboutpdf/content/aboutPDF.css"
+  ],
+  "logo-row": [
+   "toolkit/components/aboutpdf/content/aboutPDF.css"
+  ],
+  "restart": [
+   "browser/themes/shared/aboutRestartRequired.css"
+  ],
+  "text-container": [
+   "browser/themes/shared/aboutRestartRequired.css"
+  ]
+ },
+ "cssids_added": {
+  "appMenu-fxa-sign-in-promo-dismiss-button": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "enabledWarning": [
+   "browser/components/places/metadataViewer/interactionsViewer.css"
+  ],
+  "feature-card": [
+   "toolkit/components/aboutpdf/content/aboutPDF.css"
+  ],
+  "feature-grid": [
+   "toolkit/components/aboutpdf/content/aboutPDF.css"
+  ],
+  "features-back": [
+   "toolkit/components/aboutpdf/content/aboutPDF.css"
+  ],
+  "features-cta": [
+   "toolkit/components/aboutpdf/content/aboutPDF.css"
+  ],
+  "features-intro": [
+   "toolkit/components/aboutpdf/content/aboutPDF.css"
+  ],
+  "features-view": [
+   "toolkit/components/aboutpdf/content/aboutPDF.css"
+  ],
+  "main-view": [
+   "toolkit/components/aboutpdf/content/aboutPDF.css"
+  ],
+  "mini-window-audio-button": [
+   "browser/themes/shared/browser-shared.css",
+   "browser/themes/shared/toolbarbutton-icons.css",
+   "browser/themes/shared/toolbarbuttons.css"
+  ],
+  "mini-window-button": [
+   "browser/themes/shared/toolbarbutton-icons.css"
+  ],
+  "mini-window-close-button": [
+   "browser/themes/shared/browser-shared.css",
+   "browser/themes/shared/toolbarbutton-icons.css"
+  ],
+  "mini-window-restore-button": [
+   "browser/themes/shared/browser-shared.css",
+   "browser/themes/shared/toolbarbutton-icons.css"
+  ],
+  "more-details": [
+   "browser/themes/shared/aboutRestartRequired.css"
+  ],
+  "pdf-notification": [
+   "toolkit/components/aboutpdf/content/aboutPDF.css"
+  ],
+  "pdfFeaturesNotification": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "pop": [
+   "browser/components/screenshots/overlay/overlay.css"
+  ],
+  "scroll-container": [
+   "toolkit/components/aboutpdf/content/aboutPDF.css"
+  ],
+  "smartwindow-monitor-panel": [
+   "browser/themes/shared/smartwindowMonitor.css"
+  ]
+ },
+ "classes_removed": {
+  "PanelUI-fxa-menu-setup-sync": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "aitab-subhead": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-page.css"
+  ],
+  "cfr-doorhanger-large-icon": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "cfr-doorhanger-medium-icon": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "first-visit": [
+   "browser/themes/shared/identity-block/identity-block.css"
+  ],
+  "focus-timer-mode-group": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "from": [
+   "browser/components/aiwindow/ui/components/agent-monitor-item/agent-monitor-item.css"
+  ],
+  "homepage-button": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "homepage-buttons": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "message-bar": [
+   "browser/components/places/metadataViewer/interactionsViewer.css",
+   "toolkit/themes/shared/in-content/common-shared.css"
+  ],
+  "message-bar-button": [
+   "toolkit/themes/shared/in-content/common-shared.css"
+  ],
+  "message-bar-content": [
+   "toolkit/themes/shared/in-content/common-shared.css"
+  ],
+  "message-bar-description": [
+   "browser/themes/shared/preferences/preferences.css",
+   "toolkit/themes/shared/in-content/common-shared.css"
+  ],
+  "message-bar-icon": [
+   "browser/components/places/metadataViewer/interactionsViewer.css",
+   "toolkit/themes/shared/in-content/common-shared.css"
+  ],
+  "message-bar-warning": [
+   "toolkit/themes/shared/in-content/common-shared.css"
+  ],
+  "mission-message": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "monitor-value": [
+   "browser/components/aiwindow/ui/components/agent-monitor-item/agent-monitor-item.css"
+  ],
+  "now": [
+   "browser/components/aiwindow/ui/components/agent-monitor-item/agent-monitor-item.css"
+  ],
+  "popup-notification-secondary-button": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "privacy-count-number-a11y": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "section-checkbox": [
+   "browser/themes/shared/preferences/preferences.css"
+  ],
+  "status-chip": [
+   "browser/components/aiwindow/ui/components/agent-monitor-item/agent-monitor-item.css"
+  ],
+  "stocks-grid--loading": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "stocks-list--loading": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "sync-setup-description": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "sync-setup-icon": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "sync-setup-title": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "sync-status-container": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "sync-status-indicator": [
+   "browser/themes/shared/customizableui/panelUI-shared.css"
+  ],
+  "urlbarView-body-inner": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "urlbarView-body-outer": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ]
+ },
+ "classes_added": {
+  "ai-smart-form-fill-suggested-tabs": [
+   "browser/components/aiwindow/ui/components/ai-sff-tab-selector/ai-sff-tab-selector.css"
+  ],
+  "aitab-deemphasized": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-base.css"
+  ],
+  "aitab-delete-dialog": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-page-actions/aitab-page-actions.css"
+  ],
+  "aitab-delete-dialog-buttons": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-page-actions/aitab-page-actions.css"
+  ],
+  "aitab-delete-dialog-content": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-page-actions/aitab-page-actions.css"
+  ],
+  "aitab-header": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-header/aitab-header.css"
+  ],
+  "aitab-heading-1": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-base.css"
+  ],
+  "aitab-heading-2": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-base.css"
+  ],
+  "aitab-heading-3": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-base.css"
+  ],
+  "aitab-heading-4": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-base.css"
+  ],
+  "aitab-heading-5": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-base.css"
+  ],
+  "aitab-heading-6": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-base.css"
+  ],
+  "aitab-list": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-list/aitab-list.css"
+  ],
+  "aitab-list-group-heading": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-list/aitab-list.css"
+  ],
+  "aitab-list-groups": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-list/aitab-list.css"
+  ],
+  "aitab-list-intro": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-list/aitab-list.css"
+  ],
+  "aitab-list-item": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-list/aitab-list.css"
+  ],
+  "aitab-list-items": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-list/aitab-list.css"
+  ],
+  "aitab-list-title": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-list/aitab-list.css"
+  ],
+  "aitab-page-actions": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-page-actions/aitab-page-actions.css"
+  ],
+  "aitab-timeline": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-timeline/aitab-timeline.css"
+  ],
+  "aitab-timeline-date": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-timeline/aitab-timeline.css"
+  ],
+  "aitab-timeline-date-eyebrow": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-timeline/aitab-timeline.css"
+  ],
+  "aitab-timeline-date-label": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-timeline/aitab-timeline.css"
+  ],
+  "aitab-timeline-entry": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-timeline/aitab-timeline.css"
+  ],
+  "aitab-timeline-intro": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-timeline/aitab-timeline.css"
+  ],
+  "aitab-timeline-item": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-timeline/aitab-timeline.css"
+  ],
+  "aitab-timeline-item-description": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-timeline/aitab-timeline.css"
+  ],
+  "aitab-timeline-items": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-timeline/aitab-timeline.css"
+  ],
+  "aitab-title-subtext": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-header/aitab-header.css"
+  ],
+  "bookmark-folder-title": [
+   "browser/components/sidebar/sidebar-bookmark-list.css"
+  ],
+  "circle": [
+   "browser/components/privatebrowsing/content/private-browsing-mask-intro.css"
+  ],
+  "closer": [
+   "browser/themes/shared/aboutRestartRequired.css"
+  ],
+  "entry-page": [
+   "browser/themes/shared/identity-block/identity-block.css"
+  ],
+  "error-intro": [
+   "browser/themes/shared/aboutRestartRequired.css"
+  ],
+  "error-page-card": [
+   "browser/themes/shared/aboutRestartRequired.css"
+  ],
+  "feature": [
+   "toolkit/components/aboutpdf/content/aboutPDF.css"
+  ],
+  "feature-icon": [
+   "toolkit/components/aboutpdf/content/aboutPDF.css"
+  ],
+  "feature-icon-annotate": [
+   "toolkit/components/aboutpdf/content/aboutPDF.css"
+  ],
+  "feature-icon-comments": [
+   "toolkit/components/aboutpdf/content/aboutPDF.css"
+  ],
+  "feature-icon-details": [
+   "toolkit/components/aboutpdf/content/aboutPDF.css"
+  ],
+  "feature-icon-images": [
+   "toolkit/components/aboutpdf/content/aboutPDF.css"
+  ],
+  "feature-icon-organize": [
+   "toolkit/components/aboutpdf/content/aboutPDF.css"
+  ],
+  "feature-icon-presentation": [
+   "toolkit/components/aboutpdf/content/aboutPDF.css"
+  ],
+  "feature-icon-signatures": [
+   "toolkit/components/aboutpdf/content/aboutPDF.css"
+  ],
+  "feature-icon-view": [
+   "toolkit/components/aboutpdf/content/aboutPDF.css"
+  ],
+  "feature-text": [
+   "toolkit/components/aboutpdf/content/aboutPDF.css"
+  ],
+  "kit": [
+   "browser/components/privatebrowsing/content/private-browsing-mask-intro.css"
+  ],
+  "last-result": [
+   "browser/components/aiwindow/ui/components/agent-monitor-item/agent-monitor-item.css"
+  ],
+  "logo-lockup": [
+   "toolkit/components/aboutpdf/content/aboutPDF.css"
+  ],
+  "logo-row": [
+   "toolkit/components/aboutpdf/content/aboutPDF.css"
+  ],
+  "match": [
+   "browser/components/aiwindow/ui/components/agent-monitor-item/agent-monitor-item.css",
+   "browser/components/aiwindow/ui/components/agent-monitor-panel/agent-monitor-panel.css"
+  ],
+  "mini-window-revealed": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "monitor-empty": [
+   "browser/components/aiwindow/ui/components/agent-monitor-panel/agent-monitor-panel.css"
+  ],
+  "monitor-empty-description": [
+   "browser/components/aiwindow/ui/components/agent-monitor-panel/agent-monitor-panel.css"
+  ],
+  "monitor-empty-kit": [
+   "browser/components/aiwindow/ui/components/agent-monitor-panel/agent-monitor-panel.css"
+  ],
+  "monitor-empty-title": [
+   "browser/components/aiwindow/ui/components/agent-monitor-panel/agent-monitor-panel.css"
+  ],
+  "monitor-footer": [
+   "browser/components/aiwindow/ui/components/agent-monitor-panel/agent-monitor-panel.css"
+  ],
+  "monitor-footer-chevron": [
+   "browser/components/aiwindow/ui/components/agent-monitor-panel/agent-monitor-panel.css"
+  ],
+  "monitor-footer-count": [
+   "browser/components/aiwindow/ui/components/agent-monitor-panel/agent-monitor-panel.css"
+  ],
+  "monitor-footer-icon": [
+   "browser/components/aiwindow/ui/components/agent-monitor-panel/agent-monitor-panel.css"
+  ],
+  "monitor-footer-row": [
+   "browser/components/aiwindow/ui/components/agent-monitor-panel/agent-monitor-panel.css"
+  ],
+  "monitor-list-view": [
+   "browser/components/aiwindow/ui/components/agent-monitor-panel/agent-monitor-panel.css"
+  ],
+  "monitor-row-match-dot": [
+   "browser/components/aiwindow/ui/components/agent-monitor-panel/agent-monitor-panel.css"
+  ],
+  "monitor-row-meta": [
+   "browser/components/aiwindow/ui/components/agent-monitor-panel/agent-monitor-panel.css"
+  ],
+  "monitor-row-result": [
+   "browser/components/aiwindow/ui/components/agent-monitor-panel/agent-monitor-panel.css"
+  ],
+  "monitor-row-text": [
+   "browser/components/aiwindow/ui/components/agent-monitor-panel/agent-monitor-panel.css"
+  ],
+  "monitor-row-title": [
+   "browser/components/aiwindow/ui/components/agent-monitor-panel/agent-monitor-panel.css"
+  ],
+  "monitor-rows": [
+   "browser/components/aiwindow/ui/components/agent-monitor-panel/agent-monitor-panel.css"
+  ],
+  "monitor-section-label": [
+   "browser/components/aiwindow/ui/components/agent-monitor-panel/agent-monitor-panel.css"
+  ],
+  "required-note": [
+   "browser/components/aiwindow/ui/components/agent-monitor-item/agent-monitor-item.css"
+  ],
+  "resume-card": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-card/smartwindow-resume-card.css"
+  ],
+  "resume-card-action-button": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-card/smartwindow-resume-card.css"
+  ],
+  "resume-card-actions": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-card/smartwindow-resume-card.css"
+  ],
+  "resume-card-description": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-card/smartwindow-resume-card.css"
+  ],
+  "resume-card-dismiss": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-card/smartwindow-resume-card.css"
+  ],
+  "resume-card-dismiss-icon": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-card/smartwindow-resume-card.css"
+  ],
+  "resume-card-favicon": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-card/smartwindow-resume-card.css"
+  ],
+  "resume-card-favicons": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-card/smartwindow-resume-card.css"
+  ],
+  "resume-card-header": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-card/smartwindow-resume-card.css"
+  ],
+  "resume-card-tab-count": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-card/smartwindow-resume-card.css"
+  ],
+  "resume-card-title": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-card/smartwindow-resume-card.css"
+  ],
+  "resume-section-grid": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-section/smartwindow-resume-section.css"
+  ],
+  "resume-section-heading": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-section/smartwindow-resume-section.css"
+  ],
+  "resume-section-title": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-section/smartwindow-resume-section.css"
+  ],
+  "resume-section-toggle": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-section/smartwindow-resume-section.css"
+  ],
+  "searchmode-switcher-wordmark": [
+   "browser/themes/shared/urlbar.css"
+  ],
+  "spaces-config-input": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "spaces-thematic": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "stock-ticker--loading": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "stock-ticker-exchange": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "stocks-search-button": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "stocks-search-hint": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "stocks-watchlist-empty": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "stocks-watchlist-empty-image": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "stocks-watchlist-empty-text": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "tile-button": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "view-features": [
+   "toolkit/components/aboutpdf/content/aboutPDF.css"
+  ],
+  "wallpaper-grid": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "wallpaper-grid-row": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "widgets-row-ad": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "widgets-row-ad-cell": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ]
+ },
+ "vardefs_removed": {
+  "--aitab-page-max-width": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-page.css"
+  ],
+  "--cfr-active-color": [
+   "browser/themes/shared/urlbar.css"
+  ],
+  "--cfr-active-text-color": [
+   "browser/themes/shared/urlbar.css"
+  ],
+  "--cfr-animation-duration": [
+   "browser/themes/shared/urlbar.css"
+  ],
+  "--cfr-button-addons-icon": [
+   "browser/themes/shared/urlbar.css"
+  ],
+  "--cfr-button-features-icon": [
+   "browser/themes/shared/urlbar.css"
+  ],
+  "--cfr-button-highlights-icon": [
+   "browser/themes/shared/urlbar.css"
+  ],
+  "--confirm-border-radius": [
+   "browser/components/aiwindow/ui/components/ai-website-confirmation/ai-website-confirmation.css"
+  ],
+  "--header-image-background-color": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "--info-bar-margin-block-end": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css",
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--info-bar-margin-block-start": [
+   "browser/themes/shared/browser-shared.css",
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--info-bar-margin-inline": [
+   "browser/themes/shared/browser-shared.css",
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--message-bar-button-background-color": [
+   "toolkit/themes/shared/in-content/common-shared.css"
+  ],
+  "--message-bar-button-background-color-active": [
+   "toolkit/themes/shared/in-content/common-shared.css"
+  ],
+  "--message-bar-button-background-color-hover": [
+   "toolkit/themes/shared/in-content/common-shared.css"
+  ],
+  "--message-bar-text-color-warning": [
+   "toolkit/themes/shared/in-content/common-shared.css"
+  ],
+  "--popup-button-background-color": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "--short-notification-background": [
+   "browser/themes/shared/browser-colors.css"
+  ],
+  "--short-notification-gradient": [
+   "browser/themes/shared/browser-colors.css"
+  ],
+  "--sidebar-launcher-surface-color": [
+   "browser/themes/shared/sidebar.css"
+  ],
+  "--smartwindow-box-shadow": [
+   "browser/themes/addons/aiwindow-nova/aiwindow-theme-nova.css"
+  ],
+  "--tab-close-button-background-color": [
+   "browser/themes/shared/tabbrowser/tab.tokens.css"
+  ],
+  "--tab-close-button-background-color-active": [
+   "browser/themes/shared/tabbrowser/tab.tokens.css"
+  ],
+  "--tab-close-button-background-color-hover": [
+   "browser/themes/shared/tabbrowser/tab.tokens.css"
+  ],
+  "--tab-close-button-text-color": [
+   "browser/themes/shared/tabbrowser/tab.tokens.css"
+  ],
+  "--tab-close-button-text-color-active": [
+   "browser/themes/shared/tabbrowser/tab.tokens.css"
+  ],
+  "--tab-close-button-text-color-hover": [
+   "browser/themes/shared/tabbrowser/tab.tokens.css"
+  ],
+  "--tab-icon-end-margin": [
+   "browser/themes/shared/tabbrowser/tab.tokens.css",
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "--tab-inline-padding": [
+   "browser/themes/shared/tabbrowser/tab.tokens.css",
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "--tab-inner-inline-margin": [
+   "browser/themes/shared/tabbrowser/tab.tokens.css",
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "--tab-loading-fill": [
+   "browser/themes/shared/tabbrowser/tab.tokens.css"
+  ],
+  "--tab-overflow-clip-margin": [
+   "browser/themes/shared/tabbrowser/tab.tokens.css"
+  ],
+  "--tab-pinned-container-margin-inline-expanded": [
+   "browser/themes/shared/tabbrowser/tab.tokens.css"
+  ],
+  "--tab-pinned-expanded-background-width": [
+   "browser/themes/shared/tabbrowser/tab.tokens.css"
+  ],
+  "--tab-pinned-margin-inline-expanded": [
+   "browser/themes/shared/tabbrowser/tab.tokens.css"
+  ],
+  "--tab-vertical-block-margin": [
+   "browser/themes/shared/tabbrowser/tab.tokens.css"
+  ],
+  "--tab-vertical-inline-padding": [
+   "browser/themes/shared/tabbrowser/tab.tokens.css"
+  ],
+  "--warning-icon-bgcolor": [
+   "browser/themes/shared/browser-colors.css"
+  ]
+ },
+ "vardefs_added": {
+  "--ai-grouped-chip-container-border-end-end-radius": [
+   "browser/components/aiwindow/ui/components/ai-grouped-chip-container/ai-grouped-chip-container.css",
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-header/aitab-header.css"
+  ],
+  "--ai-grouped-chip-container-border-radius": [
+   "browser/components/aiwindow/ui/components/ai-grouped-chip-container/ai-grouped-chip-container.css",
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-header/aitab-header.css"
+  ],
+  "--ai-grouped-chip-container-padding": [
+   "browser/components/aiwindow/ui/components/ai-grouped-chip-container/ai-grouped-chip-container.css",
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-header/aitab-header.css"
+  ],
+  "--aitab-body": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-base.css"
+  ],
+  "--aitab-eyebrow-text-color": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-base.css"
+  ],
+  "--aitab-heading-1": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-base.css"
+  ],
+  "--aitab-heading-2": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-base.css"
+  ],
+  "--aitab-heading-3": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-base.css"
+  ],
+  "--aitab-heading-4": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-base.css"
+  ],
+  "--aitab-heading-5": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-base.css"
+  ],
+  "--aitab-heading-6": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-base.css"
+  ],
+  "--aitab-hero-bloom": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-header/aitab-header.css"
+  ],
+  "--aitab-hero-bloom-height": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-header/aitab-header.css"
+  ],
+  "--aitab-hero-bloom-hold": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-header/aitab-header.css"
+  ],
+  "--aitab-hero-bloom-width": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-header/aitab-header.css"
+  ],
+  "--aitab-hero-center": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-header/aitab-header.css"
+  ],
+  "--aitab-hero-fill": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-header/aitab-header.css"
+  ],
+  "--aitab-hero-radius": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-header/aitab-header.css"
+  ],
+  "--aitab-list-border-color": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-list/aitab-list.css"
+  ],
+  "--aitab-list-column-gap": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-list/aitab-list.css"
+  ],
+  "--aitab-list-column-min": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-list/aitab-list.css"
+  ],
+  "--aitab-list-group-gap": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-list/aitab-list.css"
+  ],
+  "--aitab-list-row-gap": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-list/aitab-list.css"
+  ],
+  "--aitab-list-row-split": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-list/aitab-list.css"
+  ],
+  "--aitab-subtitle-max-width": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-header/aitab-header.css"
+  ],
+  "--aitab-text-color-deemphasized": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-base.css"
+  ],
+  "--aitab-timeline-date-eyebrow-color": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-timeline/aitab-timeline.css"
+  ],
+  "--aitab-timeline-date-gutter": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-timeline/aitab-timeline.css"
+  ],
+  "--aitab-timeline-intro-gutter": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-timeline/aitab-timeline.css"
+  ],
+  "--aitab-timeline-item-gap": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-timeline/aitab-timeline.css"
+  ],
+  "--aitab-title-max-width": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-header/aitab-header.css"
+  ],
+  "--button-icon-content": [
+   "toolkit/components/aboutpdf/content/aboutPDF.css"
+  ],
+  "--card-stack-border": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "--card-stack-color-1": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "--card-stack-color-2": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "--card-stack-color-3": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "--card-stack-flare": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "--card-stack-flare-x": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "--card-stack-secondary-height": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "--card-stack-secondary-width": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "--icon-mask-color": [
+   "browser/components/privatebrowsing/content/private-browsing-mask-intro.css"
+  ],
+  "--info-bar-margin": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css",
+   "browser/themes/shared/browser-shared.css",
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--link-border-radius-focus": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css",
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--message-bar-close-margin-block-start": [
+   "toolkit/content/widgets/moz-message-bar/moz-message-bar.tokens.css"
+  ],
+  "--message-bar-close-margin-inline-end": [
+   "toolkit/content/widgets/infobar.css",
+   "toolkit/content/widgets/moz-message-bar/moz-message-bar.tokens.css"
+  ],
+  "--message-bar-content-padding-block": [
+   "toolkit/content/widgets/infobar.css",
+   "toolkit/content/widgets/moz-message-bar/moz-message-bar.tokens.css"
+  ],
+  "--message-bar-content-padding-inline": [
+   "toolkit/components/translations/content/about-translations.css",
+   "toolkit/content/widgets/infobar.css",
+   "toolkit/content/widgets/moz-message-bar/moz-message-bar.tokens.css"
+  ],
+  "--message-bar-icon-container-align-items": [
+   "toolkit/content/widgets/infobar.css",
+   "toolkit/content/widgets/moz-message-bar/moz-message-bar.tokens.css"
+  ],
+  "--message-bar-icon-container-border-radius-end-end": [
+   "toolkit/content/widgets/infobar.css",
+   "toolkit/content/widgets/moz-message-bar/moz-message-bar.tokens.css"
+  ],
+  "--message-bar-icon-container-border-radius-end-start": [
+   "toolkit/components/pdfjs/content/web/viewer.css",
+   "toolkit/components/translations/content/about-translations.css",
+   "toolkit/content/widgets/infobar.css",
+   "toolkit/content/widgets/moz-message-bar/moz-message-bar.tokens.css"
+  ],
+  "--message-bar-icon-container-border-radius-start-end": [
+   "toolkit/content/widgets/infobar.css",
+   "toolkit/content/widgets/moz-message-bar/moz-message-bar.tokens.css"
+  ],
+  "--message-bar-icon-container-border-radius-start-start": [
+   "browser/themes/shared/preferences/preferences.css",
+   "toolkit/components/pdfjs/content/web/viewer.css",
+   "toolkit/content/widgets/infobar.css",
+   "toolkit/content/widgets/moz-message-bar/moz-message-bar.tokens.css"
+  ],
+  "--message-bar-icon-container-padding-block-start": [
+   "toolkit/content/widgets/infobar.css",
+   "toolkit/content/widgets/moz-message-bar/moz-message-bar.tokens.css"
+  ],
+  "--mini-window-ease-emphasized": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "--mini-window-ease-standard": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "--mini-window-fade-duration": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "--mini-window-slide-duration": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "--mini-window-toolbar-background": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "--monitor-empty-background": [
+   "browser/components/aiwindow/ui/components/agent-monitor-panel/agent-monitor-panel.css"
+  ],
+  "--monitor-empty-border-color": [
+   "browser/components/aiwindow/ui/components/agent-monitor-panel/agent-monitor-panel.css"
+  ],
+  "--monitor-row-background": [
+   "browser/components/aiwindow/ui/components/agent-monitor-panel/agent-monitor-panel.css"
+  ],
+  "--monitor-row-background-new": [
+   "browser/components/aiwindow/ui/components/agent-monitor-panel/agent-monitor-panel.css"
+  ],
+  "--monitor-row-border-color": [
+   "browser/components/aiwindow/ui/components/agent-monitor-panel/agent-monitor-panel.css"
+  ],
+  "--resume-card-border-color": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-card/smartwindow-resume-card.css"
+  ],
+  "--resume-card-glow-color": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-card/smartwindow-resume-card.css"
+  ],
+  "--resume-section-heading-color": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-section/smartwindow-resume-section.css"
+  ],
+  "--resume-section-heading-weight": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-section/smartwindow-resume-section.css"
+  ],
+  "--search-card-overhang": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "--space-gap": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "--split-view-tab-strip-inset": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "--split-view-wrapper-inline-inset": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "--split-view-wrapper-padding": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "--stocks-empty-image-inline-size": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "--stocks-empty-text-inline-size": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "--tab-background-width-pinned-expanded": [
+   "browser/themes/shared/tabbrowser/tab.tokens.css"
+  ],
+  "--tab-container-margin-inline-pinned-expanded": [
+   "browser/themes/shared/tabbrowser/tab.tokens.css"
+  ],
+  "--tab-icon-fill-loading": [
+   "browser/themes/shared/tabbrowser/tab.tokens.css"
+  ],
+  "--tab-icon-margin-inline-end": [
+   "browser/themes/shared/tabbrowser/tab.tokens.css",
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "--tab-margin-block-vertical": [
+   "browser/themes/shared/tabbrowser/tab.tokens.css"
+  ],
+  "--tab-margin-inline-inner": [
+   "browser/themes/shared/tabbrowser/tab.tokens.css",
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "--tab-margin-inline-pinned-expanded": [
+   "browser/themes/shared/tabbrowser/tab.tokens.css"
+  ],
+  "--tab-margin-overflow-clip": [
+   "browser/themes/shared/tabbrowser/tab.tokens.css"
+  ],
+  "--tab-padding-inline": [
+   "browser/themes/shared/tabbrowser/tab.tokens.css",
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "--tab-padding-inline-vertical": [
+   "browser/themes/shared/tabbrowser/tab.tokens.css"
+  ],
+  "--tab-pinned-min-width": [
+   "browser/themes/shared/tabbrowser/tabs.css"
+  ],
+  "--toolbarbutton-background-color-disabled": [
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--toolbarbutton-icon-fill-active": [
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--toolbarbutton-icon-fill-hover": [
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--urlbar-button-row-visibility": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "--urlbar-card-display": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "--urlbar-card-padding-block-end": [
+   "browser/themes/shared/urlbar.css"
+  ],
+  "--urlbar-card-padding-block-start": [
+   "browser/themes/shared/urlbar.css"
+  ],
+  "--urlbar-card-padding-inline": [
+   "browser/themes/shared/urlbar.css"
+  ],
+  "--urlbar-card-row-gap": [
+   "browser/themes/shared/urlbar.css"
+  ],
+  "--urlbar-card-row-height": [
+   "browser/themes/shared/urlbar.css"
+  ],
+  "--urlbar-component-gap": [
+   "browser/themes/shared/urlbar.css"
+  ]
+ },
+ "words_gone": [
+  "---------------------",
+  "----------------------------------------------------------------------",
+  "---------------COPYING",
+  "---------COPYING",
+  "--2005",
+  "--aitab-page-max-width",
+  "--cfr-active-color",
+  "--cfr-active-text-color",
+  "--cfr-animation-duration",
+  "--cfr-button-addons-icon",
+  "--cfr-button-features-icon",
+  "--cfr-button-highlights-icon",
+  "--cfr-label-width",
+  "--confirm-border-radius",
+  "--dimension-300",
+  "--header-image-background-color",
+  "--info-bar-margin-block-end",
+  "--info-bar-margin-block-start",
+  "--info-bar-margin-inline",
+  "--message-bar-button-background-color",
+  "--message-bar-button-background-color-active",
+  "--message-bar-button-background-color-hover",
+  "--message-bar-text-color-warning",
+  "--popup-button-background-color",
+  "--short-notification-background",
+  "--short-notification-gradient",
+  "--sidebar-launcher-surface-color",
+  "--smartwindow-box-shadow",
+  "--tab-close-button-background-color",
+  "--tab-close-button-background-color-active",
+  "--tab-close-button-background-color-hover",
+  "--tab-close-button-text-color",
+  "--tab-close-button-text-color-active",
+  "--tab-close-button-text-color-hover",
+  "--tab-icon-end-margin",
+  "--tab-inline-padding",
+  "--tab-inner-inline-margin",
+  "--tab-loading-fill",
+  "--tab-overflow-clip-margin",
+  "--tab-pinned-container-margin-inline-expanded",
+  "--tab-pinned-expanded-background-width",
+  "--tab-pinned-margin-inline-expanded",
+  "--tab-vertical-block-margin",
+  "--tab-vertical-inline-padding",
+  "--warning-icon-bgcolor",
+  "AAAAAgAAJUHAAD7DgAAAQAAAPgBAAAIAAAABAAAAAAeAAAAAgAA5QAAAL0BAAADAAAAfAAAAAQAAAABAAAAgAMAAIAAAAAAAAAATAoAABMAAAAUAAAAFQAAABYAAAAXAAAAGAAAABkAAAAaAAAAGwAAAGgXAABYCgAAyAoAAE5TdDNfXzIxMF9fZnVuY3Rpb242X19mdW5jSU0xNENKQmlnMl9HUkRQcm9jRjE0RlhDT0RFQ19TVEFUVVNQTlMyXzI3UHJvZ3Jlc3NpdmVBcml0aERlY29kZVN0YXRlRUVGUzNfUlMyX1M1X0VFRQAwFwAA0AoAAE5TdDNfXzIxMF9fZnVuY3Rpb242X19iYXNlSUYxNEZYQ09ERUNfU1RBVFVTUjE0Q0pCaWcyX0dSRFByb2NQTlMzXzI3UHJvZ3Jlc3NpdmVBcml0aERlY29kZVN0YXRlRUVFRQBAFgAASAsAAAAAAACQCwAA3AsAAE0xNENKQmlnMl9HUkRQcm9jRjE0RlhDT0RFQ19TVEFUVVNQTlNfMjdQcm9ncmVzc2l2ZUFyaXRoRGVjb2RlU3RhdGVFRQAAAPAVAACYCwAARjE0RlhDT0RFQ19TVEFUVVNQTjE0Q0pCaWcyX0dSRFByb2MyN1Byb2dyZXNzaXZlQXJpdGhEZWNvZGVTdGF0ZUVFAAAwFwAA5AsAADE0Q0pCaWcyX0dSRFByb2M",
+  "AAPL",
+  "AAegAMACAACgAAMAAkABwAHAA8ABwAfAB8ADwAPAAcAAwAlmwAA93sAAAAAAADwBwAAEAAAAAYAAAAA",
+  "ABOUT_PREFERENCES",
+  "ADDONS_API_URL",
+  "AGEJEVAS",
+  "AGREE",
+  "AGREEMENT",
+  "ALBERTAS",
+  "ANGLE",
+  "ANYONE",
+  "APPENDIX",
+  "APPLE",
+  "APP_LICENSE_BLOCK",
+  "APP_LICENSE_BODY_BLOCK",
+  "APP_LICENSE_LIST_BLOCK",
+  "APP_LICENSE_PRODUCT_NAME",
+  "ATTEMPTS_PREF",
+  "Abramov",
+  "AcAAAwAAAANAAAADgAAAA8AAAAQAAAAaBcAAPAHAAAYCAAATjdmeGNvZGVjMTJfR0xPQkFMX19OXzExMEZheERlY29kZXJFAAAAADAXAAAABAAAAVYBAQEAATQCBgAAARgDCQAAwQoEDAAAIQUFHQAAIQImIQAAAVYHBgEAAVQIDgAAAUgJDgAAATgKDgAAATALEQAAASQMEgAAARwNFAAAARYdFQAAAVYPDgEAAVQQDgAAAVERDwAAAUgSEAAAATgTEQAAATQUEgAAATAVEwAAASgWEwAAASQXFAAAASIYFQAAARwZFgAAARgaFwAAARYbGAAAARQcGQAAARIdGgAAAREeGwAAwQofHAAAwQkgHQAAoQghHgAAIQUiHwAAQQQjIAAAoQIkIQAAIQIlIgAAQQEmIwAAEQEnJAAAhQAoJQAASQApJgAAJQAqJwAAFQArKAAACQAsKQAABQAtKgAAAQAtKwAAAVYuLgAAAAACAAAAAAAAAAQAAAAEAAAABgAAABQAAAAIAAAAVAAAAAwAAABUAQAAIAAAAFQRAAAAAAAAEQAAABIAAAAlm5UH5QAAAAEAAwDwB",
+  "Academia",
+  "Accordingly",
+  "Adler",
+  "Adrian",
+  "Agejevas",
+  "Albertas",
+  "Alex",
+  "Alexandru",
+  "Alf",
+  "Amir",
+  "Anton",
+  "Apache-2",
+  "Apple80211",
+  "Arase",
+  "Ashkenas",
+  "Attribution-NonCommercial-ShareAlike",
+  "BCPs",
+  "BEGIN--------------------",
+  "BOSTOCK",
+  "BOUND",
+  "BRK",
+  "BY-NC-SA-4",
+  "Babylon",
+  "Beckman",
+  "Behdad",
+  "Benjamin",
+  "Bldg",
+  "Bostock",
+  "Brad",
+  "Brouwer",
+  "BugMaster",
+  "Burmese",
+  "ByAAABkAAAAcAAAAHQAAAGJhZF92YXJpYW50X2FjY2VzcwB2ZWN0b3IAc3RkOjpiYWRfZnVuY3Rpb25fY2FsbABiYWRfYXJyYXlfbmV3X2xlbmd0aAAAAB4AAAAfAAAAIAAAACE",
+  "C-1",
+  "CATEGORY_ICONS",
+  "CC0",
+  "CFRMessageProvider",
+  "CFRPageActions",
+  "CFRUrlbarChiclet",
+  "CFR_M1",
+  "CFR_MESSAGES",
+  "CFR_MILESTONE_MESSAGE",
+  "CFR_SAVE_LOGIN",
+  "CFR_SOCIAL_TRACKING_PROTECTION",
+  "CFR_UPDATE_LOGIN",
+  "CLEANUP_COMPLETED",
+  "CLEANUP_COMPLETED_WITH_BUILTIN",
+  "CLEANUP_PREF",
+  "CLEANUP_UNKNOWN",
+  "CLICK_DOORHANGER",
+  "COMPANY",
+  "CONCERNING",
+  "CONTEXTUAL_SERVICES_PING_TYPES",
+  "CORP",
+  "CORPORATION",
+  "CREDITS",
+  "CRYPTOGAMS",
+  "Campbell",
+  "Carefully",
+  "Carl",
+  "CheckForBrokenChromeURL",
+  "Chih-Hao",
+  "Chiyoda-ku",
+  "Chris",
+  "Christopher",
+  "Cisco",
+  "Clamping",
+  "Clark",
+  "Clause",
+  "CodeMirror",
+  "ColorwayRemovalNotice",
+  "ColorwayThemeMigration",
+  "Considerations",
+  "Consortium",
+  "Copyrighy",
+  "CoreMessagingXP",
+  "Couprie",
+  "Crypto-JS",
+  "CubicBezierWidget",
+  "D3",
+  "DEFAULT_EXCLUDED_URL_PREFS",
+  "DELAY_BEFORE_EXPAND_MS",
+  "DIGITAL",
+  "DISTRIBUTE",
+  "DISTRIBUTING",
+  "DLabs",
+  "DOH_ROLLOUT_CONFIRMATION",
+  "Dagre-D3",
+  "Damien",
+  "Dan",
+  "DarwinObjectPtr",
+  "Derivative",
+  "Detaching",
+  "Developed",
+  "Diedrich",
+  "DirectXShaderCompiler",
+  "Distributable",
+  "DocumentCloud",
+  "Dug",
+  "Dutch",
+  "ENHANCEMENTS",
+  "EQUIPMENT",
+  "EditorEventListener",
+  "Editors",
+  "Enhancement",
+  "Enhancer",
+  "EnumerateInstallShortcuts",
+  "Equipment",
+  "Escobar",
+  "Esfahbod",
+  "Estonian",
+  "Eugene",
+  "Evans",
+  "ExceptionsManager",
+  "ExclusionChanged",
+  "Expat",
+  "ExtensionDoorhanger",
+  "FACEBOOK_CONTAINER_3",
+  "FACEBOOK_CONTAINER_ADDON_A",
+  "FACEBOOK_CONTAINER_PARAMS",
+  "FAQ",
+  "FILES",
+  "FOUNDATION",
+  "Fallbacks",
+  "FfiConverterTypeMozAdsContextIdProvider",
+  "Float16",
+  "FrameworkUdk",
+  "FreeType",
+  "GOOGLE_TRANSLATE_3",
+  "GOOGLE_TRANSLATE_PARAMS",
+  "GPLv2",
+  "GS_init",
+  "Gailly",
+  "Garrett-Glaser",
+  "Gay",
+  "Gears",
+  "Gebruikersgroep",
+  "Geoffroy",
+  "GetRenderedLabel",
+  "Glenn",
+  "Gramner",
+  "HEARTBEAT_TACTIC_2",
+  "HENDRICKS",
+  "HEREUNDER",
+  "HOMEPAGE_REMEDIATION_82",
+  "HOME_MODE_BLANK",
+  "HOME_MODE_CUSTOM",
+  "HOME_MODE_FIREFOX_HOME",
+  "HTMLDataListElement",
+  "HandshakeProtocol",
+  "Hara",
+  "HarfBuzz",
+  "Hat",
+  "Heine",
+  "Henderson",
+  "Hendricks",
+  "Henrik",
+  "Hideable",
+  "Hipp",
+  "Hsiao",
+  "Hsieh",
+  "Humaira",
+  "IBwBAL0",
+  "IBwYGBQUFBQQEBAQEBAQEAwMDAwMDAwMDAwMDAwMDAwICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ",
+  "ICC_H",
+  "ICOT",
+  "ICU4C",
+  "ICU4J",
+  "ICU4X",
+  "ICU4XChineseBasedCalendar",
+  "IEL",
+  "IHubProtocol",
+  "INC",
+  "INCLUSION_PREF",
+  "INFRINGEMENT",
+  "INSTALLING",
+  "IPADIC",
+  "IPPExceptionsManager",
+  "ISC",
+  "ITS",
+  "IgAAACIAAAAjAAAAIwAAACMAAAAjAAAAIwAAACMAAAAiAAAAIgAAACMAAAAiAAAAIgAAACIAAAAi",
+  "Infrastructure",
+  "InputStateManager",
+  "Insights",
+  "Institute",
+  "Investigative",
+  "Irene",
+  "IsInAutomation",
+  "JPNIC",
+  "JSONHubProtocol",
+  "Jason",
+  "Jean-loup",
+  "Jeff",
+  "Jeremy",
+  "KEVIN",
+  "Kamal",
+  "Karen",
+  "Kazuhiko",
+  "Keith",
+  "Knoll",
+  "Kokusai-Kougyou-Kanda",
+  "LGPLed",
+  "LUCENT",
+  "Lao-Dictionary",
+  "Lao-Dictionary-LICENSE",
+  "Lars",
+  "LeRoy",
+  "Lea",
+  "Lebedev",
+  "Legal",
+  "Lemberg",
+  "LibYuv",
+  "Libav",
+  "Libevent",
+  "Libtabe",
+  "Licence",
+  "Licensor",
+  "Lithuanian",
+  "Loopback",
+  "Loren",
+  "Lose",
+  "Lower-cased",
+  "Lucent",
+  "MAINTENANCE",
+  "MAX_RATING",
+  "MICHAEL",
+  "MILESTONE_MESSAGE",
+  "MILESTONE_MESSAGE_87",
+  "MIN_FRECENCY_THRESHOLD",
+  "MODIFICATIONS",
+  "MOZ_CLANG_RT_ASAN_LIB_PATH",
+  "MOZ_DXCOMPILER",
+  "MOZ_FONTATIONS",
+  "MOZ_INSTALL_TRACKING",
+  "MOZ_PERFETTO",
+  "MOZ_USE_LIBCXX",
+  "MOZ_ZUCCHINI",
+  "Machines",
+  "Maintaining",
+  "Marasteanu",
+  "Maria",
+  "Marti",
+  "Martin",
+  "Mathewson",
+  "Matt",
+  "Maxim",
+  "Maxime",
+  "Maynard",
+  "Mazieres",
+  "McArthur",
+  "McCutchen",
+  "McKenzie",
+  "Merritt",
+  "Microsystems",
+  "Miell",
+  "Mitrofanov",
+  "Modification",
+  "MonitorMatch",
+  "Mott",
+  "MozAdsContextIdProvider",
+  "MozAdsContextIdProviderImpl",
+  "MozInputBox",
+  "MySpell",
+  "NAIST",
+  "NDK",
+  "NEITHER",
+  "NEWTAB_ENABLED_PREF",
+  "NON-",
+  "NON-INFRINGEMENT",
+  "NOTICE",
+  "NS_ERROR_NET_EMPTY_RESPONSE",
+  "Nederlandstalige",
+  "Nicholas",
+  "Nick",
+  "Niels",
+  "Nilsson",
+  "Non-delayed",
+  "Non-universal",
+  "Novell",
+  "Nullsoft",
+  "OBLIGATION",
+  "OFFER_PROFILE_RESET_INTERVAL_MS",
+  "ONNX_AVAILABILITY_REPORTED_PREF",
+  "ONNX_RUNTIME",
+  "OPENVISION",
+  "ORG",
+  "OSSupport",
+  "OWNER",
+  "Olli",
+  "OpenTaal",
+  "OpenVR",
+  "OpenVision",
+  "Operating",
+  "PARTIAL",
+  "PERMISSION",
+  "PERSONALIZED_CFR_MESSAGE",
+  "POCKET_SPOCS",
+  "POPUP_NOTIFICATION_ID",
+  "PREFS_FOR_SETTINGS",
+  "PREF_MATCHES",
+  "PREF_OBSERVER_MESSAGE_94",
+  "PREF_SPOCS_CLEAR_ENDPOINT",
+  "Packard",
+  "PageActionMap",
+  "Pai-Hsiang",
+  "PanelUI-fxa-menu-setup-sync",
+  "PanelUI-fxa-menu-setup-sync-button",
+  "PanelUI-fxa-menu-setup-sync-container",
+  "PanelUI-set-up-sync-separator",
+  "Pankratov",
+  "Parakey",
+  "PartnerLinkAttribution",
+  "Parviainen",
+  "PdfFeaturesNotification",
+  "Penoff",
+  "Percival",
+  "Pettitt",
+  "Procedure",
+  "Proprietary",
+  "Provos",
+  "PublicddonMa",
+  "QS_BLOCK",
+  "QS_IMPRESSION",
+  "QS_SELECTION",
+  "RATIONALE",
+  "REDDIT_ENHANCEMENT_3",
+  "REDDIT_ENHANCEMENT_PARAMS",
+  "REPRESENTATION",
+  "REPRODUCTION",
+  "REQUEST_PAGE_EVENT",
+  "RESET_DEFAULTS_BUTTON_ENABLED",
+  "RFC3979",
+  "RFC5378",
+  "Randall",
+  "Randers-Pehrson",
+  "React-Redux",
+  "RecommendationMap",
+  "Reporters",
+  "RequestPage",
+  "Reruns",
+  "Resig",
+  "Resonance",
+  "Reveman",
+  "Robert",
+  "Robin",
+  "Roosikrantsi",
+  "RuAAAAAAAAaBUAACgAAAApAAAAKgAAACsAAAAsAAAAaBcAABAWAAAIFQAATjEwX19jeHhhYml2MTIwX19zaV9jbGFzc190eXBlX2luZm9FAAAAAAAAAACcFQAAKAAAAC0AAAAqAAAAKwAAAC4AAAAAAAAAlBYAAAIAAAAvAAAAMAAAAFN0OWV4Y2VwdGlvbgAAAABoFwAAhBYAAIgXAABTdDliYWRfYWxsb2MAAAAAaBcAAKAWAAB4FgAAU3QyMGJhZF9hcnJheV9uZXdfbGVuZ3RoAAAAAAAAAADQFgAAAQAAADEAAAAyAAAAaBcAANwWAACIFwAAU3QxMWxvZ2ljX2Vycm9yAAAAAAAAFwAAAQAAADMAAAAyAAAAaBcAAAwXAADQFgAAU3QxMmxlbmd0aF9lcnJvcgAAAAAwFwAAUBcAAAAAAAAIFQAAKAAAADQAAAAqAAAAKwAAADUAAAA2AAAANwAAADgAAABTdDl0eXBlX2luZm8AAAAAAAAAAAQWAAAoAAAAOQAAACoAAAArAAAANQAAADoAAAA7AAAAPAAAADAXAABoFg",
+  "Ruengeler",
+  "Rusin",
+  "Russian",
+  "SAVE_LOGIN",
+  "SCTP",
+  "SPECIFICALLY",
+  "SPONSORED_TOP_SITES",
+  "SPY",
+  "STARS_WIDTH",
+  "SUMO_BASE_URL",
+  "SUNSOFT",
+  "SUPPORT",
+  "Schultz",
+  "Sciences",
+  "Scriptable",
+  "Sean",
+  "Securely",
+  "Seggelmann",
+  "Sharon",
+  "Simon",
+  "Sinica",
+  "Skia",
+  "Slava",
+  "Snappy",
+  "Somewhere",
+  "SoundTouch",
+  "SpecialSystemDirectory",
+  "Spellchecking",
+  "Stewart",
+  "Stratford",
+  "Stribley",
+  "SuSE",
+  "Suite",
+  "SunSoft",
+  "SuperFastHash",
+  "Swedish",
+  "Szekely",
+  "TEST_VERSION",
+  "TEST_VERSION_PREF",
+  "TOPSITES_IMPRESSION",
+  "TOPSITES_SELECTION",
+  "TXT",
+  "TaBE",
+  "Tagger",
+  "Tallinn",
+  "TaskBar",
+  "Technologies",
+  "TestSpan",
+  "Tex",
+  "TextMessageFormat",
+  "Third-Party",
+  "Tickers",
+  "Trademarks",
+  "TransGaming",
+  "Trolltech",
+  "Tsai",
+  "Tuexen",
+  "Turner",
+  "Twemoji",
+  "UNEQUIVOCALLY",
+  "UPDATES",
+  "UPDATE_LOGIN",
+  "USC",
+  "Uchi-Kanda",
+  "Underscore",
+  "Urbana-Champaign",
+  "V-",
+  "VP8",
+  "VTune",
+  "Verou",
+  "Vorbach",
+  "WHATWG",
+  "WIDE",
+  "WIDGET_SPORTS",
+  "WIKIPEDIA_CONTEXT_MENU_SEARCH_3",
+  "WIKIPEDIA_CONTEXT_MENU_SEARCH_PARAMS",
+  "WINDOW_HIDEABLE_FEATURES",
+  "Watson",
+  "Watt",
+  "Werner",
+  "Wifi",
+  "Wilson",
+  "Windowing",
+  "WindowsAppRuntime",
+  "X-Region",
+  "X-Source",
+  "X-Target-URL",
+  "XFree86",
+  "Xiph",
+  "Y-272",
+  "Y-368",
+  "Y-80",
+  "YOUR_IMAGES_COLUMNS",
+  "YOUTUBE_ENHANCE_3",
+  "YOUTUBE_ENHANCE_PARAMS",
+  "Yegorushkin",
+  "Zack",
+  "__mozLabelCssAdded",
+  "_autoFocus",
+  "_blockMessage",
+  "_cfrUrlbarButtonClick",
+  "_changedHomeTabDefaultPrefs",
+  "_clearScheduledStateChanges",
+  "_collapse",
+  "_createElementAndAppend",
+  "_dispatchCFRAction",
+  "_dispatchImpression",
+  "_doPopupItemEnabling",
+  "_doPopupItemEnablingSpell",
+  "_executeNotifierAction",
+  "_expand",
+  "_fetchLatestAddonVersion",
+  "_getSandboxData",
+  "_getSecurityAppData",
+  "_getTabsForHomePage",
+  "_getVisibleElement",
+  "_handleHomePageOverrides",
+  "_initUI",
+  "_isBlankPage",
+  "_isHomePageDefaultValue",
+  "_isTabAboutPreferencesOrSettings",
+  "_loadTestFont",
+  "_maybeOfferProfileReset",
+  "_monitorCountForTelemetry",
+  "_outside_",
+  "_popupStateChange",
+  "_prepareFontLoadEvent",
+  "_queueLoadingCallback",
+  "_renderCustomSettings",
+  "_renderHomepageMode",
+  "_renderMilestonePopup",
+  "_renderPopup",
+  "_renderSecondaryButtonAction",
+  "_resetProfileNotification",
+  "_searchFetch",
+  "_setAddonRating",
+  "_setHomePageToBookmarkClosed",
+  "_setInputDisabledStates",
+  "_setMenuItemVisibility",
+  "_spellCheckInitialized",
+  "_updateMenuInterface",
+  "_updateUseCurrentButton",
+  "a-2147483617",
+  "a-4883",
+  "a-q",
+  "a280-b359-4e26-95b0-adec5915a854",
+  "a50d61ca-d27b-437a-8b52-5fd801a0a88b",
+  "a79fafce-8da6-4685-923f-7ba1015b8748",
+  "a802b5a-eeab-11e2-a41d-b0096288709b",
+  "aboutLicense",
+  "acorn",
+  "activeThemeUninstalled",
+  "activeThemeUninstalling",
+  "active_color",
+  "active_text_color",
+  "activity-stream-cfr-pdf",
+  "addExclusion",
+  "addRecommendation",
+  "addon-install-downloading",
+  "addonCompatibilityCheckEnabled",
+  "addon_recommendation",
+  "addrs",
+  "adrianheine",
+  "ai-tasks-alert-error-http-only",
+  "aist-nara",
+  "aitab-subhead",
+  "alexei",
+  "alf",
+  "allowcrossoriginiframe",
+  "alt_anchor_id",
+  "amo_url",
+  "amzn_2020_a1",
+  "android_video_capture",
+  "anonmized",
+  "anonmyzing",
+  "anonymizing",
+  "anyUnder",
+  "aom",
+  "apache-llvm",
+  "appMenu-fxa-sign-in-promo-button",
+  "apple-password-rules-parser",
+  "appmenu-fxa-setup-sync-new",
+  "appmenu-fxa-sign-in-promo-button",
+  "appmenu-fxa-sign-in-promo-heading",
+  "appmenu-fxa-sign-in-promo-message",
+  "appmenuitem-fxa-sync-off-description",
+  "appmenuitem-fxa-sync-off-title",
+  "appreciate",
+  "appro",
+  "appropriateness",
+  "arc4module",
+  "argString",
+  "ariaCheckedAttribute",
+  "ariaExpandedAttribute",
+  "ariaHasPopupAttribute",
+  "ariaLabelAttribute",
+  "ariaPressedAttribute",
+  "array-init",
+  "arrayref",
+  "attributionAbort",
+  "attributionFailure",
+  "attributionSuccess",
+  "attributionURL",
+  "attributionUrl",
+  "aural",
+  "authorText",
+  "authorship",
+  "autocomplete-remove-address-title",
+  "autocomplete-remove-password-title",
+  "autocomplete-remove-payment-method-title",
+  "autocomplete-remove-record-button",
+  "b-33",
+  "b1bf0b6-a1b9-42b0-b75d-252036438bdc",
+  "b384b75c-c978-4c4d-b3cf-62a82d8f8f12",
+  "babylon",
+  "baseprofiler",
+  "bb1b80be-e6b3-40a1-9b6e-9d4073343f0b",
+  "bears",
+  "beautify-js",
+  "beckman",
+  "binary-components",
+  "bincode",
+  "bindgen",
+  "bitshresult",
+  "blockedCount",
+  "blocklistEnabled",
+  "bod",
+  "bodyFallback",
+  "browser-languages-error",
+  "bsd-license",
+  "bsd2clause",
+  "bsd3clause",
+  "bspatch",
+  "bufferB",
+  "bufferG",
+  "bufferR",
+  "buildOptionListForChildren",
+  "builtinColorwayThemeFound",
+  "burmesedict",
+  "byteorder",
+  "c-p",
+  "c-tsai4",
+  "c623",
+  "c63d15c-b4d9-43bd-b223-37f0a1f22e2a",
+  "c866df-82ea-489c-83c7-df6d0662d893",
+  "cachedFragments",
+  "calcWidth",
+  "calendrical_calculations",
+  "campaignID",
+  "canUseWindow",
+  "canonware",
+  "casper",
+  "catchable",
+  "cda9ce6-7893-4f47-ac70-a65215cec288",
+  "cf918d2-f4ea-4b4f-b34e-455283fef19f",
+  "cfr-button",
+  "cfr-button-fade-through-active-color",
+  "cfr-doorhanger-bookmark-fxa-body-2",
+  "cfr-doorhanger-doh-body",
+  "cfr-doorhanger-doh-header",
+  "cfr-doorhanger-doh-primary-button-2",
+  "cfr-doorhanger-doh-secondary-button",
+  "cfr-doorhanger-extension-author",
+  "cfr-doorhanger-extension-cancel-button",
+  "cfr-doorhanger-extension-heading",
+  "cfr-doorhanger-extension-learn-more-link",
+  "cfr-doorhanger-extension-manage-settings-button",
+  "cfr-doorhanger-extension-never-show-recommendation",
+  "cfr-doorhanger-extension-notification2",
+  "cfr-doorhanger-extension-ok-button",
+  "cfr-doorhanger-extension-rating",
+  "cfr-doorhanger-extension-sumo-link",
+  "cfr-doorhanger-feature-notification",
+  "cfr-doorhanger-fxa-close-btn-tooltip",
+  "cfr-doorhanger-large-icon",
+  "cfr-doorhanger-medium-icon",
+  "cfr-doorhanger-milestone-close-button",
+  "cfr-doorhanger-milestone-heading2",
+  "cfr-doorhanger-milestone-ok-button",
+  "cfr-label",
+  "cfr-label-container",
+  "cfr-message-provider",
+  "cfr-notification-author",
+  "cfr-notification-feature-steps",
+  "cfr-notification-footer",
+  "cfr-notification-footer-addon-info",
+  "cfr-notification-footer-empty-stars",
+  "cfr-notification-footer-filled-stars",
+  "cfr-notification-footer-learn-more-link",
+  "cfr-notification-footer-spacer",
+  "cfr-notification-footer-text",
+  "cfr-notification-footer-text-and-addon-info",
+  "cfr-notification-footer-users",
+  "cfr-notification-header",
+  "cfr-notification-header-image",
+  "cfr-notification-header-label",
+  "cfr-notification-header-link",
+  "cfr-notification-header-stack",
+  "cfr-recommendation-state",
+  "cfr-save-login",
+  "cfr-update-login",
+  "cfrHeartbeat",
+  "cfr_doorhanger",
+  "cfr_urlbar_chiclet",
+  "cfrpopupnotificationanchor",
+  "chasen",
+  "check-home-page-controlled",
+  "chiclet_open_url",
+  "choose-bookmark",
+  "chrome-scoped",
+  "citi",
+  "cjdict",
+  "clearMatches",
+  "clearRecommendations",
+  "clickNewtab",
+  "clickUrlbar",
+  "click_type",
+  "cm_mode_ruby",
+  "code-path",
+  "codemirror6",
+  "cohara87",
+  "collator_bench",
+  "colorway",
+  "colorway-builtin-themes-cleanup",
+  "colorway-removal-notice",
+  "colorway-removal-notice-button",
+  "colorway-removal-notice-learn-more",
+  "colorway-removal-notice-message",
+  "colorway-theme-migration",
+  "colorwayNotice",
+  "colorways",
+  "colorwy",
+  "commencement",
+  "comment_test",
+  "commercially",
+  "competent",
+  "complying",
+  "component-emitter",
+  "concept-select-option-list",
+  "constructStiched",
+  "constructStichedFn",
+  "contain-facebook",
+  "contentGroup",
+  "contextIdProvider",
+  "contextual-feature-recommendation",
+  "contextual-feature-recommendation-notification",
+  "contravene",
+  "contribution_quickref",
+  "contributory",
+  "controllingExtension",
+  "copyleft",
+  "corpora",
+  "correctme",
+  "counterclaim",
+  "courtesy",
+  "createAppend",
+  "cross-",
+  "cross-claim",
+  "cryptogams",
+  "cta-menu-header-description",
+  "cups",
+  "curve25519_32",
+  "customSettings",
+  "customSettingsContainerEl",
+  "customUrlEl",
+  "customWallpaperLibrary",
+  "customary",
+  "d-31",
+  "d-I",
+  "dac8a935-4775-4918-9205-5c0600087dc4",
+  "dagre-d3",
+  "darkshikari",
+  "das",
+  "data-cfr-icon",
+  "data-focus-target",
+  "data-kind",
+  "data-notification-bucket",
+  "data-notification-category",
+  "data-preference-related",
+  "dav1d",
+  "dbm",
+  "dc8f61ab-5e98-4027-98ef-bb2ff6060d71",
+  "dealings",
+  "debounceDelay",
+  "debroqueville",
+  "defaultSecondaryEvent",
+  "descString",
+  "descended",
+  "descripton",
+  "design-tokens",
+  "detailHbox",
+  "detailVbox",
+  "devel",
+  "dictionariesMenu",
+  "directors",
+  "directx",
+  "disclaims",
+  "discretely",
+  "discussing",
+  "dismissTitle",
+  "djm",
+  "dom-helpers",
+  "domestic",
+  "dtoa",
+  "dual",
+  "dugsong",
+  "dxcompiler",
+  "dxcompiler-deps",
+  "dxil",
+  "e-98cb-472b-9c13-f6849d34d6b8",
+  "e-j",
+  "e-p",
+  "e10sEnabled",
+  "e10sMultiProcesses",
+  "e20e0de5-1667-4df4-bd69-705720e37391",
+  "e26ae9-e9c1-477c-80a6-99934212f2fe",
+  "e91",
+  "eBQAAAsAAAAkAAAAJQAAAGgXAACEFAAAiBcAAE5TdDNfXzIxN2JhZF9mdW5jdGlvbl9jYWxsRQAAAAAAtBQAAAIAAAAmAAAAJwAAAGgXAADAFAAAiBcAAFN0MThiYWRfdmFyaWFudF9hY2Nlc3MAAGgXAADkFAAAIBcAAE4xMF9fY3h4YWJpdjExNl9fc2hpbV90eXBlX2luZm9FAAAAAGgXAAAUFQAA2BQAAE4xMF9fY3h4YWJpdjExN19fY2xhc3NfdHlwZV9pbmZvRQAAAGgXAABEFQAA2BQAAE4xMF9fY3h4YWJpdjExN19fcGJhc2VfdHlwZV9pbmZvRQAAAGgXAAB0FQAA2BQAAE4xMF9fY3h4YWJpdjEyMF9fZnVuY3Rpb25fdHlwZV9pbmZvRQAAAABoFwAAqBUAADgVAABOMTBfX2N4eGFiaXYxMjlfX3BvaW50ZXJfdG9fbWVtYmVyX3R5cGVfaW5mb0U",
+  "eClipboard",
+  "eager-match",
+  "eb07633057d66ab25f9db4c5900eeb6913da7579",
+  "ebf47fc8-01d8-4dba-aa04-2118402f4b20",
+  "ecl",
+  "ecp_secp384r1",
+  "ecp_secp521r1",
+  "ededf0",
+  "editMenuItems",
+  "ee865-0628-461b-917a-61511965a918",
+  "ef4e1-4286-4be6-9aa3-8d6c420ee1db",
+  "eki",
+  "elaborations",
+  "electronic",
+  "employees",
+  "emptyWidth",
+  "enabledCheckbox",
+  "encase",
+  "endorses",
+  "endpointSpocsClear",
+  "enhancer-for-youtube",
+  "enhancerforyoutube",
+  "ensuing",
+  "evaluatedCheckboxes",
+  "eventKey",
+  "evport",
+  "excluded-origins",
+  "excludedOrigins",
+  "excludedPrefObserver",
+  "exclusionChanged",
+  "existing_addons",
+  "expat",
+  "extensionOptions",
+  "extensionSettingChanged",
+  "extra-themes-previews",
+  "f-l",
+  "f-q",
+  "faaa-ee87-4a0e-b57a-1aec49282887",
+  "facebook-container",
+  "fdlibm",
+  "fees",
+  "ffmpeg",
+  "filledWidth",
+  "filter-text-utils",
+  "filterMultiSelectTargeting",
+  "findInstallShortcuts",
+  "findMenuItemLocation",
+  "firebug",
+  "firefox-selectable-profile",
+  "firefoxHomeCategory",
+  "firefoxview-syncedtab-password-locked-link",
+  "first-visit",
+  "firstReviewField",
+  "firstVisitPromise",
+  "fluentIDs",
+  "focus-timer-mode-group",
+  "focusFirstReviewField",
+  "font-types",
+  "footerEmptyStars",
+  "footerFilledStars",
+  "footerLink",
+  "footerText",
+  "footerUsers",
+  "forceRecommendation",
+  "foregoing",
+  "free-sw",
+  "freebl",
+  "freedoms",
+  "freetype",
+  "function2",
+  "fuzzaldrin-plus",
+  "g-C",
+  "gBfAD3e",
+  "gHomePane",
+  "gReduceMotionSetting",
+  "gears-istumbler",
+  "genai-shortcut-button",
+  "generalize",
+  "getBreachedWebsites",
+  "getExceptionPermissionObject",
+  "getExclusionCount",
+  "getInclusionList",
+  "getIntlSettings",
+  "getMenuItem",
+  "getPrincipalRule",
+  "getStoredValue",
+  "getStrings",
+  "getTabURI",
+  "getThemePreviewURL",
+  "gfx-font-list",
+  "gfxFontList",
+  "gfxMacPlatformFontList",
+  "gfxPlatformFontList",
+  "glyph-cfr-feature-16",
+  "google-breakpad",
+  "google-bsd",
+  "googlecode",
+  "graphite2",
+  "grateful",
+  "grossly",
+  "gssapi",
+  "gtest_utils",
+  "gtranslatewins",
+  "gtranslation2",
+  "görans-hemmasnickrade-ordli",
+  "h-l",
+  "halloc",
+  "handleRadiogroupKeyDown",
+  "harfbuzz",
+  "harfbuzz_glue",
+  "hasFonts",
+  "hasInclusion",
+  "hasSystemWideStartMenuShortcut",
+  "hasValidUrl",
+  "hboxWithLink",
+  "headerLink",
+  "heading_text",
+  "helper_diff",
+  "hengar-6",
+  "hideAddressBarNotifier",
+  "highlights-icon",
+  "holders",
+  "home-homepage-custom-url",
+  "home-homepage-mode-label",
+  "home-new-windows-tabs-description2",
+  "home-new-windows-tabs-header",
+  "home-newtabs-mode-label",
+  "home-prefs-content-description2",
+  "home-prefs-content-header2",
+  "home-prefs-highlights-option-most-recent-download",
+  "home-prefs-highlights-option-visited-pages",
+  "home-prefs-highlights-options-bookmarks",
+  "home-prefs-mission-message",
+  "home-prefs-mission-message-learn-more-link",
+  "home-prefs-recent-activity-description",
+  "home-prefs-recent-activity-header",
+  "home-prefs-recent-searches-header",
+  "home-prefs-recommended-by-description-generic",
+  "home-prefs-recommended-by-header-generic",
+  "home-prefs-recommended-by-learn-more",
+  "home-prefs-recommended-by-option-sponsored-stories",
+  "home-prefs-search-header",
+  "home-prefs-sections-rows-option",
+  "home-prefs-shortcuts-by-option-sponsored",
+  "home-prefs-shortcuts-description",
+  "home-prefs-shortcuts-header",
+  "home-prefs-sports-widget-header",
+  "home-prefs-support-firefox-header",
+  "home-prefs-weather-description",
+  "home-prefs-weather-header",
+  "home-prefs-weather-learn-more-link",
+  "homeContentChanged",
+  "homeContentsGroup",
+  "homeMode",
+  "homePageUrl",
+  "homePageUrlAutocomplete",
+  "homePanePrefs",
+  "homePrefObserver",
+  "homeSelect",
+  "homepage-button",
+  "homepage-buttons",
+  "homepageAndNewWindowsOption",
+  "homepageGroup",
+  "honestbleeps",
+  "hrfe",
+  "ht-internal",
+  "hunspell-ee",
+  "hunspell-en",
+  "hunspell-lt",
+  "hunspell-nl",
+  "hunspell-ru",
+  "iStumbler",
+  "icon_and_message",
+  "icon_class",
+  "icon_dark_theme",
+  "icu",
+  "icu_calendar",
+  "icu_calendar_data",
+  "icu_capi",
+  "icu_casemap",
+  "icu_casemap_data",
+  "icu_collections",
+  "icu_locale",
+  "icu_locale_core",
+  "icu_locale_data",
+  "icu_normalizer",
+  "icu_normalizer_data",
+  "icu_provider",
+  "icu_provider_adapters",
+  "icu_segmenter",
+  "icu_segmenter_data",
+  "icu_time",
+  "idOrEl",
+  "idleTaskRunner",
+  "inStartMenu",
+  "inability",
+  "includeCornerImage",
+  "includesubst",
+  "inclusionPrefObserver",
+  "inclusionSet",
+  "inducement",
+  "inet_ntop",
+  "info-bar-margin-block-end",
+  "info-bar-margin-block-start",
+  "info-bar-margin-inline",
+  "info_icon",
+  "infotechnology",
+  "initClearSearchHistory",
+  "initializeAIShortcut",
+  "inputBox",
+  "insertCssIfNeeded",
+  "insertLocation",
+  "institute",
+  "institution",
+  "intro-illustration",
+  "ion",
+  "ipadic-----BEGIN-------------------------------",
+  "ipadic-----END----------------------------------",
+  "iridium",
+  "irregexp",
+  "irrevocable",
+  "is-buffer",
+  "isBuiltinColorwayTheme",
+  "isDarkTheme",
+  "isEmptyMultiSelect",
+  "isHomePageBlank",
+  "isHomePageCustom",
+  "isHomePageDefaultValue",
+  "isHostMatch",
+  "isResetDefaultsButtonEnabled",
+  "isThemePickerHostSupported",
+  "istumbler",
+  "iterative",
+  "jasone",
+  "jemalloc",
+  "jetpack",
+  "jid0-UVAeBCfd34Kk5usS8A1CBiobvM8",
+  "jid0-fbHwsGfb6kJyq2hj65KnbGte3yT",
+  "jid1-93WyvpgvxzGATw",
+  "jid1-TMndP6cdKgxLcQ",
+  "jid1-f7dnBeTj8ElpWQ",
+  "jid1-r2tWDbSkq8AZK1",
+  "jid1-ss6kLNCbNz6u0g",
+  "jid1-xUfzOsOFlzSOXg",
+  "jpnic",
+  "js-input",
+  "js-tokens",
+  "jsbeautify",
+  "jsoncpp",
+  "jxl_macros",
+  "jxl_simd",
+  "jxl_transforms",
+  "k-q",
+  "k_exp",
+  "kanyawtech",
+  "l-b",
+  "l-r",
+  "l10nEl",
+  "l10nURL",
+  "lao-dictionary",
+  "laodict",
+  "lastFirstVisitURI",
+  "lastUse",
+  "lazy_static",
+  "lgpl",
+  "lgpl-3",
+  "libav",
+  "libcubeb",
+  "libeditor",
+  "libevent",
+  "libffi",
+  "libjingle",
+  "libm",
+  "libnestegg",
+  "libogg",
+  "libonnxruntime",
+  "libpng",
+  "libsoundtouch",
+  "libspeex_resampler",
+  "libtabe",
+  "libtabe-----END--------------------------------",
+  "libvorbis",
+  "libvpx",
+  "libwebrtc",
+  "libyuv",
+  "lic-info",
+  "licences",
+  "licensable",
+  "linguistic",
+  "litemap",
+  "litsents",
+  "local-one-offs-related",
+  "localeStrings",
+  "lodash",
+  "lorenm",
+  "ltu",
+  "lwt-toolbar-field-brighttext",
+  "m-j",
+  "mach2",
+  "machine-executable",
+  "magemagix",
+  "mainString",
+  "maintainers",
+  "marijnh",
+  "markFirstVisit",
+  "marshal",
+  "mask-position-x",
+  "mattmccutchen",
+  "maxim",
+  "maximerf",
+  "mayHaveSportsWidget",
+  "maybeReportNativeOnnxRuntimeAvailability",
+  "maybeWarn",
+  "memorandum",
+  "menuItemCommand",
+  "merchantability",
+  "message-bar-button",
+  "message-bar-content",
+  "message-bar-content-container",
+  "message-bar-description",
+  "message-bar-icon",
+  "message-bar-warning",
+  "message-defined",
+  "mfbt",
+  "mgxtranslator",
+  "micromatch",
+  "migrateGraduateFirefoxLabsJPEGXL",
+  "migration-wizard-migrator-display-name-firefox",
+  "milestone_message",
+  "min_frecency",
+  "minheap-internal",
+  "mips",
+  "misc",
+  "mission-message",
+  "ml-model-hub-service",
+  "mode_test",
+  "monitor-value",
+  "monitorComplete",
+  "monitorCreate",
+  "monitorDelete",
+  "monitorDisable",
+  "monitorEdit",
+  "monitorEnable",
+  "monitorNotificationClick",
+  "monitorNotificationSend",
+  "monitorRunManual",
+  "monitorRunScheduled",
+  "moral",
+  "moz-input-box",
+  "moz-input-box-rebuilt",
+  "mozglue",
+  "mpl",
+  "mr-gratitude",
+  "mr-import",
+  "mr-mobilecrosspromo",
+  "mr-pinprivate",
+  "mr-pintaskbar",
+  "mr-privacysegmentation",
+  "mr-settodefault",
+  "msgpack",
+  "msvc",
+  "myanmar-karen-word-lists",
+  "myspell",
+  "nICEr",
+  "narod",
+  "nativeOnnxRuntimeAvailabilityReportSettled",
+  "natural-sort",
+  "negligent",
+  "nestedPrefs",
+  "neterror-http-empty-response-description",
+  "network-observer",
+  "newTabMode",
+  "newTabSelect",
+  "newTabsOption",
+  "newtab-clock-widget-menu-button",
+  "newtab-custom-widget-recent-searches-toggle",
+  "newtab-custom-widget-sports-toggle2",
+  "newtab-recent-searches-widget-menu-button",
+  "newtab-recent-searches-widget-title",
+  "newtab-stocks-ticker-status-",
+  "newtabEnabledPref",
+  "newtabPref",
+  "nextNotification",
+  "no-background-without-text-color",
+  "no-charge",
+  "node-md5",
+  "node-properties",
+  "nonexistence",
+  "normalizer_bench",
+  "notificationBrowser",
+  "notificationText",
+  "notification_text",
+  "nrappkit",
+  "nrappkit-cont-1",
+  "nrappkit-cont-2",
+  "nrappkit-cont-3",
+  "nsWindowsShellService",
+  "nsprpub",
+  "nss",
+  "numdicts",
+  "object_id",
+  "obliged",
+  "observedExcludedPrefs",
+  "officers",
+  "officials",
+  "oldPolicyValue",
+  "olivier",
+  "onContextMenuRebuilt",
+  "onCustomHomePageChange",
+  "onMenuChange",
+  "onnxNativeAvailability",
+  "onnxNativeAvailabilityReported",
+  "onpopuphiding",
+  "open-amo-colorway-collection",
+  "open_urls",
+  "openssl",
+  "openvision",
+  "openvr",
+  "optionListChildren",
+  "optional-notices",
+  "opts-out",
+  "ordered-float",
+  "origin-iframe",
+  "osData",
+  "other-licenses",
+  "other-notices",
+  "ots",
+  "outwards",
+  "override-related",
+  "ownerGlobal",
+  "pane-home-title",
+  "panelTitle",
+  "parseCommand",
+  "parseMatches",
+  "participated",
+  "particlecore",
+  "partnerLink",
+  "partnerlink",
+  "password-rules-email-description",
+  "perfetto",
+  "perpetual",
+  "persistent_doorhanger",
+  "pgo",
+  "phf",
+  "phf_codegen",
+  "phf_generator",
+  "phf_shared",
+  "philosophy",
+  "pinnedToTaskbar",
+  "pixman",
+  "places-share-folder2",
+  "praton",
+  "praton1",
+  "precomputed-hash",
+  "prepWindowToRestoreInto",
+  "primaryActionCallback",
+  "primaryBtnString",
+  "primaryBtnStrings",
+  "privacy-count-number-a11y",
+  "probe_error",
+  "proc-macro2",
+  "programData",
+  "proprietary-notices",
+  "prosemirror-commands",
+  "prosemirror-history",
+  "prosemirror-keymap",
+  "prosemirror-model",
+  "prosemirror-schema-basic",
+  "prosemirror-state",
+  "prosemirror-transform",
+  "prospectively",
+  "provos",
+  "pursuant",
+  "q-k",
+  "q-p",
+  "qlog",
+  "qrcode-generator",
+  "r-8",
+  "r-b",
+  "ratingString",
+  "re-define",
+  "react-router-dom",
+  "read-fonts",
+  "rebuildExcludedOrigins",
+  "recommendations-icon",
+  "recordMonitorRunTelemetry",
+  "recoverInvalidHistory",
+  "reddit-enhancement-suite",
+  "redistributing",
+  "reduceColorsToFitCustomColorInput",
+  "registryId",
+  "regulations",
+  "remix",
+  "removeExclusion",
+  "renderPreferenceSection",
+  "representatives",
+  "reproduction",
+  "requestPage",
+  "reset-profile-notification",
+  "resetBundle",
+  "resetUninstalled",
+  "resetUnusedProfile",
+  "restart-required-heading",
+  "restart-required-intro",
+  "restartButtonContainer",
+  "restoreDefaultHomePage",
+  "restoreDefaultPrefsForHome",
+  "restrict-",
+  "riscv64",
+  "rlbox",
+  "rmax",
+  "rmin",
+  "rtl-locale",
+  "s3google",
+  "sOvQEQAAgABAAGAAQAAQAA",
+  "savedInFeed",
+  "scheduleIdleTask",
+  "screenshotColorScheme",
+  "screenshotUrl",
+  "sctp",
+  "sebmck",
+  "secondaryActionsCallback",
+  "secondaryBtnString",
+  "section-checkbox",
+  "sectionVbox",
+  "selectedAddon",
+  "sendTest",
+  "setExclusion",
+  "setHomePageToCurrent",
+  "setupSupportFirefoxSubCheck",
+  "setupUserEvent",
+  "sha512-p8",
+  "short_message",
+  "shouldDisableForMissingShortcut",
+  "shouldDisablePref",
+  "shouldExpand",
+  "shouldHidePref",
+  "shouldShowDoorhanger",
+  "showAddressBarNotifier",
+  "showMilestonePopup",
+  "showSponsoredFullName",
+  "showSponsoredSubcheck",
+  "show_in_private_browsing",
+  "sienori",
+  "signalr",
+  "signature-verification",
+  "sigslot",
+  "simple-translate",
+  "skip_address_bar_notifier",
+  "skrifa",
+  "slam",
+  "smartwindow-agent-monitor-history-check-failed",
+  "snappy",
+  "snoozeTitle",
+  "socket-io",
+  "sockjs",
+  "soundtouch",
+  "sourceeditor",
+  "sourceforge",
+  "spell-check-separator",
+  "spellCheckerUI",
+  "spellui",
+  "sports-widget-section",
+  "sports-widget-toggle",
+  "sprintf",
+  "sprintfjs",
+  "stableCount",
+  "stateTransitionTimeoutIDs",
+  "status-chip",
+  "step-end",
+  "step-start",
+  "stiched",
+  "storetranslate",
+  "stringWithAttributes",
+  "string_type_node",
+  "stringvalidator",
+  "strlcpy",
+  "student",
+  "styleRef",
+  "stylesURL",
+  "stylesheetUrl",
+  "subAttribute",
+  "subCheckFullName",
+  "subCheckPref",
+  "subChecks",
+  "subPref",
+  "subcheck",
+  "substantiated",
+  "subtitles-text",
+  "sumo_path",
+  "sunsoft",
+  "superfasthash",
+  "supersede",
+  "surina",
+  "sync-description-text",
+  "sync-setup-description",
+  "sync-setup-icon",
+  "sync-setup-title",
+  "sync-status-container",
+  "sync-status-indicator",
+  "sync-status-text",
+  "syncFromNewTabPref",
+  "syncSetupEl",
+  "syncSetupSeparator",
+  "syncToNewTabPref",
+  "syncedtab-password-locked-link",
+  "synstructure",
+  "systemservices",
+  "tab-close-button-background-color",
+  "tab-close-button-background-color-active",
+  "tab-close-button-background-color-hover",
+  "tab-close-button-text-color",
+  "tab-close-button-text-color-active",
+  "tab-close-button-text-color-hover",
+  "tab-icon-end-margin",
+  "tab-inline-padding",
+  "tab-inner-inline-margin",
+  "tab-loading-fill",
+  "tab-overflow-clip-margin",
+  "tab-pinned-container-margin-inline-expanded",
+  "tab-pinned-expanded-background-width",
+  "tab-pinned-margin-inline-expanded",
+  "tab-vertical-block-margin",
+  "tab-vertical-inline-padding",
+  "targetURL",
+  "tarkvara",
+  "taskbarPinDir",
+  "telemetryExtra",
+  "template-paneHome",
+  "testMessageProcessed",
+  "testpilot-containers",
+  "thanlwinsoft",
+  "thebes",
+  "third-parties",
+  "three-clause",
+  "timing-function",
+  "tinystr",
+  "to-google-translate",
+  "toggleRestoreDefaults",
+  "toggleRestoreDefaultsBtn",
+  "toolbarTrackerCountUpdateId",
+  "tooltipBox",
+  "topsites-click",
+  "topsites-impression",
+  "tortuous",
+  "touch_address",
+  "translatenow",
+  "triggerPref",
+  "twemoji",
+  "u-8",
+  "u2122",
+  "ucal",
+  "uiuc",
+  "umich",
+  "unaltered",
+  "unclickable",
+  "underscorejs",
+  "unguarded",
+  "unicase",
+  "unicode-v3",
+  "uniffiCallbackHandlerAdsClientMozAdsContextIdProvider",
+  "uniffiCallbackHandlerAdsClientMozAdsTelemetry",
+  "uniffiCallbackHandlerContextIdContextIdCallback",
+  "uniffiCallbackHandlerLoginsEncryptorDecryptor",
+  "uniffiCallbackHandlerLoginsKeyManager",
+  "uniffiCallbackHandlerLoginsPrimaryPasswordAuthenticator",
+  "uniffiCallbackHandlerTracingEventSink",
+  "uniffiCallbackHandlerViaductBackend",
+  "uniffi_ads_client_fn_method_mozadsclientbuilder_context_id_provider",
+  "uniffi_ads_client_fn_method_mozadscontextidprovider_context_id",
+  "uniffi_logins_fn_constructor_managedencryptordecryptor_new",
+  "uniffi_logins_fn_constructor_nsskeymanager_new",
+  "uniffi_logins_fn_constructor_statickeymanager_new",
+  "uniffi_logins_fn_func_check_canary",
+  "uniffi_logins_fn_func_create_canary",
+  "uniffi_logins_fn_func_create_key",
+  "uniffi_logins_fn_method_encryptordecryptor_decrypt",
+  "uniffi_logins_fn_method_encryptordecryptor_encrypt",
+  "uniffi_logins_fn_method_keymanager_get_key",
+  "uniffi_logins_fn_method_nsskeymanager_into_dyn_key_manager",
+  "uniffi_logins_fn_method_primarypasswordauthenticator_get_primary_password",
+  "uniffi_logins_fn_method_primarypasswordauthenticator_on_authentication_failure",
+  "uniffi_logins_fn_method_primarypasswordauthenticator_on_authentication_success",
+  "uninstallAllColorwayBuiltinThemes",
+  "university",
+  "unwritten",
+  "updatableFieldsWithMeta",
+  "updatePageActions",
+  "updaterAvailable",
+  "uri-formatted",
+  "uritemplate-next",
+  "url-bar",
+  "urlToHostPattern",
+  "urlbar-searchmode-actions3",
+  "urlbar-searchmode-bookmarks3",
+  "urlbar-searchmode-history3",
+  "urlbar-searchmode-popup-search-settings",
+  "urlbar-searchmode-popup-settings",
+  "urlbar-searchmode-tabs3",
+  "urlbarView-body-inner",
+  "urlbarView-body-outer",
+  "urlfixup",
+  "use-current-pages",
+  "useAccessKeys",
+  "useBookmarkBtn",
+  "useCurrent",
+  "useCurrentBtn",
+  "user-context-add-container",
+  "user-context-add-container-panel-item",
+  "user-context-banking-panel-item",
+  "user-context-manage-containers",
+  "user-context-manage-containers-panel-item",
+  "user-context-new-tab",
+  "user-context-new-tab-panel-item",
+  "user-context-personal-panel-item",
+  "user-context-shopping-panel-item",
+  "user-context-work-panel-item",
+  "user-manageable",
+  "uun",
+  "validatePendingUrl",
+  "valueMeta",
+  "vcruntime",
+  "verbal",
+  "virtualMaxMB",
+  "vixl",
+  "vtune",
+  "wAAAAAAAAAA",
+  "wAwAAAUAAAABAAAA8AwAAAgAAAABAAAAMA0AAAkAAAAAAAAAgA0AAAcAAAAAAAAAwA0AAAgAAAAAAAAAAA4AAA4AAAAAAAAAcA4AAA8AAAABAAAA8A4AABUAAAABAAAAoA8AABYAAAABAAAAUBAAABUAAAAAAAAAABEAAA4AAAAAAAAAcBEAAA4AAAAAAAAA4BEAAA4AAAAAAAAAUBIAAAcAAAAAAAAAkBIAAA0",
+  "waives",
+  "watchHomePrefChange",
+  "watchHomeTabPrefChange",
+  "watchNewTab",
+  "weatherItem",
+  "webaudio",
+  "webext-colorway-theme-migration-notification-button",
+  "webext-colorway-theme-migration-notification-message",
+  "webextensions-icon",
+  "webpack-cli",
+  "widgetLabel",
+  "widgets-header-context-panel",
+  "wikipedia-context-menu-search",
+  "wikipediacontextmenusearch",
+  "window-restoration-info",
+  "withMatch",
+  "woff2",
+  "worldwide",
+  "x-1",
+  "x-l",
+  "x264",
+  "x86inc",
+  "xdg",
+  "xdg_user_dir_lookup",
+  "xiph",
+  "xsimd",
+  "xsum",
+  "ycbcr",
+  "yegorushkin",
+  "yoke",
+  "yoke-derive",
+  "zerofrom",
+  "zerofrom-derive",
+  "zerovec",
+  "zerovec-derive",
+  "zlib",
+  "zoli",
+  "zucchini",
+  "zydis"
+ ],
+ "ccss_hits": {}
+}

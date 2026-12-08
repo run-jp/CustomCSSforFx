@@ -1,0 +1,31 @@
+## identifiers that vanished entirely (ccss_hits)
+## #id / .class gone as that kind (word may survive)
+## var() used by CCSS whose definition is gone
+## variables CCSS overrides that Firefox stopped reading
+## [attr="true"] selectors vs toggleAttribute
+addengines value-uses 3->3 toggleAttribute 1->2  CCSS files 1
+## #id/.class newly hidden by Firefox's own CSS (display: none)
+#back-button 62 ['css/buttons/back_and_forward_leftclick_history_popup_hidden.css', 'css/buttons/back_and_forward_separated_history_popups.css', 'css/buttons/buttons_on_bookmarks_toolbar_classic_appearance.css', 'css/buttons/buttons_on_bookmarks_toolbar_classic_appearance_dark.css']
+    hidden by browser/themes/shared/toolbarbuttons.css: :root[mini-window] #back-button
+    hidden by browser/themes/shared/toolbarbuttons.css: :root[mini-window][cropped-mini-window] #back-button
+#forward-button 50 ['css/buttons/back_and_forward_leftclick_history_popup_hidden.css', 'css/buttons/back_and_forward_separated_history_popups.css', 'css/buttons/custom_backforward_connected.css', 'css/buttons/custom_backforward_connected_alt.css']
+    hidden by browser/themes/shared/toolbarbuttons.css: :root[mini-window] #forward-button
+    hidden by browser/themes/shared/toolbarbuttons.css: :root[mini-window][cropped-mini-window] #forward-button
+#page-action-buttons 1 ['css/locationbar/urlbar_background_color.css']
+    hidden by browser/themes/shared/browser-shared.css: :root[mini-window] #page-action-buttons
+    hidden by browser/themes/shared/urlbar.css: #urlbar[usertyping] > .urlbar-input-container > #page-action-buttons
+#stop-reload-button 23 ['css/buttons/buttons_on_navbar_more_compact_mode.css', 'css/buttons/buttons_on_navbar_squared_buttons.css', 'css/buttons/icons_colorized.css', 'css/buttons/icons_custom_icons.css']
+    hidden by browser/themes/shared/toolbarbuttons.css: :root[mini-window] #stop-reload-button
+#urlbar-container 13 ['css/buttons/buttons_on_navbar_classic_appearance.css', 'css/buttons/buttons_on_navbar_classic_appearance_dark.css', 'css/buttons/buttons_on_navbar_classic_appearance_v2.css', 'css/buttons/buttons_on_navbar_glass_appearance.css']
+    hidden by browser/themes/shared/urlbar.css: :root[mini-window] #urlbar-container
+## layout declarations (position/overflow/display/contain/box-sizing) changed for #id/.class CCSS uses
+#back-button 62 ['css/buttons/back_and_forward_leftclick_history_popup_hidden.css', 'css/buttons/back_and_forward_separated_history_popups.css', 'css/buttons/buttons_on_bookmarks_toolbar_classic_appearance.css']
+   + display: none
+#forward-button 50 ['css/buttons/back_and_forward_leftclick_history_popup_hidden.css', 'css/buttons/back_and_forward_separated_history_popups.css', 'css/buttons/custom_backforward_connected.css']
+   + display: none
+#navigator-toolbox 58 ['css/appbutton/appbutton_in_titlebar.css', 'css/appbutton/appbutton_in_titlebar_autocolor.css', 'css/appbutton/appbutton_in_titlebar_autocolor57p.css']
+   + position: absolute
+#stop-reload-button 23 ['css/buttons/buttons_on_navbar_more_compact_mode.css', 'css/buttons/buttons_on_navbar_squared_buttons.css', 'css/buttons/icons_colorized.css']
+   + display: none
+.searchmode-switcher 1 ['css/locationbar/urlbar_searchmode_switcher_hidden.css']
+   + position: absolute
