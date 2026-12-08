@@ -86,9 +86,10 @@ Windows 11 実機の Firefox 158.0.1 と 157.0.1(en-US と ja)。A = 157 + `fire
 
 `urlbar_border_roundness` は Firefox の `--urlbar-background-border-radius` も設定し、`megabar_disable_openviewonfocus` はこの変数を使う。既定の構成(`default` ケース、Nova 有効・無効)の撮影の差は、候補の一覧の下半分の枠だけ(about:addons の文字は撮影の揺れ)。撮影と測定は作業フォルダーの `captures/fx158-nova-urlbar/` と `visual/fx158-en-nova-*-popupfix`。
 
+新しい検索バー(`#searchbar-new`、ツールバーに追加して確認)の候補の一覧も同じ 2 つの箱で描かれ、`urlbar_background_color_dark` で下半分が白のまま残っていた。色の 2 モジュールと `urlbar_border_roundness` を検索バーにも当てた(`7316a79`)。修正後は Nova 有効・無効とも、黒の上下、10px の角が上下で一致。`urlbar_restore_visible_border` は検索バーが開いているときは枠を付けないので、上下とも Firefox の枠のまま。
+
 ## 未確認・判断待ち
 
-- 新しい検索バー(`#searchbar-new`)の候補の一覧の下半分は、上の色と枠のモジュールの対象にしていない。検索バーを置いた構成での確認が必要。
 - Nova 有効のとき、既定の構成の見た目が Nova 無効と大きく違う(角の丸み、色、寸法)。対応の進め方は判断待ち。
 - #722 の文字の影は、依頼者の判断で「157・158 で再現せず、Firefox 側の描画の変化の可能性。修正不要」と記録した。
 
