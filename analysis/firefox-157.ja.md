@@ -16,7 +16,7 @@
   8. **`aboutnewtab/dark_appearance` の `#snippets`、`#snippet`、`#searchIcon`**:新しいタブページにない。消した(パッチ 8)。`#searchSubmit` と `#searchSuggestionTable` は検索欄のシャドウ DOM の中にあり、`userContent.css` の規則が当たる(実機で `fill`・背景を測定)ので残した。
 - **Firefox 側の変化(修正不要)**:Nova 無効でも、はみ出すタイトルの端を Firefox が薄くする(`[overflow]` のマスク)。縦のタブ(展開)の高さが 2px 減る(`contain: size layout`)。about:preferences の検索欄が `display: flex` になり、管理の通知との間隔が変わる。
   9. **`sidebar_header_icons`(_colorized)の旧サイドバーのメニューで、設定で出るパネルにアイコンがない**:AI チャットボット、ページアシスタント、パスワード、リソースモニター(`#sidebar-switcher-genai-chat`、`-genai-page-assist`、`-megalist`、`-resourcemonitor`)。Firefox のパネルのアイコンと色を足した(パッチ 9)。
-  10. **新しいサイドバーでは `sidebar_header_icons`(_colorized)が効かない**:JS が見出し `#sidebar-header` を隠す。`sidebar.visibility=hide-launcher`(横のタブでランチャーを隠す)のときだけ、各パネルの見出しにパネルの一覧(`sidebar-panel-switcher` の `panel-list`)が出る。項目には id も属性もないので、一覧での位置でアイコンを付ける。位置は、設定で出るパネル(`browser.ml.chat.enabled`、`browser.ml.pageAssist.enabled`、`sidebar.openTabsPanel.enabled`、`browser.contextual-password-manager.enabled`、`browser.resourceMonitor.enabled`)の有無でずれるので、`-moz-pref()` の組み合わせごとに書く(`tools/sidebar_switcher_icons.py` が生成)。アイコンは `--panel-item-icon`、色は `--panel-item-fill`。選択中のパネルは Firefox のチェックの印のまま(パッチ 10)。依頼者の採否の確認待ち(下の「未確認・判断待ち」)。
+  10. **新しいサイドバーでは `sidebar_header_icons`(_colorized)が効かない**:JS が見出し `#sidebar-header` を隠す。`sidebar.visibility=hide-launcher`(横のタブでランチャーを隠す)のときだけ、各パネルの見出しにパネルの一覧(`sidebar-panel-switcher` の `panel-list`)が出る。項目には id も属性もないので、一覧での位置でアイコンを付ける。位置は、設定で出るパネル(`browser.ml.chat.enabled`、`browser.ml.pageAssist.enabled`、`sidebar.openTabsPanel.enabled`、`browser.contextual-password-manager.enabled`、`browser.resourceMonitor.enabled`)の有無でずれるので、`-moz-pref()` の組み合わせごとに書く(`tools/sidebar_switcher_icons.py` が生成)。アイコンは `--panel-item-icon`、色は `--panel-item-fill`。選択中のパネルは Firefox のチェックの印のまま。AI ウィンドウ(`browser.smartwindow.enabled` のときだけ使える)は一覧から AI チャットボットを外し、サイドバーの文書からは AI ウィンドウかどうかを見分けられないので、AI チャットボットが出ていて AI ウィンドウを使える設定のときは、位置で決める規則を当てない(最後の「サイドバーをカスタマイズ」だけ)(パッチ 10)。
   11. **_colorized などのダーク用の色が、既定のテーマのダーク表示と組み込みの Dark テーマで当たらない**:どちらも `:root` に `[lwtheme]` が付かない(157 で実測)。暗い背景用の色を `@media (-moz-content-prefers-color-scheme: dark)` / `(prefers-color-scheme: dark)` の中で `:root[lwtheme]:not([style*='--lwt-header-image'])` を条件に書いていたので、アイコンは明るい背景用の色のままで、暗い背景で見えにくかった。条件から `[lwtheme]` を外した(`tools/dark_media_default_theme.py`)。対象は `appbutton_popup_icons_colorized`、`buttons/icons_colorized`、`context_bfrsb_icons_colorized`、`sidebar_header_icons_colorized`、`locationbar/icons_colorized`、`identitybox_colors`、`tab_audio_icon_colorized`、`default_dark_theme_darker`、`menubar_color`。`appbutton_popup_icons_colorized` の紫の一覧に、ダーク用だけ抜けていた翻訳のボタンを足した(パッチ 11)。
 
 ## パッチ
@@ -32,10 +32,10 @@
 | 7 | about:config にない `#search-container` の規則を削除 | `aboutconfig_compact_appearance` | `f1e7003` |
 | 8 | 新しいタブページにない id の規則を削除 | `aboutnewtab/dark_appearance` | `7229bd7` |
 | 9 | 旧サイドバーのメニューの、設定で出るパネルのアイコンと色 | `sidebar_header_icons`、`_colorized` | `0e6bde4` |
-| 10 | 新しいサイドバーのパネルの一覧(`hide-launcher`)のアイコンと色 | `sidebar_header_icons`、`_colorized`、`userChrome.css` の説明 | `96509dc` |
+| 10 | 新しいサイドバーのパネルの一覧(`hide-launcher`)のアイコンと色 | `sidebar_header_icons`、`_colorized`、`userChrome.css` の説明 | `96509dc`、`e92f52f` |
 | 11 | ダーク用の色の条件から `[lwtheme]` を外す | 9 モジュール(結論の 11) | `92597d6` |
 
-ツールと手順:`f6400cb`(`newtab_files.py`)、`0abd50b`(手順書 6 章)、`afd8529`(`sidebar_switcher_icons.py`、パッチ 10 の生成)、`794bf43`(`dark_media_default_theme.py`、パッチ 11 の書き換え)、`85ad003`(手順書 5.5 章・6 章・付録)。
+ツールと手順:`f6400cb`(`newtab_files.py`)、`0abd50b`(手順書 6 章)、`afd8529`・`98e3375`(`sidebar_switcher_icons.py`、パッチ 10 の生成)、`794bf43`(`dark_media_default_theme.py`、パッチ 11 の書き換え)、`85ad003`(手順書 5.5 章・6 章・付録)。
 
 ## 設定と影響
 
@@ -69,7 +69,7 @@ Windows 11 実機の Firefox 157.0.1 と 156.0.1(en-US と ja)。A = 156 + タ�
 
 | 投稿の内容 | 扱い |
 | --- | --- |
-| サイドバーの見出しのアイコンが出ない、幅を変えられない | アイコンは新しいサイドバーで見出しが隠れるため(判断待ち)。幅は CCSS の規則ではなく、`sidebar_width_unrestricted` は 156 と同じに効く |
+| サイドバーの見出しのアイコンが出ない、幅を変えられない | アイコンは新しいサイドバーで見出しが隠れるため。`hide-launcher` のパネルの一覧にアイコンを付けた(パッチ 10)。幅は CCSS の規則ではなく、`sidebar_width_unrestricted` は 156 と同じに効く |
 | ページ内検索バーが上に出ない | `findbar_on_top` を有効にした全構成で上に出る。再現しない |
 | 機能の一覧(タブ列の位置、タブの色、音声アイコン、ブックマーク、メニュー) | 上の表のとおり崩れなし。崩れたのは候補の一覧とタブの色(パッチ 2・5) |
 | 縦のタブの間隔(Nova) | 上の表のとおり。高さ 2px 減は Firefox 側 |
@@ -93,7 +93,7 @@ Windows 11 実機の Firefox 157.0.1 と 156.0.1(en-US と ja)。A = 156 + タ�
 
 ## 未確認・判断待ち
 
-- パッチ 10(新しいサイドバーのパネルの一覧のアイコン)を残すか。依頼者の指示は「付ける」、そのあとの選択は「付けない」で、選択は位置で決めると設定でずれるという見立てに基づく。設定の組み合わせごとに書いて、ずれないことを実機で確かめたので、残すか外すかを依頼者に確かめる。外すときは `96509dc` と `afd8529` を落とし、手順書の付録の `sidebar_switcher_icons.py` の行を消す。残すときは、AI ウィンドウ(`browser.smartwindow.enabled`、既定で無効)で AI チャットボットが一覧から消えて位置がずれる件を 157 で直す(AI ウィンドウを使える設定のときは、位置で決める規則を当てない)。
+- 無し。パッチ 10 は、依頼者が位置で決める方式と AI ウィンドウの件を聞いたうえで「残す」と決めた。
 
 **サイドバーのアイコンの実機確認**(157.0.1 英語版・日本語版)
 
@@ -105,6 +105,8 @@ Windows 11 実機の Firefox 157.0.1 と 156.0.1(en-US と ja)。A = 156 + タ�
 | `hide-launcher`、設定で出るパネルを全部有効 | 9 項目すべて正しいアイコン |
 | `hide-launcher`、AI チャットボットとパスワード無効、リソースモニター有効 | 正しいアイコン |
 | `hide-launcher`、ダークテーマ、_colorized | ダーク用の色 |
+| `hide-launcher`、AI ウィンドウを使える設定(`browser.smartwindow.enabled=true`)、en・ja | 「サイドバーをカスタマイズ」だけにアイコン。ほかは文字だけ(ずれたアイコンは出ない) |
+| 同上で AI チャットボット無効 | 全項目に正しいアイコン |
 | 既定(縦のランチャー) | 一覧は出ない(Firefox の作り)。モジュールは何もしない |
 
 **ダーク用の色の実機確認**(パッチ 11、撮影と測定は作業フォルダーの `run-157/`)
@@ -236,7 +238,7 @@ Windows 11 実機の Firefox 157.0.1 と 156.0.1(en-US と ja)。A = 156 + タ�
 | `--panel-menuitem-padding` | vardiff:overridden | 影響なし | CCSS が自分で値を入れる。Firefox 側の定義の変化(主に Nova の既定化)は上書きされ、Firefox が読まなくなった変数は最終の check-step の varuse に出ていない |
 | `--panel-padding` | vardiff:overridden | 影響なし | CCSS が自分で値を入れる。Firefox 側の定義の変化(主に Nova の既定化)は上書きされ、Firefox が読まなくなった変数は最終の check-step の varuse に出ていない |
 | `--toolbarbutton-border-radius` | vardiff:overridden | 影響なし | CCSS が自分で値を入れる。Firefox 側の定義の変化(主に Nova の既定化)は上書きされ、Firefox が読まなくなった変数は最終の check-step の varuse に出ていない |
-| `#sidebar-header` | jshidden | パッチ | 新しいサイドバー(157 で既定)では JS が見出しを隠す。`hide-launcher` のパネルの一覧に規則を足した(パッチ 10、採否の確認待ち) |
+| `#sidebar-header` | jshidden | パッチ | 新しいサイドバー(157 で既定)では JS が見出しを隠す。`hide-launcher` のパネルの一覧に規則を足した(パッチ 10) |
 | `browser.theme.native-theme` | ledger:unresolved | 誤検出 | 156 と同じ。既定値がない |
 | `browser.design-tokens.nova` | ledger:unresolved | 誤検出 | 156 と同じ。参照はコメントだけ |
 | `browser.privateWindowRedesign.enabled` | ledger:unresolved | 影響なし | 156 と同じ。既定値も CSS の分岐もない |
