@@ -17,7 +17,8 @@
 
 :is(#urlbar-input-container,.urlbar-input-container):not([pageproxystate="invalid"]) > #tracking-protection-icon-container:not([hidden]):not(.chromeUI) + #identity-box {
   padding-inline-start: 30px !important;
-  margin-inline-start: -30px !important;
+  /* also take back the gap Firefox puts between the parts of the address bar (--urlbar-component-gap) */
+  margin-inline-start: calc(-30px - var(--urlbar-component-gap)) !important;
   border-radius: 0 !important;
 }
 :is(#urlbar-input-container,.urlbar-input-container) {
