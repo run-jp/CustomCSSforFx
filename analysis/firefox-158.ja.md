@@ -1,22 +1,37 @@
 # Firefox 157 → 158
 
-手順書 `docs/agent-procedure.ja.md` で進めている。調査のセッション(4 準備、5.1〜5.3、5.5 の A と B、7 外部の報告)まで。修正は未着手。
+手順書 `docs/agent-procedure.ja.md` で進めている。調査のセッション(4 準備、5.1〜5.3、5.5 の A と B、7 外部の報告)と、修正のセッション(5.4、5.5 の修正後の検証、同じ型の洗い出し)まで。記録と公開(5.6〜5.8)は未着手。
 
 ## 結論
 
 - **158 の重さ:軽〜中。** 対象は Firefox 158.0.1(en-US と ja)。正式版の既定の UI は 157 と同じ(Nova、新しいサイドバー、新しい設定画面、新しい検索バー、信頼パネル、分割表示、コンテナーが有効)。CSS の修正が要るのは、変数の改名、アドレスバー候補の入れ子の廃止、アドレスバーの部品の間隔、アカウントのパネルの項目の削除、以前から何にも当たらない規則。
-- **崩れの一覧**(修正のセッションで直す)
+- **崩れの一覧**(1〜5 と 10 は修正済み。下の「パッチ」)
   1. **タブの読み込み中アイコンの色**:`--tab-loading-fill` が `--tab-icon-fill-loading` に改名された。`classic_squared_tabs`(既定で有効)と `classic_squared_tabs_australized` の色の指定が効かない(実機:158 で `--tab-loading-fill` は未定義、`--tab-icon-fill-loading` に Firefox の値)。
   2. **アドレスバー候補の入れ子 `.urlbarView-body-outer` / `-inner` の廃止**:`.urlbarView-results` が `.urlbarView` の直下になり、Nova 無効の区切り線は `#urlbar[open] > .urlbarView > .urlbarView-results` の `border-top` に移った。`megabar_expanding_breakout_disabled`(既定で有効)が消していた区切り線が Nova 無効で戻る(実機:158 + 157 のタグ、Nova 無効で `.urlbarView-results` に `1px solid`。157 は 0)。撮影でも Nova 無効の候補が 1px 下がる。`ac_popup_megabar_result_separator` の線(撮影 `urlbar` ケースで候補が 1px 上がる)、`ac_popup_megabar_compact_results`(既定で有効)の余白、`urlbar_background_color_dark` の背景も同じ原因で効かない。
   3. **アドレスバーの識別情報の箱と入力欄の間隔が 3px 広い**(`ac_popup_megabar_compact_results`、既定で有効):158 は入力欄の箱の外側の余白を `calc(var(--urlbar-input-gap) - var(--urlbar-component-gap))` にし、部品の間を `column-gap: var(--urlbar-component-gap)`(3px)で空ける。モジュールは識別情報の箱に `--urlbar-input-gap` の右の余白を付け、入力欄の左の余白を 0 にするので、間隔が 6.2 → 9.2px になる(Firefox だけでは 6.2px、157 はどちらも 6.2px)。撮影では既定・dark ほか 13 ケースでアドレスの文字の位置が変わり、このモジュールを外す `urlbar` ケースと `bare` では変わらない。
   4. **アカウントのパネルの `#PanelUI-fxa-menu-setup-sync-button` の削除**:`appbutton_popup_icons`、`_colorized` の規則が空振り。158 でパネルに足された項目(`#PanelUI-fxa-menu-sync-status-button`、`#PanelUI-fxa-menu-get-firefox-mobile`、`#PanelUI-fxa-menu-sync-status-off-button` など)のアイコンの有無は、サインインしたプロファイルで未確認。
   5. **以前から何にも当たらない規則**(今回の洗い出しで見つけた。同じ規則の中に正しい書き方がある):`#urlbarView-results`(`ac_popup_firefox_background_logo`、`ac_popup_megabar_result_highlighting_aero`。id は `urlbar-results`)、`#titlebar-min`・`#titlebar-max`・`#titlebar-close`(`menubar_color`。今は class)、`#private-browsing-indicator` と `.private-browsing-indicator`(`private_mode_indicator_hidden`)。
-- **疑い(修正のセッションで実機で確かめる)**
-  6. `identitybox_labels_hidden` の `#identity-box { margin-inline-end: 4px }` と、`custom_backforward_connected_to_location_bar` の許可アイコンの `margin-inline-start: 8px`:3 と同じく `column-gap` が足される。
-  7. `notification_old_size`(既定で無効):情報バーの余白の変数が `--info-bar-margin` に統合された。
-  8. `tab_audio_icon`(既定で無効):借りている `--button-background-color-ghost-hover` の Windows 用の上書きがなくなり、値が変わった(Firefox 側の変化の見込み)。
-  9. Aris-t2/CustomCSSforFx#722(2026-10-22):158 からタブの題名とブックマークの文字の影が全画面かどうかで変わる、という報告。`custom_tab_text_settings` を有効にした 157 と 158(en)で、通常と全画面の画面を比べて同じだった(計算済みの `text-shadow` も同じ)。全画面ではブックマークツールバーが隠れるので、報告の「ブックマーク」の条件は分からない。撮影では 158 で文字のアンチエイリアスが変わった箇所があり(ブックマークツールバーを下に置く `sidebar-bars`、about:addons など)、報告はこの Firefox 側の描画の変化の可能性がある。
+- **疑い(修正のセッションで実機で確かめた。どれも修正不要)**
+  6. `identitybox_labels_hidden` の `#identity-box { margin-inline-end: 4px }` と、`custom_backforward_connected_to_location_bar` の許可アイコンの `margin-inline-start: 8px`:3 と同じく `column-gap` が足される。→ **崩れなし**。識別情報の箱とアドレスの間は 157 と同じ 6.2px(信頼パネル有効・無効、許可アイコンあり)。許可アイコンどうしの間隔(8px)も同じ。変わったのは、部品の箱どうしの間に Firefox が足した 3px(検索ボタン → 信頼アイコン、識別情報のアイコン → 許可アイコンの箱)だけで、CCSS なしでも同じ。
+  7. `notification_old_size`(既定で無効):情報バーの余白の変数が `--info-bar-margin` に統合された。→ **崩れなし**。モジュールはこの変数を使わない。情報バーの高さはモジュールありで 34px、なしで 40px と 157 と同じ。左右の内側の余白 8 → 12px は Firefox の値(`--message-bar-container-padding-inline`)で、モジュールなしでも同じ。
+  8. `tab_audio_icon`(既定で無効):借りている `--button-background-color-ghost-hover` の Windows 用の上書きがなくなり、値が変わった。→ **Firefox 側の変化**。背景は 157 の `#d2c8ec` から `#764edd` の 32% に変わり、明るいタブの上ではほぼ同じ色(約 `rgb(211,198,244)`)。Firefox のボタンのホバーの色に合わせるというモジュールの意図どおり。
+  9. Aris-t2/CustomCSSforFx#722(2026-10-22):158 からタブの題名とブックマークの文字の影が全画面かどうかで変わる、という報告。`custom_tab_text_settings` を有効にした 157 と 158(en)で、通常と全画面の画面を比べて同じだった(計算済みの `text-shadow` も同じ)。全画面ではブックマークツールバーが隠れるので、報告の「ブックマーク」の条件は分からない。撮影では 158 で文字のアンチエイリアスが変わった箇所があり(ブックマークツールバーを下に置く `sidebar-bars`、about:addons など)、報告はこの Firefox 側の描画の変化の可能性がある。 **記録:157・158 で再現せず、Firefox 側の描画の変化の可能性。修正不要**(依頼者の判断、2026-12-08)。
+  10. **`private_mode_indicator_hidden`(既定で有効)がプライベートウィンドウの表示を隠さない**(修正のセッションで見つけた):Nova(157 から既定)では、文字付きの表示の代わりにアイコンだけのボタン `.private-browsing-indicator-button` が出る。モジュールは id の `#private-browsing-indicator-with-label` と、158 にない `.private-browsing-indicator` だけを指し、範囲も `#TabsToolbar` に限っていたので、ボタンと縦のタブのときのナビゲーションツールバーの表示が出ていた(実機:158 + 157 のタグでボタンが表示、修正後は横・縦のタブ、Nova 有効・無効ですべて `display: none`)。`tabs_below_titlebar_above_navigation_toolbar` の `#TabsToolbar .private-browsing-indicator` も同じ古い名前。
 - **Firefox 側の変化(修正不要の見込み)**:アプリメニューの幅 22.5em → 25em とサインインの案内の作り直し。アプリメニューの履歴の項目のアイコンが `fill: currentColor`(157 は紫、158 は文字色。CCSS なしでも同じ)。新しいサイドバーのランチャーのブックマークのボタンの位置(CCSS なしでも同じ)。about:license のページの行間。ピン留めタブの通知の点の色。ミニウィンドウ(`browser.mini-window.enabled=false`)用の非表示の規則(`release-checks.txt` の hidden と layout)。CFR のアイコンと about:addons の `.message-bar` の削除(CCSS に規則なし)。`[lwt-toolbar-field-brighttext]` は 153 で書き換え済み。
+
+## パッチ
+
+| # | 内容 | ファイル | コミット |
+| --- | --- | --- | --- |
+| 1 | タブの読み込み中アイコンの色を `--tab-icon-fill-loading` に(崩れ 1。対応表 `tools/maps/fx158-vars.txt`、`bcc3730`) | `classic_squared_tabs`、`_australized` | `8b5b9b6` |
+| 2 | 候補の一覧が `.urlbarView` の直下になったのに合わせる:区切り線、背景、一覧の左右の余白(Firefox が一覧に付けた負の余白を残す)。識別情報の箱の右の余白から `--urlbar-component-gap` を引く(崩れ 2・3) | `megabar_expanding_breakout_disabled`、`ac_popup_megabar_result_separator`、`urlbar_background_color_dark`、`ac_popup_megabar_compact_results`、`identitybox_colors` | `a74a265` |
+| 3 | プライベートウィンドウのアイコンだけのボタンも隠す、ナビゲーションツールバーの表示も隠す(崩れ 10) | `private_mode_indicator_hidden`、`tabs_below_titlebar_above_navigation_toolbar` | `52ea723` |
+| 4 | 何にも当たらないセレクターを消す:消えた `#PanelUI-fxa-menu-setup-sync-button`、古い id の `#urlbarView-results`、`#titlebar-min`・`-max`・`-close`、`.urlbarView-body-outer`(崩れ 4・5) | `appbutton_popup_icons`、`_colorized`、`ac_popup_firefox_background_logo`、`ac_popup_megabar_result_highlighting_aero`、`menubar_color`、`ac_popup_megabar_compact_results` | `2dc2919` |
+| 5 | 一覧の左右の余白を残す(2 と同じ型。洗い出しで見つけた) | `ac_popup_megabar_searchwith_and_visit_items_hidden` | `318ccf4` |
+
+- 同じ型の洗い出し:`tools/samepattern.py firefox-157-2026-12-08..318ccf4` は広い名前(`#urlbar`、`#main-window` など)だけを出した。名前でない原因は別に探した。アドレスバーの部品(`.urlbar-input-container` の子と `#identity-box` の子)に余白を付ける規則は 6 件で、パッチ 2 の 2 件のほかは崩れなし(上の疑い 6)。`identitybox_colors` の `margin-inline-start: -30px` は、追跡防止のアイコンが出るとき(信頼パネル無効)に Firefox の 3px の間隔を打ち消さないので、パッチ 2 で直した(158 の既定では追跡防止のアイコンが隠れていて実機で出せなかった。計算は `-30px - 3px` で 157 と同じ重なり)。候補の一覧そのものに `margin` を付ける規則は 2 件で、パッチ 2・5 で直した。`.private-browsing-indicator` の古い名前は 2 件で、パッチ 3 で直した(タブのモジュールの `#private-browsing-indicator-with-label` はコメントの中)。`visibility: collapse` で隠す部品は `go_button_in_location_bar_hidden` の移動ボタンだけ(下)。
+- `go_button_in_location_bar_hidden`(既定で無効):入力中、入力欄の右端からアドレスバーの右端までが 10.2 → 7.2px。Firefox が入力欄の右の余白を `--urlbar-input-gap` から `column-gap` の分を引いた 3.2px にし、隠した移動ボタンの前後に間隔が付かないため。入力欄が最後の部品のときの Firefox の作り(CCSS なしでも同じ余白)なので、修正不要とした。
+- `menubar_color` の `:is(#titlebar-min, …)` から id を除いたので詳細度が下がる。ほかに同じ要素の `fill` を決める CCSS の規則はなく、実機で 157 と同じ色。
 
 ## 設定と影響
 
@@ -37,7 +52,28 @@ Windows 11 実機の Firefox 158.0.1 と 157.0.1(en-US と ja)。A = 157 + `fire
 | about:addons(#722 の 161 の報告、`addons_manager_alternative_appearance`) | 158 では配置の差なし(文字の描画だけ) |
 | `findbar_on_top`(r/FirefoxCSS の投稿で触れられた件) | suite の `findbar` が 157 と同じ |
 
-未観測:アカウントのパネル(サインインした状態)、全画面でブックマークツールバーを出す構成。
+未観測:全画面でブックマークツールバーを出す構成(#722 の記録のとおり、修正不要)。
+
+**修正後の確認**(C = 158 + `318ccf4`。撮影と測定は作業フォルダーの `run-158fix/`)
+
+| 確認 | 結果 |
+| --- | --- |
+| 15 ケースの撮影 B → C(en・ja) | 終了コード 0。差はアドレスの文字の位置(3px 左、崩れ 3。`urlbar` と `bare` のケースは変化なし)と、`urlbar` ケースの候補の区切り線(戻った)だけ。ja の `default` の窓の端とページの下の差は、デスクトップの背景とスクロールバーの撮影の揺れ。about:addons の `alpenglow` の文字は撮影の揺れ |
+| A → C(en・ja、Nova 無効の en) | 残る差は Firefox 側の変化:調査で挙げたもの(信頼アイコンの 3px、ページの行間、アプリメニューの幅、文字の描画)と、A → B では区切り線のずれに埋もれていた、選択中の候補の履歴の印の色(158 の `view-nova.css` が選択中の行に `--link-color` を付けなくなった。CCSS に規則なし) |
+| Nova 無効の撮影 B → C(en)、A → C | B → C で候補の区切り線が消え、行が 1px 上がった。A → C で候補の差はなし |
+| 設定を有効にした撮影(`sidebar.updatedBookmarks.enabled=true`)B → C(en)、C(ja) | B → C の差は上と同じアドレスの文字の位置だけ |
+| `scene.py suite` B → C(en) | 11 測定すべて同じ(読めないセレクターの検査 `selector-check` を含む) |
+| `menu_sweep.py`(C、en・ja) | 文字のずれ 0 件 |
+| 計算済みスタイルの実測(B と C、Nova 有効・無効) | 識別情報の箱とアドレスの間:A 6.2、B 9.2、C 6.2px(Nova 有効)。Nova 無効の候補の一覧:A は左右に 1.5px はみ出し、上の線なし。B は線 1px と、`ac_popup_megabar_compact_results` が負の余白を消して 1.5px 右にずれる(撮影では見落としていた)。C は A と同じ位置で線なし。読み込み中アイコンの色:C で `--tab-icon-fill-loading` が `#0A84FF` |
+| プライベートウィンドウ(C、en) | 横のタブ・縦のタブ、Nova 有効・無効で、表示とボタンがすべて隠れる。`tabs_below_titlebar_above_navigation_toolbar` だけ有効のときは、タブ列の中だけ隠れる |
+| アカウントのパネル(サインインしたプロファイル、C、en) | 名前と「アカウントを管理」、プロフィールを作成、同期オフのカード(「Turn on」)、同期の状態(JS で表示)、Firefox モバイル版の入手、サインアウト、Monitor の案内。アイコンの欠けや崩れはなし。モジュールのアイコンがある項目は文字が 4px 右(アイコンを 20px にする 154 からの作り)。同期の状態のアイコンは Firefox のもので、`_colorized` は色を付けない(157 と同じ)。≡ メニューの先頭のアカウントの行もアイコンあり。撮った画像にはメールアドレスが写るのでリポジトリに置かない |
+| 静的チェック | `tools/deadcheck.py`:158 で増えた名前は 0(157 と同じ一覧)。`tools/oldvars.py` 0 件、`tools/undefvarcheck.py` 0 件。`tools/syntaxcheck.js` は 15 ファイル、規則の減少は意図した 2 件(`appbutton_popup_icons` の削除、`private_mode_indicator_hidden` の統合) |
+
+アカウントのパネルの確認に、サインインしたプロファイル `profiles/fxa158-en`(`profiles.ini` の `ccss-fxa158-en`)を作った。作業フォルダーの `profiles-ini-created.txt` に記録した。
+
+## 未確認・判断待ち
+
+- 無し。#722 の文字の影は、依頼者の判断で「157・158 で再現せず、Firefox 側の描画の変化の可能性。修正不要」と記録した。
 
 ## 外部の報告
 
