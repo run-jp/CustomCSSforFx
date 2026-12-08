@@ -1,0 +1,861 @@
+# usage: python3 -I tools/nova_classic.py <Firefox source tree> <chrome|content> <output .css> [--report <file>]
+#
+# chrome: for userChrome.css (browser window, design tokens of tokens-platform.css)
+# content: for userContent.css (about: pages, design tokens of tokens-brand.css)
+#
+# Writes a CSS file that, while browser.nova.enabled is true, gives back the values Firefox
+# uses when it is false. The tree is the Firefox source of one release (tools/fetch-trees.sh,
+# <work dir>/trees/<version>).
+#
+# Firefox switches its look in two ways:
+#   - a declaration inside @media -moz-pref("browser.nova.enabled") overrides the
+#     declaration of the same property for the same selector outside it (or inside
+#     @media not -moz-pref("browser.nova.enabled"));
+#   - a whole file is imported only with or only without the pref (view-nova.css and
+#     view-proton.css).
+# For every property that Firefox sets for a selector while the pref is on, this tool
+# writes the declarations Firefox has for that property and selector while the pref is
+# off, in Firefox's cascade order (@layer order, then source order), with their other
+# @media / @supports conditions, as !important. A property that has no value for that
+# selector while the pref is off cannot be given back this way; it is listed in the
+# report, to be handled by hand.
+import glob, os, re, sys
+
+NOVA = '-moz-pref("browser.nova.enabled")'
+# files with a Nova switch that style the browser window and the pages CustomCSSforFx styles
+ROOTS = ['browser/themes', 'browser/components/sidebar', 'browser/components/contextualidentity',
+         'browser/components/firefoxview', 'browser/components/extensions', 'toolkit/themes',
+         'toolkit/content/widgets', 'toolkit/mozapps/extensions', 'browser/themes/shared/preferences']
+# style sheets of components of the browser window itself (user style sheets reach their shadow
+# trees too). The other components' style sheets (the sidebar pages, panels in their own shadow
+# trees) use selectors such as body, .card or #container: written for the whole window they
+# would reach other elements.
+WINDOW_COMPONENTS = re.compile(r'^browser/components/(contextualidentity/content/(usercontext|container-select)|'
+                               r'sidebar/sidebar-main)\.css$')
+# the sidebar pages (chrome://browser/content/sidebar/sidebar-*.html) and their components
+SIDEBAR = re.compile(r'^browser/components/sidebar/(?!sidebar-main\.css$)')
+SKIP = re.compile(r'/(osx|linux)/')
+# imported as a whole only with (True) or without (False) the pref
+WHOLE = {'browser/themes/shared/urlbar/view-nova.css': True,
+         'browser/themes/shared/urlbar/view-proton.css': False}
+
+
+# ---------------------------------------------------------------- parsing
+def strip(text):
+    out, i, n = [], 0, len(text)
+    while i < n:
+        c = text[i]
+        if text.startswith('/*', i):
+            j = text.find('*/', i + 2)
+            i = n if j < 0 else j + 2
+            out.append(' ')
+        elif c in '"\'':
+            j = i + 1
+            while j < n and text[j] != c:
+                j += 2 if text[j] == '\\' else 1
+            out.append(text[i:j + 1])
+            i = j + 1
+        else:
+            out.append(c)
+            i += 1
+    lines = [l for l in ''.join(out).split('\n') if not l.lstrip().startswith('%')]
+    return '\n'.join(lines)
+
+
+def parse(t, i=0):
+    """-> (items, i). item: ('decl', prop, value) | ('block', prelude, items) | ('stmt', text)"""
+    items, buf, n = [], [], len(t)
+    depth = 0
+    while i < n:
+        c = t[i]
+        if c in '"\'':
+            j = i + 1
+            while j < n and t[j] != c:
+                j += 2 if t[j] == '\\' else 1
+            buf.append(t[i:j + 1]); i = j + 1; continue
+        if c == '(':
+            depth += 1
+        elif c == ')':
+            depth -= 1
+        if depth == 0 and c == '{':
+            pre = ''.join(buf).strip(); buf = []
+            kids, i = parse(t, i + 1)
+            items.append(('block', pre, kids)); continue
+        if depth == 0 and c == '}':
+            s = ''.join(buf).strip()
+            if s:
+                items.append(decl_or_stmt(s))
+            return items, i + 1
+        if depth == 0 and c == ';':
+            s = ''.join(buf).strip(); buf = []
+            if s:
+                items.append(decl_or_stmt(s))
+            i += 1; continue
+        buf.append(c); i += 1
+    s = ''.join(buf).strip()
+    if s:
+        items.append(decl_or_stmt(s))
+    return items, i
+
+
+def decl_or_stmt(s):
+    if s.startswith('@'):
+        return ('stmt', s)
+    m = re.match(r'([-\w]+)\s*:(.*)$', s, re.S)
+    if not m:
+        return ('stmt', s)
+    return ('decl', m.group(1).strip(), ' '.join(m.group(2).split()))
+
+
+def split_list(sel):
+    out, depth, buf = [], 0, []
+    for c in sel:
+        if c in '([':
+            depth += 1
+        elif c in ')]':
+            depth -= 1
+        if c == ',' and depth == 0:
+            out.append(''.join(buf).strip()); buf = []
+        else:
+            buf.append(c)
+    out.append(''.join(buf).strip())
+    return [s for s in out if s]
+
+
+def nest(parent, child):
+    kids = split_list(' '.join(child.split()))
+    if not parent:
+        return kids
+    p = parent[0] if len(parent) == 1 else ':is(' + ', '.join(parent) + ')'
+    out = []
+    for k in kids:
+        if '&' in k:
+            out.append(k.replace('&', p))
+        else:
+            out.append(p + ' ' + k)
+    return out
+
+
+def nova_of(cond):
+    """(nova: True/False/None, rest of the condition or '')"""
+    c = ' '.join(cond.split())
+    if NOVA not in c:
+        return None, c
+    m = re.fullmatch(r'(.+?) or ' + re.escape(NOVA) + r'|' + re.escape(NOVA) + r' or (.+)', c)
+    if m:  # "<other> or nova": always with the pref, with <other> without it
+        return 'or', (m.group(1) or m.group(2)).strip()
+    neg = re.search(r'not\s*\(?\s*' + re.escape(NOVA), c)
+    rest = c
+    for pat in (r'\(?\s*not\s+' + re.escape(NOVA) + r'\s*\)?', re.escape(NOVA)):
+        rest = re.sub(pat, '', rest, count=1)
+    rest = re.sub(r'^\s*and\s+|\s+and\s*$', '', rest.strip())
+    rest = re.sub(r'\(\s*\)', '', rest).strip()
+    if rest.startswith('and '):
+        rest = rest[4:]
+    return (False if neg else True), rest.strip()
+
+
+class Decl:
+    __slots__ = ('sel', 'prop', 'val', 'conds', 'nova', 'layer', 'order', 'file')
+
+
+def walk(items, sel, conds, nova, layer, layers, out, f):
+    for it in items:
+        if it[0] == 'decl':
+            if sel is None:
+                continue
+            d = Decl()
+            d.sel, d.prop, d.val, d.conds, d.nova, d.layer, d.file = tuple(sel), it[1], it[2], tuple(conds), nova, layer, f
+            d.order = len(out)
+            out.append(d)
+        elif it[0] == 'stmt':
+            m = re.match(r'@layer\s+([^{;]+)$', it[1])
+            if m and ',' in m.group(1):
+                for name in split_list(m.group(1)):
+                    if name not in layers:
+                        layers.append(name)
+        else:
+            pre, kids = it[1], it[2]
+            if pre.startswith('@media') or pre.startswith('@supports'):
+                kind = 'media' if pre.startswith('@media') else 'supports'
+                cond = pre[len('@' + kind):].strip()
+                nv, rest = nova_of(cond) if kind == 'media' else (None, cond)
+                if nv == 'or':
+                    if nova is not False:
+                        walk(kids, sel, conds, True, layer, layers, out, f)
+                    if nova is not True:
+                        walk(kids, sel, conds + [f'@media {rest}'], False, layer, layers, out, f)
+                    continue
+                if nv is not None and nova is not None and nv != nova:
+                    continue  # unreachable
+                c2 = conds + ([f'@{kind} {rest}'] if rest else [])
+                walk(kids, sel, c2, nova if nv is None else nv, layer, layers, out, f)
+            elif pre.startswith('@layer'):
+                name = pre[len('@layer'):].strip()
+                if name and name not in layers:
+                    layers.append(name)
+                walk(kids, sel, conds, nova, name or layer, layers, out, f)
+            elif pre.startswith('@'):
+                continue  # @keyframes, @font-face, @property, @container ...
+            else:
+                walk(kids, nest(sel, pre), conds, nova, layer, layers, out, f)
+
+
+DS = 'toolkit/themes/shared/design-system/dist/'
+SHARED, PLATFORM, BRAND = DS + 'tokens-shared.css', DS + 'tokens-platform.css', DS + 'tokens-brand.css'
+# design tokens of components (moz-page-nav.tokens.css ...)
+WIDGET_TOKENS = re.compile(r'^toolkit/content/widgets/.*\.tokens\.css$')
+# style sheets of other documents than the browser window (pages and dialogs)
+PAGE = re.compile(r'(^|/)(about[^/]*|blockedSite|error-pages|pageInfo|sanitizeDialog[^/]*|commonDialog|alert|'
+                  r'appPicker|profile[^/]*|offlineSupportPages|setDesktopBackground|dirListing[^/]*|webRTC-indicator|'
+                  r'datetimeinputpickers|organizer|allDownloadsView|editBookmark)\.css$|'
+                  r'/(preferences|privatebrowsing|in-content|migration|reader|narrate|pictureinpicture)/')
+# style sheets of shadow trees and of dialogs
+SHADOW = re.compile(r'(^|/)(arrowscrollbox|menulist|videocontrols|dialog|wizard)\.css$')
+OFF_TOKENS = set()  # design tokens Firefox has without Nova (in the browser window or in pages)
+DOC = None  # the document generate() works on
+TREE = None  # the Firefox source tree
+
+
+def css_files(tree):
+    files = []
+    for r in ROOTS:
+        for dp, dn, fn in os.walk(os.path.join(tree, r)):
+            for n in fn:
+                if n.endswith('.css'):
+                    p = os.path.relpath(os.path.join(dp, n), tree).replace(os.sep, '/')
+                    if not SKIP.search('/' + p):
+                        files.append(p)
+    return sorted(set(files))
+
+
+def documents(tree, target):
+    """[(@-moz-document condition or None, style sheets in the order the document loads them)]"""
+    files = css_files(tree)
+    widgets = [p for p in files if WIDGET_TOKENS.search(p)]
+    if target == 'chrome':  # browser.xhtml: global.css (tokens-platform.css) and the browser's style sheets
+        window = [p for p in files if (p.startswith(('browser/themes/', 'toolkit/themes/')) or WINDOW_COMPONENTS.search(p))
+                  and not p.startswith((DS, 'browser/themes/addons/'))  # built-in themes: only when chosen
+                  and not PAGE.search(p) and not SHADOW.search(p)]
+        return [(None, [SHARED, PLATFORM] + widgets + window),
+                ('url-prefix("chrome://browser/content/sidebar/")',
+                 [SHARED, PLATFORM] + widgets + [p for p in files if SIDEBAR.search(p)])]
+    # pages: in-content/common.css (tokens-brand.css); about:preferences also global.css first
+    incontent = [p for p in files if p.startswith('toolkit/themes/shared/in-content/')]
+    brand = [SHARED, BRAND] + widgets + incontent
+    under = lambda d: [p for p in files if p.startswith(d)]
+    return [('url-prefix("about:")', brand),
+            ('url-prefix("about:preferences"), url-prefix("about:settings")',
+             [SHARED, PLATFORM] + brand + under('browser/themes/shared/preferences/')),
+            ('url-prefix("about:addons")', brand + ['toolkit/mozapps/extensions/content/aboutaddons.css']),
+            ('url-prefix("about:privatebrowsing")', brand + under('browser/themes/shared/privatebrowsing/')),
+            ('url-prefix("about:firefoxview")', brand + ['browser/components/firefoxview/firefoxview.css'])]
+
+
+def load(tree, files):
+    decls, layers, used = [], [], []
+    for p in files:
+        t = open(os.path.join(tree, p), encoding='utf-8', errors='replace').read()
+        if NOVA in t or p in WHOLE:
+            used.append(p)
+        items, _ = parse(strip(t))
+        walk(items, None, [], WHOLE.get(p), None, layers, decls, p)
+    return decls, layers, used
+
+
+def off_tokens(tree):
+    decls, _, _ = load(tree, [SHARED, PLATFORM, BRAND])
+    return {d.prop for d in decls if d.nova is not True and d.prop.startswith('--')}
+
+
+# ---------------------------------------------------------------- selectors
+def split_top(sel, seps):
+    """split at the characters of seps outside () and [] -> list of (part, separator)"""
+    out, depth, buf = [], 0, []
+    for c in sel:
+        if c in '([':
+            depth += 1
+        elif c in ')]':
+            depth -= 1
+        if depth == 0 and c in seps:
+            out.append(''.join(buf)); buf = []
+        else:
+            buf.append(c)
+    out.append(''.join(buf))
+    return out
+
+
+def specificity(sel):
+    """(ids, classes, types) of one complex selector"""
+    a = b = c = 0
+    i, n = 0, len(sel)
+    while i < n:
+        ch = sel[i]
+        if ch == '#':
+            a += 1; i += 1
+            while i < n and re.match(r'[-\w]', sel[i]): i += 1
+        elif ch == '.':
+            b += 1; i += 1
+            while i < n and re.match(r'[-\w]', sel[i]): i += 1
+        elif ch == '[':
+            b += 1; j = i; d = 0
+            while j < n:
+                if sel[j] == '[': d += 1
+                elif sel[j] == ']':
+                    d -= 1
+                    if d == 0: break
+                j += 1
+            i = j + 1
+        elif ch == ':':
+            pe = sel.startswith('::', i)
+            j = i + (2 if pe else 1)
+            m = re.match(r'[-\w]+', sel[j:])
+            name = m.group(0) if m else ''
+            j += len(name)
+            arg = None
+            if j < n and sel[j] == '(':
+                d, k = 0, j
+                while k < n:
+                    if sel[k] == '(': d += 1
+                    elif sel[k] == ')':
+                        d -= 1
+                        if d == 0: break
+                    k += 1
+                arg = sel[j + 1:k]; j = k + 1
+            if pe or name in ('before', 'after', 'first-line', 'first-letter'):
+                c += 1
+            elif name == 'where':
+                pass
+            elif name in ('is', 'not', 'has', 'matches', '-moz-any') and arg is not None:
+                best = max((specificity(x.strip()) for x in split_list(arg)), default=(0, 0, 0))
+                a, b, c = a + best[0], b + best[1], c + best[2]
+            else:
+                b += 1
+            i = j
+        elif re.match(r'[a-zA-Z_]', ch) or ch == '*':
+            j = i
+            while j < n and re.match(r'[-\w|*]', sel[j]): j += 1
+            if ch != '*':
+                c += 1
+            i = j
+        else:
+            i += 1
+    return (a, b, c)
+
+
+def zero(sel):
+    """the selector with specificity 0, so that the order of the rules decides"""
+    # first pseudo-element (::x) outside brackets: it cannot be inside :where()
+    depth, k = 0, -1
+    for i, ch in enumerate(sel):
+        if ch in '([': depth += 1
+        elif ch in ')]': depth -= 1
+        elif depth == 0 and sel.startswith('::', i):
+            k = i; break
+    if k == 0:
+        return sel
+    if k > 0:
+        return ':where(' + sel[:k].strip() + ')' + sel[k:]
+    return ':where(' + sel + ')'
+
+
+def subject_tag(sel):
+    """the tag name of the element the rule styles, or None"""
+    k = [x for x in subjects(sel) if x[0] not in '#.:*']
+    return k[0] if k else None
+
+
+def subjects(sel):
+    """ids, classes and tag names of the last compound (the element the rule styles)"""
+    flat = sel.strip()
+    while True:  # drop the arguments of :is(), :not() ... and attribute selectors
+        f2 = re.sub(r'\([^()]*\)|\[[^\[\]]*\]', '', flat)
+        if f2 == flat:
+            break
+        flat = f2
+    last = re.split(r'\s*[\s>+~]\s*', flat)[-1]
+    last = re.sub(r'^[-\w*]*\|', '', last.split('::')[0])  # xul|findbar: findbar
+    keys = set(re.findall(r'[#.][-\w]+', last))
+    m = re.match(r'[a-zA-Z][-\w]*', last)
+    if m and not keys:  # a tag name only when there is no id or class
+        keys.add(m.group(0))
+    if not keys:
+        keys = set(re.findall(r':[-\w]+', last)) or {'*'}
+    return keys
+
+
+# ---------------------------------------------------------------- generation
+def norm_sel(sel):
+    """Selector list without the :host parts (user style sheets do not match them)."""
+    s = [x for x in sel if not x.startswith(':host')]
+    return ', '.join(s)
+
+
+def shorthands(prop):
+    """the shorthand properties that set prop (border-bottom-style: border-bottom, border-style, border)"""
+    out = []
+    m = re.fullmatch(r'border-(top|right|bottom|left|block|inline|block-start|block-end|inline-start|inline-end)-(style|width|color)', prop)
+    if m:
+        out += ['border-' + m.group(1), 'border-' + m.group(2), 'border']
+        if '-' in m.group(1):
+            out.insert(1, 'border-' + m.group(1).split('-')[0])
+    m = re.fullmatch(r'border-(top|right|bottom|left|block|inline|block-start|block-end|inline-start|inline-end)', prop)
+    if m:
+        out += ['border']
+    m = re.fullmatch(r'(padding|margin|inset)-(top|right|bottom|left|block|inline|block-start|block-end|inline-start|inline-end)', prop)
+    if m:
+        if '-' in m.group(2):
+            out.append(m.group(1) + '-' + m.group(2).split('-')[0])
+        out.append(m.group(1))
+    m = re.fullmatch(r'(outline|background|font|flex|grid|list-style|text-decoration)-[-a-z]+', prop)
+    if m:
+        out.append(m.group(1))
+    if prop.startswith('border-') and prop.endswith('-radius'):
+        out.append('border-radius')
+    return tuple(out)
+
+
+UNSET = re.compile(r'(border|outline|box-shadow|background|margin|padding|opacity|will-change|transition|'
+                   r'transform|translate|scale|rotate|filter|backdrop-filter|clip-path|mask|gap|row-gap|'
+                   r'column-gap|width|height|inset|text-decoration|text-shadow)(-[-a-z]+)?')
+
+
+def strong(key):
+    """an id, class or pseudo-class (:root) names the element; a tag name does not"""
+    return key[0] in '#.:'
+
+
+def family(f):
+    """the document whose rules compete (generate() works on one document at a time)"""
+    return DOC
+
+
+def generate(decls, layers):
+    """The declarations to write, one per complex selector, in the order of Firefox's cascade
+    without Nova (layers, then specificity, then source order); written with specificity 0,
+    the order of the rules gives the same winner."""
+    lrank = {n: i for i, n in enumerate(layers)}
+
+    def rank(d):  # cascade order of author normal declarations: layers first, unlayered last
+        return (lrank.get(d.layer, -1) if d.layer else len(layers) + 1, d.order)
+
+    touched = {d.prop for d in decls if d.nova is not None}
+    by = {}
+    for d in decls:
+        if d.prop in touched:
+            s = norm_sel(d.sel)
+            if s:
+                by.setdefault((family(d.file), s, d.prop), []).append(d)
+    keys, missing, exact, novaonly = {}, [], set(), []
+    for (fam, s, prop), ds in by.items():
+        if not any(d.nova is not None for d in ds):
+            continue
+        on = sorted((d for d in ds if d.nova is not False), key=rank)
+        off = sorted((d for d in ds if d.nova is not True), key=rank)
+        if [(d.val, d.conds) for d in on] == [(d.val, d.conds) for d in off]:
+            continue
+        if not off:
+            missing.append((on[-1].file, s, prop, on[-1].val))
+            novaonly.extend(d for d in on if d.nova is True)
+        for p2 in (prop,) + shorthands(prop):  # the shorthands set the property too
+            ks = keys.setdefault(p2, set())
+            exact.add((fam, s, p2))
+            for d in ds:
+                for x in d.sel:
+                    ks |= {(family(d.file), k) for k in subjects(x) if strong(k)}
+                    # a rule for all elements of a tag (findbar): the rules for that tag
+                    if not any(strong(k) for k in subjects(x)) and subject_tag(x):
+                        ks.add((family(d.file), 'tag:' + subject_tag(x)))
+    # a shorthand written back resets its longhands: write back Firefox's longhands too
+    for q in {d.prop for d in decls}:
+        for sh in shorthands(q):
+            if sh in keys:
+                keys.setdefault(q, set()).update(keys[sh])
+    # every declaration of those properties Firefox has without Nova in the same file (the
+    # design token files count as one) with a selector for the same element, so that the
+    # declarations for other states of the element keep their place
+    # (author !important declarations come after all others, in reverse layer order)
+    wanted, hosts = [], {}
+    for d in decls:
+        if d.nova is True or d.prop not in keys:
+            continue
+        imp = '!important' in d.val
+        for x in d.sel:
+            if x.startswith(':host'):
+                continue
+            # a selector for elements of one tag only (button, label) would reach every such
+            # element: only the selectors Firefox switches themselves, and for a switched rule
+            # of one tag (.browserContainer > findbar), the other rules of that tag but the bare one
+            t = subject_tag(x)
+            if {(family(d.file), k) for k in subjects(x) if strong(k)} & keys[d.prop] \
+                    or (t and (family(d.file), 'tag:' + t) in keys[d.prop]
+                        and not re.fullmatch(r'([-\w*]*\|)?[-\w]+', x)) \
+                    or (family(d.file), norm_sel(d.sel), d.prop) in exact:
+                r = rank(d)[0]
+                wanted.append(((1, -r) if imp else (0, r), specificity(x), d.order, x, d))
+                # a component's token file also sets its tokens on :host, the element of the
+                # component, which its children inherit from (moz-page-nav.tokens.css: moz-page-nav)
+                m = re.match(r'toolkit/content/widgets/.*/([-a-z]+)\.tokens\.css$', d.file)
+                if m and x == ':root' and any(y.startswith(':host') for y in d.sel):
+                    wanted.append(((1, -r) if imp else (0, r), specificity(x), d.order, m.group(1), d))
+                    hosts.setdefault(d.file, set()).add(d.prop)
+    # the component's own rules for its element (:host, :host([type="vibrant"])) come after its
+    # tokens (they are not in a layer): written for the element too, after those tokens
+    for f, props in hosts.items():
+        css = f.replace('.tokens.css', '.css')
+        if not os.path.isfile(os.path.join(TREE, css)):
+            continue
+        own, _, _ = load(TREE, [css])
+        tag = re.search(r'([-a-z]+)\.css$', css).group(1)
+        for d in own:
+            if d.nova is True or d.prop not in props:
+                continue
+            for x in d.sel:
+                m = re.fullmatch(r':host(?:\((.*)\))?', x)
+                if m:
+                    y = tag + (m.group(1) or '')
+                    wanted.append(((0, len(layers) + 2), specificity(y), d.order, y, d))
+    # a property Firefox sets only with Nova, on an element Firefox also styles without Nova:
+    # without Nova no rule of these files sets it, so it takes its initial or inherited value
+    # (unset), before the declarations written back above. Only for properties Firefox's
+    # built-in style sheets (xul.css, html.css) do not set: display or overflow set back to
+    # their initial values would break XUL boxes. Of the custom properties, only design tokens
+    # Firefox has without Nova (in the browser window or in pages): the other ones are used
+    # only by rules of Nova.
+    classic = {(family(d.file), k) for d in decls if d.nova is not True
+               for x in d.sel for k in subjects(x) if strong(k)}
+    for d in novaonly:
+        if not (UNSET.fullmatch(d.prop) or d.prop in OFF_TOKENS):
+            continue
+        for x in d.sel:
+            if x.startswith(':host'):
+                continue
+            if {(family(d.file), k) for k in subjects(x) if strong(k)} & classic:
+                u = Decl()
+                u.sel, u.prop, u.val, u.conds, u.nova, u.layer, u.order, u.file = \
+                    d.sel, d.prop, 'unset', d.conds, None, None, d.order, d.file
+                wanted.append(((-1, 0), (0, 0, 0), d.order, x, u))
+    wanted.sort(key=lambda w: w[:3])
+    return [(w[3], w[4]) for w in wanted], missing
+
+
+# ---------------------------------------------------------------- private windows
+# With Nova, LightweightThemeConsumer gives a private window with an in-app theme the theme
+# firefox-privatewindow@mozilla.org: the root gets lwtheme, lwtheme-*, lwt-* attributes and the
+# theme's colors in its style attribute. Without Nova the window keeps its theme (in its dark
+# variant) and none of these. Rules with these attributes therefore match differently there.
+PRIVATE = '[theme-effective-id="firefox-privatewindow@mozilla.org"]'
+THEME_ATTR = re.compile(r'\[\s*(lwtheme(?:-[-\w]+)?|lwt-[-\w]+|theme-effective-id)\s*([~|^$*]?=\s*[^\]]*)?\]')
+
+
+def compounds(sel):
+    """[(combinator before it, compound)] of one complex selector"""
+    out, buf, comb, depth, i = [], [], '', 0, 0
+    while i < len(sel):
+        c = sel[i]
+        if c in '([':
+            depth += 1
+        elif c in ')]':
+            depth -= 1
+        if depth == 0 and c in ' >+~':
+            j = i
+            while j < len(sel) and sel[j] in ' >+~':
+                j += 1
+            if buf:
+                out.append((comb, ''.join(buf))); buf = []
+            comb = sel[i:j].strip() or ' '
+            i = j
+            continue
+        buf.append(c); i += 1
+    if buf:
+        out.append((comb, ''.join(buf)))
+    return out
+
+
+def simples(comp):
+    """the simple selectors of one compound"""
+    out, i, n = [], 0, len(comp)
+    while i < n:
+        j = i + 1
+        if comp[i] == '[':
+            d = 0; j = i
+            while j < n:
+                if comp[j] == '[': d += 1
+                elif comp[j] == ']':
+                    d -= 1
+                    if d == 0: break
+                j += 1
+            j += 1
+        elif comp[i] == ':':
+            j = i + (2 if comp.startswith('::', i) else 1)
+            while j < n and re.match(r'[-\w]', comp[j]): j += 1
+            if j < n and comp[j] == '(':
+                d = 0
+                while j < n:
+                    if comp[j] == '(': d += 1
+                    elif comp[j] == ')':
+                        d -= 1
+                        if d == 0: break
+                    j += 1
+                j += 1
+        else:
+            while j < n and comp[j] not in '.#[:': j += 1
+        out.append(comp[i:j]); i = j
+    return out
+
+
+# the theme attributes of the root of a private window with the private window theme
+# (LightweightThemeConsumer: dark colors, light icons_attention)
+PRIVATE_ATTRS = {'lwtheme': '', 'lwtheme-brighttext': '', 'lwt-newtab-brighttext': '',
+                 'lwt-toolbar': 'dark', 'lwt-tab-selected': 'dark', 'lwt-toolbar-field': 'dark',
+                 'lwt-toolbar-field-focus': 'dark', 'lwt-popup': 'dark', 'lwt-sidebar': 'dark',
+                 'lwt-icon-fill-attention': 'light',
+                 'theme-effective-id': 'firefox-privatewindow@mozilla.org'}
+
+
+def theme_attr_matches(s, attrs):
+    m = THEME_ATTR.fullmatch(s)
+    if m.group(1) not in attrs:
+        return False
+    if not m.group(2):
+        return True
+    v = re.fullmatch(r'=\s*"?([^"]*)"?\s*', m.group(2))
+    return bool(v) and v.group(1) == attrs[m.group(1)]
+
+
+def without_theme(sel, attrs=None):
+    """the selector for a root with the theme attributes attrs (None: without them, a private
+    window without Nova): None when it cannot match, '' when it always matches"""
+    attrs = attrs or {}
+    out = []
+    for comb, comp in compounds(sel):
+        keep = []
+        for s in simples(comp):
+            if THEME_ATTR.fullmatch(s):
+                if theme_attr_matches(s, attrs):
+                    continue
+                return None
+            m = re.fullmatch(r':(not|is|where|-moz-any)\((.*)\)', s, re.S)
+            if m and THEME_ATTR.search(m.group(2)):
+                items = [without_theme(x, attrs) for x in split_list(m.group(2))]
+                if m.group(1) == 'not':
+                    if '' in items:
+                        return None
+                    items = [x for x in items if x is not None]
+                    if items:
+                        keep.append(':not(' + ', '.join(items) + ')')
+                    continue
+                if '' in items:
+                    continue  # always true
+                items = [x for x in items if x is not None]
+                if not items:
+                    return None
+                keep.append(f':{m.group(1)}(' + ', '.join(items) + ')')
+                continue
+            keep.append(s)
+        out.append((comb, ''.join(keep) or '*'))
+    s = ''.join((c if c == ' ' else f' {c} ') + p if k else p for k, (c, p) in enumerate(out))
+    return '' if s == '*' else s
+
+
+def in_private(sel):
+    """the selector for private windows with the private window theme only"""
+    cs = compounds(sel)
+    if ':root' in cs[0][1]:
+        k = next((i for i, s in enumerate(simples(cs[0][1])) if s.startswith('::')), None)
+        head = cs[0][1] if k is None else ''.join(simples(cs[0][1])[:k])
+        tail = '' if k is None else ''.join(simples(cs[0][1])[k:])
+        cs[0] = ('', head + PRIVATE + tail)
+        return ''.join((c if c == ' ' else f' {c} ') + p if k2 else p for k2, (c, p) in enumerate(cs))
+    return f':root{PRIVATE} {sel}'
+
+
+def generate_private(decls, layers):
+    """For the private window theme of Nova: every property of an element that a rule with a
+    theme attribute (or a theme property in the style attribute) sets, back to the values
+    without Nova and without the theme attributes, in Firefox's cascade order. Applies to
+    private windows with that theme only."""
+    lrank = {n: i for i, n in enumerate(layers)}
+
+    def rank(d):
+        return (lrank.get(d.layer, -1) if d.layer else len(layers) + 1, d.order)
+
+    keys = {}
+    for d in decls:
+        for x in d.sel:
+            if x.startswith(':host'):
+                continue
+            if THEME_ATTR.search(x) or (d.prop in THEME_VARS and ':root' in subjects(x)):
+                ks = keys.setdefault(d.prop, set())
+                ks |= {k for k in subjects(x) if strong(k)}
+                if not any(strong(k) for k in subjects(x)) and subject_tag(x):
+                    ks.add('tag:' + subject_tag(x))
+    for p in THEME_VARS:
+        keys.setdefault(p, set()).add(':root')
+    for q in {d.prop for d in decls}:
+        for sh in shorthands(q):
+            if sh in keys:
+                keys.setdefault(q, set()).update(keys[sh])
+    wanted = []
+    for d in decls:
+        if d.nova is True or d.prop not in keys:
+            continue
+        imp = '!important' in d.val
+        for x in d.sel:
+            if x.startswith(':host'):
+                continue
+            y = without_theme(x)
+            if y is None:
+                continue
+            y = y or '*'
+            t = subject_tag(y)
+            if {k for k in subjects(y) if strong(k)} & keys[d.prop] or (t and 'tag:' + t in keys[d.prop]):
+                r = rank(d)[0]
+                wanted.append(((1, -r) if imp else (0, r), specificity(y), d.order, in_private(y), d))
+    # a property a rule with a theme attribute sets: its initial or inherited value first,
+    # as without these rules (only for the properties Firefox's built-in style sheets do not
+    # set, as in generate())
+    for d in decls:
+        if d.nova is False or not THEME_ATTR.search(' '.join(d.sel)):
+            continue
+        if not (UNSET.fullmatch(d.prop) or d.prop in ('color', 'color-scheme', 'fill', 'stroke')
+                or d.prop.startswith('--')):
+            continue
+        for x in d.sel:
+            y = None if x.startswith(':host') else without_theme(x, PRIVATE_ATTRS)
+            if y is None or not THEME_ATTR.search(x):
+                continue
+            u = Decl()
+            u.sel, u.prop, u.val, u.conds, u.nova, u.layer, u.order, u.file =                 d.sel, d.prop, 'unset', d.conds, None, None, d.order, d.file
+            wanted.append(((-1, 0), (0, 0, 0), d.order, in_private(y or '*'), u))
+    # the theme's properties in the style attribute: none without the theme
+    for p in sorted(THEME_VARS):
+        u = Decl()
+        u.sel, u.prop, u.val, u.conds, u.nova, u.layer, u.order, u.file = (':root',), p, 'initial', (), None, None, -1, ''
+        wanted.append(((-1, 0), (0, 0, 0), -1, in_private(':root'), u))
+    wanted.sort(key=lambda w: w[:3])
+    return [(w[3], w[4]) for w in wanted]
+
+
+def chrome_only(v):
+    """env(hairline) works only in Firefox's own style sheets; it is one device pixel, which
+    Firefox's rules round up to 1px or use as the thinnest border."""
+    return v.replace('env(hairline)', '1px')
+
+
+THEME_VARS = set()  # custom properties a theme can set in the style attribute of the root
+
+
+def theme_vars(tree):
+    """the properties LightweightThemeConsumer sets (its own list and ThemeVariableMap) and the
+    theme_experiment properties of the built-in themes"""
+    files = [os.path.join(tree, 'toolkit', 'modules', 'LightweightThemeConsumer.sys.mjs'),
+             os.path.join(tree, 'browser', 'themes', 'ThemeVariableMap.sys.mjs')]
+    files += glob.glob(os.path.join(tree, 'browser', 'themes', 'addons', '*', 'manifest*.json'))
+    names = set()
+    for f in files:
+        names.update(re.findall(r'"(--[a-z0-9-]+)"', open(f, encoding='utf-8').read()))
+    if len(names) < 30:
+        raise SystemExit('too few theme properties found: is the tree complete?')
+    return names
+
+
+def theme_guard(sel, prop):
+    """A theme (LightweightThemeConsumer, theme experiments) sets custom properties in the style
+    attribute of the root. That value beats every style sheet rule without !important, so a
+    rule of this module (!important) must not apply where the theme has set the property."""
+    if prop not in THEME_VARS or PRIVATE in sel:
+        return sel
+    guard = f':not([style^="{prop}:"], [style*=" {prop}:"])'
+    out = []
+    for p in split_list(sel):
+        depth, k = 0, len(p)
+        for i, ch in enumerate(p):
+            if ch in '([': depth += 1
+            elif ch in ')]': depth -= 1
+            elif depth == 0 and p.startswith('::', i):
+                k = i; break
+        out.append(p[:k] + guard + p[k:])
+    return ', '.join(out)
+
+
+def emit(wanted, out_path, version):
+    """wanted: [(@-moz-document condition or None, selector, declaration)]"""
+    lines = [
+        '/* Firefox userChrome.css / userContent.css tweaks ****************************************/',
+        '/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/',
+        '/****************************************************************************************/',
+        '',
+        '/* Firefox with browser.nova.enabled = true: give back the values Firefox uses with',
+        f'   browser.nova.enabled = false. Generated by tools/nova_classic.py from Firefox {version}; do not edit by hand. */',
+        '',
+        # the prefixes Firefox's style sheets use in selectors (xul|findbar)
+        '@namespace html url("http://www.w3.org/1999/xhtml");',
+        '@namespace xul url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");',
+        '',
+    ]
+    prev = None
+    for doc, sel, d in wanted:
+        sel = theme_guard(sel, d.prop)
+        conds = ((f'@-moz-document {doc}',) if doc else ()) + ('@media ' + NOVA,) + d.conds
+        head = (conds, sel)
+        if head != prev:
+            if prev is not None:
+                lines.append(close)
+            ind = ''
+            opens = []
+            for c in conds:
+                opens.append(ind + c + ' {')
+                ind += '  '
+            # the [hidden] rule of Firefox's built-in style sheet is !important and wins anyway
+            opens.append(ind + zero(sel) + ' {')
+            lines.extend(opens)
+            close = '\n'.join('  ' * (len(conds) - k) + '}' for k in range(len(conds) + 1))
+            dind = ind + '  '
+            prev = head
+        val = d.val.replace('!important', '').strip()
+        lines.append(f'{dind}{d.prop}: {chrome_only(val)} !important;')
+    if prev is not None:
+        lines.append(close)
+    open(out_path, 'w', encoding='utf-8', newline='\n').write('\n'.join(lines) + '\n')
+
+
+def main():
+    global DOC, TREE
+    a = sys.argv[1:]
+    report = None
+    if '--report' in a:
+        i = a.index('--report'); report = a[i + 1]; del a[i:i + 2]
+    tree, target, out = a
+    TREE = tree
+    version = os.path.basename(os.path.normpath(tree))
+    OFF_TOKENS.update(off_tokens(tree))
+    THEME_VARS.update(theme_vars(tree))
+    wanted, missing, used, n = [], [], [], 0
+    for doc, files in documents(tree, target):
+        DOC = doc
+        decls, layers, u = load(tree, files)
+        w, m = generate(decls, layers)
+        if not wanted:
+            first = {(sel, d.prop, d.val, d.conds) for sel, d in w}
+        elif PLATFORM not in files:  # the rules the first document (all about: pages) already has
+            w = [(sel, d) for sel, d in w if (sel, d.prop, d.val, d.conds) not in first]
+        wanted += [(doc, sel, d) for sel, d in w]
+        if target == 'chrome' and doc is None:
+            pw = generate_private(decls, layers)
+            wanted += [(doc, sel, d) for sel, d in pw]
+            print(f'private windows: {len(pw)}')
+        missing += [(doc or 'browser window',) + x for x in m]
+        used += [p for p in u if p not in used]
+        n += len(decls)
+    emit(wanted, out, version)
+    print(f'{len(used)} files, {n} declarations, {len(wanted)} written, {len(missing)} without a value outside Nova')
+    if report:
+        with open(report, 'w', encoding='utf-8', newline='\n') as f:
+            f.write('# files\n' + '\n'.join(used) + '\n\n# set only while browser.nova.enabled is true (document, file, selector, property, value)\n')
+            for m in sorted(set(missing)):
+                f.write('\t'.join(m) + '\n')
+
+
+if __name__ == '__main__':
+    main()
