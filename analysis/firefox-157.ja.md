@@ -17,6 +17,7 @@
 - **Firefox 側の変化(修正不要)**:Nova 無効でも、はみ出すタイトルの端を Firefox が薄くする(`[overflow]` のマスク)。縦のタブ(展開)の高さが 2px 減る(`contain: size layout`)。about:preferences の検索欄が `display: flex` になり、管理の通知との間隔が変わる。
   9. **`sidebar_header_icons`(_colorized)の旧サイドバーのメニューで、設定で出るパネルにアイコンがない**:AI チャットボット、ページアシスタント、パスワード、リソースモニター(`#sidebar-switcher-genai-chat`、`-genai-page-assist`、`-megalist`、`-resourcemonitor`)。Firefox のパネルのアイコンと色を足した(パッチ 9)。
   10. **新しいサイドバーでは `sidebar_header_icons`(_colorized)が効かない**:JS が見出し `#sidebar-header` を隠す。`sidebar.visibility=hide-launcher`(横のタブでランチャーを隠す)のときだけ、各パネルの見出しにパネルの一覧(`sidebar-panel-switcher` の `panel-list`)が出る。項目には id も属性もないので、一覧での位置でアイコンを付ける。位置は、設定で出るパネル(`browser.ml.chat.enabled`、`browser.ml.pageAssist.enabled`、`sidebar.openTabsPanel.enabled`、`browser.contextual-password-manager.enabled`、`browser.resourceMonitor.enabled`)の有無でずれるので、`-moz-pref()` の組み合わせごとに書く(`tools/sidebar_switcher_icons.py` が生成)。アイコンは `--panel-item-icon`、色は `--panel-item-fill`。選択中のパネルは Firefox のチェックの印のまま(パッチ 10)。依頼者の採否の確認待ち(下の「未確認・判断待ち」)。
+  11. **_colorized などのダーク用の色が、既定のテーマのダーク表示と組み込みの Dark テーマで当たらない**:どちらも `:root` に `[lwtheme]` が付かない(157 で実測)。暗い背景用の色を `@media (-moz-content-prefers-color-scheme: dark)` / `(prefers-color-scheme: dark)` の中で `:root[lwtheme]:not([style*='--lwt-header-image'])` を条件に書いていたので、アイコンは明るい背景用の色のままで、暗い背景で見えにくかった。条件から `[lwtheme]` を外した(`tools/dark_media_default_theme.py`)。対象は `appbutton_popup_icons_colorized`、`buttons/icons_colorized`、`context_bfrsb_icons_colorized`、`sidebar_header_icons_colorized`、`locationbar/icons_colorized`、`identitybox_colors`、`tab_audio_icon_colorized`、`default_dark_theme_darker`、`menubar_color`。`appbutton_popup_icons_colorized` の紫の一覧に、ダーク用だけ抜けていた翻訳のボタンを足した(パッチ 11)。
 
 ## パッチ
 
@@ -32,8 +33,9 @@
 | 8 | 新しいタブページにない id の規則を削除 | `aboutnewtab/dark_appearance` | `7229bd7` |
 | 9 | 旧サイドバーのメニューの、設定で出るパネルのアイコンと色 | `sidebar_header_icons`、`_colorized` | `0e6bde4` |
 | 10 | 新しいサイドバーのパネルの一覧(`hide-launcher`)のアイコンと色 | `sidebar_header_icons`、`_colorized`、`userChrome.css` の説明 | `96509dc` |
+| 11 | ダーク用の色の条件から `[lwtheme]` を外す | 9 モジュール(結論の 11) | `92597d6` |
 
-ツールと手順:`f6400cb`(`newtab_files.py`)、`0abd50b`(手順書 6 章)、`afd8529`(`sidebar_switcher_icons.py`、パッチ 10 の生成)。
+ツールと手順:`f6400cb`(`newtab_files.py`)、`0abd50b`(手順書 6 章)、`afd8529`(`sidebar_switcher_icons.py`、パッチ 10 の生成)、`794bf43`(`dark_media_default_theme.py`、パッチ 11 の書き換え)、`85ad003`(手順書 5.5 章・6 章・付録)。
 
 ## 設定と影響
 
@@ -87,10 +89,11 @@ Windows 11 実機の Firefox 157.0.1 と 156.0.1(en-US と ja)。A = 156 + タ�
 | 新しいタブページの CSS とマークアップがツリーにない | 157 の Firefox のリポジトリには `activity-stream.css` と `activity-stream.bundle.js` がない(ビルド時に作る)。`check-step.sh` が `.top-site-outer` などを「消えた」と出し、`deadcheck.py` が使われている名前を「ない」と出した | `tools/newtab_files.py` で、インストール済みの Firefox の `omni.ja` からツリーへ写す(手順書 1 章の 4) |
 | `deadcheck.py` がページを限った規則の空振りを見つけない | id が別の about: ページにあれば「ある」と数える(about:config の `#search-container`) | 手順書 6 章:ページのソースで確かめる |
 | 撮影用プロファイルで新しいタブページが描かれない | 背景だけになる | 手順書 6 章:`--pref` を 3 つ付けて撮る |
+| ダーク用の色が `[lwtheme]` を条件にしていて当たらない | 既定のテーマのダーク表示と組み込みの Dark テーマで `:root` に `[lwtheme]` がない。撮影のケースに OS のダークモードがない | 手順書 5.5 章・6 章:`dark_media_default_theme.py --check` で探す。OS のダークモードは `--pref ui.systemUsesDarkTheme=1` で撮る |
 
 ## 未確認・判断待ち
 
-- パッチ 10(新しいサイドバーのパネルの一覧のアイコン)を残すか。依頼者の指示は「付ける」、そのあとの選択は「付けない」で、選択は位置で決めると設定でずれるという見立てに基づく。設定の組み合わせごとに書いて、ずれないことを実機で確かめたので、残すか外すかを依頼者に確かめる。外すときは `96509dc` と `afd8529` を落とす。
+- パッチ 10(新しいサイドバーのパネルの一覧のアイコン)を残すか。依頼者の指示は「付ける」、そのあとの選択は「付けない」で、選択は位置で決めると設定でずれるという見立てに基づく。設定の組み合わせごとに書いて、ずれないことを実機で確かめたので、残すか外すかを依頼者に確かめる。外すときは `96509dc` と `afd8529` を落とし、手順書の付録の `sidebar_switcher_icons.py` の行を消す。残すときは、AI ウィンドウ(`browser.smartwindow.enabled`、既定で無効)で AI チャットボットが一覧から消えて位置がずれる件を 157 で直す(AI ウィンドウを使える設定のときは、位置で決める規則を当てない)。
 
 **サイドバーのアイコンの実機確認**(157.0.1 英語版・日本語版)
 
@@ -103,6 +106,16 @@ Windows 11 実機の Firefox 157.0.1 と 156.0.1(en-US と ja)。A = 156 + タ�
 | `hide-launcher`、AI チャットボットとパスワード無効、リソースモニター有効 | 正しいアイコン |
 | `hide-launcher`、ダークテーマ、_colorized | ダーク用の色 |
 | 既定(縦のランチャー) | 一覧は出ない(Firefox の作り)。モジュールは何もしない |
+
+**ダーク用の色の実機確認**(パッチ 11、撮影と測定は作業フォルダーの `run-157/`)
+
+| 構成 | 結果 |
+| --- | --- |
+| OS のダークモード(`ui.systemUsesDarkTheme=1`)、en・ja、`default` と `menus` | 修正前は全モジュールが明るい背景用の色(`#4169e1`、`#800080`、青、緑など)。修正後はダーク用の色(`#00d2ff`、`#ff00ff`、`lightgreen` など)。アプリのメニュー、右クリックメニュー、ツールバー、識別情報の背景、音声のアイコンで測定し、撮影で目視 |
+| 組み込みの Dark テーマ、en | ツールバーなどのアイコンがダーク用の色に変わった(修正前は明るい背景用の色) |
+| Alpenglow(背景画像のあるテーマ)、en | 変化なし |
+| `default_dark_theme_darker`、OS のダークモード、en | 修正前はツールバーが黒くならなかった。修正後は `#nav-bar` と `#TabsToolbar` が黒。明るい表示では変化なし |
+| 既定(明るい)、en・ja | 色の変化なし。差はページのスクロールバーなどの揺れだけ |
 
 ## 作業時間とトークン
 
