@@ -22,9 +22,8 @@
 /* disable space wasting inside popup around result items */
 #urlbar #urlbar-results {
   padding: 0px !important;
-  margin: 0px !important;
+  margin-block: 0px !important;
 }
-#urlbar #urlbar-results .urlbarView-body-outer,
 #urlbar #urlbar-results .urlbarView-row,
 #urlbar #urlbar-results .urlbarView-row-inner {
   margin-inline-start: 0 !important;
@@ -48,10 +47,10 @@
   padding-bottom: 0px !important;
 }
 
-/* Fx 153+: Firefox puts the gap before the address on the identity box (--urlbar-input-gap);
-   keep it there. The variable is not set before 153, so the margin is unset as before */
+/* Put the gap before the address on the identity box. Firefox also puts --urlbar-component-gap
+   (column-gap) between the parts of the address bar, so take it off the margin */
 #main-window:not([uidensity=compact]) #identity-box {
-  margin-inline-end: var(--urlbar-input-gap) !important;
+  margin-inline-end: calc(var(--urlbar-input-gap) - var(--urlbar-component-gap)) !important;
 }
 
 /* Firefox puts the same gap on .urlbar-input-box too; drop it there so the gap is not
