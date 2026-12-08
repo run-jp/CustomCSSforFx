@@ -27,7 +27,15 @@ PANELS = [
 LAST = ('customize sidebar', 'chrome://global/skin/icons/settings.svg')
 
 
+# In an AI window (only while browser.smartwindow.enabled is on) the AI chatbot is left out of the
+# list, and the sidebar's document cannot tell such a window from another one: with the AI chatbot
+# shown and AI windows enabled, no item is matched by its place.
+CHAT, AIWINDOW = 'browser.ml.chat.enabled', 'browser.smartwindow.enabled'
+
+
 def cond(pref, on):
+    if pref == CHAT and on:
+        return f'-moz-pref("{pref}") and (not -moz-pref("{AIWINDOW}"))'
     return f'-moz-pref("{pref}")' if on else f'(not -moz-pref("{pref}"))'
 
 
