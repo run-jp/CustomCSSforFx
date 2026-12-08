@@ -221,6 +221,19 @@
     display: none !important;
   }
 
+  /* the icon stays next to the title (first line) instead of the middle of the row */
+  .urlbarView-row:not([rich-suggestion]) > .urlbarView-row-inner {
+    > .urlbarView-favicon {
+      align-self: flex-start !important;
+      margin-top: calc((1lh - 12px) / 2) !important;
+    }
+
+    > .urlbarView-type-icon {
+      align-self: flex-start !important;
+      margin-top: calc((1lh + 4px) / 2) !important;
+    }
+  }
+
   .urlbarView-row[label] {
     margin-block-start: 0 !important;
 
