@@ -21,6 +21,7 @@ AI tracks Firefox UI changes, identifies which parts of CustomCSSforFx they affe
 - **Firefox 140 and later.** This fork aims to work with Firefox 140 and later. Each release is named after the newest Firefox version it was checked on; use the latest release.
 - **Tested on Windows 11 only.** Each release is checked on Firefox for Windows 11. macOS and Linux are not tested.
 - **Compatibility fixes only.** New features, new options and new tweaks will not be added.
+- **Keeping the familiar look.** On Firefox with the new Nova UI, this fork imitates the previous Proton UI (shapes, sizes and colors), so CustomCSSforFx looks as it did before Nova. A few things cannot be changed, such as Nova's toolbar icon artwork and the parts that only exist in Nova.
 - **No timely updates.** Fixes for a new Firefox release may take time, and some releases may never be covered.
 - **No technical support.** No help with CSS questions or troubleshooting.
 
