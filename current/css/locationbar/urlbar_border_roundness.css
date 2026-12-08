@@ -20,7 +20,7 @@
   border-radius: var(--megabar_border_roundness) !important;
 }
 
-#urlbar[focused]:not([usertyping]) .urlbarView,
+#urlbar[open] > .urlbarView > .urlbarView-background,
 #urlbar .search-one-offs,
 #urlbar .search-one-offs .search-panel-header,
 #urlbar .search-one-offs .search-panel-one-offs-container {
@@ -45,7 +45,23 @@
   border-radius: calc(var(--megabar_border_roundness) / 1.5) !important;
 }
 
-#urlbar[focused]:not([usertyping]) .urlbarView,
+/* Firefox's own variable, for rules of Firefox and other options that use it */
+#urlbar {
+  --urlbar-background-border-radius: var(--megabar_border_roundness) !important;
+}
+
+#urlbar[open] {
+  --urlbar-background-border-radius: calc(var(--megabar_border_roundness) / 1.5) !important;
+}
+
+/* the open results list is drawn by .urlbar-background (top part) and .urlbarView-background
+   (bottom part): keep the edge where they meet square */
+#urlbar[open][popover-open] :is(#urlbar-background, #urlbar > .urlbar-background) {
+  border-bottom-left-radius: 0px !important;
+  border-bottom-right-radius: 0px !important;
+}
+
+#urlbar[open] > .urlbarView > .urlbarView-background,
 #urlbar .search-one-offs,
 #urlbar .search-one-offs .search-panel-header,
 #urlbar .search-one-offs .search-panel-one-offs-container {
