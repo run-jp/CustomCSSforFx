@@ -15,7 +15,7 @@
 }
 
 
-#main-window:not([privatebrowsingmode]) :is(#urlbar-search-mode-indicator,:is(#urlbar-background, #urlbar > .urlbar-background),#searchbar,#searchbar-new > .urlbar-background) {
+#main-window:not([privatebrowsingmode]) :is(#urlbar-search-mode-indicator,:is(#urlbar-background, #urlbar > .urlbar-background),#urlbar > .urlbarView > .urlbarView-background,#searchbar,#searchbar-new > .urlbar-background) {
   background-color: var(--urlbar_background_color) !important;
 }
 

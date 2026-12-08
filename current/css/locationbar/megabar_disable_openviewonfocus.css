@@ -11,3 +11,20 @@
   border: 1px solid var(--urlbar_border_color) !important;
   border-radius: var(--toolbarbutton-border-radius) !important;
 }
+
+/* Firefox still opens the results popover: keep the address bar in its closed shape */
+#urlbar[focused]:not([usertyping]) {
+  --urlbar-background-overhang-open: 0px !important;
+  --urlbar-input-growth-open-inline: 0px !important;
+  --urlbar-input-growth-open-block: 0px !important;
+  --urlbar-background-border-open: var(--urlbar-background-border-focused) !important;
+  --urlbar-background-box-shadow-open: none !important;
+  --urlbar-background-border-top-radius-open: var(--urlbar-background-border-radius) !important;
+}
+
+#urlbar[focused][open][popover-open]:not([usertyping]) > :is(#urlbar-background, .urlbar-background) {
+  border-bottom-left-radius: var(--urlbar-background-border-radius) !important;
+  border-bottom-right-radius: var(--urlbar-background-border-radius) !important;
+  inset-block-end: 0px !important;
+  clip-path: none !important;
+}
