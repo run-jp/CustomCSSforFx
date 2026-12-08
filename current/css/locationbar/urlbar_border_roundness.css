@@ -46,7 +46,7 @@
 }
 
 /* Firefox's own variable, for rules of Firefox and other options that use it */
-#urlbar {
+#urlbar, #searchbar-new {
   --urlbar-background-border-radius: var(--megabar_border_roundness) !important;
 }
 
@@ -56,7 +56,8 @@
 
 /* the open results list is drawn by .urlbar-background (top part) and .urlbarView-background
    (bottom part): keep the edge where they meet square */
-#urlbar[open][popover-open] :is(#urlbar-background, #urlbar > .urlbar-background) {
+#urlbar[open][popover-open] :is(#urlbar-background, #urlbar > .urlbar-background),
+#searchbar-new[popover-open] > .urlbar-background {
   border-bottom-left-radius: 0px !important;
   border-bottom-right-radius: 0px !important;
 }
