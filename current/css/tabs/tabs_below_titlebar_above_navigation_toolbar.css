@@ -22,7 +22,7 @@
   margin-top: 24px !important;
 }
 
-#main-window:is([customtitlebar]) #TabsToolbar .private-browsing-indicator,
+#main-window:is([customtitlebar]) #TabsToolbar :is(.private-browsing-indicator-with-label, .private-browsing-indicator-button),
 #main-window:is([customtitlebar]) #TabsToolbar #window-controls,
 #main-window:is([customtitlebar]) #TabsToolbar *[type="caption-buttons"],
 #main-window:is([customtitlebar]) #TabsToolbar *[type="pre-tabs"] {
