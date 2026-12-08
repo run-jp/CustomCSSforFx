@@ -71,9 +71,26 @@ Windows 11 実機の Firefox 158.0.1 と 157.0.1(en-US と ja)。A = 157 + `fire
 
 アカウントのパネルの確認に、サインインしたプロファイル `profiles/fxa158-en`(`profiles.ini` の `ccss-fxa158-en`)を作った。作業フォルダーの `profiles-ini-created.txt` に記録した。
 
+## タグの後の追加修正:候補の一覧の下半分(`bd83b54`)
+
+開いた候補の一覧は、`.urlbar-background`(上半分。下の角は 0)と `.urlbarView-background`(下半分。上の角は 0、`clip-path` で継ぎ目を隠す)の 2 つの箱で描かれる。`.urlbarView` は背景も角の丸みも持たない。Nova 有効・無効の両方で同じ作り。これに合わない 6 モジュールを、158.0.1 en の実機(使い捨てのプロファイル、該当モジュールだけ有効)で確かめて直した。
+
+| モジュール | 修正前(実測) | 修正後(実測) |
+| --- | --- | --- |
+| `urlbar_border_roundness` | 20px のとき、上の角 13.3px、下の角は Firefox の値(Nova 有効 24px、無効 10px)。`.urlbarView` への指定は効かない | 20px・10px、Nova 有効・無効の 4 通りで上下とも 13.3px・6.67px。閉じた状態は 20px・10px。継ぎ目は角なし |
+| `urlbar_restore_visible_border`(既定で有効) | 枠は上半分だけ | 上下に同じ枠 |
+| `urlbar_background_color_dark` | 下半分が白(結果の行の周りに白い縁) | 下半分も黒 |
+| `urlbar_background_color` | 下半分は Firefox の色 | 下半分も同じ色 |
+| `ac_popup_firefox_background_logo` | ロゴが `.urlbarView-background` の白に隠れて見えない | 下半分にロゴ |
+| `megabar_disable_openviewonfocus` | 入力せずにクリックすると、ポップオーバーは開いたまま結果だけ隠れ、上半分の箱(下の角 0、影)が開いた形で残る | 閉じた形(角は `--urlbar-background-border-radius`)。`urlbar_border_roundness` と一緒でも上下 13.3px |
+
+`urlbar_border_roundness` は Firefox の `--urlbar-background-border-radius` も設定し、`megabar_disable_openviewonfocus` はこの変数を使う。既定の構成(`default` ケース、Nova 有効・無効)の撮影の差は、候補の一覧の下半分の枠だけ(about:addons の文字は撮影の揺れ)。撮影と測定は作業フォルダーの `captures/fx158-nova-urlbar/` と `visual/fx158-en-nova-*-popupfix`。
+
 ## 未確認・判断待ち
 
-- 無し。#722 の文字の影は、依頼者の判断で「157・158 で再現せず、Firefox 側の描画の変化の可能性。修正不要」と記録した。
+- 新しい検索バー(`#searchbar-new`)の候補の一覧の下半分は、上の色と枠のモジュールの対象にしていない。検索バーを置いた構成での確認が必要。
+- Nova 有効のとき、既定の構成の見た目が Nova 無効と大きく違う(角の丸み、色、寸法)。対応の進め方は判断待ち。
+- #722 の文字の影は、依頼者の判断で「157・158 で再現せず、Firefox 側の描画の変化の可能性。修正不要」と記録した。
 
 ## 外部の報告
 
