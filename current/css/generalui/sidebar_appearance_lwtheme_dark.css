@@ -11,7 +11,7 @@
   border: none !important;
 }
 
-:root[lwtheme] #sidebar {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #sidebar {
   background-image: var(--lwt-header-image) !important;
   background-color: var(--toolbar-background-color) !important;
   background-size: cover !important;

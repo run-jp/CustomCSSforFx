@@ -743,38 +743,38 @@
 	padding-inline-start: 8px !important;
 }
 
-:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"]:not([checked]) > image.toolbarbutton-icon,
-:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_inspector"] > image.toolbarbutton-icon,
-:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_webconsole"] > image.toolbarbutton-icon,
-:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_jsdebugger"] > image.toolbarbutton-icon,
-:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_netmonitor"] > image.toolbarbutton-icon,
-:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_styleeditor"] > image.toolbarbutton-icon,
-:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_performance"] > image.toolbarbutton-icon,
-:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_storage"] > image.toolbarbutton-icon,
-:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_accessibility"] > image.toolbarbutton-icon,
-:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_application"] > image.toolbarbutton-icon,
-:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_dom"] > image.toolbarbutton-icon,
-:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_browserConsole"] > image.toolbarbutton-icon,
-:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_responsiveDesignMode"] > image.toolbarbutton-icon,
-:root[lwtheme][lwtheme-brighttext] #appmenu-developer-tools-view toolbarbutton[key="key_viewSource"] > image.toolbarbutton-icon {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"]:not([checked]) > image.toolbarbutton-icon,
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_inspector"] > image.toolbarbutton-icon,
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_webconsole"] > image.toolbarbutton-icon,
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_jsdebugger"] > image.toolbarbutton-icon,
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_netmonitor"] > image.toolbarbutton-icon,
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_styleeditor"] > image.toolbarbutton-icon,
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_performance"] > image.toolbarbutton-icon,
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_storage"] > image.toolbarbutton-icon,
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_accessibility"] > image.toolbarbutton-icon,
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_application"] > image.toolbarbutton-icon,
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_dom"] > image.toolbarbutton-icon,
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_browserConsole"] > image.toolbarbutton-icon,
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_responsiveDesignMode"] > image.toolbarbutton-icon,
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_viewSource"] > image.toolbarbutton-icon {
 	fill: currentColor !important;
 }
 
 @media (-moz-content-prefers-color-scheme: dark) {
-	:root[lwtheme] #appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"]:not([checked]) > image.toolbarbutton-icon,
-	:root[lwtheme] #appmenu-developer-tools-view toolbarbutton[key="key_inspector"] > image.toolbarbutton-icon,
-	:root[lwtheme] #appmenu-developer-tools-view toolbarbutton[key="key_webconsole"] > image.toolbarbutton-icon,
-	:root[lwtheme] #appmenu-developer-tools-view toolbarbutton[key="key_jsdebugger"] > image.toolbarbutton-icon,
-	:root[lwtheme] #appmenu-developer-tools-view toolbarbutton[key="key_netmonitor"] > image.toolbarbutton-icon,
-	:root[lwtheme] #appmenu-developer-tools-view toolbarbutton[key="key_styleeditor"] > image.toolbarbutton-icon,
-	:root[lwtheme] #appmenu-developer-tools-view toolbarbutton[key="key_performance"] > image.toolbarbutton-icon,
-	:root[lwtheme] #appmenu-developer-tools-view toolbarbutton[key="key_storage"] > image.toolbarbutton-icon,
-	:root[lwtheme] #appmenu-developer-tools-view toolbarbutton[key="key_accessibility"] > image.toolbarbutton-icon,
-	:root[lwtheme] #appmenu-developer-tools-view toolbarbutton[key="key_application"] > image.toolbarbutton-icon,
-	:root[lwtheme] #appmenu-developer-tools-view toolbarbutton[key="key_dom"] > image.toolbarbutton-icon,
-	:root[lwtheme] #appmenu-developer-tools-view toolbarbutton[key="key_browserConsole"] > image.toolbarbutton-icon,
-	:root[lwtheme] #appmenu-developer-tools-view toolbarbutton[key="key_responsiveDesignMode"] > image.toolbarbutton-icon,
-	:root[lwtheme] #appmenu-developer-tools-view toolbarbutton[key="key_viewSource"] > image.toolbarbutton-icon {
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_toggleToolbox"]:not([checked]) > image.toolbarbutton-icon,
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_inspector"] > image.toolbarbutton-icon,
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_webconsole"] > image.toolbarbutton-icon,
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_jsdebugger"] > image.toolbarbutton-icon,
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_netmonitor"] > image.toolbarbutton-icon,
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_styleeditor"] > image.toolbarbutton-icon,
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_performance"] > image.toolbarbutton-icon,
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_storage"] > image.toolbarbutton-icon,
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_accessibility"] > image.toolbarbutton-icon,
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_application"] > image.toolbarbutton-icon,
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_dom"] > image.toolbarbutton-icon,
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_browserConsole"] > image.toolbarbutton-icon,
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_responsiveDesignMode"] > image.toolbarbutton-icon,
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #appmenu-developer-tools-view toolbarbutton[key="key_viewSource"] > image.toolbarbutton-icon {
 		fill: currentColor !important;
 	}
 }

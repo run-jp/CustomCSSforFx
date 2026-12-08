@@ -3,8 +3,8 @@
 /****************************************************************************************/
 
 
-:root[lwtheme] #nav-bar #urlbar ::-moz-selection,
-:root:not([lwtheme]) #nav-bar #urlbar ::-moz-selection {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #nav-bar #urlbar ::-moz-selection,
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) #nav-bar #urlbar ::-moz-selection {
   background-color: Highlight !important;
   color: HighlightText !important;
 }

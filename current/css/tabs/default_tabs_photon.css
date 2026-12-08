@@ -29,18 +29,18 @@
 /* not with dark themes: the light active tab color would hide the light tab text
    (the built-in dark theme sets no [lwtheme]) */
 @media not (prefers-color-scheme: dark) {
-	:root:not([lwtheme]) .tab-background:is([selected],[multiselected]) {
+	:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) .tab-background:is([selected],[multiselected]) {
 	  background-image: var(--classic_squared_tabs_active_tab) !important;
 	}
 }
 /* dark themes: the active tab takes the toolbar color, as with [lwtheme] */
 @media (prefers-color-scheme: dark) {
-	:root:not([lwtheme]) .tab-background:is([selected],[multiselected]) {
+	:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) .tab-background:is([selected],[multiselected]) {
 	  background-color: var(--toolbar-background-color) !important;
 	}
 }
 
-:root[lwtheme] .tab-background:is([selected],[multiselected]) {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) .tab-background:is([selected],[multiselected]) {
   background-color: var(--toolbar-background-color) !important;
   background-image: none !important; /* Firefox no longer sets --toolbar-bgimage */
 }
@@ -83,7 +83,7 @@
   background-color: color-mix(in srgb,Highlight, white 40%) !important;
 }
 
-:root[lwtheme]:not([lwtheme-image]) .tabbrowser-tab[selected]:not([usercontextid]) .tab-context-line {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([lwtheme-image]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) .tabbrowser-tab[selected]:not([usercontextid]) .tab-context-line {
   background-color: Highlight !important;
 }
 
@@ -101,11 +101,11 @@
 }
 
 /* border between navigation toolbar and tabs toolbar */
-:root:not([lwtheme]) #nav-bar {
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) #nav-bar {
   box-shadow: 0 calc(-1 * 1px) 0 color-mix(in srgb, currentColor 20%, transparent) !important;
 }
 
-:root[lwtheme] #nav-bar {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #nav-bar {
   box-shadow: unset !important;
 }
 
@@ -167,7 +167,7 @@
 }
 
 /* selected / multiselected colors */
-:root:not([lwtheme]) .tabbrowser-tab:is([selected],[multiselected]) > .tab-stack > .tab-background {
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) .tabbrowser-tab:is([selected],[multiselected]) > .tab-stack > .tab-background {
   box-shadow: 0 0 1px rgba(0,0,0,.5) !important;
 }
 
@@ -176,8 +176,8 @@
 			  inset 1px 0 0 0 var(--chrome-content-separator-color) !important;
 }
 
-:root[lwtheme] .tab-background:is([selected],[multiselected]),
-:root[lwtheme] .tab-background:is([selected],[multiselected]){
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) .tab-background:is([selected],[multiselected]),
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) .tab-background:is([selected],[multiselected]){
   box-shadow: inset -1px 0 0 0 rgba(255,255,255,.01),
 			  inset 1px 0 0 0 rgba(255,255,255,.01) !important;
 }
@@ -206,8 +206,8 @@
 }
 
 /* Fx 100+ outline fix */
-:root[lwtheme] :is(#TabsToolbar,#vertical-tabs) #firefox-view-button[open] > .toolbarbutton-icon,
-:root[lwtheme] .tab-background[selected] {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(#TabsToolbar,#vertical-tabs) #firefox-view-button[open] > .toolbarbutton-icon,
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) .tab-background[selected] {
   outline: unset !important;
 }
 
@@ -264,7 +264,7 @@
 }
 
 /* Fx 126+ */
-:root[lwtheme] #nav-bar {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #nav-bar {
   border-top: 0px !important;
 }
 

@@ -20,18 +20,18 @@
 }
 
 
-:root[lwtheme]:not([privatebrowsingmode]) #searchbar,
-:root[lwtheme]:not([privatebrowsingmode]) #searchbar-new,
-:root[lwtheme]:not([privatebrowsingmode]) #urlbar :is(#urlbar-input,#urlbar-scheme,#page-action-buttons,#identity-icon-box,#trust-icon-container,#urlbar-input-container,.urlbar-input-container,:is(#urlbar-background, #urlbar > .urlbar-background),.urlbarView),
-:root[lwtheme]:not([lwtheme-brighttext]):not([privatebrowsingmode]) #urlbar .urlbarView-row:not([type=tip], [type=dynamic])[selected] > .urlbarView-row-inner,
-:root[lwtheme]:not([lwtheme-brighttext]):not([privatebrowsingmode]) #urlbar .urlbarView-row-inner[selected] {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([privatebrowsingmode]) #searchbar,
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([privatebrowsingmode]) #searchbar-new,
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([privatebrowsingmode]) #urlbar :is(#urlbar-input,#urlbar-scheme,#page-action-buttons,#identity-icon-box,#trust-icon-container,#urlbar-input-container,.urlbar-input-container,:is(#urlbar-background, #urlbar > .urlbar-background),.urlbarView),
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))):not([privatebrowsingmode]) #urlbar .urlbarView-row:not([type=tip], [type=dynamic])[selected] > .urlbarView-row-inner,
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))):not([privatebrowsingmode]) #urlbar .urlbarView-row-inner[selected] {
   color: var(--urlbar_text_color) !important;
   fill: var(--urlbar_text_color) !important;
 }
 
 @media (-moz-content-prefers-color-scheme: light), (prefers-color-scheme: light), (prefers-color-scheme: dark) {
-	:root[lwtheme]:not([privatebrowsingmode]) #urlbar .urlbarView-row:not([type=tip], [type=dynamic])[selected] > .urlbarView-row-inner,
-	:root[lwtheme]:not([privatebrowsingmode]) #urlbar .urlbarView-row-inner[selected] {
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([privatebrowsingmode]) #urlbar .urlbarView-row:not([type=tip], [type=dynamic])[selected] > .urlbarView-row-inner,
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([privatebrowsingmode]) #urlbar .urlbarView-row-inner[selected] {
 	  color: var(--urlbar_text_color) !important;
 	  fill: var(--urlbar_text_color) !important;
 	}

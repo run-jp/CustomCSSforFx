@@ -9,7 +9,7 @@
 
 /* like menubar_color.css: not with dark themes (the built-in dark theme sets no [lwtheme]) */
 @media not (prefers-color-scheme: dark) {
-	:root:not([lwtheme]) #navigator-toolbox #TabsToolbar {
+	:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) #navigator-toolbox #TabsToolbar {
 	  appearance: none !important;
 	  background: var(--colored_menubar_background_image, inherit) !important;
 	}

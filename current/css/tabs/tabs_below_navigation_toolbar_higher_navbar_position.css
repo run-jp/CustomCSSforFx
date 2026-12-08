@@ -13,7 +13,7 @@
   padding-inline-start: var(--appbutton_in_titlebar) !important;
 }
 
-:root:not([lwtheme]):is([customtitlebar]) #toolbar-menubar[autohide][inactive] ~ #nav-bar,
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))):is([customtitlebar]) #toolbar-menubar[autohide][inactive] ~ #nav-bar,
 #main-window:is([customtitlebar]) #toolbar-menubar[autohide][inactive] ~ #nav-bar {
   padding-inline-end: 145px !important;
 }
@@ -76,7 +76,7 @@
   display: none !important;
 }
 
-:root:not([lwtheme]) :is(#TabsToolbar,#nav-bar,#PersonalToolbar,#toolbar-menubar,.browser-toolbar) {
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#nav-bar,#PersonalToolbar,#toolbar-menubar,.browser-toolbar) {
   appearance: none !important;
   background: transparent !important;
   border-top: unset !important;

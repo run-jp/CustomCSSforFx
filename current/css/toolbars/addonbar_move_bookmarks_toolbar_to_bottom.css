@@ -24,7 +24,7 @@
   z-index: 1 !important;
 }
 
-:root[lwtheme] #navigator-toolbox > #PersonalToolbar {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #navigator-toolbox > #PersonalToolbar {
   background-repeat: no-repeat !important;
   background-position: bottom left !important;
   background-color: var(--toolbar-background-color) !important;
