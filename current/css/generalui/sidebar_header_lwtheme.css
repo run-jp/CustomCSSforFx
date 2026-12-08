@@ -3,7 +3,7 @@
 /****************************************************************************************/
 
 
-:root[lwtheme] #sidebar-header {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #sidebar-header {
   background-color: var(--toolbar-background-color) !important;
   background-image: var(--lwt-header-image) !important;
   background-position: bottom left !important;
@@ -11,13 +11,13 @@
   border-bottom: 0 !important;
 }
 
-#main-window[lwtheme]:not([lwtheme-brighttext]) #sidebar-box,
-#main-window[lwtheme]:not([lwtheme-brighttext]) #sidebar-box * {
+#main-window[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) #sidebar-box,
+#main-window[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) #sidebar-box * {
   color: black !important;
 }
 
-#main-window[lwtheme][lwtheme-brighttext] #sidebar-box,
-#main-window[lwtheme][lwtheme-brighttext] #sidebar-box * {
+#main-window[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #sidebar-box,
+#main-window[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #sidebar-box * {
   color: white !important;
 }
 

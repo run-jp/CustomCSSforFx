@@ -10,10 +10,10 @@
   margin-top: -1px !important;
 }
 
-:root:not([lwtheme]) #PersonalToolbar {
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) #PersonalToolbar {
   box-shadow: 0 -1px 0 var(--classic_squared_tabs-border2) !important;
 }
 
-:root:not([lwtheme]) #nav-bar {
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) #nav-bar {
   box-shadow: unset !important;
 }

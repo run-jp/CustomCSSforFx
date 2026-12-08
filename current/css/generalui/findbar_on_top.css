@@ -44,14 +44,14 @@
   /*background-image: unset !important;*/
 }
 
-:root[lwtheme] :is(.browserContainer) :is(findbar) {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(.browserContainer) :is(findbar) {
   appearance: none !important;
   border-top: 0px solid transparent !important;
   padding-block: 0 !important;
   border: unset !important;
 }
 
-:root[lwtheme] :is(.browserContainer) :is(findbar) .findbar-container {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(.browserContainer) :is(findbar) .findbar-container {
   appearance: none !important;
   /*background-image: linear-gradient(to bottom, var(--toolbar-background-color),var(--toolbar-background-color)) !important;*/*/
   margin-inline-end: -26px !important;
@@ -60,7 +60,7 @@
   padding-inline-start: 26px !important;
 }
 
-:root[lwtheme] :is(.browserContainer) :is(findbar) .findbar-container hbox[anonid="findbar-textbox-wrapper"] {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(.browserContainer) :is(findbar) .findbar-container hbox[anonid="findbar-textbox-wrapper"] {
   padding-inline-start: 8px;
 }
 
@@ -74,20 +74,20 @@
   font-style: italic !important;
 }
 
-:root[lwtheme]:not([lwtheme-brighttext]) :is(.browserContainer) .findbar-find-status {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(.browserContainer) .findbar-find-status {
   color: red !important;
 }
 
-:root[lwtheme]:not([lwtheme-brighttext]) :is(.browserContainer) .found-matches {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(.browserContainer) .found-matches {
   color: green !important;
 }
 
-:root[lwtheme][lwtheme-brighttext] :is(.browserContainer) :is(.findbar-find-status,.found-matches) {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(.browserContainer) :is(.findbar-find-status,.found-matches) {
   color: white !important;
 }
 
 @media (-moz-content-prefers-color-scheme: dark) {
-	:root[lwtheme] :is(.browserContainer) :is(.findbar-find-status,.found-matches) {
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(.browserContainer) :is(.findbar-find-status,.found-matches) {
 	  color: white !important;
 	}
 }

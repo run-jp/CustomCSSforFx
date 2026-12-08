@@ -5,27 +5,27 @@
 
 /* Has to be used along with 'classic_squared_tabs.css' */
 
-:root[lwtheme][lwtheme-brighttext] :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:is([selected],[multiselected]) .tab-content {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:is([selected],[multiselected]) .tab-content {
   border-top: 1px solid rgba(255,255,255,.6) !important;
   border-left: 1px solid rgba(255,255,255,.2) !important; 
   border-right: 1px solid rgba(255,255,255,.2) !important; 
 }
 
-:root[lwtheme][lwtheme-brighttext] :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button),
-:root[lwtheme][lwtheme-brighttext] :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab .tab-content {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button),
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab .tab-content {
   border-top: 1px solid rgba(255,255,255,.6) !important;
   border-left: 1px solid rgba(255,255,255,.2) !important; 
   border-right: 1px solid rgba(255,255,255,.2) !important; 
 }
 
 @media (-moz-content-prefers-color-scheme: dark) {
-	:root[lwtheme] .tabbrowser-tab:is([selected],[multiselected]) .tab-content {
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) .tabbrowser-tab:is([selected],[multiselected]) .tab-content {
 	  border-top: 1px solid rgba(255,255,255,.6) !important;
 	  border-left: 1px solid rgba(255,255,255,.2) !important; 
 	  border-right: 1px solid rgba(255,255,255,.2) !important; 
 	}
-	:root[lwtheme] :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button),
-	:root[lwtheme] .tabbrowser-tab .tab-content {
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button),
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) .tabbrowser-tab .tab-content {
 	  border-top: 1px solid rgba(255,255,255,.6) !important;
 	  border-left: 1px solid rgba(255,255,255,.2) !important; 
 	  border-right: 1px solid rgba(255,255,255,.2) !important; 

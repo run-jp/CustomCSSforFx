@@ -5,7 +5,7 @@
 
 /* restore correct location bar colors, known from pre-Fx133 versions */
 
-:root:not([lwtheme]) {
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) {
   --toolbar-field-background-color: Field !important;
   --toolbar-field-text-color: FieldText !important;
   /* Fx150: --input-border-color became var(--border-color-interactive); keep its pre-150 value */
@@ -17,13 +17,13 @@
 }
 
 @media (prefers-contrast) {
-  :root:not([lwtheme]) {
+  :root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) {
     --toolbar-field-border-color: currentColor !important;
   }
 }
 
 @media (forced-colors) {
-  :root:not([lwtheme]) {
+  :root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) {
     --toolbar-field-border-color: ThreeDShadow !important;
   }
 }

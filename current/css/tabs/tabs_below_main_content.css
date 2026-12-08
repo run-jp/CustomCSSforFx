@@ -59,7 +59,7 @@
 }
 
 /* lw-theme support */
-:root[lwtheme] :not([inDOMFullscreen="true"]) #navigator-toolbox #TabsToolbar {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :not([inDOMFullscreen="true"]) #navigator-toolbox #TabsToolbar {
   background-repeat: no-repeat !important;
   background-position: bottom left !important;
   background-color: var(--toolbar-background-color) !important;

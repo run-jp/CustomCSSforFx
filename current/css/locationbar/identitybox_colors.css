@@ -136,16 +136,16 @@
 }
 
 /* for dark lw-theme */
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] .verifiedDomain,
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] #trust-icon-container.secure:not(.file) {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] .verifiedDomain,
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] #trust-icon-container.secure:not(.file) {
   background: linear-gradient(hsl(215,85%,85%), hsl(215,70%,68%)) !important;
   box-shadow: 0 1px 1px rgba(0,0,0,1.0) inset !important;
   color: white !important;
   border-inline-end: 1px solid #262627 !important;
 }
 
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] .verifiedDomain:is(:hover,[open],:hover:active),
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] #trust-icon-container.secure:not(.file):is(:hover,[open],:hover:active) {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] .verifiedDomain:is(:hover,[open],:hover:active),
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] #trust-icon-container.secure:not(.file):is(:hover,[open],:hover:active) {
   box-shadow: 0 1px 1px hsla(215,54%,33%,.7) inset,
 			  0 1px 3px 1px hsla(215,54%,33%,.5) inset !important;
 }
@@ -153,44 +153,44 @@
 
 
 
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] :is(.mixedActiveContent) {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] :is(.mixedActiveContent) {
   background: linear-gradient(hsl(6,65%,88%), hsl(0,73%,82%)) !important;
   box-shadow: 0 1px 1px rgba(0,0,0,1.0) inset !important;
   border-inline-end: 1px solid #262627 !important;
 }
 
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] :is(.mixedActiveContent):is(:hover,[open],:hover:active) {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] :is(.mixedActiveContent):is(:hover,[open],:hover:active) {
   box-shadow: 0 1px 1px hsla(0,85%,15%,.7) inset,
 			  0 1px 3px 1px hsla(0,85%,15%,.5) inset !important;
 }
 
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] :is(.weakCipher,.mixedDisplayContent,.mixedDisplayContentLoadedActiveBlocked) {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] :is(.weakCipher,.mixedDisplayContent,.mixedDisplayContentLoadedActiveBlocked) {
   box-shadow: 0 1px 1px rgba(0,0,0,1.0) inset !important;
   background: linear-gradient(hsl(54,85%,67%), hsl(54,90%,50%)) !important;
   border-inline-end: 1px solid #262627 !important;
 }
 
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] :is(.weakCipher,.mixedDisplayContent,.mixedDisplayContentLoadedActiveBlocked):is(:hover,[open],:hover:active) {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] :is(.weakCipher,.mixedDisplayContent,.mixedDisplayContentLoadedActiveBlocked):is(:hover,[open],:hover:active) {
   box-shadow: 0 1px 1px hsla(0,85%,15%,.7) inset,
 			  0 1px 3px 1px hsla(0,85%,15%,.5) inset !important;
 }
 
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #urlbar:is([pageproxystate="invalid"],[pageproxystate="valid"]) :is(.unknownIdentity):not(:is(.mixedDisplayContentLoadedActiveBlocked,.notSecureText,.certErrorPage)), 
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] :is(.chromeUI,.extensionPage),
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #urlbar[pageproxystate="invalid"] .chromeUI {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #urlbar:is([pageproxystate="invalid"],[pageproxystate="valid"]) :is(.unknownIdentity):not(:is(.mixedDisplayContentLoadedActiveBlocked,.notSecureText,.certErrorPage)), 
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] :is(.chromeUI,.extensionPage),
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #urlbar[pageproxystate="invalid"] .chromeUI {
   background: linear-gradient(#474749,#414141,#333333) !important;
   color: white !important;
   border-inline-end: 1px solid #262627 !important;
 }
 
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #urlbar:is([pageproxystate="invalid"],[pageproxystate="valid"]) :is(.unknownIdentity):not(:is(.mixedDisplayContentLoadedActiveBlocked,.notSecureText,.certErrorPage)):is(:hover,[open],:hover:active),
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] :is(.chromeUI,.extensionPage):is(:hover,[open],:hover:active),
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #urlbar[pageproxystate="invalid"] .chromeUI:is(:hover,[open],:hover:active) {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #urlbar:is([pageproxystate="invalid"],[pageproxystate="valid"]) :is(.unknownIdentity):not(:is(.mixedDisplayContentLoadedActiveBlocked,.notSecureText,.certErrorPage)):is(:hover,[open],:hover:active),
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] :is(.chromeUI,.extensionPage):is(:hover,[open],:hover:active),
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #urlbar[pageproxystate="invalid"] .chromeUI:is(:hover,[open],:hover:active) {
   box-shadow: 0 1px 1px hsla(0,0%,48%,1.0) inset,
 			  0 1px 3px 1px hsla(0,0%,48%,1.0) inset !important;
 }
 
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #urlbar:is([pageproxystate="invalid"],[pageproxystate="valid"]) > #identity-box:is(.mixedDisplayContentLoadedActiveBlocked,.notSecureText,.certErrorPage) {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #urlbar:is([pageproxystate="invalid"],[pageproxystate="valid"]) > #identity-box:is(.mixedDisplayContentLoadedActiveBlocked,.notSecureText,.certErrorPage) {
   background: linear-gradient(rgb(255,100,100), rgb(200,0,0)) !important;
 }
 

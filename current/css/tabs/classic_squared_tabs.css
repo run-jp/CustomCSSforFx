@@ -47,9 +47,9 @@
 }
 
 /* remove default tab colors */
-:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:is([selected],[multiselected]),
-:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab,
-:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab .tab-background {
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:is([selected],[multiselected]),
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab,
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab .tab-background {
   background: unset !important;
   border: unset !important;
 }
@@ -59,34 +59,34 @@
 /*******************************************/
 
 /* black tab text color */
-:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab {
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab {
   color: var(--classic_squared_tabs_tab_text_color) !important;
   text-shadow: 1px 1px 1px var(--classic_squared_tabs_tab_text_shadow) !important;
 }
 
 /* default tabs color */
-:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button),
-:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab .tab-content {
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button),
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab .tab-content {
   background-image: var(--classic_squared_tabs_other_tabs) !important;
 }
 /* selected tabs color */
-:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab .tab-content:is([selected],[multiselected]) {
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab .tab-content:is([selected],[multiselected]) {
   background-image: var(--classic_squared_tabs_active_tab) !important;
 }
 /* hovered tabs color */
-:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button):hover,
-:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:hover .tab-content:not([selected],[multiselected]) {
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button):hover,
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:hover .tab-content:not([selected],[multiselected]) {
   background-image: var(--classic_squared_tabs_hovered_tabs) !important;
 }
 
 /* unloaded/pending tabs color */
-:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab[pending] .tab-content {
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab[pending] .tab-content {
   background-image: var(--classic_squared_tabs_unloaded_tabs) !important;
 }
 
 /* tab border color */
-:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button),
-:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab .tab-content {
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button),
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab .tab-content {
   border-top: var(--classic_squared_tabs-border_size) solid var(--classic_squared_tabs-border1) !important;
   border-left: var(--classic_squared_tabs-border_size) solid var(--classic_squared_tabs-border1) !important;
   border-right: var(--classic_squared_tabs-border_size) solid var(--classic_squared_tabs-border1) !important;
@@ -98,14 +98,14 @@
   border-right: var(--classic_squared_tabs-border_size) solid var(--classic_squared_tabs-border2) !important;
 }
 
-:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:not([selected],[multiselected]) .tab-content {
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:not([selected],[multiselected]) .tab-content {
   border-top: var(--classic_squared_tabs-border_size) solid var(--classic_squared_tabs-border3) !important;
   border-left: var(--classic_squared_tabs-border_size) solid var(--classic_squared_tabs-border3) !important;
   border-right: var(--classic_squared_tabs-border_size) solid var(--classic_squared_tabs-border3) !important;
 }
 
 /* new tab icon color */
-:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button) {
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button) {
   fill: var(--classic_squared_tabs_new_tab_icon_color) !important;
   color: var(--classic_squared_tabs_new_tab_icon_color) !important;
 }
@@ -120,27 +120,27 @@
 /* lightweight theme tab colors*/
 
 @media (prefers-color-scheme: dark) {
-	:root[lwtheme] .tabbrowser-tab:is([selected],[multiselected]) .tab-content {
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) .tabbrowser-tab:is([selected],[multiselected]) .tab-content {
 	  background-image: var(--classic_squared_tabs_lwt-bright_active_tab) !important;
 	}
-	:root[lwtheme] :is(.tabs-newtab-button,#tabs-newtab-button),
-	:root[lwtheme] .tabbrowser-tab:not([selected],[multiselected]) .tab-content {
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(.tabs-newtab-button,#tabs-newtab-button),
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) .tabbrowser-tab:not([selected],[multiselected]) .tab-content {
 	  background-image: var(--classic_squared_tabs_lwt-bright_other_tabs) !important;
 	}
-	:root[lwtheme] :is(.tabs-newtab-button,#tabs-newtab-button):hover,
-	:root[lwtheme] .tabbrowser-tab:not([selected],[multiselected]):hover .tab-content {
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(.tabs-newtab-button,#tabs-newtab-button):hover,
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) .tabbrowser-tab:not([selected],[multiselected]):hover .tab-content {
 	  background-image: var(--classic_squared_tabs_lwt-bright_hovered_tabs) !important;
 	}
-	:root[lwtheme] .tabbrowser-tab:not([selected],[multiselected]):not(:hover) {
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) .tabbrowser-tab:not([selected],[multiselected]):not(:hover) {
 	  background: unset !important;
 	}
-	:root[lwtheme] .tabbrowser-tab:is([selected],[multiselected]) .tab-content {
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) .tabbrowser-tab:is([selected],[multiselected]) .tab-content {
 	  border-top: 1px solid rgba(255,255,255,.2) !important;
 	  border-left: 1px solid rgba(255,255,255,.1) !important; 
 	  border-right: 1px solid rgba(255,255,255,.1) !important; 
 	}
-	:root[lwtheme] :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button),
-	:root[lwtheme] .tabbrowser-tab .tab-content {
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button),
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) .tabbrowser-tab .tab-content {
 	  border-top: 1px solid rgba(255,255,255,.2) !important;
 	  border-left: 1px solid rgba(255,255,255,.1) !important; 
 	  border-right: 1px solid rgba(255,255,255,.1) !important; 
@@ -148,25 +148,25 @@
 }
 
 @media (prefers-color-scheme: light) {
-	:root[lwtheme] .tabbrowser-tab:is([selected],[multiselected]) .tab-content {
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) .tabbrowser-tab:is([selected],[multiselected]) .tab-content {
 	  background-image: var(--classic_squared_tabs_lwt-dark_active_tab) !important;
 	}
-	:root[lwtheme] :is(.tabs-newtab-button,#tabs-newtab-button),
-	:root[lwtheme] .tabbrowser-tab:not([selected],[multiselected]) .tab-content {
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(.tabs-newtab-button,#tabs-newtab-button),
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) .tabbrowser-tab:not([selected],[multiselected]) .tab-content {
 	  background-image: var(--classic_squared_tabs_lwt-dark_other_tabs) !important;
 	}
-	:root[lwtheme] :is(.tabs-newtab-button,#tabs-newtab-button):hover,
-	:root[lwtheme] .tabbrowser-tab:not([selected],[multiselected]):hover .tab-content {
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(.tabs-newtab-button,#tabs-newtab-button):hover,
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) .tabbrowser-tab:not([selected],[multiselected]):hover .tab-content {
 	  background-image: var(--classic_squared_tabs_lwt-dark_hovered_tabs) !important;
 	}
 
-	:root[lwtheme] .tabbrowser-tab:is([selected],[multiselected]) .tab-content {
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) .tabbrowser-tab:is([selected],[multiselected]) .tab-content {
 	  border-top: 1px solid rgba(0,0,0,.5) !important;
 	  border-left: 1px solid rgba(0,0,0,.4) !important; 
 	  border-right: 1px solid rgba(0,0,0,.4) !important;
 	}
-	:root[lwtheme] :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button),
-	:root[lwtheme] .tabbrowser-tab .tab-content {
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button),
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) .tabbrowser-tab .tab-content {
 	  border-top: 1px solid rgba(0,0,0,.2) !important;
 	  border-left: 1px solid rgba(0,0,0,.2) !important; 
 	  border-right: 1px solid rgba(0,0,0,.2) !important; 
@@ -176,44 +176,44 @@
 /* dark OS theme + no lwtheme off*/
 @media (prefers-color-scheme: dark) {
 
-	:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab {
+	:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab {
 	  color: white !important;
 	  text-shadow: 1px 1px 1px black !important;
 	}
 
-	:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button),
-	:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab .tab-content {
+	:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button),
+	:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab .tab-content {
 	  background-image: var(--classic_squared_tabs_lwt-bright_other_tabs) !important;
 	}
-	:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab .tab-content:is([selected],[multiselected]) {
+	:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab .tab-content:is([selected],[multiselected]) {
 	  background-image: linear-gradient(to top, var(--toolbar-background-color), var(--toolbar-background-color)) !important;
 	}
-	:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button):hover,
-	:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:hover .tab-content:not([selected],[multiselected]) {
+	:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button):hover,
+	:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:hover .tab-content:not([selected],[multiselected]) {
 	  background-image: var(--classic_squared_tabs_lwt-bright_hovered_tabs) !important;
 	}
 
-	:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab[pending] .tab-content {
+	:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab[pending] .tab-content {
 	  background-image: var(--classic_squared_tabs_lwt-bright_other_tabs) !important;
 	}
 
-	:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:not([selected],[multiselected]):not(:hover) {
+	:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:not([selected],[multiselected]):not(:hover) {
 	  background: unset !important;
 	}
 
-	:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs)  .tabbrowser-tab:is([selected],[multiselected]) .tab-content {
+	:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs)  .tabbrowser-tab:is([selected],[multiselected]) .tab-content {
 	  border-top: 1px solid rgba(255,255,255,.2) !important;
 	  border-left: 1px solid rgba(255,255,255,.1) !important; 
 	  border-right: 1px solid rgba(255,255,255,.1) !important; 
 	}
-	:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button),
-	:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:not([selected],[multiselected]) .tab-content {
+	:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button),
+	:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:not([selected],[multiselected]) .tab-content {
 	  border-top: 1px solid rgba(255,255,255,.2) !important;
 	  border-left: 1px solid rgba(255,255,255,.1) !important; 
 	  border-right: 1px solid rgba(255,255,255,.1) !important; 
 	}
 
-	:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button) {
+	:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button) {
 	  fill: white !important;
 	  color: white !important;
 	}
@@ -221,13 +221,13 @@
 }
 
 /* experimental tab text opacity change */
-:root[lwtheme][lwtheme-brighttext] :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:not([selected],[multiselected]) .tab-text {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:not([selected],[multiselected]) .tab-text {
   opacity: 0.8 !important;
 }
 
 /* Fx 100+ outline fix */
-:root[lwtheme] :is(#TabsToolbar,#vertical-tabs) #firefox-view-button[open] > .toolbarbutton-icon,
-:root[lwtheme] .tab-background:is([selected],[multiselected]) {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(#TabsToolbar,#vertical-tabs) #firefox-view-button[open] > .toolbarbutton-icon,
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) .tab-background:is([selected],[multiselected]) {
   outline: unset !important;
 }
 
@@ -269,8 +269,8 @@
 }
 
 /* loading animation color */
-:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab,
-:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:not([selected],[multiselected]) {
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab,
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:not([selected],[multiselected]) {
   --tab-icon-fill-loading: var(--classic_squared_tabs_tab_default_loading_icon_color) !important;
 }
 .tab-throbber[busy]::before,
@@ -496,35 +496,35 @@
   padding-inline: initial !important;
 }
 
-:root[lwtheme] .tab-background {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) .tab-background {
   border-radius: initial !important;
   margin-block: initial !important;
 }
 
 
 /* Lightweight theme on tabs */
-:root[lwtheme] #tabbrowser-tabs:not([movingtab]) > :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) > .tabbrowser-tab > .tab-stack > .tab-background:is([selected],[multiselected]),
-:root[lwtheme] #tabbrowser-tabs:not([movingtab]) > :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) .tabbrowser-tab > .tab-stack > .tab-background:is([selected],[multiselected]) {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #tabbrowser-tabs:not([movingtab]) > :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) > .tabbrowser-tab > .tab-stack > .tab-background:is([selected],[multiselected]),
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #tabbrowser-tabs:not([movingtab]) > :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) .tabbrowser-tab > .tab-stack > .tab-background:is([selected],[multiselected]) {
   background-color: var(--tab-background-color-selected, var(--toolbar-background-color)) !important;
 }
 
-:root[lwtheme]:not([lwtheme-image]) #tabbrowser-tabs:not([movingtab]) > :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) > .tabbrowser-tab > .tab-stack > .tab-background:is([selected],[multiselected]),
-:root[lwtheme]:not([lwtheme-image]) #tabbrowser-tabs:not([movingtab]) > :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) .tabbrowser-tab > .tab-stack > .tab-background:is([selected],[multiselected]) {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([lwtheme-image]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) #tabbrowser-tabs:not([movingtab]) > :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) > .tabbrowser-tab > .tab-stack > .tab-background:is([selected],[multiselected]),
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([lwtheme-image]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) #tabbrowser-tabs:not([movingtab]) > :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) .tabbrowser-tab > .tab-stack > .tab-background:is([selected],[multiselected]) {
   background-image: none !important; /* Firefox no longer sets --toolbar-bgimage */
 }
 
 /* restore border between navigation toolbar and tabs toolbar */
-:root:not([lwtheme]) #nav-bar {
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) #nav-bar {
   box-shadow: 0 calc(-1 * var(--classic_squared_tabs-border_size)) 0 var(--classic_squared_tabs-border2) !important;
 }
 
-:root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) #tabbrowser-tabs .tabbrowser-tab:not([selected],[multiselected]) .tab-stack .tab-content {
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) #tabbrowser-tabs .tabbrowser-tab:not([selected],[multiselected]) .tab-stack .tab-content {
   box-shadow: inset 0 -1px 0 0 var(--classic_squared_tabs-border2) !important;
 }
 
 /* remove active tabs left and right tab border color when using lw-themes */
-:root[lwtheme] :is(#TabsToolbar,#vertical-tabs):not([brighttext]) #tabbrowser-tabs:not([noshadowfortests]) .tabbrowser-tab:is([selected],[multiselected]) > .tab-stack > .tab-background,
-:root[lwtheme] :is(#TabsToolbar,#vertical-tabs)[brighttext] #tabbrowser-tabs:not([noshadowfortests]) .tabbrowser-tab:is([selected],[multiselected]) > .tab-stack > .tab-background {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(#TabsToolbar,#vertical-tabs):not([brighttext]) #tabbrowser-tabs:not([noshadowfortests]) .tabbrowser-tab:is([selected],[multiselected]) > .tab-stack > .tab-background,
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(#TabsToolbar,#vertical-tabs)[brighttext] #tabbrowser-tabs:not([noshadowfortests]) .tabbrowser-tab:is([selected],[multiselected]) > .tab-stack > .tab-background {
   box-shadow: unset !important;
 }
 
@@ -553,7 +553,7 @@
 }
 
 /* Fx 126+ */
-:root[lwtheme] #nav-bar {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #nav-bar {
   border-top: 0px !important;
 }
 
@@ -601,26 +601,26 @@
 /* high contrast (Windows contrast themes): the tabs take the system button colors,
    the selected tab the toolbar colors with the selection color as its border */
 @media (forced-colors) or (prefers-contrast) {
-  :root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:not([selected],[multiselected]),
-  :root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button) {
+  :root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:not([selected],[multiselected]),
+  :root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button) {
     color: ButtonText !important;
     fill: ButtonText !important;
     text-shadow: none !important;
   }
-  :root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button):is(:hover,:not(:hover)),
-  :root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:not([selected],[multiselected]) .tab-content:not([selected],[multiselected]) {
+  :root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button):is(:hover,:not(:hover)),
+  :root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:not([selected],[multiselected]) .tab-content:not([selected],[multiselected]) {
     background-image: linear-gradient(ButtonFace, ButtonFace) !important;
     border-color: ButtonText !important;
   }
-  :root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button):hover,
-  :root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:not([selected],[multiselected]):hover .tab-content:not([selected],[multiselected]) {
+  :root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button):hover,
+  :root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:not([selected],[multiselected]):hover .tab-content:not([selected],[multiselected]) {
     border-color: SelectedItem !important;
   }
-  :root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:is([selected],[multiselected]) {
+  :root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:is([selected],[multiselected]) {
     color: var(--toolbar-text-color) !important;
     text-shadow: none !important;
   }
-  :root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab .tab-content:is([selected],[multiselected]) {
+  :root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab .tab-content:is([selected],[multiselected]) {
     background-image: linear-gradient(var(--toolbar-background-color), var(--toolbar-background-color)) !important;
     border-color: SelectedItem !important;
   }

@@ -3,14 +3,14 @@
 /****************************************************************************************/
 
 
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #navigator-toolbox #TabsToolbar,
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #navigator-toolbox #nav-bar,
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #navigator-toolbox toolbar:not(#TabsToolbar):not(#toolbar-menubar):not(#nav-bar) {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #navigator-toolbox #TabsToolbar,
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #navigator-toolbox #nav-bar,
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #navigator-toolbox toolbar:not(#TabsToolbar):not(#toolbar-menubar):not(#nav-bar) {
   appearance: none !important;
   background: black !important;
 }
 
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #navigator-toolbox #TabsToolbar .tabbrowser-tab .tab-content[selected] {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #navigator-toolbox #TabsToolbar .tabbrowser-tab .tab-content[selected] {
   background-image: linear-gradient(transparent,black,black) !important;
 }
 

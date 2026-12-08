@@ -9,8 +9,8 @@
   fill: #4169e1 !important; 
 }
 
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #appMenu-fxa-label2::before,
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#appMenu-new-window-button2,#appMenu-downloads-button,#appMenu-save-file-button2,#appMenu-zoomEnlarge-button2,#appMenu_aboutName,#appMenu-new-classic-window-button,#PanelUI-fxa-menu-secure-sync-settings,#appMenu-create-profile-button,#PanelUI-fxa-menu-create-profile-button,#PanelUI-fxa-menu-all-profiles-create-button) > .toolbarbutton-icon {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #appMenu-fxa-label2::before,
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) :is(#appMenu-new-window-button2,#appMenu-downloads-button,#appMenu-save-file-button2,#appMenu-zoomEnlarge-button2,#appMenu_aboutName,#appMenu-new-classic-window-button,#PanelUI-fxa-menu-secure-sync-settings,#appMenu-create-profile-button,#PanelUI-fxa-menu-create-profile-button,#PanelUI-fxa-menu-all-profiles-create-button) > .toolbarbutton-icon {
   fill: #00d2ff !important; 
 }
 
@@ -27,8 +27,8 @@
   fill: #800080 !important;
 }
 
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#appMenu-new-private-window-button2,#appMenu-history-button,#appMenuSearchHistory,#appMenu-print-button2,#appMenu-chats-history-button,#appMenu-translate-button,#PanelUI-fxa-device-view-all-tabs,#PanelUI-fxa-menu-all-profiles-button) > .toolbarbutton-icon,
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #PanelUI-history :is(#appMenuRecentlyClosedTabs,#appMenuRecentlyClosedWindows,#appMenu-restoreSession) > .toolbarbutton-icon {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) :is(#appMenu-new-private-window-button2,#appMenu-history-button,#appMenuSearchHistory,#appMenu-print-button2,#appMenu-chats-history-button,#appMenu-translate-button,#PanelUI-fxa-device-view-all-tabs,#PanelUI-fxa-menu-all-profiles-button) > .toolbarbutton-icon,
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #PanelUI-history :is(#appMenuRecentlyClosedTabs,#appMenuRecentlyClosedWindows,#appMenu-restoreSession) > .toolbarbutton-icon {
   fill: #ff00ff !important;
 }
 
@@ -46,9 +46,9 @@
   fill: #336699 !important;
 }
 
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#appMenu-bookmarks-button,#appMenu-find-button2,#appMenu-more-button2,#appMenu-help-button2,#appmenu-moreTools-button,#appmenu-abouttranslations-button,#appMenu-tab-groups-button,#appmenu-edit-pdf-button,#panelMenu_showAllBookmarks,#PanelUI-historyMore,#appMenu_menu_openHelp,#PanelUI-fxa-menu-secure-sync-device-missing,#PanelUI-fxa-menu-all-devices-device-missing) > .toolbarbutton-icon,
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#appMenu-zoom-controls)::before,
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #PanelUI-bookmarks :is(#panelMenuBookmarkThisPage,#panelMenu_searchBookmarks) > .toolbarbutton-icon {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) :is(#appMenu-bookmarks-button,#appMenu-find-button2,#appMenu-more-button2,#appMenu-help-button2,#appmenu-moreTools-button,#appmenu-abouttranslations-button,#appMenu-tab-groups-button,#appmenu-edit-pdf-button,#panelMenu_showAllBookmarks,#PanelUI-historyMore,#appMenu_menu_openHelp,#PanelUI-fxa-menu-secure-sync-device-missing,#PanelUI-fxa-menu-all-devices-device-missing) > .toolbarbutton-icon,
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) :is(#appMenu-zoom-controls)::before,
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #PanelUI-bookmarks :is(#panelMenuBookmarkThisPage,#panelMenu_searchBookmarks) > .toolbarbutton-icon {
   fill: #64a3e2 !important;
 }
 
@@ -66,8 +66,8 @@
   fill: red !important;
 }
 
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #PanelUI-fxa-menu-secure-sync-now::before,
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#appMenu-passwords-button,#appMenu-quit-button2,#appMenu-zoomReduce-button2,#appMenuClearRecentHistory,#PanelUI-fxa-menu-account-signout-button,#appMenu_menu_HelpPopup_reportPhishingtoolmenu,#appMenu_help_reportBrokenSite) > .toolbarbutton-icon {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #PanelUI-fxa-menu-secure-sync-now::before,
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) :is(#appMenu-passwords-button,#appMenu-quit-button2,#appMenu-zoomReduce-button2,#appMenuClearRecentHistory,#PanelUI-fxa-menu-account-signout-button,#appMenu_menu_HelpPopup_reportPhishingtoolmenu,#appMenu_help_reportBrokenSite) > .toolbarbutton-icon {
   fill: #ff5a5a !important;
 }
 
@@ -83,7 +83,7 @@
   fill: green !important;
 }
 
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#appMenu-extensions-themes-button,#appMenu_feedbackPage,#appMenu-unified-extensions-button,#PanelUI-fxa-device-send-current-page,#appMenu-referrals-button) > .toolbarbutton-icon {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) :is(#appMenu-extensions-themes-button,#appMenu_feedbackPage,#appMenu-unified-extensions-button,#PanelUI-fxa-device-send-current-page,#appMenu-referrals-button) > .toolbarbutton-icon {
   fill: lightgreen !important;
 }
 
@@ -98,7 +98,7 @@
   fill: orange !important;
 }
 
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#appMenu-new-tab-button2,#appMenu-fullscreen-button2,#panelMenu_viewBookmarksToolbar,#appMenu_helpSwitchDevice,#appMenu_helpSafeMode,#appMenu_troubleShooting,#PanelUI-fxa-menu-secure-sync-add-device,#PanelUI-fxa-menu-get-firefox-mobile,#PanelUI-fxa-menu-all-devices-add-device,#PanelUI-fxa-menu-secure-sync-manage-devices,#PanelUI-fxa-menu-all-devices-manage-devices) > .toolbarbutton-icon {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) :is(#appMenu-new-tab-button2,#appMenu-fullscreen-button2,#panelMenu_viewBookmarksToolbar,#appMenu_helpSwitchDevice,#appMenu_helpSafeMode,#appMenu_troubleShooting,#PanelUI-fxa-menu-secure-sync-add-device,#PanelUI-fxa-menu-get-firefox-mobile,#PanelUI-fxa-menu-all-devices-add-device,#PanelUI-fxa-menu-secure-sync-manage-devices,#PanelUI-fxa-menu-all-devices-manage-devices) > .toolbarbutton-icon {
   fill: orange !important;
 }
 
@@ -113,7 +113,7 @@
   fill: grey !important;
 }
 
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#appMenu-settings-button,#PanelUI-fxa-menu-all-profiles-manage-button) > .toolbarbutton-icon {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) :is(#appMenu-settings-button,#PanelUI-fxa-menu-all-profiles-manage-button) > .toolbarbutton-icon {
   fill: lightgrey !important;
 }
 

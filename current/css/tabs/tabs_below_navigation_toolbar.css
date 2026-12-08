@@ -63,7 +63,7 @@
 	  display: block;
 	}
 
-	:root[lwtheme] #titlebar {
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #titlebar {
 	  background-image: var(--lwt-header-image, var(--lwt-additional-images));
 	  background-repeat: var(--lwt-background-tiling);
 	  background-position: var(--lwt-background-alignment);
@@ -95,13 +95,13 @@
 
 /* lw themes support */
 /* overrides other settings too */
-:root:not([lwtheme]) #navigator-toolbox #TabsToolbar,
-:root:not([lwtheme]):not(:is([customtitlebar])) #TabsToolbar{
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) #navigator-toolbox #TabsToolbar,
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))):not(:is([customtitlebar])) #TabsToolbar{
   appearance: none !important;
 }
 
 @media not (prefers-color-scheme: dark) {
-	:root:not([lwtheme]) #navigator-toolbox #TabsToolbar{
+	:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) #navigator-toolbox #TabsToolbar{
 	  background-image: var(--tabs_toolbar_color_tabs_not_on_top) !important;
 	}
 }
@@ -111,12 +111,12 @@
 }
 
 /* remove color overlay for lw-themes */
-:root[lwtheme][style*='--lwt-header-image'] :is(#nav-bar,#PersonalToolbar,#TabsToolbar){
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[style*='--lwt-header-image'] :is(#nav-bar,#PersonalToolbar,#TabsToolbar){
   background: unset !important;
 }
 
 /* adjust background color */
-:root[lwtheme]:not([style*='--lwt-header-image']) :is(#toolbar-menubar, #TabsToolbar) {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) :is(#toolbar-menubar, #TabsToolbar) {
   appearance: none !important;
   background-image: linear-gradient(var(--toolbar-background-color),var(--toolbar-background-color)) !important;
 }
@@ -139,7 +139,7 @@
 }
 
 /* remove restored border between navigation toolbar and tabs toolbar */
-:root:not([lwtheme]) #nav-bar{
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) #nav-bar{
   box-shadow: unset !important;
 }
 
@@ -198,7 +198,7 @@
 }
 
 /* Fx 126+ */
-:root[lwtheme] #nav-bar {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) #nav-bar {
   border-top: 0 !important;
 }
 

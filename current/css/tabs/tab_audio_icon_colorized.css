@@ -19,16 +19,16 @@
   --button-icon-fill: #0060df !important;/* var(--color-blue-60) */
 }
 
-:root[lwtheme-brighttext]:not([style*='--lwt-header-image']) .tab-audio-button[soundplaying] {
+:root[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) .tab-audio-button[soundplaying] {
   --button-icon-fill: lightgreen !important;
 }
-:root[lwtheme-brighttext]:not([style*='--lwt-header-image']) .tab-audio-button[muted] {
+:root[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) .tab-audio-button[muted] {
   --button-icon-fill: #ff5a5a !important;
 }
-:root[lwtheme-brighttext]:not([style*='--lwt-header-image']) .tab-audio-button[activemedia-blocked] {
+:root[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) .tab-audio-button[activemedia-blocked] {
   --button-icon-fill: orange !important;
 }
-:root[lwtheme-brighttext]:not([style*='--lwt-header-image']) .tab-audio-button[soundplaying-scheduledremoval]:not([muted]) {
+:root[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) .tab-audio-button[soundplaying-scheduledremoval]:not([muted]) {
 	--button-icon-fill: 4d9aff !important;
 }
 
@@ -58,13 +58,13 @@
   fill: #FFE900 !important;/* var(--yellow-50) */
 }
 
-:root[lwtheme-brighttext]:not([style*='--lwt-header-image']) .tab-icon-overlay[soundplaying] {
+:root[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) .tab-icon-overlay[soundplaying] {
   fill: lightgreen !important;
 }
-:root[lwtheme-brighttext]:not([style*='--lwt-header-image']) .tab-icon-overlay[muted] {
+:root[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) .tab-icon-overlay[muted] {
   fill: #ff5a5a !important;
 }
-:root[lwtheme-brighttext]:not([style*='--lwt-header-image']) .tab-icon-overlay[activemedia-blocked] {
+:root[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) .tab-icon-overlay[activemedia-blocked] {
   fill: orange !important;
 }
 

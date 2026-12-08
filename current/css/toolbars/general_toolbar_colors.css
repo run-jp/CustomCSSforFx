@@ -10,35 +10,35 @@
   --general_toolbar_text_shadow: transparent;
 }
 
-:root:not([lwtheme]) #nav-bar,
-:root:not([lwtheme]) toolbar:not(#TabsToolbar):not(#toolbar-menubar):not(#nav-bar) {
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) #nav-bar,
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) toolbar:not(#TabsToolbar):not(#toolbar-menubar):not(#nav-bar) {
   appearance: none !important;
 }
 
 @media not (prefers-color-scheme: dark) {
-	:root:not([lwtheme]) #nav-bar {
+	:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) #nav-bar {
 	  background: var(--general_toolbar_color_navbar, inherit) !important;
 	}
 
-	:root:not([lwtheme]) toolbar:not(#TabsToolbar):not(#toolbar-menubar):not(#nav-bar) {
+	:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) toolbar:not(#TabsToolbar):not(#toolbar-menubar):not(#nav-bar) {
 	  background: var(--general_toolbar_color_toolbars, inherit) !important;
 	}
 }
 
-:root:not([lwtheme]) #nav-bar #urlbar ::-moz-selection {
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) #nav-bar #urlbar ::-moz-selection {
   background-color: Highlight !important;
   color: HighlightText !important;
 }
 
 /**/
 
-:root:not([lwtheme]) #PersonalToolbar #bookmarks-menu-button::after,
-:root:not([lwtheme]) toolbar > toolbarbutton > .toolbarbutton-text,
-:root:not([lwtheme]) toolbar #stop-reload-button toolbarbutton > .toolbarbutton-text,
-:root:not([lwtheme]) toolbar #PanelUI-button toolbarbutton > .toolbarbutton-text,
-:root:not([lwtheme]) toolbar > toolbarbutton >.toolbarbutton-badge-stack .toolbarbutton-text,
-:root:not([lwtheme]) #nav-bar-customization-target > toolbarbutton > .toolbarbutton-text,
-:root:not([lwtheme]) #PlacesToolbarItems toolbarbutton > :is(label,description) {
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) #PersonalToolbar #bookmarks-menu-button::after,
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) toolbar > toolbarbutton > .toolbarbutton-text,
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) toolbar #stop-reload-button toolbarbutton > .toolbarbutton-text,
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) toolbar #PanelUI-button toolbarbutton > .toolbarbutton-text,
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) toolbar > toolbarbutton >.toolbarbutton-badge-stack .toolbarbutton-text,
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) #nav-bar-customization-target > toolbarbutton > .toolbarbutton-text,
+:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) #PlacesToolbarItems toolbarbutton > :is(label,description) {
   color: var(--general_toolbar_text_color, inherit) !important;
   text-shadow: 1px 1px 1px var(--general_toolbar_text_shadow, inherit) !important;
 }
@@ -46,26 +46,26 @@
 /* findbar: like the toolbars above, keep the light colours away from dark themes
    (the built-in dark theme no longer sets [lwtheme]) */
 @media not (prefers-color-scheme: dark) {
-	:root:not([lwtheme]) :is(.browserContainer) :is(findbar) {
+	:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) :is(.browserContainer) :is(findbar) {
 	  background: var(--general_toolbar_color_toolbars, inherit) !important;
 	}
 }
 
-:root[lwtheme][style*='--lwt-header-image'] :is(.browserContainer) :is(findbar) {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[style*='--lwt-header-image'] :is(.browserContainer) :is(findbar) {
   background: var(--lwt-header-image) !important;
   background-position: calc(100vw - 5px) !important;
 }
 
-:root[lwtheme][style*='--lwt-header-image'] :is(.browserContainer) :is(findbar) :is(.toolbarbutton-icon,.toolbarbutton-text) {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[style*='--lwt-header-image'] :is(.browserContainer) :is(findbar) :is(.toolbarbutton-icon,.toolbarbutton-text) {
   color: var(--lwt-text-color) !important;
   fill: var(--lwt-text-color) !important;
 }
-:root[lwtheme][style*='--lwt-header-image'][lwtheme-brighttext] :is(.browserContainer) :is(findbar) :is(.toolbarbutton-icon,.toolbarbutton-text) {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[style*='--lwt-header-image'][lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(.browserContainer) :is(findbar) :is(.toolbarbutton-icon,.toolbarbutton-text) {
   text-shadow: 1px 1px 1px black !important;
 }
 
 @media (-moz-content-prefers-color-scheme: dark) {
-	:root[lwtheme][style*='--lwt-header-image'] :is(.browserContainer) :is(findbar) :is(.toolbarbutton-icon,.toolbarbutton-text) {
+	:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[style*='--lwt-header-image'] :is(.browserContainer) :is(findbar) :is(.toolbarbutton-icon,.toolbarbutton-text) {
 	  text-shadow: 1px 1px 1px black !important;
 	}
 }
