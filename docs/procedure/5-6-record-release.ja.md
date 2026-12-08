@@ -36,6 +36,6 @@ python3 -I tools/triage.py .work/out/firefox-NNN analysis/firefox-NNN.ja.md
 - タグは `firefox-<バージョン>-<日付>` の形式。日付はタグを付ける日の UTC（`date -u +%F`）。同じバージョンを後日修正した場合は、その日の新しいタグを使い、以前のタグを動かさない。
 - Firefox ESR（153 ESR）への追随と ESR 向けの修正は、Firefox 161 まで追いついてから始める。それまでは ESR の版の導入、起動、撮影、確認、ESR についての記録、ESR 用のブランチの作成をしない。153 のタグと修正は `master` に置く。ESR への追随を始めたあとで 153 ESR だけに要る修正が出たときに限り、153 の最後のタグから `153esr` ブランチを作ってそこに置く。
 - タグを付ける前に、`python3 -I tools/fork_header.py <タグ名>` で `userChrome.css` と `userContent.css` のヘッダー（Firefox のバージョン、リリース名、元のプロジェクトへのクレジット、fork のリリースへのリンク）をそのリリースに合わせ、配布物に残る元のプロジェクトの URL を書き換えて、そのコミットにタグを付ける。ヘッダーはリリースのたびに更新する。配布物（`current/`）には元のプロジェクトの URL を残さない（クレジットは URL なしの名前で書く）。`release-zip.sh` は、ヘッダーがタグ名を示していないときや元のプロジェクトの URL が残っているときは ZIP を作らずに止まる。
-- GitHub Releases は明示的な依頼がある場合に作成・公開する。タグと同じリリース名を使い、対応バージョン、主な修正、非公式 fork であること、無保証であることを英語で短く書く。配布には `tools/release-zip.sh <タグ>` で作ったインストール用 ZIP（`current/` の中身を ZIP の直下に置いたもの）をリリースに添付する。
+- GitHub Releases は明示的な依頼がある場合に作成・公開する。リリース名は `CustomCSSforFx <バージョン> (<日付>)`（例 `CustomCSSforFx 158 (2026-12-08)`。日付はタグと同じ）とし、ノートには対応バージョン、主な修正、非公式 fork であること、無保証であることを英語で短く書く。配布には `tools/release-zip.sh <タグ>` で作ったインストール用 ZIP（`current/` の中身を ZIP の直下に置いたもの）をリリースに添付する。
 - リリースノートの修正一覧は、153 の正式リリースまでは `Aris-t2/CustomCSSforFx` の v4.7.5(`14e12f0`)からの全修正を載せる。154 以降は、前のバージョンのリリースからの差分だけを書く。元のプロジェクトは「upstream」ではなく `Aris-t2/CustomCSSforFx` と書く。
 - push、タグの push、PR や GitHub 上のブランチの作成も、明示的な依頼がある場合に限る。`Aris-t2/CustomCSSforFx` の Issue や Discussion を参照するときは `Aris-t2/CustomCSSforFx#NNN` と書く。
