@@ -1,0 +1,33 @@
+## release default changed
+  app.backgroundNotifications.helper.available: (none) -> (unresolved)
+  app.backgroundNotifications.helper.enabled: (none) -> (unresolved)
+  app.backgroundNotifications.helper.loglevel: (none) -> (unresolved)
+  browser.mini-window.enabled: (none) -> false
+  browser.mini-window.log: (none) -> false
+  browser.ml.chat.shortcuts.debounce: (none) -> 200
+  browser.ml.onnxNativeAvailabilityReported: false -> (none)
+  browser.netError.illustration.enabled: (none) -> true
+  browser.newtabpage.activity-stream.discoverystream.sections.locale-content-config: "en-US,en-CA,en-GB" -> "en-US,en-CA,en-GB,de,fr,it,es-ES,pl"
+  browser.newtabpage.activity-stream.discoverystream.sections.region-content-config: "US,GB,CA,IE" -> "US,GB,CA,IE,IN,DE,AT,CH,BE,FR,IT,ES,PL"
+  browser.newtabpage.activity-stream.newtabWallpapers.customWallpaper.library.enabled: (none) -> true
+  browser.partnerlink.attributionURL: "https://topsites.services.mozilla.com/cid/" -> (none)
+  browser.partnerlink.campaign.topsites: "amzn_2020_a1" -> (none)
+  browser.privateWindowRedesign.enabled: (none) -> false
+  browser.privatebrowsing.introAnimationShown: (none) -> false
+  browser.shell.desktop-entry-api: (none) -> "default"
+  browser.smartwindow.agent.expiry.maxAgeDays: (none) -> 90
+  browser.smartwindow.agent.expiry.noMatchDays: (none) -> 60
+  browser.smartwindow.agent.toolbar.enabled: false -> true
+  browser.smartwindow.autoTabGrouping.minCandidateTabs: 4 -> 2
+  browser.smartwindow.resumeCards.enabled: (none) -> false
+  browser.smartwindow.smartformfill.enabled: false -> true
+  browser.smartwindow.smartformfill.minFormFields: (none) -> 4
+  browser.urlbar.newtab.variantA: (none) -> false
+  browser.urlbar.newtab.variantB: (none) -> false
+  identity.fxaccounts.pairing.version: 1 -> 2
+  identity.fxaccounts.toolbar.appMenuSignInPromo.dismissed: (none) -> false
+## Nightly/early-beta default changed (release unchanged)
+  browser.ml.onnxNativeAvailabilityReported: false -> (none)
+  browser.partnerlink.attributionURL: "https://topsites.services.mozilla.com/cid/" -> (none)
+  browser.partnerlink.campaign.topsites: "amzn_2020_a1" -> (none)
+  browser.urlbar.newtab.featureGate: (unresolved) -> true
