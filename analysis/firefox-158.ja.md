@@ -121,6 +121,15 @@ Nova 有効の Firefox に入れても、形(角の丸み、寸法)と色を Nov
 - about:addons の案内カードなど、Nova だけにある新しい部品はそのまま(依頼者の判断で残す)。
 - 部品の Shadow DOM の中だけで使う CSS(管理センターの漏洩警告、IP 保護、アプリメニューの案内)は、セレクター(`.card`、`#container`)が窓全体に当たるため生成の対象にしていない(依頼者の判断で当面この扱い)。
 
+## 公開後の追加修正:安全なページで鍵アイコンが消える(`identitybox_colors`)
+
+- 症状:`identitybox_colors` を有効にすると、証明書の正しい https のページで、アドレスバーの先頭の色付きの枠の中に鍵アイコンが出ない。Nova の有無、日本語版・英語版とも同じ。証明書のエラーのページ(`unknownIdentity`)では出る。
+- 原因:このモジュールは、追跡防止のアイコン(`#tracking-protection-icon-container`)を `#identity-box` の色の中に入れるため、`#identity-box` に左の余白 30px と負のマージンを付けて重ねていた。トラストパネル(`browser.urlbar.trustPanel.featureGate`、既定で有効)では追跡防止のアイコンは `display: none` で、属性 `hidden` は付かないため規則が当たる。中身のない `#identity-box` が `.verifiedDomain` の色で `#trust-icon-container` の上に描かれ、鍵を隠していた。
+- 修正:重ねる規則と追跡防止のアイコンの規則を `@media (not -moz-pref("browser.urlbar.trustPanel.featureGate"))` の中に移した。`#urlbar-input-container` の余白 0 は外に残した。
+- 同じ書き方の洗い出し:`#tracking-protection-icon-container` に続く `#identity-box` の位置や余白を変えるモジュールは `identitybox_colors` だけ。`identitybox_padlock_icon_*` の同じセレクターはアイコンの画像を変えるだけで、トラストパネルでは `#identity-icon-box` が隠れるため何も描かない(トラストパネル無効の画像として残す)。
+- 実機確認(158、ローカルの https サーバーと自作の CA で証明書の正しいページを開く):依頼者の構成と、既定の構成に `identitybox_colors` を足した構成で、Nova 有効・無効、ja・en とも鍵が出る。入力中、about:preferences の Firefox の表示も同じ。トラストパネル無効では修正の前と同じ表示(追跡防止のアイコンと鍵が一つの色の枠に入る)。
+- 手順の抜け:実機の撮影の場面は証明書の正しい https のページを開かない(example.com は撮影環境では証明書のエラーのページになる)。安全なページの場面を撮影に足す。
+
 ## 未確認・判断待ち
 
 - #722 の文字の影は、依頼者の判断で「157・158 で再現せず、Firefox 側の描画の変化の可能性。修正不要」と記録した。
