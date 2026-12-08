@@ -1,0 +1,16 @@
+/* Firefox userChrome.css tweaks ********************************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
+/****************************************************************************************/
+
+/* Firefox with browser.nova.enabled = true: the parts of the look without Nova that
+   nova_classic_appearance.css (generated) cannot give back. */
+
+@media -moz-pref("browser.nova.enabled") {
+
+  /* only Nova clips the toolbox; Firefox's built-in style sheets set overflow, so the
+     generator does not reset it */
+  #navigator-toolbox {
+    overflow: visible !important;
+  }
+
+}

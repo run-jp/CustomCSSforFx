@@ -38,6 +38,17 @@
 */
 
 
+/* ==============================
+   FIREFOX NOVA (browser.nova.enabled)
+   ==============================
+
+   [!] keeps the look of Firefox without Nova when browser.nova.enabled is true
+   [!] does nothing while browser.nova.enabled is false
+*/
+
+@import "./css/generalui/nova_classic_appearance_content.css"; /**/
+
+
 /* ==========================
    about:addons - ADDONS PAGE
    ==========================
