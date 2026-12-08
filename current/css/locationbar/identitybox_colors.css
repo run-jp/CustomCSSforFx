@@ -5,6 +5,13 @@
 
 /* recommended to set: about:config > security.identityblock.show_extended_validation > true */
 
+:is(#urlbar-input-container,.urlbar-input-container) {
+  padding: 0px !important;
+}
+
+/* the tracking protection icon sits inside the colored identity box; without the trust panel only,
+   because the trust panel hides #tracking-protection-icon-container and colors #trust-icon-container instead */
+@media (not -moz-pref("browser.urlbar.trustPanel.featureGate")) {
 :is(#urlbar-input-container,.urlbar-input-container)[pageproxystate="invalid"] #tracking-protection-icon-container:not([hidden]) + #identity-box > #identity-icon {
   margin-inline-start: 0px !important;
 }
@@ -21,9 +28,6 @@
   margin-inline-start: calc(-30px - var(--urlbar-component-gap)) !important;
   border-radius: 0 !important;
 }
-:is(#urlbar-input-container,.urlbar-input-container) {
-  padding: 0px !important;
-}
 
 #tracking-protection-icon-container:not([hidden]) {
   padding-inline-start: 4px !important;
@@ -38,6 +42,7 @@
 }
 #tracking-protection-icon-container:not([hidden]):is([open],:hover:active) {
   background: hsla(215,54%,33%,.1)  !important;
+}
 }
 
 /* colorize identity box based on level of security */
