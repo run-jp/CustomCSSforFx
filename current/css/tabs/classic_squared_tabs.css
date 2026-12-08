@@ -271,7 +271,7 @@
 /* loading animation color */
 :root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab,
 :root:not([lwtheme]) :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab:not([selected],[multiselected]) {
-  --tab-loading-fill: var(--classic_squared_tabs_tab_default_loading_icon_color) !important;
+  --tab-icon-fill-loading: var(--classic_squared_tabs_tab_default_loading_icon_color) !important;
 }
 .tab-throbber[busy]::before,
 .tab-throbber[progress]::before {
