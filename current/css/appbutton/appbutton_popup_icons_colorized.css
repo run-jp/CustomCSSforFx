@@ -109,16 +109,16 @@
 }
 
 /* grey */
-:is(#appMenu-settings-button,#PanelUI-fxa-menu-all-profiles-manage-button,#PanelUI-fxa-menu-setup-sync-button) > .toolbarbutton-icon {
+:is(#appMenu-settings-button,#PanelUI-fxa-menu-all-profiles-manage-button) > .toolbarbutton-icon {
   fill: grey !important;
 }
 
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#appMenu-settings-button,#PanelUI-fxa-menu-all-profiles-manage-button,#PanelUI-fxa-menu-setup-sync-button) > .toolbarbutton-icon {
+:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#appMenu-settings-button,#PanelUI-fxa-menu-all-profiles-manage-button) > .toolbarbutton-icon {
   fill: lightgrey !important;
 }
 
 @media (-moz-content-prefers-color-scheme: dark) {
-	:root:not([style*='--lwt-header-image']) :is(#appMenu-settings-button,#PanelUI-fxa-menu-all-profiles-manage-button,#PanelUI-fxa-menu-setup-sync-button) > .toolbarbutton-icon {
+	:root:not([style*='--lwt-header-image']) :is(#appMenu-settings-button,#PanelUI-fxa-menu-all-profiles-manage-button) > .toolbarbutton-icon {
 	  fill: lightgrey !important;
 	}
 }

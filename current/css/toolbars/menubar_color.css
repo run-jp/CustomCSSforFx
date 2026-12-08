@@ -32,9 +32,7 @@
 
 /* the text colour belongs to the colours of the menu bar: none of them with dark themes */
 @media (-moz-platform: windows) and (not (prefers-color-scheme: dark)) {
-  #main-window:is([customtitlebar]) :is(#titlebar-min, .titlebar-min, .titlebar-max, .titlebar-restore) .toolbarbutton-icon,
-  #main-window:is([customtitlebar]) #titlebar-max .toolbarbutton-icon,
-  #main-window:is([customtitlebar]) :is(#titlebar-close, .titlebar-close):not(:hover) .toolbarbutton-icon,
+  #main-window:is([customtitlebar]) :is(.titlebar-min, .titlebar-max, .titlebar-restore, .titlebar-close:not(:hover)) .toolbarbutton-icon,
   /* Fx 141+: the caption buttons draw a glyph of the Segoe Fluent Icons font in ::before, in the button's color */
   #main-window:is([customtitlebar]) :is(.titlebar-min, .titlebar-max, .titlebar-restore, .titlebar-close:not(:hover)) {
 	fill: var(--colored_menubar_text_color) !important;

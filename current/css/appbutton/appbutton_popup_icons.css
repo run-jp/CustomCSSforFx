@@ -19,17 +19,6 @@
 }
 
 
-#PanelUI-fxa-menu-setup-sync-button > .toolbarbutton-icon {
-  -moz-context-properties: fill;
-  list-style-image: url("chrome://browser/skin/developer.svg");
-  padding-inline-end: 4px;
-  fill: currentColor;
-}
-:is(#PanelUI-fxa-menu-setup-sync-button > .toolbarbutton-icon) > .menu-icon,
-:is(#PanelUI-fxa-menu-setup-sync-button > .toolbarbutton-icon).menu-icon {
-  content: url("chrome://browser/skin/developer.svg");
-}
-
 #PanelUI-fxa-menu-get-firefox-mobile > .toolbarbutton-icon {
   width: 20px !important; /* Firefox sets 16px on this icon, which would leave no room for the padding */
   -moz-context-properties: fill;
