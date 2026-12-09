@@ -1,0 +1,31 @@
+/* Firefox userContent.css tweaks *******************************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
+/****************************************************************************************/
+
+/* Firefox with browser.nova.enabled = true: the parts of the look without Nova in pages that
+   nova_classic_appearance_content.css (generated) cannot give back. */
+
+/* Firefox View, the empty Recently closed tabs: without Nova, ::part(image-container) and
+   ::part(main) move the picture and the text in by 50px and narrow the picture to 150px (the
+   other empty states keep their widths: Synced tabs 250px, the others 150px). User style
+   sheets cannot set ::part(): the hosts hand the values down in variables, which the rules
+   inside fxview-empty-state's shadow tree read */
+@-moz-document url-prefix("about:firefoxview") {
+  @media -moz-pref("browser.nova.enabled") {
+    fxview-empty-state.recentlyclosed {
+      --ccss-fxview-empty-image-margin: 50px;
+      --ccss-fxview-empty-image-min-width: 150px;
+      --ccss-fxview-empty-main-padding: 50px;
+    }
+    fxview-empty-state.synced-tabs {
+      --ccss-fxview-empty-image-min-width: 250px;
+    }
+    div[part="container"] > div.image-container[part="image-container"] {
+      margin-inline-start: var(--ccss-fxview-empty-image-margin, 0px) !important;
+      min-width: var(--ccss-fxview-empty-image-min-width, 150px) !important;
+    }
+    div[part="container"] > div.main[part="main"] {
+      padding-inline-start: var(--ccss-fxview-empty-main-padding, 0px) !important;
+    }
+  }
+}
