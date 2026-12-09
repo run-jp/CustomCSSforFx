@@ -76,4 +76,13 @@
     content: normal !important;
   }
 
+  /* vertical tabs, the shades of an overflowing tab list: Nova fades them in from the toolbox
+     background and masks their ends, through ::part(), which user style sheets cannot set. In
+     the scroll box's shadow tree, give the gradient's variable the shade without Nova and drop
+     the mask; no other scroll box gives these spacers a mask or reads this variable there */
+  spacer:is([part~="overflow-start-indicator"], [part~="overflow-end-indicator"]) {
+    --toolbox-background-color: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.05)) !important;
+    mask-image: none !important;
+  }
+
 }
