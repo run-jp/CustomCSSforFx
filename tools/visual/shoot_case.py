@@ -20,6 +20,8 @@ ap.add_argument('--template', default='', help='a profile made by --make-templat
                 'copied instead of the 1st start')
 ap.add_argument('--make-template', default='', metavar='DIR',
                 help='only the 1st start (user.js, the case theme, test data, no CCSS) into DIR, then stop')
+ap.add_argument('--https-url', default='https://www.mozilla.org/en-US/',
+                help="scene securepage: a page over https with a valid certificate that does not redirect")
 ap.add_argument('--pref', action='append', default=[], metavar='NAME=VALUE',
                 help='a pref added to user.js for the whole case (repeat the flag); also part of the template check')
 a = ap.parse_args()
@@ -172,7 +174,7 @@ def shot(scene):
     time.sleep(0.7)
     r = win_rect()
     p = os.path.join(a.out_dir, f'{scene}.png')
-    h = min(r['h'], r['toolbox'] + 4) if scene == 'toolbox' else r['h']
+    h = min(r['h'], r['toolbox'] + 4) if scene in ('toolbox', 'securepage') else r['h']
     V.save_rect(p, r['x'], r['y'], r['w'], h)
     written.append(f'{scene}.png')
 
@@ -363,11 +365,38 @@ def scene_aboutpages(s):
         mn.js('g.removeTab(g.selectedTab); return 1')
 
 
+def scene_securepage(s):
+    # the address bar of a page whose certificate Firefox trusts: the trust icon (padlock) and the
+    # identity box get the classes of a secure page (secure, verifiedDomain) only there; the pages
+    # of the other scenes are error pages
+    r = mn.js("""return (async()=>{
+  const want = Services.io.newURI(@URL@).spec;
+  g.selectedTab = g.addTrustedTab(@URL@);
+  const b = g.selectedBrowser;
+  for (let i = 0; i < 200; i++) {
+    await sleep(100);
+    if (!b.webProgress.isLoadingDocument && b.documentURI && b.documentURI.spec == want) break;
+  }
+  await sleep(1500);
+  const d = w.document;
+  return { doc: b.documentURI ? b.documentURI.spec : '', want,
+           trust: (d.getElementById('trust-icon-container') || {}).className,
+           identity: d.getElementById('identity-box').className };
+})();""".replace('@URL@', json.dumps(a.https_url)))
+    try:
+        if r['doc'] != r['want'] or 'verifiedDomain' not in r['identity'].split()                 or (r['trust'] is not None and 'secure' not in r['trust'].split()):
+            raise RuntimeError(f'{a.https_url} is not shown as a secure page: {json.dumps(r)}')
+        mn.js('g.selectedBrowser.focus(); return 1')
+        shot(s)
+    finally:
+        mn.js('if (g.tabs.length > @TABS@) g.removeTab(g.selectedTab); return 1'.replace('@TABS@', str(tabs)))
+
+
 SCENES = {
     'toolbox': shot, 'window': shot, 'appmenu': scene_appmenu, 'urlbar': scene_urlbar,
     'pagecontext': scene_pagecontext, 'tabcontext': scene_tabcontext, 'menubar': scene_menubar,
     'bmmenu': scene_bmmenu, 'appmenusub': scene_appmenusub, 'bmfolders': scene_bmfolders,
-    'sidebar': scene_sidebar, 'aboutpages': scene_aboutpages,
+    'sidebar': scene_sidebar, 'aboutpages': scene_aboutpages, 'securepage': scene_securepage,
 }
 
 done, failed = [], []

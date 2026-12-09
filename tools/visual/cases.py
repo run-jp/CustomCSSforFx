@@ -3,12 +3,13 @@
 # ("locationbar/icons_colorized") when the same name exists in two folders.
 # theme: an add-on id of a built-in theme (none = the default "system" theme).
 # tabs: number of tabs (2 of them pinned; default 5). menubar: show the menu bar.
-# scenes: see shoot_case.py. 'Core' = toolbox, window, appmenu, urlbar, pagecontext, tabcontext, menubar, sidebar.
+# scenes: see shoot_case.py. 'Core' = toolbox, window, appmenu, urlbar, pagecontext, tabcontext, menubar, sidebar,
+# securepage (the address bar of a page with a valid certificate: the padlock and the colors of a secure page).
 # 'bmmenu' (the Bookmarks menu, for the menu icons, which no Core scene shows) is in the cases that set menu icons.
 # 'appmenusub' (app menu subviews) and 'bmfolders' (a bookmarks toolbar folder, its drop-down and the
 # Bookmarks Toolbar submenu) go with it (2026-12-04).
 
-CORE = ['toolbox', 'window', 'appmenu', 'urlbar', 'pagecontext', 'tabcontext', 'menubar', 'sidebar']
+CORE = ['toolbox', 'window', 'appmenu', 'urlbar', 'pagecontext', 'tabcontext', 'menubar', 'sidebar', 'securepage']
 
 CASES = [
     dict(name='default', scenes=['Core', 'bmmenu', 'appmenusub', 'bmfolders', 'aboutpages'],

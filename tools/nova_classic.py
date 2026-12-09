@@ -127,10 +127,14 @@ def nest(parent, child):
     if not parent:
         return kids
     p = parent[0] if len(parent) == 1 else ':is(' + ', '.join(parent) + ')'
+    # & stands for :is(parent). Written out as text it is the same only where it starts the
+    # selector or the parent is one compound selector: ".x > &" with the parent ".a > .b" is
+    # ".x > :is(.a > .b)" (the element's parent is both .x and .b), not ".x > .a > .b".
+    complex_p = p if p.startswith(':is(') or not re.search(r'[\s>+~]', p) else ':is(' + p + ')'
     out = []
     for k in kids:
         if '&' in k:
-            out.append(k.replace('&', p))
+            out.append(p + k[1:].replace('&', complex_p) if k.startswith('&') else k.replace('&', complex_p))
         else:
             out.append(p + ' ' + k)
     return out
@@ -252,6 +256,83 @@ def documents(tree, target):
             ('url-prefix("about:firefoxview")', brand + ['browser/components/firefoxview/firefoxview.css'])]
 
 
+# Address bar results. Without Nova a result row is
+#   .urlbarView-row-inner > .urlbarView-no-wrap > (favicon, type-icon, tail-prefix, title, tags,
+#   title-separator, action), .urlbarView-url
+# and only a rich suggestion ([rich-suggestion]) has .urlbarView-row-body. With Nova every row is
+#   .urlbarView-row-inner > favicon, type-icon, .urlbarView-row-body > .urlbarView-row-body-top >
+#   (.urlbarView-row-body-top-no-wrap > (tail-prefix ... action), .urlbarView-url)
+# and no row has [rich-suggestion]: the rows of rich suggestions are those with [icon-size] (tips,
+# Firefox Suggest), of type rich-search (search suggestions with an icon), weather results that are
+# not dynamic, and rows with a url under the title (.with-bottom-url). Without Nova every row that
+# matches RICH_LIST also has [rich-suggestion]. nova_rows() turns a selector for the rows without
+# Nova into one for the same elements with Nova; the rule keeps its selector too, for the rows of
+# dynamic results, which build their content (their own .urlbarView-no-wrap) from a template in
+# both looks. not_rich() makes a :not([rich-suggestion]) of that kept selector leave out the rich
+# rows of Nova too; without Nova it matches the same rows.
+RICH_LIST = '[icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url'
+RICH_NOVA = ':is(' + RICH_LIST + ')'
+NOT_RICH = ':not([rich-suggestion], ' + RICH_LIST + ')'
+ROW_TOP = '.urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top'
+
+
+def not_rich(sel):
+    return sel.replace(':not([rich-suggestion])', NOT_RICH)
+
+
+# Without Nova the rows of rich suggestions are built like every row with Nova (row body, top line):
+# the Nova form of a selector would reach them there. GUARD on the selected element keeps it to the
+# other rows; with Nova no row has [rich-suggestion], so it changes nothing (and :where() adds no
+# specificity).
+GUARD = ':where(:not([rich-suggestion], [rich-suggestion] *))'
+# a rule that, without Nova, reaches only rows that are not rich suggestions (it names no
+# [rich-suggestion]): with Nova it must leave out the rich rows too
+GUARD_PLAIN_ROWS = ':where(:not([rich-suggestion], [rich-suggestion] *, .urlbarView-row' + RICH_NOVA + ' *))'
+GUARD_MARK = ':where(:not([rich-suggestion], [rich-suggestion] *'
+
+
+def strip_guard(sel):
+    return sel.replace(GUARD_PLAIN_ROWS, '').replace(GUARD, '')
+
+
+def names_rich(sel):
+    """the selector picks rich rows ([rich-suggestion] other than in :not())"""
+    return '[rich-suggestion]' in sel.replace(NOT_RICH, '').replace(':not([rich-suggestion])', '')
+PSEUDO_END = re.compile(r'((::|:(?=(before|after|first-line|first-letter|marker|placeholder)\b))[\w-]+(\([^()]*\))?)+$')
+
+
+def guarded(sel, guard):
+    m = PSEUDO_END.search(sel)
+    i = m.start() if m else len(sel)
+    return sel[:i] + guard + sel[i:]
+
+
+def nova_rows(sel, guard=True, plain_rows=False):
+    """plain_rows: the guard of a selector that names no [rich-suggestion] also leaves out the rich
+    rows of Nova"""
+    if GUARD_MARK in sel:  # already the Nova form
+        return sel
+    sel = sel.replace(NOT_RICH, ':not([rich-suggestion])')
+    if 'dynamicType' in sel or 'urlbarView-dynamic' in sel:
+        return sel
+    s = nova_rows_plain(sel)
+    if not guard or s == sel:
+        return s
+    return guarded(s, GUARD_PLAIN_ROWS if plain_rows and not names_rich(sel) else GUARD)
+
+
+def nova_rows_plain(sel):
+    s = sel.replace('[rich-suggestion]', RICH_NOVA)
+    # favicon and badge: children of the row
+    s = re.sub(r'(\.urlbarView-row-inner\s*>\s*)?\.urlbarView-no-wrap(\s*>\s*|\s+)(?=(:is\()?\.urlbarView-(favicon|type-icon)\b)',
+               lambda m: '.urlbarView-row-inner' + (' > ' if '>' in m.group(2) else ' '), s)
+    # the other parts: in the top line of the row body
+    s = re.sub(r'\.urlbarView-row-inner\s*>\s*\.urlbarView-no-wrap\b', ROW_TOP + ' > .urlbarView-row-body-top-no-wrap', s)
+    s = re.sub(r'\.urlbarView-no-wrap\b', '.urlbarView-row-body-top-no-wrap', s)
+    s = re.sub(r'\.urlbarView-row-inner\s*>\s*(?=(:is\()?\.urlbarView-(url|explanation)\b)', ROW_TOP + ' > ', s)
+    return s
+
+
 def load(tree, files):
     decls, layers, used = [], [], []
     for p in files:
@@ -259,7 +340,11 @@ def load(tree, files):
         if NOVA in t or p in WHOLE:
             used.append(p)
         items, _ = parse(strip(t))
+        n = len(decls)
         walk(items, None, [], WHOLE.get(p), None, layers, decls, p)
+        if WHOLE.get(p) is False:  # the rules for the rows without Nova, for the rows with Nova
+            for d in decls[n:]:
+                d.sel = tuple(dict.fromkeys(y for x in d.sel for y in (not_rich(x), nova_rows(x, plain_rows=True))))
     return decls, layers, used
 
 
@@ -359,15 +444,71 @@ def zero(sel):
     return ':where(' + sel + ')'
 
 
-def subject_tag(sel):
-    """the tag name of the element the rule styles, or None"""
-    k = [x for x in subjects(sel) if x[0] not in '#.:*']
-    return k[0] if k else None
+def subject_tags(sel):
+    """the tag names of the element the rule styles (:is(menu, menuitem): both)"""
+    return sorted(x for x in subjects(sel) if x[0] not in '#.:*')
+
+
+def last_compound(sel):
+    """the last compound selector, with the parentheses inside it"""
+    depth, i = 0, len(sel)
+    for j in range(len(sel) - 1, -1, -1):
+        c = sel[j]
+        if c in ')]':
+            depth += 1
+        elif c in '([':
+            depth -= 1
+        elif depth == 0 and c in ' >+~':
+            break
+        i = j
+    return sel[i:]
+
+
+def closing(s, i):
+    """index of the parenthesis that closes the one at i"""
+    depth = 0
+    for j in range(i, len(s)):
+        depth += {'(': 1, ')': -1}.get(s[j], 0)
+        if depth == 0:
+            return j
+    return -1
 
 
 def subjects(sel):
-    """ids, classes and tag names of the last compound (the element the rule styles)"""
-    flat = sel.strip()
+    """ids, classes and tag names of the last compound (the element the rule styles). A compound
+    made of :is() or :where() (nesting writes & as :is(parent)) has the subjects of its arguments."""
+    sel = strip_guard(sel).strip()
+    last = last_compound(sel)
+    # the parts of the compound outside parentheses and brackets
+    top, depth, groups, k = [], 0, [], 0
+    while k < len(last):
+        c = last[k]
+        if c == '(' and depth == 0:
+            e = closing(last, k)
+            name = re.search(r':([-\w]+)$', last[:k])
+            if name and name.group(1) in ('is', 'where') and e > 0:
+                groups.append(last[k + 1:e])
+            k = e + 1 if e > 0 else len(last)
+            continue
+        if c == '[':
+            depth += 1
+        elif c == ']':
+            depth -= 1
+        elif depth == 0:
+            top.append(c)
+        k += 1
+    plain = re.sub(r'::?[-\w]+', '', ''.join(top).split('::')[0])
+    if groups and not re.search(r'[#.][-\w]|^[a-zA-Z]', re.sub(r'^[-\w*]*\|', '', plain)) \
+            and not re.search(r':(root|host)\b', ''.join(top)):
+        # a compound of :is() / :where() only (nesting writes & as :is(parent)): the subjects of
+        # the first group that has some
+        for g in groups:
+            keys = set()
+            for arg in split_list(g):
+                keys |= subjects(arg)
+            if keys - {'*'}:
+                return keys
+    flat = sel
     while True:  # drop the arguments of :is(), :not() ... and attribute selectors
         f2 = re.sub(r'\([^()]*\)|\[[^\[\]]*\]', '', flat)
         if f2 == flat:
@@ -464,8 +605,8 @@ def generate(decls, layers):
                 for x in d.sel:
                     ks |= {(family(d.file), k) for k in subjects(x) if strong(k)}
                     # a rule for all elements of a tag (findbar): the rules for that tag
-                    if not any(strong(k) for k in subjects(x)) and subject_tag(x):
-                        ks.add((family(d.file), 'tag:' + subject_tag(x)))
+                    if not any(strong(k) for k in subjects(x)):
+                        ks |= {(family(d.file), 'tag:' + t) for t in subject_tags(x)}
     # a shorthand written back resets its longhands: write back Firefox's longhands too
     for q in {d.prop for d in decls}:
         for sh in shorthands(q):
@@ -486,9 +627,8 @@ def generate(decls, layers):
             # a selector for elements of one tag only (button, label) would reach every such
             # element: only the selectors Firefox switches themselves, and for a switched rule
             # of one tag (.browserContainer > findbar), the other rules of that tag but the bare one
-            t = subject_tag(x)
             if {(family(d.file), k) for k in subjects(x) if strong(k)} & keys[d.prop] \
-                    or (t and (family(d.file), 'tag:' + t) in keys[d.prop]
+                    or ({(family(d.file), 'tag:' + t) for t in subject_tags(x)} & keys[d.prop]
                         and not re.fullmatch(r'([-\w*]*\|)?[-\w]+', x)) \
                     or (family(d.file), norm_sel(d.sel), d.prop) in exact:
                 r = rank(d)[0]
@@ -521,11 +661,14 @@ def generate(decls, layers):
     # built-in style sheets (xul.css, html.css) do not set: display or overflow set back to
     # their initial values would break XUL boxes. Of the custom properties, only design tokens
     # Firefox has without Nova (in the browser window or in pages): the other ones are used
-    # only by rules of Nova.
+    # only by rules of Nova. The address bar results (view-nova.css, a file only Nova loads) are
+    # HTML elements that the built-in style sheets leave alone: there every property but display
+    # and overflow (which nova_classic_appearance_extra.css handles) is set back.
     classic = {(family(d.file), k) for d in decls if d.nova is not True
                for x in d.sel for k in subjects(x) if strong(k)}
     for d in novaonly:
-        if not (UNSET.fullmatch(d.prop) or d.prop in OFF_TOKENS):
+        whole = WHOLE.get(d.file) and not d.prop.startswith('--') and not re.match(r'(display|overflow)\b', d.prop)
+        if not (UNSET.fullmatch(d.prop) or d.prop in OFF_TOKENS or whole):
             continue
         for x in d.sel:
             if x.startswith(':host'):
@@ -688,8 +831,8 @@ def generate_private(decls, layers):
             if THEME_ATTR.search(x) or (d.prop in THEME_VARS and ':root' in subjects(x)):
                 ks = keys.setdefault(d.prop, set())
                 ks |= {k for k in subjects(x) if strong(k)}
-                if not any(strong(k) for k in subjects(x)) and subject_tag(x):
-                    ks.add('tag:' + subject_tag(x))
+                if not any(strong(k) for k in subjects(x)):
+                    ks |= {'tag:' + t for t in subject_tags(x)}
     for p in THEME_VARS:
         keys.setdefault(p, set()).add(':root')
     for q in {d.prop for d in decls}:
@@ -708,8 +851,7 @@ def generate_private(decls, layers):
             if y is None:
                 continue
             y = y or '*'
-            t = subject_tag(y)
-            if {k for k in subjects(y) if strong(k)} & keys[d.prop] or (t and 'tag:' + t in keys[d.prop]):
+            if {k for k in subjects(y) if strong(k)} & keys[d.prop] or {'tag:' + t for t in subject_tags(y)} & keys[d.prop]:
                 r = rank(d)[0]
                 wanted.append(((1, -r) if imp else (0, r), specificity(y), d.order, in_private(y), d))
     # a property a rule with a theme attribute sets: its initial or inherited value first,
