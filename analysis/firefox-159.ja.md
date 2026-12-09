@@ -132,11 +132,14 @@ A = Firefox 158 + `firefox-158-2026-12-09`(`e0116b1`)、B = Firefox 159 + 同じ
 | --- | --- |
 | `Aris-t2/CustomCSSforFx` の Issues と Discussions | 158 の照合のあとに新しい投稿・更新なし(最新は Issue `Aris-t2/CustomCSSforFx#797`、Discussion `Aris-t2/CustomCSSforFx#790`。どちらも 158 の照合で確認済み) |
 | この fork の Discussions | 投稿なし |
-| `r/FirefoxCSS` | about:addons の「拡張機能の一覧が空白の行になる」の投稿は崩れ 6 と同じ症状。照合した投稿の一覧はこのメモにない(下の「未確認・判断待ち」) |
+| `r/FirefoxCSS`(`CustomCSSforFx` で検索、新しい順、2026-12-09 に Edge で読んだ) | 159 の期間の投稿は「CSS adjustments needed after Firefox 159 update」(`https://www.reddit.com/r/FirefoxCSS/comments/1xldo4k/`)の 1 件。「making firefox 160 look like firefox 29」は 160 の期間、ほかは 157 以前の期間で照合済み |
+| 同上の投稿の本文 | Windows 10、about:addons の見た目のモジュールを有効にして、159 で拡張機能の一覧が空白の行になる(行を押すと詳細は開く。`userContent.css` を外すと Firefox の見た目)。崩れ 6 と同じで、修正済み(`addons_manager_alternative_appearance` と `addonlists_compact` 系の 6 構成を実機で 158 と同じ寸法に) |
+| 同上のコメント(12 件。折りたたまれた返信と「このスレッドを続行」の先も読んだ) | ESR 153 を勧める話と ESR の入れ方・プロファイルの互換性(投稿者は 153.6.0esr で CSS が正しく見えたと報告。ESR は 161 まで扱わない)、MrOtherGuy の `compact_addons_manager.css` の紹介と、それを `addonlists_compact` の代わりに読み込んだ投稿者の結果、別の CSS の gist。CCSS の別の崩れや再現条件の情報はない |
+| 関連の投稿(r/firefox「Firefox 162 locks the Nova pref on December 8」) | 162 で Nova の設定がロックされる話。既知(結論の「Nova の設定」) |
 
 ## 未確認・判断待ち
 
-- **`r/FirefoxCSS` の照合の記録**:159 の時期の投稿の一覧と各投稿の扱いが残っていない。Windows 11 実機の Edge で検索結果を読み直して記録する。
+なし。
 
 ## 作業時間
 
