@@ -1,7 +1,8 @@
 # usage: python3 -I tools/prune_dead.py <token list> <CCSS current/> [--dry] [--force] [--decl]
 # Removes rules for names that the target Firefox version no longer has (a release supports only
 # its own Firefox version; procedure 1). The token list has one "kind name" per line:
-#   name <id or class>   attr <attribute>   elem <element>   var <--custom-property>
+#   name <id or class>   class <class only>   attr <attribute>   elem <element>   var <--custom-property>
+# (class: for a name that is still an id, from deadcheck.py --kind)
 # (make it with deadcheck.py and check each name against the Firefox tree first: some ids are built
 # at run time, e.g. about:addons' "category-${name}").
 # What it changes, keeping the file's other text and line endings:
@@ -16,6 +17,7 @@
 import os, re, sys
 
 KIND = {'name': lambda n: r'(?:#|\.)' + re.escape(n) + r'(?![\w-])',
+        'class': lambda n: r'\.' + re.escape(n) + r'(?![\w-])',
         'attr': lambda n: r'\[\s*' + re.escape(n) + r'(?![\w-])',
         'elem': lambda n: r'(?<![\w#.\[-])' + re.escape(n) + r'(?![\w-])'}
 
