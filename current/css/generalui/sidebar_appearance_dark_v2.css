@@ -94,3 +94,29 @@ sidebar-customize,
   --sidebar-background-color: #323234 !important;
   --sidebar-text-color: #D1D1D1 !important;
 }
+
+/* Fx160+ sidebar.revamp: the panel header stands in the browser window above the panel (#sidebar)
+   instead of inside it. Join the two into one box: the header takes the panel's top corners,
+   outline and shadow, and the panel drops its top corners and the outline between them */
+@media -moz-pref("sidebar.revamp") {
+  #sidebar-panel-header {
+    border-start-start-radius: var(--border-radius-medium) !important;
+    border-start-end-radius: var(--border-radius-medium) !important;
+    outline: 0.5px solid var(--sidebar-border-color) !important;
+    box-shadow: var(--content-area-shadow) !important;
+    clip-path: inset(-20px -20px 0 -20px) !important;
+  }
+  #sidebar-panel-header + .sidebar-browser-stack > #sidebar {
+    border-start-start-radius: 0 !important;
+    border-start-end-radius: 0 !important;
+    clip-path: inset(0 -20px -20px -20px) !important;
+  }
+  /* without its header (custom header panels) the panel keeps its own corners */
+  @media not -moz-pref("sidebar.visibility", "hide-launcher") {
+    #sidebar-panel-header[panel-has-custom-header] + .sidebar-browser-stack > #sidebar {
+      border-start-start-radius: var(--border-radius-medium) !important;
+      border-start-end-radius: var(--border-radius-medium) !important;
+      clip-path: none !important;
+    }
+  }
+}
