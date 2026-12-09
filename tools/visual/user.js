@@ -35,3 +35,5 @@ user_pref("widget.windows.overlay-scrollbars.enabled", false);
 // no feature callouts (a tab groups tip popped up over the tab strip once)
 user_pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features", false);
 user_pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons", false);
+// no Troubleshoot Mode prompt: the tools end Firefox with taskkill, which can count as a startup crash
+user_pref("toolkit.startup.max_resumed_crashes", -1);
