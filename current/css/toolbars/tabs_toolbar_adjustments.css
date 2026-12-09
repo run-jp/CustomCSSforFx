@@ -10,7 +10,7 @@
   max-width: 0 !important;
 }
 
-#main-window:not([customizing]) #TabsToolbar toolbarspring {
+:root:is(#main-window, [taskbartab]):not([customizing]) #TabsToolbar toolbarspring {
   flex: 0 0 0 !important;
   min-width: 0 !important;
 }

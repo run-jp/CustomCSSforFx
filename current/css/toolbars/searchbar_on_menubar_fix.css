@@ -10,7 +10,7 @@
   height: 16px !important;
 }
 
-#main-window:is([customtitlebar])[sizemode="maximized"] #toolbar-menubar :is(#searchbar, #searchbar-new) {
+:root:is(#main-window, [taskbartab]):is([customtitlebar])[sizemode="maximized"] #toolbar-menubar :is(#searchbar, #searchbar-new) {
   min-height: 22px !important;
 }
 
