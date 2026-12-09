@@ -21,7 +21,7 @@ A = Firefox 158 + `firefox-158-2026-12-09`(`e0116b1`)、B = Firefox 159 + 同じ
      - 検索モード切り替えの一覧の項目(Nova 無効は `::part(button)` でメニューの項目と同じ余白・角丸・外側の余白):生成ファイルが `panel-item` のトークンを Nova 無効の値に戻すので、Nova 有効では詰まった行(高さ 22px、角丸 0)になっていた(既定構成で見える崩れ)。中のボタンが読むトークンを、この一覧の項目にだけ同じ値で指定した。区切り線も、Nova は JS で組み方を変える(見出しの下の線がなく、検索エンジンと履歴などの間に線がある)ので、間の線を隠し、見出しの下に同じ位置で線を引いた。項目の文言(「This time search with:」「Search Settings」が Nova では「Search with:」「Settings」)は Firefox の文字列で CSS では変えられない。
      - サイドバーの「サイドバーをカスタマイズ」のグループの箱(Nova 無効は `moz-fieldset::part(inputs)` に背景と枠):サイドバーの文書の中の `fieldset > #inputs` に指定(この文書で `#inputs` を持つのは `moz-fieldset` だけ)。
      - サイドバーのカードの見出しの左右の余白(Nova は `::part(moz-card-heading-wrapper)` で 8px、Nova 無効は 12px、履歴の入れ子のカードは `--space-xsmall`):`moz-card` の外側で値を変数に入れて渡し、Shadow DOM の中の `#heading-wrapper` で読む。
-     - Firefox View の「最近閉じたタブ」の空の表示(Nova 無効は `::part(image-container)` と `::part(main)` で 50px 内側、絵の幅 150px):同じ方法で、`userContent.css` に新しいモジュール `nova_classic_appearance_content_extra.css` を足した(生成で戻せない差を書く `extra` のページ版)。絵そのもの(Nova は JS で別の絵を選ぶ)は戻せない。「同期タブ」の空の表示は、Nova の文言と絵(JS)で本文の幅が違うだけで、余白は同じ。
+     - Firefox View の「最近閉じたタブ」の空の表示(Nova 無効は `::part(image-container)` と `::part(main)` で 50px 内側、絵の幅 150px):同じ方法で、`userContent.css` に新しいモジュール `nova_classic_appearance_content_extra.css` を既定で有効にして足した(生成で戻せない差を書く `extra` のページ版。足すことは依頼者が決定)。絵そのもの(Nova は JS で別の絵を選ぶ)は戻せない。「同期タブ」の空の表示は、Nova の文言と絵(JS)で本文の幅が違うだけで、余白は同じ。
      - コンテナーの選択(`container-select`、about:preferences)の項目のアイコンの色、サイドバーの開いているタブのピン留めのボタン、Smart Window(`aiwindow`)の部品:部品の Shadow DOM の中だけで読み込む CSS。158 の決定(部品の Shadow DOM の中だけで使う CSS は当面戻さない)の対象。
      - 横のタブのはみ出しの影:Nova でも同じ規則で変わらない(生成ツールが同じ要素の規則として書き出していただけ)。
   11. **生成ツールの `not (-moz-pref(...))`**:括弧付きの否定を読めず、`@media not {` という壊れた条件を書いていた(about:firefoxview の 2 規則。どちらも `::part()` の規則で、10 で書かなくなった)。読めるように直した(ほかの出力は変わらない)。
@@ -137,7 +137,6 @@ A = Firefox 158 + `firefox-158-2026-12-09`(`e0116b1`)、B = Firefox 159 + 同じ
 ## 未確認・判断待ち
 
 - **`r/FirefoxCSS` の照合の記録**:159 の時期の投稿の一覧と各投稿の扱いが残っていない。Windows 11 実機の Edge で検索結果を読み直して記録する。
-- **Firefox View の「最近閉じたタブ」の空の表示**(崩れ 10):余白を戻すために `userContent.css` に新しいモジュールを足した(`10ed76b`)。絵は Nova の絵のまま。新しいファイルを足したので、扱いを確かめてもらう(戻さない場合は `10ed76b` を外す)。
 
 ## 作業時間
 
