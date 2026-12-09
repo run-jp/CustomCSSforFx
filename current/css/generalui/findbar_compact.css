@@ -15,15 +15,3 @@
   padding-block:  unset !important;
   min-height: unset !important;
 }
-
-/* the search field keeps a minimum height (Nova) */
-.findbar-container .findbar-textbox {
-  min-height: unset !important;
-}
-
-/* keep the text off the round ends of the search field (Nova) */
-@media -moz-pref("browser.nova.enabled") {
-  .findbar-container .findbar-textbox {
-    padding-inline: 8px !important;
-  }
-}
