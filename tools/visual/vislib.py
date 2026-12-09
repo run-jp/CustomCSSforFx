@@ -347,7 +347,11 @@ def start_fx(fx, profile):
     want_major = int(re.match(r'\d+', str(fx)).group())
     if m and int(m.group(1)) > want_major:
         raise SystemExit(f'{profile} was last used by Firefox {m.group(1)}; Firefox {want_major} would stop at a dialog: use a profile of that version')
-    return subprocess.Popen([exe, '-profile', profile, '-no-remote', '-marionette', '-remote-allow-system-access'])
+    # chrome-context scripts need system access: Firefox 159 reads it only from the environment
+    # (the -remote-allow-system-access flag is ignored there)
+    env = dict(os.environ, MOZ_REMOTE_ALLOW_SYSTEM_ACCESS='1')
+    return subprocess.Popen([exe, '-profile', profile, '-no-remote', '-marionette', '-remote-allow-system-access'],
+                            env=env)
 
 
 def pref_line(kv):
