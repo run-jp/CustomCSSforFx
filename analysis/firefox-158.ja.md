@@ -128,7 +128,50 @@ Nova 有効の Firefox に入れても、形(角の丸み、寸法)と色を Nov
 - 修正:重ねる規則と追跡防止のアイコンの規則を `@media (not -moz-pref("browser.urlbar.trustPanel.featureGate"))` の中に移した。`#urlbar-input-container` の余白 0 は外に残した。
 - 同じ書き方の洗い出し:`#tracking-protection-icon-container` に続く `#identity-box` の位置や余白を変えるモジュールは `identitybox_colors` だけ。`identitybox_padlock_icon_*` の同じセレクターはアイコンの画像を変えるだけで、トラストパネルでは `#identity-icon-box` が隠れるため何も描かない(トラストパネル無効の画像として残す)。
 - 実機確認(158、ローカルの https サーバーと自作の CA で証明書の正しいページを開く):依頼者の構成と、既定の構成に `identitybox_colors` を足した構成で、Nova 有効・無効、ja・en とも鍵が出る。入力中、about:preferences の Firefox の表示も同じ。トラストパネル無効では修正の前と同じ表示(追跡防止のアイコンと鍵が一つの色の枠に入る)。
-- 手順の抜け:実機の撮影の場面は証明書の正しい https のページを開かない(example.com は撮影環境では証明書のエラーのページになる)。安全なページの場面を撮影に足す。
+- 手順の抜け:実機の撮影の場面は証明書の正しい https のページを開かなかった(example.com は撮影環境では証明書のエラーのページになる)。撮影のすべてのケースに場面 `securepage`(`https://www.mozilla.org/en-US/` を新しいタブで開き、Firefox が安全なページとして表示したことを確かめてアドレスバーを撮る)を足した。
+
+## 公開後の追加修正:Nova 有効の候補の行
+
+- 症状:Nova 有効で、候補の行が Nova 無効と違う。ブックマークの星のバッジがアイコンに重ならない、「〜で検索」がタイトルの右に寄らない、「タブを切り替え」がボタンの形にならない。`ac_popup_megabar_*` を有効にした構成では、列の幅や位置も違う。
+- 原因:Nova 有効では、Firefox はすべての候補の行を別の構造で作る(`#createRowContentForRichSuggestion`)。Nova 無効は `.urlbarView-row-inner > .urlbarView-no-wrap > (アイコン、タイトル、アクション)`、`.urlbarView-url`。Nova 有効は `.urlbarView-row-inner > (アイコン)、.urlbarView-row-body > .urlbarView-row-body-top > (.urlbarView-row-body-top-no-wrap > タイトル、アクション)、.urlbarView-url`。`[rich-suggestion]` は付かず、大きいアイコンの行は `[icon-size]` か `[type="rich-search"]`。生成ファイルの Proton の値も、モジュールの規則も、Nova 無効の構造のセレクターなので当たらなかった。
+- 修正:
+  - `tools/nova_classic.py`:`view-proton.css` の規則に、Nova の構造に書き換えたセレクターを足す(`nova_rows()`。大きいアイコンの行は下の `RICH_NOVA`)。動的な候補(`dynamicType`)は Nova 有効でも元の構造なので書き換えない。`view-nova.css` の宣言は、`display` と `overflow` 以外をすべて戻す。
+  - `nova_classic_appearance_extra.css`:大きいアイコンの行以外で、`.urlbarView-row-body` と `.urlbarView-row-body-top` を `display: contents` にし、空の説明の行を隠す。`.urlbarView-row-body-top-no-wrap` を Nova 無効の `.urlbarView-no-wrap` と同じ位置に置く(アイコンの幅だけ左に広げ、同じ幅の余白を付ける)。
+  - モジュール:新しいツール `tools/nova_rows.py` で、候補の行の規則に Nova の構造のセレクターを足した(`ac_popup_megabar_title_and_url_50percent_width`、`url_and_title_50percent_width`、`title_and_url_two_lines`、`url_only`、`searchwith_and_visit_items_hidden`、`starbutton_alternative_icon`、`_v2`)。前に手で書いた Nova 専用の規則は消した。`title_and_url_50percent_width` の検索・タブの切り替えなどの行のタイトルは、幅の計算をやめて残りの幅を取る(`flex: 1 1 0`)。
+- Nova 無効の大きいアイコンの行も、Nova 有効のすべての行と同じ構造(行の本体、上の行)で作られる。そのため Nova の構造に書き換えたセレクターは、Nova 無効の大きいアイコンの行にも当たり、`title_and_url_two_lines` でベストマッチの行の URL が 26px ずれた(下の確かめ方で見つけた)。書き換えたセレクターには `:where(:not([rich-suggestion], [rich-suggestion] *))`(`GUARD`)を付け、Nova 無効では何にも当たらないようにした。Nova 有効では `[rich-suggestion]` がないので変わらない。詳細度も変わらない。
+- 逆に、Nova 無効では通常の行にしか当たらないモジュールの規則(`[rich-suggestion]` を名指ししない規則)は、Nova の構造に書き換えると Nova 有効の大きいアイコンの行にも当たり、同じモジュールでベストマッチの行の URL がタイトルの横に並んだ。生成ファイルでも同じで、Proton の通常の行のタイトルの幅の規則(`[has-url]:not([type$="tab"])` の `max-width`)が Nova の大きいアイコンの行に当たっていた(既定の構成では `title_and_url_50percent_width` が上書きするので見えない)。`[rich-suggestion]` を名指ししない規則の書き換えたセレクターでは、ガードに Nova の大きいアイコンの行の中を除く条件も足した(`GUARD_PLAIN_ROWS`)。モジュールと生成ファイルの両方。
+- 生成ツールの入れ子の解釈の誤り:`nova_classic.py` は入れ子の `&` を親のセレクターの文字列で置き換えていた。`&` が先頭になく、親が結合子を含むとき(`.urlbarView-results:not([wrap]) > &`、親は `.urlbarView-row[rich-suggestion] > … > .urlbarView-row-body-top-no-wrap`)、CSS では `:is(親)` なので要素の親が両方に当たる必要があり、Firefox ではこの規則は何にも当たらない。文字列の置き換えでは当たる規則になり、Nova 有効の大きいアイコンの行のタイトルが 70% に制限され、`title_and_url_two_lines` で URL がタイトルの横に並んだ。`&` を `:is(親)` で置き換えるようにした。あわせて、規則が当たる要素を見分ける `subjects()` が、最後が `:is()` のセレクターの要素を見分けられず、すべての要素として扱っていたのを直した。最後の要素が `:is()` だけで書かれたときは、その中の選択子の要素で見分ける(`:root` と `:host` を含むものは従来どおり)。要素名で見分ける規則は、`:is(menu, menuitem)` のように複数の要素名をすべて使う。修正の途中では、要素名を一つしか使わず、プライベートウィンドウのメニューの強調、検索バーのボタン、アドレスバーの先頭のボタンの規則が抜けた。プライベートウィンドウの計算済みスタイルの比較で見つけて直した。書き出す宣言は 3688(以前は 3854)。減った宣言は、Nova 有効と無効で Firefox が同じ値を付ける要素への書き戻し(天気のアイコン、パネルの右矢印、タブの音声のアイコンなど)で、見た目は変わらない。生成ファイル全体が変わるので、全構成の撮影とプライベートウィンドウで確かめ直した(下)。
+- ツールの不具合と対処:最初の `nova_rows.py` は、規則の前のコメントの中の読点で選択子を区切り、コメントの文を含む選択子を書いた(3 か所)。選択子の一覧が無効になり、Nova 無効でも規則が丸ごと効かなかった。修正前のリリースとの比較(下の表)で見つけた。コメントを区切りの対象から外し、選択子でない文字を含むときは止まるようにした。
+- 実機確認(158、候補の各部の位置と計算済みスタイルを記録して比べる。問い合わせはブックマーク、自動補完と履歴、検索の候補、ブックマーク・タブ・履歴の検索モード。大きいアイコンの行は、テスト用の候補の提供元を登録して出したベストマッチの行(`icon-size=52`)。ヒント、URL が下の行、天気はテスト用の提供元からは出せず、確かめていない):
+
+| 構成 | Nova 有効と無効 | Nova 無効で修正前のリリース(`711e9ab`)と |
+| --- | --- | --- |
+| 既定から `title_and_url_50percent_width` を外したもの(en) | 同じ | 同じ |
+| `url_and_title_50percent_width`、`title_and_url_two_lines`、`url_only`(en) | 同じ | 同じ |
+| `searchwith_and_visit_items_hidden`、`starbutton_alternative_icon`、`_v2`(en) | 同じ | 同じ |
+| 依頼者の構成(en) | 同じ | 同じ |
+| 既定、依頼者の構成(ja) | 同じ | 同じ |
+
+  大きいアイコンの行(ベストマッチ)も、既定、`url_and_title_50percent_width`、`title_and_url_two_lines`、`url_only`、`searchwith_and_visit_items_hidden` の構成(en)で、Nova 有効と無効、修正前のリリースと同じ。
+  「同じ」は、Nova だけにある空の部品(`row-body-description`、`user-context`、`switchToTab-accessory`)と、アイコンの縦位置の 0.35px の差を除く。
+- 大きいアイコンの行(Nova 無効の `[rich-suggestion]`):Nova 有効では属性がないので、`[icon-size]`(ヒント、Firefox Suggest)、`[type="rich-search"]`(アイコン付きの検索候補)、`[type="weather"]:not([dynamicType])`(天気。アイコンの大きさを持たない)、`.with-bottom-url`(タイトルの下に URL の行)で見分ける(`RICH_NOVA`)。Nova 無効では、どれも `[rich-suggestion]` と一緒にしか付かない。そこで、モジュールと生成ファイルの `:not([rich-suggestion])` は `:not([rich-suggestion], <同じ一覧>)` に書き換える(`not_rich()`)。Nova 無効では当たる行は変わらず、Nova 有効では大きいアイコンの行に当たらない。
+
+- 全体の確認(158、最終の生成ファイル):
+  - 全 15 構成の撮影(en):Nova 有効と無効の差は、前の確認と同じ Nova の新しいアイコンの形だけ。Nova 無効で修正前のリリースと比べた差は、`securepage` の鍵(上の修正)と about:addons の文字のアンチエイリアス。後者は同じリビジョンを 2 回撮っても出る揺れ。
+  - 既定とダーク(ja):Nova 有効と無効の差は en と同じ。
+  - プライベートウィンドウ(既定の構成、ツールバーとサイドバーの全要素の位置と計算済みスタイル):Nova 有効と無効で差なし。修正前のリリースでは、Nova 有効でメニューバーとタブバーの不透明度、アドレスバーの枠が Nova 無効と違っていた(この修正で直った)。
+
+## 公開後の整理:Firefox にない画像の参照
+
+- `appbutton_popup_icons`:開発ツールとスマートウィンドウのアイコンを、158 にある画像(`chrome://global/skin/icons/developer.svg`、`chrome://browser/skin/smart-window-mono-32.svg`)に直した。
+- `addonlists_show_buttons_instead_of_menu_popup`:削除のボタンの画像を `chrome://global/skin/icons/minus.svg` に直した(`zoom-out.svg` はない)。
+- `top_toolbar_colors_tabs_on_top`、`_not_on_top`、`_not_on_top_v2` の、コメントで無効にしたウィンドウのボタンの画像の規則(`chrome://browser/skin/window-controls/*-themes.svg`)を消した。Firefox はボタンを文字(Segoe Fluent Icons)で描いてアイコンの画像を隠し、この画像のファイルもない。有効にしても何も変わらない。
+- 手順の抜け:`refcheck.py` は `chrome://` の参照を調べない。`tools/visual/chromeurls.py` を足した。CSS の中の `chrome://`、`resource://` を Firefox で開き、開けないものを出す。結果:修正前のリリース(`711e9ab`)は 105 のアドレスのうち 7 つが開けない(上の 3 件)。修正後は 71 のアドレスがすべて開ける(減った分は、上の生成ファイルの書き戻しが減ったもの)。
+
+## 公開後の確認:ブックマークツールバー(`default_tabs_with_colors`)
+
+- 確かめたこと:`default_tabs_with_colors` だけを有効にした構成(`classic_squared_tabs` は外す)で、ブックマークツールバーの項目と文字が欠けないか。
+- 結果(158 en、ツールバーに 6 個のブックマーク):既定、`default_tabs_with_colors` だけ、`top_toolbar_colors_tabs_on_top` だけ、両方の 4 構成とも、Nova 有効・無効で項目(高さ 24px)と文字(高さ 16px)が欠けず、位置も Nova 有効と無効で同じ。`default_tabs_with_colors` ではツールバーが 17px 下がるが、タブの高さが変わるためで、欠けはない。
 
 ## 未確認・判断待ち
 
