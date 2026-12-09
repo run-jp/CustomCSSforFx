@@ -13,7 +13,7 @@
   color: var(--toolbar-text-color);
 }
 
-#main-window:is([customtitlebar]):not([sizemode="fullscreen"]) #toolbar-menubar[inactive] ~ #nav-bar {
+#main-window:is([customtitlebar]):not([sizemode="fullscreen"],[mini-window]) #toolbar-menubar[inactive] ~ #nav-bar {
   padding-top: 24px !important;
 }
 
