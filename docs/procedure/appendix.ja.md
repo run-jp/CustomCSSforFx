@@ -35,9 +35,9 @@
 | `visual/shoot.py` / `visual/compare.py` / `visual/scene.py` / `visual/styleprobe.py` | 実機の撮影と比較、操作の撮影、計算済みスタイルの比較 |
 | `visual/menu_sweep.py` | アプリメニューの全画面で、`appbutton_popup_icons` のアイコンで文字の位置がずれる項目の一覧(状態によってだけ出る項目も表示させる) |
 | `visual/scene.py suite` / `suite-diff`、`visual/scenes/` | 版ごとに回す決まった測定(`scenes/suite.json`)を、オプションの組み合わせごとに 1 回の起動で行い、2 つの結果の違う値だけを出す |
-| `visual/selector_check.js` | Firefox が読めないセレクターと未知のメディア特性の一覧(`scene.py run --js` で実行) |
+| `visual/selector_check.js` | Firefox が読めないセレクターと未知のメディア特性、Shadow DOM の外から中を指すセレクターの一覧(`scene.py run --js` で実行) |
 | `undefvarcheck.py` | フォールバックのない `var()` で、Firefox も CCSS も定義しない名前の一覧 |
-| `deadcheck.py` | Firefox のソースのどこにもないセレクター・変数の棚卸し(`--markup` で Firefox の CSS にだけ残る名前、`CustomizableUI.sys.mjs` の移行の処理にだけ残る名前、誰も読まない変数も) |
+| `deadcheck.py` | Firefox のソースのどこにもないセレクター・変数の棚卸し(`--markup` で Firefox の CSS にだけ残る名前、`CustomizableUI.sys.mjs` の移行の処理にだけ残る名前、誰も読まない変数も。`--kind` でクラスとしては使われていない名前の `.クラス`) |
 | `colorized_pair_check.py` | アイコンのモジュールにあって、対の `_colorized` のモジュールに色のない id の一覧 |
 | `dark_media_default_theme.py` | ダークの配色のメディアクエリの中で `:root[lwtheme]` を条件にした規則を、既定のテーマのダーク表示にも当たる形に書き換える(`--check` で残りを数える) |
 | `sidebar_switcher_icons.py` | `sidebar_header_icons.css` の、新しいサイドバーのパネルの一覧の規則をパネルの並びから生成する(`--check` で古いかを確かめる) |
