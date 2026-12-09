@@ -24,7 +24,9 @@
 | `cssdiff.py` / `propdiff.py` / `hiddencheck.py` / `jshiddencheck.py` | Firefox の CSS の差分、レイアウト・非表示の変化、JavaScript が隠す要素 |
 | `uidiff.py` / `kindcheck.py` / `vardefcheck.py` / `varusecheck.py` / `attrcheck.py` / `vardiff.py` | 識別子・変数・属性のチェック |
 | `refcheck.py` | 画像や CSS への参照切れ |
+| `visual/chromeurls.py` | Firefox の画像や CSS(`chrome://`、`resource://`)への参照切れを、Firefox で開いて確かめる |
 | `cssdiff_index.py` | `cssdiff.txt` の索引。ファイルごとの行範囲と増減、CustomCSSforFx と共通の名前 |
+| `nova_rows.py` | アドレスバーの候補の行の規則に、Nova の行の構造に当たるセレクターを足す(`nova_classic.py` の `nova_rows()` を使う。2 回目以降は何も足さない) |
 | `samepattern.py` | 修正で変えた行の名前を、ほかに使っているモジュールの一覧(既定で有効なものに印)。同じ書き方・同じ原因の洗い出しに使う。宣言だけを変えた行はそのルールのセレクターも、消したファイルは旧版の名前も拾う。`--all` で省略せずに全モジュールを出す |
 | `onlyin.py` / `triage.py` | 設定ごとの比較にだけ出る項目の抽出、メモの仕分けの検証 |
 | `syntaxcheck.js` | 変えたファイルのルール数を Chromium で比べる（`@import` は数えない。追加したファイルは一覧に出すだけ） |

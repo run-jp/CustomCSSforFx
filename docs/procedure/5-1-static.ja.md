@@ -18,6 +18,7 @@ tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 
 | Firefox の CSS ルール、宣言の順序、読み込み順序の変化 | `cssdiff.txt`(索引は `cssdiff_index.py`) |
 | 台帳の状態と設定ごとの影響 | `prefledger.txt`、`pref/<設定名>/`。有効同士、無効同士、無効 → 有効の差を確認 |
 | CustomCSSforFx の画像や CSS への参照切れ | `refcheck.txt`。コメントで無効になっている選択肢も対象 |
+| Firefox の画像や CSS(`chrome://`、`resource://`)への参照切れ | `python3 -I tools/visual/chromeurls.py --fx <N+1>-en`。N+1 の Firefox で各アドレスを開き、開けないものを出す。コメントの中も対象 |
 
 ### 5.2 UI 設定の台帳を更新する
 
