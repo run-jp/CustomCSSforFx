@@ -40,7 +40,7 @@
 | `deadcheck.py` | Firefox のソースのどこにもないセレクター・変数の棚卸し(`--markup` で Firefox の CSS にだけ残る名前、`CustomizableUI.sys.mjs` の移行の処理にだけ残る名前、誰も読まない変数も。`--kind` でクラスとしては使われていない名前の `.クラス`) |
 | `colorized_pair_check.py` | アイコンのモジュールにあって、対の `_colorized` のモジュールに色のない id の一覧 |
 | `dark_media_default_theme.py` | ダークの配色のメディアクエリの中で `:root[lwtheme]` を条件にした規則を、既定のテーマのダーク表示にも当たる形に書き換える(`--check` で残りを数える) |
-| `sidebar_switcher_icons.py` | `sidebar_header_icons.css` の、新しいサイドバーのパネルの一覧の規則をパネルの並びから生成する(`--check` で古いかを確かめる) |
+| `sidebar_switcher_icons.py` | `sidebar_header_icons.css` の、新しいサイドバーのパネルの一覧の規則を、Firefox のツリーのパネルの並び(`toolsNameMap`)から生成する(`--check` で古いかを確かめる) |
 | `prune_dead.py` | 一覧の名前の規則を消す(`--decl` で変数の宣言の行も) |
 | `oldvars.py` | 前の版の Firefox にだけあった変数名(改名の古い名前)の一覧 |
 | `migrate_menuitem_icon.py` / `menuicon_content.py` / `rename_vars.py` / `compat_vars.py` / `pinned_tabs_container.py` / `searchbar_new.py` / `trust_panel.py` / `media_feature_rewrite.py` / `lwtheme_selector_rewrite.py` | 一括書き換え（`migrate_menuitem_icon.py` の出力は相対 URL が効かないため、続けて `menuicon_content.py` で置き換える） |
