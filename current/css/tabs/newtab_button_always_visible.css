@@ -8,6 +8,6 @@
   display: flex !important;
 }
 
-:is(.tabs-newtab-button,#tabs-newtab-button) {
+:is(#tabs-newtab-button) {
   visibility: collapse !important;
 }

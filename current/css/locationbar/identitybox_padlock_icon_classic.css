@@ -5,7 +5,7 @@
 
 /* alternative padlock icons */
 #urlbar[pageproxystate="valid"] #tracking-protection-icon-container:not([hidden]) ~ #identity-box:is(.verifiedDomain) #identity-icon,
-#urlbar[pageproxystate="valid"] #trust-icon-container.secure:not(.file) {
+#urlbar[pageproxystate="valid"] #trust-icon-container.secure {
   list-style-image: url(./../../image/padlock_classic.png) !important;
 }
 :is(#urlbar[pageproxystate="valid"] #tracking-protection-icon-container:not([hidden]) ~ #identity-box:is(.verifiedDomain) #identity-icon) > .menu-icon,
@@ -13,7 +13,7 @@
   content: url(./../../image/padlock_classic.png) !important;
 }
 #urlbar[pageproxystate="valid"] #tracking-protection-icon-container:not([hidden]) ~ #identity-box:is(.mixedActiveContent,.notSecure) #identity-icon,
-#urlbar[pageproxystate="valid"] #trust-icon-container.insecure:not(.file) {
+#urlbar[pageproxystate="valid"] #trust-icon-container.insecure {
   list-style-image: url(./../../image/padlock_classic_mal.png) !important;
 }
 :is(#urlbar[pageproxystate="valid"] #tracking-protection-icon-container:not([hidden]) ~ #identity-box:is(.mixedActiveContent,.notSecure) #identity-icon) > .menu-icon,

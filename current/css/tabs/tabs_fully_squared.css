@@ -4,7 +4,7 @@
 
 
 /* disable tab border roundness */
-:is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button),
+:is(#TabsToolbar,#vertical-tabs) :is(#tabs-newtab-button),
 :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab,
 :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab .tab-stack,
 :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab .tab-background,
