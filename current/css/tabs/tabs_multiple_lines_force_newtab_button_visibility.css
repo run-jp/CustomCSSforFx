@@ -14,7 +14,7 @@
     margin: -1px !important;
   }
 
-  :is(.tabs-newtab-button,#tabs-newtab-button) {
+  :is(#tabs-newtab-button) {
     display: none !important;
     visibility: hidden !important;
   }

@@ -81,7 +81,7 @@
     height: var(--tab-min-height_mlt);
   }
 
-  :is(.tabs-newtab-button,#tabs-newtab-button) {
+  :is(#tabs-newtab-button) {
     height: var(--tab-min-height_mlt) !important;
   }
 

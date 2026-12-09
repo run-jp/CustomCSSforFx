@@ -11,7 +11,7 @@
   border-right: 1px solid rgba(255,255,255,.2) !important; 
 }
 
-:root[lwtheme][lwtheme-brighttext] :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button),
+:root[lwtheme][lwtheme-brighttext] :is(#TabsToolbar,#vertical-tabs) :is(#tabs-newtab-button),
 :root[lwtheme][lwtheme-brighttext] :is(#TabsToolbar,#vertical-tabs) .tabbrowser-tab .tab-content {
   border-top: 1px solid rgba(255,255,255,.6) !important;
   border-left: 1px solid rgba(255,255,255,.2) !important; 
@@ -24,7 +24,7 @@
 	  border-left: 1px solid rgba(255,255,255,.2) !important; 
 	  border-right: 1px solid rgba(255,255,255,.2) !important; 
 	}
-	:root[lwtheme] :is(#TabsToolbar,#vertical-tabs) :is(.tabs-newtab-button,#tabs-newtab-button),
+	:root[lwtheme] :is(#TabsToolbar,#vertical-tabs) :is(#tabs-newtab-button),
 	:root[lwtheme] .tabbrowser-tab .tab-content {
 	  border-top: 1px solid rgba(255,255,255,.6) !important;
 	  border-left: 1px solid rgba(255,255,255,.2) !important; 

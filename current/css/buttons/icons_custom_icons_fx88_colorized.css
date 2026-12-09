@@ -28,7 +28,7 @@
 
 #identity-box[pageproxystate="valid"].verifiedDomain #identity-icon,
 #identity-box[pageproxystate="valid"].mixedActiveBlocked #identity-icon,
-#urlbar[pageproxystate="valid"] #trust-icon-container.secure:not(.file) {
+#urlbar[pageproxystate="valid"] #trust-icon-container.secure {
   -moz-context-properties: fill !important;
   fill: green !important;
 }
@@ -46,7 +46,7 @@
 #identity-box[pageproxystate="valid"].notSecure #identity-icon,
 #identity-box[pageproxystate="valid"].mixedActiveContent #identity-icon,
 #identity-box[pageproxystate="valid"].httpsOnlyErrorPage #identity-icon,
-#urlbar[pageproxystate="valid"] #trust-icon-container.insecure:not(.file) {
+#urlbar[pageproxystate="valid"] #trust-icon-container.insecure {
   -moz-context-properties: fill !important;
   fill: red !important;
 }
