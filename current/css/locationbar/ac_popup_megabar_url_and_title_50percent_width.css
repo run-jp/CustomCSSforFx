@@ -32,30 +32,11 @@
 }
 
 /* the title is out of the flow: the action (and a container label) start the row, where the url does */
-#urlbar .urlbarView-row[type="switchtab"][has-url] .urlbarView-row-inner :is(.urlbarView-no-wrap, .urlbarView-row-body-top-no-wrap) .urlbarView-action,
-#urlbar .urlbarView-row:not([has-url]) .urlbarView-row-inner :is(.urlbarView-no-wrap, .urlbarView-row-body-top-no-wrap) .urlbarView-action {
+#urlbar .urlbarView-row[type="switchtab"][has-url] .urlbarView-row-inner .urlbarView-no-wrap .urlbarView-action,
+#urlbar .urlbarView-row[type="switchtab"][has-url] .urlbarView-row-inner .urlbarView-row-body-top-no-wrap .urlbarView-action:where(:not([rich-suggestion], [rich-suggestion] *, .urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) *)),
+#urlbar .urlbarView-row:not([has-url]) .urlbarView-row-inner .urlbarView-no-wrap .urlbarView-action,
+#urlbar .urlbarView-row:not([has-url]) .urlbarView-row-inner .urlbarView-row-body-top-no-wrap .urlbarView-action:where(:not([rich-suggestion], [rich-suggestion] *, .urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) *)) {
   position: static !important;
-}
-
-@media -moz-pref("browser.nova.enabled") {
-  /* url and title are both taken out of the flow: keep a line's height so they start at its top */
-  #urlbar .urlbarView-row-body-top {
-    min-height: 1lh !important;
-  }
-  #urlbar .urlbarView-row-body-top > .urlbarView-url {
-    overflow: hidden !important;
-  }
-  /* rows without a url (search) and switch-to-tab rows: the title is placed in the row like the
-     titles above */
-  #urlbar .urlbarView-row:is(:not([has-url]), [type="switchtab"]) .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap {
-    position: static !important;
-  }
-  #urlbar .urlbarView-row:is(:not([has-url]), [type="switchtab"]) .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > .urlbarView-title {
-    max-width: none !important;
-  }
-  #urlbar .urlbarView-row[type="switchtab"] .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > .urlbarView-user-context {
-    position: static !important;
-  }
 }
 
 /* use different width values to go from  50/50 to e.g. 40/60 */

@@ -13,4 +13,24 @@
     overflow: visible !important;
   }
 
+  /* address bar results: with Nova the title and the url of every row sit in
+     .urlbarView-row-body > .urlbarView-row-body-top; without Nova they are children of
+     .urlbarView-row-inner (only rich suggestions have the row body; with Nova those are the rows
+     of RICH_NOVA in tools/nova_classic.py). The generated rules use the Nova structure
+     (tools/nova_classic.py, nova_rows()); these boxes then lay out like the rows without Nova. */
+  .urlbarView-row:not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) > .urlbarView-row-inner > .urlbarView-row-body,
+  .urlbarView-row:not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top {
+    display: contents !important;
+  }
+  .urlbarView-row:not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) > .urlbarView-row-inner > .urlbarView-row-body > :is(.urlbarView-row-body-description, .urlbarView-row-body-bottom):empty {
+    display: none !important;
+  }
+  /* without Nova the favicon is the first part of .urlbarView-no-wrap, whose width counts from
+     the row's start: start the title part there too, with the favicon's room as padding */
+  .urlbarView-row:not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap {
+    box-sizing: border-box !important;
+    margin-inline-start: calc(-1 * (var(--urlbarView-icon-margin-start) + var(--urlbarview-favicon-size) + var(--urlbarView-icon-margin-end))) !important;
+    padding-inline-start: calc(var(--urlbarView-icon-margin-start) + var(--urlbarview-favicon-size) + var(--urlbarView-icon-margin-end)) !important;
+  }
+
 }

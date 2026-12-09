@@ -3,21 +3,22 @@
 /****************************************************************************************/
 
 
-/* rows without Nova (.urlbarView-no-wrap) */
-@media not -moz-pref("browser.nova.enabled") {
   /* based on [wrap]-code from browsers default css files */
 
   .urlbarView-results > .urlbarView-row {
-      &:where(:not([rich-suggestion])) > .urlbarView-row-inner {
+      &:where(:not([rich-suggestion], [icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) > .urlbarView-row-inner,
+      &:where(:not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url))) > .urlbarView-row-inner {
         flex-wrap: wrap !important;
 
-        > .urlbarView-no-wrap {
+        > .urlbarView-no-wrap,
+        > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap {
           max-width: 100% !important;
           flex-basis: 100% !important;
         }
       }
 
-      &[has-url] > .urlbarView-row-inner > .urlbarView-url {
+      &[has-url] > .urlbarView-row-inner > .urlbarView-url,
+      &[has-url] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-url:where(:not([rich-suggestion], [rich-suggestion] *, .urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) *)) {
         margin-top: 2px !important;
 
         &:-moz-locale-dir(ltr) {
@@ -38,7 +39,8 @@
         }
       }
 
-      &[type=tabtosearch] > .urlbarView-row-inner > .urlbarView-no-wrap {
+      &[type=tabtosearch] > .urlbarView-row-inner > .urlbarView-no-wrap,
+      &[type=tabtosearch] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap:where(:not([rich-suggestion], [rich-suggestion] *, .urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) *)) {
         flex-wrap: wrap !important;
 
         > .urlbarView-action {
@@ -47,7 +49,8 @@
         }
       }
 
-      &[rich-suggestion] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top {
+      &[rich-suggestion] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top,
+      &:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top:where(:not([rich-suggestion], [rich-suggestion] *)) {
         flex-wrap: wrap !important;
 
         > .urlbarView-row-body-top-no-wrap {
@@ -88,7 +91,8 @@
     }
   }
  
-  .urlbarView-row[rich-suggestion] > .urlbarView-row-inner > .urlbarView-favicon {
+  .urlbarView-row[rich-suggestion] > .urlbarView-row-inner > .urlbarView-favicon,
+  .urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) > .urlbarView-row-inner > .urlbarView-favicon:where(:not([rich-suggestion], [rich-suggestion] *)) {
     width: 16px !important;
     height: 16px !important;
   }
@@ -98,14 +102,18 @@
 
   
 
-  .urlbarView-row:is([type=url],[type=search],[type=remotetab],[type=switchtab],[type=autofill_origin]):not([rich-suggestion]) .urlbarView-row-inner,
-  .urlbarView-row:is([type=url],[type=search],[type=remotetab],[type=switchtab],[type=autofill_origin]):not([rich-suggestion]) .urlbarView-no-wrap {
+  .urlbarView-row:is([type=url],[type=search],[type=remotetab],[type=switchtab],[type=autofill_origin]):not([rich-suggestion], [icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) .urlbarView-row-inner,
+  .urlbarView-row:is([type=url],[type=search],[type=remotetab],[type=switchtab],[type=autofill_origin]):not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) .urlbarView-row-inner,
+  .urlbarView-row:is([type=url],[type=search],[type=remotetab],[type=switchtab],[type=autofill_origin]):not([rich-suggestion], [icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) .urlbarView-no-wrap,
+  .urlbarView-row:is([type=url],[type=search],[type=remotetab],[type=switchtab],[type=autofill_origin]):not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) .urlbarView-row-body-top-no-wrap {
     display: unset !important;
     flex-wrap: wrap !important;
   }
 
-  .urlbarView-row:is([type=url],[type=search],[type=remotetab],[type=autofill_origin]):not([rich-suggestion]) .urlbarView-no-wrap .urlbarView-action,
-  .urlbarView:not([action-override]) .urlbarView-row:is([type=switchtab]):not([rich-suggestion]) .urlbarView-no-wrap .urlbarView-action {
+  .urlbarView-row:is([type=url],[type=search],[type=remotetab],[type=autofill_origin]):not([rich-suggestion], [icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) .urlbarView-no-wrap .urlbarView-action,
+  .urlbarView-row:is([type=url],[type=search],[type=remotetab],[type=autofill_origin]):not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) .urlbarView-row-body-top-no-wrap .urlbarView-action,
+  .urlbarView:not([action-override]) .urlbarView-row:is([type=switchtab]):not([rich-suggestion], [icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) .urlbarView-no-wrap .urlbarView-action,
+  .urlbarView:not([action-override]) .urlbarView-row:is([type=switchtab]):not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) .urlbarView-row-body-top-no-wrap .urlbarView-action {
     display: unset !important;
     flex-wrap: wrap !important;
     appearance: none !important;
@@ -113,17 +121,21 @@
     margin-inline-start: var(--urlbarView-second-line-indent) !important;
   }
 
-  .urlbarView-row[type=autofill_origin][has-url]:not([rich-suggestion]) .urlbarView-no-wrap .urlbarView-action  {
+  .urlbarView-row[type=autofill_origin][has-url]:not([rich-suggestion], [icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) .urlbarView-no-wrap .urlbarView-action,
+  .urlbarView-row[type=autofill_origin][has-url]:not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) .urlbarView-row-body-top-no-wrap .urlbarView-action  {
     margin-inline-start: 0 !important;
   }
 
-  .urlbarView-row:is([type=url],[type=search],[type=remotetab],[type=switchtab],[type=autofill_origin]):not([rich-suggestion]) {
-    > .urlbarView-row-inner > .urlbarView-no-wrap > .urlbarView-action {
+  .urlbarView-row:is([type=url],[type=search],[type=remotetab],[type=switchtab],[type=autofill_origin]):not([rich-suggestion], [icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url),
+  .urlbarView-row:is([type=url],[type=search],[type=remotetab],[type=switchtab],[type=autofill_origin]):not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) {
+    > .urlbarView-row-inner > .urlbarView-no-wrap > .urlbarView-action,
+    > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > .urlbarView-action {
       padding: 0px !important;
     }
   }
 
-  .urlbarView-row:is([type=url],[type=search],[type=remotetab],[type=switchtab],[type=autofill_origin]):not([rich-suggestion]) .urlbarView-title-separator {
+  .urlbarView-row:is([type=url],[type=search],[type=remotetab],[type=switchtab],[type=autofill_origin]):not([rich-suggestion], [icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) .urlbarView-title-separator,
+  .urlbarView-row:is([type=url],[type=search],[type=remotetab],[type=switchtab],[type=autofill_origin]):not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) .urlbarView-title-separator {
     display: none !important;
   }
 
@@ -134,112 +146,64 @@
   .urlbarView-favicon {
     margin-bottom: -4px !important;
   }
-  .urlbarView-row[rich-suggestion] :is(.urlbarView-row-body-description, .urlbarView-row-body-bottom) {
+  .urlbarView-row[rich-suggestion] :is(.urlbarView-row-body-description, .urlbarView-row-body-bottom),
+  .urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) :is(.urlbarView-row-body-description, .urlbarView-row-body-bottom):where(:not([rich-suggestion], [rich-suggestion] *)) {
     font-size: unset !important;
   }
 
   .urlbarView-row[rich-suggestion] .urlbarView-title-separator::before,
-  .urlbarView-row[rich-suggestion] .urlbarView-action {
+  .urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) .urlbarView-title-separator:where(:not([rich-suggestion], [rich-suggestion] *))::before,
+  .urlbarView-row[rich-suggestion] .urlbarView-action,
+  .urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) .urlbarView-action:where(:not([rich-suggestion], [rich-suggestion] *)) {
     display: none !important;
   }
 
   /*for cross-container tab search */
-  .urlbarView:not([action-override]) .urlbarView-row:is([type=switchtab]):not([rich-suggestion]) .urlbarView-no-wrap .urlbarView-action  {
+  .urlbarView:not([action-override]) .urlbarView-row:is([type=switchtab]):not([rich-suggestion], [icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) .urlbarView-no-wrap .urlbarView-action,
+  .urlbarView:not([action-override]) .urlbarView-row:is([type=switchtab]):not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) .urlbarView-row-body-top-no-wrap .urlbarView-action  {
     display: unset !important;
   }
 
   /* switch to tab tweaks*/
-  .urlbarView-row:is([type=switchtab]):not([rich-suggestion]) .urlbarView-no-wrap .urlbarView-action.urlbarView-userContext  {
+  .urlbarView-row:is([type=switchtab]):not([rich-suggestion], [icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) .urlbarView-no-wrap .urlbarView-action.urlbarView-userContext,
+  .urlbarView-row:is([type=switchtab]):not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) .urlbarView-row-body-top-no-wrap .urlbarView-action.urlbarView-userContext  {
     border-top: inherit !important;
   }
 
-  .urlbarView-row:is([type=switchtab]):not([rich-suggestion]) .urlbarView-no-wrap .urlbarView-action .urlbarView-userContext-iconMode .urlbarView-userContext-icon  {
+  .urlbarView-row:is([type=switchtab]):not([rich-suggestion], [icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) .urlbarView-no-wrap .urlbarView-action .urlbarView-userContext-iconMode .urlbarView-userContext-icon,
+  .urlbarView-row:is([type=switchtab]):not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) .urlbarView-row-body-top-no-wrap .urlbarView-action .urlbarView-userContext-iconMode .urlbarView-userContext-icon  {
     color: var(--identity-icon-color);
   }
 
   /* support for container tabs */
-  .urlbarView-results[wrap] .urlbarView-row:is([type=switchtab]):not([rich-suggestion]) .urlbarView-no-wrap .urlbarView-action.urlbarView-userContext .urlbarView-userContext-iconMode {
+  .urlbarView-results[wrap] .urlbarView-row:is([type=switchtab]):not([rich-suggestion], [icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) .urlbarView-no-wrap .urlbarView-action.urlbarView-userContext .urlbarView-userContext-iconMode,
+  .urlbarView-results[wrap] .urlbarView-row:is([type=switchtab]):not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) .urlbarView-row-body-top-no-wrap .urlbarView-action.urlbarView-userContext .urlbarView-userContext-iconMode {
     display: none !important;
   }
 
-  .urlbarView-results[wrap] .urlbarView-row:is([type=switchtab]):not([rich-suggestion]) .urlbarView-no-wrap .urlbarView-action.urlbarView-userContext .urlbarView-userContext-textMode {
+  .urlbarView-results[wrap] .urlbarView-row:is([type=switchtab]):not([rich-suggestion], [icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) .urlbarView-no-wrap .urlbarView-action.urlbarView-userContext .urlbarView-userContext-textMode,
+  .urlbarView-results[wrap] .urlbarView-row:is([type=switchtab]):not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) .urlbarView-row-body-top-no-wrap .urlbarView-action.urlbarView-userContext .urlbarView-userContext-textMode {
     display: unset !important;
   }
 
-  .urlbarView-results[wrap] .urlbarView-row:is([type=switchtab]):not([rich-suggestion]) .urlbarView-no-wrap .urlbarView-action .urlbarView-userContext-textMode span  {
+  .urlbarView-results[wrap] .urlbarView-row:is([type=switchtab]):not([rich-suggestion], [icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) .urlbarView-no-wrap .urlbarView-action .urlbarView-userContext-textMode span,
+  .urlbarView-results[wrap] .urlbarView-row:is([type=switchtab]):not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) .urlbarView-row-body-top-no-wrap .urlbarView-action .urlbarView-userContext-textMode span  {
     color: var(--identity-tab-color);
   }
 
-  .urlbarView[action-override] .urlbarView-row:is([type=switchtab]):not([rich-suggestion]) .urlbarView-no-wrap .urlbarView-action {
+  .urlbarView[action-override] .urlbarView-row:is([type=switchtab]):not([rich-suggestion], [icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) .urlbarView-no-wrap .urlbarView-action,
+  .urlbarView[action-override] .urlbarView-row:is([type=switchtab]):not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) .urlbarView-row-body-top-no-wrap .urlbarView-action {
     display: none !important
   }
 
   /* the titles are inline here: Firefox marks them as overflowing and fades their end */
-  .urlbarView-row:is([type=url],[type=search],[type=remotetab],[type=switchtab],[type=autofill_origin]):not([rich-suggestion]) .urlbarView-no-wrap > .urlbarView-title[overflow] {
+  .urlbarView-row:is([type=url],[type=search],[type=remotetab],[type=switchtab],[type=autofill_origin]):not([rich-suggestion], [icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) .urlbarView-no-wrap > .urlbarView-title[overflow],
+  .urlbarView-row:is([type=url],[type=search],[type=remotetab],[type=switchtab],[type=autofill_origin]):not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) .urlbarView-row-body-top-no-wrap > .urlbarView-title[overflow] {
     mask-image: none !important;
   }
 
   /* container label of a switch-to-tab row: next to the button on the second line */
-  .urlbarView .urlbarView-row:is([type=switchtab]):not([rich-suggestion]) .urlbarView-no-wrap .urlbarView-action.urlbarView-userContext {
+  .urlbarView .urlbarView-row:is([type=switchtab]):not([rich-suggestion], [icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) .urlbarView-no-wrap .urlbarView-action.urlbarView-userContext,
+  .urlbarView .urlbarView-row:is([type=switchtab]):not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) .urlbarView-row-body-top-no-wrap .urlbarView-action.urlbarView-userContext {
     display: inline-block !important;
   }
-}
-
-/* Nova result rows: the title and the url sit in .urlbarView-row-body-top, after the icon */
-@media -moz-pref("browser.nova.enabled") {
-  .urlbarView-row-body-top {
-    flex-wrap: wrap !important;
-
-    > .urlbarView-row-body-top-no-wrap {
-      flex-basis: 100% !important;
-      max-width: 100% !important;
-    }
-
-    > .urlbarView-url {
-      flex-basis: 100% !important;
-      max-width: 100% !important;
-      margin-top: 2px !important;
-      margin-inline-start: 0 !important;
-    }
-  }
-
-  .urlbarView-row:not([has-url]) .urlbarView-row-body-top-no-wrap {
-    flex-wrap: wrap !important;
-
-    > .urlbarView-title {
-      flex: 0 1 auto !important;
-    }
-
-    > .urlbarView-action {
-      flex-basis: 100% !important;
-      margin-top: 2px !important;
-      margin-inline-start: 0 !important;
-    }
-  }
-
-  .urlbarView-title-separator {
-    display: none !important;
-  }
-
-  /* the icon stays next to the title (first line) instead of the middle of the row */
-  .urlbarView-row:not([rich-suggestion]) > .urlbarView-row-inner {
-    > .urlbarView-favicon {
-      align-self: flex-start !important;
-      margin-top: calc((1lh - 12px) / 2) !important;
-    }
-
-    > .urlbarView-type-icon {
-      align-self: flex-start !important;
-      margin-top: calc((1lh + 4px) / 2) !important;
-    }
-  }
-
-  .urlbarView-row[label] {
-    margin-block-start: 0 !important;
-
-    &::before {
-      content: unset !important;
-      display: none !important;
-    }
-  }
-}

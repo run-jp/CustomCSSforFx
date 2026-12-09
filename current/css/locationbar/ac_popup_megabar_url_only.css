@@ -18,33 +18,26 @@
   padding-inline-start: 10px !important;
 }
 
-#urlbar .urlbarView-row:not([has-url]) .urlbarView-no-wrap .urlbarView-action {
+#urlbar .urlbarView-row:not([has-url]) .urlbarView-no-wrap .urlbarView-action,
+#urlbar .urlbarView-row:not([has-url]) .urlbarView-row-body-top-no-wrap .urlbarView-action:where(:not([rich-suggestion], [rich-suggestion] *, .urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) *)) {
   position: absolute !important;
   /*display: block !important;*/
   left: 24px !important;
 }
 
-/* the url is out of the flow and the title hidden: keep a line's height so the url starts at its top (Nova) */
-@media -moz-pref("browser.nova.enabled") {
-  #urlbar .urlbarView-row-body-top {
-    min-height: 1lh !important;
-  }
-}
-
 /* switch-to-tab results: Firefox hides their URL; show it, and put the button at the end of the row */
-#urlbar .urlbarView:not([action-override]) .urlbarView-row[type="switchtab"] :is(.urlbarView-row-inner, .urlbarView-row-body-top) > .urlbarView-url {
+#urlbar .urlbarView:not([action-override]) .urlbarView-row[type="switchtab"] .urlbarView-row-inner > .urlbarView-url,
+#urlbar .urlbarView:not([action-override]) .urlbarView-row[type="switchtab"] .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-url:where(:not([rich-suggestion], [rich-suggestion] *, .urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) *)) {
   visibility: visible !important;
   min-width: unset !important;
   width: calc(100% - 34px - 140px) !important;
 }
 
 /* the container label and the button follow each other at the row's end */
-#urlbar .urlbarView-row[type="switchtab"] .urlbarView-row-body-top {
-  width: 100% !important;
-}
-#urlbar .urlbarView-row[type="switchtab"] .urlbarView-row-inner :is(.urlbarView-no-wrap, .urlbarView-row-body-top-no-wrap) {
+#urlbar .urlbarView-row[type="switchtab"] .urlbarView-row-inner .urlbarView-no-wrap,
+#urlbar .urlbarView-row[type="switchtab"] .urlbarView-row-inner .urlbarView-row-body-top-no-wrap:where(:not([rich-suggestion], [rich-suggestion] *, .urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) *)) {
   flex: 1 1 auto !important;
-  max-width: none !important; /* Nova: max-content */
+  max-width: none !important;
 
   > .urlbarView-action {
     position: static !important;
@@ -61,7 +54,8 @@
   display: inherit !important;
 }
 
-#urlbar .urlbarView-row:not([rich-suggestion]) .urlbarView-action:not(.urlbarView-switchToTab){
+#urlbar .urlbarView-row:not([rich-suggestion], [icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) .urlbarView-action:not(.urlbarView-switchToTab),
+#urlbar .urlbarView-row:not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) .urlbarView-action:not(.urlbarView-switchToTab){
   padding-inline-start: 10px !important;
 }
 
