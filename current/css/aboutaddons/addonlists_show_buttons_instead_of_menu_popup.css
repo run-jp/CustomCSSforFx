@@ -83,7 +83,6 @@
 	
 	
 	panel-item[badged]::after,
-	:host([badged]) button::after,
 	link:is([href$="panel-item.css"],[href$="panel-list.css"]) ~ button::after,
 	:is(addon-options,plugin-options) button::after {
 	  display: none !important;
