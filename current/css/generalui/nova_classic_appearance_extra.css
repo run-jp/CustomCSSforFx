@@ -7,6 +7,26 @@
 
 @media -moz-pref("browser.nova.enabled") {
 
+  /* with the tab strip hidden (vertical tabs), Nova makes the bookmarks toolbar a part of the
+     title bar like the navigation toolbar (class browser-titlebar: the title bar's background,
+     window dragging, dimmed in an inactive window); without Nova it stays a toolbar. :where()
+     leaves the modules' rules for the toolbar ahead */
+  :where(#PersonalToolbar.browser-titlebar) {
+    background-color: var(--toolbar-background-color) !important;
+    color: var(--toolbar-text-color) !important;
+    -moz-window-dragging: unset !important;
+    will-change: unset !important;
+  }
+  :where(#PersonalToolbar.browser-titlebar:-moz-window-inactive) {
+    opacity: unset !important;
+  }
+
+  /* the all-tabs list item of a container tab: the generated file unsets the end padding only
+     Nova gives it, which also drops the padding of .subviewbutton it has without Nova */
+  .all-tabs-item > toolbarbutton.all-tabs-container-indicator {
+    padding-inline-end: var(--panel-menuitem-padding-inline) !important;
+  }
+
   /* only Nova clips the toolbox; Firefox's built-in style sheets set overflow, so the
      generator does not reset it */
   #navigator-toolbox {
@@ -25,12 +45,29 @@
   .urlbarView-row:not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) > .urlbarView-row-inner > .urlbarView-row-body > :is(.urlbarView-row-body-description, .urlbarView-row-body-bottom):empty {
     display: none !important;
   }
-  /* without Nova the favicon is the first part of .urlbarView-no-wrap, whose width counts from
-     the row's start: start the title part there too, with the favicon's room as padding */
+  /* without Nova the favicon and the type icon (the badge) are parts of .urlbarView-no-wrap,
+     centered on it, and its width counts from the row's start. With Nova they are children of
+     .urlbarView-row-inner and are centered on the whole row (lower in rows taller than the title).
+     Take the favicon out of the line and center both on .urlbarView-row-body-top-no-wrap, which
+     starts at the row's start with the favicon's room as padding and is at least as tall as the
+     favicon. A module that lays the row out as text puts them back in the text (favicon
+     position: static, align-self: auto, top: auto, no padding) */
+  .urlbarView-row:not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)):has(> .urlbarView-row-inner > .urlbarView-row-body) {
+    anchor-scope: --ccss-urlbar-row-no-wrap !important;
+  }
   .urlbarView-row:not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap {
+    anchor-name: --ccss-urlbar-row-no-wrap !important;
     box-sizing: border-box !important;
-    margin-inline-start: calc(-1 * (var(--urlbarView-icon-margin-start) + var(--urlbarview-favicon-size) + var(--urlbarView-icon-margin-end))) !important;
+    min-height: var(--urlbarview-favicon-size) !important;
     padding-inline-start: calc(var(--urlbarView-icon-margin-start) + var(--urlbarview-favicon-size) + var(--urlbarView-icon-margin-end)) !important;
+  }
+  :where(.urlbarView-row:not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) > .urlbarView-row-inner:has(> .urlbarView-row-body)) > .urlbarView-favicon {
+    position: absolute !important;
+    position-anchor: --ccss-urlbar-row-no-wrap !important;
+    align-self: anchor-center !important;
+  }
+  :where(.urlbarView-row:not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) > .urlbarView-row-inner:has(> .urlbarView-row-body)) > .urlbarView-type-icon {
+    top: calc(anchor(--ccss-urlbar-row-no-wrap center) - (var(--urlbarview-favicon-size) + var(--icon-size-xsmall)) / 2) !important;
   }
 
 }

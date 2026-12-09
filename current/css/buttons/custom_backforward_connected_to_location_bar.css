@@ -168,11 +168,3 @@
   border-bottom-right-radius: 12px !important;
 }
 
-/* the container's background follows the address bar's corners, which are rounder with Nova */
-@media -moz-pref("browser.nova.enabled") {
-  /* :not([customizing]) as specific as the [uidensity] rules above */
-  #main-window:not([customizing]) #nav-bar #forward-button[disabled] + #urlbar-container:has(#urlbar:not([popover-open])) {
-    border-top-right-radius: var(--urlbar-border-radius) !important;
-    border-bottom-right-radius: var(--urlbar-border-radius) !important;
-  }
-}

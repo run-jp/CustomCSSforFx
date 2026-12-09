@@ -110,6 +110,21 @@
     flex-wrap: wrap !important;
   }
 
+  /* these rows are laid out as text: the favicon and the badge stay in the text, before the title */
+  .urlbarView-row:is([type=url],[type=search],[type=remotetab],[type=switchtab],[type=autofill_origin]):not([rich-suggestion], [icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) > .urlbarView-row-inner > .urlbarView-no-wrap,
+  .urlbarView-row:is([type=url],[type=search],[type=remotetab],[type=switchtab],[type=autofill_origin]):not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap:where(:not([rich-suggestion], [rich-suggestion] *, .urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) *)) {
+    padding-inline-start: 0 !important;
+  }
+  .urlbarView-row:is([type=url],[type=search],[type=remotetab],[type=switchtab],[type=autofill_origin]):not([rich-suggestion], [icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) .urlbarView-favicon,
+  .urlbarView-row:is([type=url],[type=search],[type=remotetab],[type=switchtab],[type=autofill_origin]):not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) .urlbarView-favicon:where(:not([rich-suggestion], [rich-suggestion] *, .urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) *)) {
+    position: static !important;
+  }
+  .urlbarView-row:is([type=url],[type=search],[type=remotetab],[type=switchtab],[type=autofill_origin]):not([rich-suggestion], [icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) :is(.urlbarView-favicon, .urlbarView-type-icon),
+  .urlbarView-row:is([type=url],[type=search],[type=remotetab],[type=switchtab],[type=autofill_origin]):not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) :is(.urlbarView-favicon, .urlbarView-type-icon):where(:not([rich-suggestion], [rich-suggestion] *, .urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) *)) {
+    align-self: auto !important;
+    top: auto !important;
+  }
+
   .urlbarView-row:is([type=url],[type=search],[type=remotetab],[type=autofill_origin]):not([rich-suggestion], [icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) .urlbarView-no-wrap .urlbarView-action,
   .urlbarView-row:is([type=url],[type=search],[type=remotetab],[type=autofill_origin]):not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) .urlbarView-row-body-top-no-wrap .urlbarView-action,
   .urlbarView:not([action-override]) .urlbarView-row:is([type=switchtab]):not([rich-suggestion], [icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) .urlbarView-no-wrap .urlbarView-action,

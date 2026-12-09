@@ -2056,6 +2056,13 @@
 }
 @-moz-document url-prefix("about:preferences"), url-prefix("about:settings") {
   @media -moz-pref("browser.nova.enabled") {
+    :where(.containers-identity-item) {
+      --box-icon-border-radius: unset !important;
+    }
+  }
+}
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings") {
+  @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --background-color-box: light-dark(var(--color-white), var(--color-gray-80)) !important;
       --background-color-critical: light-dark(var(--color-red-0), var(--color-red-90)) !important;
