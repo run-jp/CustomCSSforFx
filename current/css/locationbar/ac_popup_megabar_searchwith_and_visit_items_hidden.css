@@ -5,6 +5,7 @@
 
 /* hide visit and search items*/
 :is(#urlbar) .urlbarView-row:is([type=search],[type=remotetab],[type=switchtab],[type=dynamic],[type=autofill_origin],[rich-suggestion]),
+:is(#urlbar) .urlbarView-row:is([type=search],[type=remotetab],[type=switchtab],[type=dynamic],[type=autofill_origin],:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)):where(:not([rich-suggestion], [rich-suggestion] *)),
 :is(#urlbar) .urlbarView-row:not([has-url]) {
   display: none !important;
 }

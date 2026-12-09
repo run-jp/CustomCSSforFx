@@ -4961,6 +4961,13 @@
     }
   }
 }
+@-moz-document url-prefix("about:addons") {
+  @media -moz-pref("browser.nova.enabled") {
+    :where(section:not(:empty) ~ :is(#empty-addons-message, #empty-addons-promo)) {
+      display: none !important;
+    }
+  }
+}
 @-moz-document url-prefix("about:privatebrowsing") {
   @media -moz-pref("browser.nova.enabled") {
     :where(html.private .container) {
@@ -5188,13 +5195,6 @@
         --link-color-active: white !important;
         background: linear-gradient(45deg, #722291 0%, #45278d 50%, #393473 100%) !important;
       }
-    }
-  }
-}
-@-moz-document url-prefix("about:privatebrowsing") {
-  @media -moz-pref("browser.nova.enabled") {
-    :where(:is(a:link, .text-link):hover) {
-      color: inherit !important;
     }
   }
 }
