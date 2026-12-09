@@ -1016,9 +1016,14 @@ def main():
     tree, target, out = a
     TREE = tree
     version = os.path.basename(os.path.normpath(tree))
+    # the values without Nova come from this tree: stop when it has none (procedure 5.1: then the
+    # values come from the last version that still had them)
+    for f, on in WHOLE.items():
+        if not on and target == 'chrome' and not os.path.isfile(os.path.join(tree, f)):
+            sys.exit(f'{f} is not in {tree}: this tree has no look without Nova to give back')
     OFF_TOKENS.update(off_tokens(tree))
     THEME_VARS.update(theme_vars(tree))
-    wanted, missing, used, n = [], [], [], 0
+    wanted, missing, used, n, n_off = [], [], [], 0, 0
     for doc, files in documents(tree, target):
         DOC = doc
         decls, layers, u = load(tree, files)
@@ -1035,6 +1040,9 @@ def main():
         missing += [(doc or 'browser window',) + x for x in m]
         used += [p for p in u if p not in used]
         n += len(decls)
+        n_off += sum(1 for d in decls if d.nova is False)
+    if not n_off:
+        sys.exit(f'no declaration for the look without Nova in {tree}: this tree has no look without Nova to give back')
     emit(wanted, out, version)
     print(f'{len(used)} files, {n} declarations, {len(wanted)} written, {len(missing)} without a value outside Nova')
     if report:
