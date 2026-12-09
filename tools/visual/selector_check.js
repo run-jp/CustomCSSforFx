@@ -36,7 +36,16 @@ return (async () => {
         } else if (pre && !pre.startsWith("@") && !inKeyframes) {
           try {
             const nested = stack.slice(0, -1).some((p) => p && !p.startsWith("@"));
-            const sel = nested && /^[>+~]/.test(pre) ? ":root " + pre : pre;
+            // a nested selector may start with a combinator (relative to the parent rule), in each item of the list
+            const items = [];
+            let depth = 0, from = 0;
+            for (let k = 0; k < pre.length; k++) {
+              if (pre[k] == "(") depth++;
+              else if (pre[k] == ")") depth--;
+              else if (pre[k] == "," && depth == 0) { items.push(pre.slice(from, k)); from = k + 1; }
+            }
+            items.push(pre.slice(from));
+            const sel = items.map((x) => (nested && /^\s*[>+~]/.test(x) ? ":root " + x.trim() : x)).join(",");
             document.querySelector(sel.replace(/&/g, ":root"));
           } catch (e) {
             out.push(`${name} :: ${pre.slice(0, 200)}`);
