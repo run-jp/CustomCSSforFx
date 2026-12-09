@@ -8,6 +8,19 @@
 @-moz-document url-prefix(about:addons),
 	url-prefix(chrome://mozapps/content/extensions/aboutaddons.html),
 	url-prefix(chrome://mozapps/content/extensions/aboutaddons.xhtml) {
+
+	/* the add-on card is a moz-card that pads its content inside its shadow tree
+	   (--card-padding) and puts a gap after the theme preview (--card-gap-article); pad the
+	   card itself without the gap, as the rules for .addon.card expect */
+	:where(addon-card) > :where(moz-card.addon.card) {
+	  --card-padding: 0px !important;
+	  --card-gap-article: 0px !important;
+	  box-sizing: content-box !important;
+	  padding: calc(var(--space-large) - 1px) !important;
+	}
+	:where(addon-card[expanded]) > :where(moz-card.addon.card) {
+	  padding-bottom: 0 !important;
+	}
 	
 	:root {
 	  --addon-icon-size: 20px !important;
