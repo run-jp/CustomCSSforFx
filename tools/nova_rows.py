@@ -105,7 +105,7 @@ def process(text):
                         sys.exit(f'not a selector: {m!r}')
                     if m and not any(' '.join(re.sub(r'/\*.*?\*/', ' ', x, flags=re.S).split()) == m for x in items):
                         tail = it[len(it.rstrip()):]
-                        new[-1] = it.rstrip()
+                        new[-1] = new[-1].rstrip()
                         new.append('\n' + indent + m + tail)
                 out.append(prelude[:head] + ','.join(new) + '{')
                 stack.append(' '.join(p.split()))

@@ -3,6 +3,7 @@
 # ("locationbar/icons_colorized") when the same name exists in two folders.
 # theme: an add-on id of a built-in theme (none = the default "system" theme).
 # tabs: number of tabs (2 of them pinned; default 5). menubar: show the menu bar.
+# prefs: 'name=value' lines added to user.js for the case (as shoot.py --pref).
 # scenes: see shoot_case.py. 'Core' = toolbox, window, appmenu, urlbar, pagecontext, tabcontext, menubar, sidebar,
 # securepage (the address bar of a page with a valid certificate: the padlock and the colors of a secure page).
 # 'bmmenu' (the Bookmarks menu, for the menu icons, which no Core scene shows) is in the cases that set menu icons.
@@ -28,6 +29,9 @@ CASES = [
          why='Firefox tabs made smaller: these files copy Firefox sizes and drift when Firefox changes them.'),
     dict(name='tabs-below', enable=['tabs_below_navigation_toolbar'], scenes=['Core'],
          why='Tabs under the navigation toolbar: a popular layout that depends on the toolbox order.'),
+    dict(name='tabs-vertical', prefs=['sidebar.revamp=true', 'sidebar.verticalTabs=true',
+                                      'sidebar.verticalTabs.dragToPinPromo.dismissed=true'], scenes=['Core'],
+         why='Vertical tabs in the sidebar: Firefox moves the tab strip and makes the toolbars below the title bar part of it.'),
     dict(name='tabs-multirow', enable=['tabs_multiple_lines'], tabs=30, scenes=['Core'],
          why='Several rows of tabs: one of the most requested options, and it reaches into the tab strip internals.'),
     dict(name='menus', menubar=True,

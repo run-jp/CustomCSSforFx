@@ -540,7 +540,7 @@ def shorthands(prop):
         out += ['border-' + m.group(1), 'border-' + m.group(2), 'border']
         if '-' in m.group(1):
             out.insert(1, 'border-' + m.group(1).split('-')[0])
-    m = re.fullmatch(r'border-(top|right|bottom|left|block|inline|block-start|block-end|inline-start|inline-end)', prop)
+    m = re.fullmatch(r'border-(top|right|bottom|left|block|inline|block-start|block-end|inline-start|inline-end|style|width|color)', prop)
     if m:
         out += ['border']
     m = re.fullmatch(r'(padding|margin|inset)-(top|right|bottom|left|block|inline|block-start|block-end|inline-start|inline-end)', prop)
@@ -558,7 +558,23 @@ def shorthands(prop):
 
 UNSET = re.compile(r'(border|outline|box-shadow|background|margin|padding|opacity|will-change|transition|'
                    r'transform|translate|scale|rotate|filter|backdrop-filter|clip-path|mask|gap|row-gap|'
-                   r'column-gap|width|height|inset|text-decoration|text-shadow)(-[-a-z]+)?')
+                   r'column-gap|width|height|inset|text-decoration|text-shadow|order)(-[-a-z]+)?')
+
+
+def plain_compound(sel):
+    """the ids and classes of the element a selector styles, when they are two or more and the
+    last compound has no :is() / :where() / :not() (.close-icon.findbar-closebutton), else None"""
+    lc = re.sub(r'::.*$', '', last_compound(strip_guard(sel)))
+    if '(' in lc:
+        return None
+    ks = re.findall(r'[#.][-\w]+', lc)
+    return ''.join(ks) if len(ks) > 1 else None
+
+
+def restrict(sel, comp):
+    """sel for the elements of the compound comp only"""
+    i = sel.find('::')
+    return (sel + f':where({comp})') if i < 0 else sel[:i] + f':where({comp})' + sel[i:]
 
 
 def strong(key):
@@ -588,6 +604,9 @@ def generate(decls, layers):
             if s:
                 by.setdefault((family(d.file), s, d.prop), []).append(d)
     keys, missing, exact, novaonly = {}, [], set(), []
+    # keys of switched selectors whose element is named by one simple selector (wide), and the
+    # compounds of several ids and classes the other keys come from (.close-icon.findbar-closebutton)
+    wide, narrow = {}, {}
     for (fam, s, prop), ds in by.items():
         if not any(d.nova is not None for d in ds):
             continue
@@ -603,7 +622,14 @@ def generate(decls, layers):
             exact.add((fam, s, p2))
             for d in ds:
                 for x in d.sel:
-                    ks |= {(family(d.file), k) for k in subjects(x) if strong(k)}
+                    xk = {(family(d.file), k) for k in subjects(x) if strong(k)}
+                    ks |= xk
+                    comp = plain_compound(x)
+                    if comp:
+                        for k in xk:
+                            narrow.setdefault((p2,) + k, set()).add(comp)
+                    else:
+                        wide.setdefault(p2, set()).update(xk)
                     # a rule for all elements of a tag (findbar): the rules for that tag
                     if not any(strong(k) for k in subjects(x)):
                         ks |= {(family(d.file), 'tag:' + t) for t in subject_tags(x)}
@@ -612,6 +638,10 @@ def generate(decls, layers):
         for sh in shorthands(q):
             if sh in keys:
                 keys.setdefault(q, set()).update(keys[sh])
+                wide.setdefault(q, set()).update(wide.get(sh, ()))
+                for k, v in list(narrow.items()):
+                    if k[0] == sh:
+                        narrow.setdefault((q,) + k[1:], set()).update(v)
     # every declaration of those properties Firefox has without Nova in the same file (the
     # design token files count as one) with a selector for the same element, so that the
     # declarations for other states of the element keep their place
@@ -627,12 +657,25 @@ def generate(decls, layers):
             # a selector for elements of one tag only (button, label) would reach every such
             # element: only the selectors Firefox switches themselves, and for a switched rule
             # of one tag (.browserContainer > findbar), the other rules of that tag but the bare one
-            if {(family(d.file), k) for k in subjects(x) if strong(k)} & keys[d.prop] \
+            xk = {(family(d.file), k) for k in subjects(x) if strong(k)}
+            hit = xk & keys[d.prop]
+            ys = [x]
+            # a rule met only through a compound of several ids and classes that it does not
+            # name whole (.close-icon for .close-icon.findbar-closebutton) is written for that
+            # compound only: written for all its elements, it would beat the other rules of
+            # those elements (.tab-close-button)
+            if hit and not hit & wide.get(d.prop, set()) \
+                    and (family(d.file), norm_sel(d.sel), d.prop) not in exact:
+                comps = set().union(*(narrow.get((d.prop,) + k, set()) for k in hit))
+                if not any(set(re.findall(r'[#.][-\w]+', c)) <= {k for _, k in xk} for c in comps):
+                    ys = [restrict(x, c) for c in sorted(comps)]
+            if hit \
                     or ({(family(d.file), 'tag:' + t) for t in subject_tags(x)} & keys[d.prop]
                         and not re.fullmatch(r'([-\w*]*\|)?[-\w]+', x)) \
                     or (family(d.file), norm_sel(d.sel), d.prop) in exact:
                 r = rank(d)[0]
-                wanted.append(((1, -r) if imp else (0, r), specificity(x), d.order, x, d))
+                for y in ys:
+                    wanted.append(((1, -r) if imp else (0, r), specificity(x), d.order, y, d))
                 # a component's token file also sets its tokens on :host, the element of the
                 # component, which its children inherit from (moz-page-nav.tokens.css: moz-page-nav)
                 m = re.match(r'toolkit/content/widgets/.*/([-a-z]+)\.tokens\.css$', d.file)
@@ -659,16 +702,18 @@ def generate(decls, layers):
     # without Nova no rule of these files sets it, so it takes its initial or inherited value
     # (unset), before the declarations written back above. Only for properties Firefox's
     # built-in style sheets (xul.css, html.css) do not set: display or overflow set back to
-    # their initial values would break XUL boxes. Of the custom properties, only design tokens
-    # Firefox has without Nova (in the browser window or in pages): the other ones are used
-    # only by rules of Nova. The address bar results (view-nova.css, a file only Nova loads) are
+    # their initial values would break XUL boxes. Of the custom properties, the design tokens
+    # Firefox has without Nova (in the browser window or in pages) and the ones a rule of these
+    # files sets without Nova (--tab-group-label-size): unset, the element takes the value of
+    # its parent as without Nova; the other ones are used only by rules of Nova. The address bar results (view-nova.css, a file only Nova loads) are
     # HTML elements that the built-in style sheets leave alone: there every property but display
     # and overflow (which nova_classic_appearance_extra.css handles) is set back.
     classic = {(family(d.file), k) for d in decls if d.nova is not True
                for x in d.sel for k in subjects(x) if strong(k)}
+    own_vars = {d.prop for d in decls if d.nova is not True and d.prop.startswith('--')}
     for d in novaonly:
         whole = WHOLE.get(d.file) and not d.prop.startswith('--') and not re.match(r'(display|overflow)\b', d.prop)
-        if not (UNSET.fullmatch(d.prop) or d.prop in OFF_TOKENS or whole):
+        if not (UNSET.fullmatch(d.prop) or d.prop in OFF_TOKENS or d.prop in own_vars or whole):
             continue
         for x in d.sel:
             if x.startswith(':host'):

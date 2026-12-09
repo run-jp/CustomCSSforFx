@@ -80,13 +80,14 @@ def result(c):
     return f'failed scenes: {",".join(m["failed"])}' if m.get('failed') else None
 
 
-# One prepared profile per theme (the 1st start: user.js, theme, test data), made at the start of
+# One prepared profile per theme and case prefs (the 1st start: user.js, theme, test data), made at the start of
 # this run and copied for each case, so a case starts Firefox once instead of twice.
 templates = {}
+tkey = lambda c: (cases.get(c).get('theme', ''), tuple(cases.get(c).get('prefs', [])))
 if not a.no_template:
     for c in todo:
         th = cases.get(c).get('theme', '')
-        if th in templates:
+        if tkey(c) in templates:
             continue
         # a new empty folder per run, so a template never replaces anything (shoot_case.py refuses
         # a non-empty folder that is not a template)
@@ -103,7 +104,7 @@ if not a.no_template:
             for x in list(templates.values()) + [tp]:
                 shutil.rmtree(x, ignore_errors=True)
             raise SystemExit(f'could not make the profile template for theme "{th or "default"}" (exit {rc}); see {tlog}')
-        templates[th] = tp
+        templates[tkey(c)] = tp
         print(f'[template] theme {th or "default"} -> {tp}', flush=True)
 
 bad = {}
@@ -120,7 +121,7 @@ for c in todo:
         with open(logp, 'w', encoding='utf-8') as lo, open(logp + '.err', 'w', encoding='utf-8') as le:
             p = subprocess.Popen([sys.executable, '-I', '-u', os.path.join(V.HERE, 'shoot_case.py'),
                                   '--case', c, '--rev', a.rev, '--fx', a.fx, '--out-dir', cd] + PREF_ARGS
-                                 + (['--template', templates[cases.get(c).get('theme', '')]] if templates else []),
+                                 + (['--template', templates[tkey(c)]] if templates else []),
                                  stdout=lo, stderr=le, env=env, creationflags=subprocess.CREATE_NO_WINDOW)
             try:
                 rc = p.wait(a.timeout)

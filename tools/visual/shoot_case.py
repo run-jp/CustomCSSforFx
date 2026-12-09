@@ -31,6 +31,8 @@ for pv in a.pref:
 
 V.assert_outside_repo(a.out_dir)
 d = cases.get(a.case)
+for pv in d.get('prefs', []):  # the case's own prefs (vertical tabs); part of the template check
+    user_js += '\n' + V.pref_line(pv)
 TEMPLATE_MARK = 'ccss-template.json'  # what the template was made with; checked before it is used
 scenes = cases.scenes_of(d)
 # Start from an empty folder: a PNG left from an earlier run must never stand in for a scene
