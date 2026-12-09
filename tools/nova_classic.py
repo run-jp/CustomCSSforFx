@@ -18,7 +18,8 @@
 # off, in Firefox's cascade order (@layer order, then source order), with their other
 # @media / @supports conditions, as !important. A property that has no value for that
 # selector while the pref is off cannot be given back this way; it is listed in the
-# report, to be handled by hand.
+# report, to be handled by hand. Declarations for ::part() selectors are not written (user
+# style sheets ignore them); they are listed in the report too.
 import glob, os, re, sys
 
 NOVA = '-moz-pref("browser.nova.enabled")'
@@ -149,7 +150,7 @@ def nova_of(cond):
     if m:  # "<other> or nova": always with the pref, with <other> without it
         return 'or', (m.group(1) or m.group(2)).strip()
     neg = re.search(r'not\s*\(?\s*' + re.escape(NOVA), c)
-    rest = c
+    rest = re.sub(r'not\s*\(\s*' + re.escape(NOVA) + r'\s*\)', 'not ' + NOVA, c)  # not (nova) -> not nova
     for pat in (r'\(?\s*not\s+' + re.escape(NOVA) + r'\s*\)?', re.escape(NOVA)):
         rest = re.sub(pat, '', rest, count=1)
     rest = re.sub(r'^\s*and\s+|\s+and\s*$', '', rest.strip())
@@ -1043,12 +1044,20 @@ def main():
         n_off += sum(1 for d in decls if d.nova is False)
     if not n_off:
         sys.exit(f'no declaration for the look without Nova in {tree}: this tree has no look without Nova to give back')
+    # user style sheets ignore ::part(): those declarations cannot be given back from here
+    # (nova_classic_appearance_extra.css reaches some of them inside the shadow tree)
+    parts = sorted({(doc or 'browser window', d.file, sel, d.prop) for doc, sel, d in wanted if '::part(' in sel})
+    wanted = [(doc, sel, d) for doc, sel, d in wanted if '::part(' not in sel]
     emit(wanted, out, version)
-    print(f'{len(used)} files, {n} declarations, {len(wanted)} written, {len(missing)} without a value outside Nova')
+    print(f'{len(used)} files, {n} declarations, {len(wanted)} written, {len(missing)} without a value outside Nova, '
+          f'{len(parts)} through ::part() not written')
     if report:
         with open(report, 'w', encoding='utf-8', newline='\n') as f:
             f.write('# files\n' + '\n'.join(used) + '\n\n# set only while browser.nova.enabled is true (document, file, selector, property, value)\n')
             for m in sorted(set(missing)):
+                f.write('\t'.join(m) + '\n')
+            f.write('\n# through ::part(), which user style sheets ignore: not written (document, file, selector, property)\n')
+            for m in parts:
                 f.write('\t'.join(m) + '\n')
 
 
