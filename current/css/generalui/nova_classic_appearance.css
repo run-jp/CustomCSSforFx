@@ -948,16 +948,6 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(:is(#tabbrowser-arrowscrollbox, #pinned-tabs-container)[orient="vertical"])::part(overflow-start-indicator) {
-    mask-image: unset !important;
-  }
-}
-@media -moz-pref("browser.nova.enabled") {
-  :where(:is(#tabbrowser-arrowscrollbox, #pinned-tabs-container)[orient="vertical"])::part(overflow-end-indicator) {
-    mask-image: unset !important;
-  }
-}
-@media -moz-pref("browser.nova.enabled") {
   @media (not ((prefers-contrast) or (-moz-native-theme))) {
     :where(:root[theme-in-app] :is(#TabsToolbar #firefox-view-button[open] > .toolbarbutton-icon)) {
       border: unset !important;
@@ -4671,11 +4661,6 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(panel-item[icon])::part(button) {
-    fill: var(--identity-icon-color) !important;
-  }
-}
-@media -moz-pref("browser.nova.enabled") {
   :where(panelmultiview .toolbaritem-combined-buttons > label) {
     margin: 0 !important;
   }
@@ -4683,14 +4668,6 @@
 @media -moz-pref("browser.nova.enabled") {
   :where(:is(toolbarbutton[itemtype="showmorebutton"], toolbarbutton[itemtype="showinactivebutton"]) > label) {
     margin-inline-start: calc(-1 * var(--space-small)) !important;
-  }
-}
-@media -moz-pref("browser.nova.enabled") {
-  :where(.searchmode-switcher-panel-list > panel-item)::part(button) {
-    padding-block: var(--panel-menuitem-padding-block) !important;
-    padding-inline-start: calc(var(--panel-menuitem-padding-inline) + var(--icon-size) + var(--space-small)) !important;
-    border-radius: var(--panel-menuitem-border-radius) !important;
-    margin: var(--panel-menuitem-margin) !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -7873,26 +7850,6 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(:is(#tabbrowser-arrowscrollbox, #pinned-tabs-container)[orient="vertical"])::part(overflow-start-indicator) {
-    background-image: linear-gradient(to top, transparent 0%, light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.05))) !important;
-  }
-}
-@media -moz-pref("browser.nova.enabled") {
-  :where(:is(#tabbrowser-arrowscrollbox, #pinned-tabs-container)[orient="vertical"])::part(overflow-end-indicator) {
-    background-image: linear-gradient(to top, transparent 0%, light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.05))) !important;
-  }
-}
-@media -moz-pref("browser.nova.enabled") {
-  :where(:is(#tabbrowser-arrowscrollbox, #pinned-tabs-container)[orient="vertical"])::part(overflow-start-indicator) {
-    background-repeat: no-repeat !important;
-  }
-}
-@media -moz-pref("browser.nova.enabled") {
-  :where(:is(#tabbrowser-arrowscrollbox, #pinned-tabs-container)[orient="vertical"])::part(overflow-end-indicator) {
-    background-repeat: no-repeat !important;
-  }
-}
-@media -moz-pref("browser.nova.enabled") {
   :where(#PopupSearchAutoComplete > richlistbox > richlistitem[selected]) {
     border-radius: var(--border-radius-large) !important;
   }
@@ -8082,36 +8039,6 @@
   :where(#tabbrowser-tabs tab-split-view-wrapper:not([hasactivetab]):hover) {
     background-color: var(--tab-background-color-hover) !important;
     outline-color: var(--tab-border-color-hover) !important;
-  }
-}
-@media -moz-pref("browser.nova.enabled") {
-  :where(:is(#tabbrowser-arrowscrollbox, #pinned-tabs-container)[orient="horizontal"]:not([scrolledtostart]))::part(overflow-start-indicator) {
-    background-image: radial-gradient(ellipse at bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.1) 7.6%, rgba(0,0,0,0) 87.5%) !important;
-  }
-}
-@media -moz-pref("browser.nova.enabled") {
-  :where(:is(#tabbrowser-arrowscrollbox, #pinned-tabs-container)[orient="horizontal"]:not([scrolledtoend]))::part(overflow-end-indicator) {
-    background-image: radial-gradient(ellipse at bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.1) 7.6%, rgba(0,0,0,0) 87.5%) !important;
-  }
-}
-@media -moz-pref("browser.nova.enabled") {
-  :where(:is(#tabbrowser-arrowscrollbox, #pinned-tabs-container)[orient="horizontal"]:not([scrolledtostart]))::part(overflow-start-indicator) {
-    background-repeat: no-repeat !important;
-  }
-}
-@media -moz-pref("browser.nova.enabled") {
-  :where(:is(#tabbrowser-arrowscrollbox, #pinned-tabs-container)[orient="horizontal"]:not([scrolledtoend]))::part(overflow-end-indicator) {
-    background-repeat: no-repeat !important;
-  }
-}
-@media -moz-pref("browser.nova.enabled") {
-  :where(:is(#tabbrowser-arrowscrollbox, #pinned-tabs-container)[orient="horizontal"]:not([scrolledtostart]))::part(overflow-start-indicator) {
-    background-position: -3px !important;
-  }
-}
-@media -moz-pref("browser.nova.enabled") {
-  :where(:is(#tabbrowser-arrowscrollbox, #pinned-tabs-container)[orient="horizontal"]:not([scrolledtoend]))::part(overflow-end-indicator) {
-    background-position: -3px !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -12657,21 +12584,6 @@
     :where(details summary) {
       border-radius: var(--border-radius-circle) !important;
       border-radius: var(--border-radius-small) !important;
-    }
-  }
-}
-@-moz-document url-prefix("chrome://browser/content/sidebar/") {
-  @media -moz-pref("browser.nova.enabled") {
-    :where(moz-fieldset)::part(inputs) {
-      background-color: var(--sidebar-box-background) !important;
-      border: var(--sidebar-box-border) !important;
-    }
-  }
-}
-@-moz-document url-prefix("chrome://browser/content/sidebar/") {
-  @media -moz-pref("browser.nova.enabled") {
-    :where(moz-card)::part(summary) {
-      padding-block: var(--sidebar-panel-subheading-padding-block) !important;
     }
   }
 }
