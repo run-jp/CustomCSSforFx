@@ -153,13 +153,16 @@ Nova 有効の Firefox に入れても、形(角の丸み、寸法)と色を Nov
 | 既定、依頼者の構成(ja) | 同じ | 同じ |
 
   大きいアイコンの行(ベストマッチ)も、既定、`url_and_title_50percent_width`、`title_and_url_two_lines`、`url_only`、`searchwith_and_visit_items_hidden` の構成(en)で、Nova 有効と無効、修正前のリリースと同じ。
-  「同じ」は、Nova だけにある空の部品(`row-body-description`、`user-context`、`switchToTab-accessory`)と、アイコンの縦位置の 0.35px の差を除く。
+  「同じ」は、Nova だけにある空の部品(`row-body-description`、`user-context`、`switchToTab-accessory`、`row-body-bottom`)を除く。
 - 大きいアイコンの行(Nova 無効の `[rich-suggestion]`):Nova 有効では属性がないので、`[icon-size]`(ヒント、Firefox Suggest)、`[type="rich-search"]`(アイコン付きの検索候補)、`[type="weather"]:not([dynamicType])`(天気。アイコンの大きさを持たない)、`.with-bottom-url`(タイトルの下に URL の行)で見分ける(`RICH_NOVA`)。Nova 無効では、どれも `[rich-suggestion]` と一緒にしか付かない。そこで、モジュールと生成ファイルの `:not([rich-suggestion])` は `:not([rich-suggestion], <同じ一覧>)` に書き換える(`not_rich()`)。Nova 無効では当たる行は変わらず、Nova 有効では大きいアイコンの行に当たらない。
 
-- 全体の確認(158、最終の生成ファイル):
-  - 全 15 構成の撮影(en):Nova 有効と無効の差は、前の確認と同じ Nova の新しいアイコンの形だけ。Nova 無効で修正前のリリースと比べた差は、`securepage` の鍵(上の修正)と about:addons の文字のアンチエイリアス。後者は同じリビジョンを 2 回撮っても出る揺れ。
+- 全体の確認(158 en、最終の版。下の「公開前の洗い出し」の修正を含む):
+  - 候補の行(`tools/visual/urlrows.py` と同じ記録):上の表の構成、大きいアイコンの行の 5 構成、`ac_popup_megabar_result_separator`、`ac_popup_item_title_visible_on_hover_only`、`ac_popup_megabar_result_highlighting_aero`、`ac_popup_result_font_size`、`urlbar_background_color`、`increase_ui_font_size` の各構成で、Nova 有効と無効、Nova 無効で修正前のリリースと比べ、差は 0 件(Nova だけにある見えない部品を除く)。
+  - 全 16 構成の撮影(en):Nova 有効と無効の差は Nova の新しいアイコンの形と about: のページの Nova の部品だけ。Nova 無効で修正前のリリースと比べた差は、`securepage` の鍵(上の修正)と about:addons の文字のアンチエイリアス(同じリビジョンを 2 回撮っても出る揺れ)。
   - 既定とダーク(ja):Nova 有効と無効の差は en と同じ。
-  - プライベートウィンドウ(既定の構成、ツールバーとサイドバーの全要素の位置と計算済みスタイル):Nova 有効と無効で差なし。修正前のリリースでは、Nova 有効でメニューバーとタブバーの不透明度、アドレスバーの枠が Nova 無効と違っていた(この修正で直った)。
+  - プライベートウィンドウ(既定の構成、ツールバーとサイドバーの全要素の位置と計算済みスタイル):Nova 有効と無効で差なし。修正前のリリースでは、Nova 有効でメニューバーとタブバーの不透明度、アドレスバーの枠が Nova 無効と違っていた。
+  - タブグループ、縦のタブ(グループあり・折りたたみ)、サイドバー、全タブの一覧の各場面の全要素:Nova 有効と無効の差は、縦のタブのサイドバーの下のボタンの間隔(下の戻せない差)と、ブックマークの読み込みの揺れによるツールバーの「»」だけ。
+  - Firefox の画像や CSS の参照:71 のアドレスがすべて開ける。
 
 ## 公開後の整理:Firefox にない画像の参照
 
@@ -172,6 +175,29 @@ Nova 有効の Firefox に入れても、形(角の丸み、寸法)と色を Nov
 
 - 確かめたこと:`default_tabs_with_colors` だけを有効にした構成(`classic_squared_tabs` は外す)で、ブックマークツールバーの項目と文字が欠けないか。
 - 結果(158 en、ツールバーに 6 個のブックマーク):既定、`default_tabs_with_colors` だけ、`top_toolbar_colors_tabs_on_top` だけ、両方の 4 構成とも、Nova 有効・無効で項目(高さ 24px)と文字(高さ 16px)が欠けず、位置も Nova 有効と無効で同じ。`default_tabs_with_colors` ではツールバーが 17px 下がるが、タブの高さが変わるためで、欠けはない。
+
+## 公開前の洗い出し:Nova 有効と無効の差(同じ原因のモジュール)
+
+- 確かめたこと:候補の行と同じ原因(Nova 有効の要素が Nova 無効の規則に当たらない、生成ファイルが Nova 無効の値を広く書きすぎる・消しすぎる)の差が、ほかの部品にないか。全モジュールで `@media -moz-pref("browser.nova.enabled")` を持つものと、ツールバー、サイドバー、メニュー、検索バー、全タブの一覧、縦のタブ、タブグループの全要素の計算済みスタイルを、Nova 有効と無効で比べた(158 en)。
+- 生成ツールの修正(`nova_classic.py`):
+  - `.close-icon.findbar-closebutton` のような、クラスを重ねた要素だけで切り替わる規則は、その組み合わせのときだけ書き戻す(`:where(<組み合わせ>)` を付ける)。付けないと、同じ `.close-icon` を持つ `.tab-close-button` などに検索バーの閉じるボタンの値が当たり、角の丸みが Nova 無効と違っていた。
+  - `border-style`、`border-width`、`border-color` を `border` の一部として扱う。Nova の検索欄の枠が残っていた。
+  - Nova だけが付ける値を消す一覧に `order` を足した。コンテナーのタブの線の順が Nova 無効と違っていた。
+  - Nova 無効の規則が自分で決める変数を、Nova が別の要素で決めているときは消す。
+  - 生成した宣言の数:chrome 3743、content 1491。
+- `extra` に足した規則:
+  - 縦のタブでタブバーを隠すと、Nova はブックマークツールバーにタイトルバーの class(`browser-titlebar`)を付ける。背景、文字の色、ウィンドウのドラッグ、`will-change`、非アクティブ時の不透明度を、Nova 無効のツールバーと同じにした。
+  - 全タブの一覧のコンテナーのタブの項目:生成ファイルが Nova だけの右の余白を消すとき、Nova 無効の `.subviewbutton` の余白まで消えていたので戻した。
+- モジュールの Nova 専用の規則を消した:`ac_popup_megabar_result_separator`(行の高さ。Nova 有効と無効でどちらも 34px になった)、`findbar_compact`(検索欄の高さと左右の余白)、`custom_backforward_connected_to_location_bar`、`default_tabs_photon`、`default_tabs_photon_alt`(コンテナーの線)。生成ファイルの修正で Nova 無効と同じになり、規則がない状態で Nova 有効と無効の計算済みスタイルが同じことを確かめた。
+- 候補のアイコンと種類のバッジの縦位置:Nova 無効では、アイコンとバッジ(星など)は `.urlbarView-no-wrap` の中にあり、その箱の中央にそろう。Nova 有効では `.urlbarView-row-inner` の子で、行全体の中央にそろう。タイトルより行が高い構成で、Nova 有効ではアイコンが下がっていた(`url_only`、`url_and_title_50percent_width`、依頼者の構成で 2px、`title_and_url_two_lines` のバッジで 9px)。前の確認では「アイコンの縦位置の 0.35px の差」として見落としていた(行の比較の差を、行ごとの数で確かめていなかった)。
+  - 修正:`extra` で、Nova の `.urlbarView-row-body-top-no-wrap`(Nova 無効の `.urlbarView-no-wrap` の位置に置いた箱)を `anchor-name` にし、アイコンを行の流れから外して(`position: absolute`)、アイコンとバッジをその箱の中央にそろえる(`align-self: anchor-center`、バッジは `top: anchor(... center)`)。箱はアイコンの幅を内側の余白に持つ(前の負のマージンはやめた)。
+  - `title_and_url_two_lines` は、URL・検索・タブなどの行を文字の並び(`display: unset`)にする。この行ではアイコンを文字の中に戻す規則(`position: static`、`align-self: auto`、`top: auto`、余白なし)をモジュールに足した。Nova 無効では何も変わらない。
+  - ツールの不具合:`nova_rows.py` は、Nova の構造のセレクターを足した規則で、元のセレクターの `:not([rich-suggestion])` を Nova の大きいアイコンの行も除く形(`not_rich()`)に書き換えた結果を捨てていた。直して全モジュールにかけ直した(変わったのは上の新しい規則だけ)。
+- 選べないモジュール:`ac_popup_item_title_visible_on_hover_only` は `userChrome.css` に読み込みの行がない(元のプロジェクトから)。行の確認の一つがこのオプションを有効にできず、測っていなかった。`userChrome.css` に読み込みを足した版で測り直した(下)。セレクターは `.urlbarView-row-inner` の子孫を選ぶだけで、Nova の有無で同じ要素に当たる。
+- 撮影の抜け:撮影のケースに縦のタブがなかった。ケースに `prefs`(そのケースだけの設定)を足し、`tabs-vertical` を足した(`cases.py`、`shoot.py`、`shoot_case.py`)。
+- 戻せない差(Firefox 側):
+  - 縦のタブのサイドバーの下のボタン(`sidebar-main` の中の `.tools-and-extensions`)の間隔:Nova 有効は 12.5px、無効は 1.5px。Shadow DOM の中の規則で、`userChrome.css` からは届かない。
+  - 縦のタブのピン留めの案内:Nova 有効では Firefox の JavaScript が出さない(Bug 2052309)。CSS の差ではない。
 
 ## 未確認・判断待ち
 
