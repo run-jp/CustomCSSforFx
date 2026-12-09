@@ -85,4 +85,44 @@
     mask-image: none !important;
   }
 
+  /* items of the search mode switcher's list: without Nova, ::part(button) gives them the room
+     and the corners of menu items; the generated file sets the panel-item tokens back, which the
+     button inside reads, so set those tokens to the same values on these items */
+  .searchmode-switcher-panel-list > panel-item {
+    --panel-item-button-padding: var(--panel-menuitem-padding-block) var(--space-small) !important;
+    --panel-item-button-padding-inline-start: calc(var(--panel-menuitem-padding-inline) + var(--icon-size) + var(--space-small)) !important;
+    --panel-item-button-padding-inline-start-offset: 0px !important;
+    --panel-item-button-border-radius: var(--panel-menuitem-border-radius) !important;
+    --panel-item-button-margin: var(--panel-menuitem-margin) !important;
+  }
+
+}
+
+/* sidebar pages: Firefox sets these through ::part(), which user style sheets cannot set; the
+   rules below are for elements inside the components' shadow trees */
+@-moz-document url-prefix("chrome://browser/content/sidebar/") {
+  @media -moz-pref("browser.nova.enabled") {
+
+    /* the boxes of the Customize sidebar's groups (moz-fieldset::part(inputs)): without Nova they
+       have the sidebar's box background and border. Only moz-fieldset has #inputs there */
+    fieldset > #inputs {
+      background-color: var(--sidebar-box-background) !important;
+      border: var(--sidebar-box-border) !important;
+    }
+
+    /* card headings: Nova pads them 8px through ::part(moz-card-heading-wrapper); without Nova
+       moz-card's own padding applies (--card-heading-padding-inline, 12px in the sidebar), and
+       the nested cards of the history keep their own (--space-xsmall). The hosts hand their
+       value down in a variable */
+    moz-card {
+      --ccss-card-heading-padding-inline: var(--card-heading-padding-inline, var(--card-padding));
+    }
+    moz-card.nested-card {
+      --ccss-card-heading-padding-inline: var(--space-xsmall);
+    }
+    #heading-wrapper {
+      padding-inline: var(--ccss-card-heading-padding-inline) !important;
+    }
+
+  }
 }
