@@ -5240,29 +5240,3 @@
     }
   }
 }
-@-moz-document url-prefix("about:firefoxview") {
-  @media -moz-pref("browser.nova.enabled") {
-    :where(fxview-empty-state.recentlyclosed)::part(image-container) {
-      min-width: 250px !important;
-    }
-  }
-}
-@-moz-document url-prefix("about:firefoxview") {
-  @media -moz-pref("browser.nova.enabled") {
-    @media not {
-      :where(fxview-empty-state.recentlyclosed)::part(image-container) {
-        margin-inline-start: 50px !important;
-        min-width: 150px !important;
-      }
-    }
-  }
-}
-@-moz-document url-prefix("about:firefoxview") {
-  @media -moz-pref("browser.nova.enabled") {
-    @media not {
-      :where(fxview-empty-state.recentlyclosed)::part(main) {
-        padding-inline-start: 50px !important;
-      }
-    }
-  }
-}
