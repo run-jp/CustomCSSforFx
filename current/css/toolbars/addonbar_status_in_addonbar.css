@@ -7,7 +7,7 @@
   --status-width: 400px;
 }
 
-#main-window:not([popup-window],[taskbartab],[mini-window]) #navigator-toolbox #PersonalToolbar::before {
+#main-window:not([popup-window],[mini-window]) #navigator-toolbox #PersonalToolbar::before {
   appearance: none; 
   display: flex;
   content: "";
