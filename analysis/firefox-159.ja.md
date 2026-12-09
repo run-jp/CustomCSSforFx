@@ -1,6 +1,6 @@
 # Firefox 158 → 159
 
-手順書 `docs/agent-procedure.ja.md` で進めている。調査のセッション(4 準備、5.1〜5.3、5.5 の A と B、7 外部の報告)と、修正のセッション(5.4、5.5 の修正後の検証、同じ型の洗い出し)まで。記録と公開(5.6〜5.8)は次のセッション。
+手順書 `docs/agent-procedure.ja.md` で進めている。調査、修正、記録(5.6)まで。`master` への反映とタグ(5.7、5.8)は依頼を待つ。
 
 A = Firefox 158 + `firefox-158-2026-12-09`(`e0116b1`)、B = Firefox 159 + 同じタグ、C = Firefox 159 + 修正後(`a36b625`)。撮影は作業フォルダーの `run-159`(A・B)と `run-159fix`(C)。
 
@@ -13,10 +13,11 @@ A = Firefox 158 + `firefox-158-2026-12-09`(`e0116b1`)、B = Firefox 159 + 同じ
   4. **`ac_popup_megabar_compact_results` の `--urlbarView-margin-block/inline`**:同上。
   5. **`ac_popup_megabar_title_and_url_two_lines` の `--urlbarView-second-line-indent`**:同上。
   6. **about:addons の拡張機能とテーマのカード**:159 でカードが `<div class="card addon">` から `<moz-card class="card addon">` になった。`moz-card` は内側の余白を Shadow DOM の中で `--card-padding` から付け、テーマの絵の後ろに `--card-gap-article` の間を空ける。ホストに付けたモジュールの余白は、それに足される。既定で有効の `addons_manager_alternative_appearance` で行が 55px → 85px になり、行の上下に空白ができる(r/FirefoxCSS の「拡張機能の一覧が空白の行になる」と同じ症状)。`addonlists_show_buttons_instead_of_menu_popup_more_compact_view` は高さ 18px の中に 16px の内側の余白が入り、文字が切れて空白の行に見える。CSS なしの 159(Firefox だけの変化)は 71px → 73px。
-  7. **Nova が 159 で足した宣言**:タブグループの一覧の行のアイコン(`.tab-group-row-icon`)を、Nova では `content` で 22px のラベルの絵に差し替える。Nova 無効には `content` の値がないので生成で戻らない。`extra` で `content: normal` にした(実機:Nova 有効で 16px、Nova 無効と同じ大きさと位置)。絵柄そのもの(`tab-group-chicklet.svg` が中で Nova の絵に切り替わる)は、158 で記録した「アイコンの絵柄」と同じで戻せない。縦のタブのはみ出しの影の `mask-image` は `::part()` への指定で、利用者のスタイルでは打ち消せない(下の「未確認・判断待ち」)。macOS の `--content-scrollbar-inset-*` は Windows に関係しない(生成ファイルが打ち消す)。
+  7. **Nova が 159 で足した宣言**:タブグループの一覧の行のアイコン(`.tab-group-row-icon`)を、Nova では `content` で 22px のラベルの絵に差し替える。Nova 無効には `content` の値がないので生成で戻らない。`extra` で `content: normal` にした(実機:Nova 有効で 16px、Nova 無効と同じ大きさと位置)。絵柄そのもの(`tab-group-chicklet.svg` が中で Nova の絵に切り替わる)は、158 で記録した「アイコンの絵柄」と同じで戻せない。縦のタブのはみ出しの影の `mask-image` は `::part()` への指定で、利用者のスタイルの `::part()` では打ち消せない(10 で影の箱の中から戻した)。macOS の `--content-scrollbar-inset-*` は Windows に関係しない(生成ファイルが打ち消す)。
+  8. **既定構成 A の画面全体のピンクの色かぶり**:撮影の揺れ。同じ版・同じタグで `default` を撮り直すと(`a2-en`)色かぶりはなく、最初の A とは画面全体が違う(ツールバーが壁紙の色を透かした色になっていた)。CSS の崩れではない。
   9. **`my-local-setup` の Nova 有効の候補の一覧**(行の高さ、履歴の印付きのアイコン、アドレスの色、一覧の幅、スクロールバー):原因はオプションではなく撮影ツール。オプションをすべて無効にするケース(`disable_all`。`bare` と `my-local-setup`)が `userChrome.css` の `nova_classic_appearance*.css` の読み込みまで外していた(Nova 有効と無効の比較が Nova そのものの差になる。158 の撮影の 91,666px も同じ)。`vislib.install_ccss` で Nova のモジュールを残すようにした。Nova のモジュールを有効にした `my-local-setup` は、候補の一覧の箱と計算済みスタイルが Nova 無効と同じ(違うのは位置を持たないファビコンの `inset` の計算値だけで、箱は同じ)。
   10. **生成した Nova のモジュールの `::part()` の規則**(9 の同じ型の洗い出し。2 の縦のタブの影と同じ型):利用者のスタイルは `::part()` を無視するので、生成した `::part()` の規則は何にも当たっていなかった。生成ツールが書かずにレポートに出すようにして作り直し(chrome 20 件、content 3 件)、項目ごとに扱いを決めた。
-     - 縦のタブのはみ出しの影(Nova:`--toolbox-background-color` からの濃い影と両端の `mask-image`):影の箱(Shadow DOM の中の `spacer[part~="overflow-*-indicator"]`)で、グラデーションが読む変数を Nova 無効の影の色にし、`mask-image: none`。この箱に mask やこの変数を使うスクロールの箱はほかにない(判断待ちの (a)。別コミット)。
+     - 縦のタブのはみ出しの影(Nova:`--toolbox-background-color` からの濃い影と両端の `mask-image`):影の箱(Shadow DOM の中の `spacer[part~="overflow-*-indicator"]`)で、グラデーションが読む変数を Nova 無効の影の色にし、`mask-image: none`。この箱に mask やこの変数を使うスクロールの箱はほかにない((a) に決定。別コミット)。
      - 検索モード切り替えの一覧の項目(Nova 無効は `::part(button)` でメニューの項目と同じ余白・角丸・外側の余白):生成ファイルが `panel-item` のトークンを Nova 無効の値に戻すので、Nova 有効では詰まった行(高さ 22px、角丸 0)になっていた(既定構成で見える崩れ)。中のボタンが読むトークンを、この一覧の項目にだけ同じ値で指定した。区切り線も、Nova は JS で組み方を変える(見出しの下の線がなく、検索エンジンと履歴などの間に線がある)ので、間の線を隠し、見出しの下に同じ位置で線を引いた。項目の文言(「This time search with:」「Search Settings」が Nova では「Search with:」「Settings」)は Firefox の文字列で CSS では変えられない。
      - サイドバーの「サイドバーをカスタマイズ」のグループの箱(Nova 無効は `moz-fieldset::part(inputs)` に背景と枠):サイドバーの文書の中の `fieldset > #inputs` に指定(この文書で `#inputs` を持つのは `moz-fieldset` だけ)。
      - サイドバーのカードの見出しの左右の余白(Nova は `::part(moz-card-heading-wrapper)` で 8px、Nova 無効は 12px、履歴の入れ子のカードは `--space-xsmall`):`moz-card` の外側で値を変数に入れて渡し、Shadow DOM の中の `#heading-wrapper` で読む。
@@ -39,7 +40,6 @@ A = Firefox 158 + `firefox-158-2026-12-09`(`e0116b1`)、B = Firefox 159 + 同じ
      - `.unified-extensions-item-open-menu`(`overflow_menu_horizontal_remove_text`。オーバーフローメニューの拡張機能の項目のメニューボタン):規則ごと消した。159 では拡張機能のボタンをオーバーフローメニューに置けず(`addWidgetToArea` が拒む)、はみ出したボタンは拡張機能のパネル(`#overflowed-extensions-list`)に入る。
      - `nova_classic_appearance` の 6 名(`.PanelUI-tabitem-container` など)は、Firefox が `setAttribute("class", …)` や `classList: […]` で付けるクラス。ツールを直して出なくなった。
   15. **`searchbar_glassplus_indicator_hidden` の新しい検索バーの「+」の印**:Firefox は検索モード切り替えのボタンの内側の `span.button-background[part~="button"]` の `::after` に描く(`::part(button)::after`)。検索バーの切り替え(`.urlbar[sap-name="searchbar"] .searchmode-switcher[addengines]`)で `--ccss-glassplus-indicator-visibility: hidden` を渡し、内側の `::after` の `visibility` をこの変数(フォールバックは `inherit`)にした。実機:検索バーの「+」は `hidden`、アドレスバーの切り替えの「+」、`#ai-action-button` の矢印、ほかの 20 個の `moz-button` の `::after` は B と同じ。Smart Window の部品の `::after`(`.sw-prompt-button`)も `visibility` を指定していないので、フォールバックで変わらない。
-  8. **既定構成 A の画面全体のピンクの色かぶり**:撮影の揺れ。同じ版・同じタグで `default` を撮り直すと(`a2-en`)色かぶりはなく、最初の A とは画面全体が違う(ツールバーが壁紙の色を透かした色になっていた)。CSS の崩れではない。
 - **ツール(2)**:`deadcheck.py` は名前がツリーのどこかにあれば「ある」と数えるので、id と `part` にだけある `scrollbutton-up` をクラスとして見逃した。`--kind` を足し、クラスとして使われていない名前の `.クラス` を出すようにした(`prune_dead.py` は `class <名前>` で id を残してクラスだけ消す)。Shadow DOM の外から中を指すセレクターは静的には分からないので、`selector_check.js` が実機のウィンドウの Shadow DOM で調べて `shadow-cross` に出すようにした(修正前のコミットで `top_toolbar_colors_*` の 4 件、修正後 0 件)。手順書 5.4、5.5 と付録に規則を足した。
 - **ツール**:`tools/undefvarcheck.py` が、生成した Nova のモジュールの古い名前の宣言を定義に数え、未定義の参照を見逃していた。生成ファイルの宣言を数えないようにした(古いファイルで 13 件 → 26 件。`ac_popup_megabar_title_and_url_two_lines` と `extra` の参照も出る)。手順書 5.5 に規則を足した。
 - **Nova の設定**:159 の `firefox.js` は `pref("browser.nova.enabled", true)` でロックなし。159 のソースに Nova 無効の分岐(`@media not -moz-pref("browser.nova.enabled")`)が 81 か所残る。Nova 無効の撮影(`--pref browser.nova.enabled=false`)も撮れた。162 のロックは既知。
@@ -51,7 +51,7 @@ A = Firefox 158 + `firefox-158-2026-12-09`(`e0116b1`)、B = Firefox 159 + 同じ
 | 1 | Nova のモジュールを 159 のツリーから作り直す(崩れ 1・2) | `nova_classic_appearance`、`_content` | `b029226` |
 | 2 | 候補の行のモジュールを改名された `--urlbarview-*` に(崩れ 3〜5。対応表 `tools/maps/fx159-vars.txt`、`f16d6cc`) | `nova_classic_appearance_extra`、`ac_popup_megabar_compact_results`、`ac_popup_megabar_title_and_url_two_lines` | `bd12462` |
 | 3 | タブグループの行のアイコンを Nova 無効と同じ大きさに(崩れ 7) | `nova_classic_appearance_extra` | `6b50ffe` |
-| 5 | 縦のタブのはみ出しの影を Nova 無効と同じに(崩れ 10。判断待ちの (a)、外せる別コミット) | `nova_classic_appearance_extra` | `d768510` |
+| 5 | 縦のタブのはみ出しの影を Nova 無効と同じに(崩れ 10。(a) に決定、別コミット) | `nova_classic_appearance_extra` | `d768510` |
 | 6 | 生成した Nova のモジュールから `::part()` の規則を除いて作り直す(崩れ 10・11。ツール `5d9ab37`) | `nova_classic_appearance`、`_content` | `960da1d` |
 | 7 | 検索モード切り替えの一覧の項目、サイドバーのカスタマイズの箱、カードの見出しの余白(崩れ 10) | `nova_classic_appearance_extra` | `7d6247f` |
 | 8 | 検索モード切り替えの一覧の区切り線(崩れ 10) | `nova_classic_appearance_extra` | `52e4ba2` |
@@ -69,7 +69,7 @@ A = Firefox 158 + `firefox-158-2026-12-09`(`e0116b1`)、B = Firefox 159 + 同じ
 | 撮影 B → C(全 15 構成、en・ja) | 差は候補の一覧(0.7%、`urlbar` 構成 4.7%。Nova 無効の見た目に戻った)、検索欄(サイドバー、about:preferences、about:addons)だけ。ほかの画面は同じ |
 | 撮影 A → C と A → B の差の画面 | 同じ画面の組。C で大きくなった差はない。差の大部分は Firefox 側の about:license のページの作り直し(調査のセッションで確認済み)。C にだけ出たのは `tabs-compact` の `securepage` の 63px(ファビコンの揺れ) |
 | Nova 無効(`browser.nova.enabled=false`)B → C、A → C | 差は候補の一覧だけ(左右に約 2px。既定で有効の `ac_popup_megabar_compact_results` の `--urlbarview-margin-inline: 0` が再び効いた分で、158 + 前回のタグと同じ。`urlrows.py` で差 0)と、検索エンジンのアイコンの読み込みの揺れ |
-| Nova 無効 → 有効(C) | 候補の一覧の差は B の 16,362px → 2,827px(ほかの画面と同じ 2,000px 前後の揺れ)。`urlbar` 構成 48,555 → 2,370px。about:addons の差は Nova だけの案内カード(決定どおり残す)。`my-local-setup` の候補の一覧の差は残る(下の「未確認・判断待ち」) |
+| Nova 無効 → 有効(C) | 候補の一覧の差は B の 16,362px → 2,827px(ほかの画面と同じ 2,000px 前後の揺れ)。`urlbar` 構成 48,555 → 2,370px。about:addons の差は Nova だけの案内カード(決定どおり残す)。`my-local-setup` の候補の一覧の差は撮影ツールの原因(結論 9。2 回目の確認で解消) |
 | 設定を有効にした撮影(`sidebar.updatedBookmarks.enabled`)B → C(en)、C(ja) | 撮影は成功。差は B → C と同じ型(検索欄)と about:addons の文字の揺れ |
 | `scene.py suite`(B → C) | 11 測定すべて同じ |
 | `menu_sweep.py`(C、en・ja) | `out of line: 0` |
@@ -126,9 +126,17 @@ A = Firefox 158 + `firefox-158-2026-12-09`(`e0116b1`)、B = Firefox 159 + 同じ
 
 同じ型の洗い出し(3 回目):`samepattern.py firefox-158-2026-12-09..085419a` で残る `#scrollbutton-up`/`-down`(`classic_squared_tabs`、`default_tabs_photon`、`popup_menupopup_with_scrollbars` など)は、影の木の中で完結する id の規則か、影の木の中の `link` からの兄弟の結合子で、影の木の境界をまたがない(`shadow-cross` 0)。`.scrollbutton-*` のクラスと境界をまたぐ規則は全モジュールで 0 件。
 
+### 外部の報告(7 章)
+
+| 確認先 | 結果 |
+| --- | --- |
+| `Aris-t2/CustomCSSforFx` の Issues と Discussions | 158 の照合のあとに新しい投稿・更新なし(最新は Issue `Aris-t2/CustomCSSforFx#797`、Discussion `Aris-t2/CustomCSSforFx#790`。どちらも 158 の照合で確認済み) |
+| この fork の Discussions | 投稿なし |
+| `r/FirefoxCSS` | about:addons の「拡張機能の一覧が空白の行になる」の投稿は崩れ 6 と同じ症状。照合した投稿の一覧はこのメモにない(下の「未確認・判断待ち」) |
+
 ## 未確認・判断待ち
 
-- **縦のタブのはみ出しの影**(Nova 有効):(a) 継承する変数で縦のタブだけ戻す、に決まった。`d768510` を残す。
+- **`r/FirefoxCSS` の照合の記録**:159 の時期の投稿の一覧と各投稿の扱いが残っていない。Windows 11 実機の Edge で検索結果を読み直して記録する。
 - **Firefox View の「最近閉じたタブ」の空の表示**(崩れ 10):余白を戻すために `userContent.css` に新しいモジュールを足した(`10ed76b`)。絵は Nova の絵のまま。新しいファイルを足したので、扱いを確かめてもらう(戻さない場合は `10ed76b` を外す)。
 
 ## 作業時間
@@ -138,3 +146,214 @@ A = Firefox 158 + `firefox-158-2026-12-09`(`e0116b1`)、B = Firefox 159 + 同じ
 修正のセッションの続き(スクロールボタン、クラスとして使われない名前、「+」の印):2026-12-09 16:56〜19:15(UTC)、約 2 時間 20 分、うち撮影と静的チェック 約 1 時間 5 分。
 
 ## 機械チェックの仕分け
+
+初回は `.work/out/firefox-159`(158 のタグの CSS)、修正後は `on-work/`(`085419a` の CSS。1・2 回目の修正後の実行 `firefox-159-fix`、`-fix2` の項目はこの部分集合)。どちらも生データを `analysis/raw/firefox-159/` に写した。
+
+| 項目 | 出どころ | 扱い | メモ |
+| --- | --- | --- | --- |
+| `--background-color-dimmed` | checks:gone | パッチ | 159 で消えた。生成した Nova のモジュールが参照していた。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--input-text-border-radius` | checks:gone | パッチ | `--input-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--input-text-icon-size` | checks:gone | パッチ | `--input-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-favicon-margin-end` | checks:gone | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-favicon-margin-start` | checks:gone | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-icon-margin-end` | checks:gone | パッチ | `--urlbarview-*` に改名。生成ファイル(パッチ 1)と `nova_classic_appearance_extra`(パッチ 2)。修正後の実行には出ない |
+| `--urlbarView-icon-margin-start` | checks:gone | パッチ | `--urlbarview-*` に改名。生成ファイル(パッチ 1)と `nova_classic_appearance_extra`(パッチ 2)。修正後の実行には出ない |
+| `--urlbarView-labeled-row-label-top` | checks:gone | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-labeled-row-margin-top` | checks:gone | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-labeled-tip-margin-top-extra` | checks:gone | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-margin-inline` | checks:gone | パッチ | `--urlbarview-*` に改名。`ac_popup_megabar_compact_results` をパッチ 2 で書き換え、修正後の実行には出ない |
+| `--urlbarView-padding` | checks:gone | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-result-button-background-opacity` | checks:gone | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-result-button-selected-background-color` | checks:gone | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-result-button-selected-color` | checks:gone | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-row-gutter` | checks:gone | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-row-padding-inline` | checks:gone | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-small-font-size` | checks:gone | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--background-color-dimmed` | checks:vardef | パッチ | 159 で消えた。生成した Nova のモジュールが参照していた。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--input-text-border-radius` | checks:vardef | パッチ | `--input-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--input-text-icon-size` | checks:vardef | パッチ | `--input-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-favicon-margin-end` | checks:vardef | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-favicon-margin-start` | checks:vardef | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-icon-margin-end` | checks:vardef | パッチ | `--urlbarview-*` に改名。生成ファイル(パッチ 1)と `nova_classic_appearance_extra`(パッチ 2)。修正後の実行には出ない |
+| `--urlbarView-icon-margin-start` | checks:vardef | パッチ | `--urlbarview-*` に改名。生成ファイル(パッチ 1)と `nova_classic_appearance_extra`(パッチ 2)。修正後の実行には出ない |
+| `--urlbarView-labeled-row-label-top` | checks:vardef | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-labeled-row-margin-top` | checks:vardef | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-labeled-tip-margin-top-extra` | checks:vardef | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-margin-inline` | checks:vardef | パッチ | `--urlbarview-*` に改名。`ac_popup_megabar_compact_results` をパッチ 2 で書き換え、修正後の実行には出ない |
+| `--urlbarView-padding` | checks:vardef | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-result-button-background-opacity` | checks:vardef | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-result-button-selected-background-color` | checks:vardef | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-result-button-selected-color` | checks:vardef | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-row-gutter` | checks:vardef | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-row-padding-inline` | checks:vardef | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-small-font-size` | checks:vardef | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--background-color-dimmed-further` | checks:varuse | パッチ | 159 で消えた。生成した Nova のモジュールが参照していた。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--input-text-background-color` | checks:varuse | パッチ | `--input-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--input-text-background-color-disabled` | checks:varuse | パッチ | `--input-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-margin-block` | checks:varuse | パッチ | `--urlbarview-*` に改名。`ac_popup_megabar_compact_results` をパッチ 2 で書き換え、修正後の実行には出ない |
+| `--urlbarView-margin-inline` | checks:varuse | パッチ | `--urlbarview-*` に改名。`ac_popup_megabar_compact_results` をパッチ 2 で書き換え、修正後の実行には出ない |
+| `--urlbarView-result-button-hover-background-color` | checks:varuse | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-result-button-hover-color` | checks:varuse | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--button-background-color-ghost-active` | vardiff:borrowed | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--button-background-color-ghost-hover` | vardiff:borrowed | 影響なし | 158 と同じ。`tab_audio_icon` のホバーの色は Firefox から借りる(意図)。生成ファイルの分は Nova 有効のときだけで、Nova 無効 → 有効(C3)で同じ |
+| `--button-background-color-menu` | vardiff:borrowed | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--focus-outline` | vardiff:borrowed | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--input-text-border-radius` | vardiff:borrowed | パッチ | `--input-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--input-text-icon-size` | vardiff:borrowed | パッチ | `--input-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--tab-border-radius` | vardiff:borrowed | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--tab-dragover-outline-color` | vardiff:borrowed | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--uei-button-bgcolor` | vardiff:borrowed | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--urlbarView-labeled-row-label-top` | vardiff:borrowed | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-labeled-row-margin-top` | vardiff:borrowed | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-labeled-tip-margin-top-extra` | vardiff:borrowed | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-padding` | vardiff:borrowed | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-result-button-background-opacity` | vardiff:borrowed | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-result-button-selected-background-color` | vardiff:borrowed | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-result-button-selected-color` | vardiff:borrowed | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-row-padding-inline` | vardiff:borrowed | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-small-font-size` | vardiff:borrowed | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--button-border-color-active` | vardiff:borrowed | 影響なし | 新しい文脈(Nova の新しい部品・ページ、ハイコントラスト)の値だけ。生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--button-border-color-hover` | vardiff:borrowed | 影響なし | 新しい文脈(Nova の新しい部品・ページ、ハイコントラスト)の値だけ。生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--input-border-color` | vardiff:borrowed | 影響なし | 新しい文脈(Nova の新しい部品・ページ、ハイコントラスト)の値だけ。生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--tab-group-label-height` | vardiff:borrowed | 影響なし | 新しい文脈(Nova の新しい部品・ページ、ハイコントラスト)の値だけ。生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--toolbarbutton-icon-size` | vardiff:borrowed | 影響なし | 新しい文脈(Nova の新しい部品・ページ、ハイコントラスト)の値だけ。生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--urlbar-box-text-color` | vardiff:borrowed | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--background-color-box` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--background-color-canvas` | vardiff:overridden | 影響なし | `addons_manager_alternative_appearance`、`addons_manager_alternative_appearance_aero` も自分の値を入れ、Firefox 側の変化(Nova の値)は上書きされる。撮影 B → C3(15 構成、en・ja)で該当の画面に差なし。生成ファイルの分は Nova 有効のときだけで、Nova 無効 → 有効(C3)で同じ |
+| `--background-color-dimmed` | vardiff:overridden | パッチ | 159 で消えた。生成した Nova のモジュールが参照していた。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--background-color-dimmed-further` | vardiff:overridden | パッチ | 159 で消えた。生成した Nova のモジュールが参照していた。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--button-background-color-active` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--button-background-color-ghost` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--button-background-color-ghost-selected` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--button-background-color-hover` | vardiff:overridden | 影響なし | `addons_manager_alternative_appearance` も自分の値を入れ、Firefox 側の変化(Nova の値)は上書きされる。撮影 B → C3(15 構成、en・ja)で該当の画面に差なし。生成ファイルの分は Nova 有効のときだけで、Nova 無効 → 有効(C3)で同じ |
+| `--button-background-color-menu-active` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--button-background-color-menu-hover` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--button-background-color-muted-active` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--button-background-color-muted-hover` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--button-background-color-muted-selected` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--button-background-color-selected` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--button-border-color` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--button-text-color-ghost` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--chrome-box-shadow` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--chrome-content-separator-color` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--content-search-handoff-ui-background-color` | vardiff:overridden | 影響なし | `dark_appearance` も自分の値を入れ、Firefox 側の変化(Nova の値)は上書きされる。撮影 B → C3(15 構成、en・ja)で該当の画面に差なし。生成ファイルの分は Nova 有効のときだけで、Nova 無効 → 有効(C3)で同じ |
+| `--focus-outline-color` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--input-color-background-color` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--input-color-background-color-active` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--input-color-background-color-hover` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--input-search-border-radius` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--input-search-icon-size` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--input-text-background-color` | vardiff:overridden | パッチ | `--input-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--input-text-background-color-disabled` | vardiff:overridden | パッチ | `--input-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--link-color` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--link-color-active` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--link-color-hover` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--message-bar-background-color` | vardiff:overridden | 影響なし | `addons_manager_alternative_appearance` も自分の値を入れ、Firefox 側の変化(Nova の値)は上書きされる。撮影 B → C3(15 構成、en・ja)で該当の画面に差なし。生成ファイルの分は Nova 有効のときだけで、Nova 無効 → 有効(C3)で同じ |
+| `--message-bar-background-color-critical` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--message-bar-background-color-success` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--message-bar-background-color-warning` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--newtab-background-card` | vardiff:overridden | 影響なし | `dark_appearance` も自分の値を入れ、Firefox 側の変化(Nova の値)は上書きされる。撮影 B → C3(15 構成、en・ja)で該当の画面に差なし。生成ファイルの分は Nova 有効のときだけで、Nova 無効 → 有効(C3)で同じ |
+| `--newtab-background-color-secondary` | vardiff:overridden | 影響なし | `dark_appearance`、`dark_appearance_alternative_background` も自分の値を入れ、Firefox 側の変化(Nova の値)は上書きされる。撮影 B → C3(15 構成、en・ja)で該当の画面に差なし。生成ファイルの分は Nova 有効のときだけで、Nova 無効 → 有効(C3)で同じ |
+| `--page-nav-button-background-color` | vardiff:overridden | 影響なし | `preferences_alternative_appearance`、`preferences_alternative_appearance_v2` も自分の値を入れ、Firefox 側の変化(Nova の値)は上書きされる。撮影 B → C3(15 構成、en・ja)で該当の画面に差なし。生成ファイルの分は Nova 有効のときだけで、Nova 無効 → 有効(C3)で同じ |
+| `--page-nav-button-background-color-active` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--page-nav-button-background-color-hover` | vardiff:overridden | 影響なし | `addons_manager_alternative_appearance`、`preferences_alternative_appearance`、`preferences_alternative_appearance_v2` も自分の値を入れ、Firefox 側の変化(Nova の値)は上書きされる。撮影 B → C3(15 構成、en・ja)で該当の画面に差なし。生成ファイルの分は Nova 有効のときだけで、Nova 無効 → 有効(C3)で同じ |
+| `--page-nav-button-background-color-selected` | vardiff:overridden | 影響なし | `addons_manager_alternative_appearance`、`preferences_alternative_appearance`、`preferences_alternative_appearance_v2` も自分の値を入れ、Firefox 側の変化(Nova の値)は上書きされる。撮影 B → C3(15 構成、en・ja)で該当の画面に差なし。生成ファイルの分は Nova 有効のときだけで、Nova 無効 → 有効(C3)で同じ |
+| `--page-nav-button-border-radius` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--panel-background-color` | vardiff:overridden | 影響なし | `popup_menus_menu_background` も自分の値を入れ、Firefox 側の変化(Nova の値)は上書きされる。撮影 B → C3(15 構成、en・ja)で該当の画面に差なし。生成ファイルの分は Nova 有効のときだけで、Nova 無効 → 有効(C3)で同じ |
+| `--panel-banner-item-active-bgcolor` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--panel-banner-item-hover-bgcolor` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--panel-item-button-border-radius` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--panel-item-button-padding-inline-start` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--tab-background-color-hover` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--tab-background-color-selected` | vardiff:overridden | 影響なし | `classic_squared_tabs`、`classic_squared_tabs_australized`、`default_tabs_photon`、`default_tabs_photon_alt` も自分の値を入れ、Firefox 側の変化(Nova の値)は上書きされる。撮影 B → C3(15 構成、en・ja)で該当の画面に差なし。生成ファイルの分は Nova 有効のときだけで、Nova 無効 → 有効(C3)で同じ |
+| `--toolbar-field-background-color-focus` | vardiff:overridden | 影響なし | `urlbar_background_old_colors`、`urlbar_background_old_colors_lwtheme` も自分の値を入れ、Firefox 側の変化(Nova の値)は上書きされる。撮影 B → C3(15 構成、en・ja)で該当の画面に差なし。生成ファイルの分は Nova 有効のときだけで、Nova 無効 → 有効(C3)で同じ |
+| `--toolbar-field-border-color` | vardiff:overridden | 影響なし | `urlbar_background_old_colors`、`urlbar_background_old_colors_lwtheme` も自分の値を入れ、Firefox 側の変化(Nova の値)は上書きされる。撮影 B → C3(15 構成、en・ja)で該当の画面に差なし。生成ファイルの分は Nova 有効のときだけで、Nova 無効 → 有効(C3)で同じ |
+| `--toolbar-field-border-color-focus` | vardiff:overridden | 影響なし | `urlbar_background_old_colors`、`urlbar_background_old_colors_lwtheme` も自分の値を入れ、Firefox 側の変化(Nova の値)は上書きされる。撮影 B → C3(15 構成、en・ja)で該当の画面に差なし。生成ファイルの分は Nova 有効のときだけで、Nova 無効 → 有効(C3)で同じ |
+| `--toolbarbutton-background-color-active` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--toolbarbutton-background-color-hover` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--toolbarbutton-border-radius` | vardiff:overridden | 影響なし | `custom_backforward_connected`、`custom_backforward_connected_to_location_bar` も自分の値を入れ、Firefox 側の変化(Nova の値)は上書きされる。撮影 B → C3(15 構成、en・ja)で該当の画面に差なし。生成ファイルの分は Nova 有効のときだけで、Nova 無効 → 有効(C3)で同じ |
+| `--toolbarbutton-icon-fill-attention-text` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--toolbarbutton-icon-fill-attention-text-dark` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--toolbarbutton-icon-fill-attention-text-light` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--uei-button-active-bgcolor` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--uei-button-hover-bgcolor` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--urlbar-background-border-focused` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--urlbar-background-border-radius` | vardiff:overridden | 影響なし | `urlbar_border_roundness` も自分の値を入れ、Firefox 側の変化(Nova の値)は上書きされる。撮影 B → C3(15 構成、en・ja)で該当の画面に差なし。生成ファイルの分は Nova 有効のときだけで、Nova 無効 → 有効(C3)で同じ |
+| `--urlbar-background-border-top-radius-open` | vardiff:overridden | 影響なし | `megabar_disable_openviewonfocus` も自分の値を入れ、Firefox 側の変化(Nova の値)は上書きされる。撮影 B → C3(15 構成、en・ja)で該当の画面に差なし。生成ファイルの分は Nova 有効のときだけで、Nova 無効 → 有効(C3)で同じ |
+| `--urlbar-background-box-shadow-open` | vardiff:overridden | 影響なし | `megabar_disable_openviewonfocus` も自分の値を入れ、Firefox 側の変化(Nova の値)は上書きされる。撮影 B → C3(15 構成、en・ja)で該当の画面に差なし。生成ファイルの分は Nova 有効のときだけで、Nova 無効 → 有効(C3)で同じ |
+| `--urlbar-border-radius` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--urlbar-box-background-color` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--urlbar-box-background-color-active` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--urlbar-box-background-color-focus` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--urlbar-box-background-color-hover` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--urlbar-inner-border-radius` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--urlbar-input-container-outline-open-focused` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--urlbarView-favicon-margin-end` | vardiff:overridden | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-favicon-margin-start` | vardiff:overridden | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-icon-margin-end` | vardiff:overridden | パッチ | `--urlbarview-*` に改名。生成ファイル(パッチ 1)と `nova_classic_appearance_extra`(パッチ 2)。修正後の実行には出ない |
+| `--urlbarView-icon-margin-start` | vardiff:overridden | パッチ | `--urlbarview-*` に改名。生成ファイル(パッチ 1)と `nova_classic_appearance_extra`(パッチ 2)。修正後の実行には出ない |
+| `--urlbarView-margin-block` | vardiff:overridden | パッチ | `--urlbarview-*` に改名。`ac_popup_megabar_compact_results` をパッチ 2 で書き換え、修正後の実行には出ない |
+| `--urlbarView-margin-inline` | vardiff:overridden | パッチ | `--urlbarview-*` に改名。`ac_popup_megabar_compact_results` をパッチ 2 で書き換え、修正後の実行には出ない |
+| `--urlbarView-result-button-hover-background-color` | vardiff:overridden | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-result-button-hover-color` | vardiff:overridden | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarView-row-gutter` | vardiff:overridden | パッチ | `--urlbarview-*` に改名。パッチ 1 で作り直し、修正後の実行には出ない |
+| `--urlbarview-action-button-background-color` | vardiff:overridden | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |
+| `--urlbarview-action-button-background-color-hover` | vardiff:overridden | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |
+| `--urlbarview-background-color-hover` | vardiff:overridden | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |
+| `--urlbarview-background-color-selected` | vardiff:overridden | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |
+| `--urlbarview-border-radius` | vardiff:overridden | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |
+| `--urlbarview-text-color-action` | vardiff:overridden | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |
+| `--urlbarview-text-color-selected` | vardiff:overridden | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |
+| `--button-background-color-muted` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--button-border` | vardiff:overridden | 影響なし | 新しい文脈(Nova の新しい部品・ページ、ハイコントラスト)の値だけ。`addonlists_show_buttons_instead_of_menu_popup` も自分の値を入れ、Firefox 側の変化(Nova の値)は上書きされる。撮影 B → C3(15 構成、en・ja)で該当の画面に差なし。生成ファイルの分は Nova 有効のときだけで、Nova 無効 → 有効(C3)で同じ |
+| `--button-border-color-selected` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--button-border-radius` | vardiff:overridden | 影響なし | 新しい文脈(Nova の新しい部品・ページ、ハイコントラスト)の値だけ。`addonlists_show_buttons_instead_of_menu_popup`、`tab_audio_icon` も自分の値を入れ、Firefox 側の変化(Nova の値)は上書きされる。撮影 B → C3(15 構成、en・ja)で該当の画面に差なし。生成ファイルの分は Nova 有効のときだけで、Nova 無効 → 有効(C3)で同じ |
+| `--button-text-color-muted` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--button-text-color-muted-active` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--button-text-color-muted-hover` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--button-text-color-muted-selected` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--page-nav-button-text-color-selected` | vardiff:overridden | 影響なし | 新しい文脈(Nova の新しい部品・ページ、ハイコントラスト)の値だけ。`addons_manager_alternative_appearance`、`preferences_alternative_appearance`、`preferences_alternative_appearance_v2` も自分の値を入れ、Firefox 側の変化(Nova の値)は上書きされる。撮影 B → C3(15 構成、en・ja)で該当の画面に差なし。生成ファイルの分は Nova 有効のときだけで、Nova 無効 → 有効(C3)で同じ |
+| `--panel-border-radius` | vardiff:overridden | 影響なし | 新しい文脈(Nova の新しい部品・ページ、ハイコントラスト)の値だけ。`popup_compact_menus_squared` も自分の値を入れ、Firefox 側の変化(Nova の値)は上書きされる。撮影 B → C3(15 構成、en・ja)で該当の画面に差なし。生成ファイルの分は Nova 有効のときだけで、Nova 無効 → 有効(C3)で同じ |
+| `--panel-menuitem-border-radius` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--promo-background-color` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--tab-group-label-container-size` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--tab-group-label-size` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--tab-margin-inline-inner` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--tab-min-height` | vardiff:overridden | 影響なし | 新しい文脈(Nova の新しい部品・ページ、ハイコントラスト)の値だけ。`classic_squared_tabs`、`classic_squared_tabs_australized`、`default_tabs_photon`、`default_tabs_reduce_height`、`general_variables` も自分の値を入れ、Firefox 側の変化(Nova の値)は上書きされる。撮影 B → C3(15 構成、en・ja)で該当の画面に差なし。生成ファイルの分は Nova 有効のときだけで、Nova 無効 → 有効(C3)で同じ |
+| `--toggle-dot-background-color-on-pressed` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--toolbarbutton-padding-inner` | vardiff:overridden | 影響なし | 新しい文脈(Nova の新しい部品・ページ、ハイコントラスト)の値だけ。`buttons_on_navbar_more_compact_mode`、`classic_button_padding` も自分の値を入れ、Firefox 側の変化(Nova の値)は上書きされる。撮影 B → C3(15 構成、en・ja)で該当の画面に差なし。生成ファイルの分は Nova 有効のときだけで、Nova 無効 → 有効(C3)で同じ |
+| `--urlbar-box-text-color-active` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--urlbar-box-text-color-hover` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `browser.theme.native-theme` | ledger:unresolved | 誤検出 | 158 と同じ。既定値がない |
+| `#sidebar-header` | pref:sidebar.updatedBookmarks.enabled:jshidden | 影響なし | 158 と同じ分岐(正式版では無効、台帳)。設定を有効にした撮影(B → C、C2、C3)は検索欄の型の差(結論 2)だけ |
+| `--toolbarbutton-icon-fill-attention-text-dark` | checks:vardef | 影響なし | 159 は Firefox の定義を Nova 無効の分岐だけに移した。生成したモジュールは Nova 有効のとき同じ `:root[lwtheme]` に自分で定義して使う |
+| `--toolbarbutton-icon-fill-attention-text-light` | checks:vardef | 影響なし | 159 は Firefox の定義を Nova 無効の分岐だけに移した。生成したモジュールは Nova 有効のとき同じ `:root[lwtheme]` に自分で定義して使う |
+| `--input-border-radius` | vardiff:borrowed | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |
+| `--input-icon-size` | vardiff:borrowed | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |
+| `--urlbar-box-text-color-focus` | vardiff:borrowed | 影響なし | 新しい文脈(Nova の新しい部品・ページ、ハイコントラスト)の値だけ。生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--urlbarview-labeled-row-label-top` | vardiff:borrowed | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |
+| `--urlbarview-labeled-row-margin-top` | vardiff:borrowed | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |
+| `--urlbarview-labeled-tip-margin-top-extra` | vardiff:borrowed | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |
+| `--urlbarview-padding` | vardiff:borrowed | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |
+| `--urlbarview-result-button-background-opacity` | vardiff:borrowed | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |
+| `--urlbarview-result-button-selected-background-color` | vardiff:borrowed | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |
+| `--urlbarview-result-button-selected-color` | vardiff:borrowed | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |
+| `--urlbarview-row-padding-inline` | vardiff:borrowed | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |
+| `--urlbarview-small-font-size` | vardiff:borrowed | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |
+| `--urlbarview-text-color-hover` | vardiff:borrowed | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |
+| `--content-scrollbar-inset-block` | vardiff:overridden | 影響なし | macOS だけの値。生成ファイルが打ち消すだけで Windows に関係しない |
+| `--content-scrollbar-inset-inline-end` | vardiff:overridden | 影響なし | macOS だけの値。生成ファイルが打ち消すだけで Windows に関係しない |
+| `--content-scrollbar-inset-inline-start` | vardiff:overridden | 影響なし | macOS だけの値。生成ファイルが打ち消すだけで Windows に関係しない |
+| `--input-background-color` | vardiff:overridden | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |
+| `--input-background-color-disabled` | vardiff:overridden | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |
+| `--panel-footer-background-color` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--urlbar-box-text-color` | vardiff:overridden | 影響なし | 生成した Nova のモジュールが Nova 有効のときだけ使い、Nova 無効の値を入れる。Firefox 側は 159 の Nova の値の変化。Nova 無効 → 有効(C3)の撮影、`scene.py suite`、`styleprobe.py` で Nova 無効と同じ |
+| `--urlbarview-favicon-margin-end` | vardiff:overridden | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |
+| `--urlbarview-favicon-margin-start` | vardiff:overridden | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |
+| `--urlbarview-icon-margin-end` | vardiff:overridden | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |
+| `--urlbarview-icon-margin-start` | vardiff:overridden | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |
+| `--urlbarview-margin-block` | vardiff:overridden | パッチ | 改名後の名前。パッチ 2 で `ac_popup_megabar_compact_results` が入れる。`urlrows.py` で 158 + 前回のタグ(Nova 無効)と差 0 |
+| `--urlbarview-margin-inline` | vardiff:overridden | パッチ | 改名後の名前。パッチ 2 で `ac_popup_megabar_compact_results` が入れる。`urlrows.py` で 158 + 前回のタグ(Nova 無効)と差 0 |
+| `--urlbarview-result-button-hover-background-color` | vardiff:overridden | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |
+| `--urlbarview-result-button-hover-color` | vardiff:overridden | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |
+| `--urlbarview-row-gutter` | vardiff:overridden | 実機で確認 | 改名後の名前(パッチ 1・2)。候補の一覧は `urlrows.py` で Nova 無効と差 0、検索欄の丸みと虫眼鏡は C で Nova 無効と同じ(結論 1・2) |

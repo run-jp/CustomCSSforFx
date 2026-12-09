@@ -1,0 +1,29 @@
+## release default changed
+  browser.mini-window.toolbar.edge-zone-px: (none) -> 12
+  browser.mini-window.toolbar.hide-delay-ms: (none) -> 2000
+  browser.mini-window.toolbar.hover-reveal-delay-ms: (none) -> 50
+  browser.newtabpage.activity-stream.widgets.clocks.region-block: (none) -> "DE,FR,PL,US"
+  browser.newtabpage.activity-stream.widgets.focusTimer.region-block: (none) -> "DE,FR,PL,US"
+  browser.newtabpage.activity-stream.widgets.lists.region-block: (none) -> "DE,FR,PL,US"
+  browser.newtabpage.activity-stream.widgets.pictureOfTheDay.region-block: (none) -> "DE,FR,PL,US"
+  browser.newtabpage.activity-stream.widgets.system.clocks.region-block: (none) -> "PL"
+  browser.newtabpage.activity-stream.widgets.system.crossword.locale-config: (none) -> "en-CA,en-GB,en-US"
+  browser.newtabpage.activity-stream.widgets.system.crossword.region-block: (none) -> "PL"
+  browser.newtabpage.activity-stream.widgets.system.focusTimer.region-block: (none) -> "PL"
+  browser.newtabpage.activity-stream.widgets.system.lists.region-block: (none) -> "PL"
+  browser.newtabpage.activity-stream.widgets.system.pictureOfTheDay.region-block: (none) -> "PL"
+  browser.newtabpage.activity-stream.widgets.system.region-block: (none) -> ""
+  browser.smartwindow.aitab.enabled: false -> (none)
+  browser.smartwindow.aitab.viewerURL: "" -> (none)
+  browser.smartwindow.resumeActivity.enabled: (none) -> true
+  browser.smartwindow.searchTheWebAnswers: (none) -> false
+  browser.urlbar.mentions.maxGroupResults: (none) -> 5
+  devtools.settings.redesign-enabled: (none) -> false
+  media.videocontrols.picture-in-picture.enable-when-occluded.enabled: (none) -> false
+  toolkit.coverage.enabled: false -> (none)
+  toolkit.coverage.endpoint.base: "https://coverage.mozilla.org" -> (none)
+## Nightly/early-beta default changed (release unchanged)
+  browser.smartwindow.aitab.enabled: false -> (none)
+  browser.smartwindow.aitab.viewerURL: "" -> (none)
+  toolkit.coverage.enabled: false -> (none)
+  toolkit.coverage.endpoint.base: "https://coverage.mozilla.org" -> (none)

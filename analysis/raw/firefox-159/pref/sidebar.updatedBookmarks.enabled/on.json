@@ -1,0 +1,3274 @@
+{
+ "ids_removed": {
+  "account-finish-account-setup": [
+   "browser/base/content/browser-sync.js"
+  ],
+  "account-verify": [
+   "browser/base/content/browser-sync.js"
+  ],
+  "font-size-selection-radio-large": [
+   "toolkit/components/pictureinpicture/content/player.xhtml"
+  ],
+  "font-size-selection-radio-medium": [
+   "toolkit/components/pictureinpicture/content/player.xhtml"
+  ],
+  "font-size-selection-radio-small": [
+   "toolkit/components/pictureinpicture/content/player.xhtml"
+  ],
+  "message-container": [
+   "browser/components/genai/chat.html"
+  ],
+  "newtab-sports-widget-match-aria-label-now": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "newtab-sports-widget-match-aria-label-results": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "newtab-sports-widget-match-aria-label-results-penalties": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "newtab-sports-widget-team-tbd": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "sports-context-menu": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "sportsWidget": [
+   "browser/extensions/newtab/common/WidgetsRegistry.mjs",
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ],
+  "subtitles-toggle-label": [
+   "toolkit/components/pictureinpicture/content/player.xhtml"
+  ],
+  "watch-live-modal-title": [
+   "browser/extensions/newtab/data/content/activity-stream.bundle.js"
+  ]
+ },
+ "ids_added": {
+  "CARD_STACK_SCREEN_3": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "GoogleDCMAds": [
+   "browser/extensions/webcompat/data/shims.js"
+  ],
+  "PERSONALIZED_TASKBAR_TABS_SPOTLIGHT": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "addressBarNavigationLink": [
+   "browser/components/preferences/config/accessibility.mjs"
+  ],
+  "genai-prompts-summarize-page": [
+   "browser/components/genai/GenAI.sys.mjs"
+  ],
+  "google-calendar": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "highlightToSearchAskChatbot": [
+   "browser/components/preferences/config/tabs-browsing.mjs"
+  ],
+  "highlightToSearchEnabled": [
+   "browser/components/preferences/config/tabs-browsing.mjs"
+  ],
+  "highlightToSearchFeatureGate": [
+   "browser/components/preferences/config/tabs-browsing.mjs"
+  ],
+  "key_searchTabs": [
+   "browser/base/content/browser-sets.inc.xhtml"
+  ],
+  "keyboardLinksBoxGroup": [
+   "browser/components/preferences/config/accessibility.mjs"
+  ],
+  "menu_searchTabs": [
+   "browser/base/content/browser-menubar.inc.xhtml"
+  ],
+  "mini-window-overlay-header": [
+   "browser/components/screenshots/ScreenshotsOverlayChild.sys.mjs"
+  ],
+  "mini-window-overlay-instructions": [
+   "browser/components/screenshots/ScreenshotsOverlayChild.sys.mjs"
+  ],
+  "mini-window-preview-logo": [
+   "browser/components/screenshots/ScreenshotsOverlayChild.sys.mjs"
+  ],
+  "move-full-tab": [
+   "browser/components/screenshots/screenshots-buttons.js"
+  ],
+  "move-selection": [
+   "browser/components/screenshots/screenshots-buttons.js"
+  ],
+  "saveSecurityCodes": [
+   "browser/components/preferences/config/passwords-autofill.mjs"
+  ],
+  "scout": [
+   "browser/components/genai/GenAI.sys.mjs"
+  ],
+  "share-qrcode": [
+   "browser/components/urlbar/content/UrlbarInputBase.mjs"
+  ],
+  "skipResultMenuOnTab": [
+   "browser/components/preferences/config/search.mjs"
+  ],
+  "spotify": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ],
+  "submitted-pings-select": [
+   "toolkit/content/aboutGlean.html"
+  ],
+  "theme-group": [
+   "browser/components/profiles/content/edit-profile-card.mjs"
+  ],
+  "urlbar-addons-shortcut-moved-change-shortcuts": [
+   "browser/components/urlbar/UrlbarProviderAddonsShortcutMoved.sys.mjs"
+  ],
+  "urlbar-addons-shortcut-moved-description": [
+   "browser/components/urlbar/UrlbarProviderAddonsShortcutMoved.sys.mjs"
+  ],
+  "urlbar-addons-shortcut-moved-dismiss": [
+   "browser/components/urlbar/UrlbarProviderAddonsShortcutMoved.sys.mjs"
+  ],
+  "urlbar-addons-shortcut-moved-title": [
+   "browser/components/urlbar/UrlbarProviderAddonsShortcutMoved.sys.mjs"
+  ],
+  "urlbar-result-menu-remove-top-site": [
+   "browser/components/urlbar/UrlbarProviderTopSites.sys.mjs"
+  ],
+  "urlbar-view-context-menu-skip-menu-with-tab": [
+   "browser/components/urlbar/content/UrlbarView.mjs"
+  ],
+  "whatsapp": [
+   "browser/components/asrouter/modules/PanelTestProvider.sys.mjs"
+  ]
+ },
+ "cssids_removed": {
+  "message-container": [
+   "browser/components/genai/chat.css"
+  ],
+  "subtitles-toggle-label": [
+   "toolkit/themes/shared/pictureinpicture/player.css"
+  ]
+ },
+ "cssids_added": {
+  "ai-action-button": [
+   "browser/themes/shared/tabbrowser/content-area.css"
+  ],
+  "mini-window-preview-logo": [
+   "browser/components/screenshots/overlay/overlay.css"
+  ],
+  "subtitles-toggle": [
+   "toolkit/themes/shared/pictureinpicture/player.css"
+  ],
+  "theme-group": [
+   "browser/components/profiles/content/edit-profile-card.css"
+  ]
+ },
+ "classes_removed": {
+  "aitab-status": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-page.css"
+  ],
+  "bold": [
+   "toolkit/themes/shared/pictureinpicture/player.css"
+  ],
+  "card-no-hover": [
+   "toolkit/themes/shared/in-content/common-shared.css"
+  ],
+  "current-window": [
+   "toolkit/components/aboutwindowsmessages/content/aboutWindowsMessages.css"
+  ],
+  "font-size-selection-radio": [
+   "toolkit/themes/shared/pictureinpicture/player.css"
+  ],
+  "fullpage-top-blur": [
+   "browser/components/aiwindow/ui/components/ai-chat-content/ai-chat-content.css"
+  ],
+  "fullpage-top-scrim": [
+   "browser/components/aiwindow/ui/components/ai-chat-content/ai-chat-content.css"
+  ],
+  "match-highlight-view": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "panel-fieldset": [
+   "toolkit/themes/shared/pictureinpicture/player.css"
+  ],
+  "panel-legend": [
+   "toolkit/themes/shared/pictureinpicture/player.css"
+  ],
+  "recent-searches-title": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "share-more-button": [
+   "browser/themes/shared/browser-shared.css"
+  ],
+  "slider": [
+   "toolkit/themes/shared/pictureinpicture/player.css"
+  ],
+  "sports": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-back-button": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-body": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-buttons-wrapper": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-cancel-button": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-celebration": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-celebration-confetti": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-celebration-confetti-defs": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-celebration-confetti-piece": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-celebration-copy": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-celebration-effects": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-celebration-firework": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-celebration-firework-spark": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-celebration-fireworks": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-celebration-headline": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-celebration-illustration": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-celebration-ring": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-celebration-sparkle": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-celebration-sparkle--lg": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-celebration-sparkle--md": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-celebration-sparkle--sm": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-celebration-sparkles": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-celebration-stroke": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-celebration-stroke-orbit": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-celebration-stroke-track": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-celebration-subhead": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-context-menu-wrapper": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-country-search": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-done-button": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-follow-teams": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-follow-teams-btn": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-follow-teams-list": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-follow-teams-row": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-follow-teams-title": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-followed-only-toggle": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-intro-lede": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-intro-title": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-intro-video": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-intro-wrapper": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-key-dates": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-key-dates-item": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-key-dates-list": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-live-pagination": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-live-pagination-dot": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-live-pagination-dots": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-live-refresh-button": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-live-scores": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-match-code": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-match-date": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-match-flag": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-match-flag-check": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-match-flag-tbd": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-match-flag-wrapper": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-match-live": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-match-live-footer": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-match-result": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-match-result-footer": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-match-row": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-match-team": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-match-time": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-match-upcoming": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-match-vs": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-matches-list": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-matches-list-section": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-matches-tab": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-matches-tab-panel": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-matches-tabs": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-matches-view": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-now-header": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-podium": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-podium-surface": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-result-card": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-result-card-champion": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-result-card-medium": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-result-card-third": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-result-final": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-result-final-label": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-result-flag": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-result-flag-wrapper": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-result-mascot": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-result-mascot-champion": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-result-mascot-podium": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-result-mascot-third": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-result-name": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-result-placement": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-result-surface": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-result-team": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-result-team-podium-champion": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-result-team-podium-runner-up": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-result-team-podium-third": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-result-text": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-results-load-more-sentinel": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-results-loading-more": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-score-penalty": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-score-pill": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-score-pill-now": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-section-label": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-section-label-live": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-team-flag": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-team-name": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-title-wrapper": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-upcoming-empty-info": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-upcoming-empty-info-icon": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-upcoming-load-more-sentinel": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-upcoming-loading-more": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-view-all": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-view-matches": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "sports-watch-live-button": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "subtitle-grid": [
+   "toolkit/themes/shared/pictureinpicture/player.css"
+  ],
+  "switch": [
+   "toolkit/themes/shared/pictureinpicture/player.css"
+  ],
+  "urlbarView-result-menuitem": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "watch-live-modal-chevron": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "watch-live-modal-content": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "watch-live-modal-dialog": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "watch-live-modal-entitlement": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "watch-live-modal-header": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "watch-live-modal-list": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "watch-live-modal-other-regions": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "watch-live-modal-other-regions-toggle": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "watch-live-modal-play": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "watch-live-modal-product": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "watch-live-modal-region-title": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "watch-live-modal-row-link": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "watch-live-modal-row-text": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "watch-live-modal-scroll": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "watch-live-modal-separator": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "watch-live-modal-title": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "window-card-title": [
+   "toolkit/components/aboutwindowsmessages/content/aboutWindowsMessages.css"
+  ]
+ },
+ "classes_added": {
+  "aitab-error": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-error/aitab-error.css"
+  ],
+  "aitab-error-heading": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-error/aitab-error.css"
+  ],
+  "aitab-error-image": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-error/aitab-error.css"
+  ],
+  "aitab-error-text-group": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-error/aitab-error.css"
+  ],
+  "aitab-error-wrapper": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-error/aitab-error.css"
+  ],
+  "aitab-highlight": [
+   "browser/components/aiwindow/ui/components/aitab-highlights/aitab-highlights.css"
+  ],
+  "aitab-highlight-body": [
+   "browser/components/aiwindow/ui/components/aitab-highlights/aitab-highlights.css"
+  ],
+  "aitab-highlight-evidence": [
+   "browser/components/aiwindow/ui/components/aitab-highlights/aitab-highlights.css"
+  ],
+  "aitab-highlight-sources": [
+   "browser/components/aiwindow/ui/components/aitab-highlights/aitab-highlights.css"
+  ],
+  "aitab-highlight-statement": [
+   "browser/components/aiwindow/ui/components/aitab-highlights/aitab-highlights.css"
+  ],
+  "aitab-highlight-title": [
+   "browser/components/aiwindow/ui/components/aitab-highlights/aitab-highlights.css"
+  ],
+  "aitab-highlights": [
+   "browser/components/aiwindow/ui/components/aitab-highlights/aitab-highlights.css"
+  ],
+  "aitab-highlights-list": [
+   "browser/components/aiwindow/ui/components/aitab-highlights/aitab-highlights.css"
+  ],
+  "aitab-highlights-title": [
+   "browser/components/aiwindow/ui/components/aitab-highlights/aitab-highlights.css"
+  ],
+  "aitab-table-description": [
+   "browser/components/aiwindow/ui/components/aitab-table/aitab-table.css"
+  ],
+  "aitab-table-heading": [
+   "browser/components/aiwindow/ui/components/aitab-table/aitab-table.css"
+  ],
+  "aitab-table-name": [
+   "browser/components/aiwindow/ui/components/aitab-table/aitab-table.css"
+  ],
+  "aitab-table-name-cell": [
+   "browser/components/aiwindow/ui/components/aitab-table/aitab-table.css"
+  ],
+  "aitab-table-name-col": [
+   "browser/components/aiwindow/ui/components/aitab-table/aitab-table.css"
+  ],
+  "aitab-table-subtitle": [
+   "browser/components/aiwindow/ui/components/aitab-table/aitab-table.css"
+  ],
+  "aitab-text-block": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-text-block/aitab-text-block.css"
+  ],
+  "aitab-text-block-content": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-text-block/aitab-text-block.css"
+  ],
+  "aitab-text-block-references": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-text-block/aitab-text-block.css"
+  ],
+  "card-stack-exiting": [
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "carousel-nav": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "center-image": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "complete": [
+   "browser/components/aiwindow/ui/components/aitab-tool-ui/aitab-tool-ui.css"
+  ],
+  "complete-title": [
+   "browser/components/aiwindow/ui/components/aitab-tool-ui/aitab-tool-ui.css"
+  ],
+  "fullpage-top-box-shadow": [
+   "browser/components/aiwindow/ui/components/ai-chat-content/ai-chat-content.css"
+  ],
+  "go-to-tab-icon": [
+   "toolkit/components/aboutprocesses/content/aboutProcesses.css"
+  ],
+  "grouped-chips__stacked-icon": [
+   "browser/components/aiwindow/ui/components/ai-grouped-chip-container/ai-grouped-chip-container.css"
+  ],
+  "last-card-image": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "license-index": [
+   "toolkit/themes/shared/aboutLicense.css"
+  ],
+  "license-meta": [
+   "toolkit/themes/shared/aboutLicense.css"
+  ],
+  "license-paths": [
+   "toolkit/themes/shared/aboutLicense.css"
+  ],
+  "license-text": [
+   "toolkit/themes/shared/aboutLicense.css"
+  ],
+  "licenses": [
+   "toolkit/themes/shared/aboutLicense.css"
+  ],
+  "mini-window-chooser": [
+   "browser/components/screenshots/screenshots-buttons.css"
+  ],
+  "mini-window-option": [
+   "browser/components/screenshots/screenshots-buttons.css"
+  ],
+  "mini-window-option-icon": [
+   "browser/components/screenshots/screenshots-buttons.css"
+  ],
+  "mini-window-options": [
+   "browser/components/screenshots/screenshots-buttons.css"
+  ],
+  "mini-window-title": [
+   "browser/components/screenshots/screenshots-buttons.css"
+  ],
+  "newtab-widget-title": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "panel-controls-box": [
+   "toolkit/themes/shared/pictureinpicture/player.css"
+  ],
+  "panel-tab-group-icon": [
+   "browser/components/aiwindow/ui/components/smartwindow-panel-list/smartwindow-panel-list.css"
+  ],
+  "panel-tab-group-item": [
+   "browser/components/aiwindow/ui/components/smartwindow-panel-list/smartwindow-panel-list.css"
+  ],
+  "panel-tab-group-label": [
+   "browser/components/aiwindow/ui/components/smartwindow-panel-list/smartwindow-panel-list.css"
+  ],
+  "preview-header": [
+   "browser/components/screenshots/overlay/overlay.css"
+  ],
+  "resume-card-skeleton": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-section/smartwindow-resume-section.css"
+  ],
+  "resume-card-skeleton-actions": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-section/smartwindow-resume-section.css"
+  ],
+  "resume-card-skeleton-button": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-section/smartwindow-resume-section.css"
+  ],
+  "resume-card-skeleton-description": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-section/smartwindow-resume-section.css"
+  ],
+  "resume-card-skeleton-favicon": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-section/smartwindow-resume-section.css"
+  ],
+  "resume-card-skeleton-favicons": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-section/smartwindow-resume-section.css"
+  ],
+  "resume-card-skeleton-header": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-section/smartwindow-resume-section.css"
+  ],
+  "resume-card-skeleton-tab-count": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-section/smartwindow-resume-section.css"
+  ],
+  "resume-card-skeleton-title": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-section/smartwindow-resume-section.css"
+  ],
+  "resume-section-empty": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-section/smartwindow-resume-section.css"
+  ],
+  "resume-section-empty-description": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-section/smartwindow-resume-section.css"
+  ],
+  "resume-section-empty-heading": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-section/smartwindow-resume-section.css"
+  ],
+  "resume-section-empty-hide": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-section/smartwindow-resume-section.css"
+  ],
+  "resume-section-skeleton-text": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-section/smartwindow-resume-section.css"
+  ],
+  "scout": [
+   "browser/components/genai/chat.css"
+  ],
+  "spaces-arrow": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "spaces-arrow-rail": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "spaces-panel-backdrop": [
+   "browser/extensions/newtab/css/activity-stream.css"
+  ],
+  "status": [
+   "browser/components/aiwindow/ui/components/aitab-tool-ui/aitab-tool-ui.css"
+  ],
+  "tab-row": [
+   "toolkit/components/aboutprocesses/content/aboutProcesses.css"
+  ],
+  "transition-out": [
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "unload-icon": [
+   "toolkit/components/aboutprocesses/content/aboutProcesses.css"
+  ],
+  "urlbarView-dynamic-addonsShortcutMoved-description": [
+   "browser/themes/shared/urlbar/dynamic-results.css"
+  ],
+  "urlbarView-dynamic-addonsShortcutMoved-text-container": [
+   "browser/themes/shared/urlbar/dynamic-results.css"
+  ],
+  "urlbarView-dynamic-addonsShortcutMoved-title": [
+   "browser/themes/shared/urlbar/dynamic-results.css"
+  ],
+  "window-card": [
+   "toolkit/components/aboutwindowsmessages/content/aboutWindowsMessages.css"
+  ],
+  "your-images-preview": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ]
+ },
+ "vardefs_removed": {
+  "--background-color-dimmed": [
+   "toolkit/themes/shared/design-system/dist/tokens-platform.css",
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--background-color-dimmed-further": [
+   "toolkit/themes/shared/design-system/dist/tokens-platform.css",
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--chat-bubble-assistant-background-color": [
+   "browser/components/aiwindow/ui/components/ai-chat-content/ai-chat-content.css"
+  ],
+  "--confetti-delay-scale": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "--confetti-duration-scale": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "--confetti-fall": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "--firework-start-delay": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "--fullpage-scrim-bg": [
+   "browser/components/aiwindow/ui/components/ai-chat-content/ai-chat-content.css"
+  ],
+  "--in-content-banner-background": [
+   "browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css"
+  ],
+  "--in-content-banner-text-color": [
+   "browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css"
+  ],
+  "--input-text-background-color": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css",
+   "browser/themes/osx/places/organizer.css",
+   "browser/themes/shared/tabbrowser/tabs.css",
+   "browser/themes/windows/places/organizer.css",
+   "toolkit/themes/shared/design-system/dist/tokens-platform.css",
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--input-text-background-color-disabled": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css",
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--input-text-border": [
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--input-text-border-color": [
+   "browser/themes/osx/places/organizer.css",
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--input-text-border-color-disabled": [
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--input-text-border-radius": [
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--input-text-icon-size": [
+   "toolkit/content/widgets/moz-input-folder/moz-input-folder.css",
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--input-text-min-height": [
+   "browser/components/aiwindow/ui/components/agent-monitor-item/agent-monitor-item.css",
+   "browser/themes/osx/places/organizer.css",
+   "toolkit/content/widgets/moz-textarea/moz-textarea.css",
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--input-text-opacity-disabled": [
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--panel-background-color-dimmed": [
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--panel-background-color-dimmed-further": [
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--sports-flag-height": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "--sports-flag-width": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "--sports-result-flag-height": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "--sports-result-flag-width": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "--sports-tbd-placeholder-color": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "--sports-view-all-return-delay": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css"
+  ],
+  "--toolbarbutton-icon-fill-attention-text-dark": [
+   "toolkit/themes/shared/design-system/src/toolbar.css"
+  ],
+  "--toolbarbutton-icon-fill-attention-text-light": [
+   "toolkit/themes/shared/design-system/src/toolbar.css"
+  ],
+  "--urlbarView-action-slide-in-distance": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-favicon-margin-end": [
+   "browser/themes/shared/smartbar.css",
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-favicon-margin-start": [
+   "browser/themes/shared/smartbar.css",
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-favicon-mask-position": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-favicon-mask-size": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-icon-border-radius": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-icon-margin-end": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-icon-margin-end-base": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-icon-margin-start": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-icon-size": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-joint-background-outset-block": [
+   "browser/themes/shared/urlbar.css"
+  ],
+  "--urlbarView-joint-background-outset-inline": [
+   "browser/themes/shared/urlbar.css"
+  ],
+  "--urlbarView-labeled-row-label-top": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-labeled-row-margin-top": [
+   "browser/themes/shared/smartbar.css",
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-labeled-tip-margin-top-extra": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-margin-block": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-margin-inline": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-padding": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-result-button-background-opacity": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-result-button-hover-background-color": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-result-button-hover-color": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-result-button-selected-background-color": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-result-button-selected-color": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-result-button-size": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-rich-search-suggestion-icon-border-radius": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-rich-search-suggestion-icon-size": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-row-border-radius": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-row-extra-padding-block": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-row-gutter": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-row-inner-min-height": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-row-padding-inline": [
+   "browser/themes/shared/smartbar.css",
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-separator-char": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-separator-char-hidden": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-separator-margin-inline": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-small-font-size": [
+   "browser/themes/shared/smartbar.css",
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-tail150-canvas-background": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-tail150-overlay-background": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-tail150-overlay-color": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-top-pick-icon-border-radius": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-top-pick-icon-size": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarView-url-flex-basis": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ]
+ },
+ "vardefs_added": {
+  "--aitab-error-background-color": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-error/aitab-error.css"
+  ],
+  "--aitab-section-horizontal-padding": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-base.css"
+  ],
+  "--aitab-section-vertical-gap": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-base.css"
+  ],
+  "--aitab-text-block-gap": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-text-block/aitab-text-block.css"
+  ],
+  "--aitab-text-block-references-gap": [
+   "browser/components/aiwindow/ui/components/aitab-page/aitab-text-block/aitab-text-block.css"
+  ],
+  "--card-heading-font-weight": [
+   "toolkit/components/aboutwindowsmessages/content/aboutWindowsMessages.css"
+  ],
+  "--card-padding-block-end": [
+   "toolkit/mozapps/extensions/content/aboutaddons.css"
+  ],
+  "--card-stack-duration": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "--card-stack-fly-block": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "--card-stack-layer-1-offset": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "--card-stack-layer-2-offset": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "--card-stack-slot-shift": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "--content-scrollbar-inset-block": [
+   "browser/themes/shared/tabbrowser/content-area.css"
+  ],
+  "--content-scrollbar-inset-inline-end": [
+   "browser/themes/shared/tabbrowser/content-area.css"
+  ],
+  "--content-scrollbar-inset-inline-start": [
+   "browser/themes/shared/tabbrowser/content-area.css"
+  ],
+  "--input-background-color": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css",
+   "browser/themes/osx/places/organizer.css",
+   "browser/themes/shared/tabbrowser/tabs.css",
+   "browser/themes/windows/places/organizer.css",
+   "toolkit/themes/shared/design-system/dist/tokens-platform.css",
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--input-background-color-disabled": [
+   "browser/extensions/newtab/css/activity-stream.css",
+   "browser/extensions/newtab/css/nova/activity-stream.css",
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--input-border": [
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--input-border-color-disabled": [
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--input-border-radius": [
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--input-icon-size": [
+   "toolkit/content/widgets/moz-input-folder/moz-input-folder.css",
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--input-min-height": [
+   "browser/components/aiwindow/ui/components/agent-monitor-item/agent-monitor-item.css",
+   "browser/themes/osx/places/organizer.css",
+   "toolkit/content/widgets/moz-textarea/moz-textarea.css",
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--input-opacity-disabled": [
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--last-card-image-height": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "--last-card-image-margin-block": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "--last-card-image-margin-inline": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "--last-card-image-width": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "--last-card-split-delay": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "--last-card-split-duration": [
+   "browser/components/aboutwelcome/content/aboutwelcome.css",
+   "browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css"
+  ],
+  "--licenses-header-height": [
+   "toolkit/themes/shared/aboutLicense.css"
+  ],
+  "--message-bar-text-color-critical": [
+   "toolkit/content/widgets/moz-message-bar/moz-message-bar.tokens.css"
+  ],
+  "--message-bar-text-color-success": [
+   "toolkit/content/widgets/moz-message-bar/moz-message-bar.tokens.css"
+  ],
+  "--message-bar-text-color-warning": [
+   "toolkit/content/widgets/moz-message-bar/moz-message-bar.tokens.css"
+  ],
+  "--panel-footer-background-color": [
+   "toolkit/themes/shared/design-system/dist/tokens-platform.css",
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--panel-footer-text-color": [
+   "toolkit/themes/shared/design-system/dist/tokens-shared.css"
+  ],
+  "--resume-section-empty-border-color": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-section/smartwindow-resume-section.css"
+  ],
+  "--resume-section-skeleton-fill-color": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-section/smartwindow-resume-section.css"
+  ],
+  "--resume-section-skeleton-shimmer-color": [
+   "browser/components/aiwindow/ui/components/smartwindow-resume-section/smartwindow-resume-section.css"
+  ],
+  "--scrubber-thumb-background-color": [
+   "toolkit/themes/shared/pictureinpicture/player.css"
+  ],
+  "--settings-panel-background-color": [
+   "toolkit/themes/shared/pictureinpicture/player.css"
+  ],
+  "--settings-panel-text-color": [
+   "toolkit/themes/shared/pictureinpicture/player.css"
+  ],
+  "--smartwindow-main-box-shadow": [
+   "browser/components/aiwindow/ui/content/ai-window-shared.css"
+  ],
+  "--tab-group-icon-font-size": [
+   "browser/components/aiwindow/ui/components/smartwindow-panel-list/smartwindow-panel-list.css"
+  ],
+  "--tab-group-icon-notch-radius": [
+   "browser/components/aiwindow/ui/components/smartwindow-panel-list/smartwindow-panel-list.css"
+  ],
+  "--tab-group-icon-size": [
+   "browser/components/aiwindow/ui/components/ai-website-chip/ai-website-chip.css",
+   "browser/components/aiwindow/ui/components/smartwindow-panel-list/smartwindow-panel-list.css"
+  ],
+  "--theme-preview-rtl-flip": [
+   "toolkit/mozapps/extensions/content/aboutaddons.css"
+  ],
+  "--toggle-background-color-disabled": [
+   "toolkit/content/widgets/moz-toggle/moz-toggle.tokens.css"
+  ],
+  "--toggle-background-color-pressed-disabled": [
+   "toolkit/content/widgets/moz-toggle/moz-toggle.tokens.css"
+  ],
+  "--toggle-border-color-disabled": [
+   "toolkit/content/widgets/moz-toggle/moz-toggle.tokens.css"
+  ],
+  "--toggle-dot-background-color-disabled": [
+   "toolkit/content/widgets/moz-toggle/moz-toggle.tokens.css"
+  ],
+  "--toggle-dot-background-color-on-pressed-disabled": [
+   "toolkit/content/widgets/moz-toggle/moz-toggle.tokens.css"
+  ],
+  "--toggled-btn-text-color": [
+   "toolkit/components/pdfjs/content/web/viewer.css"
+  ],
+  "--urlbar-box-text-color-focus": [
+   "browser/themes/shared/urlbar/urlbar.tokens.css"
+  ],
+  "--urlbarview-action-slide-in-distance": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-favicon-margin-end": [
+   "browser/themes/shared/smartbar.css",
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-favicon-margin-start": [
+   "browser/themes/shared/smartbar.css",
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-favicon-mask-position": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-favicon-mask-size": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-icon-border-radius": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-icon-margin-end": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-icon-margin-end-base": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-icon-margin-start": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-icon-size": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-joint-background-outset-block": [
+   "browser/themes/shared/urlbar.css"
+  ],
+  "--urlbarview-joint-background-outset-inline": [
+   "browser/themes/shared/urlbar.css"
+  ],
+  "--urlbarview-labeled-row-label-top": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-labeled-row-margin-top": [
+   "browser/themes/shared/smartbar.css",
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-labeled-tip-margin-top-extra": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-margin-block": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-margin-inline": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-padding": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-result-button-background-opacity": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-result-button-hover-background-color": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-result-button-hover-color": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-result-button-selected-background-color": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-result-button-selected-color": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-result-button-size": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-rich-search-suggestion-icon-border-radius": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-rich-search-suggestion-icon-size": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-row-border-radius": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-row-extra-padding-block": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-row-gutter": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-row-inner-min-height": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-row-padding-inline": [
+   "browser/themes/shared/smartbar.css",
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-separator-char": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-separator-char-hidden": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-separator-margin-inline": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-small-font-size": [
+   "browser/themes/shared/smartbar.css",
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-tail150-canvas-background": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-tail150-overlay-background": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-tail150-overlay-color": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-text-color-hover": [
+   "browser/themes/shared/urlbar/urlbarview.tokens.css"
+  ],
+  "--urlbarview-top-pick-icon-border-radius": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-top-pick-icon-size": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ],
+  "--urlbarview-url-flex-basis": [
+   "browser/themes/shared/urlbar/view-nova.css"
+  ]
+ },
+ "words_gone": [
+  "---------------------------------------------------------------------",
+  "--background-color-dimmed",
+  "--background-color-dimmed-further",
+  "--chat-bubble-assistant-background-color",
+  "--fullpage-scrim-bg",
+  "--in-content-banner-background",
+  "--in-content-banner-text-color",
+  "--input-text-background-color",
+  "--input-text-background-color-disabled",
+  "--input-text-border",
+  "--input-text-border-color",
+  "--input-text-border-color-disabled",
+  "--input-text-border-radius",
+  "--input-text-icon-size",
+  "--input-text-min-height",
+  "--input-text-opacity-disabled",
+  "--panel-background-color-dimmed",
+  "--panel-background-color-dimmed-further",
+  "--sports-celebration-border-gradient",
+  "--sports-flag-height",
+  "--sports-flag-width",
+  "--sports-followed-gradient",
+  "--sports-result-flag-height",
+  "--sports-result-flag-width",
+  "--sports-tbd-placeholder-color",
+  "--sports-view-all-return-delay",
+  "--urlbarView-action-slide-in-distance",
+  "--urlbarView-favicon-margin-end",
+  "--urlbarView-favicon-margin-start",
+  "--urlbarView-favicon-mask-position",
+  "--urlbarView-favicon-mask-size",
+  "--urlbarView-icon-border-radius",
+  "--urlbarView-icon-margin-end",
+  "--urlbarView-icon-margin-end-base",
+  "--urlbarView-icon-margin-start",
+  "--urlbarView-icon-size",
+  "--urlbarView-joint-background-outset-block",
+  "--urlbarView-joint-background-outset-inline",
+  "--urlbarView-labeled-row-label-top",
+  "--urlbarView-labeled-row-margin-top",
+  "--urlbarView-labeled-tip-margin-top-extra",
+  "--urlbarView-margin-block",
+  "--urlbarView-margin-inline",
+  "--urlbarView-padding",
+  "--urlbarView-result-button-background-opacity",
+  "--urlbarView-result-button-hover-background-color",
+  "--urlbarView-result-button-hover-color",
+  "--urlbarView-result-button-selected-background-color",
+  "--urlbarView-result-button-selected-color",
+  "--urlbarView-result-button-size",
+  "--urlbarView-rich-search-suggestion-icon-border-radius",
+  "--urlbarView-rich-search-suggestion-icon-size",
+  "--urlbarView-row-border-radius",
+  "--urlbarView-row-extra-padding-block",
+  "--urlbarView-row-gutter",
+  "--urlbarView-row-inner-min-height",
+  "--urlbarView-row-padding-inline",
+  "--urlbarView-separator-char",
+  "--urlbarView-separator-char-hidden",
+  "--urlbarView-separator-margin-inline",
+  "--urlbarView-small-font-size",
+  "--urlbarView-tail150-canvas-background",
+  "--urlbarView-tail150-overlay-background",
+  "--urlbarView-tail150-overlay-color",
+  "--urlbarView-top-pick-icon-border-radius",
+  "--urlbarView-top-pick-icon-size",
+  "--urlbarView-url-flex-basis",
+  "A-T",
+  "A-p",
+  "A64",
+  "AAAAAAAAAGoAAABqAAAAawAAAGsAAABrAAAAawAAAGsAAABrAAAAagAAAGoAAABrAAAAagAAAGoAAABqAAAAag",
+  "AC74C8",
+  "ACB",
+  "ALG",
+  "ALREADY_RUN_PREF",
+  "APPLE_COPY_LINK",
+  "Adaptive",
+  "AddonRollout",
+  "AddonStudy",
+  "Alpha-channel",
+  "Attached",
+  "BRONZE_FINAL_STAGES",
+  "Bails",
+  "Bosnia",
+  "Bronze",
+  "CC98AD",
+  "CDR",
+  "CELEBRATION_RETENTION_FLOOR_MS",
+  "CHAMPION_MASCOT",
+  "CHAMPION_MASCOT_POSTER",
+  "CHANGE_LIVE_MATCH",
+  "COVERAGE_ENABLED_PREF",
+  "COVERAGE_UUID_PREF",
+  "COVERAGE_VERSION",
+  "CRO",
+  "Coast",
+  "Confetti",
+  "Congo",
+  "ContentRestore",
+  "CopyLink",
+  "CoveragePing",
+  "D-ca",
+  "D-l",
+  "D303931",
+  "D698C7",
+  "DEFAULT_CELEBRATION_WINDOW_MS",
+  "DEFAULT_MASCOT",
+  "DEFAULT_MASCOT_POSTER",
+  "DESKTOP_ENTRY_ABSENT",
+  "DESKTOP_ENTRY_INVISIBLE",
+  "DESKTOP_ENTRY_VISIBLE",
+  "DP-noised",
+  "DefaultPreferences",
+  "DefaultVMetrics",
+  "DismissButton",
+  "E-S",
+  "E-t",
+  "ENTITLEMENT_L10N_IDS",
+  "EXPERIMENT_FILE",
+  "EXPERIMENT_TYPE_PREFIX",
+  "EXPORTED_METHODS",
+  "Eliminated",
+  "End-of-match",
+  "England",
+  "Exponential-backoff",
+  "F7C",
+  "FCA",
+  "FFBDC5",
+  "FIFO-trim",
+  "FILTER_ALL",
+  "FILTER_BRANCHED_ONLY",
+  "FILTER_NOT_BRANCHED",
+  "FINAL_STAGES",
+  "FINISHED_STATUS_TYPES",
+  "FLUENT_OVERRIDE_ALIASES",
+  "FLUENT_OVERRIDE_KEYS",
+  "FOLLOW_STATE",
+  "FOLLOW_TEAMS",
+  "FRESHNESS_THRESHOLD_DIVISOR",
+  "Feather",
+  "First-time",
+  "Full-bleed",
+  "Fullpage-only",
+  "GER",
+  "GRADUATION_SET",
+  "GROUP_STAGE_LABEL",
+  "GetReadableText",
+  "GlobalStateInternal",
+  "Graduated",
+  "Graduating",
+  "HAI",
+  "HNT_SPORTS_FEED",
+  "Herzegovina",
+  "IHABAAAAAAAF",
+  "INTRO",
+  "ISO-formatted",
+  "InfoLink",
+  "IntersectionObserver-driven",
+  "InvalidPreferenceName",
+  "Ivory",
+  "J-",
+  "J-1",
+  "J-E",
+  "KEY_DATES",
+  "KNOCKOUT_STAGE_L10N_IDS",
+  "KSA",
+  "Knockout",
+  "LIVE",
+  "LIVE-pregame",
+  "LIVE-tick",
+  "LIVE_REFRESH_COOLDOWN_MS",
+  "LIVE_REFRESH_MIN_SPIN_MS",
+  "LIVE_STATUS_TYPES",
+  "LOAD_MORE_STEP_DAYS",
+  "LWT",
+  "LgAAAC8AAAAwAAAAMQAAADIAAAAzAAAANAAAADUAAAAgIFBqNwAAAHB5dGY4AAAAaDJwajk",
+  "List-view",
+  "LivePagination",
+  "LivePagination_USER_ACTION_TYPES",
+  "LiveRefreshButton",
+  "Load-more",
+  "Lowered",
+  "M-E",
+  "M-N",
+  "M-b",
+  "M12",
+  "M14",
+  "M16",
+  "M8",
+  "M9",
+  "MATCHES_TABS",
+  "MATCH_DAY",
+  "MAX_CELEBRATED_IDS",
+  "MAX_EXPERIMENT_SUBTYPE_LENGTH",
+  "MAX_RETRY_DELAY_MS",
+  "MIN_MANUAL_REFRESH_MS",
+  "MIN_POLL_INTERVAL_MS",
+  "MOZ_ANDROID_CONTENT_SERVICE_ISOLATED_PROCESS",
+  "MOZ_ANDROID_CONTENT_SERVICE_ISOLATED_PROCESS_BOOL",
+  "MatchTeam",
+  "MatchesResponseMapper",
+  "Mounts",
+  "MozNewTabWallpaperProtocolHandler",
+  "NED",
+  "NO_ADDON_MARKER",
+  "NO_BRANCHES_MARKER",
+  "Na-4",
+  "Nimbus-only",
+  "Non-scheduled",
+  "NormandyAddonStudies",
+  "NormandyPreferenceRollouts",
+  "NormandyPreferenceStudies",
+  "OFFSET_DEFAULT_VMETRICS",
+  "OFFSET_NUMBERS",
+  "OPEN",
+  "OPEN_MATCH_SEARCH",
+  "OPT_OUT_PREF",
+  "Ownership",
+  "PING_SUBMISSION_TIMEOUT",
+  "PODIUM_LABELS",
+  "POLLING_STATE_IDLE",
+  "POLLING_STATE_LIVE",
+  "POLLING_STATE_MATCH_DAY",
+  "POLL_RELATED_PREFS",
+  "POPUP_NOTIFICATION_STATS",
+  "POR",
+  "PREFERENCE_TYPE_MAP",
+  "PREF_CELEBRATIONS_WINDOW_MS",
+  "PREF_FORCE_LIVE_DATA_TRUSTABLE",
+  "PREF_POLL_IDLE_MS",
+  "PREF_POLL_LIVE_MS",
+  "PREF_POLL_MATCH_DAY_MS",
+  "PREF_POLL_PREGAME_LEAD_MS",
+  "PREF_SPORTS_CELEBRATIONS_ENABLED",
+  "PREF_SPORTS_CELEBRATIONS_WINDOW_MS",
+  "PREF_SPORTS_ENABLED",
+  "PREF_SPORTS_LIVE_ENABLED",
+  "PREF_SPORTS_LIVE_ENDPOINT",
+  "PREF_SPORTS_WIDGET_LIVE_ENABLED",
+  "PREF_SPORTS_WIDGET_SIZE",
+  "PREF_SYSTEM_SPORTS_ENABLED",
+  "PREF_WIDGETS_SPORTS_WIDGET_ENABLED",
+  "PREF_WIDGETS_SYSTEM_SPORTS_WIDGET_ENABLED",
+  "Paint",
+  "Penalties",
+  "Preempting",
+  "Pref-configured",
+  "PreferenceBranchType",
+  "PreferenceRollout",
+  "PreferenceSpec",
+  "Pregame",
+  "PrivateBrowsingRecordClick",
+  "Proactively",
+  "PromoLink",
+  "Q-1",
+  "Q-12",
+  "Q-140",
+  "Q-144",
+  "Q-148",
+  "Q-152",
+  "Q-16",
+  "Q-4",
+  "Q-8",
+  "Quarter-finals",
+  "R-2",
+  "R-6",
+  "R-aa",
+  "R-m",
+  "REFRESH_LIVE",
+  "REPORTING_ENDPOINT",
+  "REPORTING_ENDPOINT_BASE_PREF",
+  "RESULTS",
+  "RESULTS_STATUS_L10N_MAP",
+  "Randomize",
+  "Re-clamp",
+  "React19",
+  "Rearming",
+  "Reentrancy",
+  "Regexp",
+  "Remount",
+  "Result-view",
+  "ResultTeam",
+  "ResumeActivityDismissals",
+  "Resync",
+  "Rolled-back",
+  "S-j",
+  "SAVE_TEAMS",
+  "SETTINGS_ALIAS_URL",
+  "SETTINGS_URL",
+  "SET_LIVE_INDEX",
+  "SINGLE_PLACEMENT_LABELS",
+  "SOCCER_POOL",
+  "SPORTS_CELEBRATION_ILLUSTRATION",
+  "SPORTS_RESULT_CONFETTI_COLORS",
+  "SPORTS_WIDGET_REGISTRY_ENTRY",
+  "STARTUP_EXPERIMENT_PREFS_BRANCH",
+  "STARTUP_PREFS_BRANCH",
+  "STARTUP_ROLLOUT_PREFS_BRANCH",
+  "STATE_ACTIVE",
+  "STATE_GRADUATED",
+  "STATE_ROLLED_BACK",
+  "STREAM_CLICK",
+  "STUDY_ENDED_TOPIC",
+  "SUI",
+  "ScorePill",
+  "Scotland",
+  "Seam",
+  "SecondsSinceLastAppRun",
+  "Semi-finals",
+  "Session-only",
+  "SessionWriterInternal",
+  "SinglePreferenceExperimentAction",
+  "SportsFeed",
+  "SportsMatchRow",
+  "SportsMatchRow_PREF_SPORTS_WIDGET_SIZE",
+  "SportsMatchRow_USER_ACTION_TYPES",
+  "SportsMatchRow_extends",
+  "SportsMatchesView",
+  "SportsPodium",
+  "SportsResultCard",
+  "SportsResultCelebration",
+  "SportsResultMascot",
+  "SportsSectionLabel",
+  "SportsWidget",
+  "SportsWidgetFollowTeams",
+  "SportsWidgetKeyDates",
+  "SportsWidget_PREF_NOVA_ENABLED",
+  "SportsWidget_PREF_SPORTS_WIDGET_SIZE",
+  "SportsWidget_SportsWidget",
+  "SportsWidget_USER_ACTION_TYPES",
+  "SportsWidget_extends",
+  "StreamRow",
+  "Study",
+  "Stylize",
+  "T-4",
+  "T13",
+  "T15",
+  "T16",
+  "T17",
+  "T21",
+  "T22",
+  "TBD_PLACEHOLDER",
+  "TEAM_REGION_CODES",
+  "TELEMETRY_ENABLED_PREF",
+  "THUMBNAIL_MAX_SIDE",
+  "THUMBNAIL_MIME_TYPE",
+  "THUMBNAIL_QUALITY",
+  "THUMBNAIL_TYPE",
+  "TOGGLE_FOLLOWED_ONLY",
+  "TOOLBAR_EDGE_ZONE_PX",
+  "TOOLBAR_HIDE_DELAY_MS",
+  "TOOLBAR_HOVER_REVEAL_DELAY_MS",
+  "TOURNAMENT_END_MS",
+  "TOURNAMENT_START_MS",
+  "TRAINHOP_NIMBUS_FEATURE_ID",
+  "TRAINHOP_NIMBUS_FEATURE_IDS",
+  "TRAINHOP_XPI_VERSION_PREF",
+  "Tablist",
+  "Teams",
+  "TelemetryEvents",
+  "TopStoresFeed",
+  "Totally",
+  "Tunable",
+  "Turkey",
+  "U-1",
+  "U-2",
+  "UI-side",
+  "UPCOMING",
+  "UPCOMING_STATUS_ARIA_L10N_MAP",
+  "UPCOMING_STATUS_L10N_MAP",
+  "URU",
+  "Upcoming",
+  "UpcomingMatchPlaceholder",
+  "UserPreferences",
+  "VERSION_STORE_NAME",
+  "VIEW_KEY_DATES",
+  "VIEW_MATCHES",
+  "VIEW_RESULTS",
+  "VIEW_UPCOMING",
+  "VISIBILITY",
+  "Verde",
+  "Visibility-gated",
+  "W-E",
+  "WALLPAPERS_CUSTOM_THUMBNAILS_MADE",
+  "WALLPAPERS_CUSTOM_THUMBNAILS_REQUEST",
+  "WALLPAPERS_CUSTOM_THUMBNAILS_SET",
+  "WCS",
+  "WIDGETS_SPORTS_CHANGE_FOLLOWED_ONLY",
+  "WIDGETS_SPORTS_CHANGE_LIVE_INDEX",
+  "WIDGETS_SPORTS_CHANGE_MATCHES_TAB",
+  "WIDGETS_SPORTS_CHANGE_SELECTED_TEAMS",
+  "WIDGETS_SPORTS_CHANGE_WIDGET_STATE",
+  "WIDGETS_SPORTS_FETCH_MORE_MATCHES",
+  "WIDGETS_SPORTS_LIVE_HIDDEN",
+  "WIDGETS_SPORTS_LIVE_REFRESH",
+  "WIDGETS_SPORTS_LIVE_UPDATE",
+  "WIDGETS_SPORTS_LIVE_VISIBLE",
+  "WIDGETS_SPORTS_MARK_CELEBRATED",
+  "WIDGETS_SPORTS_OPEN_MATCH_SEARCH",
+  "WIDGETS_SPORTS_SET_CELEBRATIONS",
+  "WIDGETS_SPORTS_SET_FOLLOWED_ONLY",
+  "WIDGETS_SPORTS_SET_LIVE_INDEX",
+  "WIDGETS_SPORTS_SET_LOAD_MORE",
+  "WIDGETS_SPORTS_SET_MATCHES_TAB",
+  "WIDGETS_SPORTS_SET_SELECTED_TEAMS",
+  "WIDGETS_SPORTS_SET_WIDGET_STATE",
+  "WIDGETS_SPORTS_WATCH_LIVE_REQUEST",
+  "WIDGETS_SPORTS_WATCH_LIVE_SET",
+  "WIDGETS_SPORTS_WIDGET_SET",
+  "WIDGET_NAME",
+  "WIDGET_SOURCE",
+  "WIDGET_STATES",
+  "WORLD_CUP_KICKOFF_MS",
+  "WatchLiveModal",
+  "WatchLiveModal_USER_ACTION_TYPES",
+  "WebM",
+  "WorldCupSurveyCallout",
+  "WorldCupWidgetSurveyCallout",
+  "WorldCupWidgetsCallout",
+  "X-",
+  "Y-S",
+  "Z-u",
+  "_SubmenuButton__WEBPACK_IMPORTED_MODULE_5__",
+  "__NO_ADDON__",
+  "__NO_BRANCHES__",
+  "__SS_lastSessionWindowID",
+  "__SSi",
+  "__version",
+  "_browserParams",
+  "_chunksNeededByRequest",
+  "_cloneExperiment",
+  "_closeTimeAnimTimerId",
+  "_closeTimeNoAnimTimerId",
+  "_closedInMultiselection",
+  "_endRemoveArgs",
+  "_fillCell",
+  "_findBar",
+  "_findBrowserItemForURL",
+  "_formatMemory",
+  "_fullLabel",
+  "_fullyOpen",
+  "_getTriggeringPrincipalFromHistory",
+  "_hasClickedSmartBlockEmbedToggle",
+  "_labelIsContentTitle",
+  "_labelIsInitialTitle",
+  "_lib_addUtmParams_mjs__WEBPACK_IMPORTED_MODULE_6__",
+  "_originalRegisteredOpenURI",
+  "_pendingFindBar",
+  "_pendingPermitUnload",
+  "_pinnedUnscrollable",
+  "_trackingURL",
+  "_trainhopSports",
+  "_unenrollListeners",
+  "_wipeFromDir",
+  "aFollowed",
+  "aGY",
+  "aIsRemotenessUpdate",
+  "absences",
+  "activeSelectedTeams",
+  "actually-live",
+  "addUnenrollListener",
+  "addedByAdoption",
+  "addon-rollouts",
+  "addon-studies",
+  "addon-studies-version",
+  "addonRollout",
+  "addonStudies",
+  "addonStudy",
+  "addonUrl",
+  "addon_study",
+  "addons-shortcut",
+  "afab-e34a-4dff-9dfa-3909d4d805dc",
+  "ai-tab-page-error",
+  "ai-tab-page-unavailable",
+  "aitab-footer",
+  "aitab-status",
+  "all-prefs-match",
+  "allExperiments",
+  "allowlistError",
+  "alpha-3",
+  "already-run",
+  "alreadyOverriddenPrefs",
+  "always_ask",
+  "animationId",
+  "appearance-browser-icon-bonus-group",
+  "applyStartupPrefs",
+  "ariaLabelL10n",
+  "arrow-",
+  "assocated",
+  "auto-override",
+  "auto-poll",
+  "autocomplete-edit-address",
+  "autocomplete-edit-payment-method",
+  "autocomplete-more-actions2",
+  "autofill-options-link",
+  "automatic-poll",
+  "awAAAGsAAABqAAAAagAAAAAAAABqAAAAAAAAAGs",
+  "awayFollowed",
+  "awayKey",
+  "awayPenalty",
+  "awayScore",
+  "awayTeamName",
+  "away_penalty",
+  "away_score",
+  "b-u",
+  "b6a78",
+  "bFollowed",
+  "bQAAAG4AAADIaw",
+  "bQAAAHAAAADYawAAAAQ",
+  "ba-4",
+  "ba-Q",
+  "ba-h",
+  "back-to-back",
+  "backend-side",
+  "background-color-dimmed",
+  "background-color-dimmed-further",
+  "backwards-compat",
+  "ball-",
+  "ballSymbolId",
+  "baseMs",
+  "becaues",
+  "bookmarkBar",
+  "bottom-of-list",
+  "broadcastSportsData",
+  "broadcasters",
+  "bronze",
+  "bronzeMatch",
+  "bronzeResult",
+  "browserInfoByURL",
+  "bubble-to-front",
+  "bubbleMatchToFront",
+  "bug-1648229-rollout-comcast-steering-rollout-release-78-80",
+  "bug-1703186-rollout-http3-support-release-88-89",
+  "bug-1732206-rollout-fission-release-rollout-release-94-95",
+  "bug-1745237-rollout-fission-beta-96-97-rollout-beta-96-97",
+  "bug-1750601-rollout-doh-steering-in-canada-staggered-starting-for-release-97-98",
+  "bug-1758818-rollout-enabling-doh-in-new-countries-staggered-sta-release-98-100",
+  "bug-1758988-rollout-doh-enablment-to-new-countries-staggered-st-release-98-100",
+  "bug2021095",
+  "builtInDefault",
+  "buttonSize",
+  "buttons-",
+  "c1c1c",
+  "ca-D",
+  "ca-O",
+  "cachedLiveIndex",
+  "cachedUuid",
+  "cahce_data",
+  "callUnenrollListeners",
+  "canWatchLive",
+  "candidateItem",
+  "card-no-hover",
+  "celebrated",
+  "celebratedRef",
+  "celebratedSet",
+  "celebration-firing",
+  "celebrationBorderGradient",
+  "celebrationColors",
+  "celebrationMatch",
+  "celebrationWindowMs",
+  "celebrationsEnabled",
+  "celebrationsWindowMs",
+  "champion",
+  "change_live_match",
+  "chatProviderName",
+  "checkForPageImpressionComponents",
+  "checkURLForSerpMatch",
+  "clampedLiveIndex",
+  "clearAllExperimentStorage",
+  "clearAllStorage",
+  "clearWarningMessage",
+  "clickSmartblockembedsToggle",
+  "closeProtectionsPopup",
+  "cmRoaToAAABybG9jOwAAAGNjcGI8AAAAcmxjcD0AAABwYW1jPgAAAGZlZGM",
+  "common-myths-about-private-browsing",
+  "completeResultCelebration",
+  "componentFeedFetched",
+  "computeNextDelayMs",
+  "confetti-defs",
+  "confettiShape",
+  "content-analysis-panel-text-styled",
+  "content-analysis-panel-title",
+  "contextLength",
+  "contrasts",
+  "createPrivacyPanelLink",
+  "createThumbnail",
+  "crude",
+  "cssFontInfoData",
+  "cssFontInfoLength",
+  "cubeN",
+  "cubeVertex",
+  "cubeVertices",
+  "currRequestId",
+  "current-bucket",
+  "current-window",
+  "currentBestMatch",
+  "currentWindowHeader",
+  "currently-highlighted",
+  "currently-live",
+  "customWallpaperThumbnails",
+  "d-H",
+  "d-t",
+  "d54c193bd",
+  "data-share-name",
+  "data-team-side",
+  "databasePromise",
+  "dateTimestamp",
+  "default-private",
+  "defaultBranchPrefs",
+  "desktopEntryExists",
+  "desktopEntryStatus",
+  "device-pixel",
+  "dialog_failed",
+  "didResetValue",
+  "disable_debug_logging",
+  "dismissResumeActivityMemory",
+  "dismiss_os_default",
+  "dispatchLive",
+  "dispatchState",
+  "displayAwayScore",
+  "displayCode",
+  "displayHomeScore",
+  "displayedNext",
+  "displayedPrevious",
+  "disposable",
+  "double-dispatch",
+  "double-scheduling",
+  "dropThumbnails",
+  "e-I",
+  "e-z",
+  "editLabelId",
+  "effectiveness",
+  "eliminated",
+  "eliminated-filtered",
+  "eliminatedKeys",
+  "empty-live",
+  "encodedStyleStyle",
+  "encodedStyleWeight",
+  "end-of-data",
+  "end-of-match",
+  "endedAt",
+  "endedIds",
+  "ensureStorage",
+  "entitlementL10nId",
+  "errorhandler",
+  "escalation",
+  "existingKeys",
+  "existingRollout",
+  "existingStudy",
+  "existingWatchLiveData",
+  "expName",
+  "expPrefChanged",
+  "experiment-type-too-long",
+  "experimentObservers",
+  "extensionApiId",
+  "extensionHash",
+  "extensionHashAlgorithm",
+  "extra-time",
+  "f-8",
+  "f9f9fe",
+  "fa-j",
+  "failOnEmptyTestSuite",
+  "fetchAndDispatch",
+  "fetchError",
+  "fetchErrorType",
+  "fetchLive",
+  "fetchMoreMatches",
+  "fetchNow",
+  "fetchSportsData",
+  "fetchSportsLive",
+  "fetchSportsMatches",
+  "fetchSportsTeams",
+  "fetchWatchLive",
+  "filterFollowed",
+  "filterResumeActivities",
+  "filteredTeams",
+  "finalMatchVariant",
+  "finals",
+  "findBrowserItemForURL",
+  "findCelebrationMatch",
+  "first-frame",
+  "floor-stop",
+  "follow-teams",
+  "follow_teams",
+  "followed-highlight",
+  "followed-only",
+  "followed-team",
+  "followedGradient",
+  "followedKey",
+  "followedOnly",
+  "followedTeams",
+  "follower",
+  "followsRunnerUp",
+  "font-size-selection-radio",
+  "font-size-selection-radio-large",
+  "font-size-selection-radio-medium",
+  "font-size-selection-radio-small",
+  "forceLiveDataTrustable",
+  "freshest",
+  "full-widget-frame",
+  "fullpage-top-blur",
+  "fullpage-top-scrim",
+  "futureDeltas",
+  "g-256",
+  "g-q",
+  "g-z",
+  "gDataHome",
+  "gDataHomeLocal",
+  "gProfD",
+  "gStorePromise",
+  "genai-page-warning",
+  "genai-shortcut-button-2",
+  "getAllActive",
+  "getAllowlistError",
+  "getAriaLabelL10n",
+  "getCarouselArticleAttrs",
+  "getCelebrations",
+  "getContentText",
+  "getDataOffsets",
+  "getDatabase",
+  "getDesktopEntryStatus",
+  "getFinishedTournamentMatches",
+  "getFollowedGradient",
+  "getHighlightMatch",
+  "getMatchSectionKey",
+  "getMatchSectionL10nId",
+  "getMatchWinnerKey",
+  "getPageContentResults",
+  "getRemoteIconUrl",
+  "getSharingProviders",
+  "getTournamentPlacements",
+  "getViewerBaseURL",
+  "getVisibleMatchesTabs",
+  "gioServiceForTestingOnly",
+  "givenPrefType",
+  "global_event_id",
+  "goNext",
+  "goPrev",
+  "graduate",
+  "graduated",
+  "graduation",
+  "graduationSet",
+  "groupMatchesBySection",
+  "groupString",
+  "groupsSeparator",
+  "h-65",
+  "h-88",
+  "h-E",
+  "h-f",
+  "ha-h",
+  "halftime",
+  "handleCancelSelection",
+  "handleFollowTeams",
+  "handleLiveRefreshClick",
+  "handleMatchesTabChange",
+  "handleSaveSelection",
+  "handleTeamToggle",
+  "handleViewIntro",
+  "handleViewKeyDates",
+  "handleViewMatches",
+  "handleViewResults",
+  "handleViewUpcoming",
+  "handlerPromptShown",
+  "hard-set",
+  "hasFollowedTeams",
+  "hasLiveGames",
+  "hasLivePagination",
+  "hasObserver",
+  "hasPenalties",
+  "hasPreviousResults",
+  "hasThumbnails",
+  "hasUserSelectedTab",
+  "hideHostOverflow",
+  "hideTitle",
+  "hideTopSitesTitle",
+  "highlightMatch",
+  "hoists",
+  "home-prefs-stocks-header",
+  "homeFollowed",
+  "homePenalty",
+  "homeScore",
+  "homeTeamName",
+  "homeWon",
+  "home_penalty",
+  "home_score",
+  "htmlEscape",
+  "i-144",
+  "i-152",
+  "i-16",
+  "i-256",
+  "i-h",
+  "in-graduation-set",
+  "in-main-process",
+  "inShootout",
+  "incrementSmartblockEmbedShownTelemetry",
+  "inferredInterest",
+  "infinite-scroll",
+  "initialChatProvider",
+  "initialSelectedTeams",
+  "initializingTab",
+  "input-text-background-color",
+  "input-text-background-color-disabled",
+  "input-text-border",
+  "input-text-border-color",
+  "input-text-border-color-disabled",
+  "input-text-border-radius",
+  "input-text-icon-size",
+  "input-text-min-height",
+  "input-text-opacity-disabled",
+  "introVideoPlayCount",
+  "introVideoRef",
+  "invalid-type",
+  "involvesFollowed",
+  "is-disabled",
+  "is-followed",
+  "is-followed-celebration",
+  "is-followed-highlight",
+  "is-result-view",
+  "is-spinning",
+  "isAdoptingGroup",
+  "isAllowedURL",
+  "isAwayFollowed",
+  "isBall",
+  "isBronzeFinalStage",
+  "isChampion",
+  "isCoolingDown",
+  "isEliminated",
+  "isExtraTime",
+  "isFinalStage",
+  "isFollowedCelebration",
+  "isHalftime",
+  "isHomeFollowed",
+  "isMatchesListView",
+  "isMatchesState",
+  "isMaxSelected",
+  "isRemotenessUpdate",
+  "isResultCelebrating",
+  "isResultsTab",
+  "isResumeActivityMemoryDismissed",
+  "isRowDisabled",
+  "isSessionInForeground",
+  "isSpinning",
+  "isStrandedExtraFile",
+  "isWidgetVisible",
+  "j-1023",
+  "j-20",
+  "j-24",
+  "j-260",
+  "j-264",
+  "j-268",
+  "j-m",
+  "j-sa",
+  "jest-coverage",
+  "just-ended",
+  "just-revealed",
+  "k-12",
+  "k-20",
+  "k-24",
+  "k-9",
+  "k-f",
+  "k-g",
+  "k-r",
+  "k-t",
+  "keyDatesList",
+  "key_dates_state",
+  "kickoff",
+  "kickoffs",
+  "kit-champion",
+  "kit-default",
+  "l-2",
+  "l-C",
+  "l-S",
+  "l-s",
+  "la-1",
+  "la-z",
+  "lastFetchAt",
+  "lastFetchedDate",
+  "lastLiveUpdated",
+  "launch_system_default",
+  "launch_webmail",
+  "lazyStore",
+  "lengthDisclaimer",
+  "lengthDisclaimerDismissed",
+  "libraryAction",
+  "libraryFilenames",
+  "list-view",
+  "live-games",
+  "live-matches",
+  "live-pager",
+  "live-polling",
+  "live-refresh",
+  "live-scores",
+  "live-state",
+  "live-visibility",
+  "liveCount",
+  "liveData",
+  "liveDataTrustable",
+  "liveEl",
+  "liveEnabled",
+  "liveEndpoint",
+  "liveEvents",
+  "liveIndex",
+  "liveL10nId",
+  "liveMatches",
+  "liveMatchesValid",
+  "liveRefreshCoolingDown",
+  "liveRefreshSpinStartRef",
+  "liveRefreshSpinning",
+  "liveRefreshStopTimerRef",
+  "liveRefreshTimerRef",
+  "liveStatusL10nId",
+  "live_",
+  "live_endpoint_not_allowlisted",
+  "live_malformed_response",
+  "load-more",
+  "loadMore",
+  "loadMoreUpdates",
+  "localise",
+  "locationChangeFlags",
+  "m-3",
+  "m-d",
+  "ma-12",
+  "ma-140",
+  "ma-144",
+  "ma-148",
+  "ma-152",
+  "ma-16",
+  "ma-4",
+  "ma-8",
+  "machine-oriented",
+  "main-context-menu-back-2",
+  "main-context-menu-bookmark-page",
+  "main-context-menu-bookmark-page-with-shortcut",
+  "main-context-menu-edit-bookmark",
+  "main-context-menu-edit-bookmark-with-shortcut",
+  "main-context-menu-forward-2",
+  "main-context-menu-inspect-a11y-properties",
+  "main-context-menu-reload",
+  "main-context-menu-stop",
+  "markAsEnded",
+  "markLastSeen",
+  "mascot",
+  "mascots",
+  "match-highlight-view",
+  "match-up",
+  "matchResult",
+  "matchStatus",
+  "matchesEndpoint",
+  "matchesResult",
+  "matchesTab",
+  "matches_",
+  "matches_endpoint_not_allowlisted",
+  "matchingStudy",
+  "maxIntroVideoPlays",
+  "maxVersionString",
+  "maybeFetchWatchLive",
+  "mediumPenaltiesOnly",
+  "megabyte",
+  "menu-file-share-qrcode",
+  "menu-share-more",
+  "menuItemTitle",
+  "mid-LIVE",
+  "mid-game",
+  "migration-removing-single-pref-action",
+  "migration01AddonStudyFieldsToSlugAndUserFacingFields",
+  "migration01MoveExperiments",
+  "migration02MultiPreference",
+  "migration03AddActionName",
+  "migration04RenameNameToSlug",
+  "migration05RemoveOldAction",
+  "migration06TrackOverriddenPrefs",
+  "moreActionsSecondaryAction",
+  "moreItem",
+  "mozintl",
+  "multi-pref",
+  "multi-preference",
+  "n-260",
+  "n-264",
+  "n-268",
+  "n-H",
+  "n-N",
+  "n-S",
+  "n-m",
+  "n-q",
+  "nImage",
+  "nURL",
+  "na-176",
+  "navbar-tooltip-back-2",
+  "navbar-tooltip-forward-2",
+  "needsThumbnail",
+  "never-observed",
+  "new-live",
+  "newLiveIds",
+  "newSelectedTeams",
+  "newly-ended",
+  "newtab-clock-widget-menu-button2",
+  "newtab-custom-widget-live-refresh",
+  "newtab-custom-widget-stocks-toggle",
+  "newtab-picture-widget-menu-button",
+  "newtab-privacy-widget-menu-button",
+  "newtab-search-widget-menu-button",
+  "newtab-side",
+  "newtab-sports-widget-",
+  "newtab-sports-widget-back-button",
+  "newtab-sports-widget-bronze-finals",
+  "newtab-sports-widget-cancel",
+  "newtab-sports-widget-cancelled",
+  "newtab-sports-widget-champions",
+  "newtab-sports-widget-delayed",
+  "newtab-sports-widget-done-button",
+  "newtab-sports-widget-final",
+  "newtab-sports-widget-follow-teams",
+  "newtab-sports-widget-follow-teams-title",
+  "newtab-sports-widget-followed-only-toggle",
+  "newtab-sports-widget-get-updates",
+  "newtab-sports-widget-group-",
+  "newtab-sports-widget-group-a",
+  "newtab-sports-widget-group-stage",
+  "newtab-sports-widget-keep-tabs",
+  "newtab-sports-widget-key-date",
+  "newtab-sports-widget-key-date-range",
+  "newtab-sports-widget-key-dates",
+  "newtab-sports-widget-live",
+  "newtab-sports-widget-loading-more",
+  "newtab-sports-widget-match-aria-label-now",
+  "newtab-sports-widget-match-aria-label-results",
+  "newtab-sports-widget-match-aria-label-results-penalties",
+  "newtab-sports-widget-match-aria-label-upcoming",
+  "newtab-sports-widget-match-aria-label-upcoming-cancelled",
+  "newtab-sports-widget-match-aria-label-upcoming-delayed",
+  "newtab-sports-widget-match-aria-label-upcoming-postponed",
+  "newtab-sports-widget-match-aria-label-upcoming-suspended",
+  "newtab-sports-widget-match-extra-time",
+  "newtab-sports-widget-match-full-time",
+  "newtab-sports-widget-match-halftime",
+  "newtab-sports-widget-match-penalties",
+  "newtab-sports-widget-match-time",
+  "newtab-sports-widget-match-vs",
+  "newtab-sports-widget-menu-follow-teams",
+  "newtab-sports-widget-menu-learn-more",
+  "newtab-sports-widget-menu-view-results",
+  "newtab-sports-widget-menu-view-schedule",
+  "newtab-sports-widget-menu-view-upcoming",
+  "newtab-sports-widget-message-day-in-play-body",
+  "newtab-sports-widget-message-day-in-play-title",
+  "newtab-sports-widget-message-survey-body",
+  "newtab-sports-widget-message-survey-cta",
+  "newtab-sports-widget-message-survey-title",
+  "newtab-sports-widget-message-survey-widget-body",
+  "newtab-sports-widget-message-survey-widget-title",
+  "newtab-sports-widget-no-upcoming-matches",
+  "newtab-sports-widget-pagination-dot",
+  "newtab-sports-widget-pagination-next",
+  "newtab-sports-widget-pagination-previous",
+  "newtab-sports-widget-postponed",
+  "newtab-sports-widget-quarter-finals",
+  "newtab-sports-widget-round-16",
+  "newtab-sports-widget-round-32",
+  "newtab-sports-widget-runner-up",
+  "newtab-sports-widget-search-country",
+  "newtab-sports-widget-semi-finals",
+  "newtab-sports-widget-show-less",
+  "newtab-sports-widget-suspended",
+  "newtab-sports-widget-team-name-eliminated",
+  "newtab-sports-widget-team-name-label-",
+  "newtab-sports-widget-team-tbd",
+  "newtab-sports-widget-third-place",
+  "newtab-sports-widget-view-all",
+  "newtab-sports-widget-view-matches",
+  "newtab-sports-widget-watch",
+  "newtab-sports-widget-watch-available-other-regions",
+  "newtab-sports-widget-watch-available-region",
+  "newtab-sports-widget-watch-dialog-close",
+  "newtab-sports-widget-watch-icon",
+  "newtab-sports-widget-watch-stream-free",
+  "newtab-sports-widget-watch-stream-free-paid",
+  "newtab-sports-widget-watch-stream-free-trial",
+  "newtab-sports-widget-watch-stream-paid",
+  "newtab-sports-widget-watch-stream-select-games-only",
+  "newtab-sports-widget-world-cup-champions",
+  "newtab-sports-widget-world-cup-champions-short",
+  "newtab-stocks-widget-menu-button",
+  "newtab-stocks-widget-title",
+  "newtab-widget-lists-menu-button",
+  "newtab-widget-timer-menu-button",
+  "newtabPing",
+  "newtabTrainhopAddon",
+  "nextEndedAt",
+  "nextKickoffDeltaMs",
+  "nextMs",
+  "non-functional",
+  "non-navigating",
+  "non-scheduled",
+  "normalisedPeriod",
+  "normandy-",
+  "normandy-addonrollout",
+  "normandy-addonstudy",
+  "normandy-prefrollout",
+  "notifyNative",
+  "nsIFrameLoader",
+  "o-N",
+  "o-m",
+  "o-w",
+  "oa-b",
+  "oa-g",
+  "oldExperiment",
+  "oldExperiments",
+  "oldGraduationSet",
+  "oldObservers",
+  "oldPromise",
+  "oldStudies",
+  "onBefore",
+  "onEnroll",
+  "onNewPrompt",
+  "onResumeClick",
+  "onSubpanelToggle",
+  "onWatchClick",
+  "openMacSharePreferences",
+  "openMatchSearch",
+  "openSharingPreferences",
+  "open_match_search",
+  "optIn-region-weather-config",
+  "originalPreferences",
+  "originalReason",
+  "os_default",
+  "otherRegionsExpanded",
+  "otherRegionsToggleRef",
+  "other_regions",
+  "out-of-main-process",
+  "outerID",
+  "overrideKeys",
+  "overrideValues",
+  "p-A",
+  "p-m",
+  "page-break",
+  "page_summarization",
+  "paged",
+  "panel-background-color-dimmed",
+  "panel-background-color-dimmed-further",
+  "panel-fieldset",
+  "pastTournamentBounds",
+  "penaltyshootout",
+  "per-key",
+  "per-port",
+  "per-state",
+  "per-status",
+  "permanently-paused",
+  "persistSportsData",
+  "persistent-state",
+  "pickResultView",
+  "pictureinpicture-font-size-label",
+  "pictureinpicture-font-size-large",
+  "pictureinpicture-font-size-medium",
+  "pictureinpicture-font-size-small",
+  "pictureinpicture-subtitles-label",
+  "playIntroVideo",
+  "podium",
+  "podium-champion",
+  "podium-runner-up",
+  "podium-third",
+  "pollIdleMs",
+  "pollLiveMs",
+  "pollMatchDayMs",
+  "pollPregameLeadMs",
+  "pollingState",
+  "post-await",
+  "post-click",
+  "post-loop",
+  "post-match",
+  "pre-composited",
+  "pre-filtered",
+  "pre-kickoff",
+  "pref-conflict",
+  "pref-webrender-intel-rollout-70-release",
+  "prefExperiments",
+  "prefMatchingDefaultCount",
+  "prefRollout",
+  "prefRollouts",
+  "prefSpec",
+  "prefStudies",
+  "prefStudy",
+  "preference-experiment",
+  "preference-experiments",
+  "preference-rollouts",
+  "preferenceBranch",
+  "preferenceBranchType",
+  "preferenceInfo",
+  "preferenceName",
+  "preferenceSpecification",
+  "preferenceType",
+  "preference_rollout",
+  "preference_study",
+  "preferencesWithConflicts",
+  "prefetchedLive",
+  "prefsURI",
+  "pregame",
+  "prevAppliedFilename",
+  "prevLive",
+  "prevLiveIds",
+  "prevPrefType",
+  "previousPreferenceValue",
+  "previously-fetched",
+  "privacyLinkElement",
+  "proactive",
+  "product_name",
+  "promptClicked",
+  "protocolhandlerMailto",
+  "px-tall",
+  "q-2",
+  "q-K",
+  "q-j",
+  "q-l",
+  "q-n",
+  "q-o",
+  "q-q",
+  "q-t",
+  "r-R",
+  "rawLive",
+  "rawMatches",
+  "rawSelectedTeams",
+  "rawTeams",
+  "re-attempt",
+  "re-clamps",
+  "re-fetches",
+  "re-fires",
+  "react-dom-test-utils",
+  "readLibraryImage",
+  "readThumbnail",
+  "readerMode",
+  "reader_mode",
+  "readyPromiseReject",
+  "readyPromiseResolve",
+  "reappears",
+  "rearming",
+  "reconstructs",
+  "recordEndedMatches",
+  "recordOriginalValues",
+  "recordPrefChange",
+  "redact",
+  "redactTileIdForSponsored",
+  "redactTopSitesTileId",
+  "redacts",
+  "refresh_live",
+  "reluctant",
+  "remove-gate",
+  "removeUnenrollListener",
+  "renderFooterButton",
+  "renderMiddle",
+  "reportTelemetrySetting",
+  "reportingEndpointBase",
+  "requestThumbnails",
+  "rescaleImageData",
+  "resetValue",
+  "resolveCelebrationWindowMs",
+  "resolveFreshnessThresholdMs",
+  "resolveNames",
+  "resolvePollIntervalMs",
+  "resolvePregameLeadMs",
+  "resolveWinnerLoser",
+  "resolvedMatchesTab",
+  "responseField",
+  "resultBody",
+  "resultCelebratedRef",
+  "resultCelebrationId",
+  "resultConfettiColors",
+  "resultFrame",
+  "resultHeroTeam",
+  "resultTriggerId",
+  "resultViewReady",
+  "resultsFollowedOnly",
+  "resultsLoadMoreExhausted",
+  "resultsLoadMoreLoading",
+  "resultsPanelRef",
+  "resultsSentinelRef",
+  "resultsStatusL10nId",
+  "retentionMs",
+  "revokeThumbnailUrls",
+  "rolled-back",
+  "rollout-doh-beta-rollout-to-all-us-desktop-users-v2-beta-74-80-bug-1613489",
+  "rollout-doh-nightly-rollout-to-all-us-desktop-users-nightly-74-80-bug-1613481",
+  "rollout-doh-us-staged-rollout-to-all-us-desktop-users-release-73-77-bug-1586331",
+  "rolloutPrefsChanged",
+  "runner-up",
+  "runnerUp",
+  "s-E",
+  "sa-1",
+  "sa-2",
+  "safeStreamUrl",
+  "saveStartupPrefs",
+  "save_teams",
+  "savedWidgetState",
+  "scaleMissingThumbnails",
+  "scaledThumbnails",
+  "scheduleNext",
+  "scroll-back",
+  "scroll-fade",
+  "scroll-off-and-back",
+  "scroll-trigger",
+  "selectByFirstLetter",
+  "selectedTeams",
+  "selectedTeamsSet",
+  "sendAttributionRequest",
+  "sendLibraryThumbnails",
+  "send_attribution_request",
+  "sentinelRef",
+  "separately-navigable",
+  "sessionrestore_interstitial",
+  "setAIButtonAriaLabel",
+  "setCelebrationColors",
+  "setCelebrations",
+  "setFollowedOnly",
+  "setIsWidgetVisible",
+  "setLiveEl",
+  "setLiveRefreshCoolingDown",
+  "setLiveRefreshSpinning",
+  "setOtherRegionsExpanded",
+  "setResolved",
+  "setSelectedTeams",
+  "setShowResultsList",
+  "setShowUpcomingList",
+  "setTbdName",
+  "setUserDataDirectory",
+  "setWatchLiveOpen",
+  "set_default",
+  "set_local_default",
+  "set_os_default",
+  "set_os_default_error",
+  "set_os_default_impossible",
+  "settings-pref",
+  "settingsURI",
+  "shape-validating",
+  "shapeMode",
+  "share-macos-provider",
+  "share-more-button",
+  "shareName",
+  "shareOnMac",
+  "share_macosx_more",
+  "shield-study-ended",
+  "shootout",
+  "shouldFetchNow",
+  "shouldSaveRollout",
+  "shouldShowResultView",
+  "showResultView",
+  "showResultsList",
+  "showSummarizeWarning",
+  "showUpcomingList",
+  "shown_many_crashes",
+  "shown_many_crashes_old_session",
+  "shown_old_session",
+  "single-card",
+  "single-preference",
+  "slated",
+  "smartScores",
+  "smartWeights",
+  "smartblockEmbedReplaced",
+  "smartblockToggleClicked",
+  "smartblockembedsShown",
+  "someEnded",
+  "someStarted",
+  "sortFollowedFirst",
+  "sortedCurrent",
+  "sortedNext",
+  "sortedPrevious",
+  "sortedTeams",
+  "sourceBranch",
+  "sourcePrefType",
+  "sourcePrefix",
+  "sphinx2027h1",
+  "sphinx2027h2",
+  "sports-",
+  "sports-back-button",
+  "sports-body",
+  "sports-buttons-wrapper",
+  "sports-cancel-button",
+  "sports-celebration",
+  "sports-celebration-border-in",
+  "sports-celebration-border-out",
+  "sports-celebration-confetti",
+  "sports-celebration-confetti-defs",
+  "sports-celebration-confetti-piece",
+  "sports-celebration-copy",
+  "sports-celebration-effects",
+  "sports-celebration-firework",
+  "sports-celebration-firework-spark",
+  "sports-celebration-fireworks",
+  "sports-celebration-headline",
+  "sports-celebration-illustration",
+  "sports-celebration-restore-view-all",
+  "sports-celebration-ring",
+  "sports-celebration-sparkle",
+  "sports-celebration-sparkle--lg",
+  "sports-celebration-sparkle--md",
+  "sports-celebration-sparkle--sm",
+  "sports-celebration-sparkles",
+  "sports-celebration-stroke",
+  "sports-celebration-stroke-orbit",
+  "sports-celebration-stroke-track",
+  "sports-celebration-subhead",
+  "sports-context-menu",
+  "sports-context-menu-button",
+  "sports-context-menu-wrapper",
+  "sports-country-search",
+  "sports-done-button",
+  "sports-follow-state",
+  "sports-follow-teams",
+  "sports-follow-teams-btn",
+  "sports-follow-teams-list",
+  "sports-follow-teams-row",
+  "sports-follow-teams-title",
+  "sports-followed-only-toggle",
+  "sports-intro",
+  "sports-intro-lede",
+  "sports-intro-title",
+  "sports-intro-video",
+  "sports-intro-wrapper",
+  "sports-key-dates",
+  "sports-key-dates-item",
+  "sports-key-dates-list",
+  "sports-live-pagination",
+  "sports-live-pagination-dot",
+  "sports-live-pagination-dots",
+  "sports-live-pagination-next",
+  "sports-live-pagination-prev",
+  "sports-live-refresh-button",
+  "sports-live-refresh-spin",
+  "sports-live-scores",
+  "sports-match-code",
+  "sports-match-date",
+  "sports-match-flag",
+  "sports-match-flag-check",
+  "sports-match-flag-tbd",
+  "sports-match-flag-wrapper",
+  "sports-match-live",
+  "sports-match-live-footer",
+  "sports-match-result",
+  "sports-match-result-footer",
+  "sports-match-row",
+  "sports-match-row-",
+  "sports-match-row-list",
+  "sports-match-row-medium",
+  "sports-match-row-placeholder",
+  "sports-match-team",
+  "sports-match-time",
+  "sports-match-upcoming",
+  "sports-match-vs",
+  "sports-matches",
+  "sports-matches-list",
+  "sports-matches-list-section",
+  "sports-matches-tab",
+  "sports-matches-tab-panel",
+  "sports-matches-tabs",
+  "sports-matches-view",
+  "sports-now-header",
+  "sports-now-tab",
+  "sports-podium",
+  "sports-podium-surface",
+  "sports-result-card",
+  "sports-result-card-",
+  "sports-result-card-champion",
+  "sports-result-card-large",
+  "sports-result-card-medium",
+  "sports-result-card-third",
+  "sports-result-final",
+  "sports-result-final-label",
+  "sports-result-flag",
+  "sports-result-flag-wrapper",
+  "sports-result-mascot",
+  "sports-result-mascot-",
+  "sports-result-mascot-champion",
+  "sports-result-mascot-podium",
+  "sports-result-mascot-third",
+  "sports-result-name",
+  "sports-result-placement",
+  "sports-result-surface",
+  "sports-result-team",
+  "sports-result-team-",
+  "sports-result-team-podium-champion",
+  "sports-result-team-podium-runner-up",
+  "sports-result-team-podium-third",
+  "sports-result-text",
+  "sports-results-load-more-sentinel",
+  "sports-results-loading-more",
+  "sports-score-away",
+  "sports-score-home",
+  "sports-score-penalty",
+  "sports-score-pill",
+  "sports-score-pill-",
+  "sports-score-pill-now",
+  "sports-score-pill-results",
+  "sports-section-label",
+  "sports-section-label-live",
+  "sports-section-label-live-pulse",
+  "sports-size-submenu",
+  "sports-team-flag",
+  "sports-team-name",
+  "sports-title-wrapper",
+  "sports-upcoming-empty-info",
+  "sports-upcoming-empty-info-icon",
+  "sports-upcoming-load-more-sentinel",
+  "sports-upcoming-loading-more",
+  "sports-view-all",
+  "sports-view-matches",
+  "sports-watch-live-button",
+  "sports-widget-match-status",
+  "sportsCelebrations",
+  "sportsData",
+  "sportsWidget",
+  "sportsWidget-prefixed",
+  "sportsWidgetCelebrationsEnabled",
+  "sportsWidgetCelebrationsWindowMs",
+  "sportsWidgetData",
+  "sportsWidgetEnabled",
+  "sportsWidgetLiveEnabled",
+  "sportsWidgetLiveEndpoint",
+  "sportsWidgetMatchesEndpoint",
+  "sportsWidgetPollIdleMs",
+  "sportsWidgetPollLiveMs",
+  "sportsWidgetPollMatchDayMs",
+  "sportsWidgetPollPregameLeadMs",
+  "sportsWidgetSize",
+  "sportsWidgetState",
+  "sportsWidgetTeamsEndpoint",
+  "sportsWidgetVisible",
+  "sportsWidgetWatchLiveEndpoint",
+  "sports_feed",
+  "sportsfeed",
+  "stageContent",
+  "stageL10nId",
+  "stageLabels",
+  "start-ref",
+  "startObserver",
+  "startsWithLetter",
+  "status_types",
+  "stop-on-update",
+  "stopLive",
+  "stopLiveRefreshSpin",
+  "stopObserver",
+  "storeThumbnail",
+  "story-card",
+  "stream_click",
+  "strippedHeadline",
+  "structuredIngestion",
+  "studyEndDate",
+  "studyPrefsChanged",
+  "studyStartDate",
+  "styleLength",
+  "sub-branch",
+  "sub-case",
+  "sub-feature",
+  "sub-state",
+  "subframeRegexps",
+  "subtitle-grid",
+  "subtitles-toggle-label",
+  "syncThumbnailUrls",
+  "systemFontInfoData",
+  "systemFontInfoLength",
+  "system_default",
+  "t-S",
+  "t-b",
+  "t-k",
+  "tabAnimationsInProgress--",
+  "tabGroupCreateDetail",
+  "tabToAdd",
+  "tabbrowser-menuitem-close",
+  "tabbrowser-menuitem-close-tab",
+  "targetBranch",
+  "targetPrefType",
+  "tasksURI",
+  "tbdName",
+  "tbdTeamName",
+  "teamColorsByKey",
+  "teamKey",
+  "teamName",
+  "teamRegions",
+  "teamsEndpoint",
+  "teamsResult",
+  "teams_",
+  "teams_endpoint_not_allowlisted",
+  "temporaryErrorDeadline",
+  "therollout",
+  "third-place",
+  "thumbBuffer",
+  "thumbnailPath",
+  "thumbnailUrls",
+  "tileIdRedactedForSponsored",
+  "timeToPregame",
+  "titleSpan",
+  "titleStyle",
+  "toggle_followed_only",
+  "too-soon",
+  "toolbar-button-back-2",
+  "toolbar-button-firefox-view-2",
+  "toolbar-button-forward-2",
+  "toolbar-button-reload",
+  "toolbar-button-stop",
+  "toolbar-button-stop-reload",
+  "toolbar-switcher-customizable-label",
+  "tournament",
+  "tournamentDecided",
+  "tournamentStarted",
+  "trackingURL",
+  "trainhopAddonXPIVersion",
+  "triggerResultCelebration",
+  "triggered_externally",
+  "trustable",
+  "u-4",
+  "u-5",
+  "u-i",
+  "u-z",
+  "ultrawide",
+  "undecided",
+  "undecided-team",
+  "undid",
+  "unfollowed",
+  "uninstalled-sideload",
+  "unmapped",
+  "unobserves",
+  "unverifiedLabel",
+  "upcomingFollowedOnly",
+  "upcomingId",
+  "upcomingLoadMoreExhausted",
+  "upcomingLoadMoreLoading",
+  "upcomingPanelRef",
+  "upcomingSentinelRef",
+  "updateMany",
+  "updatePollingStateFromMatches",
+  "updateSessionStoreFromTablistener",
+  "use-sync-external-store",
+  "useLoadMoreSentinel",
+  "useLocalizedTeamNames",
+  "useTbdTeamName",
+  "v-g",
+  "v-i",
+  "v-j",
+  "v2Experiments",
+  "view_key_dates",
+  "view_matches",
+  "view_results",
+  "view_upcoming",
+  "viewerBase",
+  "viewerBaseURL",
+  "w-E",
+  "w-Y",
+  "wa-m",
+  "wantedThumbnails",
+  "wantsThumbnails",
+  "watch-links",
+  "watch-live",
+  "watch-live-modal-chevron",
+  "watch-live-modal-close",
+  "watch-live-modal-content",
+  "watch-live-modal-dialog",
+  "watch-live-modal-entitlement",
+  "watch-live-modal-header",
+  "watch-live-modal-list",
+  "watch-live-modal-loading",
+  "watch-live-modal-other-regions",
+  "watch-live-modal-other-regions-toggle",
+  "watch-live-modal-play",
+  "watch-live-modal-product",
+  "watch-live-modal-region",
+  "watch-live-modal-region-title",
+  "watch-live-modal-row",
+  "watch-live-modal-row-link",
+  "watch-live-modal-row-text",
+  "watch-live-modal-scroll",
+  "watch-live-modal-separator",
+  "watch-live-modal-title",
+  "watchLive",
+  "watchLiveEndpoint",
+  "watchLiveOpen",
+  "watch_live_modal",
+  "wcs",
+  "weak-referenced",
+  "weightLength",
+  "wholesale-replace",
+  "wholesale-replaces",
+  "widget-survey",
+  "widget-worldcup",
+  "widgetSource",
+  "widgetState",
+  "widgetStyle",
+  "window-card-title",
+  "windowMs",
+  "winnerKey",
+  "winningFeature",
+  "withLiveBadge",
+  "withMockExperiments",
+  "withStudies",
+  "withTestMock",
+  "worldCup",
+  "worldcup-",
+  "wrappedTestFunction",
+  "writePromises",
+  "writeThumbnail",
+  "x-S",
+  "x-X",
+  "x-o",
+  "x-z",
+  "xpiHash",
+  "xpiHashAlgorithm",
+  "xpiUrl",
+  "your_region",
+  "z-A",
+  "z-b",
+  "z-c",
+  "za-ca"
+ ],
+ "ccss_hits": {
+  "--background-color-dimmed": [
+   "css/generalui/nova_classic_appearance.css"
+  ],
+  "--input-text-border-radius": [
+   "css/generalui/nova_classic_appearance.css",
+   "css/generalui/nova_classic_appearance_content.css"
+  ],
+  "--input-text-icon-size": [
+   "css/generalui/nova_classic_appearance.css",
+   "css/generalui/nova_classic_appearance_content.css"
+  ],
+  "--urlbarView-favicon-margin-end": [
+   "css/generalui/nova_classic_appearance.css"
+  ],
+  "--urlbarView-favicon-margin-start": [
+   "css/generalui/nova_classic_appearance.css"
+  ],
+  "--urlbarView-icon-margin-end": [
+   "css/generalui/nova_classic_appearance.css",
+   "css/generalui/nova_classic_appearance_extra.css"
+  ],
+  "--urlbarView-icon-margin-start": [
+   "css/generalui/nova_classic_appearance.css",
+   "css/generalui/nova_classic_appearance_extra.css"
+  ],
+  "--urlbarView-labeled-row-label-top": [
+   "css/generalui/nova_classic_appearance.css"
+  ],
+  "--urlbarView-labeled-row-margin-top": [
+   "css/generalui/nova_classic_appearance.css"
+  ],
+  "--urlbarView-labeled-tip-margin-top-extra": [
+   "css/generalui/nova_classic_appearance.css"
+  ],
+  "--urlbarView-margin-inline": [
+   "css/generalui/nova_classic_appearance.css"
+  ],
+  "--urlbarView-padding": [
+   "css/generalui/nova_classic_appearance.css"
+  ],
+  "--urlbarView-result-button-background-opacity": [
+   "css/generalui/nova_classic_appearance.css"
+  ],
+  "--urlbarView-result-button-selected-background-color": [
+   "css/generalui/nova_classic_appearance.css"
+  ],
+  "--urlbarView-result-button-selected-color": [
+   "css/generalui/nova_classic_appearance.css"
+  ],
+  "--urlbarView-row-gutter": [
+   "css/generalui/nova_classic_appearance.css"
+  ],
+  "--urlbarView-row-padding-inline": [
+   "css/generalui/nova_classic_appearance.css"
+  ],
+  "--urlbarView-small-font-size": [
+   "css/generalui/nova_classic_appearance.css"
+  ]
+ }
+}
