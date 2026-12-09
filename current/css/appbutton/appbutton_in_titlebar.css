@@ -341,3 +341,8 @@ panel[id="appMenu-popup"][type="arrow"][side="bottom"] {
 	}
 
 }
+
+/* windows without the app menu button (Fx160+ mini window, first run of an AI window): keep it hidden */
+#main-window:is([mini-window], [ai-window][aiwindow-first-run]) #PanelUI-button {
+  display: none !important;
+}
