@@ -95,6 +95,23 @@
     --panel-item-button-border-radius: var(--panel-menuitem-border-radius) !important;
     --panel-item-button-margin: var(--panel-menuitem-margin) !important;
   }
+  /* its separators: without Nova a line under the heading and one before the settings item; Nova
+     builds the list without the first and with one more between the engines and the local
+     sources. Hide that one and draw the line under the heading where the separator stands */
+  .searchmode-switcher-panel-list > hr.searchmode-switcher-panel-installed-engine-separator:not(.searchmode-switcher-panel-footer-separator) {
+    display: none !important;
+  }
+  .searchmode-switcher-panel-list > .searchmode-switcher-panel-description {
+    position: relative !important;
+    margin-block-end: calc(2 * var(--panel-separator-padding-block) + var(--border-width)) !important;
+  }
+  .searchmode-switcher-panel-list > .searchmode-switcher-panel-description::after {
+    content: "" !important;
+    position: absolute !important;
+    inset-inline: 0 !important;
+    top: calc(100% + var(--panel-separator-padding-block)) !important;
+    border-block-start: var(--border-width) solid var(--panel-separator-color) !important;
+  }
 
 }
 
