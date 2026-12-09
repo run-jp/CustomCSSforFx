@@ -76,6 +76,8 @@ python3 -I tools/visual/compare.py --a "$run/capture-a" --b "$run/capture-b" --o
 | メニュー、ツールバーボタン、アドレスバー、サイドバー | `menus`、`buttons`、`urlbar`、`sidebar-bars` |
 | クラシック風、半透明、複数オプションの併用 | `winclassic`、`transparent`、`my-local-setup` |
 
+オプションをすべて無効にするケース(`bare`、`my-local-setup`)でも、Nova のモジュール(`nova_classic_appearance*.css`)は有効のまま撮ります。どのオプションの組み合わせでも Nova 有効の見た目を Nova 無効と同じにするためのモジュールなので、外すと Nova 有効と無効の比較が Nova そのものの差になります。
+
 ケースによって、アプリメニュー、右クリックメニュー、ブックマークのサブメニュー、アドレスバー候補、サイドバーなど、撮影される画面が異なります。設定とアドオン画面（`userContent.css`）は `default`、`dark`、`alpenglow` で撮影します。必要な画面がなければ下の個別撮影または手動確認で補います。撮影を追加するときは `shoot_case.py` の `SCENES` と `compare.py` の `scene_order` を参照します。撮影ツールを修正した場合は、同じ構成を 2 回撮り、比較の再現性を確認します。プロファイルの作り方を変えたときは、同じ版・同じリビジョンを `--no-template` ありとなしで撮って比べ、差がないことも確かめます。
 
 #### 状態によってだけ出る項目

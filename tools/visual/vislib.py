@@ -238,7 +238,8 @@ def _opt_path(n):
 def install_ccss(rev, profile, enable=(), disable=(), disable_all=False):
     """Exports current/ of the repository at `rev` into <profile>\\chrome and toggles @import lines
     of userChrome.css and userContent.css (an option is looked up in both; disable_all only touches
-    userChrome.css). Returns the log lines."""
+    userChrome.css and keeps the Nova modules, which keep the look without Nova under every option
+    set). Returns the log lines."""
     chrome = os.path.join(profile, 'chrome')
     if os.path.exists(chrome):
         shutil.rmtree(chrome)
@@ -255,7 +256,7 @@ def install_ccss(rev, profile, enable=(), disable=(), disable_all=False):
             texts[name] = f.read()
     log = []
     if disable_all:
-        pat = re.compile(r'(?m)^(@import "\./css/[^"]*\.css";)')
+        pat = re.compile(r'(?m)^(@import "\./css/(?!generalui/nova_classic_appearance)[^"]*\.css";)')
         log.append(f'disable all: {len(pat.findall(texts["userChrome.css"]))}')
         texts['userChrome.css'] = pat.sub(r'/* \1', texts['userChrome.css'])
 

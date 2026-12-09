@@ -20,7 +20,7 @@ CASES = [
     dict(name='alpenglow', theme='firefox-alpenglow@mozilla.org', scenes=['Core', 'aboutpages'],
          why='A theme with images and its own colors (lwtheme). Many CCSS rules have :-moz-lwtheme variants.'),
     dict(name='bare', disable_all=True, scenes=['Core'],
-         why='Every option off: only the config variables and the base rules. Shows what CCSS itself changes.'),
+         why='Every option off: only the config variables, the base rules and the Nova modules. Shows what CCSS itself changes.'),
     dict(name='tabs-photon', disable=['classic_squared_tabs', 'tab_close_always_visible'],
          enable=['default_tabs_photon', 'tab_close_show_on_hover_only'], scenes=['Core'],
          why='Firefox-style tabs instead of the classic squared ones; the tab-style files break most often.'),
@@ -75,7 +75,7 @@ CASES = [
                  'urlbar_icons_aero_appearance', 'starbutton_popup_preview_image_hidden', 'starbutton_alternative_icon_v2',
                  'megabar_expanding_breakout_disabled', 'urlbar_background_old_colors', 'ac_popup_megabar_url_and_title_50percent_width',
                  'ac_popup_megabar_compact_results', 'ac_popup_megabar_search_engines_hidden'],
-         why='A real-world option set (only the shipped options, not the personal CSS at the end), with the menu bar shown.'),
+         why='A real-world option set (only the shipped options and the Nova modules, not the personal CSS at the end), with the menu bar shown.'),
 ]
 
 NAMES = [c['name'] for c in CASES]
