@@ -51,6 +51,11 @@
   margin-top: 4px !important;
 }
 
+/* taskbar tab windows have no tab strip: make room for the button before the site icon */
+:root[taskbartab][customtitlebar] #taskbar-tabs-favicon {
+  margin-inline-start: var(--appbutton_in_titlebar) !important;
+}
+
 /* appbutton */
 :is(#main-window, :root[taskbartab]):is([customtitlebar]) #PanelUI-button {
   appearance: none !important;
