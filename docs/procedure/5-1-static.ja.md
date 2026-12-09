@@ -20,6 +20,18 @@ tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 
 | CustomCSSforFx の画像や CSS への参照切れ | `refcheck.txt`。コメントで無効になっている選択肢も対象 |
 | Firefox の画像や CSS(`chrome://`、`resource://`)への参照切れ | `python3 -I tools/visual/chromeurls.py --fx <N+1>-en`。N+1 の Firefox で各アドレスを開き、開けないものを出す。コメントの中も対象 |
 
+#### Nova 無効の見た目と設定の確認
+
+版ごとに最初に、N+1 のソースと Firefox で次を確かめ、作業メモに書きます。
+
+- Nova 無効の CSS が残っているか:`browser/themes/shared/urlbar/view-proton.css` があり、`browser/themes` と `toolkit/themes` に `-moz-pref("browser.nova.enabled")` の分岐があること。`nova_classic.py` は、どちらもない木では止まる。
+- `browser.nova.enabled` を `false` にできるか:N+1 の Firefox で `false` にして、Nova 無効の見た目になること(設定がロックされていないこと)。
+
+なくなっていたときは、次のとおりにします。
+
+- Nova 無効の CSS がない:`nova_classic.py` には、それが残っている最後の版の木を渡し、その版の値を使い続ける。N+1 で Nova の側に増えた規則は、`--report` の一覧と `cssdiff.txt` で見て、`nova_classic_appearance_extra.css` で扱う。
+- 設定がロックされている:確認用の Firefox だけで、AutoConfig の `unlockPref("browser.nova.enabled")` でロックを外して Nova 無効と比べる。Nova 無効の見た目が Firefox から消えたときは、Nova 無効がある最後の版の撮影と計算済みスタイルを基準にして比べる。
+
 ### 5.2 UI 設定の台帳を更新する
 
 台帳で追うのは、Firefox の UI の切り替えに使われ、正式版の既定値が変わり得る設定（pref）です。新規候補は `prefledger.txt` の `candidates` から拾い、`python3 -I tools/prefscope.py .work/trees/N+1 current <設定名>` の結果で関係する UI とモジュールを確認します。台帳の書式は設定名、タブ、メモです。メモには切り替わる UI と登録時のバージョンを書きます。追記したら静的チェックを再実行します。
