@@ -113,6 +113,15 @@
 }
 */
 
+/* the icon at the size of Firefox's close icon: the find bar's and the popup notifications' close
+   buttons otherwise show the image at its own size (20 to 40px) */
+.close-icon > .toolbarbutton-icon,
+.close-icon > .button-icon,
+.close-icon > .button-box > .button-icon {
+  width: 16px !important;
+  height: 16px !important;
+}
+
 * .close-icon {
   background: unset !important;
   box-shadow: unset !important;
