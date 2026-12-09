@@ -59,7 +59,7 @@
     anchor-name: --ccss-urlbar-row-no-wrap !important;
     box-sizing: border-box !important;
     min-height: var(--urlbarview-favicon-size) !important;
-    padding-inline-start: calc(var(--urlbarView-icon-margin-start) + var(--urlbarview-favicon-size) + var(--urlbarView-icon-margin-end)) !important;
+    padding-inline-start: calc(var(--urlbarview-icon-margin-start) + var(--urlbarview-favicon-size) + var(--urlbarview-icon-margin-end)) !important;
   }
   :where(.urlbarView-row:not(:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url)) > .urlbarView-row-inner:has(> .urlbarView-row-body)) > .urlbarView-favicon {
     position: absolute !important;

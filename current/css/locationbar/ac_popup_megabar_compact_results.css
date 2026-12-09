@@ -5,8 +5,8 @@
 
 /* disable useless space wasting inside popup */
 :root {
-  --urlbarView-margin-block: 0px !important;
-  --urlbarView-margin-inline: 0px !important;
+  --urlbarview-margin-block: 0px !important;
+  --urlbarview-margin-inline: 0px !important;
 }
 
 #urlbar[popover-open] > .urlbarView {

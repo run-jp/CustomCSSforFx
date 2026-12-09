@@ -22,10 +22,10 @@
         margin-top: 2px !important;
 
         &:-moz-locale-dir(ltr) {
-          margin-left: var(--urlbarView-second-line-indent) !important;
+          margin-left: var(--urlbarview-second-line-indent) !important;
         }
         &:-moz-locale-dir(rtl) {
-          margin-right: var(--urlbarView-second-line-indent) !important;
+          margin-right: var(--urlbarview-second-line-indent) !important;
         }
       }
 
@@ -45,7 +45,7 @@
 
         > .urlbarView-action {
           flex-basis: 100% !important;
-          margin-inline-start: var(--urlbarView-second-line-indent) !important;
+          margin-inline-start: var(--urlbarview-second-line-indent) !important;
         }
       }
 
@@ -133,7 +133,7 @@
     flex-wrap: wrap !important;
     appearance: none !important;
     background: unset !important;
-    margin-inline-start: var(--urlbarView-second-line-indent) !important;
+    margin-inline-start: var(--urlbarview-second-line-indent) !important;
   }
 
   .urlbarView-row[type=autofill_origin][has-url]:not([rich-suggestion], [icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) .urlbarView-no-wrap .urlbarView-action,
