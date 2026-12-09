@@ -24,8 +24,23 @@ A = Firefox 158 + `firefox-158-2026-12-09`(`e0116b1`)、B = Firefox 159 + 同じ
      - コンテナーの選択(`container-select`、about:preferences)の項目のアイコンの色、サイドバーの開いているタブのピン留めのボタン、Smart Window(`aiwindow`)の部品:部品の Shadow DOM の中だけで読み込む CSS。158 の決定(部品の Shadow DOM の中だけで使う CSS は当面戻さない)の対象。
      - 横のタブのはみ出しの影:Nova でも同じ規則で変わらない(生成ツールが同じ要素の規則として書き出していただけ)。
   11. **生成ツールの `not (-moz-pref(...))`**:括弧付きの否定を読めず、`@media not {` という壊れた条件を書いていた(about:firefoxview の 2 規則。どちらも `::part()` の規則で、10 で書かなくなった)。読めるように直した(ほかの出力は変わらない)。
-  12. **生成ファイル以外のモジュールの `::part()` と `:host()`**(10 の同じ型):`top_toolbar_colors_tabs_on_top` と `_not_on_top` の `#tabbrowser-arrowscrollbox::part(scrollbutton-up/down)` は効いておらず、タブ列のスクロールボタンが Firefox の色(白い文字の上に灰色 `rgb(91, 91, 102)`)のままだった。Shadow DOM の中の `toolbarbutton:is([part~="scrollbutton-up"], [part~="scrollbutton-down"])` に書き換えた(実機:`fill` が文字の色 `rgb(249, 249, 250)` に。ほかのスクロールの箱のボタンは Firefox が既に `currentColor`)。`addonlists_show_buttons_instead_of_menu_popup` の `:host([badged]) button::after` は、同じ規則の別のセレクターが同じ要素に当たっていて、何にも当たらない部分を消しただけ。`searchbar_glassplus_indicator_hidden` の「+」の印は 155 で注記済み(隠せない)。
+  12. **生成ファイル以外のモジュールの `::part()` と `:host()`**(10 の同じ型):`top_toolbar_colors_tabs_on_top` と `_not_on_top` の `#tabbrowser-arrowscrollbox::part(scrollbutton-up/down)` は効いておらず、タブ列のスクロールボタンが Firefox の色(白い文字の上に灰色 `rgb(91, 91, 102)`)のままだった。Shadow DOM の中の `toolbarbutton:is([part~="scrollbutton-up"], [part~="scrollbutton-down"])` に書き換えた(実機:`fill` が文字の色 `rgb(249, 249, 250)` に。ほかのスクロールの箱のボタンは Firefox が既に `currentColor`)。`addonlists_show_buttons_instead_of_menu_popup` の `:host([badged]) button::after` は、同じ規則の別のセレクターが同じ要素に当たっていて、何にも当たらない部分を消しただけ。13 で書き方を変えた。
+  13. **スクロールボタンの古いセレクター**(12 の同じ型):何にも当たらないスクロールボタンのセレクターが 6 モジュールにあった。159 の DOM には `.scrollbutton-up` / `-down` のクラスを持つ要素がない(id と `part` だけ)。ツールバーの中のスクロールの箱はタブ列と `#pinned-tabs-container` だけ。
+     - `icons_white_icons`:タブ列のスクロールボタンが白くならず、Firefox の灰色 `rgb(91, 91, 102)` のままだった(実機)。Firefox はこのボタンの `fill` を `::part()` で `var(--toolbarbutton-icon-fill)` にする。Shadow DOM の中のボタンでこの変数を `var(--ccss-scrollbutton-fill, currentColor)` にし、タブ列の箱で `--ccss-scrollbutton-fill` を白にした。ほかの箱のボタンはこの変数を読まない(Firefox が `currentColor` で塗る)。フォールバックなしでは、変数のない箱で値が無効になり黒くなる(実機で確認)。
+     - `top_toolbar_colors_tabs_on_top` / `_not_on_top`:12 の書き換え(`fill: currentColor` をすべての箱のボタンに)をこの方法に変え、テーマのないときだけ文字の色にした(元のセレクターの条件)。テーマ(Alpenglow)では Firefox の色のまま。`:root … #scrollbutton-up` と `arrowscrollbox > .scrollbutton-up` は消した。
+     - `icons_colorized`(タブ列以外のツールバーのスクロールボタン。そこにスクロールの箱はない)、`buttons_on_bookmarks_toolbar_old_size_and_appearance` と `buttons_on_navbar_huge_48px_size`(アイコンの幅を戻す規則。戻す元の規則がメニューの Shadow DOM の中に届かない):消した。
+     - 実機(タブ 45 枚):`icons_white_icons` で白(B は灰色)、`top_toolbar_colors_*` で文字の色(テーマなし)、両方で文字の色、テーマでは Firefox の色、メニューのスクロールボタンは B と同じ。寸法の 2 モジュールは B と同じ。
+  14. **クラスとして使われない名前**(13 の同じ型。`deadcheck.py --kind` で全モジュールを洗い出し、実機の DOM で要素が 0 を確かめた):
+     - `.tabs-newtab-button`(タブの 8 モジュール。`#tabs-newtab-button` と並べた `:is()` の中だけ):消した(詳細度は変わらない)。
+     - `#tabbrowser-tabs > .tabbrowser-arrowscrollbox`(`classic_squared_tabs`、`_australized` の最小の高さ):消した。今の `#tabbrowser-arrowscrollbox` に書き換えると、縦のタブで Firefox の最小の高さ(タブ 3 枚分)を打ち消す。横では最小の高さは `auto` で要らない。
+     - `.chevron`(`bookmarks_toolbar_multiple_lines` で隠し、`addonbar_move_bookmarks_toolbar_to_bottom` で表示に戻す):消した。複数段では Firefox が `#PlacesChevron` を折りたたむ(実機:`collapsed="true"`、ツールバー 66px、90 件)。
+     - `.navigation`(`preferences_alternative_appearance_aero`):消した。about:preferences の左の一覧(`moz-page-nav#categories`)は透明で、後ろの `#preferences-stack` の色(`#edf6ff`)になる(実機で B と同じ)。
+     - `:not(.file)`(識別ボックスの色と錠前のアイコンの 8 モジュール):`file` のクラスは 152 で消え、159 は file: のページでも錠前のアイコンが `secure`。常に真なので消した(実機:file: のページの色は B と同じ)。
+     - `.unified-extensions-item-open-menu`(`overflow_menu_horizontal_remove_text`。オーバーフローメニューの拡張機能の項目のメニューボタン):規則ごと消した。159 では拡張機能のボタンをオーバーフローメニューに置けず(`addWidgetToArea` が拒む)、はみ出したボタンは拡張機能のパネル(`#overflowed-extensions-list`)に入る。
+     - `nova_classic_appearance` の 6 名(`.PanelUI-tabitem-container` など)は、Firefox が `setAttribute("class", …)` や `classList: […]` で付けるクラス。ツールを直して出なくなった。
+  15. **`searchbar_glassplus_indicator_hidden` の新しい検索バーの「+」の印**:Firefox は検索モード切り替えのボタンの内側の `span.button-background[part~="button"]` の `::after` に描く(`::part(button)::after`)。検索バーの切り替え(`.urlbar[sap-name="searchbar"] .searchmode-switcher[addengines]`)で `--ccss-glassplus-indicator-visibility: hidden` を渡し、内側の `::after` の `visibility` をこの変数(フォールバックは `inherit`)にした。実機:検索バーの「+」は `hidden`、アドレスバーの切り替えの「+」、`#ai-action-button` の矢印、ほかの 20 個の `moz-button` の `::after` は B と同じ。Smart Window の部品の `::after`(`.sw-prompt-button`)も `visibility` を指定していないので、フォールバックで変わらない。
   8. **既定構成 A の画面全体のピンクの色かぶり**:撮影の揺れ。同じ版・同じタグで `default` を撮り直すと(`a2-en`)色かぶりはなく、最初の A とは画面全体が違う(ツールバーが壁紙の色を透かした色になっていた)。CSS の崩れではない。
+- **ツール(2)**:`deadcheck.py` は名前がツリーのどこかにあれば「ある」と数えるので、id と `part` にだけある `scrollbutton-up` をクラスとして見逃した。`--kind` を足し、クラスとして使われていない名前の `.クラス` を出すようにした(`prune_dead.py` は `class <名前>` で id を残してクラスだけ消す)。Shadow DOM の外から中を指すセレクターは静的には分からないので、`selector_check.js` が実機のウィンドウの Shadow DOM で調べて `shadow-cross` に出すようにした(修正前のコミットで `top_toolbar_colors_*` の 4 件、修正後 0 件)。手順書 5.4、5.5 と付録に規則を足した。
 - **ツール**:`tools/undefvarcheck.py` が、生成した Nova のモジュールの古い名前の宣言を定義に数え、未定義の参照を見逃していた。生成ファイルの宣言を数えないようにした(古いファイルで 13 件 → 26 件。`ac_popup_megabar_title_and_url_two_lines` と `extra` の参照も出る)。手順書 5.5 に規則を足した。
 - **Nova の設定**:159 の `firefox.js` は `pref("browser.nova.enabled", true)` でロックなし。159 のソースに Nova 無効の分岐(`@media not -moz-pref("browser.nova.enabled")`)が 81 か所残る。Nova 無効の撮影(`--pref browser.nova.enabled=false`)も撮れた。162 のロックは既知。
 
@@ -42,6 +57,9 @@ A = Firefox 158 + `firefox-158-2026-12-09`(`e0116b1`)、B = Firefox 159 + 同じ
 | 8 | 検索モード切り替えの一覧の区切り線(崩れ 10) | `nova_classic_appearance_extra` | `52e4ba2` |
 | 9 | Firefox View の「最近閉じたタブ」の空の表示の余白(崩れ 10)。新しいモジュールと `userContent.css` の読み込み | `nova_classic_appearance_content_extra`、`userContent.css` | `10ed76b` |
 | 10 | タブ列のスクロールボタンの色の `::part()` を Shadow DOM の中のセレクターに、about:addons の `:host()` を削除(崩れ 12) | `top_toolbar_colors_tabs_on_top`、`_not_on_top`、`addonlists_show_buttons_instead_of_menu_popup` | `99a1f03` |
+| 11 | タブ列のスクロールボタンの色を変数で渡す、何にも当たらないスクロールボタンのセレクターを消す(崩れ 13) | `icons_white_icons`、`icons_colorized`、`top_toolbar_colors_tabs_on_top`、`_not_on_top`、`buttons_on_bookmarks_toolbar_old_size_and_appearance`、`buttons_on_navbar_huge_48px_size` | `139a32d` |
+| 12 | クラスとして使われない名前の規則を消す(崩れ 14) | タブの 8 モジュール、識別ボックスの 8 モジュール、`bookmarks_toolbar_multiple_lines`、`addonbar_move_bookmarks_toolbar_to_bottom`、`preferences_alternative_appearance_aero`、`overflow_menu_horizontal_remove_text` | `0669048`、`b8f7342` |
+| 13 | 新しい検索バーの「+」の印を変数で隠す(崩れ 15) | `searchbar_glassplus_indicator_hidden` | `085419a` |
 | 4 | about:addons のカードの余白を `moz-card` の内側から外側に戻す:`--card-padding: 0`、`--card-gap-article: 0`、`box-sizing: content-box`、158 の `.card` と同じ `padding: calc(var(--space-large) - 1px)`(展開時は下を 0)。`:where()` で詳細度を 0 にし、各モジュールの余白の指定を前と同じに効かせる(崩れ 6) | `addons_manager_alternative_appearance`、`addonlists_compact`(`_more_compact` が読み込む)、`addonlists_show_buttons_instead_of_menu_popup_compact_view`、`_more_compact_view` | `a36b625` |
 
 ## 実機確認
@@ -89,15 +107,34 @@ A = Firefox 158 + `firefox-158-2026-12-09`(`e0116b1`)、B = Firefox 159 + 同じ
 
 同じ型の洗い出し:`samepattern.py firefox-158-2026-12-09..a36b625` の「消えた名前」は、生成ファイルにだけ残る 159 にもある名前(`#searchbar`、`--chrome-box-shadow` など)と、どこにも残らない古い名前だけ。`.card` を使うモジュールは about:addons の 8 個と `aboutnewtab/dark_appearance`。新しいタブページの `.card` は 159 でも `div` のままで影響なし。about:addons のカードに余白・高さを付けるのは修正した 4 ファイル(と読み込む側)だけ。Nova だけの `content` の宣言で 159 に増えたのは `.tab-group-row-icon` だけ。改名表は、新しい名前が 159 のツリーにあることを全行で確かめた(`--input-text-color` を誤って入れていたのを `oldvars.py` で見つけて外した)。
 
+### 3 回目の修正(`139a32d`〜`085419a`)の確認
+
+撮影は作業フォルダーの `run-159fix3`(C3 = 159 + `085419a`)。
+
+| 確認 | 結果 |
+| --- | --- |
+| タブ列のスクロールボタン(タブ 45 枚) | `icons_white_icons` は B で灰色(rgb(91,91,102))、C3 で白。`top_toolbar_colors_tabs_on_top`/`_not_on_top` は C3 で文字の色。Alpenglow(`lwtheme`)では `top_toolbar` が Firefox の色、`icons_white_icons` と重ねると白。メニューの上下のボタンと大きさを変えるモジュールは B と同じ |
+| クラスとして使われない名前(`.chevron`、`.file`、`.navigation` など) | 実機の DOM に該当クラスの要素は 0。外した規則のモジュールは B と C3 で見た目が同じ(複数行のブックマークツールバーのシェブロンは畳まれたまま、`file:` のページの鍵の色、aero の設定ページの背景) |
+| 新しい検索バーの「+」の印 | C3 で検索バーの切り替えボタンの「+」が `visibility: hidden`。アドレスバーの切り替えボタンの「+」、Smart Window のボタンの `::after`、ほかの `moz-button` 20 個は B と同じ |
+| 撮影 C2 → C3(全 15 構成、en・ja、Nova 無効 en、設定を有効にした ja) | 差は about:addons の文字のアンチエイリアス(同じリビジョンでも出る揺れ)と、Nova 無効の `tabs-multirow` の `securepage` の読み込み中のタブのファビコン(63px)だけ。設定を有効にした ja は差なし |
+| B → C3、Nova 無効 → 有効(C3) | 型は C2 と同じ |
+| `scene.py suite`(C2 → C3) | 11 測定すべて同じ |
+| `menu_sweep.py`(C3、en・ja) | `out of line: 0` |
+| `selector_check.js`(C3) | `selector-check: 0`、`shadow-cross: 0` |
+| `styleprobe.py`(`default`、B → C3) | 702 識別子、352 組で差 0。B だけの識別子 8 個は外した名前、C3 だけの 6 個は新しい規則と書き換えた規則の識別子 |
+| 静的チェック(`085419a`) | `check-step.sh` 完走(`.work/out/firefox-159-fix3`)。`oldvars.py` 0、`undefvarcheck.py` 0、`deadcheck.py --markup` で 159 で増えた名前 0(158 の一覧の部分集合)、`deadcheck.py --kind` 0、`private_window_guard.py --check` 0、`syntaxcheck.js` で規則が減ったのは規則を消した 5 ファイルだけ |
+
+同じ型の洗い出し(3 回目):`samepattern.py firefox-158-2026-12-09..085419a` で残る `#scrollbutton-up`/`-down`(`classic_squared_tabs`、`default_tabs_photon`、`popup_menupopup_with_scrollbars` など)は、影の木の中で完結する id の規則か、影の木の中の `link` からの兄弟の結合子で、影の木の境界をまたがない(`shadow-cross` 0)。`.scrollbutton-*` のクラスと境界をまたぐ規則は全モジュールで 0 件。
+
 ## 未確認・判断待ち
 
-- **縦のタブのはみ出しの影**(Nova 有効):判断待ち((a) 継承する変数で縦のタブだけ戻す/(b) 戻さない)。推奨の (a) を `d768510` で実装し、実機で確かめた(Nova 無効と影の計算値が同じ、`mask-image: none`、Nova 有効の未修正は上下に濃い白い影)。(b) になったら `d768510` を外す。
-- **疑い(未対応):スクロールボタンの古いセレクター**:12 の洗い出しで、何にも当たらないスクロールボタンのセレクターが 7 モジュールにまとまって見つかった。`.scrollbutton-up` / `.scrollbutton-down` のクラス(159 の要素は `id` だけ。`icons_colorized`、`icons_white_icons`、`buttons_on_bookmarks_toolbar_old_size_and_appearance`、`buttons_on_navbar_huge_48px_size`)、`:root … #scrollbutton-up` のように Shadow DOM の外から中を指すもの(`top_toolbar_colors_tabs_on_top` / `_not_on_top`)、`arrowscrollbox > .scrollbutton-up`。`deadcheck.py` は `scrollbutton-up` を JS の名前として「ある」と数えるので出ない。直すべき見た目(色や大きさ)があるかを実機で確かめて、この版で直す。
+- **縦のタブのはみ出しの影**(Nova 有効):(a) 継承する変数で縦のタブだけ戻す、に決まった。`d768510` を残す。
 - **Firefox View の「最近閉じたタブ」の空の表示**(崩れ 10):余白を戻すために `userContent.css` に新しいモジュールを足した(`10ed76b`)。絵は Nova の絵のまま。新しいファイルを足したので、扱いを確かめてもらう(戻さない場合は `10ed76b` を外す)。
 
 ## 作業時間
 
 修正のセッション:2026-12-09 13:37〜15:20(UTC)、約 1 時間 45 分(うち撮影と測定 約 1 時間)。
 修正のセッションの続き(`my-local-setup` の差、`::part()` の規則):2026-12-09 15:21〜16:55(UTC)。
+修正のセッションの続き(スクロールボタン、クラスとして使われない名前、「+」の印):2026-12-09 16:56〜19:15(UTC)、約 2 時間 20 分、うち撮影と静的チェック 約 1 時間 5 分。
 
 ## 機械チェックの仕分け
