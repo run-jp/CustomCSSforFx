@@ -15,7 +15,7 @@
 }
 
 
-#main-window:not([inDOMFullscreen="true"]) #TabsToolbar {
+#main-window:not([inDOMFullscreen="true"],[mini-window]) #TabsToolbar {
   position: fixed;
   display: block;
   bottom: 0;
@@ -32,8 +32,8 @@
   width: 100%;
 }
 
-#main-window:not([inDOMFullscreen="true"],[popup-window]) #browser,
-#main-window:not([inDOMFullscreen="true"],[popup-window]) #customization-container {
+#main-window:not([inDOMFullscreen="true"],[popup-window],[mini-window]) #browser,
+#main-window:not([inDOMFullscreen="true"],[popup-window],[mini-window]) #customization-container {
   margin-bottom: var(--tab_below_main_content_bottom_margin) !important;
 }
 
@@ -41,7 +41,7 @@
   z-index: 3 !important;
 }
 
-#main-window:is([customtitlebar]):not([sizemode="fullscreen"]):not([inDOMFullscreen="true"]) #toolbar-menubar[inactive] ~ #nav-bar {
+#main-window:is([customtitlebar]):not([sizemode="fullscreen"],[mini-window]):not([inDOMFullscreen="true"]) #toolbar-menubar[inactive] ~ #nav-bar {
   padding-top: 24px !important;
 }
 
