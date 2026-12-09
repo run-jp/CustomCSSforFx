@@ -51,17 +51,27 @@
 }
 
 /* might not work through userChrome */
-/* the scroll buttons of the tab strip are in its shadow tree (Firefox sets their fill through
-   ::part(), which user style sheets cannot set); other scroll boxes fill them with currentColor already */
 :root:not([lwtheme]) #TabsToolbar toolbarbutton,
-:root:not([lwtheme]) #scrollbutton-up,
-:root:not([lwtheme]) #scrollbutton-down,
 :root:not([lwtheme]) .titlebar-button,
 :root:not([lwtheme]):-moz-window-inactive .titlebar-button,
-:root:not([lwtheme]):-moz-window-inactive .titlebar-button.titlebar-close:hover,
-toolbarbutton:is([part~="scrollbutton-up"], [part~="scrollbutton-down"]),
-arrowscrollbox:not([clicktoscroll]) > .scrollbutton-up,
-arrowscrollbox:not([clicktoscroll]) > .scrollbutton-up:not([disabled]):hover {
+:root:not([lwtheme]):-moz-window-inactive .titlebar-button.titlebar-close:hover {
   fill: CurrentColor !important;
+}
+
+/* the scroll buttons of the tab strip are in its shadow tree, and Firefox fills them with
+   var(--toolbarbutton-icon-fill) through ::part(), which user style sheets cannot set: the tab
+   strip passes --ccss-scrollbutton-fill down; the buttons of other scroll boxes do not read
+   --toolbarbutton-icon-fill (Firefox fills them with currentColor) */
+toolbarbutton:is([part~="scrollbutton-up"], [part~="scrollbutton-down"]) {
+  --toolbarbutton-icon-fill: var(--ccss-scrollbutton-fill, currentColor) !important;
+}
+
+/* with a theme, the fill of Firefox */
+:where(#tabbrowser-arrowscrollbox) {
+  --ccss-scrollbutton-fill: var(--toolbarbutton-icon-fill);
+}
+
+:root:not([lwtheme]) #tabbrowser-arrowscrollbox {
+  --ccss-scrollbutton-fill: currentColor;
 }
 

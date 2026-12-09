@@ -16,11 +16,7 @@
 #new-window-button,
 #new-tab-button,
 #alltabs-button,
-.scrollbutton-up,
-.scrollbutton-down,
 :root:not([lwtheme]) #navigator-toolbox #TabsToolbar #alltabs-button,
-:root:not([lwtheme]) #navigator-toolbox #TabsToolbar .tabbrowser-arrowscrollbox > .scrollbutton-up,
-:root:not([lwtheme]) #navigator-toolbox #TabsToolbar .tabbrowser-arrowscrollbox > .scrollbutton-down,
 #downloads-button,
 #downloads-button[indicator="true"]:not([attention="success"]) #downloads-indicator-icon,
 #zoom-in-button,
@@ -49,4 +45,16 @@
   fill: #FFFFFF !important;
   fill-opacity: 1.0 !important;
   opacity: 1.0 !important;
+}
+
+/* the scroll buttons of the tab strip are in its shadow tree, and Firefox fills them with
+   var(--toolbarbutton-icon-fill) through ::part(), which user style sheets cannot set: the tab
+   strip passes --ccss-scrollbutton-fill down; the buttons of other scroll boxes do not read
+   --toolbarbutton-icon-fill (Firefox fills them with currentColor) */
+toolbarbutton:is([part~="scrollbutton-up"], [part~="scrollbutton-down"]) {
+  --toolbarbutton-icon-fill: var(--ccss-scrollbutton-fill, currentColor) !important;
+}
+
+#tabbrowser-arrowscrollbox {
+  --ccss-scrollbutton-fill: #FFFFFF;
 }

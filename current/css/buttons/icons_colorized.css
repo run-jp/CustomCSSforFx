@@ -28,18 +28,18 @@
 }
 
  /*ROYAL BLUE*/
-:root:not([lwtheme]) toolbar:not(#TabsToolbar) :is(.scrollbutton-up,.scrollbutton-down,#new-tab-button,#alltabs-button),
+:root:not([lwtheme]) toolbar:not(#TabsToolbar) :is(#new-tab-button,#alltabs-button),
 #downloads-button[indicator="true"]:not([attention="success"]) #downloads-indicator-icon,
 :is(#save-page-button,#back-button,#forward-button,#new-window-button,.search-go-button,#downloads-button,#zoom-in-button,#copy-button,#find-button,#sidebar-button,#fullscreen-button,#password-notification-icon,#sync-button) {
   fill: #4169e1 !important;
 }
-:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) toolbar:not(#TabsToolbar) :is(.scrollbutton-up,.scrollbutton-down,#new-tab-button,#alltabs-button),
+:root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) toolbar:not(#TabsToolbar) :is(#new-tab-button,#alltabs-button),
 :root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) #downloads-button[indicator="true"]:not([attention="success"]) #downloads-indicator-icon,
 :root[lwtheme][lwtheme-brighttext]:not([style*='--lwt-header-image']) :is(#save-page-button,#back-button,#forward-button,#new-window-button,.search-go-button,#downloads-button,#zoom-in-button,#copy-button,#find-button,#sidebar-button,#fullscreen-button,#password-notification-icon,#sync-button) {
   fill: #00d2ff !important; 
 }
 @media (-moz-content-prefers-color-scheme: dark) {
-	:root:not([style*='--lwt-header-image']) toolbar:not(#TabsToolbar) :is(.scrollbutton-up,.scrollbutton-down,#new-tab-button,#alltabs-button),
+	:root:not([style*='--lwt-header-image']) toolbar:not(#TabsToolbar) :is(#new-tab-button,#alltabs-button),
 	:root:not([style*='--lwt-header-image']) #downloads-button[indicator="true"]:not([attention="success"]) #downloads-indicator-icon,
 	:root:not([style*='--lwt-header-image']) :is(#save-page-button,#back-button,#forward-button,#new-window-button,.search-go-button,#downloads-button,#zoom-in-button,#copy-button,#find-button,#sidebar-button,#fullscreen-button,#password-notification-icon,#sync-button) {
 	  fill: #00d2ff !important; 
