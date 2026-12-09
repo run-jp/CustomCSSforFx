@@ -236,13 +236,13 @@
   width: 20px !important;
   height: 16px !important;
   -moz-context-properties: fill;
-  list-style-image: url("chrome://browser/skin/smart-window-mono.svg");
+  list-style-image: url("chrome://browser/skin/smart-window-mono-32.svg");
   padding-inline-end: 4px;
   fill: currentColor;
 }
 :is(#appMenu-chats-history-button > .toolbarbutton-icon) > .menu-icon,
 :is(#appMenu-chats-history-button > .toolbarbutton-icon).menu-icon {
-  content: url("chrome://browser/skin/smart-window-mono.svg");
+  content: url("chrome://browser/skin/smart-window-mono-32.svg");
 }
 
 #appMenu-unified-extensions-button > .toolbarbutton-icon {
@@ -795,8 +795,8 @@
 #appmenu-developer-tools-view toolbarbutton[key="key_viewSource"] + toolbarbutton image.toolbarbutton-icon {
   -moz-context-properties: fill;
   fill: currentColor;
-  list-style-image: url("chrome://browser/skin/developer.svg");
-  --menuitem-icon: url("chrome://browser/skin/developer.svg");
+  list-style-image: url("chrome://global/skin/icons/developer.svg");
+  --menuitem-icon: url("chrome://global/skin/icons/developer.svg");
 }*/
 
 #appmenu-developer-tools-view toolbarbutton[key="key_responsiveDesignMode"] + toolbarbutton > label.toolbarbutton-text,
