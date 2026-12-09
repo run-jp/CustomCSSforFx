@@ -4,8 +4,17 @@
 
 
 /* remove search indicators '+' sign */
-/* the new search bar draws its '+' sign with ::part(button)::after, which user styles cannot reach: it stays visible there */
 .searchbar-search-button[addengines=true]::after,
 .searchbar-search-button[addengines=true] > .searchbar-search-icon-overlay {
   visibility: hidden !important;
+}
+
+/* the new search bar draws its '+' sign on the inner button of its search mode switcher
+   (::part(button)::after, which user styles cannot set): the switcher of the search bar passes
+   the visibility down, and the ::after of other buttons keeps the visibility it inherits */
+.urlbar[sap-name="searchbar"] .searchmode-switcher[addengines] {
+  --ccss-glassplus-indicator-visibility: hidden;
+}
+.button-background[part~="button"]::after {
+  visibility: var(--ccss-glassplus-indicator-visibility, inherit) !important;
 }
