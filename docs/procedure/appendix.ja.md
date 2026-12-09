@@ -26,6 +26,7 @@
 | `refcheck.py` | 画像や CSS への参照切れ |
 | `visual/chromeurls.py` | Firefox の画像や CSS(`chrome://`、`resource://`)への参照切れを、Firefox で開いて確かめる |
 | `cssdiff_index.py` | `cssdiff.txt` の索引。ファイルごとの行範囲と増減、CustomCSSforFx と共通の名前 |
+| `visual/urlrows.py` | アドレスバーの候補の各行の部品(アイコン、種類のバッジ、タイトル、URL など)の位置と計算済みスタイルを記録し、`--diff` で二つの記録を比べる(Nova だけにある見えない部品は除く。差があれば終了コード 1) |
 | `nova_rows.py` | アドレスバーの候補の行の規則に、Nova の行の構造に当たるセレクターを足す(`nova_classic.py` の `nova_rows()` を使う。2 回目以降は何も足さない) |
 | `samepattern.py` | 修正で変えた行の名前を、ほかに使っているモジュールの一覧(既定で有効なものに印)。同じ書き方・同じ原因の洗い出しに使う。宣言だけを変えた行はそのルールのセレクターも、消したファイルは旧版の名前も拾う。`--all` で省略せずに全モジュールを出す |
 | `onlyin.py` / `triage.py` | 設定ごとの比較にだけ出る項目の抽出、メモの仕分けの検証 |
