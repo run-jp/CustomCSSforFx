@@ -141,5 +141,18 @@
       padding-inline: var(--ccss-card-heading-padding-inline) !important;
     }
 
+    /* Synced Tabs: the "no tabs" text of a device. Nova indents it and dims it; without Nova it
+       has no padding and the card's text color */
+    moz-card .notabs {
+      padding-inline: 0 !important;
+      color: inherit !important;
+    }
+
+    /* Customize sidebar: the two checkboxes nested under vertical tabs. Nova narrows the space
+       above them; without Nova moz-input-common's ::slotted([slot="nested"]) margin applies */
+    moz-checkbox:is(#expand-on-hover, #hide-sidebar) {
+      margin-block-start: var(--space-large) !important;
+    }
+
   }
 }
