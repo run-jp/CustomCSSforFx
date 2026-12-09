@@ -70,4 +70,10 @@
     top: calc(anchor(--ccss-urlbar-row-no-wrap center) - (var(--urlbarview-favicon-size) + var(--icon-size-xsmall)) / 2) !important;
   }
 
+  /* tab group rows of the tab groups list (all-tabs panel, Tab Groups menu): Nova draws a
+     22px label icon through content over the img's own src; nothing sets content without Nova */
+  .tab-group-row-icon {
+    content: normal !important;
+  }
+
 }
