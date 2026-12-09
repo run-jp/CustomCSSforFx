@@ -47,7 +47,7 @@
 
 /* colorize identity box based on level of security */
 #urlbar[pageproxystate="valid"] .verifiedDomain,
-#urlbar[pageproxystate="valid"] #trust-icon-container.secure:not(.file) {
+#urlbar[pageproxystate="valid"] #trust-icon-container.secure {
   background: linear-gradient(hsl(215,60%,92%), hsl(215,58%,88%)) !important;
   box-shadow: 0 1px 0 hsla(215,54%,33%,.05) inset !important;
   color: hsl(215,54%,33%) !important;
@@ -57,12 +57,12 @@
 }
 
 #urlbar[pageproxystate="valid"] .verifiedDomain:hover,
-#urlbar[pageproxystate="valid"] #trust-icon-container.secure:not(.file):hover {
+#urlbar[pageproxystate="valid"] #trust-icon-container.secure:hover {
   background: linear-gradient(hsl(215,85%,85%), hsl(215,70%,68%)) !important;
 }
 
 #urlbar[pageproxystate="valid"] .verifiedDomain:is([open],:hover:active),
-#urlbar[pageproxystate="valid"] #trust-icon-container.secure:not(.file):is([open],:hover:active) {
+#urlbar[pageproxystate="valid"] #trust-icon-container.secure:is([open],:hover:active) {
   background: linear-gradient(hsl(215,80%,80%), hsl(215,67%,65%)) !important;
   box-shadow: 0 1px 1px hsla(215,54%,33%,.7) inset,
 			  0 1px 3px 1px hsla(215,54%,33%,.5) inset !important;
@@ -72,7 +72,7 @@
 
 
 #urlbar[pageproxystate="valid"] :is(.mixedActiveContent,.notSecure,.notSecureText,.certErrorPage),
-#urlbar[pageproxystate="valid"] #trust-icon-container.insecure:not(.file) {
+#urlbar[pageproxystate="valid"] #trust-icon-container.insecure {
   background: linear-gradient(hsl(6,35%,88%), hsl(0,53%,82%)) !important;
   box-shadow: 0 1px 0 hsla(92,81%,16%,.05) inset !important;
   border-inline-end: 1px solid hsla(92,81%,16%,.2) !important;
@@ -81,12 +81,12 @@
 }
 
 #urlbar[pageproxystate="valid"] :is(.mixedActiveContent,.notSecure,.notSecureText,.certErrorPage):hover,
-#urlbar[pageproxystate="valid"] #trust-icon-container.insecure:not(.file):hover {
+#urlbar[pageproxystate="valid"] #trust-icon-container.insecure:hover {
   background: linear-gradient(hsl(6,65%,88%), hsl(0,73%,82%)) !important;
 }
 
 #urlbar[pageproxystate="valid"] :is(.mixedActiveContent,.notSecure,.notSecureText,.certErrorPage):is([open],:hover:active),
-#urlbar[pageproxystate="valid"] #trust-icon-container.insecure:not(.file):is([open],:hover:active) {
+#urlbar[pageproxystate="valid"] #trust-icon-container.insecure:is([open],:hover:active) {
   background: linear-gradient(hsl(6,70%,88%), hsl(0,78%,82%)) !important;
   box-shadow: 0 1px 1px hsla(0,85%,15%,.7) inset,
 			  0 1px 3px 1px hsla(0,85%,15%,.5) inset !important;
@@ -142,7 +142,7 @@
 
 /* for dark lw-theme */
 :root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] .verifiedDomain,
-:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] #trust-icon-container.secure:not(.file) {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] #trust-icon-container.secure {
   background: linear-gradient(hsl(215,85%,85%), hsl(215,70%,68%)) !important;
   box-shadow: 0 1px 1px rgba(0,0,0,1.0) inset !important;
   color: white !important;
@@ -150,7 +150,7 @@
 }
 
 :root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] .verifiedDomain:is(:hover,[open],:hover:active),
-:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] #trust-icon-container.secure:not(.file):is(:hover,[open],:hover:active) {
+:root[lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwtheme-brighttext]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] #trust-icon-container.secure:is(:hover,[open],:hover:active) {
   box-shadow: 0 1px 1px hsla(215,54%,33%,.7) inset,
 			  0 1px 3px 1px hsla(215,54%,33%,.5) inset !important;
 }
@@ -201,7 +201,7 @@
 
 @media (-moz-content-prefers-color-scheme: dark) {
 :root:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] .verifiedDomain,
-:root:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] #trust-icon-container.secure:not(.file) {
+:root:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] #trust-icon-container.secure {
   background: linear-gradient(hsl(215,85%,85%), hsl(215,70%,68%)) !important;
   box-shadow: 0 1px 1px rgba(0,0,0,1.0) inset !important;
   color: white !important;
@@ -209,7 +209,7 @@
 }
 
 :root:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] .verifiedDomain:is(:hover,[open],:hover:active),
-:root:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] #trust-icon-container.secure:not(.file):is(:hover,[open],:hover:active) {
+:root:not([style*='--lwt-header-image']) #urlbar[pageproxystate="valid"] #trust-icon-container.secure:is(:hover,[open],:hover:active) {
   box-shadow: 0 1px 1px hsla(215,54%,33%,.7) inset,
 			  0 1px 3px 1px hsla(215,54%,33%,.5) inset !important;
 }
