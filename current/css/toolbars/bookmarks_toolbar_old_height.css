@@ -7,3 +7,14 @@
 #PersonalToolbar {
   min-height: 26px !important;
 }
+
+/* old bookmarks toolbar item spacing (Fx160+ uses 1.5px/3px from --space-xxsmall/--space-xsmall) */
+toolbarbutton.bookmark-item:not(.subviewbutton) {
+  margin: 2px !important;
+  padding-inline: 4px !important;
+}
+:is(#managed-bookmarks, #bookmarks-toolbar-placeholder, #OtherBookmarks.bookmark-item[container]) > .toolbarbutton-icon,
+#PlacesToolbarItems > .bookmark-item > .toolbarbutton-icon[label]:not([label=""]),
+#PersonalToolbar :is(#import-button, #aboutwelcome-button, #fxms-bmb-button) > .toolbarbutton-icon {
+  margin-inline-end: 4px !important;
+}
