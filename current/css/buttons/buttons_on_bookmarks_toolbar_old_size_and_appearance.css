@@ -23,12 +23,6 @@
   padding-right: 0px !important;
   width: 16px !important;
 }
-#PersonalToolbar .scrollbutton-up .toolbarbutton-icon,
-#PersonalToolbar .scrollbutton-down .toolbarbutton-icon {
-  padding-left: unset !important;
-  padding-right: unset !important;
-  width: unset !important;
-}
 	
 #PersonalToolbar toolbarbutton.bookmark-item:not(.subviewbutton, [disabled], [open]):hover,
 #PersonalToolbar .toolbarbutton-1:not([disabled], [checked], [open], :active):hover > .toolbarbutton-icon,
