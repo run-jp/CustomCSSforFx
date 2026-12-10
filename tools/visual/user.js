@@ -37,3 +37,9 @@ user_pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features", 
 user_pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons", false);
 // no Troubleshoot Mode prompt: the tools end Firefox with taskkill, which can count as a startup crash
 user_pref("toolkit.startup.max_resumed_crashes", -1);
+// no remote messages (notification bars, infobars, spotlights from the messaging system): the
+// remote-settings and experiment providers off. Nimbus itself stays on, so rollouts keep their
+// state
+user_pref("browser.newtabpage.activity-stream.asrouter.providers.cfr", "{\"id\":\"cfr\",\"enabled\":false,\"type\":\"remote-settings\",\"collection\":\"cfr\",\"updateCycleInMs\":3600000}");
+user_pref("browser.newtabpage.activity-stream.asrouter.providers.message-groups", "{\"id\":\"message-groups\",\"enabled\":false,\"type\":\"remote-settings\",\"collection\":\"message-groups\",\"updateCycleInMs\":3600000}");
+user_pref("browser.newtabpage.activity-stream.asrouter.providers.messaging-experiments", "{\"id\":\"messaging-experiments\",\"enabled\":false,\"type\":\"remote-experiments\",\"updateCycleInMs\":3600000}");
