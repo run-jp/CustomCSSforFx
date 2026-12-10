@@ -293,6 +293,27 @@
   #customization-uidensity-link {
     display: none !important;
   }
+  /* opening or closing the sidebar: Nova draws a border and a rounding corner around the
+     content area while it slides (the view transition types content-corner-*); without Nova the
+     content area slides without them */
+  :root::view-transition-image-pair(tabbrowser-tabbox) {
+    border: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    animation-name: none !important;
+  }
+  :root::view-transition-old(tabbrowser-tabbox),
+  :root::view-transition-new(tabbrowser-tabbox) {
+    margin: 0 !important;
+  }
+  /* sidebar pins promo: the icon row keeps its own width and the fox icon stays centered as
+     without Nova (only Nova sets these) */
+  .icon-row {
+    align-self: auto !important;
+  }
+  .icon-foxy {
+    align-items: center !important;
+  }
 
 }
 
