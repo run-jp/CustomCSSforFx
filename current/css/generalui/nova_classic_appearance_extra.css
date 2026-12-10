@@ -226,6 +226,14 @@
   :where(#tabgroup-panel-content .group-preview-button) {
     border: none !important;
   }
+  /* Firefox opens that preview 16px further left with Nova (with vertical tabs 11px higher);
+     its margin moves it back */
+  :where(:root:has(#tabbrowser-tabs[orient="horizontal"]) #tabgroup-preview-panel) {
+    margin-inline-start: calc(16px - var(--panel-box-shadow-margin)) !important;
+  }
+  :where(:root:has(#tabbrowser-tabs[orient="vertical"]) #tabgroup-preview-panel) {
+    margin-block-start: calc(11px - var(--panel-box-shadow-margin)) !important;
+  }
 
   /* the site information panel (lock icon): Nova shows a small shield in a card instead of the
      large picture, and lays the text out as cards */
