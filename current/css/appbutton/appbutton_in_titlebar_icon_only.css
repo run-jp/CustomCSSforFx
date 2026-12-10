@@ -302,3 +302,13 @@ panel[id="appMenu-popup"][type="arrow"][side="bottom"] {
 #main-window:is([mini-window], [ai-window][aiwindow-first-run]) #PanelUI-button {
   display: none !important;
 }
+
+/* vertical tabs (no tab strip): the navigation toolbar is the top row, the button stays at the
+   window edge before its first item */
+#main-window[customtitlebar] #navigator-toolbox[tabs-hidden] > #toolbar-menubar[autohide][inactive="true"] ~ #nav-bar,
+#main-window[customtitlebar][sizemode="fullscreen"] #navigator-toolbox[tabs-hidden] > #nav-bar {
+  padding-inline-start: var(--appbutton_in_titlebar) !important;
+}
+#main-window[customtitlebar] #navigator-toolbox[tabs-hidden] > #nav-bar #PanelUI-button {
+  inset-inline-start: 0 !important;
+}
