@@ -194,13 +194,12 @@
   }
 
   /* split view: without Nova the splitter between the pages is the plain toolkit splitter. The
-     generated file sets its Nova values back to unset, which also drops those of splitter.css */
+     generated file sets its Nova values back to unset, which also drops those of splitter.css
+     (its border colors stay transparent, as Firefox sets them without Nova) */
   :where(#tabbrowser-tabpanels[splitview] .split-view-splitter) {
     background-color: ThreeDFace !important;
     border-width: 0 1px !important;
     border-style: solid !important;
-    border-inline-start-color: ThreeDHighlight !important;
-    border-inline-end-color: ThreeDShadow !important;
     min-width: 6px !important;
     min-height: 0 !important;
   }
