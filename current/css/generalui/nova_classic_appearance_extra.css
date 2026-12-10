@@ -151,6 +151,129 @@
     display: none !important;
   }
 
+  /* notification bars: their look is set on the element itself (:host(.infobar) and the message
+     bar tokens of its shadow tree), where the generated file does not reach. Without Nova they
+     are white boxes with a border, rounded corners, a shadow and the colored stripe */
+  :where(notification-message.infobar) {
+    --info-bar-background-color: light-dark(var(--color-white), rgb(66, 65, 77)) !important;
+    --info-bar-box-shadow: 0 1px 2px rgba(58, 57, 68, 0.1) !important;
+    --message-bar-border-color: color-mix(in srgb, currentColor 9%, transparent) !important;
+    --message-bar-border-radius: var(--border-radius-small) !important;
+    --message-bar-close-margin-block-start: 0px !important;
+    --message-bar-close-margin-inline-end: 0px !important;
+    --message-bar-container-padding-block: var(--space-small) !important;
+    --message-bar-container-padding-inline: var(--space-medium) var(--space-small) !important;
+    --message-bar-content-padding-block: 0 !important;
+    --message-bar-content-padding-inline: 0 !important;
+    --message-bar-icon-container-align-items: center !important;
+    --message-bar-icon-container-border: none !important;
+    --message-bar-icon-container-border-color: transparent !important;
+    --message-bar-icon-container-border-radius: var(--border-radius-circle) !important;
+    --message-bar-icon-container-border-radius-end-end: var(--message-bar-icon-container-border-radius) !important;
+    --message-bar-icon-container-border-radius-end-start: var(--message-bar-icon-container-border-radius) !important;
+    --message-bar-icon-container-border-radius-start-end: var(--message-bar-icon-container-border-radius) !important;
+    --message-bar-icon-container-border-radius-start-start: var(--message-bar-icon-container-border-radius) !important;
+    --message-bar-icon-container-height: min-content !important;
+    --message-bar-icon-container-margin-block-start: 0 !important;
+    --message-bar-icon-container-margin-block-start-offset: 2px !important;
+    --message-bar-icon-container-padding: 0px !important;
+    --message-bar-icon-container-padding-block-start: var(--message-bar-icon-container-padding) !important;
+    --message-bar-text-container-padding-block: calc((var(--message-bar-container-min-height) - var(--message-bar-icon-size)) / 2) !important;
+    border: var(--message-bar-border-width) solid var(--message-bar-border-color) !important;
+    border-radius: var(--message-bar-border-radius) !important;
+  }
+  :where(notification-message.infobar)::before {
+    display: block !important;
+  }
+  /* in split view Nova puts the bars flush against the page */
+  :where(#tabbrowser-tabpanels[splitview] .split-view-panel > .browserContainer > .notificationbox-stack > notification-message[message-bar-type="infobar"]) {
+    margin: 0 var(--info-bar-margin) var(--info-bar-margin) !important;
+  }
+  :where(#tabbrowser-tabpanels[splitview] .split-view-panel > .browserContainer > .notificationbox-stack > notification-message[message-bar-type="infobar"]:first-of-type) {
+    margin-block-start: var(--info-bar-margin) !important;
+  }
+
+  /* split view: without Nova the splitter between the pages is the plain toolkit splitter. The
+     generated file sets its Nova values back to unset, which also drops those of splitter.css */
+  :where(#tabbrowser-tabpanels[splitview] .split-view-splitter) {
+    background-color: ThreeDFace !important;
+    border-width: 0 1px !important;
+    border-style: solid !important;
+    border-inline-start-color: ThreeDHighlight !important;
+    border-inline-end-color: ThreeDShadow !important;
+    min-width: 6px !important;
+    min-height: 0 !important;
+  }
+  :where(#tabbrowser-tabpanels[splitview] .split-view-panel:not(.deck-selected) > .browserContainer split-view-footer) {
+    inset-block-end: 0 !important;
+    inset-inline-end: 0 !important;
+  }
+
+  /* the tab count of a collapsed tab group: Nova makes it a centered badge one line high,
+     which makes the tab strip 2px taller */
+  :where(.tab-group-overflow-count) {
+    min-width: auto !important;
+    line-height: inherit !important;
+    text-align: inherit !important;
+    white-space: inherit !important;
+    text-overflow: clip !important;
+  }
+  /* vertical tabs: the outline of a collapsed group's label on hover */
+  :where(#tabbrowser-tabs[orient="vertical"] .tab-group-label-hover-highlight) {
+    block-size: auto !important;
+  }
+
+  /* the site information panel (lock icon): Nova shows a small shield in a card instead of the
+     large picture, and lays the text out as cards */
+  :where(#trustpanel-graphic-image-legacy) {
+    display: flex !important;
+  }
+  :where(#trustpanel-graphic-section, .trustpanel-card-main, .trustpanel-card-content:not(#trustpanel-graphic-section-text)) {
+    align-self: auto !important;
+  }
+  :where(#trustpanel-graphic-section, .trustpanel-card-main, .trustpanel-card-content) {
+    align-items: normal !important;
+    gap: normal !important;
+  }
+  :where(.trustpanel-card-main) {
+    justify-content: normal !important;
+  }
+  :where(.trustpanel-card-main > .trustpanel-card-content) {
+    flex: 0 1 auto !important;
+  }
+  :where(#trustpanel-popup[tracking-protection="warning"] #trustpanel-blocker-section:not([hidden]), #trustpanel-popup[tracking-protection="disabled"] #trustpanel-blocker-section:not([hidden])) {
+    display: flex !important;
+  }
+  :where(#trustpanel-popup #identity-popup-content-cert-info) {
+    border-block-end: 0 !important;
+  }
+
+  /* the blocked download view of the downloads panel */
+  :where(#downloadsPanel-blockedSubview) {
+    padding: 0.62em !important;
+  }
+  :where(#downloadsPanel-blockedSubview-buttons) {
+    justify-content: flex-end !important;
+  }
+  :where(.downloadsPanel-blockedSubview-image) {
+    display: flex !important;
+  }
+
+  /* app menu: the "Zoom" label. The generated file gives every .toolbarbutton-text the plain
+     padding 0, which wins over the label's own padding in the panel */
+  :where(panelmultiview .toolbaritem-combined-buttons > label) {
+    padding: var(--space-xsmall) 0 !important;
+  }
+  /* app menu banners (update, add-on): their icon */
+  :where(#appMenu-popup .panel-banner-item > .toolbarbutton-icon) {
+    flex-shrink: 1 !important;
+    fill: inherit !important;
+  }
+  /* the container label in the address bar is not a button without Nova */
+  :where(#userContext-icons) {
+    cursor: inherit !important;
+  }
+
 }
 
 /* sidebar pages: Firefox sets these through ::part(), which user style sheets cannot set; the
