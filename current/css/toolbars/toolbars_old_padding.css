@@ -15,7 +15,11 @@
   padding-bottom: 1px !important;
 }
 
-/* grouped buttons (zoom, edit) on toolbars: 2px apart from their neighbors */
+/* grouped buttons (zoom, edit, extensions) on toolbars: 2px from their neighbors (the end
+   margin of the zoom and edit controls is Firefox's larger one) */
 toolbar .toolbaritem-combined-buttons {
-  margin-inline: 2px !important;
+  margin-inline-start: 2px !important;
+}
+toolbar .toolbaritem-combined-buttons:is([widget-type="button-and-view"], [widget-type="custom"]):not(.toolbaritem-menu-buttons) {
+  margin-inline-end: 2px !important;
 }
