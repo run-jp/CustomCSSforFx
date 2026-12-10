@@ -306,10 +306,36 @@
   :root::view-transition-new(tabbrowser-tabbox) {
     margin: 0 !important;
   }
-  /* sidebar pins promo: the icon row keeps its own width and the fox icon stays centered as
-     without Nova (only Nova sets these) */
-  .icon-row {
-    align-self: auto !important;
+  /* sidebar pins promo (vertical tabs, no pinned tabs): Nova shows a moz-promo instead of the
+     moz-card; give it the card's colors, dashed outline, corners and spacing (the icon row spans
+     the card below the text) and keep the fox icon centered as without Nova */
+  .pinned-tabs-promo {
+    margin: var(--space-small) var(--space-small) 0 !important;
+    outline: var(--border-width) dashed light-dark(var(--color-violet-50), var(--color-violet-0)) !important;
+    border-radius: var(--card-border-radius) !important;
+    text-align: center !important;
+    --promo-border: var(--border-width) solid color-mix(in srgb, currentColor 10%, transparent) !important;
+    --promo-border-radius: var(--card-border-radius) !important;
+    --promo-padding: calc(var(--space-large) + var(--space-xlarge)) var(--space-large) var(--space-large) !important;
+    /* the text is a heading in Nova: normal weight as the card text; the close button as small
+       as the card's */
+    --font-weight-heading: var(--font-weight) !important;
+    --button-size-icon: 24px !important;
+    --icon-size: var(--icon-size-xsmall) !important;
+  }
+  @media not (prefers-contrast) {
+    .pinned-tabs-promo {
+      --promo-background-color-vibrant: light-dark(var(--color-violet-10), var(--color-violet-60)) !important;
+      --promo-message-text-color-vibrant: light-dark(var(--color-violet-70), var(--color-violet-0)) !important;
+    }
+  }
+  @media (prefers-contrast) {
+    .pinned-tabs-promo {
+      outline-color: var(--border-color) !important;
+    }
+  }
+  .pinned-tabs-promo > .icon-row {
+    margin-block-start: calc(var(--space-xlarge) - var(--space-medium) - var(--space-small)) !important;
   }
   .icon-foxy {
     align-items: center !important;
