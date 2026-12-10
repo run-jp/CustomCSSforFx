@@ -18,6 +18,9 @@
   background-repeat: no-repeat !important;
 }
 
-.sidebar-placesTreechildren::-moz-tree-cell-text {
-  color: black !important;
+/* only with a light theme: the sidebar's color scheme follows the theme */
+@media not (prefers-color-scheme: dark) {
+  .sidebar-placesTreechildren::-moz-tree-cell-text {
+    color: black !important;
+  }
 }
