@@ -232,6 +232,24 @@
   content: url("chrome://browser/skin/tabbrowser/tab-groups.svg");
 }
 
+/* tab groups list (app menu > Tab groups, all tabs menu > Tab groups): "New Group" gets an
+   icon where the groups have their color dot, so the labels line up (laid out like the group
+   rows) */
+#tab-groups-list-create-group {
+  display: flex !important;
+  align-items: center !important;
+}
+#tab-groups-list-create-group::before {
+  content: "";
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-inline-end: 6px;
+  background: url("chrome://global/skin/icons/plus.svg") center / 16px no-repeat;
+  -moz-context-properties: fill;
+  fill: currentColor;
+}
+
 #appMenu-chats-history-button > .toolbarbutton-icon {
   width: 20px !important;
   height: 16px !important;
