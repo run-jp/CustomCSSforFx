@@ -26,6 +26,7 @@
 | `refcheck.py` | 画像や CSS への参照切れ |
 | `visual/chromeurls.py` | Firefox の画像や CSS(`chrome://`、`resource://`)への参照切れを、Firefox で開いて確かめる |
 | `cssdiff_index.py` | `cssdiff.txt` の索引。ファイルごとの行範囲と増減、CustomCSSforFx と共通の名前 |
+| `nova_uncovered.py` | `nova_classic.py --report` の「Nova 無効に値がない」宣言のうち、生成ファイルと `extra` のどの規則も値を戻さないもの |
 | `remtokens.py` | px の値が rem のトークンに置き換わった宣言と、ブラウザーのウィンドウ(文字 12px)での新しい値 |
 | `visual/urlrows.py` | アドレスバーの候補の各行の部品(アイコン、種類のバッジ、タイトル、URL など)の位置と計算済みスタイルを記録し、`--diff` で二つの記録を比べる(Nova だけにある見えない部品は除く。差があれば終了コード 1) |
 | `close_icon_size.py` | `close_icon_*` の全モジュールに、閉じるボタンのアイコンを 16px にする規則を入れる(`--check` で抜けを調べる) |
