@@ -285,6 +285,14 @@
   :where(#userContext-icons) {
     cursor: inherit !important;
   }
+  /* customize mode: the density menu as without Nova (Firefox's script hides it and shows a
+     link to the settings page instead) */
+  #customization-uidensity-button[hidden] {
+    display: flex !important;
+  }
+  #customization-uidensity-link {
+    display: none !important;
+  }
 
 }
 
