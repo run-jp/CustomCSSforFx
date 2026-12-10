@@ -28,14 +28,10 @@
   outline-offset: 0px !important;
 }
 
-#urlbar-results .urlbarView-row[selected] .urlbarView-title, 
-#urlbarView-results .urlbarView-title[selected],
-#urlbar-results .urlbarView-row[selected] .urlbarView-url, 
-#urlbarView-results .urlbarView-url[selected],
+#urlbar-results .urlbarView-row[selected] .urlbarView-title,
+#urlbar-results .urlbarView-row[selected] .urlbarView-url,
 #urlbar-results .urlbarView-row[selected] .urlbarView-action,
-#urlbarView-results .urlbarView-action[selected],
-#urlbar-results .urlbarView-row[selected] .ac-separator,
-#urlbarView-results .ac-separator[selected] {
+#urlbar-results .urlbarView-row[selected] .ac-separator {
   color: HighlightText !important;
 }
 

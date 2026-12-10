@@ -3,13 +3,8 @@
 /****************************************************************************************/
 
 
-/* hide private mode indicators / private masks */
-#main-window[privatebrowsingmode=temporary]:not([inDOMFullscreen="true"]) #navigator-toolbox #TabsToolbar .private-browsing-indicator,
-* #private-browsing-indicator,
-* .private-browsing-indicator {
-  visibility: collapse !important;
-}
-
-#TabsToolbar :is(#private-browsing-indicator-with-label,.private-browsing-indicator-with-label, .private-browsing-indicator-icon,.private-browsing-indicator-label) {
+/* hide private mode indicators / private masks: the indicator with a label (tab strip, or
+   navigation toolbar with vertical tabs) */
+.private-browsing-indicator-with-label {
   display: none !important;
 }
