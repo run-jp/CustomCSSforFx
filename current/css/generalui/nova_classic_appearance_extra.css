@@ -113,12 +113,32 @@
     border-block-start: var(--border-width) solid var(--panel-separator-color) !important;
   }
 
-  /* the tab group editor in edit mode: Nova keeps its header for screen readers only
-     (position: absolute, overflow: hidden); the generated file sets back only its size and clip */
-  :where(.tab-group-editor-panel:not(.tab-group-editor-mode-create) > .panel-header) {
+  /* the tab group editor: Nova keeps the header and the name label of the edit mode for screen
+     readers only, hides the separators, and its script moves the color swatches above the
+     name field. The generated file sets back only some sizes: show them, and put the swatches
+     back under the name field where they were, at the top of the panel's body */
+  :where(.tab-group-editor-panel:not(.tab-group-editor-mode-create) > .panel-header),
+  :where(.tab-group-editor-panel:not(.tab-group-editor-mode-create) > .tab-group-editor-name > label) {
     position: static !important;
     overflow: visible !important;
     pointer-events: auto !important;
+    clip-path: none !important;
+    width: auto !important;
+    height: auto !important;
+  }
+  :where(.tab-group-editor-panel toolbarseparator:not(#tab-group-suggestions-separator, [hidden], .tab-group-edit-mode-only, .tab-group-create-mode-only)),
+  :where(.tab-group-editor-panel:not(.tab-group-editor-mode-create) toolbarseparator.tab-group-edit-mode-only:not([hidden])),
+  :where(.tab-group-editor-panel.tab-group-editor-mode-create toolbarseparator.tab-group-create-mode-only:not([hidden])) {
+    display: flex !important;
+  }
+  :where(.tab-group-editor-panel > :is(.panel-header, toolbarseparator, .tab-group-editor-name)) {
+    order: -1 !important;
+  }
+  :where(.tab-group-editor-panel > .tab-group-editor-swatches) {
+    margin-block-start: var(--panel-subview-body-padding-block) !important;
+  }
+  :where(.tab-group-editor-panel > .tab-group-editor-swatches ~ #tab-group-main) {
+    padding-block-start: 0 !important;
   }
 
   /* the download progress ring: Nova only adds an animation to the fire button's box, but the
