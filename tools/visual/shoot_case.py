@@ -227,6 +227,12 @@ return (async()=>{
   // the search button can fall back to the magnifier while the results open: have it take the
   // default engine's icon again
 """ + V.SEARCH_ICON + r"""
+  // a run whose profile template never got the icon showed the magnifier in every case: fail the
+  // capture instead of comparing it
+  const btn = w.gURLBar.querySelector('.searchmode-switcher');
+  const shown = () => !btn || btn.hasAttribute('iconsrc') || btn.hasAttribute('wordmark');
+  for (let i = 0; i < 100 && !shown(); i++) { await w.gURLBar.searchModeSwitcher?.updateSearchIcon(); await sleep(200); }
+  if (!shown()) throw new Error('the search button shows no engine icon: capture not comparable');
   return 1; })();
 """)
     shot(s)
