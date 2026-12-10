@@ -18,19 +18,23 @@ A = Firefox 159.0.1 + `firefox-159-2026-12-09`(`7717d8d`)、B = Firefox 160.0.1 
   9. **8 の最初の書き方が詳細度を上げていた**(C の確認で見つけた):最初は `:root:is(#main-window, [taskbartab])` と書き、`:root` の分だけ詳細度が上がって、ほかのモジュールの規則に勝つようになった。`tabs_below_navigation_toolbar` ではタブ列が 95px 右にずれた(suite の `tabstrip-below`)。`buttons`、`tabs-below` の構成の撮影も A と違った(Nova 無効でも同じ)。`:is(#main-window, :root[taskbartab])` に直し、D で suite がすべて A と同じ、2 つの構成の差も 9 割以上減って、ほかの構成と同じ型(ページの本文、サイドバー)だけになった。
   10. **Nova 有効でダウンロードの進み具合の丸が輪の左上に寄る**(C の suite の `downloads`、4px):160 で Nova だけに火のボタンのアニメーションが足され、生成ファイルが `.toolbarbutton-animatable-box` 全体に Nova 無効の `display: block` を `!important` で書いた。その箱でもある `#downloads-indicator-progress-outer` の、中を中央に置く `display: flex`(Firefox の、より詳細な規則)が負けていた。`nova_classic_appearance_extra.css` でその箱に `flex` を戻した(実機:Nova 有効・無効とも 159 と同じ位置)。
   11. **Nova 有効でタブグループの編集のパネルの見出しと名前のラベルが消え、色の選択が名前の欄の上に移る**(159 からあった。Nova 有効と無効の計算済みスタイルの比較 `styleprobe.py --pref` で見つけた):Nova は編集のときの見出しとラベルを読み上げ用にだけ残し、区切りの線を隠し、スクリプトで色の選択を名前の欄の上に動かす。生成ファイルは大きさの一部だけを戻していた。`extra` で見出し、ラベル、区切りを戻し、`order` と余白で色の選択を名前の欄の下に戻した(実機:編集と作成の両方で、Nova 有効の各部品の位置とパネルの大きさが Nova 無効と同じ)。
-- **疑い(未確認)**
-  12. **Nova だけが付ける値で、生成ファイルも `extra` も戻していないもの**(`nova_classic.py --report` の「Nova 無効に値がない」一覧 700 件のうち、変数を除き、生成ファイルと `extra` の規則で覆われないもの 131 件、70 のセレクター(`tools/nova_uncovered.py`)。結論 10・11 はここから見つかった)。仕分けの見込み:
-     - Nova だけの新しい部品(決定どおり残す):火のボタンのアニメーション、Smart Window の切り替えボタンの輪と説明、Relay のマスクのボタン、Smart Window の候補の一覧(`smartbar.css`)、アップデートの再起動の案内の波紋。
-     - 利用者の CSS から届かない(`::part()`):サイドバーの固定タブのボタン、縦のタブのスクロールの影の `mask-image`。
-     - アドレスバーの候補の行(`view-nova.css`):`extra` と `nova_rows.py` で扱う範囲。suite の `urlbar-rows` は A と同じ。
-     - 実機で確かめるもの(約 25 件):ダウンロードのブロックの画面(余白、ボタンの並び、絵)、アプリメニューの案内(`menu-message`、拡張機能とアップデートの案内の余白とアイコン)、アカウントの欄の文、コンテナーのアイコン(メニュー、全タブの一覧、サイドバーのタブの行)、分割表示(通知バーの線、下の帯、仕切りの大きさ)、`#browser` と `#tabbrowser-tabbox` の箱、タブグループ(ドラッグ中の枠、ラベルの強調、あふれた数の表示、プレビューのボタンの枠)、`sidebar.expandOnHover` の分割表示の角、信頼パネルの絵の欄。
-     起動直後の窓の要素は計算済みスタイルの比較で差 0 件(上の結論 11 の比較)なので、残りはパネルを開いたときや特定の操作のときだけ出る部品。
+  12. **Nova 有効でパネルやタブの状態ごとに見た目が変わるもの**(`nova_classic.py --report` の「Nova 無効に値がない」宣言のうち、生成ファイルと `extra` のどの規則も値を戻さない 131 件、70 のセレクターから調べ始めた(`tools/nova_uncovered.py`)。結論 10・11 もここから見つかった。場面を作って Nova 有効と無効の表示される全要素を比べ(`tools/visual/nova_scenes.js`)、次の差を見つけて `extra` で直した):
+     - 通知バー:Nova は枠、角の丸み、白い背景、影、左の色の帯を消し、内側の余白を変える。値は通知バー自身(Shadow DOM の `:host(.infobar)` と、その中で読み込むメッセージバーのトークン)に付くので、生成ファイルの `:root` の変数では戻らない。外から要素に変数と枠を付け直した。分割表示では Nova だけが通知バーをページに付けて並べるので、余白も戻した。
+     - サイト情報のパネル(鍵のアイコン):Nova は大きな絵を小さな盾に替え、文をカードに並べる。絵と並べ方を戻した(パネルの高さ 154px → 181px で Nova 無効と同じ)。
+     - 分割表示の仕切り:Nova 無効では toolkit の `splitter` の 6px の灰色の帯。生成ファイルが Nova の値を `unset` にしたため、`splitter.css` の値まで消えて幅 0 になっていた。下の帯の位置(1px)も戻した。
+     - 折りたたんだタブグループの数の表示:Nova は 1 行の丸い札にし、タブ列が 2px 高くなっていた。
+     - ダウンロードのブロックの画面:余白、ボタンの並び(右寄せ)、絵。
+     - アプリメニューの「Zoom」の文字の上下の余白(生成ファイルの `.toolbarbutton-text` の `padding: 0` がパネルの規則に勝っていた。結論 10 と同じ型)、案内のアイコン、アドレスバーのコンテナーの札のカーソル。
+     - 折りたたんだタブグループに乗せたときのタブの一覧:Nova は各項目に 1px の枠を付け、スクリプトで 16px 左に(縦のタブでは 11px 上に)開く。枠を消し、パネルの余白で位置を戻した。
+     修正後、横のタブと縦のタブ(`sidebar.expandOnHover` 有効を含む)の 20 の場面で、表示される全要素の位置と値が Nova 無効と同じ(下の「実機確認」)。
+     残るもの:通知バーのアイコンの上の余白(Shadow DOM の中の `.icon-container` の値。1px)。全タブの一覧のコンテナーの印の `fill`、縦のタブの音声アイコンの乗せたときの `border-color`(どちらも使われない値で見た目は同じ)。カスタマイズの画面の密度のボタン(判断 1)。Nova だけの新しい部品(火のボタンのアニメーション、Smart Window の切り替えの説明、Relay のマスクのボタン、Smart Window の候補の一覧、アップデートの再起動の案内の波紋、ヘルプの Nova の案内)。`::part()` を通すもの(サイドバーの固定タブのボタン、縦のタブのスクロールの影)。
+  13. **ツールバーの束ねたボタンの左右の余白**(判断:159 に戻す):160 は `toolbar .toolbaritem-combined-buttons` の `2px` を `--space-xxsmall`(1.5px)に置き換えた。拡大縮小・編集のボタンや拡張機能のボタンをツールバーに置いたときの間隔。ブックマークツールバーの間隔と同じく、既定で有効の既存モジュール `toolbars_old_padding`(古いツールバーの余白)で 2px に戻した。`buttons_on_navbar_more_compact_mode`、`addonbar_move_bookmarks_toolbar_to_bottom` などの、同じ要素に別の値を付けるモジュールは詳細度が高く、そちらが優先される。
+- **疑い**:なし。
 - **判断が要る**(下の「判断が要るもの」)
 - **Firefox 側の変化(修正なし)**
   - Windows のタブの一覧のボタン(`#alltabs-button`)の絵が `search-tabs.svg` になった。矢印に戻すオプション `alltabs_button_old_icon` はある。
   - サイドバーを開くとランチャーが隠れる(`hide-on-close` の横のタブ)。見出しがウィンドウ側に移り、検索欄が下がった。Nova 無効でも同じ。
-  - 縦のタブの最初のタブの上の余白が 3px → 4px(閉じるボタンの縁が切れない幅。Nova 無効でも同じ)。判断 2。
-  - 拡大縮小・編集のボタンを束ねた項目の左右の余白が 2px → 1.5px。既定でツールバーにない。判断 1。
+  - 縦のタブの最初のタブの上の余白が 3px → 4px(Nova 無効でも同じ)。Firefox が、3px では最初のタブの閉じるボタンの縁が上で切れていたのを直した幅。戻すとその不具合も戻るので、160 の 4px のままにした(決定:戻さない)。
   - タスクバータブの窓のサイトのアイコンの左右の余白が 8px → 6px。CustomCSSforFx のモジュールはこの余白を指定しない(左はパッチ 7 でボタンの幅にした)。
   - 通知バー(`infobar.css`、Shadow DOM の中)の文と ボタンの間が 12px → 6px、ボタンどうしの間が 8px → 6px。利用者の CSS から届かない。既定で無効の `notification_old_size` もこの間隔は指定しない。
   - Smart Window の「Ask」ボタンの内側の余白(Smart Window だけ)。
@@ -63,13 +67,20 @@ A = Firefox 159.0.1 + `firefox-159-2026-12-09`(`7717d8d`)、B = Firefox 160.0.1 
 | 7 | 既定で有効の 7 モジュールをタスクバータブの窓にも当てる。アプリメニューのボタンの幅だけサイトのアイコンを右へ(結論 8・9。ツール `ee4015c`、`ff4b0d3` で書き方を直した) | 結論 8 の 7 モジュール | `2cb3fe4`、`c3b5086`、`ff4b0d3` |
 | 8 | ダウンロードの進み具合の丸を輪の中央に(結論 10) | `nova_classic_appearance_extra` | `5893542` |
 | 9 | タブグループの編集のパネルを Nova 無効と同じに(結論 11) | `nova_classic_appearance_extra` | `3698367`、`a3503b5` |
+| 11 | ツールバーの拡大縮小・編集などの束ねたボタンの左右の余白を 159 の 2px に(結論 13。判断 1) | `toolbars_old_padding` | `9327749` |
+| 10 | 通知バー、サイト情報のパネル、分割表示、タブグループの数とプレビュー、ダウンロードのブロックの画面、アプリメニューの細部(結論 12) | `nova_classic_appearance_extra` | `de1fbb0`、`1d1f917`、`94b7064`、`beb49b1` |
 
-ツールと手順書:`fetch-trees.sh` が入れた版のタグを取る(`b2f7e10`)、`taskbartab_root.py`(`ee4015c`)、`styleprobe.py --pref`(`6418d16`)と `compare --hidden`、5.4 の比較の手順(`519911f`)、`nova_uncovered.py`(`be40b9b`)、`remtokens.py` と 5.3 の手順(`9d3bbc9`、下の「手順とツールの抜け」)。
+ツールと手順書:`fetch-trees.sh` が入れた版のタグを取る(`b2f7e10`)、`taskbartab_root.py`(`ee4015c`)、`styleprobe.py --pref`(`6418d16`)と `compare --hidden`、5.4 の比較の手順(`519911f`)、`nova_uncovered.py`(`be40b9b`)、`nova_scenes.js` と `nova_scenes_compare.py`(`31f829d`)、`remtokens.py` と 5.3 の手順(`9d3bbc9`、下の「手順とツールの抜け」)。
 
 ## 実機確認
 
 | 確認 | 結果 |
 | --- | --- |
+| 撮影 D → E(全構成、en・ja)、A → E(en・ja)、Nova 無効の A → E(en)、Nova 無効 → 有効(E) | D → E の差は about:addons の文字の揺れ、アプリメニューとページの本文の描画の揺れ、ja の検索エンジンのアイコン(D の撮影で読み込みが遅れていた分。A → E では差なし)。A → E と Nova 無効 → 有効は D と同じ型 |
+| `scene.py suite`(A → E、D → E) | 11 項目すべて同じ |
+| `menu_sweep`(E、en・ja) | 両言語とも `out of line: 0` |
+| `nova_scenes.js`(最終のコミット、Nova 無効 → 有効、水平と縦のタブ。22 の場面) | 差は 11 件で、すべて意図したもの・残すもの:タブグループのプレビューのパネルの余白(Firefox のスクリプトがずらす分を余白で打ち消したもの。パネルの位置は同じ。隠れたパネルとしてほかの場面にも出る)、カスタマイズの画面の密度のボタン(判断 1)、通知バーのアイコンの 1px(Shadow DOM の中、結論 12 の残るもの) |
+| ツールバーの束ねたボタン(拡大縮小・編集をナビゲーションツールバーに置いて、159、修正後の Nova 有効・無効) | 修正後は 159 と同じ:左の余白 2px、右 6px(Firefox の別の規則の値)、位置も同じ |
 | 撮影 C → D(全構成、en・ja) | 差は `buttons`、`tabs-below` の構成(結論 9 が直った分)、`»` の 1px(パッチ 6 の後半)、about:license の本文の描画の揺れ |
 | 撮影 A → D(全構成、en・ja)、Nova 無効の A → D(en) | 差はタブの一覧のボタンの絵、ページの本文、サイドバー(ランチャー、見出し、検索欄)、縦のタブの 1px、about:addons の文字の揺れ(159 と同じ)。Nova 無効でも同じ差なので、すべて Firefox 側の変化 |
 | Nova 無効 → 有効(D) | 差は 159 の同じ比較と同程度(ファビコンと Nova だけのアイコンの絵柄、about:addons の Nova だけの案内カード、about:license の本文の描画の揺れ) |
@@ -85,13 +96,14 @@ A = Firefox 159.0.1 + `firefox-159-2026-12-09`(`7717d8d`)、B = Firefox 160.0.1 
 | タスクバータブの窓(en・ja、最大化、Nova 無効、`appbutton_in_titlebar_autocolor` の Nightly の色) | アプリメニューのボタンは左上 89×22px、サイトのアイコンは x 95、戻るボタンは x 157 で重なりなし。メニューはボタンに付いて開く。ピン留めせずに開いた(`BrowserWindowTracker.promiseOpenWindow` の `taskbartab`) |
 | `#ai-window-toggle`(ツールバーに置いて Nova 有効・無効) | 同じ |
 | `tab_audio_icon` の音声ボタンの背景(`--button-background-color-ghost-hover`) | 159・160、Nova 有効・無効とも、既定のテーマ `rgba(207, 207, 216, 0.66)`、ダーク `rgba(207, 207, 216, 0.2)` |
-| `syntaxcheck`(`firefox-159-2026-12-09` → `a3503b5`、22 ファイル)、`selector_check`、`undefvarcheck`、`private_window_guard`、`taskbartab_root.py --check` | すべて 0 件 |
+| `syntaxcheck`(`firefox-159-2026-12-09` → 最終のコミット、23 ファイル)、`selector_check`、`undefvarcheck`、`private_window_guard`、`taskbartab_root.py --check` | すべて 0 件 |
 | `samepattern.py`(各パッチ) | 挙がったモジュールを読み、競合なし(`bookmarks_toolbar_bookmark_labels_hidden` は後で読み込まれ同じ詳細度、`additional_bookmarks_toolbar_below_navbar`、`addonbar_move_*`、`buttons_on_bookmarks_toolbar_old_size_and_appearance` は詳細度が高いか別のプロパティ) |
 
 ## 判断が要るもの
 
-1. 拡大縮小・編集のボタンを束ねた項目の左右の余白(2px → 1.5px)を 159 に戻すか。既定でツールバーにない。推奨は戻さない(Firefox 側の変化として扱う)。
-2. 縦のタブの最初のタブの上の余白(3px → 4px)を 159 に戻すか。Firefox が閉じるボタンの縁が切れないように広げた。推奨は戻さない。
+1. カスタマイズの画面の「密度」のボタン。Nova 有効では Firefox のスクリプトがボタンを隠し、設定の画面へのリンクを出す(Nova では密度の切り替えが設定の画面に移った)。CSS でボタンを出すことはできるが、Nova 有効で押したときの動きは確かめていない。推奨は Firefox のままにする(機能の置き場所の変更として扱う)。
+
+決まったもの:束ねたボタンの余白は 159 に戻す(結論 13)。縦のタブの最初のタブの上の余白は戻さない(「Firefox 側の変化」)。
 
 ## リリースノートの制限事項(案)
 
@@ -103,16 +115,16 @@ A = Firefox 159.0.1 + `firefox-159-2026-12-09`(`7717d8d`)、B = Firefox 160.0.1 
 - 結論 9 は、詳細度を保つと書いたツールが `:root` の分を足していた。suite の `tabstrip-below` で見つかった。ツールの書き方を直し、説明に理由を書いた。
 - 結論 10・11 は撮影の画面にない部品で、Nova 有効と無効の比べ方が撮影と suite だけだった。`styleprobe.py` に `--pref`(Nova 無効の記録)と `compare --hidden`(閉じたパネルの要素の差)を足し、Nova のモジュールを作り直したら比べるよう 5.4 に書いた。
 - 「Nova 無効に値がない」一覧は、前の版から増えた分だけを見ていた。全体を生成ファイルと `extra` の規則と突き合わせる `tools/nova_uncovered.py` を作り、5.4 で使うようにした(`be40b9b`。結論 12)。
+- Nova 有効と無効の比べ方は、撮影の画面と起動直後の窓の要素だけで、パネルを開いたときやタブグループ・分割表示・通知バーを出したときを見ていなかった。結論 12 の差はすべてここにあった。場面を作って全要素を比べる `tools/visual/nova_scenes.js` と `nova_scenes_compare.py` を作り、5.4 で使うようにした(`31f829d`)。
 
 ## 未確認・判断待ち
 
-- 結論 12 の実機で確かめる約 25 件(160 の作業として続ける)。
-- 上の「判断が要るもの」の 2 件。
+- 上の「判断が要るもの」の 1 件。
 
 ## 作業時間
 
 調査のセッション:2026-12-09 20:10〜22:30(UTC)、約 2 時間 20 分(うち check-step 約 8 分、撮影・suite・menu_sweep 約 85 分、作り直したモジュールの撮影 約 9 分)。
-修正・確認のセッション:2026-12-09 22:26〜2026-12-10 02:24(UTC)、約 4 時間(結論 12 の確認は続ける)(うち check-step 3 回 約 41 分、撮影・suite・menu_sweep 約 52 分、実機の計測 約 25 分)。
+修正・確認のセッション:2026-12-09 22:26〜2026-12-10 03:40(UTC)、約 5 時間 15 分(うち check-step 3 回 約 41 分、撮影・suite・menu_sweep 約 90 分、実機の計測 約 40 分)。
 
 ## 機械チェックの仕分け
 
@@ -146,7 +158,7 @@ A = Firefox 159.0.1 + `firefox-159-2026-12-09`(`7717d8d`)、B = Firefox 160.0.1 
 | `--space-large` | vardiff:borrowed | 影響なし | 既存のトークンの値は 159 と同じ(`tokens-shared.css`)。新しい px の定義は about:welcome などのオンボーディングの画面だけで、CCSS のモジュールは読み込まれない。生成ファイルの分は Nova 有効のときだけ |
 | `--space-medium` | vardiff:borrowed | 影響なし | 既存のトークンの値は 159 と同じ(`tokens-shared.css`)。新しい px の定義は about:welcome などのオンボーディングの画面だけで、CCSS のモジュールは読み込まれない。生成ファイルの分は Nova 有効のときだけ |
 | `--space-small` | vardiff:borrowed | 影響なし | 既存のトークンの値は 159 と同じ(`tokens-shared.css`)。新しい px の定義は about:welcome などのオンボーディングの画面だけで、CCSS のモジュールは読み込まれない。生成ファイルの分は Nova 有効のときだけ |
-| `--space-xxsmall` | vardiff:borrowed | 影響なし | 既存のトークンの値は 159 と同じ(`tokens-shared.css`)。新しい px の定義は about:welcome などのオンボーディングの画面だけで、CCSS のモジュールは読み込まれない。生成ファイルの分は Nova 有効のときだけ。値は同じだが、160 で Firefox がブックマークツールバーの `2px` / `4px` をこのトークンと `--space-xsmall` に置き換え、ブラウザーのウィンドウ(文字 12px)では 1.5px / 3px になった。ブックマークの項目、ツールバーのボタンの上下、区切り、空の文の余白はパッチ 6 で 159 の値に戻した |
+| `--space-xxsmall` | vardiff:borrowed | 影響なし | 既存のトークンの値は 159 と同じ(`tokens-shared.css`)。新しい px の定義は about:welcome などのオンボーディングの画面だけで、CCSS のモジュールは読み込まれない。生成ファイルの分は Nova 有効のときだけ。値は同じだが、160 で Firefox がブックマークツールバーの `2px` / `4px` をこのトークンと `--space-xsmall` に置き換え、ブラウザーのウィンドウ(文字 12px)では 1.5px / 3px になった。ブックマークの項目、ツールバーのボタンの上下、区切り、空の文の余白はパッチ 6 で、ツールバーの束ねたボタンの左右の余白はパッチ 11 で 159 の値に戻した |
 | `--urlbarview-padding` | vardiff:borrowed | 影響なし | 生成した Nova のモジュールだけが使う。Nova 有効のときだけ Nova 無効の値を入れる(160.0.1 のツリーから作り直した、パッチ 1)。Nova 無効 → 有効の撮影(C)と `scene.py suite` で確かめた |
 | `--urlbarview-row-padding-inline` | vardiff:borrowed | 影響なし | 生成した Nova のモジュールだけが使う。Nova 有効のときだけ Nova 無効の値を入れる(160.0.1 のツリーから作り直した、パッチ 1)。Nova 無効 → 有効の撮影(C)と `scene.py suite` で確かめた |
 | `--background-color-box` | vardiff:overridden | 影響なし | 生成した Nova のモジュールだけが使う。Nova 有効のときだけ Nova 無効の値を入れる(160.0.1 のツリーから作り直した、パッチ 1)。Nova 無効 → 有効の撮影(C)と `scene.py suite` で確かめた |
@@ -293,7 +305,7 @@ A = Firefox 159.0.1 + `firefox-159-2026-12-09`(`7717d8d`)、B = Firefox 160.0.1 
 | `--panel-padding-block` | vardiff:borrowed | 影響なし | 修正後の実行(160.0.1 のツリー)にだけ出る。生成した Nova のモジュールだけが使う。Nova 有効のときだけ Nova 無効の値を入れる(パッチ 1)。Nova 無効 → 有効の撮影(C)と `scene.py suite` で確かめた |
 | `--smartbar-outline-color` | vardiff:overridden | 影響なし | 修正後の実行(160.0.1 のツリー)にだけ出る。生成した Nova のモジュールだけが使う。Nova 有効のときだけ Nova 無効の値を入れる(パッチ 1)。Nova 無効 → 有効の撮影(C)と `scene.py suite` で確かめた |
 | `--smartbar-outline-width` | vardiff:overridden | 影響なし | 修正後の実行(160.0.1 のツリー)にだけ出る。生成した Nova のモジュールだけが使う。Nova 有効のときだけ Nova 無効の値を入れる(パッチ 1)。Nova 無効 → 有効の撮影(C)と `scene.py suite` で確かめた |
-| `--tab-close-button-overhang` | vardiff:overridden | 影響なし | 修正後の実行(160.0.1 のツリー)にだけ出る。生成した Nova のモジュールだけが使い、Nova 有効のときだけ Nova 無効の値を入れる(パッチ 1)。縦のタブの最初のタブの上の余白は Nova 有効・無効とも 4px(159 は 3px)で、Nova 無効でも同じ Firefox 側の変化(閉じるボタンの縁が切れない幅。判断 2) |
+| `--tab-close-button-overhang` | vardiff:overridden | 影響なし | 修正後の実行(160.0.1 のツリー)にだけ出る。生成した Nova のモジュールだけが使い、Nova 有効のときだけ Nova 無効の値を入れる(パッチ 1)。縦のタブの最初のタブの上の余白は Nova 有効・無効とも 4px(159 は 3px)で、Nova 無効でも同じ Firefox 側の変化(閉じるボタンの縁が切れない幅。戻さないと決めた) |
 | `--tab-padding-block-end` | vardiff:overridden | 影響なし | 修正後の実行(160.0.1 のツリー)にだけ出る。生成した Nova のモジュールだけが使う。Nova 有効のときだけ Nova 無効の値を入れる(パッチ 1)。Nova 無効 → 有効の撮影(C)と `scene.py suite` で確かめた |
 | `--tab-padding-block-start` | vardiff:overridden | 影響なし | 修正後の実行(160.0.1 のツリー)にだけ出る。生成した Nova のモジュールだけが使う。Nova 有効のときだけ Nova 無効の値を入れる(パッチ 1)。Nova 無効 → 有効の撮影(C)と `scene.py suite` で確かめた |
 | `--toolbarbutton-icon-dimension` | vardiff:borrowed | 影響なし | 修正後の実行(160.0.1 のツリー)にだけ出る。生成した Nova のモジュールだけが使う。Nova 有効のときだけ Nova 無効の値を入れる(パッチ 1)。Nova 無効 → 有効の撮影(C)と `scene.py suite` で確かめた |
