@@ -21,3 +21,7 @@ browser.smartwindow.aitab.menus	AI window app menu items (#chatsHistoryMenu; nee
 browser.smartwindow.resumeCards.enabled	resume cards in the AI window start page (ai-window content; release on from fx160). added fx160
 browser.tabs.groups.alternateMenu	tab group menu in the app menu instead of the all tabs menu (panelUI.js, tabgroup.mjs; nightly only in fx160). added fx160
 browser.urlbar.suggest.temporal	seasonal (temporal) Firefox Suggest rows in the address bar results (release on from fx160). added fx160
+browser.highlightToSearch.featureGate	selection shortcut panel on selected page text (#selection-shortcut-action-panel; off in release fx161). added fx161
+browser.highlightToSearch.detectPageMenus	selection shortcut panel stays away while the page shows its own menu (GenAIChild; needs browser.highlightToSearch.featureGate). added fx161
+browser.ipProtection.features.siteInclusions	IP protection panel: per-site include/exclude rows (ipprotection panel and button; release on from fx161). added fx161
+browser.urlbar.unifiedSearchButton.always	address bar search button always shown (.searchmode-switcher, #identity-box; nightly only in fx161). added fx161
