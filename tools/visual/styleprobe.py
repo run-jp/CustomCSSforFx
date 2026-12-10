@@ -1,5 +1,5 @@
 # Records computed styles in Firefox on Windows 11 (procedure: 計算済みスタイルの比較).
-#   probe:   python3 -I tools/visual/styleprobe.py probe --fx 150 --rev master [--ccss [--case NAME]] --out <file.json> [--replace]
+#   probe:   python3 -I tools/visual/styleprobe.py probe --fx 150 --rev master [--ccss [--case NAME]] [--pref name=value ...] --out <file.json> [--replace]
 #   compare: python3 -I tools/visual/styleprobe.py compare <old.json> <new.json> [--sizes]
 # probe starts Firefox --fx with a fresh profile (tools/visual/user.js, Firefox's own defaults
 # otherwise), five tabs, and, with --ccss, CustomCSSforFx at --rev with its default options, or with the
@@ -7,7 +7,8 @@
 # #id and .class that CustomCSSforFx at --rev names, it records in the browser window: how many elements
 # match, and for the first three: tag, whether it is rendered (checkVisibility), the computed
 # values of LAYOUT_PROPS and the rounded size. Firefox resolves the cascade, nesting, @layer,
-# -moz-pref() and the platform itself, so nothing here has to be modelled (unlike cssdiff.py,
+# -moz-pref() and the platform itself, so nothing here has to be modelled. --pref adds prefs to the
+# profile (value as in user.js), e.g. browser.nova.enabled=false to compare Nova off with Nova on (unlike cssdiff.py,
 # propdiff.py, prefdiff_parse.py, which are kept to find candidates; see procedure: 確認方法).
 # compare reports shared identifiers, identifiers recorded on only one side, query errors,
 # and changes in match counts, visibility, tags and computed values. It pairs up to three
@@ -141,6 +142,9 @@ def probe(a):
         if d.get('theme'):
             with open(os.path.join(prof, 'user.js'), 'a', encoding='utf-8') as f:
                 f.write(f'\nuser_pref("extensions.activeThemeID", "{d["theme"]}");\n')
+    if a.pref:
+        with open(os.path.join(prof, 'user.js'), 'a', encoding='utf-8') as f:
+            f.write('\n' + ''.join(V.pref_line(kv) for kv in a.pref))
     V.install_ccss(a.rev, prof, enable=d.get('enable', []), disable=d.get('disable', []),
                    disable_all=d.get('disable_all', False))
     chrome = os.path.join(prof, 'chrome')
@@ -176,7 +180,7 @@ def probe(a):
     if 'error' in r:
         raise SystemExit(r['error'])
     res = {'fx': a.fx, 'version': r['version'], 'rev': a.rev, 'commit': V.short_rev(a.rev),
-           'ccss': a.ccss, 'case': a.case, 'props': LAYOUT_PROPS, 'ids': r['ids']}
+           'ccss': a.ccss, 'case': a.case, 'prefs': a.pref, 'props': LAYOUT_PROPS, 'ids': r['ids']}
     tmp = a.out + '.tmp'
     with open(tmp, 'w', encoding='utf-8') as f:
         json.dump(res, f, ensure_ascii=False, indent=1)
@@ -195,7 +199,9 @@ def compare(a):
     for name, record in (('A', old), ('B', new)):
         options = record.get('case') or 'default'
         installed = f'installed, case {options}' if record['ccss'] else 'not installed'
-        print(f"# {name}: Firefox {record['version']} (CustomCSSforFx {record['commit']}: {installed})")
+        prefs = ', '.join(record.get('prefs') or [])
+        print(f"# {name}: Firefox {record['version']} (CustomCSSforFx {record['commit']}: {installed})"
+              + (f' with {prefs}' if prefs else ''))
 
     old_ids, new_ids = old['ids'], new['ids']
     old_keys, new_keys = set(old_ids), set(new_ids)
@@ -259,6 +265,7 @@ p.add_argument('--fx', required=True)
 p.add_argument('--rev', required=True, help='CustomCSSforFx revision whose identifiers are probed')
 p.add_argument('--ccss', action='store_true', help='install CustomCSSforFx before probing')
 p.add_argument('--case', default='', help='with --ccss: options and theme of this case of cases.py')
+p.add_argument('--pref', action='append', default=[], help='name=value pref for the probe profile (repeat the flag)')
 p.add_argument('--out', required=True)
 p.add_argument('--replace', action='store_true', help='overwrite an existing --out')
 c = sub.add_parser('compare')
