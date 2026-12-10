@@ -61,3 +61,10 @@ sidebar-customize,
   --sidebar-background-color: #f9f9fa !important;
   --sidebar-text-color: #323234 !important;
 }
+
+/* the panels follow the module's colors, not the theme's: their fields, cards and other parts
+   that take light or dark colors from the color scheme (built-in dark or light theme) */
+#sidebar-box,
+#sidebar {
+  color-scheme: light !important;
+}
