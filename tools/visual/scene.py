@@ -418,6 +418,9 @@ def cmd_run(a):
                 f.write(f'user_pref("{k}", {v});\n')
     try:
         start(a)
+        if a.timeout:
+            mn.send('WebDriver:SetTimeouts', {'script': a.timeout * 1000})
+            mn.timeout(a.timeout + 10)
         time.sleep(2)
         show(mn.js('w.focus();\n' + a.js))
         time.sleep(a.wait)
@@ -639,6 +642,7 @@ command('findbar', cmd_findbar)
 command('addons', cmd_addons)
 p = command('run', cmd_run)
 p.add_argument('--js', default='return 1')
+p.add_argument('--timeout', type=int, default=0, help='seconds the script may run (default: 90 s for the script, 30 s for its reply)')
 p.add_argument('--pref', action='append', default=[], help='name=value pref for this run only (repeat the flag)')
 for k, v in (('x', 0), ('y', 0), ('w', 700), ('h', 30), ('scale', 3), ('wait', 1)):
     p.add_argument('--' + k, type=int, default=v)
