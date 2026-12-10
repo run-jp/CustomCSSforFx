@@ -13,6 +13,15 @@ toolbarbutton.bookmark-item:not(.subviewbutton) {
   margin: 2px !important;
   padding-inline: 4px !important;
 }
+#personal-toolbar-empty-description {
+  margin: 2px !important;
+}
+#PersonalToolbar .toolbarbutton-1 {
+  margin-block: 2px !important;
+}
+#PlacesToolbarItems > toolbarseparator {
+  padding: 4px !important;
+}
 :is(#managed-bookmarks, #bookmarks-toolbar-placeholder, #OtherBookmarks.bookmark-item[container]) > .toolbarbutton-icon,
 #PlacesToolbarItems > .bookmark-item > .toolbarbutton-icon[label]:not([label=""]),
 #PersonalToolbar :is(#import-button, #aboutwelcome-button, #fxms-bmb-button) > .toolbarbutton-icon {
