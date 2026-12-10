@@ -113,6 +113,14 @@
     border-block-start: var(--border-width) solid var(--panel-separator-color) !important;
   }
 
+  /* the tab group editor in edit mode: Nova keeps its header for screen readers only
+     (position: absolute, overflow: hidden); the generated file sets back only its size and clip */
+  :where(.tab-group-editor-panel:not(.tab-group-editor-mode-create) > .panel-header) {
+    position: static !important;
+    overflow: visible !important;
+    pointer-events: auto !important;
+  }
+
   /* the download progress ring: Nova only adds an animation to the fire button's box, but the
      generated file then gives every .toolbarbutton-animatable-box its plain display: block,
      which also wins over Firefox's flex box that centers the progress dot in the ring */
