@@ -10,15 +10,23 @@
 /* large button mode */
 #main-window:not([customizing]) #nav-bar-customization-target > toolbaritem.chromeclass-toolbar-additional toolbarbutton .toolbarbutton-icon,
 #main-window:not([customizing]) #nav-bar-customization-target > toolbarbutton .toolbarbutton-icon,
-#main-window:not([customizing]) #nav-bar > toolbarbutton .toolbarbutton-icon,
-#main-window:not([customizing]) #nav-bar #fxa-toolbar-menu-button .toolbarbutton-badge-stack {
+#main-window:not([customizing]) #nav-bar > toolbarbutton .toolbarbutton-icon {
   width: 48px !important;
   height: 48px !important;
 }
 
-#main-window:not([customizing]) #nav-bar #fxa-toolbar-menu-button .toolbarbutton-badge-stack .toolbarbutton-icon {
+/* badged buttons (account, sidebar of sidebar.revamp): the badge stack takes the 48px box and
+   its 8px padding, the icon inside it the 32px left, as the icon of the other buttons */
+#main-window:not([customizing]) #nav-bar-customization-target > toolbarbutton > .toolbarbutton-badge-stack,
+#main-window:not([customizing]) #nav-bar > toolbarbutton > .toolbarbutton-badge-stack {
   width: 48px !important;
   height: 48px !important;
+  grid-template: 32px / 32px !important;
+}
+#main-window:not([customizing]) #nav-bar-customization-target > toolbarbutton > .toolbarbutton-badge-stack > .toolbarbutton-icon,
+#main-window:not([customizing]) #nav-bar > toolbarbutton > .toolbarbutton-badge-stack > .toolbarbutton-icon {
+  width: 32px !important;
+  height: 32px !important;
 }
 
 #main-window:not([customizing]) #nav-bar-customization-target > toolbarbutton :is(.scrollbutton-up,.scrollbutton-down) .toolbarbutton-icon {
@@ -49,16 +57,16 @@
 
 
 /* normal */
-#main-window:not([uidensity=compact]):not([uidensity=touch]) :not([customizing]) #nav-bar-customization-target .webextension-browser-action .toolbarbutton-icon {
-  width: 36x !important;
+#main-window:not([uidensity=compact]):not([uidensity=touch]):not([customizing]) #nav-bar-customization-target .webextension-browser-action .toolbarbutton-icon {
+  width: 36px !important;
   height: 36px !important;
 }
-#main-window:not([uidensity=compact]):not([uidensity=touch]) :not([customizing]) #nav-bar-customization-target #downloads-indicator-icon {
+#main-window:not([uidensity=compact]):not([uidensity=touch]):not([customizing]) #nav-bar-customization-target #downloads-indicator-icon {
   background-size: 36px 36px !important;
   width: 36px !important;
   height: 36px !important;
 }
-#main-window:not([uidensity=compact]):not([uidensity=touch]) :not([customizing]) #nav-bar-customization-target #downloads-indicator-progress-inner {
+#main-window:not([uidensity=compact]):not([uidensity=touch]):not([customizing]) #nav-bar-customization-target #downloads-indicator-progress-inner {
   background-size: 36px 36px !important;
   animation-name: indicatorArrowProgressN !important;
 }
