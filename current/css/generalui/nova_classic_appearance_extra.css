@@ -222,6 +222,11 @@
     block-size: auto !important;
   }
 
+  /* the tabs of a collapsed group shown on hover: Nova gives them a 1px border */
+  :where(#tabgroup-panel-content .group-preview-button) {
+    border: none !important;
+  }
+
   /* the site information panel (lock icon): Nova shows a small shield in a card instead of the
      large picture, and lays the text out as cards */
   :where(#trustpanel-graphic-image-legacy) {
