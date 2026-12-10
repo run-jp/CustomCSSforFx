@@ -223,7 +223,11 @@ return (async()=>{
   try { await w.gURLBar.lastQueryContextPromise; } catch (e) {}
   let n = -1;
   for (let i=0;i<30;i++) { const m = w.document.querySelectorAll('.urlbarView-row:not([hidden])').length; if (m == n) break; n = m; await sleep(250); }
-  w.gURLBar.view.selectedRowIndex = 1; await sleep(300); return 1; })();
+  w.gURLBar.view.selectedRowIndex = 1; await sleep(300);
+  // the search button can fall back to the magnifier while the results open: have it take the
+  // default engine's icon again
+""" + V.SEARCH_ICON + r"""
+  return 1; })();
 """)
     shot(s)
     mn.js('w.gURLBar.view.close(); w.gURLBar.handleRevert(); g.selectedBrowser.focus(); return 1')
