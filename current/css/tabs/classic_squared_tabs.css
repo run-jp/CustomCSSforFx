@@ -327,7 +327,7 @@
 	  padding-top: 6px !important;
 	  padding-bottom: 6px !important;
 	}
-	:root:is(#main-window, [taskbartab])[sizemode="maximized"]:is([customtitlebar]) #toolbar-menubar[autohide]:not([inactive="true"]) .titlebar-button {
+	:is(#main-window, :root[taskbartab])[sizemode="maximized"]:is([customtitlebar]) #toolbar-menubar[autohide]:not([inactive="true"]) .titlebar-button {
 	  padding-top: 4px !important;
 	  padding-bottom: 4px !important;
 	}
@@ -390,7 +390,7 @@
   display: none !important;
 }
 
-:root:is(#main-window, [taskbartab]):not([customizing]) #TabsToolbar toolbarspring {
+:is(#main-window, :root[taskbartab]):not([customizing]) #TabsToolbar toolbarspring {
   flex: 0 0 0 !important;
   min-width: 0 !important;
 }
@@ -440,17 +440,17 @@
 }
 
 /* Fx65+ fixes */
-:root:is(#main-window, [taskbartab])[sizemode="maximized"]:is([customtitlebar]) #TabsToolbar {
+:is(#main-window, :root[taskbartab])[sizemode="maximized"]:is([customtitlebar]) #TabsToolbar {
   margin-top: -3px !important;
 }
 
-:root:is(#main-window, [taskbartab]) #navigator-toolbox #titlebar :is(#TabsToolbar,#vertical-tabs) > .toolbar-items {
+:is(#main-window, :root[taskbartab]) #navigator-toolbox #titlebar :is(#TabsToolbar,#vertical-tabs) > .toolbar-items {
   padding-top: 0 !important;
   margin-top: 0 !important;
 }
 
 @media (-moz-platform: windows) {
-  :root:is(#main-window, [taskbartab])[sizemode="maximized"] .titlebar-buttonbox-container {
+  :is(#main-window, :root[taskbartab])[sizemode="maximized"] .titlebar-buttonbox-container {
 	margin-inline-end: -2px !important;
   }
 }
@@ -547,7 +547,7 @@
   position: unset !important;
 }
 
-:root:is(#main-window, [taskbartab]):-moz-window-inactive #titlebar {
+:is(#main-window, :root[taskbartab]):-moz-window-inactive #titlebar {
   opacity: 1.0 !important;
 }
 
