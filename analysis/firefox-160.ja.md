@@ -1,6 +1,6 @@
 # Firefox 159 → 160
 
-手順書 `docs/agent-procedure.ja.md` で進めた。調査(セッション 1)と修正・確認(セッション 2)まで。`master` への反映とタグはまだ。
+手順書 `docs/agent-procedure.ja.md` で進めた。調査(セッション 1)、修正・確認(セッション 2)、記録と `master` への反映(セッション 3。CSS のコミットを cherry-pick し、ヘッダーを `firefox-160-2026-12-10` にした)まで。タグ、push、リリースは依頼待ち。
 
 A = Firefox 159.0.1 + `firefox-159-2026-12-09`(`7717d8d`)、B = Firefox 160.0.1 + 同じタグ、C = Firefox 160.0.1 + 1 回目の修正(`c3b5086`)、D = Firefox 160.0.1 + 2 回目の修正(`a3503b5`。C の確認で見つけた崩れ 9〜11 を直したもの。ツールだけの `519911f` まで同じ CSS)。撮影は作業フォルダーの `run-160`(`a-*`、`b-*`、`c-*`、`d-en`、`d-ja`、Nova 無効の `aoff-en` / `boff-en` / `coff-en` / `doff-en`、`sidebar.updatedBookmarks.enabled=true` の `apref-en` / `bpref-en` / `cpref-en` / `cpref-ja`、`suite/`、`sweep-b-*`、`sweep-c-*`、`sweep-d-*`、計算済みスタイルの `probe/`)。
 
@@ -68,9 +68,9 @@ A = Firefox 159.0.1 + `firefox-159-2026-12-09`(`7717d8d`)、B = Firefox 160.0.1 
 | 7 | 既定で有効の 7 モジュールをタスクバータブの窓にも当てる。アプリメニューのボタンの幅だけサイトのアイコンを右へ(結論 8・9。ツール `ee4015c`、`ff4b0d3` で書き方を直した) | 結論 8 の 7 モジュール | `2cb3fe4`、`c3b5086`、`ff4b0d3` |
 | 8 | ダウンロードの進み具合の丸を輪の中央に(結論 10) | `nova_classic_appearance_extra` | `5893542` |
 | 9 | タブグループの編集のパネルを Nova 無効と同じに(結論 11) | `nova_classic_appearance_extra` | `3698367`、`a3503b5` |
-| 12 | カスタマイズの画面の密度のボタン(結論 14) | `nova_classic_appearance_extra` | `ec8fd47` |
-| 11 | ツールバーの拡大縮小・編集などの束ねたボタンの左右の余白を 159 の 2px に(結論 13) | `toolbars_old_padding` | `9327749` |
 | 10 | 通知バー、サイト情報のパネル、分割表示、タブグループの数とプレビュー、ダウンロードのブロックの画面、アプリメニューの細部(結論 12) | `nova_classic_appearance_extra` | `de1fbb0`、`1d1f917`、`94b7064`、`beb49b1` |
+| 11 | ツールバーの拡大縮小・編集などの束ねたボタンの左右の余白を 159 の 2px に(結論 13) | `toolbars_old_padding` | `9327749`、`a9647ea` |
+| 12 | カスタマイズの画面の密度のボタン(結論 14) | `nova_classic_appearance_extra` | `ec8fd47` |
 
 ツールと手順書:`fetch-trees.sh` が入れた版のタグを取る(`b2f7e10`)、`taskbartab_root.py`(`ee4015c`)、`styleprobe.py --pref`(`6418d16`)と `compare --hidden`、5.4 の比較の手順(`519911f`)、`nova_uncovered.py`(`be40b9b`)、`nova_scenes.js` と `nova_scenes_compare.py`(`31f829d`)、`remtokens.py` と 5.3 の手順(`9d3bbc9`、下の「手順とツールの抜け」)。
 
@@ -110,7 +110,7 @@ A = Firefox 159.0.1 + `firefox-159-2026-12-09`(`7717d8d`)、B = Firefox 160.0.1 
 
 ## リリースノートの制限事項(案)
 
-- Windows のタスクバータブの窓には、既定で有効のモジュールだけが当たります。既定で無効のオプションは、この窓では当たらない場合があります。
+- Windows のタスクバータブの窓には、既定で有効のモジュールは当たるが、既定で無効のオプション(`#main-window` で始まる規則)は当たらず、普通の窓と見た目が異なる場合がある。案は `.work/release/notes-160-2026-12-10.md`。
 
 ## 手順とツールの抜け
 
