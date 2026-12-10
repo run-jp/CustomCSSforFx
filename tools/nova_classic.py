@@ -28,13 +28,15 @@ ROOTS = ['browser/themes', 'browser/components/sidebar', 'browser/components/con
          'browser/components/firefoxview', 'browser/components/extensions', 'toolkit/themes',
          'toolkit/content/widgets', 'toolkit/mozapps/extensions', 'browser/themes/shared/preferences']
 # style sheets of components of the browser window itself (user style sheets reach their shadow
-# trees too). The other components' style sheets (the sidebar pages, panels in their own shadow
-# trees) use selectors such as body, .card or #container: written for the whole window they
-# would reach other elements.
-WINDOW_COMPONENTS = re.compile(r'^browser/components/(contextualidentity/content/(usercontext|container-select)|'
-                               r'sidebar/sidebar-main)\.css$')
+# trees too): the sidebar launcher, the drag-to-pin promo in the vertical tab strip and the open
+# tabs preview panel. The other components' style sheets (the sidebar pages, panels in their own
+# shadow trees) use selectors such as body, .card or #container: written for the whole window
+# they would reach other elements.
+WINDOW_SIDEBAR = r'sidebar/sidebar-(main|pins-promo|opentabs-preview)\.css$'
+WINDOW_COMPONENTS = re.compile(r'^browser/components/(contextualidentity/content/(usercontext|container-select)\.css$|'
+                               + WINDOW_SIDEBAR + ')')
 # the sidebar pages (chrome://browser/content/sidebar/sidebar-*.html) and their components
-SIDEBAR = re.compile(r'^browser/components/sidebar/(?!sidebar-main\.css$)')
+SIDEBAR = re.compile(r'^browser/components/(?!' + WINDOW_SIDEBAR + ')sidebar/')
 SKIP = re.compile(r'/(osx|linux)/')
 # imported as a whole only with (True) or without (False) the pref
 WHOLE = {'browser/themes/shared/urlbar/view-nova.css': True,
