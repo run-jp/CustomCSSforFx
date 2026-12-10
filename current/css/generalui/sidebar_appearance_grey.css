@@ -87,3 +87,11 @@ sidebar-customize,
     }
   }
 }
+
+/* the panels follow the module's colors, not the theme's: their fields, cards and other parts
+   that take light or dark colors from the color scheme (built-in dark or light theme) */
+#sidebar-box,
+#sidebar-panel-header,
+#sidebar {
+  color-scheme: light !important;
+}
