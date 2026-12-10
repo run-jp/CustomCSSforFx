@@ -113,6 +113,16 @@
     border-block-start: var(--border-width) solid var(--panel-separator-color) !important;
   }
 
+  /* the download progress ring: Nova only adds an animation to the fire button's box, but the
+     generated file then gives every .toolbarbutton-animatable-box its plain display: block,
+     which also wins over Firefox's flex box that centers the progress dot in the ring */
+  :where(#downloads-button > .toolbarbutton-badge-stack > #downloads-indicator-progress-outer) {
+    display: flex !important;
+  }
+  :where(toolbarpaletteitem > #downloads-button > .toolbarbutton-badge-stack > #downloads-indicator-progress-outer) {
+    display: none !important;
+  }
+
 }
 
 /* sidebar pages: Firefox sets these through ::part(), which user style sheets cannot set; the
