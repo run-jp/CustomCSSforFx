@@ -1,0 +1,17 @@
+# browser.mini-window.enabled
+## files mentioning it (8)
+   browser/app/profile/firefox.js
+   browser/base/content/nsContextMenu.sys.mjs
+   browser/components/DesktopActorRegistry.sys.mjs
+   browser/components/customizableui/CustomizableWidgets.sys.mjs
+   browser/components/miniwindow/MiniWindowManager.sys.mjs
+   browser/components/screenshots/ScreenshotsUtils.sys.mjs
+   browser/components/tabbrowser/Tabbrowser.sys.mjs
+   browser/components/tabbrowser/content/tab-context-menu.js
+## CSS, pref on: 0 identifiers, 0 used by CCSS
+## CSS, pref off: 0 identifiers, 0 used by CCSS
+## CSS, either way (another condition decides): 0 identifiers, 0 used by CCSS
+## JS in those files: 4 identifiers, 0 used by CCSS
+## identifiers only on the pref-on side or in its JS that CCSS does not use (4):
+   #context-reveal-password #context-use-mini-window #context_openANewTab #context_openTabInMiniWindow
+

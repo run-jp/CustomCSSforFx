@@ -1,0 +1,13 @@
+## identifiers that vanished entirely (ccss_hits)
+  .urlbarView-quickSuggestContextualOptIn-one-off-container 1 ['css/generalui/nova_classic_appearance.css']
+  [sidebar-ongoing-animations 1 ['css/generalui/nova_classic_appearance.css']
+## #id / .class gone as that kind (word may survive)
+## var() used by CCSS whose definition is gone
+## variables CCSS overrides that Firefox stopped reading
+## [attr="true"] selectors vs toggleAttribute
+## #id/.class newly hidden by Firefox's own CSS (display: none)
+## layout declarations (position/overflow/display/contain/box-sizing) changed for #id/.class CCSS uses
+#sidebar-container 2 ['css/generalui/nova_classic_appearance.css', 'css/generalui/sidebar_show_on_hover.css']
+   - overflow: clip
+.urlbarView-row-inner 13 ['css/generalui/nova_classic_appearance.css', 'css/generalui/nova_classic_appearance_extra.css', 'css/locationbar/ac_popup_item_title_visible_on_hover_only.css']
+   - display: block

@@ -1,0 +1,2478 @@
+=== browser/components/aboutlogins/content/aboutLogins.css  -3 +4
+  :root
+      + --logins-dialog-background-color: var(--dialog-background-color)
+      - --logins-dialog-border-radius: var(--border-radius-medium)
+      + --logins-dialog-border-radius: var(--dialog-border-radius)
+      - --logins-dialog-border: 1px solid var(--card-border-color)
+      + --logins-dialog-border: var(--border-width) solid var(--dialog-border-color)
+      + --logins-dialog-shadow: var(--dialog-box-shadow)
+      - --logins-dialog-shadow: var(--popup-box-shadow)
+=== browser/components/aboutlogins/content/components/confirmation-dialog.css  -1 +1
+  .container
+      - background: var(--background-color-canvas)
+      + background: var(--logins-dialog-background-color)
+=== browser/components/aboutlogins/content/components/generic-dialog.css  -1 +1
+  .container
+      - background-color: var(--background-color-canvas)
+      + background-color: var(--logins-dialog-background-color)
+=== browser/components/aboutlogins/content/components/remove-logins-dialog.css  -1 +1
+  .container
+      - background-color: var(--background-color-canvas)
+      + background-color: var(--logins-dialog-background-color)
+=== browser/components/aboutwelcome/content/aboutwelcome.css  -99 +256
+  .onboardingContainer
+      + --carousel-card-gap: 18px
+      + --carousel-card-image-height: auto
+      + --carousel-card-image-ratio: 577 / 176
+      + --carousel-card-padding: 18px
+      + --carousel-peek-card-button-height: var(--button-min-height-small)
+      + --carousel-peek-card-button-letter-spacing: 0.02em
+      + --carousel-peek-card-button-margin: var(--font-size-heading-large)
+      + --carousel-peek-card-button-padding: var(--space-xxsmall) var(--button-padding-inline-small)
+      + --carousel-peek-card-button-size: 11px
+      + --carousel-peek-card-button-weight: var(--font-weight)
+      + --carousel-peek-card-height: 190px
+      + --carousel-peek-card-width: 348px
+      + --carousel-resize-duration: 0.5s
+      + --carousel-selected-card-button-height: var(--button-min-height)
+      + --carousel-selected-card-button-letter-spacing: normal
+      + --carousel-selected-card-button-margin: 18px
+      + --carousel-selected-card-button-size: var(--font-size-root)
+      + --carousel-selected-card-button-weight: 590
+      + --carousel-selected-card-height: 286px
+      + --carousel-selected-card-label-padding: 18px 16px
+      + --carousel-selected-card-width: 585px
+  .onboardingContainer .carousel-nav moz-segmented-control-item
+      + --button-font-size-small: var(--font-size-root)
+      + --button-font-weight: 590
+      + --button-min-height-small: var(--button-min-height)
+      + --button-padding-block-small: var(--space-xxsmall)
+      + --button-padding-inline-small: var(--space-medium)
+      + line-height: 1
+  .onboardingContainer .content-tile:has(.tiles-single-select-container.carousel)
+      + margin-block-end: 70px
+  .onboardingContainer .screen[pos=card-stack]
+      + --card-stack-content-duration: 380ms
+      + --card-stack-exit-easing: cubic-bezier(0.4, 0, 0.55, 1)
+      + --card-stack-promote-duration: 380ms
+      + --card-stack-promote-easing: cubic-bezier(0.22, 1, 0.36, 1)
+      - background-color: color-mix(in srgb, var(--background-color-box) 40%, var(--card-stack-color-1))
+      - background-image: radial-gradient(circle 125px at var(--card-stack-flare-x) center, var(--card-stack-flare) 0%, transparent 100%)
+      - background-repeat: no-repeat
+      - border: var(--card-stack-border)
+      + isolation: isolate
+  .onboardingContainer .screen[pos=card-stack] .card-stack-front
+      + background-color: color-mix(in srgb, var(--background-color-box) 40%, var(--card-stack-color-1))
+      + background-image: radial-gradient(circle 125px at var(--card-stack-flare-x) center, var(--card-stack-flare) 0%, transparent 100%)
+      + background-repeat: no-repeat
+      + border-radius: var(--border-radius-medium)
+      + border: var(--card-stack-border)
+      + box-sizing: border-box
+      + inset: 0
+      + pointer-events: none
+      + position: absolute
+      + z-index: -1
+  .onboardingContainer .screen[pos=card-stack] .card-stack-front:dir(rtl)
+      + background-image: radial-gradient(circle 125px at calc(100% - var(--card-stack-flare-x)) center, var(--card-stack-flare) 0%, transparent 100%)
+  .onboardingContainer .screen[pos=card-stack] .card-stack-layer-1
+      + background-color: var(--card-stack-color-2)
+      + block-size: 100%
+      + border-radius: var(--border-radius-medium)
+      + border: var(--card-stack-border)
+      + box-sizing: border-box
+      + inset-block-start: 0
+      + inset-inline: 18px
+      + position: absolute
+      + translate: 0 var(--card-stack-layer-1-offset)
+      + z-index: -2
+  .onboardingContainer .screen[pos=card-stack] .card-stack-layer-2
+      + background-color: var(--card-stack-color-3)
+      + block-size: 100%
+      + border-radius: var(--border-radius-medium)
+      + border: var(--card-stack-border)
+      + box-sizing: border-box
+      + inset-block-start: 0
+      + inset-inline: 42px
+      + position: absolute
+      + translate: 0 var(--card-stack-layer-2-offset)
+      + z-index: -3
+  .onboardingContainer .screen[pos=card-stack] .section-main .main-content
+      + border: none
+  .onboardingContainer .screen[pos=card-stack]::after
+      - background-color: var(--card-stack-color-3)
+      - block-size: 100%
+      - border-radius: var(--border-radius-medium)
+      - border: var(--card-stack-border)
+      - box-sizing: border-box
+      - content: ""
+      - inset-block-start: 0
+      - inset-inline: 42px
+      - position: absolute
+      - translate: 0 var(--card-stack-layer-2-offset)
+      - z-index: -1
+      - z-index: -2
+  .onboardingContainer .screen[pos=card-stack]::before
+      - background-color: var(--card-stack-color-2)
+      - block-size: 100%
+      - border-radius: var(--border-radius-medium)
+      - border: var(--card-stack-border)
+      - box-sizing: border-box
+      - content: ""
+      - inset-block-start: 0
+      - inset-inline: 18px
+      - position: absolute
+      - translate: 0 var(--card-stack-layer-1-offset)
+      - z-index: -1
+  .onboardingContainer .screen[pos=card-stack]:dir(rtl)
+      - background-image: radial-gradient(circle 125px at calc(100% - var(--card-stack-flare-x)) center, var(--card-stack-flare) 0%, transparent 100%)
+  .onboardingContainer .screen[pos=card-stack]:hover .card-stack-layer-1
+      + translate: 0 12px
+  .onboardingContainer .screen[pos=card-stack]:hover .card-stack-layer-2
+      + translate: 0 24px
+  .onboardingContainer .screen[pos=card-stack]:hover::after
+      - translate: 0 24px
+  .onboardingContainer .screen[pos=card-stack]:hover::before
+      - translate: 0 12px
+  .onboardingContainer .section-main:has(.tiles-single-select-container.carousel)
+      + container: carousel-modal/inline-size
+      + max-height: 100%
+      + max-width: 100%
+  .onboardingContainer .tiles-single-select-container.carousel
+      + --button-padding-block: var(--space-xsmall)
+      + --button-padding-inline-small: var(--space-medium)
+      + --button-padding-inline: var(--space-large)
+      + --carousel-peek-card-label-padding: var(--space-medium) var(--space-small)
+      + --carousel-peek-card-label-size: var(--font-size-heading-medium)
+      + --carousel-selected-card-button-padding: var(--button-padding-block) var(--button-padding-inline)
+      + --carousel-selected-card-label-size: var(--font-size-heading-large)
+      + --font-size-heading-large: var(--font-size-xlarge)
+      + --font-size-heading-medium: var(--font-size-large)
+      + --font-size-large: 17px
+      + --font-size-xlarge: 22px
+      + --space-large: 16px
+      + --space-medium: 12px
+      + --space-small: 8px
+      + --space-xsmall: 4px
+      + --space-xxsmall: 2px
+      + container-type: inline-size
+      + min-width: 0
+      + width: 100%
+  .onboardingContainer .tiles-single-select-container.carousel .tiles-single-select-wrapper
+      + min-width: 0
+      + width: 100%
+  .onboardingContainer .tiles-single-select-section.single-select .select-item.carousel-card
+      + box-sizing: border-box
+  .onboardingContainer .tiles-single-select-section.single-select .select-item.carousel-card .body-text
+      - color: var(--text-color-deemphasized)
+      - font-size: var(--font-size-root)
+      - font-weight: 590
+      + height: 1px
+      + opacity: 0
+      + overflow: hidden
+      - padding-block: 0 7px
+      + position: absolute
+      + width: 1px
+  .onboardingContainer .tiles-single-select-section.single-select .select-item.carousel-card .icon
+      - aspect-ratio: 24/9
+      + aspect-ratio: var(--carousel-card-image-ratio)
+      + flex: none
+      + height: var(--carousel-card-image-height)
+      - min-height: 130px
+  .onboardingContainer .tiles-single-select-section.single-select .select-item.carousel-card .label-text
+      - font-size: 17px
+      + font-size: var(--carousel-peek-card-label-size)
+      - padding-block: 16px 7px
+      + padding-block: var(--carousel-peek-card-label-padding)
+      + transition: padding-block var(--carousel-resize-duration), font-size var(--carousel-resize-duration)
+  .onboardingContainer .tiles-single-select-section.single-select .select-item.carousel-card .text
+      - padding-inline: 16px
+      + padding-inline: var(--carousel-card-padding)
+  .onboardingContainer .tiles-single-select-section.single-select .select-item.carousel-card .tile-button
+      + border-radius: var(--border-radius-circle)
+      - font-size: 11px
+      + font-size: var(--carousel-peek-card-button-size)
+      + font-weight: var(--carousel-peek-card-button-weight)
+      - font-weight: var(--font-weight-normal)
+      + letter-spacing: var(--carousel-peek-card-button-letter-spacing)
+      + line-height: 1
+      - margin-block: 0 16px
+      + margin-block: 0 var(--carousel-peek-card-button-margin)
+      - margin-inline: 16px
+      + margin-inline: var(--carousel-card-padding)
+      - min-height: 24px
+      + min-height: var(--carousel-peek-card-button-height)
+      + min-width: 0
+      - padding-block: 2px
+      - padding-inline: 12px
+      + padding: var(--carousel-peek-card-button-padding)
+      + transition: margin-block-end var(--carousel-resize-duration), padding var(--carousel-resize-duration), font-size var(--carousel-resize-duration), font-weight var(--carousel-resize-duration), min-height var(--carousel-resize-duration)
+  .onboardingContainer .tiles-single-select-section.single-select .select-item.carousel-card:has(.selected)
+      - border: 0
+      + border: 4px solid var(--border-color-selected)
+      - outline: 4px solid var(--border-color-selected)
+  .onboardingContainer .tiles-single-select-section.single-select .select-item.carousel-card:has(.selected) .body-text
+      - padding-block: 0 16px
+  .onboardingContainer .tiles-single-select-section.single-select .select-item.carousel-card:has(.selected) .label-text
+      - font-size: 22px
+      + font-size: var(--carousel-selected-card-label-size)
+      - padding-block: 18px 16px
+      + padding-block: var(--carousel-selected-card-label-padding)
+  .onboardingContainer .tiles-single-select-section.single-select .select-item.carousel-card:has(.selected) .text
+      - padding-inline: 18px
+  .onboardingContainer .tiles-single-select-section.single-select .select-item.carousel-card:has(.selected) .tile-button
+      + font-size: var(--carousel-selected-card-button-size)
+      - font-size: var(--font-size-root)
+      - font-weight: 590
+      + font-weight: var(--carousel-selected-card-button-weight)
+      + letter-spacing: var(--carousel-selected-card-button-letter-spacing)
+      + margin-block-end: var(--carousel-selected-card-button-margin)
+      - margin-block: 0 18px
+      - margin-inline: 18px
+      - min-height: 32px
+      + min-height: var(--carousel-selected-card-button-height)
+      - padding-block: 4px
+      - padding-inline: 16px
+      + padding: var(--carousel-selected-card-button-padding)
+  .onboardingContainer .tiles-single-select-section.single-select.carousel
+      + align-items: center
+      + box-sizing: border-box
+      + flex-wrap: nowrap
+      + gap: var(--carousel-card-gap)
+      + justify-content: start
+      + margin-inline: 0
+      + min-height: calc(var(--carousel-selected-card-height) + 2 * var(--space-small))
+      + min-width: 0
+      + overflow: hidden
+      + padding-block: var(--space-small)
+      + padding-inline: calc(50cqi - var(--carousel-selected-card-width) / 2)
+      + width: 100%
+  .onboardingContainer .tiles-single-select-section.single-select.carousel .select-item.carousel-card
+      + flex: 0 0 var(--carousel-peek-card-width)
+      + height: var(--carousel-peek-card-height)
+      + min-height: min-content
+      + transition: flex-basis var(--carousel-resize-duration), height var(--carousel-resize-duration), border-width var(--carousel-resize-duration)
+  .onboardingContainer .tiles-single-select-section.single-select.carousel .select-item.carousel-card:has(.selected)
+      + flex-basis: var(--carousel-selected-card-width)
+      + height: var(--carousel-selected-card-height)
+  .onboardingContainer .tiles-single-select-section.single-select.carousel:active
+      + outline: none
+  .onboardingContainer .tiles-single-select-section.single-select.carousel:focus-within
+      + outline: none
+  .onboardingContainer .tiles-single-select-section.single-select.carousel:hover
+      + outline: none
+  .onboardingContainer .tiles-single-select-section.theme .select-item.carousel-card
+      + box-sizing: border-box
+  .onboardingContainer .tiles-single-select-section.theme .select-item.carousel-card .body-text
+      - color: var(--text-color-deemphasized)
+      - font-size: var(--font-size-root)
+      - font-weight: 590
+      + height: 1px
+      + opacity: 0
+      + overflow: hidden
+      - padding-block: 0 7px
+      + position: absolute
+      + width: 1px
+  .onboardingContainer .tiles-single-select-section.theme .select-item.carousel-card .icon
+      - aspect-ratio: 24/9
+      + aspect-ratio: var(--carousel-card-image-ratio)
+      + flex: none
+      + height: var(--carousel-card-image-height)
+      - min-height: 130px
+  .onboardingContainer .tiles-single-select-section.theme .select-item.carousel-card .label-text
+      - font-size: 17px
+      + font-size: var(--carousel-peek-card-label-size)
+      - padding-block: 16px 7px
+      + padding-block: var(--carousel-peek-card-label-padding)
+      + transition: padding-block var(--carousel-resize-duration), font-size var(--carousel-resize-duration)
+  .onboardingContainer .tiles-single-select-section.theme .select-item.carousel-card .text
+      - padding-inline: 16px
+      + padding-inline: var(--carousel-card-padding)
+  .onboardingContainer .tiles-single-select-section.theme .select-item.carousel-card .tile-button
+      + border-radius: var(--border-radius-circle)
+      - font-size: 11px
+      + font-size: var(--carousel-peek-card-button-size)
+      + font-weight: var(--carousel-peek-card-button-weight)
+      - font-weight: var(--font-weight-normal)
+      + letter-spacing: var(--carousel-peek-card-button-letter-spacing)
+      + line-height: 1
+      - margin-block: 0 16px
+      + margin-block: 0 var(--carousel-peek-card-button-margin)
+      - margin-inline: 16px
+      + margin-inline: var(--carousel-card-padding)
+      - min-height: 24px
+      + min-height: var(--carousel-peek-card-button-height)
+      + min-width: 0
+      - padding-block: 2px
+      - padding-inline: 12px
+      + padding: var(--carousel-peek-card-button-padding)
+      + transition: margin-block-end var(--carousel-resize-duration), padding var(--carousel-resize-duration), font-size var(--carousel-resize-duration), font-weight var(--carousel-resize-duration), min-height var(--carousel-resize-duration)
+  .onboardingContainer .tiles-single-select-section.theme .select-item.carousel-card:has(.selected)
+      - border: 0
+      + border: 4px solid var(--border-color-selected)
+      - outline: 4px solid var(--border-color-selected)
+  .onboardingContainer .tiles-single-select-section.theme .select-item.carousel-card:has(.selected) .body-text
+      - padding-block: 0 16px
+  .onboardingContainer .tiles-single-select-section.theme .select-item.carousel-card:has(.selected) .label-text
+      - font-size: 22px
+      + font-size: var(--carousel-selected-card-label-size)
+      - padding-block: 18px 16px
+      + padding-block: var(--carousel-selected-card-label-padding)
+  .onboardingContainer .tiles-single-select-section.theme .select-item.carousel-card:has(.selected) .text
+      - padding-inline: 18px
+  .onboardingContainer .tiles-single-select-section.theme .select-item.carousel-card:has(.selected) .tile-button
+      + font-size: var(--carousel-selected-card-button-size)
+      - font-size: var(--font-size-root)
+      - font-weight: 590
+      + font-weight: var(--carousel-selected-card-button-weight)
+      + letter-spacing: var(--carousel-selected-card-button-letter-spacing)
+      + margin-block-end: var(--carousel-selected-card-button-margin)
+      - margin-block: 0 18px
+      - margin-inline: 18px
+      - min-height: 32px
+      + min-height: var(--carousel-selected-card-button-height)
+      - padding-block: 4px
+      - padding-inline: 16px
+      + padding: var(--carousel-selected-card-button-padding)
+  .onboardingContainer.transition-out .screen[pos=card-stack]
+      - animation: card-stack-exit var(--card-stack-duration) ease-in forwards
+  .onboardingContainer.transition-out .screen[pos=card-stack] .card-stack-front
+      + animation: card-stack-exit var(--card-stack-duration) var(--card-stack-exit-easing) forwards
+  .onboardingContainer.transition-out .screen[pos=card-stack] .card-stack-layer-1
+      + background-color: color-mix(in srgb, var(--background-color-box) 40%, var(--card-stack-color-1))
+      + background-image: radial-gradient(circle 125px at var(--card-stack-flare-x) center, var(--card-stack-flare) 0%, transparent 100%)
+      + background-repeat: no-repeat
+      + inset-inline: 0
+      + transition: none
+      + translate: none
+  .onboardingContainer.transition-out .screen[pos=card-stack] .card-stack-layer-1:dir(rtl)
+      + background-image: radial-gradient(circle 125px at calc(100% - var(--card-stack-flare-x)) center, var(--card-stack-flare) 0%, transparent 100%)
+  .onboardingContainer.transition-out .screen[pos=card-stack] .card-stack-layer-2
+      + background-color: var(--card-stack-color-2)
+      + inset-inline: 18px
+      + translate: 0 var(--card-stack-layer-1-offset)
+  .onboardingContainer.transition-out .screen[pos=card-stack] .section-main
+      + animation: card-stack-exit var(--card-stack-duration) var(--card-stack-exit-easing) forwards
+  .onboardingContainer.transition-out .screen[pos=card-stack] .section-secondary
+      + animation: card-stack-exit var(--card-stack-duration) var(--card-stack-exit-easing) forwards
+  .onboardingContainer.transition-out .screen[pos=card-stack]::after
+      - animation: card-stack-layer-2 var(--card-stack-duration) ease-in forwards
+  .onboardingContainer.transition-out .screen[pos=card-stack]::before
+      - animation: card-stack-layer-1 var(--card-stack-duration) ease-in forwards
+  .onboardingContainer.transition-out .screen[pos=card-stack]:hover .card-stack-layer-2
+      + translate: 0 12px
+  .onboardingContainer:has(.pinnable-sites-list)
+      + --pinnable-sites-gradient: linear-gradient(0deg, light-dark(rgb(252, 245, 240), var(--onboarding-dark-backdrop-color)) 0%, light-dark(rgb(250, 236, 241), var(--onboarding-dark-backdrop-color)) 57%, light-dark(rgb(245, 212, 245), var(--onboarding-dark-backdrop-color)) 100%)
+  @keyframes card-stack-content-enter
+      + (keyframes)
+  @keyframes card-stack-fade-out
+      + (keyframes)
+  [narrow] .onboardingContainer:has(.pinnable-sites-list) .screen[pos=split] .section-secondary
+      - background: linear-gradient(0deg, light-dark(rgb(252, 245, 240), var(--onboarding-dark-backdrop-color)) 0%, light-dark(rgb(250, 236, 241), var(--onboarding-dark-backdrop-color)) 57%, light-dark(rgb(245, 212, 245), var(--onboarding-dark-backdrop-color)) 100%)
+      + background: var(--pinnable-sites-gradient)
+  [@container card-stack (width <= 520px)] .onboardingContainer .screen[pos=card-stack]
+      - background-image: radial-gradient(circle 100px at center, var(--card-stack-flare) 0%, transparent 100%)
+      - background-position-y: calc(var(--card-stack-secondary-height) / -2)
+  [@container card-stack (width <= 520px)] .onboardingContainer .screen[pos=card-stack] .card-stack-front
+      + background-image: radial-gradient(circle 100px at center, var(--card-stack-flare) 0%, transparent 100%)
+      + background-position-y: calc(var(--card-stack-secondary-height) / -2)
+  [@container card-stack (width <= 520px)] .onboardingContainer .screen[pos=card-stack][layout=last-card]
+      - background-position-y: center
+  [@container card-stack (width <= 520px)] .onboardingContainer .screen[pos=card-stack][layout=last-card] .card-stack-front
+      + background-position-y: center
+  [@container card-stack (width <= 520px)] .onboardingContainer.transition-out .screen[pos=card-stack] .card-stack-layer-1
+      + background-image: radial-gradient(circle 100px at center, var(--card-stack-flare) 0%, transparent 100%)
+      + background-position-y: calc(var(--card-stack-secondary-height) / -2)
+  [@container carousel-modal (width < 800px)] .onboardingContainer #content-tiles-container:has(.tiles-single-select-container.carousel)
+      + margin-inline: 0
+  [@container carousel-modal (width < 800px)] .onboardingContainer .content-tile:has(.tiles-single-select-container.carousel)
+      + margin-block-end: 0
+  [@container carousel-modal (width < 800px)] .onboardingContainer .section-main:has(.tiles-single-select-container.carousel) .corner-image-container
+      + display: none
+  [@container carousel-modal (width < 800px)] .onboardingContainer .tiles-single-select-container.carousel
+      + --carousel-card-image-height: 105.54px
+      + --carousel-layout: small
+      + --carousel-peek-card-button-padding: var(--space-xxsmall) var(--button-padding-inline-small)
+      + --carousel-peek-card-button-size: 13px
+      + --carousel-resize-duration: 0s
+      + --carousel-selected-card-button-height: var(--carousel-peek-card-button-height)
+      + --carousel-selected-card-button-letter-spacing: var(--carousel-peek-card-button-letter-spacing)
+      + --carousel-selected-card-button-margin: var(--carousel-peek-card-button-margin)
+      + --carousel-selected-card-button-padding: var(--carousel-peek-card-button-padding)
+      + --carousel-selected-card-button-size: var(--carousel-peek-card-button-size)
+      + --carousel-selected-card-button-weight: var(--carousel-peek-card-button-weight)
+      + --carousel-selected-card-height: 196.54px
+      + --carousel-selected-card-label-padding: var(--carousel-peek-card-label-padding)
+      + --carousel-selected-card-label-size: var(--carousel-peek-card-label-size)
+      + --carousel-selected-card-width: var(--carousel-peek-card-width)
+  [@media (not (prefers-contrast)) and (-moz-pref("browser.privateWindowRedesign.enabled"))] .onboardingContainer .screen[pos=center].PRIVATE_WINDOW_BASICS_SCREEN .main-content
+      + background: var(--color-violet-desaturated-70)
+  [@media (not (prefers-contrast)) and (-moz-pref("browser.privateWindowRedesign.enabled"))] .onboardingContainer .screen[pos=center].PRIVATE_WINDOW_BASICS_SCREEN .main-content .additional-cta.cta-link
+      + --link-color: var(--color-violet-10)
+  [@media (not (prefers-contrast)) and (-moz-pref("browser.privateWindowRedesign.enabled"))] .onboardingContainer .screen[pos=center].PRIVATE_WINDOW_BASICS_SCREEN.zap-border .main-content
+      - background: linear-gradient(95.54deg, #b89cff 20.68%, #764edd 79.34%) border-box border-area, image(var(--background-color-box)) padding-box
+      + background: linear-gradient(95.54deg, #b89cff 20.68%, #764edd 79.34%) border-box border-area, image(var(--color-violet-desaturated-70)) padding-box
+  [@media (prefers-contrast)] .onboardingContainer .screen[pos=card-stack]
+      + --card-stack-border: 1px solid var(--text-color)
+  [@media (prefers-contrast)] .onboardingContainer:has(.pinnable-sites-list)
+      + --pinnable-sites-gradient: var(--mr-screen-background-color)
+  [@media (prefers-contrast)] .onboardingContainer:has(.pinnable-sites-list) .screen[pos=split] .section-secondary .hero-text h2
+      + color: var(--mr-screen-heading-color)
+  [@media (prefers-contrast)] [narrow] .onboardingContainer:has(.pinnable-sites-list) .screen[pos=split] .dismiss-button
+      + color: var(--mr-screen-heading-color)
+  [@media (prefers-reduced-motion: no-preference)] .onboardingContainer .screen[pos=card-stack] .card-stack-layer-1
+      + transition: translate 150ms ease
+  [@media (prefers-reduced-motion: no-preference)] .onboardingContainer .screen[pos=card-stack] .card-stack-layer-2
+      + transition: translate 150ms ease
+  [@media (prefers-reduced-motion: no-preference)] .onboardingContainer .screen[pos=card-stack]::after
+      - transition: translate 150ms ease
+  [@media (prefers-reduced-motion: no-preference)] .onboardingContainer .screen[pos=card-stack]::before
+      - transition: translate 150ms ease
+  [@media (prefers-reduced-motion: no-preference)] .onboardingContainer.transition-out .screen[pos=card-stack] .card-stack-layer-2
+      + transition-duration: var(--card-stack-promote-duration)
+      + transition-property: inset-inline, translate, background-color
+      + transition-timing-function: var(--card-stack-promote-easing)
+  [@media (prefers-reduced-motion: reduce)] .onboardingContainer .tiles-single-select-section.single-select.carousel .select-item.carousel-card
+      + transition: none
+  [@media (prefers-reduced-motion: reduce)] .onboardingContainer .tiles-single-select-section.single-select.carousel .select-item.carousel-card .icon
+      + transition: none
+  [@media (prefers-reduced-motion: reduce)] .onboardingContainer .tiles-single-select-section.single-select.carousel .select-item.carousel-card .label-text
+      + transition: none
+  [@media (prefers-reduced-motion: reduce)] .onboardingContainer .tiles-single-select-section.single-select.carousel .select-item.carousel-card .tile-button
+      + transition: none
+  [@media only screen and (height <= 650px)] .onboardingContainer #content-tiles-container:has(.tiles-single-select-container.carousel)
+      + margin-inline: 0
+  [@media only screen and (height <= 650px)] .onboardingContainer .content-tile:has(.tiles-single-select-container.carousel)
+      + margin-block-end: 0
+  [@media only screen and (height <= 650px)] .onboardingContainer .section-main:has(.tiles-single-select-container.carousel) .corner-image-container
+      + display: none
+  [@media only screen and (height <= 650px)] .onboardingContainer .tiles-single-select-container.carousel
+      + --carousel-card-image-height: 105.54px
+      + --carousel-layout: small
+      + --carousel-peek-card-button-padding: var(--space-xxsmall) var(--button-padding-inline-small)
+      + --carousel-peek-card-button-size: 13px
+      + --carousel-resize-duration: 0s
+      + --carousel-selected-card-button-height: var(--carousel-peek-card-button-height)
+      + --carousel-selected-card-button-letter-spacing: var(--carousel-peek-card-button-letter-spacing)
+      + --carousel-selected-card-button-margin: var(--carousel-peek-card-button-margin)
+      + --carousel-selected-card-button-padding: var(--carousel-peek-card-button-padding)
+      + --carousel-selected-card-button-size: var(--carousel-peek-card-button-size)
+      + --carousel-selected-card-button-weight: var(--carousel-peek-card-button-weight)
+      + --carousel-selected-card-height: 196.54px
+      + --carousel-selected-card-label-padding: var(--carousel-peek-card-label-padding)
+      + --carousel-selected-card-label-size: var(--carousel-peek-card-label-size)
+      + --carousel-selected-card-width: var(--carousel-peek-card-width)
+  [@media only screen and (width < 800px)] .onboardingContainer .section-main:has(.tiles-single-select-container.carousel)
+      + max-width: min(504px, 100%)
+  [@media only screen and (width <= 800px)] .onboardingContainer:has(.pinnable-sites-list) .screen[pos=split] .section-secondary
+      - background: linear-gradient(0deg, light-dark(rgb(252, 245, 240), var(--onboarding-dark-backdrop-color)) 0%, light-dark(rgb(250, 236, 241), var(--onboarding-dark-backdrop-color)) 57%, light-dark(rgb(245, 212, 245), var(--onboarding-dark-backdrop-color)) 100%)
+      + background: var(--pinnable-sites-gradient)
+  [@media only screen and (width <= 800px) and (prefers-contrast)] .onboardingContainer:has(.pinnable-sites-list) .screen[pos=split] .dismiss-button
+      + color: var(--mr-screen-heading-color)
+=== browser/components/aiwindow/ui/components/agent-monitor-panel/agent-monitor-panel.css  -7 +16
+  .monitor-footer-row
+      - background-color: transparent
+      + background-color: var(--button-background-color-ghost)
+      - border-radius: 0
+      + border-radius: var(--border-radius-medium)
+      - border: none
+      + border: var(--border-width) solid var(--button-border-color-ghost)
+      - color: inherit
+      + color: var(--button-text-color-ghost)
+  .monitor-footer-row:active:not([disabled])
+      + background-color: var(--button-background-color-ghost-active)
+      + border-color: var(--button-border-color-ghost-active)
+      + color: var(--button-text-color-ghost-active)
+  .monitor-footer-row:hover:not([disabled])
+      + background-color: var(--button-background-color-ghost-hover)
+      - background-color: var(--button-background-color-hover)
+      + border-color: var(--button-border-color-ghost-hover)
+      - border-radius: var(--border-radius-medium)
+      + color: var(--button-text-color-ghost-hover)
+      - color: var(--button-text-color-hover)
+  .monitor-row:active:not([aria-disabled=true])
+      + border-color: var(--monitor-row-border-color-active)
+  .monitor-row:hover:not([aria-disabled=true])
+      + border-color: var(--monitor-row-border-color-hover)
+  :host
+      + --monitor-row-border-color-active: var(--monitor-row-border-color)
+      + --monitor-row-border-color-hover: var(--monitor-row-border-color)
+  [@media (forced-colors)] :host
+      + --monitor-row-border-color-active: var(--button-border-color-active)
+      + --monitor-row-border-color-hover: var(--button-border-color-hover)
+=== browser/components/aiwindow/ui/components/ai-window/ai-window.css  -2 +18
+  #ai-window-smartbar[suggestions-position=bottom]
+      + top: 0
+  #ai-window-smartbar[suggestions-position=top]
+      + bottom: 0
+  .smartpage-chat-message
+      + align-items: center
+      + display: flex
+      + flex-direction: column
+      + gap: var(--space-large)
+      + grid-area: browser
+      + text-align: center
+  .smartpage-chat-message img
+      + block-size: var(--size-item-large)
+      + inline-size: var(--size-item-large)
+  .smartpage-chat-message p
+      + color: var(--smart-page-empty-chat-message-font-color)
+      + font-size: var(--font-size-root)
+      + font-weight: 400
+      + line-height: 20px
+      + margin: 0
+      + max-inline-size: 270px
+  :host
+      + --smart-page-empty-chat-message-font-color: light-dark(var(--color-violet-desaturated-50), var(--color-violet-desaturated-30))
+  :host([mode=fullpage]) #ai-window-smartbar
+      - top: 0
+  :host([mode=sidebar]) #ai-window-smartbar
+      - bottom: 0
+  [@media (forced-colors) or (prefers-contrast)] :host
+      + --smart-page-empty-chat-message-font-color: var(--text-color-deemphasized)
+=== browser/components/aiwindow/ui/components/aitab-highlights/aitab-highlights.css (removed file)  -39 +0
+=== browser/components/aiwindow/ui/components/aitab-page/aitab-base.css  -21 +35
+  .aitab-eyebrow
+      - letter-spacing: 0.06em
+  .aitab-heading-1
+      + font-family: var(--aitab-heading-font-family), var(--aitab-font-family)
+      - font-style: normal
+      + letter-spacing: -0.4px
+  .aitab-heading-2
+      + font-family: var(--aitab-heading-font-family), var(--aitab-font-family)
+      - font-style: normal
+      + letter-spacing: -0.4px
+  .aitab-heading-3
+      + font-family: var(--aitab-font-family)
+  .aitab-heading-4
+      + font-family: var(--aitab-font-family)
+  .aitab-heading-5
+      + font-family: var(--aitab-font-family)
+      - font-weight: var(--font-weight-semibold)
+  .aitab-heading-6
+      + font-family: var(--aitab-font-family)
+      + font-weight: var(--font-weight-bold)
+      - font-weight: var(--font-weight-semibold)
+  :host
+      + --aitab-font-family: -apple-system, "Ubuntu Sans", "Noto Sans", Inter, Roboto, "Helvetica Neue", "Arial Nova", "Nimbus Sans", Arial, sans-serif
+      + --aitab-heading-font-family: "Mozilla Headline"
+      + --smartwindow-border-color: light-dark(var(--color-violet-desaturated-20, var(--color-violet-20)), var(--color-violet-desaturated-50, var(--color-violet-60)))
+      + --smartwindow-panel-item-border-radius: var(--border-radius-xlarge)
+      - font-family: -apple-system, "Ubuntu Sans", "Noto Sans", Inter, Roboto, "Helvetica Neue", "Arial Nova", "Nimbus Sans", Arial, sans-serif
+      + font-family: var(--aitab-font-family)
+  :root
+      + --aitab-font-family: -apple-system, "Ubuntu Sans", "Noto Sans", Inter, Roboto, "Helvetica Neue", "Arial Nova", "Nimbus Sans", Arial, sans-serif
+      + --aitab-heading-font-family: "Mozilla Headline"
+      + --smartwindow-border-color: light-dark(var(--color-violet-desaturated-20, var(--color-violet-20)), var(--color-violet-desaturated-50, var(--color-violet-60)))
+      + --smartwindow-panel-item-border-radius: var(--border-radius-xlarge)
+      - font-family: -apple-system, "Ubuntu Sans", "Noto Sans", Inter, Roboto, "Helvetica Neue", "Arial Nova", "Nimbus Sans", Arial, sans-serif
+      + font-family: var(--aitab-font-family)
+  h1
+      + font-family: var(--aitab-heading-font-family), var(--aitab-font-family)
+      - font-style: normal
+      + letter-spacing: -0.4px
+  h2
+      + font-family: var(--aitab-heading-font-family), var(--aitab-font-family)
+      - font-style: normal
+      + letter-spacing: -0.4px
+  h5
+      - font-weight: var(--font-weight-semibold)
+  h6
+      + font-weight: var(--font-weight-bold)
+      - font-weight: var(--font-weight-semibold)
+  [@container aitab-page (width > 900px)] :host
+      - --aitab-heading-1: 80px
+      - --aitab-heading-2: 64px
+      - --aitab-heading-3: 36px
+      - --aitab-section-horizontal-padding: 68px
+      - --aitab-section-vertical-gap: 73px
+  [@container aitab-page (width > 900px)] :root
+      - --aitab-heading-1: 80px
+      - --aitab-heading-2: 64px
+      - --aitab-heading-3: 36px
+      - --aitab-section-horizontal-padding: 68px
+      - --aitab-section-vertical-gap: 73px
+  [@media (prefers-color-scheme: dark) and (not (forced-colors))] :root
+      + background-color: var(--color-violet-desaturated-90, #1b0533)
+  [@media (width > 900px)] :host
+      + --aitab-heading-1: 80px
+      + --aitab-heading-2: 64px
+      + --aitab-heading-3: 36px
+      + --aitab-section-horizontal-padding: 68px
+      + --aitab-section-vertical-gap: 73px
+  [@media (width > 900px)] :root
+      + --aitab-heading-1: 80px
+      + --aitab-heading-2: 64px
+      + --aitab-heading-3: 36px
+      + --aitab-section-horizontal-padding: 68px
+      + --aitab-section-vertical-gap: 73px
+=== browser/components/aiwindow/ui/components/aitab-page/aitab-error/aitab-error.css  -2 +2
+  [@container aitab-page (width < 600px)] .aitab-error-wrapper
+      - flex-direction: column
+      - gap: var(--space-large)
+  [@media (width < 600px)] .aitab-error-wrapper
+      + flex-direction: column
+      + gap: var(--space-large)
+=== browser/components/aiwindow/ui/components/aitab-page/aitab-footer/aitab-footer.css (new file)  -0 +17
+=== browser/components/aiwindow/ui/components/aitab-page/aitab-highlights/aitab-highlights.css (new file)  -0 +44
+=== browser/components/aiwindow/ui/components/aitab-page/aitab-list/aitab-list.css  -13 +19
+  .aitab-list-group-heading
+      - border-block-end: var(--border-width) solid var(--aitab-list-border-color)
+      + border-block-end: var(--border-width) solid var(--aitab-list-heading-border-color)
+  .aitab-list-groups
+      - column-gap: var(--space-xlarge)
+      + gap: var(--aitab-list-group-gap)
+      + grid-template-columns: 1fr
+      - grid-template-columns: repeat(auto-fit, minmax(var(--aitab-list-column-min), 1fr))
+      - row-gap: var(--aitab-list-group-gap)
+  .aitab-list-item
+      - line-height: 1.5
+      + line-height: 27px
+      + padding-block: var(--aitab-list-item-padding-block)
+      - padding-block: var(--space-small)
+  .aitab-list-item:not(:last-child)
+      - border-block-end: var(--border-width) solid var(--aitab-list-border-color)
+      + border-block-end: var(--border-width) solid var(--aitab-list-item-border-color)
+  :host
+      - --aitab-list-border-color: var(--color-gray-20)
+      + --aitab-list-heading-border-color: var(--border-color)
+      + --aitab-list-item-border-color: light-dark(var(--color-gray-20), var(--color-gray-50))
+      + --aitab-list-item-padding-block: 12px 14px
+  :host([layout=row]) .aitab-list
+      - gap: var(--aitab-list-row-gap)
+      + gap: var(--space-large)
+      + grid-template-columns: 1fr
+      - grid-template-columns: var(--aitab-list-row-split)
+  [@container aitab-page (width <= 900px)] .aitab-list-groups
+      - grid-template-columns: 1fr
+  [@container aitab-page (width <= 900px)] :host([layout=row]) .aitab-list
+      - gap: var(--space-large)
+      - grid-template-columns: 1fr
+  [@media (not (-moz-pref("browser.nova.enabled"))) and (not (forced-colors))] :host
+      + --aitab-list-heading-border-color: light-dark(var(--color-gray-30), var(--color-gray-60))
+      + --aitab-list-item-border-color: light-dark(var(--color-gray-20), var(--color-gray-70))
+  [@media (width > 900px)] .aitab-list-groups
+      + grid-template-columns: repeat(auto-fit, minmax(var(--aitab-list-column-min), 1fr))
+  [@media (width > 900px)] :host
+      + --aitab-list-row-gap: 48px
+      + gap: var(--aitab-list-row-gap)
+      + grid-template-columns: var(--aitab-list-row-split)
+  [@media (width > 900px)] :host([layout=row]) .aitab-list
+      + gap: var(--aitab-list-row-gap)
+      + grid-template-columns: var(--aitab-list-row-split)
+=== browser/components/aiwindow/ui/components/aitab-page/aitab-page-actions/aitab-page-actions.css  -0 +1
+  .aitab-action-refresh
+      + display: none
+=== browser/components/aiwindow/ui/components/aitab-page/aitab-page.css  -15 +23
+  .aitab-blocks
+      + margin: var(--aitab-section-vertical-gap) auto 0 auto
+      + max-width: 1170px
+      + width: 100%
+  .aitab-chip
+      - background-color: var(--button-background-color)
+      - border-radius: var(--border-radius-circle)
+      - color: var(--button-text-color)
+      - padding: var(--space-xsmall) var(--space-medium)
+      - text-decoration: none
+  .aitab-chip[data-variant=primary]
+      - background-color: var(--button-background-color-primary)
+      - color: var(--button-text-color-primary)
+  .aitab-chips
+      - display: flex
+      - flex-wrap: wrap
+      - gap: var(--space-small)
+  .aitab-footer-text
+      - margin-block: 0 var(--space-small)
+  .aitab-sheet
+      + background-color: var(--aitab-sheet-background-color)
+      + background-image: var(--aitab-sheet-background-image)
+      + background-origin: border-box
+      + border-block-end: var(--border-width) solid var(--border-color-transparent)
+      + border-end-end-radius: var(--aitab-sheet-radius)
+      + border-end-start-radius: var(--aitab-sheet-radius)
+      + flex-grow: 1
+      - margin-inline: auto
+      + padding-block-end: var(--aitab-sheet-radius)
+      + padding-inline: var(--space-xlarge)
+      - padding: var(--space-xlarge)
+      + z-index: 1
+  :host
+      + --aitab-footer-bloom: light-dark(var(--color-violet-desaturated-20, var(--color-violet-10)), var(--color-violet-desaturated-70, var(--color-violet-80)))
+      + --aitab-sheet-background-color: light-dark(var(--color-white), var(--color-violet-desaturated-90, #1b0533))
+      + --aitab-sheet-background-image: radial-gradient(ellipse 100% 240px at 50% calc(100% + 38px), var(--aitab-footer-bloom), 25%, transparent)
+      + --aitab-sheet-radius: 128px
+      - container: aitab-page / inline-size
+      - display: block
+      + display: flex
+      + flex-direction: column
+      + min-block-size: 100vh
+  aitab-footer
+      + margin-block-start: calc(-1 * var(--aitab-sheet-radius))
+      + padding-block-start: var(--aitab-sheet-radius)
+  [@media (forced-colors)] :host
+      + --aitab-sheet-background-image: none
+=== browser/components/aiwindow/ui/components/aitab-page/aitab-table/aitab-table.css (new file)  -0 +44
+=== browser/components/aiwindow/ui/components/aitab-page/aitab-text-block/aitab-text-block.css  -6 +7
+  .aitab-text-block
+      + grid-template-columns: 100%
+      - grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr)
+  .aitab-text-block-content
+      + gap: var(--aitab-text-block-content-gap)
+      - gap: var(--space-large)
+  .aitab-text-block-references
+      + margin-block-start: calc(24px - var(--aitab-text-block-content-gap))
+      - margin-block-start: var(--space-small)
+  :host
+      + --aitab-text-block-content-gap: 16px
+      + --aitab-text-block-gap: 36px
+      - --aitab-text-block-gap: 72px
+  [@container aitab-page (max-width: 900px)] .aitab-text-block
+      - --aitab-text-block-gap: 36px
+      - grid-template-columns: 100%
+  [@media (width > 900px)] .aitab-text-block
+      + --aitab-text-block-gap: 72px
+      + grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr)
+=== browser/components/aiwindow/ui/components/aitab-page/aitab-timeline/aitab-timeline.css  -10 +9
+  .aitab-timeline-intro
+      + line-height: 1
+  [@container aitab-page (width >= 900px)] .aitab-timeline
+      - grid-template-columns: max-content max-content 1fr
+  [@container aitab-page (width >= 900px)] .aitab-timeline-date
+      - padding-inline-end: var(--aitab-timeline-date-gutter)
+  [@container aitab-page (width >= 900px)] .aitab-timeline-intro
+      - padding-inline-end: var(--aitab-timeline-intro-gutter)
+  [@container aitab-page (width >= 900px)] .aitab-timeline-item
+      - align-items: start
+      - grid-column-end: -1
+      - grid-column-start: 1
+      - grid-template-columns: subgrid
+  [@container aitab-page (width >= 900px)] .aitab-timeline-items
+      - grid-column-end: -1
+      - grid-column-start: 2
+      - grid-template-columns: subgrid
+  [@media (width > 900px)] .aitab-timeline
+      + grid-template-columns: minmax(0, 1fr) minmax(0, 2fr)
+  [@media (width > 900px)] .aitab-timeline-date
+      + padding-inline-end: var(--aitab-timeline-date-gutter)
+  [@media (width > 900px)] .aitab-timeline-intro
+      + padding-inline-end: var(--aitab-timeline-intro-gutter)
+  [@media (width > 900px)] .aitab-timeline-item
+      + align-items: start
+      + grid-column: 1 / -1
+      + grid-template-columns: minmax(0, 1fr) minmax(0, 2fr)
+  [@media (width > 900px)] .aitab-timeline-items
+      + column-gap: var(--space-xxlarge)
+      + grid-template-columns: fit-content(150px) minmax(0, 1fr)
+=== browser/components/aiwindow/ui/components/aitab-table/aitab-table.css (removed file)  -41 +0
+=== browser/components/aiwindow/ui/components/aitab-tool-ui/aitab-tool-ui.css  -14 +22
+  .actions
+      + justify-content: end
+  .card
+      + background-color: var(--ai-action-confirmation-background-color)
+      - background: var(--background-color-box)
+      - padding: var(--space-large)
+      + padding: var(--space-small)
+  .card-title
+      + min-width: 0
+      + overflow: hidden
+      + text-overflow: ellipsis
+      + white-space: nowrap
+  .complete .title
+      - padding: var(--space-xsmall) 0
+      + padding: var(--space-xsmall) var(--space-small)
+  .complete-title
+      + align-items: center
+      + padding: var(--space-xsmall) var(--space-small)
+  .complete-title img
+      + -moz-context-properties: fill
+      + fill: currentColor
+      + transform: translateY(-1px)
+  .status
+      - animation: aitab-status-shimmer 2s ease-in-out infinite
+      - background-clip: text
+      - background-image: linear-gradient(90deg, var(--color-violet-50), var(--color-violet-40) 22%, var(--color-pink-40) 42%, var(--color-pink-30) 52%, var(--color-violet-40) 72%, var(--color-violet-50))
+      - background-size: 200% auto
+      - color: transparent
+      - font-weight: var(--font-weight-bold)
+  .title
+      + border-radius: var(--border-radius-medium)
+      + color: var(--text-color)
+      + text-decoration: none
+  .title img
+      + -moz-context-properties: fill
+      + fill: currentColor
+  .title:hover
+      + background-color: var(--button-background-color-menu-hover)
+  @keyframes aitab-status-shimmer
+      - (keyframes)
+  p.title
+      + min-width: 0
+  p.title:hover
+      + background: none
+  [@media (forced-colors)] :host .card
+      + --ai-action-confirmation-background-color: var(--background-color-box)
+  [@media (forced-colors: active)] .status
+      - animation: none
+      - background-image: none
+      - color: var(--text-color)
+  [@media (prefers-reduced-motion: reduce)] .status
+      - animation: none
+=== browser/components/aiwindow/ui/components/smartwindow-history-menu/smartwindow-history-menu.css  -15 +13
+  .history-menu
+      + --panel-padding-block: var(--panel-menuitem-margin-inline)
+      - --panel-padding-block: var(--space-small)
+  .history-menu .history-menu-header
+      + padding-inline: var(--panel-menuitem-margin-inline)
+      - padding-inline: var(--space-large)
+  .history-menu .history-menu-header-title
+      - font-weight: var(--font-weight-bold)
+      + font-weight: var(--font-weight-semibold)
+  .history-menu:has([data-l10n-id=aiwindow-history-menu-view-all-chats])
+      - --panel-padding-block: var(--space-large)
+      - --panel-separator-padding: var(--panel-separator-padding-block) var(--space-large)
+  .history-menu:has([data-l10n-id=aiwindow-history-menu-view-all-chats]) panel-item::part(button)
+      - margin-inline: var(--space-large)
+      - max-width: calc(100% - 2 * var(--space-large))
+  [@media -moz-pref("browser.nova.enabled")] .history-menu
+      - --panel-item-button-border-radius: var(--smartwindow-panel-item-border-radius)
+      - --panel-list-border-radius: var(--border-radius-large)
+  [@media -moz-pref("browser.nova.enabled")] .history-menu panel-item::part(button)
+      - border-radius: var(--panel-item-button-border-radius)
+      + border-radius: var(--panel-menuitem-border-radius)
+      + margin-inline: var(--panel-menuitem-margin-inline)
+      - margin-inline: var(--space-small)
+      + max-width: calc(100% - 2 * var(--panel-menuitem-margin-inline))
+      - max-width: calc(100% - 2 * var(--space-small))
+  [@media -moz-pref("browser.nova.enabled") @media not (forced-colors)] .history-menu
+      - --button-background-color-active: var(--smartwindow-panel-item-background-color-active)
+      - --button-background-color-hover: var(--smartwindow-panel-item-background-color-hover)
+      + --button-background-color-menu-active: var(--smartwindow-panel-item-background-color-active)
+      + --button-background-color-menu-hover: var(--smartwindow-panel-item-background-color-hover)
+      + --button-text-color-menu-active: var(--panel-list-text-color)
+      + --button-text-color-menu-hover: var(--panel-list-text-color)
+      + --panel-list-box-shadow: 0 0.375px 1.5px light-dark(rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0.06)), 0 3px 12px light-dark(rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.12))
+      - --panel-list-text-color: light-dark(var(--color-violet-90), var(--color-gray-0))
+      + --panel-list-text-color: light-dark(var(--color-violet-desaturated-90), var(--color-gray-0))
+      + --panel-separator-color: light-dark(var(--color-gray-20), var(--color-gray-50))
+=== browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css  -106 +265
+  .multistage-newtab-wrapper.card-stack-animated:not(.card-stack-exiting) .onboardingContainer:not(.transition-out) .screen[pos=card-stack]
+      - animation: card-stack-enter var(--card-stack-duration) ease-out
+  .multistage-newtab-wrapper.card-stack-animated:not(.card-stack-exiting) .onboardingContainer:not(.transition-out) .screen[pos=card-stack]::after
+      - animation: card-stack-layer-2 var(--card-stack-duration) ease-out reverse
+  .multistage-newtab-wrapper.card-stack-animated:not(.card-stack-exiting) .onboardingContainer:not(.transition-out) .screen[pos=card-stack]::before
+      - animation: card-stack-layer-1 var(--card-stack-duration) ease-out reverse
+  .multistage-newtab-wrapper.card-stack-animated:not(.card-stack-exiting) .onboardingContainer:not(.transition-out) .screen[pos=card-stack]:not([initial-card]) .section-main
+      + animation: card-stack-content-enter var(--card-stack-content-duration) ease-out
+  .multistage-newtab-wrapper.card-stack-animated:not(.card-stack-exiting) .onboardingContainer:not(.transition-out) .screen[pos=card-stack]:not([initial-card]) .section-secondary
+      + animation: card-stack-content-enter var(--card-stack-content-duration) ease-out
+  .multistage-newtab-wrapper.card-stack-animated:not(.card-stack-exiting) .onboardingContainer:not(.transition-out) .screen[pos=card-stack][initial-card] .card-stack-front
+      + animation: card-stack-enter var(--card-stack-duration) ease-out
+  .multistage-newtab-wrapper.card-stack-animated:not(.card-stack-exiting) .onboardingContainer:not(.transition-out) .screen[pos=card-stack][initial-card] .card-stack-layer-1
+      + animation: card-stack-layer-1 var(--card-stack-duration) ease-out reverse
+  .multistage-newtab-wrapper.card-stack-animated:not(.card-stack-exiting) .onboardingContainer:not(.transition-out) .screen[pos=card-stack][initial-card] .card-stack-layer-2
+      + animation: card-stack-layer-2 var(--card-stack-duration) ease-out reverse
+  .multistage-newtab-wrapper.card-stack-animated:not(.card-stack-exiting) .onboardingContainer:not(.transition-out) .screen[pos=card-stack][initial-card] .section-main
+      + animation: card-stack-enter var(--card-stack-duration) ease-out
+  .multistage-newtab-wrapper.card-stack-animated:not(.card-stack-exiting) .onboardingContainer:not(.transition-out) .screen[pos=card-stack][initial-card] .section-secondary
+      + animation: card-stack-enter var(--card-stack-duration) ease-out
+  .multistage-newtab-wrapper.card-stack-exiting .screen[pos=card-stack]
+      - animation: card-stack-exit var(--card-stack-duration) ease-in forwards
+      + animation: card-stack-exit var(--card-stack-duration) var(--card-stack-exit-easing) forwards
+  .multistage-newtab-wrapper.card-stack-exiting .screen[pos=card-stack]::after
+      - animation: card-stack-layer-2 var(--card-stack-duration) ease-in forwards
+  .multistage-newtab-wrapper.card-stack-exiting .screen[pos=card-stack]::before
+      - animation: card-stack-layer-1 var(--card-stack-duration) ease-in forwards
+  .multistage-newtab-wrapper.card-stack-exiting .screen[pos=card-stack]:not(:has(.card-stack-layer-1))
+      + animation-name: card-stack-fade-out
+  .onboardingContainer
+      + --carousel-card-gap: 18px
+      + --carousel-card-image-height: auto
+      + --carousel-card-image-ratio: 577 / 176
+      + --carousel-card-padding: 18px
+      + --carousel-peek-card-button-height: var(--button-min-height-small)
+      + --carousel-peek-card-button-letter-spacing: 0.02em
+      + --carousel-peek-card-button-margin: var(--font-size-heading-large)
+      + --carousel-peek-card-button-padding: var(--space-xxsmall) var(--button-padding-inline-small)
+      + --carousel-peek-card-button-size: 11px
+      + --carousel-peek-card-button-weight: var(--font-weight)
+      + --carousel-peek-card-height: 190px
+      + --carousel-peek-card-width: 348px
+      + --carousel-resize-duration: 0.5s
+      + --carousel-selected-card-button-height: var(--button-min-height)
+      + --carousel-selected-card-button-letter-spacing: normal
+      + --carousel-selected-card-button-margin: 18px
+      + --carousel-selected-card-button-size: var(--font-size-root)
+      + --carousel-selected-card-button-weight: 590
+      + --carousel-selected-card-height: 286px
+      + --carousel-selected-card-label-padding: 18px 16px
+      + --carousel-selected-card-width: 585px
+  .onboardingContainer .carousel-nav moz-segmented-control-item
+      + --button-font-size-small: var(--font-size-root)
+      + --button-font-weight: 590
+      + --button-min-height-small: var(--button-min-height)
+      + --button-padding-block-small: var(--space-xxsmall)
+      + --button-padding-inline-small: var(--space-medium)
+      + line-height: 1
+  .onboardingContainer .content-tile:has(.tiles-single-select-container.carousel)
+      + margin-block-end: 70px
+  .onboardingContainer .screen[pos=card-stack]
+      + --card-stack-content-duration: 380ms
+      + --card-stack-exit-easing: cubic-bezier(0.4, 0, 0.55, 1)
+      + --card-stack-promote-duration: 380ms
+      + --card-stack-promote-easing: cubic-bezier(0.22, 1, 0.36, 1)
+      - background-color: color-mix(in srgb, var(--background-color-box) 40%, var(--card-stack-color-1))
+      - background-image: radial-gradient(circle 125px at var(--card-stack-flare-x) center, var(--card-stack-flare) 0%, transparent 100%)
+      - background-repeat: no-repeat
+      - border: var(--card-stack-border)
+      + isolation: isolate
+  .onboardingContainer .screen[pos=card-stack] .card-stack-front
+      + background-color: color-mix(in srgb, var(--background-color-box) 40%, var(--card-stack-color-1))
+      + background-image: radial-gradient(circle 125px at var(--card-stack-flare-x) center, var(--card-stack-flare) 0%, transparent 100%)
+      + background-repeat: no-repeat
+      + border-radius: var(--border-radius-medium)
+      + border: var(--card-stack-border)
+      + box-sizing: border-box
+      + inset: 0
+      + pointer-events: none
+      + position: absolute
+      + z-index: -1
+  .onboardingContainer .screen[pos=card-stack] .card-stack-front:dir(rtl)
+      + background-image: radial-gradient(circle 125px at calc(100% - var(--card-stack-flare-x)) center, var(--card-stack-flare) 0%, transparent 100%)
+  .onboardingContainer .screen[pos=card-stack] .card-stack-layer-1
+      + background-color: var(--card-stack-color-2)
+      + block-size: 100%
+      + border-radius: var(--border-radius-medium)
+      + border: var(--card-stack-border)
+      + box-sizing: border-box
+      + inset-block-start: 0
+      + inset-inline: 18px
+      + position: absolute
+      + translate: 0 var(--card-stack-layer-1-offset)
+      + z-index: -2
+  .onboardingContainer .screen[pos=card-stack] .card-stack-layer-2
+      + background-color: var(--card-stack-color-3)
+      + block-size: 100%
+      + border-radius: var(--border-radius-medium)
+      + border: var(--card-stack-border)
+      + box-sizing: border-box
+      + inset-block-start: 0
+      + inset-inline: 42px
+      + position: absolute
+      + translate: 0 var(--card-stack-layer-2-offset)
+      + z-index: -3
+  .onboardingContainer .screen[pos=card-stack] .section-main .main-content
+      + border: none
+  .onboardingContainer .screen[pos=card-stack]::after
+      - background-color: var(--card-stack-color-3)
+      - block-size: 100%
+      - border-radius: var(--border-radius-medium)
+      - border: var(--card-stack-border)
+      - box-sizing: border-box
+      - content: ""
+      - inset-block-start: 0
+      - inset-inline: 42px
+      - position: absolute
+      - translate: 0 var(--card-stack-layer-2-offset)
+      - z-index: -1
+      - z-index: -2
+  .onboardingContainer .screen[pos=card-stack]::before
+      - background-color: var(--card-stack-color-2)
+      - block-size: 100%
+      - border-radius: var(--border-radius-medium)
+      - border: var(--card-stack-border)
+      - box-sizing: border-box
+      - content: ""
+      - inset-block-start: 0
+      - inset-inline: 18px
+      - position: absolute
+      - translate: 0 var(--card-stack-layer-1-offset)
+      - z-index: -1
+  .onboardingContainer .screen[pos=card-stack]:dir(rtl)
+      - background-image: radial-gradient(circle 125px at calc(100% - var(--card-stack-flare-x)) center, var(--card-stack-flare) 0%, transparent 100%)
+  .onboardingContainer .screen[pos=card-stack]:hover .card-stack-layer-1
+      + translate: 0 12px
+  .onboardingContainer .screen[pos=card-stack]:hover .card-stack-layer-2
+      + translate: 0 24px
+  .onboardingContainer .screen[pos=card-stack]:hover::after
+      - translate: 0 24px
+  .onboardingContainer .screen[pos=card-stack]:hover::before
+      - translate: 0 12px
+  .onboardingContainer .section-main:has(.tiles-single-select-container.carousel)
+      + container: carousel-modal/inline-size
+      + max-height: 100%
+      + max-width: 100%
+  .onboardingContainer .tiles-single-select-container.carousel
+      + --button-padding-block: var(--space-xsmall)
+      + --button-padding-inline-small: var(--space-medium)
+      + --button-padding-inline: var(--space-large)
+      + --carousel-peek-card-label-padding: var(--space-medium) var(--space-small)
+      + --carousel-peek-card-label-size: var(--font-size-heading-medium)
+      + --carousel-selected-card-button-padding: var(--button-padding-block) var(--button-padding-inline)
+      + --carousel-selected-card-label-size: var(--font-size-heading-large)
+      + --font-size-heading-large: var(--font-size-xlarge)
+      + --font-size-heading-medium: var(--font-size-large)
+      + --font-size-large: 17px
+      + --font-size-xlarge: 22px
+      + --space-large: 16px
+      + --space-medium: 12px
+      + --space-small: 8px
+      + --space-xsmall: 4px
+      + --space-xxsmall: 2px
+      + container-type: inline-size
+      + min-width: 0
+      + width: 100%
+  .onboardingContainer .tiles-single-select-container.carousel .tiles-single-select-wrapper
+      + min-width: 0
+      + width: 100%
+  .onboardingContainer .tiles-single-select-section.single-select .select-item.carousel-card
+      + box-sizing: border-box
+  .onboardingContainer .tiles-single-select-section.single-select .select-item.carousel-card .body-text
+      - color: var(--text-color-deemphasized)
+      - font-size: var(--font-size-root)
+      - font-weight: 590
+      + height: 1px
+      + opacity: 0
+      + overflow: hidden
+      - padding-block: 0 7px
+      + position: absolute
+      + width: 1px
+  .onboardingContainer .tiles-single-select-section.single-select .select-item.carousel-card .icon
+      - aspect-ratio: 24/9
+      + aspect-ratio: var(--carousel-card-image-ratio)
+      + flex: none
+      + height: var(--carousel-card-image-height)
+      - min-height: 130px
+  .onboardingContainer .tiles-single-select-section.single-select .select-item.carousel-card .label-text
+      - font-size: 17px
+      + font-size: var(--carousel-peek-card-label-size)
+      - padding-block: 16px 7px
+      + padding-block: var(--carousel-peek-card-label-padding)
+      + transition: padding-block var(--carousel-resize-duration), font-size var(--carousel-resize-duration)
+  .onboardingContainer .tiles-single-select-section.single-select .select-item.carousel-card .text
+      - padding-inline: 16px
+      + padding-inline: var(--carousel-card-padding)
+  .onboardingContainer .tiles-single-select-section.single-select .select-item.carousel-card .tile-button
+      + border-radius: var(--border-radius-circle)
+      - font-size: 11px
+      + font-size: var(--carousel-peek-card-button-size)
+      + font-weight: var(--carousel-peek-card-button-weight)
+      - font-weight: var(--font-weight-normal)
+      + letter-spacing: var(--carousel-peek-card-button-letter-spacing)
+      + line-height: 1
+      - margin-block: 0 16px
+      + margin-block: 0 var(--carousel-peek-card-button-margin)
+      - margin-inline: 16px
+      + margin-inline: var(--carousel-card-padding)
+      - min-height: 24px
+      + min-height: var(--carousel-peek-card-button-height)
+      + min-width: 0
+      - padding-block: 2px
+      - padding-inline: 12px
+      + padding: var(--carousel-peek-card-button-padding)
+      + transition: margin-block-end var(--carousel-resize-duration), padding var(--carousel-resize-duration), font-size var(--carousel-resize-duration), font-weight var(--carousel-resize-duration), min-height var(--carousel-resize-duration)
+  .onboardingContainer .tiles-single-select-section.single-select .select-item.carousel-card:has(.selected)
+      - border: 0
+      + border: 4px solid var(--border-color-selected)
+      - outline: 4px solid var(--border-color-selected)
+  .onboardingContainer .tiles-single-select-section.single-select .select-item.carousel-card:has(.selected) .body-text
+      - padding-block: 0 16px
+  .onboardingContainer .tiles-single-select-section.single-select .select-item.carousel-card:has(.selected) .label-text
+      - font-size: 22px
+      + font-size: var(--carousel-selected-card-label-size)
+      - padding-block: 18px 16px
+      + padding-block: var(--carousel-selected-card-label-padding)
+  .onboardingContainer .tiles-single-select-section.single-select .select-item.carousel-card:has(.selected) .text
+      - padding-inline: 18px
+  .onboardingContainer .tiles-single-select-section.single-select .select-item.carousel-card:has(.selected) .tile-button
+      + font-size: var(--carousel-selected-card-button-size)
+      - font-size: var(--font-size-root)
+      - font-weight: 590
+      + font-weight: var(--carousel-selected-card-button-weight)
+      + letter-spacing: var(--carousel-selected-card-button-letter-spacing)
+      + margin-block-end: var(--carousel-selected-card-button-margin)
+      - margin-block: 0 18px
+      - margin-inline: 18px
+      - min-height: 32px
+      + min-height: var(--carousel-selected-card-button-height)
+      - padding-block: 4px
+      - padding-inline: 16px
+      + padding: var(--carousel-selected-card-button-padding)
+  .onboardingContainer .tiles-single-select-section.single-select.carousel
+      + align-items: center
+      + box-sizing: border-box
+      + flex-wrap: nowrap
+      + gap: var(--carousel-card-gap)
+      + justify-content: start
+      + margin-inline: 0
+      + min-height: calc(var(--carousel-selected-card-height) + 2 * var(--space-small))
+      + min-width: 0
+      + overflow: hidden
+      + padding-block: var(--space-small)
+      + padding-inline: calc(50cqi - var(--carousel-selected-card-width) / 2)
+      + width: 100%
+  .onboardingContainer .tiles-single-select-section.single-select.carousel .select-item.carousel-card
+      + flex: 0 0 var(--carousel-peek-card-width)
+      + height: var(--carousel-peek-card-height)
+      + min-height: min-content
+      + transition: flex-basis var(--carousel-resize-duration), height var(--carousel-resize-duration), border-width var(--carousel-resize-duration)
+  .onboardingContainer .tiles-single-select-section.single-select.carousel .select-item.carousel-card:has(.selected)
+      + flex-basis: var(--carousel-selected-card-width)
+      + height: var(--carousel-selected-card-height)
+  .onboardingContainer .tiles-single-select-section.single-select.carousel:active
+      + outline: none
+  .onboardingContainer .tiles-single-select-section.single-select.carousel:focus-within
+      + outline: none
+  .onboardingContainer .tiles-single-select-section.single-select.carousel:hover
+      + outline: none
+  .onboardingContainer .tiles-single-select-section.theme .select-item.carousel-card
+      + box-sizing: border-box
+  .onboardingContainer .tiles-single-select-section.theme .select-item.carousel-card .body-text
+      - color: var(--text-color-deemphasized)
+      - font-size: var(--font-size-root)
+      - font-weight: 590
+      + height: 1px
+      + opacity: 0
+      + overflow: hidden
+      - padding-block: 0 7px
+      + position: absolute
+      + width: 1px
+  .onboardingContainer .tiles-single-select-section.theme .select-item.carousel-card .icon
+      - aspect-ratio: 24/9
+      + aspect-ratio: var(--carousel-card-image-ratio)
+      + flex: none
+      + height: var(--carousel-card-image-height)
+      - min-height: 130px
+  .onboardingContainer .tiles-single-select-section.theme .select-item.carousel-card .label-text
+      - font-size: 17px
+      + font-size: var(--carousel-peek-card-label-size)
+      - padding-block: 16px 7px
+      + padding-block: var(--carousel-peek-card-label-padding)
+      + transition: padding-block var(--carousel-resize-duration), font-size var(--carousel-resize-duration)
+  .onboardingContainer .tiles-single-select-section.theme .select-item.carousel-card .text
+      - padding-inline: 16px
+      + padding-inline: var(--carousel-card-padding)
+  .onboardingContainer .tiles-single-select-section.theme .select-item.carousel-card .tile-button
+      + border-radius: var(--border-radius-circle)
+      - font-size: 11px
+      + font-size: var(--carousel-peek-card-button-size)
+      + font-weight: var(--carousel-peek-card-button-weight)
+      - font-weight: var(--font-weight-normal)
+      + letter-spacing: var(--carousel-peek-card-button-letter-spacing)
+      + line-height: 1
+      - margin-block: 0 16px
+      + margin-block: 0 var(--carousel-peek-card-button-margin)
+      - margin-inline: 16px
+      + margin-inline: var(--carousel-card-padding)
+      - min-height: 24px
+      + min-height: var(--carousel-peek-card-button-height)
+      + min-width: 0
+      - padding-block: 2px
+      - padding-inline: 12px
+      + padding: var(--carousel-peek-card-button-padding)
+      + transition: margin-block-end var(--carousel-resize-duration), padding var(--carousel-resize-duration), font-size var(--carousel-resize-duration), font-weight var(--carousel-resize-duration), min-height var(--carousel-resize-duration)
+  .onboardingContainer .tiles-single-select-section.theme .select-item.carousel-card:has(.selected)
+      - border: 0
+      + border: 4px solid var(--border-color-selected)
+      - outline: 4px solid var(--border-color-selected)
+  .onboardingContainer .tiles-single-select-section.theme .select-item.carousel-card:has(.selected) .body-text
+      - padding-block: 0 16px
+  .onboardingContainer .tiles-single-select-section.theme .select-item.carousel-card:has(.selected) .label-text
+      - font-size: 22px
+      + font-size: var(--carousel-selected-card-label-size)
+      - padding-block: 18px 16px
+      + padding-block: var(--carousel-selected-card-label-padding)
+  .onboardingContainer .tiles-single-select-section.theme .select-item.carousel-card:has(.selected) .text
+      - padding-inline: 18px
+  .onboardingContainer .tiles-single-select-section.theme .select-item.carousel-card:has(.selected) .tile-button
+      + font-size: var(--carousel-selected-card-button-size)
+      - font-size: var(--font-size-root)
+      - font-weight: 590
+      + font-weight: var(--carousel-selected-card-button-weight)
+      + letter-spacing: var(--carousel-selected-card-button-letter-spacing)
+      + margin-block-end: var(--carousel-selected-card-button-margin)
+      - margin-block: 0 18px
+      - margin-inline: 18px
+      - min-height: 32px
+      + min-height: var(--carousel-selected-card-button-height)
+      - padding-block: 4px
+      - padding-inline: 16px
+      + padding: var(--carousel-selected-card-button-padding)
+  .onboardingContainer.transition-out .screen[pos=card-stack]
+      - animation: card-stack-exit var(--card-stack-duration) ease-in forwards
+  .onboardingContainer.transition-out .screen[pos=card-stack] .card-stack-front
+      + animation: card-stack-exit var(--card-stack-duration) var(--card-stack-exit-easing) forwards
+  .onboardingContainer.transition-out .screen[pos=card-stack] .card-stack-layer-1
+      + background-color: color-mix(in srgb, var(--background-color-box) 40%, var(--card-stack-color-1))
+      + background-image: radial-gradient(circle 125px at var(--card-stack-flare-x) center, var(--card-stack-flare) 0%, transparent 100%)
+      + background-repeat: no-repeat
+      + inset-inline: 0
+      + transition: none
+      + translate: none
+  .onboardingContainer.transition-out .screen[pos=card-stack] .card-stack-layer-1:dir(rtl)
+      + background-image: radial-gradient(circle 125px at calc(100% - var(--card-stack-flare-x)) center, var(--card-stack-flare) 0%, transparent 100%)
+  .onboardingContainer.transition-out .screen[pos=card-stack] .card-stack-layer-2
+      + background-color: var(--card-stack-color-2)
+      + inset-inline: 18px
+      + translate: 0 var(--card-stack-layer-1-offset)
+  .onboardingContainer.transition-out .screen[pos=card-stack] .section-main
+      + animation: card-stack-exit var(--card-stack-duration) var(--card-stack-exit-easing) forwards
+  .onboardingContainer.transition-out .screen[pos=card-stack] .section-secondary
+      + animation: card-stack-exit var(--card-stack-duration) var(--card-stack-exit-easing) forwards
+  .onboardingContainer.transition-out .screen[pos=card-stack]::after
+      - animation: card-stack-layer-2 var(--card-stack-duration) ease-in forwards
+  .onboardingContainer.transition-out .screen[pos=card-stack]::before
+      - animation: card-stack-layer-1 var(--card-stack-duration) ease-in forwards
+  .onboardingContainer.transition-out .screen[pos=card-stack]:hover .card-stack-layer-2
+      + translate: 0 12px
+  .onboardingContainer:has(.pinnable-sites-list)
+      + --pinnable-sites-gradient: linear-gradient(0deg, light-dark(rgb(252, 245, 240), var(--onboarding-dark-backdrop-color)) 0%, light-dark(rgb(250, 236, 241), var(--onboarding-dark-backdrop-color)) 57%, light-dark(rgb(245, 212, 245), var(--onboarding-dark-backdrop-color)) 100%)
+  @keyframes card-stack-content-enter
+      + (keyframes)
+  @keyframes card-stack-fade-out
+      + (keyframes)
+  [narrow] .onboardingContainer:has(.pinnable-sites-list) .screen[pos=split] .section-secondary
+      - background: linear-gradient(0deg, light-dark(rgb(252, 245, 240), var(--onboarding-dark-backdrop-color)) 0%, light-dark(rgb(250, 236, 241), var(--onboarding-dark-backdrop-color)) 57%, light-dark(rgb(245, 212, 245), var(--onboarding-dark-backdrop-color)) 100%)
+      + background: var(--pinnable-sites-gradient)
+  [@container card-stack (width <= 520px)] .onboardingContainer .screen[pos=card-stack]
+      - background-image: radial-gradient(circle 100px at center, var(--card-stack-flare) 0%, transparent 100%)
+      - background-position-y: calc(var(--card-stack-secondary-height) / -2)
+  [@container card-stack (width <= 520px)] .onboardingContainer .screen[pos=card-stack] .card-stack-front
+      + background-image: radial-gradient(circle 100px at center, var(--card-stack-flare) 0%, transparent 100%)
+      + background-position-y: calc(var(--card-stack-secondary-height) / -2)
+  [@container card-stack (width <= 520px)] .onboardingContainer .screen[pos=card-stack][layout=last-card]
+      - background-position-y: center
+  [@container card-stack (width <= 520px)] .onboardingContainer .screen[pos=card-stack][layout=last-card] .card-stack-front
+      + background-position-y: center
+  [@container card-stack (width <= 520px)] .onboardingContainer.transition-out .screen[pos=card-stack] .card-stack-layer-1
+      + background-image: radial-gradient(circle 100px at center, var(--card-stack-flare) 0%, transparent 100%)
+      + background-position-y: calc(var(--card-stack-secondary-height) / -2)
+  [@container carousel-modal (width < 800px)] .onboardingContainer #content-tiles-container:has(.tiles-single-select-container.carousel)
+      + margin-inline: 0
+  [@container carousel-modal (width < 800px)] .onboardingContainer .content-tile:has(.tiles-single-select-container.carousel)
+      + margin-block-end: 0
+  [@container carousel-modal (width < 800px)] .onboardingContainer .section-main:has(.tiles-single-select-container.carousel) .corner-image-container
+      + display: none
+  [@container carousel-modal (width < 800px)] .onboardingContainer .tiles-single-select-container.carousel
+      + --carousel-card-image-height: 105.54px
+      + --carousel-layout: small
+      + --carousel-peek-card-button-padding: var(--space-xxsmall) var(--button-padding-inline-small)
+      + --carousel-peek-card-button-size: 13px
+      + --carousel-resize-duration: 0s
+      + --carousel-selected-card-button-height: var(--carousel-peek-card-button-height)
+      + --carousel-selected-card-button-letter-spacing: var(--carousel-peek-card-button-letter-spacing)
+      + --carousel-selected-card-button-margin: var(--carousel-peek-card-button-margin)
+      + --carousel-selected-card-button-padding: var(--carousel-peek-card-button-padding)
+      + --carousel-selected-card-button-size: var(--carousel-peek-card-button-size)
+      + --carousel-selected-card-button-weight: var(--carousel-peek-card-button-weight)
+      + --carousel-selected-card-height: 196.54px
+      + --carousel-selected-card-label-padding: var(--carousel-peek-card-label-padding)
+      + --carousel-selected-card-label-size: var(--carousel-peek-card-label-size)
+      + --carousel-selected-card-width: var(--carousel-peek-card-width)
+  [@media (not (prefers-contrast)) and (-moz-pref("browser.privateWindowRedesign.enabled"))] .onboardingContainer .screen[pos=center].PRIVATE_WINDOW_BASICS_SCREEN .main-content
+      + background: var(--color-violet-desaturated-70)
+  [@media (not (prefers-contrast)) and (-moz-pref("browser.privateWindowRedesign.enabled"))] .onboardingContainer .screen[pos=center].PRIVATE_WINDOW_BASICS_SCREEN .main-content .additional-cta.cta-link
+      + --link-color: var(--color-violet-10)
+  [@media (not (prefers-contrast)) and (-moz-pref("browser.privateWindowRedesign.enabled"))] .onboardingContainer .screen[pos=center].PRIVATE_WINDOW_BASICS_SCREEN.zap-border .main-content
+      - background: linear-gradient(95.54deg, #b89cff 20.68%, #764edd 79.34%) border-box border-area, image(var(--background-color-box)) padding-box
+      + background: linear-gradient(95.54deg, #b89cff 20.68%, #764edd 79.34%) border-box border-area, image(var(--color-violet-desaturated-70)) padding-box
+  [@media (prefers-contrast)] .onboardingContainer .screen[pos=card-stack]
+      + --card-stack-border: 1px solid var(--text-color)
+  [@media (prefers-contrast)] .onboardingContainer:has(.pinnable-sites-list)
+      + --pinnable-sites-gradient: var(--mr-screen-background-color)
+  [@media (prefers-contrast)] .onboardingContainer:has(.pinnable-sites-list) .screen[pos=split] .section-secondary .hero-text h2
+      + color: var(--mr-screen-heading-color)
+  [@media (prefers-contrast)] [narrow] .onboardingContainer:has(.pinnable-sites-list) .screen[pos=split] .dismiss-button
+      + color: var(--mr-screen-heading-color)
+  [@media (prefers-reduced-motion: no-preference)] .onboardingContainer .screen[pos=card-stack] .card-stack-layer-1
+      + transition: translate 150ms ease
+  [@media (prefers-reduced-motion: no-preference)] .onboardingContainer .screen[pos=card-stack] .card-stack-layer-2
+      + transition: translate 150ms ease
+  [@media (prefers-reduced-motion: no-preference)] .onboardingContainer .screen[pos=card-stack]::after
+      - transition: translate 150ms ease
+  [@media (prefers-reduced-motion: no-preference)] .onboardingContainer .screen[pos=card-stack]::before
+      - transition: translate 150ms ease
+  [@media (prefers-reduced-motion: no-preference)] .onboardingContainer.transition-out .screen[pos=card-stack] .card-stack-layer-2
+      + transition-duration: var(--card-stack-promote-duration)
+      + transition-property: inset-inline, translate, background-color
+      + transition-timing-function: var(--card-stack-promote-easing)
+  [@media (prefers-reduced-motion: reduce)] .onboardingContainer .tiles-single-select-section.single-select.carousel .select-item.carousel-card
+      + transition: none
+  [@media (prefers-reduced-motion: reduce)] .onboardingContainer .tiles-single-select-section.single-select.carousel .select-item.carousel-card .icon
+      + transition: none
+  [@media (prefers-reduced-motion: reduce)] .onboardingContainer .tiles-single-select-section.single-select.carousel .select-item.carousel-card .label-text
+      + transition: none
+  [@media (prefers-reduced-motion: reduce)] .onboardingContainer .tiles-single-select-section.single-select.carousel .select-item.carousel-card .tile-button
+      + transition: none
+  [@media only screen and (height <= 650px)] .onboardingContainer #content-tiles-container:has(.tiles-single-select-container.carousel)
+      + margin-inline: 0
+  [@media only screen and (height <= 650px)] .onboardingContainer .content-tile:has(.tiles-single-select-container.carousel)
+      + margin-block-end: 0
+  [@media only screen and (height <= 650px)] .onboardingContainer .section-main:has(.tiles-single-select-container.carousel) .corner-image-container
+      + display: none
+  [@media only screen and (height <= 650px)] .onboardingContainer .tiles-single-select-container.carousel
+      + --carousel-card-image-height: 105.54px
+      + --carousel-layout: small
+      + --carousel-peek-card-button-padding: var(--space-xxsmall) var(--button-padding-inline-small)
+      + --carousel-peek-card-button-size: 13px
+      + --carousel-resize-duration: 0s
+      + --carousel-selected-card-button-height: var(--carousel-peek-card-button-height)
+      + --carousel-selected-card-button-letter-spacing: var(--carousel-peek-card-button-letter-spacing)
+      + --carousel-selected-card-button-margin: var(--carousel-peek-card-button-margin)
+      + --carousel-selected-card-button-padding: var(--carousel-peek-card-button-padding)
+      + --carousel-selected-card-button-size: var(--carousel-peek-card-button-size)
+      + --carousel-selected-card-button-weight: var(--carousel-peek-card-button-weight)
+      + --carousel-selected-card-height: 196.54px
+      + --carousel-selected-card-label-padding: var(--carousel-peek-card-label-padding)
+      + --carousel-selected-card-label-size: var(--carousel-peek-card-label-size)
+      + --carousel-selected-card-width: var(--carousel-peek-card-width)
+  [@media only screen and (width < 800px)] .onboardingContainer .section-main:has(.tiles-single-select-container.carousel)
+      + max-width: min(504px, 100%)
+  [@media only screen and (width <= 800px)] .onboardingContainer:has(.pinnable-sites-list) .screen[pos=split] .section-secondary
+      - background: linear-gradient(0deg, light-dark(rgb(252, 245, 240), var(--onboarding-dark-backdrop-color)) 0%, light-dark(rgb(250, 236, 241), var(--onboarding-dark-backdrop-color)) 57%, light-dark(rgb(245, 212, 245), var(--onboarding-dark-backdrop-color)) 100%)
+      + background: var(--pinnable-sites-gradient)
+  [@media only screen and (width <= 800px) and (prefers-contrast)] .onboardingContainer:has(.pinnable-sites-list) .screen[pos=split] .dismiss-button
+      + color: var(--mr-screen-heading-color)
+  [@media only screen and (width <= 890px) and (width >= 788px)] .multistage-newtab-wrapper:has(.screen[pos=card-stack])
+      - width: 80%
+=== browser/components/firefoxview/history.css  -4 +4
+  dialog
+      - border-radius: var(--border-radius-medium)
+      + border-radius: var(--dialog-border-radius)
+      - border: 1px solid transparent
+      + border: var(--border-width) solid var(--dialog-border-color)
+      - box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.3)
+      + box-shadow: var(--dialog-box-shadow)
+      - padding: 24px
+      + padding: var(--dialog-padding)
+=== browser/components/genai/chat.css  -20 +1
+  [@media (not -moz-pref("sidebar.revamp")) or -moz-pref("sidebar.visibility", "hide-launcher")] #header-close
+      + display: none
+  [@media -moz-pref("sidebar.visibility", "hide-launcher")] #header
+      - column-gap: var(--space-xsmall)
+      - display: grid
+      - grid-template-areas: "switcher switcher close" "provider perm more"
+      - grid-template-columns: 1fr auto auto
+      - row-gap: var(--space-xsmall)
+  [@media -moz-pref("sidebar.visibility", "hide-launcher")] #header-close
+      - grid-area: close
+  [@media -moz-pref("sidebar.visibility", "hide-launcher")] #header-more
+      - grid-area: more
+  [@media -moz-pref("sidebar.visibility", "hide-launcher")] #multi-stage-message-root + #header
+      - background-color: var(--background-color-overlay)
+      - display: grid
+      - grid-template-areas: "switcher close"
+      - grid-template-columns: 1fr auto
+      - position: relative
+      - z-index: 3
+  [@media -moz-pref("sidebar.visibility", "hide-launcher")] #multi-stage-message-root + #header > #header-more
+      - display: none
+  [@media -moz-pref("sidebar.visibility", "hide-launcher")] #multi-stage-message-root + #header > #permissions-indicator
+      - display: none
+  [@media -moz-pref("sidebar.visibility", "hide-launcher")] #multi-stage-message-root + #header > #provider
+      - display: none
+  [@media -moz-pref("sidebar.visibility", "hide-launcher")] #permissions-indicator
+      - grid-area: perm
+  [@media -moz-pref("sidebar.visibility", "hide-launcher")] #provider
+      - grid-area: provider
+  [@media -moz-pref("sidebar.visibility", "hide-launcher")] sidebar-panel-switcher
+      - grid-area: switcher
+  [@media not -moz-pref("sidebar.revamp")] #header-close
+      - display: none
+=== browser/components/ipprotection/content/ipprotection-content.css  -0 +6
+  #site-inclusion-prompt
+      + margin-block-end: var(--space-small)
+  #site-rule-description
+      + font-weight: var(--font-weight-semibold)
+  #site-rule-status-container
+      + background-color: light-dark(var(--color-gray-0), var(--color-black-alpha-50))
+  #site-rule-status-container #ipprotection-excluded
+      + fill: transparent
+      + stroke: var(--button-icon-fill)
+  #site-rule-status-container #ipprotection-on
+      + fill: var(--icon-color-success)
+=== browser/components/ipprotection/content/ipprotection-status-card.css  -2 +0
+  .location-btn-content moz-badge
+      - grid-column: 1
+      - justify-self: start
+=== browser/components/ipprotection/content/vpn-site-rules-list.css (new file)  -0 +32
+=== browser/components/nimbus/content/about-studies/about-studies.css (new file)  -0 +76
+=== browser/components/preferences/config/block-ai-confirmation-dialog.css  -1 +0
+  dialog
+      - padding: var(--space-large)
+=== browser/components/preferences/dialogs/vpnSiteRule.css (new file)  -0 +22
+=== browser/components/profiles/content/profile-avatar-selector.css  -1 +9
+  .custom-avatar-crop-area
+      + user-select: none
+  :host
+      + anchor-name: --avatar-selector
+  dialog
+      + max-block-size: none
+      + max-inline-size: none
+      + overflow: visible
+      + position-anchor: --avatar-selector
+      + position-area: end end
+      + position: absolute
+      - z-index: 1
+  dialog::backdrop
+      + background: transparent
+=== browser/components/sidebar/sidebar-customize.css  -0 +3
+  [@media -moz-pref("browser.nova.enabled")] .medium-top-margin
+      + margin-block-start: 0
+  [@media -moz-pref("browser.nova.enabled")] moz-checkbox:is(#expand-on-hover, #hide-sidebar)
+      + margin-block-start: var(--space-small)
+  [@media not -moz-pref("browser.nova.enabled")] moz-checkbox
+      + padding-block: 8px
+=== browser/components/sidebar/sidebar-history.css  -0 +2
+  .import-history-promo
+      + --promo-image-size: var(--size-image-large)
+      + margin-block-end: var(--space-medium)
+=== browser/components/sidebar/sidebar-main.css  -1 +0
+  :host([sidebar-ongoing-animations]:not([expanded])) #sidebar-tools-and-extensions-splitter
+      - background-image: none
+=== browser/components/sidebar/sidebar-panel-header.css  -2 +0
+  :host([view])
+      - margin-block-start: calc(var(--space-large) * -1)
+  :host([view]) .sidebar-panel-heading
+      - margin-block-end: var(--space-small)
+=== browser/components/sidebar/sidebar-pins-promo.css  -0 +1
+  :host
+      + position: relative
+=== browser/components/sidebar/sidebar.css  -3 +5
+  .options-container
+      + margin-block-end: var(--space-large)
+  :root
+      - --sidebar-panel-header-heading-margin-block: var(--space-large)
+  :root[uidensity=compact]
+      - --sidebar-panel-header-heading-margin-block: var(--space-medium)
+  [@media -moz-pref("browser.nova.enabled")] .sidebar-panel
+      + padding-block-start: var(--space-small)
+  [@media -moz-pref("browser.nova.enabled")] moz-card .notabs
+      + color: var(--text-color-deemphasized)
+      + padding-inline: var(--space-small)
+  [@media -moz-pref("browser.nova.enabled")] moz-card::part(moz-card-heading-wrapper)
+      - padding-inline: 8px
+      + padding-inline: var(--space-small)
+=== browser/components/widgets/content/moz-widget-header.css (new file)  -0 +26
+=== browser/components/widgets/content/moz-widget.css (new file)  -0 +51
+=== browser/themes/linux/browser.css  -1 +1
+  .titlebar-button > .toolbarbutton-icon
+      - background-size: min(16px, var(--titlebar-button-size) - 2 * env(hairline))
+      + background-size: min(var(--icon-size-small), var(--titlebar-button-size) - 2 * env(hairline))
+=== browser/themes/linux/places/organizer.css  -2 +2
+  #placesList
+      - max-width: 400px
+      + max-width: var(--size-layout-large)
+      - width: 200px
+      + width: var(--size-layout-small)
+=== browser/themes/osx/browser.css  -6 +6
+  #nav-bar-customization-target > #wrapper-personal-bookmarks > #personal-bookmarks
+      - min-height: 32px
+      + min-height: var(--size-item-large)
+  .bookmark-item:not(:hover):-moz-window-inactive
+      - opacity: 0.5
+      + opacity: var(--toolbarbutton-opacity-disabled)
+  .tab-label-container:not([selected], [multiselected])
+      - opacity: 0.7
+      + opacity: var(--opacity-deemphasized-strong)
+  .tabbrowser-tab:not(:hover) > .tab-stack > .tab-content .tab-icon-image:not([selected], [multiselected])
+      + opacity: var(--opacity-deemphasized)
+  .tabbrowser-tab:not(:hover) > .tab-stack > .tab-content > .tab-icon-image:not([selected], [multiselected])
+      - opacity: 0.9
+  .toolbarbutton-1:not(:hover):-moz-window-inactive
+      - opacity: 0.5
+      + opacity: var(--toolbarbutton-opacity-disabled)
+  :root:not([customizing]) .toolbarbutton-1:-moz-window-inactive[disabled]
+      - opacity: 0.5
+      + opacity: var(--toolbarbutton-opacity-disabled)
+=== browser/themes/osx/downloads/allDownloadsView.css  -2 +0
+  .downloadProgress::-moz-progress-bar
+      - background-color: #3c9af8
+  .downloadProgress[paused]::-moz-progress-bar
+      - background-color: #a6a6a6
+=== browser/themes/shared/addons/extension-controlled.css  -1 +0
+  [@media (-moz-platform: windows)] .extension-controlled-icon.alltabs-icon:not(.alltabs-icon-generic)
+      - background-image: url("chrome://global/skin/icons/arrow-down.svg")
+=== browser/themes/shared/autocomplete.css  -4 +6
+  #PopupAutoComplete > richlistbox
+      + --autocomplete-popup-padding: var(--space-small)
+      + --autocomplete-row-border-radius: max(var(--border-radius-small), calc(var(--panel-border-radius) - var(--autocomplete-popup-padding)))
+      - padding-block: var(--space-medium)
+      - padding-inline: var(--space-small)
+      + padding: var(--autocomplete-popup-padding)
+  #PopupAutoComplete > richlistbox > richlistitem.autocomplete-row-item > autocomplete-row-item
+      + --row-item-border-radius: var(--autocomplete-row-border-radius)
+      - border-radius: var(--border-radius-large)
+      + border-radius: var(--row-item-border-radius)
+  #PopupAutoComplete:is( [resultstyles ~ =autofill], [resultstyles ~ =loginsFooter], [resultstyles ~ =insecureWarning], [resultstyles ~ =importableLogins], [resultstyles ~ =generatedPassword] )::part(content)
+      - min-width: 250px
+  #PopupAutoComplete:is( [resultstyles ~ =autofill], [resultstyles ~ =loginsFooter], [resultstyles ~ =insecureWarning], [resultstyles ~ =importableLogins], [resultstyles ~ =generatedPassword], [resultstyles ~ =fromhistory] )::part(content)
+      + min-width: 250px
+=== browser/themes/shared/blockedSite.css  -3 +1
+  [@media not (prefers-contrast)] :root
+      - --button-background-color: transparent
+      - --button-text-color-primary: black
+      - --text-color: white
+      + color-scheme: dark
+=== browser/themes/shared/browser-shared.css  -26 +17
+  #ai-window-toggle
+      - padding-inline-end: var(--toolbarbutton-padding-inner)
+  #ai-window-toggle:is([cui-areatype=toolbar]):not([overflowedItem]) > .toolbarbutton-icon
+      - padding: var(--toolbarbutton-padding-inner)
+  #speech-recognition-model-download-header-text
+      + font-size: 1em
+      + margin-block: 0
+  #speech-recognition-model-download-notification .popup-notification-description
+      + font-weight: var(--font-weight)
+  :root:not([ai-window]) #ai-window-toggle
+      + padding-inline-end: var(--toolbarbutton-padding-inner)
+  notification-message img.inline-icon
+      + -moz-context-properties: fill
+      + fill: currentColor
+      + max-height: 1lh
+      + vertical-align: middle
+  [@media (not (forced-colors)) and -moz-pref("browser.nova.enabled")] :root[ai-window] #ai-window-toggle[cui-areatype=toolbar]:not([overflowedItem])
+      - --smart-window-switcher-hover-size: calc(var(--toolbarbutton-icon-size) + 2 * var(--toolbarbutton-padding-inner-compact))
+  [@media (not (forced-colors)) and -moz-pref("browser.nova.enabled")] :root[ai-window] #ai-window-toggle[cui-areatype=toolbar]:not([overflowedItem])::before
+      - aspect-ratio: 1
+      - background-color: transparent
+      - border-radius: var(--border-radius-circle)
+      - content: ""
+      - position: absolute
+      - width: var(--smart-window-switcher-hover-size)
+      - z-index: -1
+  [@media (not (forced-colors)) and -moz-pref("browser.nova.enabled")] :root[ai-window] #ai-window-toggle[cui-areatype=toolbar]:not([overflowedItem]):is(:hover, [open])::before
+      - background-color: light-dark(color-mix(in srgb, var(--color-violet-desaturated-50) 15%, transparent), var(--color-violet-desaturated-50))
+  [@media -moz-pref("browser.nova.enabled")] #ai-window-toggle:is([cui-areatype=toolbar]):not([overflowedItem]) > .toolbarbutton-icon
+      - --smart-window-toolbarbutton-color: var(--border-color-interactive-hover)
+      - --toolbarbutton-background-color-active: var(--background-color-box)
+      - --toolbarbutton-background-color-hover: var(--background-color-box)
+      - --toolbarbutton-outline-color: var(--smart-window-toolbarbutton-color)
+      - border: var(--border-width) solid var(--smart-window-toolbarbutton-color)
+  [@media -moz-pref("browser.nova.enabled")] :root[ai-window] #ai-window-toggle[cui-areatype=toolbar]:not([overflowedItem]) > .toolbarbutton-icon
+      - --toolbarbutton-background-color-active: var(--background-color-box)
+      - --toolbarbutton-background-color-hover: var(--background-color-box)
+      - --toolbarbutton-outline-color-active: light-dark(color-mix(in srgb, var(--color-violet-desaturated-50) 30%, transparent), var(--color-violet-desaturated-50))
+      - --toolbarbutton-outline-color-hover: var(--smart-window-toolbarbutton-color)
+      - --toolbarbutton-outline-color-selected: var(--smart-window-toolbarbutton-color)
+      - box-shadow: 0 0 16px 4px var(--background-color-box) inset
+  [@media -moz-pref("browser.nova.enabled") @media not (forced-colors)] #ai-window-toggle:is([cui-areatype=toolbar]):not([overflowedItem]) > .toolbarbutton-icon
+      - --smart-window-toolbarbutton-color: color-mix(in srgb, var(--color-violet-desaturated-50) 15%, transparent)
+  [@media -moz-pref("browser.nova.enabled") and (not (forced-colors))] #ai-window-toggle[cui-areatype=toolbar]:not([overflowedItem]) > .toolbarbutton-badge-stack
+      + padding: var(--toolbarbutton-padding-inner-touch-narrow)
+  [@media -moz-pref("browser.nova.enabled") and (not (forced-colors))] #ai-window-toggle[cui-areatype=toolbar]:not([overflowedItem]):not(:hover, [open=true]) > .toolbarbutton-badge-stack::before
+      + border-radius: var(--border-radius-circle)
+      + border: var(--border-width) solid var(--toolbarbutton-background-color-hover)
+      + content: ""
+      + display: block
+      + inset: calc((100% - 26px) / 2)
+      + position: absolute
+  [@media not -moz-pref("browser.nova.enabled")] #ai-window-toggle:is([cui-areatype=toolbar]):not([overflowedItem]) > .toolbarbutton-icon
+      - box-shadow: 0 0 16px 4px var(--box-shadow-color-darker-layer-1) inset
+  [@media not -moz-pref("browser.nova.enabled")] #ai-window-toggle[cui-areatype=toolbar]:not([overflowedItem]) > .toolbarbutton-badge-stack
+      + box-shadow: 0 0 16px 4px var(--box-shadow-color-darker-layer-1) inset
+  [@media not -moz-pref("browser.nova.enabled")] :root[ai-window] #ai-window-toggle[cui-areatype=toolbar]:not([overflowedItem]) > .toolbarbutton-badge-stack
+      + box-shadow: 0 0 16px 4px var(--smartwindow-toggle-shadow-color) inset
+  [@media not -moz-pref("browser.nova.enabled")] :root[ai-window] #ai-window-toggle[cui-areatype=toolbar]:not([overflowedItem]) > .toolbarbutton-icon
+      - box-shadow: 0 0 16px 4px var(--smartwindow-toggle-shadow-color) inset
+      - padding: var(--toolbarbutton-padding-inner)
+=== browser/themes/shared/customizableui/panelUI-shared.css  -3 +12
+  #fire-button-panel
+      + max-width: var(--menu-panel-width-wide)
+  #fire-button-panel-choose-description
+      + margin-inline: 0
+  #fire-button-panel-container
+      + gap: var(--space-small)
+      + padding: var(--space-large) var(--space-large) 0
+  #fire-button-panel-description
+      + margin-inline: 0
+  #fire-button-panel-footer-row
+      + align-items: center
+      + gap: var(--space-small)
+      + justify-content: space-between
+      + margin-inline: 0
+  #fire-button-panel-header > description
+      + font-weight: var(--font-weight-heading)
+      + margin-bottom: 0
+      + margin-inline: 0
+  .PanelUI-fxa-menu-share-firefox-button
+      - -moz-context-properties: fill
+      - fill: currentColor
+      - list-style-image: url(chrome://browser/content/logos/share-firefox.svg)
+=== browser/themes/shared/migration/migration-dialog-window.css  -0 +1
+  :root[subdialog] migration-wizard
+      + width: auto
+=== browser/themes/shared/migration/migration-wizard.css  -0 +1
+  .error-icon
+      + list-style-image: none
+=== browser/themes/shared/notification-icons.css  -0 +2
+  .register-protocol-handler-icon
+      + list-style-image: url(chrome://global/skin/icons/open-in-new.svg)
+  .register-protocol-handler-icon:-moz-locale-dir(rtl)
+      + transform: scaleX(-1)
+=== browser/themes/shared/places/sidebar.css  -8 +0
+  #sidebar-panel-header
+      - font-size: 15px
+      - justify-content: space-between
+      - padding-block-start: var(--space-large)
+      - padding-inline: var(--space-large)
+  #sidebar-panel-header > h4
+      - font-weight: var(--font-weight-heading)
+      - margin-block: var(--space-large)
+  [@media -moz-pref("sidebar.visibility", "hide-launcher")] #sidebar-panel-header > h4
+      - display: none
+  [@media not -moz-pref("sidebar.revamp")] #sidebar-panel-header
+      - display: none
+=== browser/themes/shared/preferences/preferences.css  -10 +16
+  #notification-sites-list moz-box-item[slot=header] [slot=actions]
+      + font-weight: var(--font-weight-heading)
+  .dialogBox
+      + --dialog-resizer-inset: calc(0.3 * var(--dialog-border-radius))
+      + -moz-scrollbar-inset-block: 0 var(--dialog-resizer-inset)
+      + -moz-scrollbar-inset-inline: 0 var(--dialog-resizer-inset)
+      - background-color: var(--background-color-box)
+      + background-color: var(--dialog-background-color)
+      - border-radius: var(--border-radius-medium)
+      + border-radius: var(--dialog-border-radius)
+      - border: 1px solid transparent
+      + border: var(--border-width) solid var(--dialog-border-color)
+      + box-shadow: var(--dialog-box-shadow)
+      - box-shadow: var(--popup-box-shadow)
+  .dialogBox.vpnSiteRuleDialogBox
+      + min-width: 24em
+  .dialogBox.vpnSiteRuleDialogBox .dialogFrame
+      + min-width: 24em
+      + width: 24em
+  html|dialog
+      + background-color: var(--dialog-background-color)
+      - border-radius: var(--border-radius-medium)
+      + border-radius: var(--dialog-border-radius)
+      - border: 1px solid transparent
+      + border: var(--border-width) solid var(--dialog-border-color)
+      + box-shadow: var(--dialog-box-shadow)
+      - box-shadow: var(--popup-box-shadow)
+      + padding: var(--dialog-padding)
+      - padding: var(--space-xlarge)
+  [@media (prefers-color-scheme: dark) @media not (forced-colors)] .dialogBox
+      - --background-color-canvas: #42414d
+  [@media (prefers-color-scheme: dark) @media not (forced-colors)] html|dialog
+      - --background-color-canvas: #42414d
+=== browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css  -1 +1
+  [@media -moz-pref("browser.nova.enabled")] html.private .info-border
+      - padding-block: var(--space-xxlarge) 0
+      + padding-block: var(--space-xxlarge) 100px
+=== browser/themes/shared/sanitizeDialog_v2.css  -0 +21
+  #sanitizeDialogClose
+      + display: none
+  dialog:not([inClearOnShutdown])
+      + --button-background-color-primary-active: var(--button-background-color-destructive-active)
+      + --button-background-color-primary-disabled: var(--button-background-color-destructive-disabled)
+      + --button-background-color-primary-hover: var(--button-background-color-destructive-hover)
+      + --button-background-color-primary: var(--button-background-color-destructive)
+      + --button-border-color-primary-active: var(--button-border-color-destructive-active)
+      + --button-border-color-primary-hover: var(--button-border-color-destructive-hover)
+      + --button-border-color-primary: var(--button-border-color-destructive)
+      + --button-text-color-primary-active: var(--button-text-color-destructive-active)
+      + --button-text-color-primary-disabled: var(--button-text-color-destructive-disabled)
+      + --button-text-color-primary-hover: var(--button-text-color-destructive-hover)
+      + --button-text-color-primary: var(--button-text-color-destructive)
+  dialog[inbrowserwindow]:not([inClearOnShutdown]) #sanitizeDialogClose
+      + display: inline-block
+      + grid-column: 3
+      + justify-self: end
+  dialog[inbrowserwindow]:not([inClearOnShutdown]) #titleRow
+      + align-items: center
+      + display: grid
+      + grid-template-columns: 1fr auto 1fr
+      + margin-block-end: var(--space-large)
+  dialog[inbrowserwindow]:not([inClearOnShutdown]) #titleText
+      + grid-column: 2
+      + text-align: center
+=== browser/themes/shared/sidebar.css  -32 +72
+  #sidebar-box
+      - transform-origin: 0 0
+      - translate: 0
+      + view-transition-name: sidebar-box
+  #sidebar-container
+      - overflow: clip
+      - transform-origin: 0 0
+      - translate: 0
+      + view-transition-name: sidebar-launcher
+  #sidebar-container[sidebar-ongoing-animations] > sidebar-main::part(overflow-button)
+      - display: none
+  #sidebar-panel-header
+      + --sidebar-panel-header-heading-margin-block: var(--space-large)
+      + padding-inline: var(--space-large)
+  #sidebar-splitter
+      - transform-origin: 0 0
+      - translate: 0
+  #tabbrowser-tabbox
+      - transform-origin: 0 0
+      - translate: 0
+      + view-transition-name: tabbrowser-tabbox
+  :root
+      + --motion-dur-sidebar-enter: 0.2s
+      + --motion-dur-sidebar-exit: 0.16s
+      + --motion-dur-sidebar-panel-content-fade: 0.13s
+      + --motion-dur-sidebar-panel-enter: 0.23s
+      + --motion-dur-sidebar-panel-exit: 0.19s
+      + --motion-ease-emphasized: cubic-bezier(0.2, 0, 0, 1)
+      + --motion-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1)
+      + view-transition-name: none
+  :root::view-transition
+      + pointer-events: none
+  :root::view-transition-group(sidebar-launcher)
+      + z-index: 2
+  :root::view-transition-group(tabbrowser-tabbox)
+      + z-index: 1
+  :root::view-transition-new(sidebar-launcher)
+      + animation: none
+      + inline-size: auto
+  :root::view-transition-new(tabbrowser-tabbox)
+      + animation: none
+      + inline-size: auto
+  :root::view-transition-old(sidebar-launcher)
+      + animation: none
+      + inline-size: auto
+  :root::view-transition-old(tabbrowser-tabbox)
+      + animation: none
+      + inline-size: auto
+  :root:active-view-transition-type(expand-on-hover) #sidebar-box
+      + view-transition-name: none
+  :root:active-view-transition-type(expand-on-hover) #tabbrowser-tabbox
+      + view-transition-name: none
+  :root:active-view-transition-type(expand-on-hover)::view-transition-group(*)
+      + animation-duration: var(--sidebar-expand-on-hover-duration)
+  :root:active-view-transition-type(expand-on-hover)::view-transition-group(sidebar-launcher)
+      + overflow: clip
+  :root:active-view-transition-type(expand-on-hover):active-view-transition-type(collapse)::view-transition-new(sidebar-launcher)
+      + display: none
+  :root:active-view-transition-type(expand-on-hover):active-view-transition-type(expand)::view-transition-old(sidebar-launcher)
+      + display: none
+  :root:active-view-transition-type(expand-on-hover):not([sidebar-positionend])::view-transition-new(sidebar-launcher)
+      + inset-inline: 0 auto
+  :root:active-view-transition-type(expand-on-hover):not([sidebar-positionend])::view-transition-old(sidebar-launcher)
+      + inset-inline: 0 auto
+  :root:active-view-transition-type(expand-on-hover)[sidebar-positionend]::view-transition-new(sidebar-launcher)
+      + inset-inline: auto 0
+  :root:active-view-transition-type(expand-on-hover)[sidebar-positionend]::view-transition-old(sidebar-launcher)
+      + inset-inline: auto 0
+  :root:active-view-transition-type(launcher-enter)::view-transition-group(*)
+      + animation-duration: var(--motion-dur-sidebar-enter)
+  :root:active-view-transition-type(launcher-enter, launcher-exit, panel-open, panel-close)::view-transition-group(*)
+      + animation-timing-function: var(--motion-ease-emphasized)
+  :root:active-view-transition-type(launcher-exit)::view-transition-group(*)
+      + animation-duration: var(--motion-dur-sidebar-exit)
+  :root:active-view-transition-type(launcher-hide)::view-transition-old(sidebar-launcher)
+      + animation-duration: inherit
+      + animation-fill-mode: both
+      + animation-name: sidebar-panel-covered
+      + animation-timing-function: steps(1, jump-end)
+  :root:active-view-transition-type(launcher-show, launcher-hide)::view-transition-group(sidebar-launcher)
+      + z-index: auto
+  :root:active-view-transition-type(panel-close)::view-transition-group(*)
+      + animation-duration: var(--motion-dur-sidebar-panel-exit)
+  :root:active-view-transition-type(panel-close)::view-transition-old(sidebar-box)
+      + animation-duration: inherit
+      + animation-fill-mode: both
+      + animation-name: sidebar-panel-covered
+      + animation-timing-function: steps(1, jump-end)
+  :root:active-view-transition-type(panel-open)::view-transition-group(*)
+      + animation-duration: var(--motion-dur-sidebar-panel-enter)
+  :root:active-view-transition-type(panel-open)::view-transition-new(sidebar-box)
+      + animation: none
+  :root:active-view-transition-type(panel-switch)::view-transition-group(*)
+      + animation-duration: var(--motion-dur-sidebar-panel-content-fade)
+      + animation-timing-function: var(--motion-ease-standard)
+  :root:not(:active-view-transition-type(expand-on-hover)):active-view-transition-type(collapse, expand)::view-transition-group(sidebar-launcher)
+      + z-index: auto
+  :root:not(:active-view-transition-type(expand-on-hover)):active-view-transition-type(collapse, expand)::view-transition-old(sidebar-launcher)
+      + display: none
+  :root:not(:active-view-transition-type(expand-on-hover)):active-view-transition-type(collapse, expand):not([sidebar-positionend])::view-transition-new(sidebar-launcher)
+      + inset-inline: 0 auto
+  :root:not(:active-view-transition-type(expand-on-hover)):active-view-transition-type(collapse, expand)[sidebar-positionend]::view-transition-new(sidebar-launcher)
+      + inset-inline: auto 0
+  :root:not(:active-view-transition-type(launcher-enter, launcher-exit))::view-transition-old(sidebar-launcher)
+      + display: none
+  :root:not([sidebar-positionend])::view-transition-new(sidebar-launcher)
+      + inset-inline-end: 0
+  :root:not([sidebar-positionend])::view-transition-old(sidebar-launcher)
+      + inset-inline-end: 0
+  :root[sidebar-expand-on-hover] #sidebar-container
+      - background-color: light-dark(#e8e8e8, #202020)
+      - background-image: var(--toolbox-background-gradient), image(var(--toolbox-background-color))
+      - background-size: 100vw 100vh, auto
+      - color: var(--toolbox-text-color)
+  :root[sidebar-expand-on-hover] #sidebar-container:not([sidebar-positionend]):-moz-locale-dir(rtl)
+      - background-position-x: 100%
+  :root[sidebar-expand-on-hover] #sidebar-container[sidebar-launcher-expanded]
+      + background-color: light-dark(#e8e8e8, #202020)
+      + background-image: var(--toolbox-background-gradient), image(var(--toolbox-background-color))
+      + background-size: 100vw 100vh, auto
+      + color: var(--toolbox-text-color)
+  :root[sidebar-expand-on-hover] #sidebar-container[sidebar-launcher-expanded]:not([sidebar-positionend]):-moz-locale-dir(rtl)
+      + background-position-x: 100%
+  :root[sidebar-expand-on-hover] #sidebar-container[sidebar-launcher-expanded][sidebar-positionend]:-moz-locale-dir(ltr)
+      + background-position-x: 100%
+  :root[sidebar-expand-on-hover] #sidebar-container[sidebar-ongoing-animations]
+      - position: absolute
+      - z-index: var(--browser-area-z-index-sidebar-expand-on-hover)
+  :root[sidebar-expand-on-hover] #sidebar-container[sidebar-ongoing-animations]:not([sidebar-positionend])
+      - border-inline-end: 0.01px solid var(--sidebar-border-color)
+  :root[sidebar-expand-on-hover] #sidebar-container[sidebar-ongoing-animations][sidebar-positionend]
+      - border-inline-start: 0.01px solid var(--sidebar-border-color)
+  :root[sidebar-expand-on-hover] #sidebar-container[sidebar-positionend]:-moz-locale-dir(ltr)
+      - background-position-x: 100%
+  :root[sidebar-positionend]::view-transition-new(tabbrowser-tabbox)
+      + inset-inline-end: 0
+  :root[sidebar-positionend]::view-transition-old(tabbrowser-tabbox)
+      + inset-inline-end: 0
+  :root[uidensity=compact] #sidebar-panel-header
+      + --sidebar-panel-header-heading-margin-block: var(--space-medium)
+  @keyframes sidebar-panel-covered
+      + (keyframes)
+  sidebar-main
+      - transform-origin: 0 0
+      - translate: 0
+  [@media -moz-pref("browser.nova.enabled")] #sidebar-box #sidebar
+      - border-start-end-radius: var(--sidebar-box-start-end-radius)
+      - border-start-start-radius: var(--sidebar-box-start-start-radius)
+  [@media -moz-pref("browser.nova.enabled")] :root[sidebar-expand-on-hover] #sidebar-box[sidebar-ongoing-animations][sidebar-panel-open]:not([sidebar-launcher-expanded]):not([sidebar-positionend])
+      - margin-inline-start: var(--sidebar-launcher-collapsed-width)
+  [@media -moz-pref("browser.nova.enabled")] :root[sidebar-expand-on-hover] #sidebar-box[sidebar-ongoing-animations][sidebar-panel-open]:not([sidebar-launcher-expanded])[sidebar-positionend]
+      - margin-inline-end: var(--sidebar-launcher-collapsed-width)
+  [@media -moz-pref("browser.nova.enabled")] :root[sidebar-expand-on-hover] #tabbrowser-tabbox[sidebar-ongoing-animations]:not([sidebar-launcher-expanded], [sidebar-panel-open]):not([sidebar-positionend])
+      - margin-inline-start: var(--sidebar-launcher-collapsed-width)
+  [@media -moz-pref("browser.nova.enabled")] :root[sidebar-expand-on-hover] #tabbrowser-tabbox[sidebar-ongoing-animations]:not([sidebar-launcher-expanded], [sidebar-panel-open])[sidebar-positionend]
+      - margin-inline-end: var(--sidebar-launcher-collapsed-width)
+  [@media -moz-pref("sidebar.revamp") and (not -moz-pref("sidebar.visibility", "hide-launcher"))] #sidebar-panel-header[panel-has-custom-header]
+      + display: none
+  [@media -moz-pref("sidebar.revamp") and (not -moz-pref("sidebar.visibility", "hide-launcher")) @media -moz-pref("browser.nova.enabled")] #sidebar-panel-header[panel-has-custom-header] + .sidebar-browser-stack > #sidebar
+      + border-start-end-radius: var(--sidebar-box-start-end-radius)
+      + border-start-start-radius: var(--sidebar-box-start-start-radius)
+  [@media not -moz-pref("browser.nova.enabled")] :root[sidebar-expand-on-hover] #sidebar-box:not([sidebar-positionend])[sidebar-ongoing-animations][sidebar-panel-open]
+      - margin-inline-start: var(--sidebar-launcher-collapsed-width)
+  [@media not -moz-pref("browser.nova.enabled")] :root[sidebar-expand-on-hover] #sidebar-box[sidebar-positionend][sidebar-ongoing-animations][sidebar-panel-open]
+      - margin-inline-end: var(--sidebar-launcher-collapsed-width)
+  [@media not -moz-pref("browser.nova.enabled")] :root[sidebar-expand-on-hover] #tabbrowser-tabbox:not([sidebar-positionend])[sidebar-ongoing-animations]:not([sidebar-launcher-expanded], [sidebar-panel-open])
+      - margin-inline-start: var(--sidebar-launcher-collapsed-width)
+  [@media not -moz-pref("browser.nova.enabled")] :root[sidebar-expand-on-hover] #tabbrowser-tabbox[sidebar-positionend][sidebar-ongoing-animations]:not([sidebar-panel-open], [sidebar-launcher-expanded])
+      - margin-inline-end: var(--sidebar-launcher-collapsed-width)
+  [@media not -moz-pref("sidebar.revamp")] #sidebar-panel-header
+      + display: none
+=== browser/themes/shared/smartbar.css  -4 +16
+  .smartbar[focused]:not(:has( > .urlbar-input-container > .urlbar-input-box > .urlbar-input[aria-activedescendant])) > .urlbar-background
+      + border: var(--urlbar-background-border-focused)
+      + outline: var(--urlbar-background-outline-focused)
+  :host
+      + --smartbar-outline-width: var(--focus-outline-width)
+      - --smartbar-outline: var(--focus-outline-width) solid var(--smartbar-outline-color)
+      + --smartbar-outline: var(--smartbar-outline-width) solid var(--smartbar-outline-color)
+  :root
+      + --smartbar-outline-width: var(--focus-outline-width)
+      - --smartbar-outline: var(--focus-outline-width) solid var(--smartbar-outline-color)
+      + --smartbar-outline: var(--smartbar-outline-width) solid var(--smartbar-outline-color)
+  [@media (prefers-contrast)] :host
+      + --smartbar-outline-color: var(--focus-outline-color)
+  [@media (prefers-contrast)] :root
+      + --smartbar-outline-color: var(--focus-outline-color)
+  [@media -moz-pref("browser.nova.enabled")] :host
+      + --smartbar-outline-color: var(--toolbar-field-border-color-focus)
+      + --smartbar-outline-width: var(--urlbar-input-container-border-width-open)
+  [@media -moz-pref("browser.nova.enabled")] :root
+      + --smartbar-outline-color: var(--toolbar-field-border-color-focus)
+      + --smartbar-outline-width: var(--urlbar-input-container-border-width-open)
+  [@media not (forced-colors)] .smartbar
+      + --urlbar-background-border-focused: var(--smartbar-border-style-gradient) transparent
+      + --urlbar-background-outline-focused: var(--smartbar-outline)
+  [@media not (forced-colors)] .smartbar:focus-within:not([usertyping]):not([suppress-focus-border]) > .urlbar-background
+      - outline-offset: var(--focus-outline-offset)
+      - outline: var(--smartbar-outline)
+  [@media not (forced-colors)] .smartbar[focused]:not(:has( > .urlbar-input-container > .urlbar-input-box > .urlbar-input[aria-activedescendant])) > .urlbar-background
+      + outline-offset: calc(-1 * var(--smartbar-outline-width))
+  [@media not (forced-colors)] .smartbar[focused]:not(:has( > .urlbar-input-container > .urlbar-input-box > .urlbar-input[aria-activedescendant])) > .urlbar-background::after
+      + display: none
+=== browser/themes/shared/smartwindowGroupTabs.css  -1 +1
+  .swgt-create-all-icon
+      + mask-image: url("chrome://browser/skin/tabbrowser/tab-groups.svg")
+      - mask-image: url("chrome://global/skin/icons/edit-copy.svg")
+=== browser/themes/shared/tabbrowser/content-area.css  -3 +4
+  .dialogBox
+      - outline: 0.5px solid var(--card-border-color)
+      + outline: 0.5px solid var(--dialog-border-color)
+  .dialogBox:not(.spotlightBox)
+      + background-color: var(--dialog-background-color)
+      - border-radius: var(--border-radius-medium)
+      + border-radius: var(--dialog-border-radius)
+      + box-shadow: var(--dialog-box-shadow)
+      - box-shadow: var(--popup-box-shadow)
+=== browser/themes/shared/tabbrowser/fullscreen-and-pointerlock.css  -1 +0
+  :root[inFullscreen] #vertical-tabs
+      - padding-block-start: var(--fullscreen-menubar-shift, 0)
+=== browser/themes/shared/tabbrowser/tabs.css  -8 +16
+  #sidebar-container[sidebar-ongoing-animations] #tabbrowser-tabs:not([expanded]) > #vertical-pinned-tabs-splitter
+      - background-image: none
+  #tabbrowser-tabs[orient=vertical]
+      + --tab-close-button-overhang: calc(3px + var(--border-width))
+  #tabbrowser-tabs[orient=vertical] .tabbrowser-tab:nth-child(1 of :not([hidden], [pinned]))
+      + padding-block-start: max(var(--space-xsmall), var(--tab-close-button-overhang))
+      - padding-block-start: var(--space-xsmall)
+  #tabbrowser-tabs[orient=vertical]:not([expanded]) .tab-close-button
+      - top: -3px
+      + top: calc(var(--border-width) - var(--tab-close-button-overhang))
+  #tabbrowser-tabs[orient=vertical]:not([expanded]) .tab-icon-overlay:not([crashed]):is([soundplaying], [muted], [activemedia-blocked])[selected]:-moz-window-inactive
+      + color: var(--tab-text-color-selected)
+  #tabbrowser-tabs[orient=vertical]:not([expanded]) .tabbrowser-tab:not([dragtarget])
+      + overflow-clip-margin: max(var(--tab-margin-overflow-clip), calc(var(--tab-close-button-overhang) - var(--tab-padding-block-start)))
+  .tab-icon-overlay[pinned]:not([crashed]):is([soundplaying], [muted], [activemedia-blocked])[selected]:-moz-window-inactive
+      + color: var(--tab-text-color-selected)
+  :root[sidebar-expand-on-hover] #tabbrowser-tabbox[sidebar-ongoing-animations] #tabbrowser-tabs[orient=vertical] tab-split-view-wrapper .tabbrowser-tab .tab-content
+      - justify-content: center
+      - width: var(--tab-collapsed-background-width)
+  [@media (-moz-platform: windows)] #TabsToolbar #alltabs-button
+      - list-style-image: url("chrome://global/skin/icons/arrow-down.svg")
+  [@media (prefers-reduced-motion: no-preference)] #tabbrowser-tabs tab-split-view-wrapper[tabdrop-samewindow]
+      + transition: var(--tab-dragover-transition)
+  [@media (prefers-reduced-motion: no-preference)] #tabbrowser-tabs[movingtab] .tabbrowser-tab[tabdrop-samewindow]
+      - transition: var(--tab-dragover-transition)
+  [@media (prefers-reduced-motion: no-preference)] #tabbrowser-tabs[orient=horizontal] .tabbrowser-tab:not([pinned])[tabdrop-samewindow]
+      + transition: var(--tab-width-transition), var(--tab-dragover-transition)
+  [@media (prefers-reduced-motion: no-preference)] .tab-group-label-container[tabdrop-samewindow]
+      + transition: var(--tab-dragover-transition)
+  [@media (prefers-reduced-motion: no-preference)] .tabbrowser-tab[tabdrop-samewindow]
+      + transition: var(--tab-dragover-transition)
+  [@media -moz-pref("browser.nova.enabled")] #tabbrowser-tabs[orient=vertical]
+      + --tab-close-button-overhang: calc(2px + var(--border-width))
+  [@media -moz-pref("browser.nova.enabled")] #tabbrowser-tabs[orient=vertical]:not([expanded]) .tab-close-button
+      - top: -2px
+  [@media -moz-pref("browser.nova.enabled")] :root[uidensity=compact] #tabbrowser-tabs[orient=vertical]
+      + --tab-padding-block-end: 0px
+      + --tab-padding-block-start: 0px
+  [@media -moz-pref("browser.nova.enabled") @media -moz-pref("sidebar.verticalTabs")] :root[uidensity=compact]
+      + --tab-margin-block: 2px
+  [@media -moz-pref("sidebar.visibility", "expand-on-hover")] #tabbrowser-tabs[orient=vertical] .tab-icon-overlay:not([crashed]):is([soundplaying], [muted], [activemedia-blocked]):-moz-window-inactive
+      + color: var(--toolbox-text-color-inactive)
+  [@media -moz-pref("sidebar.visibility", "expand-on-hover")] #tabbrowser-tabs[orient=vertical] .tab-icon-overlay:not([crashed]):is([soundplaying], [muted], [activemedia-blocked])[selected]:-moz-window-inactive
+      + color: var(--tab-text-color-selected)
+=== browser/themes/shared/toolbarbutton-icons.css  -9 +45
+  #fire-button
+      + list-style-image: url("chrome://browser/skin/flame.svg")
+  #fire-button > .toolbarbutton-animatable-box
+      + display: none
+  #ipprotection-button:is([overflowedItem=true], [cui-areatype=panel]).ipprotection-included
+      + fill: var(--icon-color-success)
+  #panic-button[open]
+      - fill: light-dark(rgb(213, 32, 20), #ff848b)
+      + fill: var(--icon-color-critical)
+  #profiler-button-button
+      + --profiler-button-image-fill-active: var(--toolbarbutton-icon-fill-attention)
+  #profiler-button-button.profiler-active > image
+      - background-color: #0060df33
+      + background-color: color-mix(in srgb, var(--profiler-button-image-fill-active) 20%, transparent)
+      - fill: #0060df
+      + fill: var(--profiler-button-image-fill-active)
+  #profiler-button-button.profiler-active:hover > image
+      - background-color: #0060df22
+      + background-color: color-mix(in srgb, var(--profiler-button-image-fill-active) 13%, transparent)
+  #profiler-button-button.profiler-paused > image
+      - opacity: 0.4
+  #remote-control-toolbar-button[remote-control-running] > .toolbarbutton-badge-stack > .toolbarbutton-badge
+      - height: 14px
+      + height: var(--toolbarbutton-badge-size)
+      - width: 14px
+      + width: var(--toolbarbutton-badge-size)
+  #smartwindow-monitor-button[monitor-attention] > .toolbarbutton-badge-stack > .toolbarbutton-badge
+      + fill: var(--color-accent-attention)
+      - fill: var(--tab-attention-dot-color)
+  #taskbar-tabs-favicon
+      - margin: auto 8px
+      + margin: auto var(--space-small)
+  @keyframes fire-button-flame-fade-in
+      + (keyframes)
+  @keyframes fire-button-flame-fade-out
+      + (keyframes)
+  @keyframes fire-button-flame-flare
+      + (keyframes)
+  @keyframes fire-button-flame-shape
+      + (keyframes)
+  [@media (forced-colors)] :root:not([customizing]) toolbar .toolbarbutton-1[disabled]
+      + color: var(--button-text-color-disabled)
+      + fill: var(--toolbarbutton-icon-fill-disabled)
+  [@media (forced-colors)] toolbar .toolbarbutton-1:is(#nav-bar-overflow-button, #PanelUI-menu-button)[disabled]
+      + color: var(--button-text-color-disabled)
+      + fill: var(--toolbarbutton-icon-fill-disabled)
+  [@media not (forced-colors) @media -moz-pref("browser.nova.enabled")] #fire-button[cui-areatype=toolbar]:not([overflowedItem])
+      + --fire-button-flame-frames: 19
+      + --fire-button-flare-end-color: light-dark(var(--color-red-40), var(--color-red-30))
+      + --fire-button-flare-start-color: light-dark(var(--color-orange-40), var(--color-orange-30))
+      + --fire-button-settled-end-color: light-dark(var(--color-red-50), var(--color-red-20))
+      + --fire-button-settled-start-color: light-dark(var(--color-orange-50), var(--color-orange-20))
+      + position: relative
+  [@media not (forced-colors) @media -moz-pref("browser.nova.enabled")] #fire-button[cui-areatype=toolbar]:not([overflowedItem]) > .toolbarbutton-animatable-box
+      + display: block
+      + height: 18px
+      + inset-inline-start: calc(50% - var(--icon-size-small) / 2)
+      + top: calc(50% - 10px)
+      + visibility: hidden
+      + width: var(--icon-size-small)
+  [@media not (forced-colors) @media -moz-pref("browser.nova.enabled")] #fire-button[cui-areatype=toolbar]:not([overflowedItem]) > .toolbarbutton-animatable-box > .fire-button-flame
+      + inset: 0
+      + mask: url("chrome://browser/skin/flame-hover-animation.svg") 0 0 / auto 18px no-repeat
+      + opacity: 0
+      + position: absolute
+  [@media not (forced-colors) @media -moz-pref("browser.nova.enabled")] #fire-button[cui-areatype=toolbar]:not([overflowedItem]) > .toolbarbutton-animatable-box > .fire-button-flame-flare
+      + background-image: linear-gradient(128.515deg, var(--fire-button-flare-start-color) 27.693%, var(--fire-button-flare-end-color) 76.239%)
+  [@media not (forced-colors) @media -moz-pref("browser.nova.enabled")] #fire-button[cui-areatype=toolbar]:not([overflowedItem]) > .toolbarbutton-animatable-box > .fire-button-flame-rest
+      + background-color: var(--toolbarbutton-icon-fill)
+  [@media not (forced-colors) @media -moz-pref("browser.nova.enabled")] #fire-button[cui-areatype=toolbar]:not([overflowedItem]) > .toolbarbutton-animatable-box > .fire-button-flame-settled
+      + background-image: linear-gradient(130.27deg, var(--fire-button-settled-start-color) 27.287%, var(--fire-button-settled-end-color) 74.4%)
+      + opacity: 1
+  [@media not (forced-colors) @media -moz-pref("browser.nova.enabled")] #fire-button[cui-areatype=toolbar]:not([overflowedItem]):not([disabled]):hover > .toolbarbutton-animatable-box
+      + visibility: visible
+  [@media not (forced-colors) @media -moz-pref("browser.nova.enabled")] #fire-button[cui-areatype=toolbar]:not([overflowedItem]):not([disabled]):hover > .toolbarbutton-icon
+      + fill: transparent
+  [@media not (forced-colors) @media -moz-pref("browser.nova.enabled") @media (prefers-reduced-motion: no-preference)] #fire-button[cui-areatype=toolbar]:not([overflowedItem]):not([disabled]):hover > .toolbarbutton-animatable-box > .fire-button-flame-flare
+      + animation: fire-button-flame-shape 800ms steps(var(--fire-button-flame-frames)), fire-button-flame-flare 800ms
+  [@media not (forced-colors) @media -moz-pref("browser.nova.enabled") @media (prefers-reduced-motion: no-preference)] #fire-button[cui-areatype=toolbar]:not([overflowedItem]):not([disabled]):hover > .toolbarbutton-animatable-box > .fire-button-flame-rest
+      + animation: fire-button-flame-shape 800ms steps(var(--fire-button-flame-frames)), fire-button-flame-fade-out 800ms
+  [@media not (forced-colors) @media -moz-pref("browser.nova.enabled") @media (prefers-reduced-motion: no-preference)] #fire-button[cui-areatype=toolbar]:not([overflowedItem]):not([disabled]):hover > .toolbarbutton-animatable-box > .fire-button-flame-settled
+      + animation: fire-button-flame-shape 800ms steps(var(--fire-button-flame-frames)), fire-button-flame-fade-in 800ms
+=== browser/themes/shared/toolbarbuttons.css  -37 +45
+  #OtherBookmarks.bookmark-item[container] > .toolbarbutton-icon
+      - margin-inline-end: 4px
+      + margin-inline-end: var(--space-xsmall)
+  #PersonalToolbar #aboutwelcome-button > .toolbarbutton-icon
+      - margin-inline-end: 4px
+      + margin-inline-end: var(--space-xsmall)
+  #PersonalToolbar #fxms-bmb-button > .toolbarbutton-icon
+      - margin-inline-end: 4px
+      + margin-inline-end: var(--space-xsmall)
+  #PersonalToolbar #import-button > .toolbarbutton-icon
+      - margin-inline-end: 4px
+      + margin-inline-end: var(--space-xsmall)
+  #PersonalToolbar .toolbarbutton-1
+      - margin-block: 2px
+      + margin-block: var(--space-xxsmall)
+  #PlacesToolbarItems > .bookmark-item > .toolbarbutton-icon[label]:not([label=])
+      - margin-inline-end: 4px
+      + margin-inline-end: var(--space-xsmall)
+  #PlacesToolbarItems > toolbarseparator
+      - padding: 4px
+      + padding: var(--space-xsmall)
+  #bookmarks-toolbar-placeholder > .toolbarbutton-icon
+      - margin-inline-end: 4px
+      + margin-inline-end: var(--space-xsmall)
+  #managed-bookmarks > .toolbarbutton-icon
+      - margin-inline-end: 4px
+      + margin-inline-end: var(--space-xsmall)
+  #nav-bar toolbarpaletteitem[place=toolbar][id^=wrapper-customizableui-special-spring]:where(:not(#vertical-spacer))
+      - min-width: 10px
+      + min-width: var(--size-item-xsmall)
+  #nav-bar toolbarspring:where(:not(#vertical-spacer))
+      - min-width: 10px
+      + min-width: var(--size-item-xsmall)
+  #nav-bar-overflow-button > .toolbarbutton-animatable-box
+      + --animatable-image-frame-dimension: 16px
+      - height: 16px
+      + height: var(--animatable-image-frame-dimension)
+      - top: calc(50% - 8px)
+      + top: calc(50% - calc(var(--animatable-image-frame-dimension) / 2))
+      - width: 16px
+      + width: var(--animatable-image-frame-dimension)
+  #nav-bar-overflow-button > .toolbarbutton-animatable-box > .toolbarbutton-animatable-image
+      - height: 16px
+      + height: var(--animatable-image-frame-dimension)
+  #personal-toolbar-empty-description
+      - margin: 2px
+      + margin: var(--space-xxsmall)
+      - padding: var(--bookmark-block-padding) 4px
+      + padding: var(--bookmark-block-padding) var(--space-xsmall)
+  .bookmark-item > .toolbarbutton-icon
+      - height: 16px
+      + height: var(--icon-size-small)
+      - width: 16px
+      + width: var(--icon-size-small)
+  .toolbarbutton-1 > .toolbarbutton-badge-stack > .toolbarbutton-icon
+      - width: 16px
+      + width: var(--icon-size-small)
+  .toolbarbutton-1 > .toolbarbutton-icon
+      - width: 16px
+      + width: var(--icon-size-small)
+  .toolbarbutton-badge.feature-callout
+      - height: 14px
+      + height: var(--toolbarbutton-badge-size)
+      - width: 14px
+      + width: var(--toolbarbutton-badge-size)
+  .toolbaritem-combined-buttons > separator
+      - height: 16px
+      + height: var(--icon-size-small)
+  :root
+      - --smartwindow-ask-btn-inline-start-padding: 4px
+      + --smartwindow-ask-btn-inline-start-padding: var(--space-xsmall)
+      - --smartwindow-ask-btn-inner-padding-inline: 8px
+      + --smartwindow-ask-btn-inner-padding-inline: var(--space-small)
+      - --smartwindow-ask-btn-text-icon-gap: 6px
+      + --smartwindow-ask-btn-text-icon-gap: var(--space-small)
+  :root:not([customizing]) toolbar .toolbarbutton-1[disabled] > :is(.toolbarbutton-icon, .toolbarbutton-text, .toolbarbutton-badge-stack)
+      + outline-color: var(--toolbarbutton-outline-color-disabled)
+  toolbar .toolbarbutton-1:is(#nav-bar-overflow-button, #PanelUI-menu-button)[disabled] > :is(.toolbarbutton-icon, .toolbarbutton-text, .toolbarbutton-badge-stack)
+      + outline-color: var(--toolbarbutton-outline-color-disabled)
+  toolbar .toolbaritem-combined-buttons
+      - margin-inline: 2px
+      + margin-inline: var(--space-xxsmall)
+  toolbar .toolbaritem-combined-buttons > .toolbarbutton-combined-buttons-dropmarker > .toolbarbutton-icon
+      + --toolbarbutton-icon-dimension: var(--icon-size-xsmall)
+      - padding-block: calc(var(--toolbarbutton-padding-inner) + (16px - 12px) / 2)
+      + padding-block: calc(var(--toolbarbutton-padding-inner) + (16px - var(--toolbarbutton-icon-dimension)) / 2)
+      - padding-inline: 2px
+      + padding-inline: var(--space-xxsmall)
+      - width: calc(2 * 2px + 12px)
+      + width: calc(2 * var(--space-xxsmall) + var(--toolbarbutton-icon-dimension))
+  toolbarbutton.bookmark-item:not(.subviewbutton)
+      - margin: 2px
+      + margin: var(--space-xxsmall)
+      - padding: var(--bookmark-block-padding) 4px
+      + padding: var(--bookmark-block-padding) var(--space-xsmall)
+  toolbarpaletteitem[place=palette] > #ipprotection-button > .toolbarbutton-badge-stack > .toolbarbutton-icon
+      - max-height: 16px
+      + max-height: var(--icon-size-small)
+      - min-height: 16px
+      + min-height: var(--icon-size-small)
+  toolbarpaletteitem[place=palette] > #ipprotection-button > .toolbarbutton-icon
+      - max-height: 16px
+      + max-height: var(--icon-size-small)
+      - min-height: 16px
+      + min-height: var(--icon-size-small)
+  [@media (forced-colors)] #reload-button[disabled]:not(:-moz-window-inactive)
+      + color: inherit
+      + fill: var(--toolbarbutton-icon-fill)
+  [@media (forced-colors)] #reload-button[disabled]:not(:-moz-window-inactive) > .toolbarbutton-icon
+      + outline-color: var(--toolbarbutton-outline-color)
+  [@media (forced-colors)] #reload-button[disabled]:not(:-moz-window-inactive):hover
+      + fill: var(--toolbarbutton-icon-fill-hover)
+=== browser/themes/shared/urlbar.css  -2 +2
+  [@media -moz-pref("browser.nova.enabled") @media not ((-moz-native-theme) or (forced-colors))] #searchbar
+      - --chrome-box-shadow: light-dark(rgba(89, 57, 168, 0.15), rgba(152, 113, 255, 0.15))
+  [@media -moz-pref("browser.nova.enabled") @media not ((-moz-native-theme) or (forced-colors))] .urlbar
+      - --chrome-box-shadow: light-dark(rgba(89, 57, 168, 0.15), rgba(152, 113, 255, 0.15))
+  [@media -moz-pref("browser.nova.enabled") @media not ((-moz-native-theme) or (forced-colors))] :root:is([theme-in-app], :not([lwtheme])) #searchbar
+      + --chrome-box-shadow: light-dark(rgba(89, 57, 168, 0.15), rgba(152, 113, 255, 0.15))
+  [@media -moz-pref("browser.nova.enabled") @media not ((-moz-native-theme) or (forced-colors))] :root:is([theme-in-app], :not([lwtheme])) .urlbar
+      + --chrome-box-shadow: light-dark(rgba(89, 57, 168, 0.15), rgba(152, 113, 255, 0.15))
+=== browser/themes/shared/urlbar/dynamic-results.css  -35 +0
+  .search-one-offs[wrap] > .urlbarView-quickSuggestContextualOptIn-one-off-container > .urlbarView-row[dynamicType=quickSuggestContextualOptIn]
+      - display: block
+      - text-align: end
+      - white-space: normal
+  .search-one-offs[wrap] > .urlbarView-quickSuggestContextualOptIn-one-off-container > .urlbarView-row[dynamicType=quickSuggestContextualOptIn] > .urlbarView-button
+      - margin-bottom: var(--urlbarview-row-padding-block)
+  .search-one-offs[wrap] > .urlbarView-quickSuggestContextualOptIn-one-off-container > .urlbarView-row[dynamicType=quickSuggestContextualOptIn] > .urlbarView-row-inner
+      - display: block
+      - text-align: start
+  .urlbarView-dynamic-quickSuggestContextualOptIn-description
+      - color: var(--urlbarview-text-color-secondary)
+      - font-size: var(--urlbarview-small-font-size)
+      - margin-block-start: 2px
+  .urlbarView-dynamic-quickSuggestContextualOptIn-learn_more
+      - white-space: nowrap
+  .urlbarView-dynamic-quickSuggestContextualOptIn-learn_more[selected]
+      - border-radius: var(--border-radius-xsmall)
+      - outline-offset: var(--focus-outline-offset)
+      - outline: var(--focus-outline)
+  .urlbarView-dynamic-quickSuggestContextualOptIn-text-container
+      - display: flex
+      - flex-direction: column
+      - white-space: normal
+  .urlbarView-dynamic-quickSuggestContextualOptIn-title
+      - font-weight: var(--font-weight-heading)
+  .urlbarView-quickSuggestContextualOptIn-one-off-container
+      - border-top: 1px solid var(--urlbarview-separator-color)
+      - margin-top: 10px
+      - padding-top: 5px
+      - width: 100%
+  .urlbarView-results[wrap] > .urlbarView-row[dynamicType=quickSuggestContextualOptIn]
+      - display: block
+      - text-align: end
+      - white-space: normal
+  .urlbarView-results[wrap] > .urlbarView-row[dynamicType=quickSuggestContextualOptIn] > .urlbarView-button
+      - margin-bottom: var(--urlbarview-row-padding-block)
+  .urlbarView-results[wrap] > .urlbarView-row[dynamicType=quickSuggestContextualOptIn] > .urlbarView-row-inner
+      - display: block
+      - text-align: start
+  .urlbarView-row[dynamicType=quickSuggestContextualOptIn]
+      - background-color: color-mix(in srgb, currentColor 3%, transparent)
+  .urlbarView-row[dynamicType=quickSuggestContextualOptIn] > .urlbarView-row-inner
+      - align-items: center
+  .urlbarView-row[dynamicType=quickSuggestContextualOptIn] > .urlbarView-row-inner > .urlbarView-no-wrap
+      - align-items: center
+  .urlbarView-row[dynamicType=quickSuggestContextualOptIn] > .urlbarView-row-inner > .urlbarView-no-wrap > .urlbarView-favicon
+      - background-color: color-mix(in srgb, currentColor 3%, transparent)
+      - height: 32px
+      - margin-inline: 0 0.7em
+      - min-width: 32px
+      - padding: 16px
+=== browser/themes/shared/urlbar/view-nova.css  -0 +2
+  :host[uidensity=compact]
+      + --urlbarview-row-gutter: var(--space-xxsmall)
+  :root[uidensity=compact]
+      + --urlbarview-row-gutter: var(--space-xxsmall)
+=== browser/themes/windows/browser.css  -1 +1
+  .bookmark-item:is(toolbarbutton)[dragover=true][open=true]
+      - fill: SelectedItemText
+      + fill: currentColor
+=== browser/themes/windows/customizableui/panelUI.css  -1 +1
+  menupopup::part(drop-indicator)
+      - margin-inline-start: 5px
+      + margin-inline-start: calc(var(--panel-box-shadow-margin) + var(--border-width))
+=== browser/themes/windows/downloads/allDownloadsView.css  -4 +3
+  [@media (prefers-contrast)] .downloadProgress
+      + --download-progress-border-color: ButtonText
+      - border: 1px solid ButtonText
+      + border: var(--border-width) solid var(--download-progress-border-color)
+  [@media not (prefers-contrast)] #downloadsListBox:focus > richlistitem[selected]
+      - outline: 1px solid rgb(124, 163, 206)
+      + outline: var(--border-width) solid rgb(124, 163, 206)
+  [@media not (prefers-contrast)] .downloadProgress::-moz-progress-bar
+      - background-color: #3c9af8
+  [@media not (prefers-contrast)] .downloadProgress[paused]::-moz-progress-bar
+      - background-color: #a6a6a6
+=== browser/themes/windows/downloads/downloads.css  -1 +2
+  [@media (prefers-contrast)] .downloadProgress
+      + --download-progress-border-color: ButtonText
+      - border: 1px solid ButtonText
+      + border: var(--border-width) solid var(--download-progress-border-color)
+=== browser/themes/windows/places/organizer.css  -31 +23
+  #contentView treecol
+      - box-shadow: inset 0 -1px var(--organizer-border-color)
+      + box-shadow: inset 0 calc(-1 * var(--border-width)) var(--organizer-border-color)
+  #detailsPane
+      - border-top: 1px solid var(--organizer-border-color)
+      + border-top: var(--border-width) solid var(--organizer-border-color)
+  #placesList
+      - max-width: 400px
+      + max-width: var(--size-layout-large)
+      - width: 200px
+      + width: var(--size-layout-small)
+  #placesMenu
+      - margin-inline-start: 6px
+      + margin-inline-start: var(--space-small)
+  #placesToolbar
+      - border-bottom: 1px solid var(--organizer-border-color)
+      + border-bottom: var(--border-width) solid var(--organizer-border-color)
+  #placesView > splitter
+      + --splitter-width: 3px
+      - border-inline-end: 1px solid var(--organizer-border-color)
+      + border-inline-end: var(--border-width) solid var(--organizer-border-color)
+      - margin-inline-start: -3px
+      + margin-inline-start: calc(-1 * var(--splitter-width))
+      - width: 3px
+      + width: var(--splitter-width)
+  .expander-down
+      - border: 1px solid var(--organizer-pane-field-border-color)
+      + border: var(--border-width) solid var(--organizer-pane-field-border-color)
+  .expander-up
+      - border: 1px solid var(--organizer-pane-field-border-color)
+      + border: var(--border-width) solid var(--organizer-pane-field-border-color)
+  [@media (forced-colors)] #placesToolbar > toolbarbutton[disabled]
+      + color: var(--button-text-color-disabled)
+  [@media not (prefers-contrast)] :root
+      + --organizer-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254))
+      - --organizer-color: rgb(21, 20, 26)
+      + --organizer-content-background: var(--sidebar-background-color)
+      - --organizer-content-background: white
+      - --organizer-deemphasized-color: rgb(91, 91, 102)
+      + --organizer-deemphasized-color: var(--text-color-deemphasized)
+      + --organizer-focus-selected-background: light-dark(rgb(0, 97, 224), color-mix(in srgb, rgb(0, 221, 255) 80%, currentColor))
+      - --organizer-focus-selected-background: rgb(0, 97, 224)
+      + --organizer-focus-selected-color: light-dark(rgb(251, 251, 254), rgb(43, 42, 51))
+      - --organizer-focus-selected-color: rgb(251, 251, 254)
+      + --organizer-hover-background: light-dark(rgba(207, 207, 216, 0.66), rgb(82, 82, 94))
+      - --organizer-hover-background: rgba(207, 207, 216, 0.66)
+      + --organizer-outline-color: light-dark(rgb(0, 97, 224), rgb(0, 221, 255))
+      - --organizer-outline-color: rgb(0, 97, 224)
+      + --organizer-pane-background: light-dark(rgb(240, 240, 244), rgb(35, 34, 43))
+      - --organizer-pane-background: rgb(240, 240, 244)
+      + --organizer-selected-background: light-dark(rgb(207, 207, 216), rgb(91, 91, 102))
+      - --organizer-selected-background: rgb(207, 207, 216)
+      + --organizer-toolbar-background: light-dark(rgb(249, 249, 251), rgb(43, 42, 51))
+      - --organizer-toolbar-background: rgb(249, 249, 251)
+  [@media not (prefers-contrast) @media (prefers-color-scheme: dark)] :root
+      - --organizer-color: rgb(251, 251, 254)
+      - --organizer-content-background: rgb(28, 27, 34)
+      - --organizer-deemphasized-color: rgb(191, 191, 201)
+      - --organizer-focus-selected-background: color-mix(in srgb, rgb(0, 221, 255) 80%, currentColor)
+      - --organizer-focus-selected-color: rgb(43, 42, 51)
+      - --organizer-hover-background: rgb(82, 82, 94)
+      - --organizer-outline-color: rgb(0, 221, 255)
+      - --organizer-pane-background: rgb(35, 34, 43)
+      - --organizer-selected-background: rgb(91, 91, 102)
+      - --organizer-toolbar-background: rgb(43, 42, 51)
+=== toolkit/content/widgets/infobar.css  -10 +10
+  ::slotted(.notification-button-container)
+      - gap: 8px
+      + gap: var(--space-small)
+  :host(.infobar) .close
+      - margin-inline-start: 8px
+  :host(.infobar) .container
+      - padding-block: 3px
+      + padding-block: var(--space-xsmall)
+  :host(.infobar) .content
+      - gap: 0 12px
+      + gap: 0 var(--space-small)
+  [@media -moz-pref("browser.nova.enabled")] :host(.infobar)
+      + --message-bar-icon-container-border-radius-end-end: 0
+      - --message-bar-icon-container-border-radius-end-end: var(--border-radius-circle)
+      + --message-bar-icon-container-border-radius-end-start: 0
+      - --message-bar-icon-container-border-radius-end-start: var(--border-radius-circle)
+      + --message-bar-icon-container-border-radius-start-end: 0
+      - --message-bar-icon-container-border-radius-start-end: var(--border-radius-circle)
+      + --message-bar-icon-container-border-radius-start-start: 0
+      - --message-bar-icon-container-border-radius-start-start: var(--border-radius-circle)
+      + --message-bar-icon-container-border: none
+      + --message-bar-icon-container-padding: 0
+      - --message-bar-icon-container-padding: 0px
+  [@media -moz-pref("browser.nova.enabled")] :host(.infobar) .icon-container
+      - margin-block-start: calc(1.5 * 1lh - var(--message-bar-icon-size) - 1px)
+      + margin-block-start: calc(1.5 * 1lh - var(--message-bar-icon-size))
+=== toolkit/content/widgets/moz-message-bar/moz-message-bar.css  -3 +3
+  .icon-container
+      + border-inline-end: var(--message-bar-icon-container-border)
+      - border: var(--message-bar-icon-container-border)
+      - padding: calc(var(--message-bar-icon-container-padding) - var(--message-bar-icon-container-padding-offset))
+      + padding: var(--message-bar-icon-container-padding)
+  .text-content
+      - padding-block: calc(var(--message-bar-icon-container-padding) - var(--message-bar-icon-container-padding-offset))
+      + padding-block: var(--message-bar-icon-container-padding)
+=== toolkit/content/widgets/moz-message-bar/moz-message-bar.tokens.css  -4 +0
+  [@layer tokens-foundation] :host
+      - --message-bar-icon-container-padding-offset: 0px
+  [@layer tokens-foundation] :root
+      - --message-bar-icon-container-padding-offset: 0px
+  [@media -moz-pref("browser.nova.enabled") @layer tokens-foundation-nova] :host
+      - --message-bar-icon-container-padding-offset: 1px
+  [@media -moz-pref("browser.nova.enabled") @layer tokens-foundation-nova] :root
+      - --message-bar-icon-container-padding-offset: 1px
+=== toolkit/content/widgets/panel-list/panel-list.css  -1 +1
+  :host
+      + padding-block: var(--panel-list-padding-block)
+      - padding-block: var(--panel-padding-block)
+=== toolkit/content/widgets/panel-list/panel-list.tokens.css  -0 +4
+  [@layer tokens-foundation] :host
+      + --panel-list-padding-block: var(--panel-padding-block)
+  [@layer tokens-foundation] :root
+      + --panel-list-padding-block: var(--panel-padding-block)
+  [@media -moz-pref("browser.nova.enabled") @layer tokens-foundation-nova] :host
+      + --panel-list-padding-block: var(--space-small)
+  [@media -moz-pref("browser.nova.enabled") @layer tokens-foundation-nova] :root
+      + --panel-list-padding-block: var(--space-small)
+=== toolkit/themes/mobile/global/aboutLicense.css (new file)  -0 +27
+=== toolkit/themes/shared/arrowscrollbox.css  -0 +2
+  [@media (forced-colors)] toolbarbutton[disabled]
+      + --toolbarbutton-icon-fill: var(--toolbarbutton-icon-fill-disabled)
+      + color: var(--button-text-color-disabled)
+=== toolkit/themes/shared/design-system/dist/tokens-platform.css  -12 +4
+  [@layer tokens-browser-theme @media not ((forced-colors) or (-moz-native-theme))] :host(.anonymous-content-host)
+      - --panel-border-color: light-dark(rgb(240, 240, 244), rgb(82, 82, 94))
+  [@layer tokens-browser-theme @media not ((forced-colors) or (-moz-native-theme))] :root:is([theme-in-app], :not([lwtheme]))
+      - --panel-border-color: light-dark(rgb(240, 240, 244), rgb(82, 82, 94))
+  [@layer tokens-foundation] :host(.anonymous-content-host)
+      - --panel-border-color: var(--border-color-deemphasized)
+  [@layer tokens-foundation] :root
+      - --panel-border-color: var(--border-color-deemphasized)
+  [@media -moz-pref("browser.nova.enabled") @layer tokens-browser-theme-nova @media not ((forced-colors) or (-moz-native-theme))] :host(.anonymous-content-host)
+      - --panel-border-color: var(--popup-border-color)
+      + --toolbar-field-background-color: light-dark(var(--color-white-alpha-40), var(--color-black-alpha-20))
+      - --toolbar-field-background-color: var(--toolbar-background-color)
+      - --toolbox-background-gradient: linear-gradient(96deg, color-mix(var(--toolbox-background-color-gradient-leading) 50%, transparent) 39.84%, color-mix(var(--toolbox-background-color-gradient-trailing) 50%, transparent) 101.72%)
+      + --toolbox-background-gradient: linear-gradient(96deg, color-mix(var(--toolbox-background-gradient-leading) 50%, transparent) 39.84%, color-mix(var(--toolbox-background-gradient-trailing) 50%, transparent) 101.72%)
+  [@media -moz-pref("browser.nova.enabled") @layer tokens-browser-theme-nova @media not ((forced-colors) or (-moz-native-theme))] :root:is([theme-in-app], :not([lwtheme]))
+      - --panel-border-color: var(--popup-border-color)
+      + --toolbar-field-background-color: light-dark(var(--color-white-alpha-40), var(--color-black-alpha-20))
+      - --toolbar-field-background-color: var(--toolbar-background-color)
+      - --toolbox-background-gradient: linear-gradient(96deg, color-mix(var(--toolbox-background-color-gradient-leading) 50%, transparent) 39.84%, color-mix(var(--toolbox-background-color-gradient-trailing) 50%, transparent) 101.72%)
+      + --toolbox-background-gradient: linear-gradient(96deg, color-mix(var(--toolbox-background-gradient-leading) 50%, transparent) 39.84%, color-mix(var(--toolbox-background-gradient-trailing) 50%, transparent) 101.72%)
+  [@media -moz-pref("browser.nova.enabled") @layer tokens-foundation-nova] :host(.anonymous-content-host)
+      - --panel-border-color: var(--border-color-deemphasized)
+  [@media -moz-pref("browser.nova.enabled") @layer tokens-foundation-nova] :root
+      - --panel-border-color: var(--border-color-deemphasized)
+=== toolkit/themes/shared/design-system/dist/tokens-shared.css  -20 +46
+  [@layer tokens-forced-colors @media (forced-colors)] :host(.anonymous-content-host)
+      + --button-text-color-menu-disabled: var(--button-text-color-disabled)
+      + --toolbarbutton-icon-fill-disabled: var(--button-text-color-disabled)
+      + --toolbarbutton-opacity-disabled: var(--button-opacity-disabled)
+      + --toolbarbutton-outline-color-disabled: var(--button-border-color-disabled)
+  [@layer tokens-forced-colors @media (forced-colors)] :root
+      + --button-text-color-menu-disabled: var(--button-text-color-disabled)
+      + --toolbarbutton-icon-fill-disabled: var(--button-text-color-disabled)
+      + --toolbarbutton-opacity-disabled: var(--button-opacity-disabled)
+      + --toolbarbutton-outline-color-disabled: var(--button-border-color-disabled)
+  [@layer tokens-foundation] :host(.anonymous-content-host)
+      + --dialog-background-color: var(--popup-background-color)
+      + --dialog-border-color: var(--popup-border-color)
+      + --dialog-border-radius: var(--popup-border-radius)
+      + --dialog-box-shadow: var(--popup-box-shadow)
+      + --dialog-padding: var(--space-large)
+      - --panel-border-color: light-dark(rgb(240, 240, 244), rgb(82, 82, 94))
+      + --panel-border-color: var(--popup-border-color)
+      - --panel-border-radius: var(--border-radius-medium)
+      + --panel-border-radius: var(--popup-border-radius)
+      + --toolbarbutton-badge-size: 14px
+      + --toolbarbutton-icon-fill-disabled: var(--toolbarbutton-icon-fill)
+      + --toolbarbutton-outline-color-disabled: var(--toolbarbutton-outline-color)
+  [@layer tokens-foundation] :root
+      + --dialog-background-color: var(--popup-background-color)
+      + --dialog-border-color: var(--popup-border-color)
+      + --dialog-border-radius: var(--popup-border-radius)
+      + --dialog-box-shadow: var(--popup-box-shadow)
+      + --dialog-padding: var(--space-large)
+      - --panel-border-color: light-dark(rgb(240, 240, 244), rgb(82, 82, 94))
+      + --panel-border-color: var(--popup-border-color)
+      - --panel-border-radius: var(--border-radius-medium)
+      + --panel-border-radius: var(--popup-border-radius)
+      + --toolbarbutton-badge-size: 14px
+      + --toolbarbutton-icon-fill-disabled: var(--toolbarbutton-icon-fill)
+      + --toolbarbutton-outline-color-disabled: var(--toolbarbutton-outline-color)
+  [@media -moz-pref("browser.nova.enabled") @layer tokens-forced-colors-nova @media (forced-colors)] :host(.anonymous-content-host)
+      + --toolbarbutton-outline-color-disabled: var(--button-border-color-disabled)
+      - --toolbox-background-color-gradient-leading: Canvas
+      - --toolbox-background-color-gradient-trailing: Canvas
+      + --toolbox-background-gradient-leading: Canvas
+      + --toolbox-background-gradient-trailing: Canvas
+  [@media -moz-pref("browser.nova.enabled") @layer tokens-forced-colors-nova @media (forced-colors)] :root
+      + --toolbarbutton-outline-color-disabled: var(--button-border-color-disabled)
+      - --toolbox-background-color-gradient-leading: Canvas
+      - --toolbox-background-color-gradient-trailing: Canvas
+      + --toolbox-background-gradient-leading: Canvas
+      + --toolbox-background-gradient-trailing: Canvas
+  [@media -moz-pref("browser.nova.enabled") @layer tokens-foundation-nova] :host(.anonymous-content-host)
+      - --panel-border-color: var(--popup-border-color)
+      - --panel-border-radius: var(--popup-border-radius)
+      + --toolbar-field-background-color: light-dark(var(--color-white-alpha-40), var(--color-black-alpha-20))
+      - --toolbar-field-background-color: var(--toolbar-background-color)
+      + --toolbarbutton-outline-color-disabled: transparent
+      - --toolbox-background-color-gradient-leading: light-dark(var(--color-violet-10), var(--color-violet-desaturated-70))
+      - --toolbox-background-color-gradient-trailing: light-dark(var(--color-orange-10), var(--color-orange-70))
+      + --toolbox-background-gradient-leading: light-dark(var(--color-violet-10), var(--color-violet-desaturated-70))
+      + --toolbox-background-gradient-trailing: light-dark(var(--color-orange-10), var(--color-orange-70))
+      - --toolbox-background-gradient: linear-gradient(96deg, color-mix(var(--toolbox-background-color-gradient-leading) 50%, transparent) 39.84%, color-mix(var(--toolbox-background-color-gradient-trailing) 50%, transparent) 101.72%)
+      + --toolbox-background-gradient: linear-gradient(96deg, color-mix(var(--toolbox-background-gradient-leading) 50%, transparent) 39.84%, color-mix(var(--toolbox-background-gradient-trailing) 50%, transparent) 101.72%)
+  [@media -moz-pref("browser.nova.enabled") @layer tokens-foundation-nova] :root
+      - --panel-border-color: var(--popup-border-color)
+      - --panel-border-radius: var(--popup-border-radius)
+      + --toolbar-field-background-color: light-dark(var(--color-white-alpha-40), var(--color-black-alpha-20))
+      - --toolbar-field-background-color: var(--toolbar-background-color)
+      + --toolbarbutton-outline-color-disabled: transparent
+      - --toolbox-background-color-gradient-leading: light-dark(var(--color-violet-10), var(--color-violet-desaturated-70))
+      - --toolbox-background-color-gradient-trailing: light-dark(var(--color-orange-10), var(--color-orange-70))
+      + --toolbox-background-gradient-leading: light-dark(var(--color-violet-10), var(--color-violet-desaturated-70))
+      + --toolbox-background-gradient-trailing: light-dark(var(--color-orange-10), var(--color-orange-70))
+      - --toolbox-background-gradient: linear-gradient(96deg, color-mix(var(--toolbox-background-color-gradient-leading) 50%, transparent) 39.84%, color-mix(var(--toolbox-background-color-gradient-trailing) 50%, transparent) 101.72%)
+      + --toolbox-background-gradient: linear-gradient(96deg, color-mix(var(--toolbox-background-gradient-leading) 50%, transparent) 39.84%, color-mix(var(--toolbox-background-gradient-trailing) 50%, transparent) 101.72%)
+  [@media -moz-pref("browser.nova.enabled") @layer tokens-prefers-contrast-nova @media (prefers-contrast)] :host(.anonymous-content-host)
+      + --toolbar-field-background-color: Field
+  [@media -moz-pref("browser.nova.enabled") @layer tokens-prefers-contrast-nova @media (prefers-contrast)] :root
+      + --toolbar-field-background-color: Field
+=== toolkit/themes/shared/in-content/common-shared.css  -1 +0
+  [@media (prefers-color-scheme: dark) and (not (forced-colors))] :root[dialogroot]
+      - --background-color-canvas: var(--color-gray-80)
+=== toolkit/themes/shared/media/videocontrols.css  -0 +1
+  [@media (-moz-platform: android)] .statusIcon[type=pictureInPicture]
+      + background-image: url(chrome://global/skin/media/picture-in-picture-open-android.svg)

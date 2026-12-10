@@ -17,3 +17,7 @@ browser.privateWindowRedesign.enabled	redesigned about:privatebrowsing page (off
 sidebar.updatedBookmarks.enabled	updated bookmarks sidebar (JS hides #sidebar-header when on; off in 151 release and Nightly). added fx151
 privacy.userContext.enabled	container tabs (release on from fx153: New Container Tab menu items, container menu on the new tab button, Containers section in Settings). added fx153
 browser.mini-window.enabled	mini window (small always-on-top single-tab window, :root[mini-window]; tab and page context menu items, #mini-window-button widget; release on from fx160). added fx160
+browser.smartwindow.aitab.menus	AI window app menu items (#chatsHistoryMenu; needs browser.smartwindow.aitab.enabled; nightly only in fx160). added fx160
+browser.smartwindow.resumeCards.enabled	resume cards in the AI window start page (ai-window content; release on from fx160). added fx160
+browser.tabs.groups.alternateMenu	tab group menu in the app menu instead of the all tabs menu (panelUI.js, tabgroup.mjs; nightly only in fx160). added fx160
+browser.urlbar.suggest.temporal	seasonal (temporal) Firefox Suggest rows in the address bar results (release on from fx160). added fx160
