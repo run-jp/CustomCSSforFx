@@ -49,13 +49,13 @@
 
 /* Put the gap before the address on the identity box. Firefox also puts --urlbar-component-gap
    (column-gap) between the parts of the address bar, so take it off the margin */
-:root:is(#main-window, [taskbartab]):not([uidensity=compact]) #identity-box {
+:is(#main-window, :root[taskbartab]):not([uidensity=compact]) #identity-box {
   margin-inline-end: calc(var(--urlbar-input-gap) - var(--urlbar-component-gap)) !important;
 }
 
 /* Firefox puts the same gap on .urlbar-input-box too; drop it there so the gap is not
    doubled. Only for a loaded page: otherwise the identity box is hidden and this gap is
    the only one */
-:root:is(#main-window, [taskbartab]):not([uidensity=compact]) #urlbar[pageproxystate="valid"] .urlbar-input-box {
+:is(#main-window, :root[taskbartab]):not([uidensity=compact]) #urlbar[pageproxystate="valid"] .urlbar-input-box {
   margin-inline-start: 0 !important;
 }
