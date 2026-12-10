@@ -1,6 +1,6 @@
 # Records computed styles in Firefox on Windows 11 (procedure: 計算済みスタイルの比較).
 #   probe:   python3 -I tools/visual/styleprobe.py probe --fx 150 --rev master [--ccss [--case NAME]] [--pref name=value ...] --out <file.json> [--replace]
-#   compare: python3 -I tools/visual/styleprobe.py compare <old.json> <new.json> [--sizes]
+#   compare: python3 -I tools/visual/styleprobe.py compare <old.json> <new.json> [--sizes] [--hidden]
 # probe starts Firefox --fx with a fresh profile (tools/visual/user.js, Firefox's own defaults
 # otherwise), five tabs, and, with --ccss, CustomCSSforFx at --rev with its default options, or with the
 # options and theme of a case of cases.py (--case: the option sets of the screen check). For every
@@ -206,7 +206,7 @@ def compare(a):
     old_ids, new_ids = old['ids'], new['ids']
     old_keys, new_keys = set(old_ids), set(new_ids)
     sec = {'only_a': sorted(old_keys - new_keys), 'only_b': sorted(new_keys - old_keys),
-           'errors': [], 'gone': [], 'new': [], 'counts': [], 'shown': [], 'hidden': [], 'changed': [], 'timing': []}
+           'errors': [], 'gone': [], 'new': [], 'counts': [], 'shown': [], 'hidden': [], 'changed': [], 'timing': [], 'unrendered': []}
     compared = 0
     pairs = 0
     for s in sorted(old_keys & new_keys):
@@ -239,6 +239,8 @@ def compare(a):
                 d.append(f"size: {ex['size']} -> {ey['size']}")
             if d and (ex['visible'] or ey['visible']):
                 sec['timing' if s in TIMING else 'changed'].append(tag + '\n      ' + '\n      '.join(d))
+            elif d and a.hidden:
+                sec['unrendered'].append(tag + '\n      ' + '\n      '.join(d))
     print(f"Compared identifiers: {compared} of {len(old_keys | new_keys)} distinct identifiers "
           f"({len(old_keys & new_keys)} recorded on both sides); element pairs: {pairs}")
     titles = {'only_a': 'identifier recorded only in A', 'only_b': 'identifier recorded only in B',
@@ -247,7 +249,10 @@ def compare(a):
               'counts': 'match count changed',
               'shown': 'now rendered', 'hidden': 'no longer rendered',
               'changed': 'computed layout values changed (rendered on at least one side)',
-              'timing': 'changed, but these differ from run to run (bookmarks toolbar); probe again to tell'}
+              'timing': 'changed, but these differ from run to run (bookmarks toolbar); probe again to tell',
+              'unrendered': 'computed layout values changed, rendered on neither side (closed panels; --hidden)'}
+    if not a.hidden:
+        del titles['unrendered']
     for k, t in titles.items():
         print(f'## {t}: {len(sec[k])}')
         for line in sec[k]:
@@ -272,6 +277,7 @@ c = sub.add_parser('compare')
 c.add_argument('old')
 c.add_argument('new')
 c.add_argument('--sizes', action='store_true')
+c.add_argument('--hidden', action='store_true', help='also list changes of elements rendered on neither side')
 a = ap.parse_args()
 if a.cmd == 'probe':
     probe(a)
