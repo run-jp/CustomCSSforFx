@@ -15,6 +15,19 @@
   padding-bottom: 1px !important;
 }
 
+/* first and last items of the navigation toolbar: the toolbar padding at the window edges,
+   also with vertical tabs (no wider edge padding, no line-up with the sidebar launcher) */
+#nav-bar {
+  --toolbar-start-edge-padding: var(--toolbar-padding-inline) !important;
+  --toolbar-end-edge-padding: var(--toolbar-padding-inline) !important;
+}
+
+/* tab strip with the title bar shown: the last item keeps the side padding of a toolbar
+   button, no extra space before the first tab (edge padding minus the 2px overflow clip) */
+#TabsToolbar {
+  --toolbar-edge-padding: var(--toolbarbutton-padding-outer) !important;
+}
+
 /* grouped buttons (zoom, edit, extensions) on toolbars: 2px from their neighbors (the end
    margin of the zoom and edit controls is Firefox's larger one) */
 toolbar .toolbaritem-combined-buttons {
