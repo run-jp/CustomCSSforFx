@@ -15,16 +15,16 @@
   height: 48px !important;
 }
 
-/* badged buttons (account, sidebar of sidebar.revamp): the badge stack takes the 48px box and
+/* badged buttons (account, sidebar of sidebar.revamp; the download button sizes its own icon below): the badge stack takes the 48px box and
    its 8px padding, the icon inside it the 32px left, as the icon of the other buttons */
-#main-window:not([customizing]) #nav-bar-customization-target > toolbarbutton > .toolbarbutton-badge-stack,
-#main-window:not([customizing]) #nav-bar > toolbarbutton > .toolbarbutton-badge-stack {
+#main-window:not([customizing]) #nav-bar-customization-target > toolbarbutton:not(#downloads-button) > .toolbarbutton-badge-stack,
+#main-window:not([customizing]) #nav-bar > toolbarbutton:not(#downloads-button) > .toolbarbutton-badge-stack {
   width: 48px !important;
   height: 48px !important;
   grid-template: 32px / 32px !important;
 }
-#main-window:not([customizing]) #nav-bar-customization-target > toolbarbutton > .toolbarbutton-badge-stack > .toolbarbutton-icon,
-#main-window:not([customizing]) #nav-bar > toolbarbutton > .toolbarbutton-badge-stack > .toolbarbutton-icon {
+#main-window:not([customizing]) #nav-bar-customization-target > toolbarbutton:not(#downloads-button) > .toolbarbutton-badge-stack > .toolbarbutton-icon,
+#main-window:not([customizing]) #nav-bar > toolbarbutton:not(#downloads-button) > .toolbarbutton-badge-stack > .toolbarbutton-icon {
   width: 32px !important;
   height: 32px !important;
 }
