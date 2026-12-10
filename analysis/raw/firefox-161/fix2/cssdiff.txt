@@ -1,0 +1,2601 @@
+=== browser/components/aboutlogins/content/aboutLoginsImportReport.css  -3 +3
+  .count-details
+      + margin-block-start: 8px
+      - margin-top: 8px
+  .logins-list
+      + border-block-start: 1px solid var(--border-color)
+      - border-top: 1px solid var(--border-color)
+  .summary > a
+      + margin-block-start: 12px
+      - margin-top: 12px
+=== browser/components/aboutlogins/content/components/confirmation-dialog.css  -2 +2
+  .dismiss-button
+      + inset-block-start: 0
+      - top: 0
+  .message
+      + margin-block-end: 0
+      - margin-bottom: 0
+=== browser/components/aboutlogins/content/components/generic-dialog.css  -3 +3
+  ::slotted([slot=buttons])
+      + border-block-start: 1px solid var(--border-color)
+      - border-top: 1px solid var(--border-color)
+      + padding-block-start: 12px
+      - padding-top: 12px
+  ::slotted([slot=content])
+      + margin-block-start: 16px
+      - margin-top: 16px
+=== browser/components/aboutlogins/content/components/import-error-dialog.css  -2 +2
+  .error-title
+      + margin-block-start: 20px
+      - margin-top: 20px
+  .no-logins
+      + margin-block-start: 25px
+      - margin-top: 25px
+=== browser/components/aboutlogins/content/components/login-intro.css  -1 +1
+  .description
+      + margin-block-end: 0
+      - margin-bottom: 0
+=== browser/components/aboutlogins/content/components/login-item.css  -8 +7
+  .copied-button
+      + margin-block-end: 0
+      - margin-bottom: 0
+  .copy-button
+      + margin-block-end: 0
+      - margin-bottom: 0
+  .detail-grid
+      + margin-block-end: 40px
+      - margin-bottom: 40px
+  .detail-row
+      + margin-block-end: 40px
+      - margin-bottom: 40px
+  .error-message
+      + margin-block-end: 38px
+      - margin-bottom: 38px
+  .field-label
+      + margin-block-end: 8px
+      - margin-bottom: 8px
+  .header
+      + margin-block: 5px 40px
+      - margin-bottom: 40px
+      - margin-top: 5px
+=== browser/components/aboutlogins/content/components/login-list.css  -5 +5
+  .empty-search-message
+      + border-block-end: 1px solid var(--border-color)
+      - border-bottom: 1px solid var(--border-color)
+  .intro
+      + border-block-end: 1px solid var(--border-color)
+      - border-bottom: 1px solid var(--border-color)
+  .login-list-header
+      + border-block-end: 1px solid var(--border-color)
+      - border-bottom: 1px solid var(--border-color)
+      + inset-block-start: 0
+      - top: 0
+  .meta
+      + border-block-end: 1px solid var(--border-color)
+      - border-bottom: 1px solid var(--border-color)
+=== browser/components/aboutlogins/content/components/login-message-popup.css  -11 +13
+  :host .arrow-box::after
+      + inset-block-start: 40px
+      + margin-block-start: -10px
+      - margin-top: -10px
+      - top: 40px
+  :host .arrow-box::before
+      + inset-block-start: 40px
+      + margin-block-start: -11px
+      - margin-top: -11px
+      - top: 40px
+  :host .tooltip-container
+      + inset-block-start: 0
+      - top: 0
+  :host(:dir(rtl)[arrowDirection=down]) .arrow-box::after
+      + transform: translateX(50%) rotate(90deg)
+  :host(:dir(rtl)[arrowDirection=down]) .arrow-box::before
+      + transform: translateX(50%) rotate(90deg)
+  :host([arrowDirection=down]) .arrow-box::after
+      + inset-block-start: 100%
+      + inset-inline-start: 50%
+      - left: 50%
+      + margin-block-start: 0
+      - margin-top: 0
+      - top: 100%
+  :host([arrowDirection=down]) .arrow-box::before
+      + inset-block-start: 100%
+      + inset-inline-start: 50%
+      - left: 50%
+      + margin-block-start: 0
+      - margin-top: 0
+      - top: 100%
+=== browser/components/aboutlogins/content/components/menu-button.css  -1 +1
+  .menuitem-separator
+      + border-block-start-width: 1px
+      - border-top-width: 1px
+=== browser/components/aboutlogins/content/components/remove-logins-dialog.css  -4 +4
+  .buttons
+      + border-block-start: 1px solid var(--border-color)
+      - border-top: 1px solid var(--border-color)
+      + padding-block-end: 24px
+      - padding-bottom: 24px
+  .content
+      + padding-block-end: 24px
+      - padding-bottom: 24px
+  .dismiss-button
+      + inset-block-start: 0
+      - top: 0
+=== browser/components/aboutwelcome/content/aboutwelcome.css  -31 +29
+  .onboardingContainer .mobile-download-buttons
+      - list-style: none
+      - margin: 0
+      - padding: 10px 0
+  .onboardingContainer .mobile-download-buttons li
+      - display: inline-block
+  .onboardingContainer .mobile-download-buttons li button
+      - background-position: center
+      - background-repeat: no-repeat
+      - background-size: contain
+      - border-radius: 0
+      - border: 0
+      - box-shadow: none
+      - display: inline-block
+      - height: 45px
+      - width: 152px
+  .onboardingContainer .mobile-download-buttons li:not(:first-child)
+      - margin-inline: 5px 0
+  .onboardingContainer .mobile-downloads .android button
+      - background-image: url("chrome://app-marketplace-icons/locale/android.png")
+  .onboardingContainer .mobile-downloads .ios button
+      - background-image: url("chrome://app-marketplace-icons/locale/ios.svg")
+  .onboardingContainer .screen[pos=card-stack]
+      + --card-stack-border-radius: var(--border-radius-xlarge, 24px)
+      - border-radius: var(--border-radius-medium)
+      + border-radius: var(--card-stack-border-radius)
+  .onboardingContainer .screen[pos=card-stack] .card-stack-front
+      - border-radius: var(--border-radius-medium)
+      + border-radius: var(--card-stack-border-radius)
+  .onboardingContainer .screen[pos=card-stack] .card-stack-layer-1
+      - border-radius: var(--border-radius-medium)
+      + border-radius: var(--card-stack-border-radius)
+  .onboardingContainer .screen[pos=card-stack] .card-stack-layer-2
+      - border-radius: var(--border-radius-medium)
+      + border-radius: var(--card-stack-border-radius)
+  .onboardingContainer .screen[pos=card-stack] .section-main .main-content
+      - border-end-end-radius: var(--border-radius-medium)
+      + border-end-end-radius: var(--card-stack-border-radius)
+      - border-start-end-radius: var(--border-radius-medium)
+      + border-start-end-radius: var(--card-stack-border-radius)
+  .onboardingContainer .screen[pos=card-stack] .section-secondary
+      - border-end-start-radius: var(--border-radius-medium)
+      + border-end-start-radius: var(--card-stack-border-radius)
+      - border-start-start-radius: var(--border-radius-medium)
+      + border-start-start-radius: var(--card-stack-border-radius)
+  .onboardingContainer .screen[pos=card-stack] .section-secondary.card-stack-image-banner
+      + background: var(--card-stack-bkg)
+  .onboardingContainer .screen[pos=card-stack] .section-secondary.card-stack-image-bleed
+      + background: var(--card-stack-bkg)
+  .onboardingContainer .screen[pos=card-stack] .section-secondary.card-stack-image-float
+      + background: var(--card-stack-bkg)
+  .onboardingContainer .screen[pos=card-stack] .welcome-text h2
+      + color: var(--text-color-deemphasized)
+  .onboardingContainer .screen[pos=card-stack][layout=last-card] .section-main .main-content
+      - border-radius: var(--border-radius-medium)
+      + border-radius: var(--card-stack-border-radius)
+  .onboardingContainer .screen[pos=split] .section-main .main-content .main-content-inner .mobile-download-buttons
+      - display: flex
+      - margin-inline-start: -5px
+      - padding: 0
+  .onboardingContainer .screen[pos=split] .section-main .main-content .main-content-inner .mobile-download-buttons button
+      - border-radius: 0
+      - cursor: pointer
+  [@container card-stack (width <= 520px)] .onboardingContainer .screen[pos=card-stack] .action-buttons
+      + flex-direction: column
+      + gap: var(--space-xxsmall)
+      + width: 100%
+  [@container card-stack (width <= 520px)] .onboardingContainer .screen[pos=card-stack] .action-buttons .primary
+      + width: inherit
+  [@container card-stack (width <= 520px)] .onboardingContainer .screen[pos=card-stack] .action-buttons .secondary
+      + width: inherit
+  [@container card-stack (width <= 520px)] .onboardingContainer .screen[pos=card-stack] .action-buttons .secondary-cta
+      + width: inherit
+  [@container card-stack (width <= 520px)] .onboardingContainer .screen[pos=card-stack] .section-main .main-content
+      + padding-block: var(--space-xlarge)
+  [@container card-stack (width <= 520px)] .onboardingContainer .screen[pos=card-stack] .section-main .main-content .main-content-inner
+      + padding-block: var(--space-large)
+  [@container card-stack (width <= 520px)] .onboardingContainer .screen[pos=card-stack] .section-secondary
+      - margin-block: 12px
+      + margin-block: 12px 0
+  [@container card-stack (width <= 520px)] .onboardingContainer .screen[pos=card-stack] .section-secondary.card-stack-image-banner
+      + background: var(--card-stack-bkg-small)
+  [@container card-stack (width <= 640px)] .onboardingContainer .screen[pos=card-stack] .section-secondary.card-stack-image-banner
+      + background-position-y: bottom
+      + background: var(--card-stack-bkg-medium)
+      + margin-inline-start: auto
+      + width: 192px
+  [@container card-stack (width <= 640px)] .onboardingContainer .screen[pos=card-stack] .section-secondary.card-stack-image-bleed
+      + background: var(--card-stack-bkg-uncropped)
+=== browser/components/aiwindow/ui/components/agent-monitor-item/agent-monitor-item.css  -8 +7
+  .history-item
+      + border-block-start: 1px solid var(--border-color-deemphasized)
+      - border-top: 1px solid var(--border-color-deemphasized)
+  .history-note
+      + border-block-start: 1px solid var(--border-color-deemphasized)
+      - border-top: 1px solid var(--border-color-deemphasized)
+  .monitor-card-state-title
+      + margin-block: 0
+      - margin-bottom: 0
+      - margin-top: 0
+  .task-header
+      + margin-block-end: var(--space-small)
+      - margin-bottom: var(--space-small)
+  .url-chips
+      + margin-block-start: var(--space-small)
+      - margin-top: var(--space-small)
+  hr.rule
+      + border-block-start: 1px solid var(--border-color-deemphasized)
+      - border-top: 1px solid var(--border-color-deemphasized)
+  [@media (max-width: 600px)] .history-item > span:last-child
+      + margin-block-start: var(--space-xsmall)
+      - margin-top: var(--space-xsmall)
+=== browser/components/aiwindow/ui/components/agent-monitor-panel/agent-monitor-panel.css  -2 +2
+  .monitor-footer
+      + border-block-start: var(--border-width) solid var(--border-color-deemphasized)
+      - border-top: var(--border-width) solid var(--border-color-deemphasized)
+      + margin-block-start: var(--space-small)
+      - margin-top: var(--space-small)
+=== browser/components/aiwindow/ui/components/ai-action-result/ai-action-result.css  -2 +1
+  .action-result-expanded-row:not(:last-child)::after
+      - bottom: calc(-1 * var(--space-small))
+      + inset-block: calc(var(--icon-size) + var(--space-xxsmall)) calc(-1 * var(--space-small))
+      - top: calc(var(--icon-size) + var(--space-xxsmall))
+=== browser/components/aiwindow/ui/components/ai-chat-content/ai-chat-content.css  -3 +3
+  moz-button.jump-to-bottom-button
+      - bottom: var(--space-large)
+      + inset-block-end: var(--space-large)
+  [@media -moz-pref("browser.nova.enabled") and (not (forced-colors))] .chat-content-wrapper[overflowing]::after
+      + inset-block-start: 0
+      - top: 0
+  [@media -moz-pref("browser.nova.enabled") and (not (forced-colors))] .chat-content-wrapper[overflowing]::before
+      - bottom: 0
+      + inset-block-end: 0
+=== browser/components/aiwindow/ui/components/ai-chat-content/chat-assistant-citations/chat-assistant-citations.css  -5 +1
+  .citations ai-website-chip::part(chip):focus-visible
+      - outline-offset: var(--focus-outline-offset)
+      - outline: var(--focus-outline)
+  .citations ai-website-chip::part(chip):hover
+      - background-color: var(--citations-background-color-hover)
+  [@media (not (forced-colors))] .citations ai-website-chip::part(chip):focus-visible
+      - border-color: transparent
+  [@media -moz-pref("browser.nova.enabled")] :host
+      - --citations-background-color: light-dark(color-mix(in srgb, var(--color-violet-desaturated-10) 70%, transparent), var(--color-violet-desaturated-60))
+      + --citations-background-color: light-dark(var(--color-violet-desaturated-10), var(--color-violet-desaturated-60))
+=== browser/components/aiwindow/ui/components/ai-chat-content/chat-assistant-footer/applied-memories-button.css  -2 +2
+  .memories-remove-button
+      + inset-inline-end: 0
+      - right: 0
+  .popover
+      - bottom: 40px
+      + inset-block-end: 40px
+=== browser/components/aiwindow/ui/components/ai-chat-grid/ai-chat-grid.css  -4 +4
+  .ai-chat-grid .header .list-controls
+      + margin-block-end: var(--panel-padding-block)
+      - margin-bottom: var(--panel-padding-block)
+  .ai-chat-grid .scroll-area.grid
+      + margin-block-start: var(--space-medium)
+      - margin-top: var(--space-medium)
+  .ai-chat-grid .scroll-area.list
+      + margin-block-start: var(--space-medium)
+      - margin-top: var(--space-medium)
+  [part ~ =row]:first-child
+      + padding-block-start: 0
+      - padding-top: 0
+=== browser/components/aiwindow/ui/components/ai-chat-message/ai-chat-message.css  -1 +1
+  [part ~ =row]:first-child
+      + padding-block-start: 0
+      - padding-top: 0
+=== browser/components/aiwindow/ui/components/ai-clarifying-question/ai-clarifying-question.css (new file)  -0 +117
+=== browser/components/aiwindow/ui/components/ai-grouped-chip-container/ai-grouped-chip-container.css  -3 +3
+  .grouped-chips__arrow-icon
+      + fill: currentColor
+      - fill: var(--icon-color)
+  .grouped-chips__label
+      - color: var(--text-color)
+  [@media not (forced-colors)] .grouped-chips
+      + background-color: var(--ai-grouped-chip-container-bg-color)
+      + color: var(--button-text-color)
+  [@media not forced-colors] .grouped-chips
+      - background-color: var(--ai-grouped-chip-container-bg-color)
+=== browser/components/aiwindow/ui/components/ai-sff-form-review/ai-sff-form-review.css  -1 +1
+  .form-review-jump-to-bottom-button
+      - bottom: var(--space-large)
+      + inset-block-end: var(--space-large)
+=== browser/components/aiwindow/ui/components/ai-tasks/ai-tasks.css  -3 +3
+  .page-wrapper
+      + padding-block-start: calc(var(--space-xxlarge) + var(--space-large))
+      - padding-top: calc(var(--space-xxlarge) + var(--space-large))
+  .success-message-wrapper
+      + inset-block-start: var(--space-large)
+      + inset-inline-end: var(--space-large)
+      - right: var(--space-large)
+      - top: var(--space-large)
+=== browser/components/aiwindow/ui/components/ai-website-chip/ai-website-chip.css (removed file)  -189 +0
+=== browser/components/aiwindow/ui/components/ai-website-confirmation/ai-website-confirmation.css  -5 +3
+  .fade-bottom
+      - bottom: 0
+      + inset-block-end: 0
+  .fade-top
+      + inset-block-start: 0
+      - top: 0
+  :host
+      - --select-background-color: light-dark(var(--color-violet-desaturated-0, #f2f0f8), color-mix(in srgb, var(--color-violet-30) 12%, transparent))
+      - --select-hover-background-color: light-dark(var(--color-violet-desaturated-10, #e7e1f8), color-mix(in srgb, var(--color-violet-40) 25%, transparent))
+  moz-button.close-button
+      + inset-block-start: -10px
+      - top: -10px
+=== browser/components/aiwindow/ui/components/ai-website-select/ai-website-select.css  -6 +6
+  .website-select-checkbox
+      - background-color: var(--select-background-color)
+      + background-color: var(--website-select-background-color)
+  .website-select-checkbox:active
+      - background-color: var(--select-active-background-color)
+      + background-color: var(--website-select-active-background-color)
+  .website-select-checkbox:hover
+      - background-color: var(--select-hover-background-color)
+      + background-color: var(--website-select-hover-background-color)
+  :host
+      - --select-active-background-color: light-dark(var(--color-violet-desaturated-20, #d2c8ec), color-mix(in srgb, var(--color-violet-40) 35%, transparent))
+      - --select-background-color: light-dark(var(--color-violet-desaturated-0, #f2f0f8), color-mix(in srgb, var(--color-violet-30) 12%, transparent))
+      - --select-hover-background-color: light-dark(var(--color-violet-desaturated-10, #e7e1f8), color-mix(in srgb, var(--color-violet-40) 25%, transparent))
+      + --website-select-active-background-color: light-dark(var(--color-violet-desaturated-20, #d2c8ec), color-mix(in srgb, var(--color-violet-40) 35%, transparent))
+      + --website-select-background-color: light-dark(var(--color-violet-desaturated-0, #f2f0f8), color-mix(in srgb, var(--color-violet-30) 12%, transparent))
+      + --website-select-hover-background-color: light-dark(var(--color-violet-desaturated-10, #e7e1f8), color-mix(in srgb, var(--color-violet-40) 25%, transparent))
+=== browser/components/aiwindow/ui/components/ai-window/ai-window.css  -3 +3
+  #ai-window-smartbar[suggestions-position=bottom]
+      + inset-block-start: 0
+      - top: 0
+  #ai-window-smartbar[suggestions-position=top]
+      - bottom: 0
+      + inset-block-end: 0
+  .chat-header
+      + inset-block-start: 0
+      - top: 0
+=== browser/components/aiwindow/ui/components/aitab-page/aitab-base.css  -3 +2
+  :host
+      - --smartwindow-border-color: light-dark(var(--color-violet-desaturated-20, var(--color-violet-20)), var(--color-violet-desaturated-50, var(--color-violet-60)))
+  :root
+      - --smartwindow-border-color: light-dark(var(--color-violet-desaturated-20, var(--color-violet-20)), var(--color-violet-desaturated-50, var(--color-violet-60)))
+  section
+      + margin-block-end: var(--aitab-section-margin-block-end, var(--aitab-section-vertical-gap))
+      + margin-block-start: var(--aitab-section-vertical-gap)
+      - margin-block: var(--aitab-section-vertical-gap)
+=== browser/components/aiwindow/ui/components/aitab-page/aitab-error/aitab-error.css  -0 +5
+  .aitab-error-reasons
+      + display: flex
+      + flex-direction: column
+      + gap: var(--space-large)
+      + margin: 0
+  .aitab-error-text-group
+      + max-inline-size: 32em
+=== browser/components/aiwindow/ui/components/aitab-page/aitab-page.css  -1 +3
+  .aitab-blocks > .aitab-block:last-child
+      + --aitab-section-margin-block-end: 0
+  .aitab-sheet
+      + padding-block-end: var(--aitab-sheet-padding-block-end)
+      - padding-block-end: var(--aitab-sheet-radius)
+  :host
+      + --aitab-sheet-padding-block-end: 96px
+=== browser/components/aiwindow/ui/components/aitab-tool-ui/aitab-tool-ui.css  -30 +25
+  .card-title
+      + align-items: center
+      + color: var(--smartwindow-text-color-accent-primary)
+      + cursor: pointer
+      + display: flex
+      + gap: var(--space-small)
+      - min-width: 0
+      - overflow: hidden
+      + padding: var(--space-xsmall) var(--space-small)
+      - text-overflow: ellipsis
+      - white-space: nowrap
+  .card-title img
+      + -moz-context-properties: fill
+      + fill: currentColor
+      + height: var(--icon-size-small)
+      + transform: translateY(-1px)
+      + width: var(--icon-size-small)
+  .complete .title
+      - padding: var(--space-xsmall) var(--space-small)
+  .complete-title
+      - align-items: center
+      - color: var(--smartwindow-text-color-accent-primary)
+      - cursor: pointer
+      - display: flex
+      - gap: var(--space-small)
+      - padding: var(--space-xsmall) var(--space-small)
+  .complete-title img
+      - -moz-context-properties: fill
+      - fill: currentColor
+      - height: var(--icon-size-small)
+      - transform: translateY(-1px)
+      - width: var(--icon-size-small)
+  .page-title
+      + align-items: center
+      + border-radius: var(--border-radius-medium)
+      + color: var(--text-color)
+      + display: flex
+      + gap: var(--space-small)
+      + margin: 0
+      + overflow-wrap: anywhere
+      + padding: var(--space-xsmall) var(--space-small)
+      + text-decoration: none
+  .page-title img
+      + -moz-context-properties: fill
+      + fill: currentColor
+  .page-title:hover
+      + background-color: var(--button-background-color-menu-hover)
+  .title
+      - align-items: center
+      - border-radius: var(--border-radius-medium)
+      - color: var(--text-color)
+      - display: flex
+      - gap: var(--space-small)
+      - margin: 0
+      - overflow-wrap: anywhere
+      - padding: var(--space-xsmall) var(--space-small)
+      - text-decoration: none
+  .title img
+      - -moz-context-properties: fill
+      - fill: currentColor
+  .title:hover
+      - background-color: var(--button-background-color-menu-hover)
+  p.page-title
+      + min-width: 0
+  p.page-title:hover
+      + background: none
+  p.title
+      - min-width: 0
+  p.title:hover
+      - background: none
+=== browser/components/aiwindow/ui/components/input-model-select/input-model-select.css  -4 +8
+  .input-model-select-button::part(moz-button-label)
+      + max-inline-size: 20ch
+      + min-inline-size: 0
+      + overflow: hidden
+      + text-overflow: ellipsis
+      + white-space: nowrap
+  .model-item-avatar
+      + border: none
+      - border: var(--border-width) solid light-dark(var(--color-violet-desaturated-10), var(--color-violet-desaturated-50))
+      + box-sizing: border-box
+      + padding: var(--space-small)
+  panel-list[mistral-release=true] .model-item-avatar
+      - border: none
+      - box-sizing: border-box
+      - padding: var(--space-small)
+=== browser/components/aiwindow/ui/components/kit-mention/kit-mention.css  -2 +2
+  :host([variant=fullpage])
+      - bottom: 0
+      + inset-block-end: 0
+  :host([variant=sidebar])
+      - bottom: 0
+      + inset-block-end: 0
+=== browser/components/aiwindow/ui/components/monitors-display/monitors-display.css  -4 +3
+  .monitors-count
+      + margin-block-end: var(--space-large)
+      - margin-bottom: var(--space-large)
+  .monitors-section h3
+      + margin-block: 0 var(--space-large)
+      - margin-bottom: var(--space-large)
+      - margin-top: 0
+  .no-monitors-container h2
+      + margin-block-end: 0
+      - margin-bottom: 0
+=== browser/components/aiwindow/ui/components/smartwindow-chip/smartwindow-chip.css (new file)  -0 +198
+=== browser/components/aiwindow/ui/components/smartwindow-heading/smartwindow-heading.css  -1 +1
+  .heading-container
+      + margin-block-end: var(--space-large)
+      - margin-bottom: var(--space-large)
+=== browser/components/aiwindow/ui/components/smartwindow-panel-list/smartwindow-panel-list.css  -14 +13
+  panel-list ai-website-chip
+      - box-sizing: border-box
+      - display: flex
+      - padding: var(--space-xsmall)
+      - width: 100%
+  panel-list ai-website-chip::part(chip)
+      - --background-color-box: transparent
+      - --background-color-hover: light-dark(color-mix(in srgb, var(--color-violet-50) 15%, transparent), var(--color-violet-110))
+      - max-width: none
+      - min-width: 0
+      - width: 100%
+  panel-list ai-website-chip::part(chip):focus-visible
+      - outline-offset: var(--focus-outline-inset)
+      - outline: var(--focus-outline)
+  panel-list ai-website-chip::part(chip):hover
+      - --background-color-box: var(--background-color-hover)
+  panel-list smartwindow-chip
+      + box-sizing: border-box
+      + display: flex
+      + padding: var(--space-xsmall)
+      + width: 100%
+  panel-list smartwindow-chip::part(chip)
+      + --source-chip-background-color-hover: light-dark(color-mix(in srgb, var(--color-violet-50) 15%, transparent), var(--color-violet-110))
+      + --source-chip-background-color: transparent
+      + max-width: none
+      + min-width: 0
+      + width: 100%
+  panel-list smartwindow-chip::part(chip):focus-visible
+      + outline-offset: var(--focus-outline-inset)
+      + outline: var(--focus-outline)
+  panel-list:has(ai-website-chip)
+      - padding-block: 0
+  panel-list:has(smartwindow-chip)
+      + padding-block: 0
+  [@media -moz-pref("browser.nova.enabled")] panel-list ai-website-chip::part(chip)
+      - --background-color-hover: light-dark(color-mix(in srgb, var(--color-violet-desaturated-10) 70%, transparent), var(--color-violet-desaturated-60))
+  [@media -moz-pref("browser.nova.enabled")] panel-list smartwindow-chip::part(chip)
+      + --source-chip-background-color-hover: light-dark(color-mix(in srgb, var(--color-violet-desaturated-10) 70%, transparent), var(--color-violet-desaturated-60))
+=== browser/components/aiwindow/ui/components/smartwindow-prompts/smartwindow-prompts.css  -2 +2
+  .sw-prompt-dismiss
+      + inset-block-start: 50%
+      - top: 50%
+  .sw-prompts-scroll-button
+      + inset-block-start: 50%
+      - top: 50%
+=== browser/components/aiwindow/ui/components/smartwindow-resume-card/smartwindow-resume-card.css  -9 +10
+  .resume-card-action-button
+      - --button-background-color-active: light-dark(color-mix(in srgb, var(--color-violet-50) 25%, transparent), color-mix(in srgb, var(--color-violet-40) 35%, transparent))
+      - --button-background-color-hover: light-dark(color-mix(in srgb, var(--color-violet-50) 15%, transparent), color-mix(in srgb, var(--color-violet-40) 25%, transparent))
+      - --button-background-color: transparent
+      - --button-border-color-active: var(--resume-card-border-color)
+      - --button-border-color-hover: var(--resume-card-border-color)
+      - --button-border-color-selected: var(--resume-card-border-color)
+      - --button-border: var(--border-width) solid var(--resume-card-border-color)
+      - --button-text-color: var(--text-color)
+  .resume-card-dismiss
+      + inset-block-start: var(--space-large)
+      - top: var(--space-large)
+  .resume-card-dismiss:active
+      + border-color: var(--button-border-color-ghost-active)
+  [@media not (forced-colors)] .resume-card-action-button
+      + --button-background-color-active: light-dark(color-mix(in srgb, var(--color-violet-50) 25%, transparent), color-mix(in srgb, var(--color-violet-40) 35%, transparent))
+      + --button-background-color-hover: light-dark(color-mix(in srgb, var(--color-violet-50) 15%, transparent), color-mix(in srgb, var(--color-violet-40) 25%, transparent))
+      + --button-background-color: transparent
+      + --button-border-color-active: var(--resume-card-border-color)
+      + --button-border-color-hover: var(--resume-card-border-color)
+      + --button-border-color-selected: var(--resume-card-border-color)
+      + --button-border: var(--border-width) solid var(--resume-card-border-color)
+      + --button-text-color: var(--text-color)
+=== browser/components/aiwindow/ui/components/smartwindow-resume-section/smartwindow-resume-section.css  -8 +8
+  .resume-section-empty-hide
+      - --button-background-color-active: light-dark(color-mix(in srgb, var(--color-violet-50) 25%, transparent), color-mix(in srgb, var(--color-violet-40) 35%, transparent))
+      - --button-background-color-hover: light-dark(color-mix(in srgb, var(--color-violet-50) 15%, transparent), color-mix(in srgb, var(--color-violet-40) 25%, transparent))
+      - --button-background-color: transparent
+      - --button-border-color-active: var(--resume-section-empty-border-color)
+      - --button-border-color-hover: var(--resume-section-empty-border-color)
+      - --button-border-color-selected: var(--resume-section-empty-border-color)
+      - --button-border: var(--border-width) solid var(--resume-section-empty-border-color)
+      - --button-text-color: var(--text-color)
+  [@media not (forced-colors)] .resume-section-empty-hide
+      + --button-background-color-active: light-dark(color-mix(in srgb, var(--color-violet-50) 25%, transparent), color-mix(in srgb, var(--color-violet-40) 35%, transparent))
+      + --button-background-color-hover: light-dark(color-mix(in srgb, var(--color-violet-50) 15%, transparent), color-mix(in srgb, var(--color-violet-40) 25%, transparent))
+      + --button-background-color: transparent
+      + --button-border-color-active: var(--resume-section-empty-border-color)
+      + --button-border-color-hover: var(--resume-section-empty-border-color)
+      + --button-border-color-selected: var(--resume-section-empty-border-color)
+      + --button-border: var(--border-width) solid var(--resume-section-empty-border-color)
+      + --button-text-color: var(--text-color)
+=== browser/components/aiwindow/ui/components/website-chip-container/website-chip-container.css  -2 +0
+  :host([chip-size=small]) .chip-container-scroller.smartwindow-overflow-row moz-button
+      - --button-border-radius: var(--border-radius-large)
+      - --button-padding: var(--space-xxsmall) var(--space-small)
+=== browser/components/aiwindow/ui/content/ai-window-shared.css  -0 +30
+  :host(.anonymous-content-host)
+      + --box-shadow-color-lighter-layer-1: color-mix(in srgb, var(--color-violet-50) 15%, transparent)
+      + --box-shadow-color-lighter-layer-2: color-mix(in srgb, var(--color-violet-50) 25%, transparent)
+      + --smartwindow-ai-chat-grid-border-color: light-dark(var(--color-violet-10), var(--container-bg, rgba(191, 143, 204, 0.2)))
+      + --smartwindow-border-color-gradient: linear-gradient(117deg, #321bfd -17.87%, #cf30e2 52.93%, #f90 89.02%, #f5c451 109.44%)
+      + --smartwindow-border-color: light-dark(var(--color-violet-desaturated-20, var(--color-violet-20)), var(--color-violet-desaturated-50, var(--color-violet-60)))
+      + --smartwindow-brand-accent: light-dark(var(--color-violet-90), var(--color-violet-20))
+      + --smartwindow-content-max-width: calc(var(--size-layout-xlarge) + 80px)
+      + --smartwindow-ghost-button-background-active: light-dark(var(--color-violet-30), var(--smartwindow-ghost-button-fill-dark))
+      + --smartwindow-ghost-button-background-hover: light-dark(var(--color-violet-20), var(--smartwindow-ghost-button-fill-dark))
+      + --smartwindow-ghost-button-background: light-dark(var(--color-white), var(--color-purple-100))
+      + --smartwindow-ghost-button-fill-dark: color-mix(in oklab, var(--color-purple-70) 50%, var(--color-gray-70))
+      + --smartwindow-main-box-shadow: none
+      + --smartwindow-prompt-button-background-color: light-dark(var(--color-white), var(--color-gray-80))
+      + --smartwindow-shadow: var(--box-shadow-level-2)
+      + --smartwindow-text-color-accent-deemphasized: light-dark(var(--color-violet-60), var(--color-violet-30))
+      + --smartwindow-text-color: light-dark(var(--color-violet-90), var(--button-text-color))
+  :root
+      + --smartwindow-border-color: light-dark(var(--color-violet-desaturated-20, var(--color-violet-20)), var(--color-violet-desaturated-50, var(--color-violet-60)))
+  [@media (forced-colors)] :host(.anonymous-content-host)
+      + --smartwindow-border-color: CanvasText
+  [@media (forced-colors)] :root
+      + --smartwindow-border-color: CanvasText
+  [@media -moz-pref("browser.nova.enabled")] :host(.anonymous-content-host)
+      + --smartwindow-icon-color-accent-primary-desaturated: var(--icon-color)
+      + --smartwindow-main-box-shadow: inset 0 120px 120px -120px light-dark(color-mix(in srgb, var(--color-violet-50) 60%, transparent), color-mix(in srgb, var(--color-violet-50) 90%, transparent))
+      + --smartwindow-panel-item-border-radius: var(--border-radius-xlarge)
+      + --smartwindow-text-color-accent-primary: var(--text-color)
+      + --smartwindow-text-color: light-dark(var(--color-violet-90), var(--color-violet-0))
+  [@media -moz-pref("browser.nova.enabled") @media not (forced-colors)] :host(.anonymous-content-host)
+      + --box-shadow-color-lighter-layer-1: color-mix(in srgb, var(--color-violet-70) 15%, transparent)
+      + --box-shadow-color-lighter-layer-2: color-mix(in srgb, var(--color-violet-70) 24%, transparent)
+      + --smartwindow-icon-color-accent-primary-desaturated: light-dark(var(--color-violet-desaturated-60), var(--color-violet-desaturated-40))
+      + --smartwindow-panel-item-background-color-active: light-dark(color-mix(in srgb, var(--color-violet-60) 27%, transparent), color-mix(in srgb, var(--color-violet-40) 40%, transparent))
+      + --smartwindow-panel-item-background-color-hover: light-dark(color-mix(in srgb, var(--color-violet-60) 15%, transparent), color-mix(in srgb, var(--color-violet-40) 25%, transparent))
+      + --smartwindow-text-color-accent-primary: light-dark(var(--color-violet-60), var(--color-violet-30))
+=== browser/components/aiwindow/ui/content/firstrun.css  -15 +13
+  .screen.AI_WINDOW_CHOOSE_MODEL .tiles-single-select-section.single-select .select-item .label-text
+      + margin-block: 0
+      - margin-bottom: 0
+      - margin-top: 0
+  .screen.AI_WINDOW_CHOOSE_MODEL .tiles-single-select-section.single-select .select-item .subtitle-text
+      + margin-block: 0
+      - margin-bottom: 0
+      - margin-top: 0
+  .screen.AI_WINDOW_MEMORIES .action-buttons
+      + margin-block-start: var(--space-small)
+      - margin-top: var(--space-small)
+  .screen.AI_WINDOW_MEMORIES .confirmation-checklist-container .confirmation-checklist-icon
+      + margin-block-start: var(--space-xxsmall)
+      - margin-top: var(--space-xxsmall)
+  .screen.AI_WINDOW_MEMORIES .section-main
+      + margin-block-start: calc(var(--space-xxlarge) * 3)
+      - margin-top: calc(var(--space-xxlarge) * 3)
+  .screen.AI_WINDOW_MEMORIES .welcome-text
+      + margin-block-end: var(--space-large)
+      - margin-bottom: var(--space-large)
+  .screen.AI_WINDOW_SET_DEFAULT .action-buttons
+      + margin-block-start: var(--space-small)
+      - margin-top: var(--space-small)
+  .screen.AI_WINDOW_SET_DEFAULT .confirmation-checklist-container .confirmation-checklist-icon
+      + margin-block-start: var(--space-xxsmall)
+      - margin-top: var(--space-xxsmall)
+  .screen.AI_WINDOW_SET_DEFAULT .multi-select-container
+      + margin-block-start: var(--space-large)
+      - margin-top: var(--space-large)
+  .screen.AI_WINDOW_SET_DEFAULT .section-main
+      + margin-block-start: calc(var(--space-xxlarge) * 3)
+      - margin-top: calc(var(--space-xxlarge) * 3)
+  .screen.AI_WINDOW_SET_DEFAULT .welcome-text
+      + margin-block-end: var(--space-large)
+      - margin-bottom: var(--space-large)
+  .screen:not(.AI_WINDOW_INTRO) .welcome-text
+      + margin-block-end: 0
+      - margin-bottom: 0
+  .screen:not(.AI_WINDOW_INTRO) .welcome-text h2
+      + margin-block-start: var(--space-medium)
+      - margin-top: var(--space-medium)
+=== browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css  -31 +29
+  .onboardingContainer .mobile-download-buttons
+      - list-style: none
+      - margin: 0
+      - padding: 10px 0
+  .onboardingContainer .mobile-download-buttons li
+      - display: inline-block
+  .onboardingContainer .mobile-download-buttons li button
+      - background-position: center
+      - background-repeat: no-repeat
+      - background-size: contain
+      - border-radius: 0
+      - border: 0
+      - box-shadow: none
+      - display: inline-block
+      - height: 45px
+      - width: 152px
+  .onboardingContainer .mobile-download-buttons li:not(:first-child)
+      - margin-inline: 5px 0
+  .onboardingContainer .mobile-downloads .android button
+      - background-image: url("chrome://app-marketplace-icons/locale/android.png")
+  .onboardingContainer .mobile-downloads .ios button
+      - background-image: url("chrome://app-marketplace-icons/locale/ios.svg")
+  .onboardingContainer .screen[pos=card-stack]
+      + --card-stack-border-radius: var(--border-radius-xlarge, 24px)
+      - border-radius: var(--border-radius-medium)
+      + border-radius: var(--card-stack-border-radius)
+  .onboardingContainer .screen[pos=card-stack] .card-stack-front
+      - border-radius: var(--border-radius-medium)
+      + border-radius: var(--card-stack-border-radius)
+  .onboardingContainer .screen[pos=card-stack] .card-stack-layer-1
+      - border-radius: var(--border-radius-medium)
+      + border-radius: var(--card-stack-border-radius)
+  .onboardingContainer .screen[pos=card-stack] .card-stack-layer-2
+      - border-radius: var(--border-radius-medium)
+      + border-radius: var(--card-stack-border-radius)
+  .onboardingContainer .screen[pos=card-stack] .section-main .main-content
+      - border-end-end-radius: var(--border-radius-medium)
+      + border-end-end-radius: var(--card-stack-border-radius)
+      - border-start-end-radius: var(--border-radius-medium)
+      + border-start-end-radius: var(--card-stack-border-radius)
+  .onboardingContainer .screen[pos=card-stack] .section-secondary
+      - border-end-start-radius: var(--border-radius-medium)
+      + border-end-start-radius: var(--card-stack-border-radius)
+      - border-start-start-radius: var(--border-radius-medium)
+      + border-start-start-radius: var(--card-stack-border-radius)
+  .onboardingContainer .screen[pos=card-stack] .section-secondary.card-stack-image-banner
+      + background: var(--card-stack-bkg)
+  .onboardingContainer .screen[pos=card-stack] .section-secondary.card-stack-image-bleed
+      + background: var(--card-stack-bkg)
+  .onboardingContainer .screen[pos=card-stack] .section-secondary.card-stack-image-float
+      + background: var(--card-stack-bkg)
+  .onboardingContainer .screen[pos=card-stack] .welcome-text h2
+      + color: var(--text-color-deemphasized)
+  .onboardingContainer .screen[pos=card-stack][layout=last-card] .section-main .main-content
+      - border-radius: var(--border-radius-medium)
+      + border-radius: var(--card-stack-border-radius)
+  .onboardingContainer .screen[pos=split] .section-main .main-content .main-content-inner .mobile-download-buttons
+      - display: flex
+      - margin-inline-start: -5px
+      - padding: 0
+  .onboardingContainer .screen[pos=split] .section-main .main-content .main-content-inner .mobile-download-buttons button
+      - border-radius: 0
+      - cursor: pointer
+  [@container card-stack (width <= 520px)] .onboardingContainer .screen[pos=card-stack] .action-buttons
+      + flex-direction: column
+      + gap: var(--space-xxsmall)
+      + width: 100%
+  [@container card-stack (width <= 520px)] .onboardingContainer .screen[pos=card-stack] .action-buttons .primary
+      + width: inherit
+  [@container card-stack (width <= 520px)] .onboardingContainer .screen[pos=card-stack] .action-buttons .secondary
+      + width: inherit
+  [@container card-stack (width <= 520px)] .onboardingContainer .screen[pos=card-stack] .action-buttons .secondary-cta
+      + width: inherit
+  [@container card-stack (width <= 520px)] .onboardingContainer .screen[pos=card-stack] .section-main .main-content
+      + padding-block: var(--space-xlarge)
+  [@container card-stack (width <= 520px)] .onboardingContainer .screen[pos=card-stack] .section-main .main-content .main-content-inner
+      + padding-block: var(--space-large)
+  [@container card-stack (width <= 520px)] .onboardingContainer .screen[pos=card-stack] .section-secondary
+      - margin-block: 12px
+      + margin-block: 12px 0
+  [@container card-stack (width <= 520px)] .onboardingContainer .screen[pos=card-stack] .section-secondary.card-stack-image-banner
+      + background: var(--card-stack-bkg-small)
+  [@container card-stack (width <= 640px)] .onboardingContainer .screen[pos=card-stack] .section-secondary.card-stack-image-banner
+      + background-position-y: bottom
+      + background: var(--card-stack-bkg-medium)
+      + margin-inline-start: auto
+      + width: 192px
+  [@container card-stack (width <= 640px)] .onboardingContainer .screen[pos=card-stack] .section-secondary.card-stack-image-bleed
+      + background: var(--card-stack-bkg-uncropped)
+=== browser/components/contextualidentity/content/container-select.css  -2 +2
+  [@media -moz-pref("browser.nova.enabled")] .select-option-icon
+      + fill: var(--identity-color)
+      - fill: var(--identity-fill-color)
+  [@media -moz-pref("browser.nova.enabled")] panel-item[icon]::part(button)
+      + fill: var(--identity-color)
+      - fill: var(--identity-fill-color)
+=== browser/components/contextualidentity/content/usercontext.css  -40 +17
+  [@media -moz-pref("browser.nova.enabled")] #userContext-icons
+      - background-color: var(--identity-fill-tint)
+  [@media -moz-pref("browser.nova.enabled")] #userContext-icons:hover
+      + background-color: color-mix(in srgb, var(--identity-color) 14%, transparent)
+      - background-color: color-mix(in srgb, var(--identity-fill-color) 25%, transparent)
+  [@media -moz-pref("browser.nova.enabled")] #userContext-icons:hover:active
+      + background-color: color-mix(in srgb, var(--identity-color) 21%, transparent)
+      - background-color: color-mix(in srgb, var(--identity-fill-color) 40%, transparent)
+  [@media -moz-pref("browser.nova.enabled")] #userContext-icons[open]
+      + background-color: color-mix(in srgb, var(--identity-color) 21%, transparent)
+  [@media -moz-pref("browser.nova.enabled")] #userContext-indicator
+      + fill: var(--identity-color)
+      - fill: var(--identity-fill-color)
+  [@media -moz-pref("browser.nova.enabled")] #userContext-label
+      + color: var(--identity-color)
+      - color: var(--identity-fill-color)
+  [@media -moz-pref("browser.nova.enabled")] .identity-color-blue
+      + --identity-color: light-dark(var(--color-blue-50), var(--color-blue-40))
+      - --identity-fill-color: light-dark(var(--color-blue-60), var(--color-blue-20))
+      - --identity-stroke-color: var(--color-blue-40)
+  [@media -moz-pref("browser.nova.enabled")] .identity-color-cyan
+      + --identity-color: var(--color-cyan-40)
+      - --identity-fill-color: light-dark(var(--color-cyan-60), var(--color-cyan-20))
+      - --identity-stroke-color: var(--color-cyan-40)
+  [@media -moz-pref("browser.nova.enabled")] .identity-color-gray
+      + --identity-color: light-dark(var(--color-gray-40), var(--color-gray-15))
+      - --identity-fill-color: light-dark(var(--color-gray-60), var(--color-gray-20))
+      - --identity-stroke-color: var(--color-gray-40)
+  [@media -moz-pref("browser.nova.enabled")] .identity-color-green
+      + --identity-color: light-dark(var(--color-green-50), var(--color-green-40))
+      - --identity-fill-color: light-dark(var(--color-green-60), var(--color-green-20))
+      - --identity-stroke-color: var(--color-green-40)
+  [@media -moz-pref("browser.nova.enabled")] .identity-color-orange
+      + --identity-color: var(--color-orange-40)
+      - --identity-fill-color: light-dark(var(--color-orange-60), var(--color-orange-20))
+      - --identity-stroke-color: var(--color-orange-40)
+  [@media -moz-pref("browser.nova.enabled")] .identity-color-pink
+      + --identity-color: var(--color-pink-40)
+      - --identity-fill-color: light-dark(var(--color-pink-60), var(--color-pink-20))
+      - --identity-stroke-color: var(--color-pink-40)
+  [@media -moz-pref("browser.nova.enabled")] .identity-color-purple
+      + --identity-color: var(--color-purple-40)
+      - --identity-fill-color: light-dark(var(--color-purple-60), var(--color-purple-20))
+      - --identity-stroke-color: var(--color-purple-40)
+  [@media -moz-pref("browser.nova.enabled")] .identity-color-red
+      + --identity-color: var(--color-red-40)
+      - --identity-fill-color: light-dark(var(--color-red-60), var(--color-red-20))
+      - --identity-stroke-color: var(--color-red-40)
+  [@media -moz-pref("browser.nova.enabled")] .identity-color-violet
+      + --identity-color: var(--color-violet-50)
+      - --identity-fill-color: light-dark(var(--color-violet-60), var(--color-violet-20))
+      - --identity-stroke-color: var(--color-violet-40)
+  [@media -moz-pref("browser.nova.enabled")] .identity-color-yellow
+      + --identity-color: var(--color-yellow-30)
+      - --identity-fill-color: light-dark(var(--color-yellow-60), var(--color-yellow-20))
+      - --identity-stroke-color: var(--color-yellow-40)
+  [@media -moz-pref("browser.nova.enabled")] .menuitem-iconic[data-usercontextid]
+      + --menuitem-icon-fill: var(--identity-color)
+      - --menuitem-icon-fill: var(--identity-fill-color)
+  [@media -moz-pref("browser.nova.enabled")] .menuitem-iconic[data-usercontextid] > .menu-icon
+      - background-color: var(--identity-fill-tint)
+      - border-radius: var(--border-radius-circle)
+      - height: var(--icon-size-large)
+      - overflow-clip-margin: border-box
+      - padding: var(--identity-icon-inset)
+      - width: var(--icon-size-large)
+  [@media -moz-pref("browser.nova.enabled")] .subviewbutton[usercontextid] > .toolbarbutton-icon
+      - background-color: var(--identity-fill-tint)
+      - background-origin: content-box
+      - border-radius: var(--border-radius-circle)
+      - box-sizing: content-box
+      + fill: var(--identity-color)
+      - fill: var(--identity-fill-color)
+      - padding: var(--identity-icon-inset)
+  [@media -moz-pref("browser.nova.enabled")] [class*=identity-color-]
+      - --identity-fill-tint: color-mix(in srgb, var(--identity-fill-color) 15%, transparent)
+      - --identity-icon-inset: round(up, var(--space-xsmall), 0.5px)
+=== browser/components/customkeys/content/customkeys.css  -0 +3
+  .system-assigned .change
+      + display: none
+  .system-assigned .clear
+      + display: none
+  .system-assigned .reset
+      + display: none
+=== browser/components/firefoxview/opentabs-tab-row.css  -8 +1
+  [@media -moz-pref("browser.nova.enabled")] .fxview-tab-row-container-indicator
+      - background-color: var(--identity-fill-tint)
+      - background-origin: content-box
+      - background-position: center
+      - background-repeat: no-repeat
+      - border-radius: var(--border-radius-circle)
+      - box-sizing: content-box
+      + fill: var(--identity-color)
+      - fill: var(--identity-fill-color)
+      - padding: var(--identity-icon-inset)
+=== browser/components/genai/chat.css  -9 +9
+  #footer
+      + border-block-start: 1px solid var(--border-color)
+      - border-top: 1px solid var(--border-color)
+  #header
+      + border-block-end: 1px solid var(--border-color)
+      - border-bottom: 1px solid var(--border-color)
+  #multi-stage-message-root .tiles-single-select-container
+      + margin-block-start: 0
+      - margin-top: 0
+  #multi-stage-message-root .welcome-text
+      + margin-block-end: var(--space-xlarge)
+      - margin-bottom: var(--space-xlarge)
+  #summarize-btn-container .badge
+      + inset-block-start: 4px
+      - top: 4px
+  [@media not -moz-pref("browser.ml.chat.onboarding.unresponsive")] #multi-stage-message-root .tiles-single-select-container::after
+      - bottom: 0
+      + inset-block-end: 0
+      + margin-block-start: calc(-1 * var(--fade-height) + var(--fade-padding))
+      - margin-top: calc(-1 * var(--fade-height) + var(--fade-padding))
+  [@media not -moz-pref("browser.ml.chat.onboarding.unresponsive")] #multi-stage-message-root .tiles-single-select-container::before
+      + inset-block-start: 0
+      + margin-block-start: calc(-1 * var(--fade-height) + var(--fade-padding))
+      - margin-top: calc(-1 * var(--fade-height) + var(--fade-padding))
+      - top: 0
+=== browser/components/genai/content/link-preview-card.css  -5 +5
+  .ai-content .keypoints-content .visit-link-container
+      + margin-block-start: var(--space-xlarge)
+      - margin-top: var(--space-xlarge)
+  .keypoints-list .content-item
+      + margin-block-end: var(--space-xlarge)
+      - margin-bottom: var(--space-xlarge)
+  .keypoints-list .content-item.loading div
+      + margin-block-end: 4px
+      - margin-bottom: 4px
+  .og-card-content
+      + border-block-end: 1px solid var(--panel-border-color)
+      - border-bottom: 1px solid var(--panel-border-color)
+  model-optin
+      + inset-block-start: 60px
+      - top: 60px
+=== browser/components/genai/content/model-optin.css  -2 +2
+  .optin-footer-message
+      + margin-block-start: var(--space-large)
+      - margin-top: var(--space-large)
+  .optin-progress-bar-wrapper
+      + margin-block-end: var(--space-medium)
+      - margin-bottom: var(--space-medium)
+=== browser/components/ipprotection/content/ipprotection-content.css  -1 +1
+  #unauthenticated-site-rules::before
+      + background-image: url("chrome://browser/content/ipprotection/assets/vpn-website-rules-icon.svg")
+      - background-image: url("chrome://browser/skin/permissions.svg")
+=== browser/components/ipprotection/content/vpn-site-rules-list.css  -2 +0
+  .vpn-site-rules-empty-illustration
+      - height: var(--box-icon-size)
+      - width: var(--box-icon-size)
+=== browser/components/preferences/dialogs/sitePermissions.css  -1 +5
+  #closedDeliveryCheckbox
+      + margin-inline-start: 4px
+      + padding-block-start: 10px
+  #closedDeliveryDescription
+      + color: var(--text-color-deemphasized)
+      + margin-inline-start: 32px
+  #permissionsDisableCheckbox
+      + padding-block-start: 10px
+      - padding-top: 10px
+=== browser/components/profiles/content/edit-profile-card.css  -2 +2
+  #profile-name-area label
+      + margin-block-end: var(--space-xsmall)
+      - margin-bottom: var(--space-xsmall)
+  .avatar-header-content #profile-avatar-selector-button
+      - bottom: 0
+      + inset-block-end: 0
+=== browser/components/profiles/content/profile-avatar-selector.css  -4 +4
+  .custom-avatar-add-image-header
+      + border-block-end: var(--card-border)
+      - border-bottom: var(--card-border)
+      + padding-block-end: var(--space-large)
+      - padding-bottom: var(--space-large)
+  .custom-avatar-crop-header
+      + border-block-end: var(--card-border)
+      - border-bottom: var(--card-border)
+      + padding-block-end: var(--space-large)
+      - padding-bottom: var(--space-large)
+=== browser/components/profiles/content/profile-card.css  -2 +2
+  .new-profile-card .profile-details
+      + border-block-start: var(--border-width) dashed var(--border-color-interactive)
+      - border-top: var(--border-width) dashed var(--border-color-interactive)
+  .profile-details
+      + border-block-start: var(--border-width) solid var(--card-border-color)
+      - border-top: var(--border-width) solid var(--card-border-color)
+=== browser/components/profiles/content/profile-selector.css  -1 +1
+  profile-selector
+      + padding-block-end: 0
+      - padding-bottom: 0
+=== browser/components/sidebar/sidebar-main.css  -3 +5
+  #sidebar-tools-and-extensions-splitter
+      - background-image: var(--sidebar-divider-image)
+  #sidebar-tools-and-extensions-splitter:hover
+      - background-image: none
+  .actions-list > moz-button:not(.tools-overflow)
+      + --button-outer-padding-inline-end: calc(var(--button-outer-padding-inline) + var(--tab-collapsed-scrollbar-extra, 0px))
+  :host(:not([expanded])) #sidebar-tools-and-extensions-splitter
+      + margin-inline-end: calc(var(--tab-margin-inline-inner) + var(--tab-collapsed-scrollbar-extra, 0px))
+  :host([tabs-overflow]:not([expanded])) #sidebar-tools-and-extensions-splitter:not(:hover)
+      + background-image: var(--sidebar-divider-image)
+  [@media not -moz-pref("sidebar.verticalTabs")] :host
+      + --button-min-height: var(--button-size-icon)
+      + --button-size-icon: var(--sidebar-launcher-button-size, var(--size-item-large))
+  [@media not -moz-pref("sidebar.visibility", "expand-on-hover")] :host([expanded]) #sidebar-tools-and-extensions-splitter
+      - background-image: none
+=== browser/components/sidebar/sidebar-pins-promo.css  -0 +18
+  .pinned-tabs-promo
+      + --promo-border-color: light-dark(var(--color-violet-50), var(--color-violet-30))
+      + --promo-border: var(--promo-border-width) dashed var(--promo-border-color)
+      + container-type: inline-size
+      + margin: var(--space-small)
+  .pinned-tabs-promo[dragactive]
+      + --promo-border: var(--promo-border-width) solid var(--promo-border-color)
+  [@media (forced-colors)] .pinned-tabs-promo
+      + --promo-message-text-color-vibrant: CanvasText
+  [@media (prefers-contrast)] .pinned-tabs-promo
+      + --promo-border-color: var(--border-color)
+  [@media -moz-pref("browser.nova.enabled")] .icon-cell
+      + background: none
+      + border-radius: var(--border-radius-circle)
+      + border: var(--border-width) dashed var(--promo-border-color)
+      + height: 32px
+  [@media -moz-pref("browser.nova.enabled")] .icon-cell > img
+      + -moz-context-properties: fill, stroke
+      + fill: light-dark(var(--color-violet-50), var(--color-violet-30))
+  [@media -moz-pref("browser.nova.enabled")] .icon-foxy
+      + align-items: flex-end
+  [@media -moz-pref("browser.nova.enabled")] .icon-row
+      + align-self: stretch
+  [@media -moz-pref("browser.nova.enabled") @media (prefers-contrast)] .icon-cell > img
+      + fill: currentColor
+      + stroke: currentColor
+  [@media -moz-pref("browser.nova.enabled") @media not (prefers-contrast)] .icon-foxy
+      + background-color: light-dark(#c8b2f6, #3a0f6e)
+=== browser/components/sidebar/sidebar-tab-row.css  -8 +1
+  [@media -moz-pref("browser.nova.enabled")] .fxview-tab-row-container-indicator
+      - background-color: var(--identity-fill-tint)
+      - background-origin: content-box
+      - background-position: center
+      - background-repeat: no-repeat
+      - border-radius: var(--border-radius-circle)
+      - box-sizing: content-box
+      + fill: var(--identity-color)
+      - fill: var(--identity-fill-color)
+      - padding: var(--identity-icon-inset)
+=== browser/components/widgets/content/moz-widget.css  -1 +1
+  :host([padded]) .widget
+      - gap: var(--space-medium)
+      + gap: var(--space-xsmall)
+=== browser/themes/linux/downloads/downloads.css  -3 +0
+  :root
+      - --downloads-item-details-opacity: 0.6
+      - --downloads-item-disabled-opacity: 0.6
+      - --downloads-item-font-size-factor: 0.9
+=== browser/themes/osx/downloads/downloads.css  -3 +0
+  :root
+      - --downloads-item-details-opacity: 0.7
+      - --downloads-item-disabled-opacity: 0.7
+      - --downloads-item-font-size-factor: 0.8
+=== browser/themes/shared/blockedSite.css  -7 +7
+  .button-container button
+      - border: 1px solid white
+  [@media not (prefers-contrast)] :root
+      - --background-color-canvas: #a4000f
+      + --background-color-canvas: var(--background-color-critical)
+      - --button-background-color-active: #3e0200
+      + --button-background-color-active: var(--color-white-alpha-30)
+      - --button-background-color-hover: #5a0002
+      + --button-background-color-hover: var(--color-white-alpha-20)
+      - --button-background-color-primary-active: rgba(255, 255, 255, 0.7)
+      + --button-background-color-primary-active: var(--color-white-alpha-70)
+      - --button-background-color-primary-hover: rgba(255, 255, 255, 0.8)
+      + --button-background-color-primary-hover: var(--color-white-alpha-80)
+      + --button-background-color-primary: var(--color-white)
+      - --button-background-color-primary: white
+      + --button-border-color: var(--color-white)
+=== browser/themes/shared/browser-shared.css  -4 +46
+  #TabsToolbar
+      + --toolbar-edge-padding: 4px
+  #nav-bar
+      + --toolbar-edge-padding: 4px
+      + --toolbar-end-edge-padding: var(--toolbar-edge-padding)
+      + --toolbar-start-edge-padding: var(--toolbar-edge-padding)
+  #nav-bar-customization-target > :is(toolbarbutton, toolbaritem):first-child
+      - padding-inline-start: var(--toolbar-padding-inline)
+      + padding-inline-start: var(--toolbar-start-edge-padding)
+  #nav-bar-customization-target > toolbarpaletteitem:first-child > :is(toolbarbutton, toolbaritem)
+      - padding-inline-start: var(--toolbar-padding-inline)
+      + padding-inline-start: var(--toolbar-start-edge-padding)
+  :root:not([ai-window]) #ai-window-toggle
+      - padding-inline-end: var(--toolbarbutton-padding-inner)
+  :root:not([customtitlebar], [inFullscreen]) :root:not([ai-window], [privatebrowsingmode=temporary], [contentanalysisactive]) #TabsToolbar-customization-target > :is(toolbarbutton, toolbaritem):nth-last-child(1 of :not([hidden]))
+      + padding-inline-end: var(--toolbar-edge-padding)
+  :root:not([customtitlebar], [inFullscreen]) :root:not([ai-window], [privatebrowsingmode=temporary], [contentanalysisactive]) #TabsToolbar-customization-target > toolbarpaletteitem:nth-last-child(1 of :not([hidden])) > :is(toolbarbutton, toolbaritem)
+      + padding-inline-end: var(--toolbar-edge-padding)
+  :root:not([customtitlebar], [inFullscreen]) :root[ai-window] #TabsToolbar > #PanelUI-button > #PanelUI-menu-button
+      + padding-inline-end: var(--toolbar-edge-padding)
+  :root:not([customtitlebar], [inFullscreen]) :root[contentanalysisactive]:not([ai-window]) #TabsToolbar > .content-analysis-indicator
+      + padding-inline-end: var(--toolbar-edge-padding)
+  :root:not([customtitlebar], [inFullscreen]) :root[privatebrowsingmode=temporary]:not([ai-window], [contentanalysisactive]) #TabsToolbar > .private-browsing-indicator-button
+      + padding-inline-end: var(--toolbar-edge-padding)
+  :root[ai-window] #nav-bar
+      - padding-inline-end: var(--toolbar-padding-inline)
+  :root[sizemode=normal]:not([customtitlebar]) #TabsToolbar
+      + padding-inline-start: calc(var(--toolbar-edge-padding) - var(--tab-margin-overflow-clip))
+  [@media (-moz-gtk-csd-reversed-placement)] :root:is([customtitlebar], [inFullscreen]) #navigator-toolbox[tabs-hidden] > #nav-bar
+      + --toolbar-start-edge-padding: var(--toolbar-padding-inline)
+  [@media (-moz-gtk-csd-reversed-placement)] :root:not([ai-window], [privatebrowsingmode=temporary], [contentanalysisactive]) #TabsToolbar-customization-target > :is(toolbarbutton, toolbaritem):nth-last-child(1 of :not([hidden]))
+      + padding-inline-end: var(--toolbar-edge-padding)
+  [@media (-moz-gtk-csd-reversed-placement)] :root:not([ai-window], [privatebrowsingmode=temporary], [contentanalysisactive]) #TabsToolbar-customization-target > toolbarpaletteitem:nth-last-child(1 of :not([hidden])) > :is(toolbarbutton, toolbaritem)
+      + padding-inline-end: var(--toolbar-edge-padding)
+  [@media (-moz-gtk-csd-reversed-placement)] :root[ai-window] #TabsToolbar > #PanelUI-button > #PanelUI-menu-button
+      + padding-inline-end: var(--toolbar-edge-padding)
+  [@media (-moz-gtk-csd-reversed-placement)] :root[contentanalysisactive]:not([ai-window]) #TabsToolbar > .content-analysis-indicator
+      + padding-inline-end: var(--toolbar-edge-padding)
+  [@media (-moz-gtk-csd-reversed-placement)] :root[privatebrowsingmode=temporary]:not([ai-window], [contentanalysisactive]) #TabsToolbar > .private-browsing-indicator-button
+      + padding-inline-end: var(--toolbar-edge-padding)
+  [@media (-moz-mac-rtl)] :root:not([ai-window], [privatebrowsingmode=temporary], [contentanalysisactive]) #TabsToolbar-customization-target > :is(toolbarbutton, toolbaritem):nth-last-child(1 of :not([hidden])):-moz-locale-dir(rtl)
+      + padding-inline-end: var(--toolbar-edge-padding)
+  [@media (-moz-mac-rtl)] :root:not([ai-window], [privatebrowsingmode=temporary], [contentanalysisactive]) #TabsToolbar-customization-target > toolbarpaletteitem:nth-last-child(1 of :not([hidden])) > :is(toolbarbutton, toolbaritem):-moz-locale-dir(rtl)
+      + padding-inline-end: var(--toolbar-edge-padding)
+  [@media (-moz-mac-rtl)] :root[ai-window] #TabsToolbar > #PanelUI-button > #PanelUI-menu-button:-moz-locale-dir(rtl)
+      + padding-inline-end: var(--toolbar-edge-padding)
+  [@media (-moz-mac-rtl)] :root[contentanalysisactive]:not([ai-window]) #TabsToolbar > .content-analysis-indicator:-moz-locale-dir(rtl)
+      + padding-inline-end: var(--toolbar-edge-padding)
+  [@media (-moz-mac-rtl)] :root[customtitlebar]:not([inFullscreen]) #navigator-toolbox[tabs-hidden] > #nav-bar:-moz-locale-dir(ltr)
+      + --toolbar-end-edge-padding: var(--toolbar-padding-inline)
+  [@media (-moz-mac-rtl)] :root[customtitlebar]:not([inFullscreen]) #navigator-toolbox[tabs-hidden] > #nav-bar:-moz-locale-dir(rtl)
+      + --toolbar-start-edge-padding: var(--toolbar-padding-inline)
+  [@media (-moz-mac-rtl)] :root[privatebrowsingmode=temporary]:not([ai-window], [contentanalysisactive]) #TabsToolbar > .private-browsing-indicator-button:-moz-locale-dir(rtl)
+      + padding-inline-end: var(--toolbar-edge-padding)
+  [@media (-moz-platform: macos)] :root[inFullscreen] :root:not([ai-window], [privatebrowsingmode=temporary], [contentanalysisactive]) #TabsToolbar-customization-target > :is(toolbarbutton, toolbaritem):nth-last-child(1 of :not([hidden]))
+      + padding-inline-end: var(--toolbar-edge-padding)
+  [@media (-moz-platform: macos)] :root[inFullscreen] :root:not([ai-window], [privatebrowsingmode=temporary], [contentanalysisactive]) #TabsToolbar-customization-target > toolbarpaletteitem:nth-last-child(1 of :not([hidden])) > :is(toolbarbutton, toolbaritem)
+      + padding-inline-end: var(--toolbar-edge-padding)
+  [@media (-moz-platform: macos)] :root[inFullscreen] :root[ai-window] #TabsToolbar > #PanelUI-button > #PanelUI-menu-button
+      + padding-inline-end: var(--toolbar-edge-padding)
+  [@media (-moz-platform: macos)] :root[inFullscreen] :root[contentanalysisactive]:not([ai-window]) #TabsToolbar > .content-analysis-indicator
+      + padding-inline-end: var(--toolbar-edge-padding)
+  [@media (-moz-platform: macos)] :root[inFullscreen] :root[privatebrowsingmode=temporary]:not([ai-window], [contentanalysisactive]) #TabsToolbar > .private-browsing-indicator-button
+      + padding-inline-end: var(--toolbar-edge-padding)
+  [@media (-moz-platform: macos) and (not (-moz-mac-rtl))] :root:not([ai-window], [privatebrowsingmode=temporary], [contentanalysisactive]) #TabsToolbar-customization-target > :is(toolbarbutton, toolbaritem):nth-last-child(1 of :not([hidden])):-moz-locale-dir(ltr)
+      + padding-inline-end: var(--toolbar-edge-padding)
+  [@media (-moz-platform: macos) and (not (-moz-mac-rtl))] :root:not([ai-window], [privatebrowsingmode=temporary], [contentanalysisactive]) #TabsToolbar-customization-target > toolbarpaletteitem:nth-last-child(1 of :not([hidden])) > :is(toolbarbutton, toolbaritem):-moz-locale-dir(ltr)
+      + padding-inline-end: var(--toolbar-edge-padding)
+  [@media (-moz-platform: macos) and (not (-moz-mac-rtl))] :root[ai-window] #TabsToolbar > #PanelUI-button > #PanelUI-menu-button:-moz-locale-dir(ltr)
+      + padding-inline-end: var(--toolbar-edge-padding)
+  [@media (-moz-platform: macos) and (not (-moz-mac-rtl))] :root[contentanalysisactive]:not([ai-window]) #TabsToolbar > .content-analysis-indicator:-moz-locale-dir(ltr)
+      + padding-inline-end: var(--toolbar-edge-padding)
+  [@media (-moz-platform: macos) and (not (-moz-mac-rtl))] :root[customtitlebar]:not([inFullscreen]) #navigator-toolbox[tabs-hidden] > #nav-bar:-moz-locale-dir(ltr)
+      + --toolbar-start-edge-padding: var(--toolbar-padding-inline)
+  [@media (-moz-platform: macos) and (not (-moz-mac-rtl))] :root[customtitlebar]:not([inFullscreen]) #navigator-toolbox[tabs-hidden] > #nav-bar:-moz-locale-dir(rtl)
+      + --toolbar-end-edge-padding: var(--toolbar-padding-inline)
+  [@media (-moz-platform: macos) and (not (-moz-mac-rtl))] :root[privatebrowsingmode=temporary]:not([ai-window], [contentanalysisactive]) #TabsToolbar > .private-browsing-indicator-button:-moz-locale-dir(ltr)
+      + padding-inline-end: var(--toolbar-edge-padding)
+  [@media -moz-pref("sidebar.verticalTabs")] #nav-bar
+      + --toolbar-launcher-edge-padding: calc(var(--sidebar-launcher-button-padding-inline) + (var(--tab-min-height) - var(--icon-size-small)) / 2 - var(--toolbarbutton-padding-inner))
+      + --toolbar-opposite-launcher-edge-padding: 6px
+  [@media -moz-pref("sidebar.verticalTabs")] :root[uidensity=compact] #nav-bar
+      + --toolbar-opposite-launcher-edge-padding: 3px
+  [@media -moz-pref("sidebar.verticalTabs") @media -moz-pref("sidebar.position_start")] #nav-bar
+      + --toolbar-end-edge-padding: var(--toolbar-opposite-launcher-edge-padding)
+      + --toolbar-start-edge-padding: var(--toolbar-launcher-edge-padding)
+  [@media -moz-pref("sidebar.verticalTabs") @media not -moz-pref("sidebar.position_start")] #nav-bar
+      + --toolbar-end-edge-padding: var(--toolbar-launcher-edge-padding)
+      + --toolbar-start-edge-padding: var(--toolbar-opposite-launcher-edge-padding)
+  [@media not ((-moz-platform: macos) or (-moz-gtk-csd-reversed-placement))] :root:is([customtitlebar], [inFullscreen]) #navigator-toolbox[tabs-hidden] > #nav-bar
+      + --toolbar-end-edge-padding: var(--toolbar-padding-inline)
+  [@media not -moz-pref("sidebar.verticalTabs")] :root[ai-window] #nav-bar
+      + padding-inline-end: var(--toolbar-end-edge-padding)
+=== browser/themes/shared/controlcenter/panel.css  -39 +42
+  #identity-popup-content-eu-trust-mark
+      - width: 64px
+      + width: var(--size-image-large)
+  #permission-popup-menulist[disabled]
+      - opacity: 0.5
+      + opacity: var(--button-opacity-disabled)
+  #permission-popup-storage-access-permission-learn-more
+      - margin-inline-start: calc(16px + 8px)
+      + margin-inline-start: calc(var(--icon-size) + 8px)
+  #permission-popup-storage-access-permission-list-hint
+      - margin-inline-start: calc(16px + 8px)
+      + margin-inline-start: calc(var(--icon-size) + 8px)
+  #protections-popup-milestones-content
+      + background-color: var(--button-background-color)
+      - background-color: var(--panel-banner-item-background-color)
+      + color: var(--button-text-color)
+  #protections-popup-milestones-content:hover
+      + background-color: var(--button-background-color-hover)
+      - background-color: var(--panel-banner-item-hover-bgcolor)
+  #protections-popup-milestones-content:hover:active
+      + background-color: var(--button-background-color-active)
+      - background-color: var(--panel-banner-item-active-bgcolor)
+  #protections-popup-milestones-illustration
+      - height: 40px
+      + height: var(--size-image-xsmall)
+      - width: 32px
+      + width: var(--icon-size-xlarge)
+  #trustpanel-graphic-image
+      - fill: light-dark(#0090ed, #80ebff)
+      + fill: var(--icon-color-information)
+  #trustpanel-graphic-image-legacy
+      - fill: light-dark(#0090ed, #80ebff)
+      + fill: var(--icon-color-information)
+      - height: 80px
+      + height: var(--size-image-xlarge)
+      - width: 80px
+      + width: var(--size-image-xlarge)
+  #trustpanel-popup #identity-popup-content-cert-info
+      - border-block-end: 1px solid var(--trustpanel-card-divider-color)
+      + border-block-end: var(--border-width) solid var(--trustpanel-card-divider-color)
+  .identity-popup-section.indented
+      - padding-inline: calc(var(--panel-menuitem-padding-inline) + 16px + 8px)
+      + padding-inline: calc(var(--panel-menuitem-padding-inline) + var(--icon-size) + 8px)
+  .identity-popup-security-connection-icon
+      - height: 16px
+      + height: var(--icon-size)
+      - width: 16px
+      + width: var(--icon-size)
+  .permission-popup-permission-icon
+      - height: 16px
+      + height: var(--icon-size)
+      - width: 16px
+      + width: var(--icon-size)
+  .permission-popup-permission-item
+      - min-height: 24px
+      + min-height: var(--size-item-medium)
+  .permission-popup-permission-label-subitem
+      - margin-inline-start: calc(16px + 3px + 10px)
+      + margin-inline-start: calc(var(--icon-size) + 3px + 10px)
+  .permission-popup-permission-remove-button > .button-box > .button-icon
+      - height: 12px
+      + height: var(--icon-size-xsmall)
+      - width: 12px
+      + width: var(--icon-size-xsmall)
+  .protections-popup-list-count-label
+      + color: var(--text-color-deemphasized)
+  .protections-popup-list-host-shim-allow-indicator
+      - fill: light-dark(#0090ed, #80ebff)
+      + fill: var(--icon-color-information)
+      - min-width: 16px
+      + min-width: var(--icon-size)
+      - width: 16px
+      + width: var(--icon-size)
+  .protections-popup-list-item-with-count > .protections-popup-list-host-label
+      + margin-inline-end: var(--space-small)
+  .protections-popup-list-item-with-state
+      - justify-content: space-between
+  .protections-popup-list-item-with-state > .permission-popup-permission-remove-button
+      + margin-inline-start: auto
+  .protections-popup-shim-allow-hint-icon
+      - fill: light-dark(#0090ed, #80ebff)
+      + fill: var(--icon-color-information)
+      - height: 24px
+      + height: var(--icon-size-large)
+      - width: 24px
+      + width: var(--icon-size-large)
+  .trustpanel-graphic-inner
+      - background: light-dark(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.12))
+      + background: light-dark(var(--color-white-alpha-60), color-mix(in srgb, white 12%, transparent))
+  :root
+      - --trustpanel-inner-border: 1px solid var(--color-violet-20)
+      + --trustpanel-inner-border: var(--border-width) solid var(--color-violet-20)
+      - --trustpanel-inner-warning-border: 1px solid var(--color-red-10)
+      + --trustpanel-inner-warning-border: var(--border-width) solid var(--color-red-10)
+  [@media -moz-pref("browser.nova.enabled")] #trustpanel-blocker-section
+      - border-top: 1px solid var(--trustpanel-card-divider-color)
+      + border-top: var(--border-width) solid var(--trustpanel-card-divider-color)
+  [@media -moz-pref("browser.nova.enabled")] #trustpanel-graphic-section
+      - border: 1px solid var(--trustpanel-card-border-color)
+      + border: var(--border-width) solid var(--trustpanel-card-border-color)
+  [@media -moz-pref("browser.nova.enabled")] #trustpanel-insecure-section
+      - border-top: 1px solid var(--trustpanel-card-divider-color)
+      + border-top: var(--border-width) solid var(--trustpanel-card-divider-color)
+  [@media -moz-pref("browser.nova.enabled")] #trustpanel-popup:is([tracking-protection=enabled], [tracking-protection=disabled])
+      + --trustpanel-card-border-color: light-dark(color-mix(in srgb, black 6%, transparent), color-mix(in srgb, white 12%, transparent))
+      - --trustpanel-card-border-color: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.12))
+      + --trustpanel-card-divider-color: light-dark(color-mix(in srgb, black 12%, transparent), color-mix(in srgb, white 12%, transparent))
+      - --trustpanel-card-divider-color: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.12))
+  [@media -moz-pref("browser.nova.enabled")] .trustpanel-card-divided
+      - border-top: 1px solid var(--trustpanel-card-divider-color)
+      + border-top: var(--border-width) solid var(--trustpanel-card-divider-color)
+=== browser/themes/shared/customizableui/panelUI-shared.css  -11 +1
+  #PanelUI-fxa-device-recent-tabs
+      - height: fit-content
+      - min-height: 0 !important
+  #PanelUI-fxa-menu-secure-sync-subpanel
+      - height: fit-content
+      - min-height: 0 !important
+  #PanelUI-profiles
+      - height: fit-content
+      - min-height: 0 !important
+  #appMenu-fxa-status2[fxastatus=unverified] #appMenu-fxa-label2::after
+      + fill: var(--icon-color-information)
+      - fill: var(--panel-banner-item-info-icon-bgcolor)
+  .panel-viewcontainer:has(#PanelUI-fxa-menu-secure-sync-subpanel[visible], #PanelUI-fxa-device-recent-tabs[visible], #PanelUI-profiles[visible])
+      - min-height: 0 !important
+  .toolbaritem-combined-buttons:is(:not([cui-areatype=toolbar]), [overflowedItem=true]) > toolbarbutton:not(.toolbarbutton-1)[disabled]
+      - color: inherit
+      - opacity: var(--button-opacity-disabled)
+  :root
+      - --panel-banner-item-info-icon-bgcolor: light-dark(#0090ed, #80ebff)
+=== browser/themes/shared/downloads/allDownloadsView.inc.css  -10 +10
+  .downloadButton
+      - padding: 0 12px
+      + padding: 0 var(--space-medium)
+  .downloadButton > .button-box
+      - padding: 8px
+      + padding: var(--space-small)
+  .downloadButton > .button-box > .button-icon
+      - height: 16px
+      + height: var(--icon-size)
+      - width: 16px
+      + width: var(--icon-size)
+  .downloadDetails
+      - font-size: 95%
+      + font-size: var(--font-size-small)
+      - margin: 4px 0 calc(1em / 0.95 - 1em)
+      + margin: var(--space-xsmall) 0 0
+      - opacity: 0.7
+      + opacity: var(--opacity-deemphasized-strong)
+  .downloadTypeIcon
+      - height: 32px
+      + height: var(--icon-size-xlarge)
+      - margin: 8px 13px
+      + margin: var(--space-small) var(--space-large)
+      - width: 32px
+      + width: var(--icon-size-xlarge)
+=== browser/themes/shared/downloads/contentAreaDownloadsView.css  -1 +1
+  #contentAreaDownloadsView
+      - padding: 18px
+      + padding: var(--space-xlarge)
+=== browser/themes/shared/downloads/download-blockedStates.css  -2 +2
+  .downloadsPanel-blockedSubview-image
+      - margin-inline-end: 25px
+      + margin-inline-end: var(--space-xxlarge)
+  .downloadsPanel-blockedSubview-title-box
+      - margin-block: 21.5px 0
+      + margin-block: var(--space-xlarge) 0
+=== browser/themes/shared/downloads/downloads.inc.css  -10 +10
+  #downloadsSummaryDetails
+      - font-size: calc(100% * var(--downloads-item-font-size-factor))
+      + font-size: var(--font-size-small)
+      - margin: 4px 0 calc(1em / var(--downloads-item-font-size-factor) - 1em)
+      + margin: var(--space-xsmall) 0 0
+      - opacity: var(--downloads-item-details-opacity)
+      + opacity: var(--opacity-deemphasized-strong)
+  .downloadDetails
+      - font-size: calc(100% * var(--downloads-item-font-size-factor))
+      + font-size: var(--font-size-small)
+      - margin: 4px 0 calc(1em / var(--downloads-item-font-size-factor) - 1em)
+      + margin: var(--space-xsmall) 0 0
+      - opacity: var(--downloads-item-details-opacity)
+      + opacity: var(--opacity-deemphasized-strong)
+  [@media not (prefers-contrast)] #downloadsListBox[disabled]
+      - opacity: var(--downloads-item-disabled-opacity) !important
+      + opacity: var(--opacity-deemphasized-strong) !important
+  [@media not -moz-pref("browser.nova.enabled")] #downloadsPanel-blockedSubview-details1
+      - font-size: calc(100% * var(--downloads-item-font-size-factor))
+      + font-size: var(--font-size-small)
+  [@media not -moz-pref("browser.nova.enabled")] #downloadsPanel-blockedSubview-details2
+      - font-size: calc(100% * var(--downloads-item-font-size-factor))
+      + font-size: var(--font-size-small)
+  [@media not -moz-pref("browser.nova.enabled")] #downloadsPanel-blockedSubview-title
+      - font-size: calc(100% * var(--downloads-item-font-size-factor))
+      + font-size: var(--font-size-small)
+=== browser/themes/shared/downloads/indicator.css  -23 +23
+  #downloads-button > .toolbarbutton-badge-stack > .toolbarbutton-animatable-box
+      - height: 20px
+      + height: var(--icon-size-medium)
+      - left: calc(50% - 10px)
+      + left: calc(50% - var(--icon-size-medium) / 2)
+      - top: calc(50% - 10px)
+      + top: calc(50% - var(--icon-size-medium) / 2)
+      - width: 20px
+      + width: var(--icon-size-medium)
+  #downloads-button[attention=info] > .toolbarbutton-badge-stack > .toolbarbutton-badge
+      - background-size: 12px
+      + background-size: var(--icon-size-xsmall)
+      + fill: var(--icon-color-information)
+      - fill: var(--panel-banner-item-info-icon-bgcolor)
+      - min-height: 12px
+      + min-height: var(--icon-size-xsmall)
+      - min-width: 12px
+      + min-width: var(--icon-size-xsmall)
+  #downloads-button[attention=severe] > .toolbarbutton-badge-stack > .toolbarbutton-badge
+      - background-size: 12px
+      + background-size: var(--icon-size-xsmall)
+      - fill: light-dark(rgb(226, 40, 80), rgb(255, 132, 138))
+      + fill: var(--icon-color-critical)
+      - min-height: 12px
+      + min-height: var(--icon-size-xsmall)
+      - min-width: 12px
+      + min-width: var(--icon-size-xsmall)
+  #downloads-button[attention=warning] > .toolbarbutton-badge-stack > .toolbarbutton-badge
+      - background-size: 12px
+      + background-size: var(--icon-size-xsmall)
+      - min-height: 12px
+      + min-height: var(--icon-size-xsmall)
+      - min-width: 12px
+      + min-width: var(--icon-size-xsmall)
+  #downloads-indicator-anchor
+      - min-height: 16px
+      + min-height: var(--icon-size)
+      - min-width: 16px
+      + min-width: var(--icon-size)
+  #downloads-indicator-finish-image
+      - height: 20px
+      + height: var(--icon-size-medium)
+      - width: calc(20px * (var(--anim-frames) + 1))
+      + width: calc(var(--icon-size-medium) * (var(--anim-frames) + 1))
+  #downloads-indicator-progress-inner
+      - height: 12px
+      + height: var(--icon-size-xsmall)
+      - width: 12px
+      + width: var(--icon-size-xsmall)
+  #downloads-indicator-start-image
+      - height: 20px
+      + height: var(--icon-size-medium)
+      - width: calc(20px * var(--anim-frames))
+      + width: calc(var(--icon-size-medium) * var(--anim-frames))
+=== browser/themes/shared/downloads/progressmeter.css  -1 +1
+  .downloadProgress
+      - margin-block: 5px 1px
+      + margin-block: var(--space-small) var(--space-xxsmall)
+=== browser/themes/shared/formautofill-notification.css  -0 +2
+  .credit-card-capture-notification popupnotificationcontent
+      + margin-inline-start: calc(-1 * (var(--icon-size) + var(--space-small)))
+  .popup-notification-icon[popupid=credit-card-save-update]
+      + fill: var(--icon-color-success)
+=== browser/themes/shared/identity-block/identity-block.css  -27 +42
+  #blocked-permissions-container > .blocked-permission-icon
+      - height: 16px
+      + height: var(--icon-size)
+      - width: 16px
+      + width: var(--icon-size)
+  #identity-icon
+      - height: 16px
+      + height: var(--icon-size)
+      - width: 16px
+      + width: var(--icon-size)
+  #permissions-granted-icon
+      - height: 16px
+      + height: var(--icon-size)
+      - width: 16px
+      + width: var(--icon-size)
+  #tracking-protection-icon
+      - height: 16px
+      + height: var(--icon-size)
+      - width: 16px
+      + width: var(--icon-size)
+  #tracking-protection-icon-box
+      - height: 16px
+      + height: var(--icon-size)
+      - width: 16px
+      + width: var(--icon-size)
+  #tracking-protection-icon-tooltip
+      - max-width: 500px
+      + max-width: var(--size-layout-xlarge)
+  #trust-icon
+      - height: 16px
+      + height: var(--icon-size)
+      - width: 16px
+      + width: var(--icon-size)
+  .sharing-icon
+      - height: 16px
+      + height: var(--icon-size)
+      - width: 16px
+      + width: var(--icon-size)
+  @keyframes fade-in-tracker-count-tab-switch
+      + (keyframes)
+  @keyframes tracker-count-tab-switch-resize
+      + (keyframes)
+  @keyframes tracker-count-tab-switch-shrink
+      + (keyframes)
+  [@media -moz-pref("browser.urlbar.trustPanel.featureGate")] #trust-icon-container
+      + --tracker-count-duration: 110ms
+      + --tracker-count-easing: cubic-bezier(0.2, 0.8, 0.2, 1)
+  [@media -moz-pref("browser.urlbar.trustPanel.featureGate")] #trust-icon-container.breached > #trust-icon
+      - border-radius: 50%
+      + border-radius: var(--border-radius-circle)
+  [@media -moz-pref("browser.urlbar.trustPanel.featureGate")] #trust-icon-container.breached::after
+      - height: 16px
+      + height: var(--icon-size)
+      - width: 16px
+      + width: var(--icon-size)
+  [@media -moz-pref("browser.urlbar.trustPanel.featureGate")] #trust-icon-container.breached::before
+      - border-radius: 100%
+      + border-radius: var(--border-radius-circle)
+  [@media -moz-pref("browser.urlbar.trustPanel.featureGate")] #trust-icon-container.has-blocked-trackers:not(.breached, .insecure):not(.entry-page) #trust-icon-tracker-count-shortform-wrapper
+      - animation-duration: 230ms
+      + animation-duration: var(--tracker-count-duration)
+      - animation-timing-function: cubic-bezier(0.2, 0, 0, 1)
+      + animation-timing-function: var(--tracker-count-easing)
+  [@media -moz-pref("browser.urlbar.trustPanel.featureGate")] #trust-icon-container[tracker-count-tab-switch]:not(.has-blocked-trackers, .breached, .insecure)
+      + --tracker-count-shrink-background: var(--urlbar-box-background-color)
+  [@media -moz-pref("browser.urlbar.trustPanel.featureGate")] #trust-icon-container[tracker-count-tab-switch]:not(.has-blocked-trackers, .breached, .insecure):hover:active
+      + --tracker-count-shrink-background: var(--urlbar-box-background-color-active)
+  [@media -moz-pref("browser.urlbar.trustPanel.featureGate")] #trust-icon-container[tracker-count-tab-switch]:not(.has-blocked-trackers, .breached, .insecure):hover:not([open=true])
+      + --tracker-count-shrink-background: var(--urlbar-box-background-color-hover)
+  [@media -moz-pref("browser.urlbar.trustPanel.featureGate")] #trust-icon-container[tracker-count-tab-switch]:not(.has-blocked-trackers, .breached, .insecure)[open=true]
+      + --tracker-count-shrink-background: var(--urlbar-box-background-color-active)
+  [@media -moz-pref("browser.urlbar.trustPanel.featureGate") @media (prefers-reduced-motion: no-preference)] #trust-icon-container.has-blocked-trackers:not(.breached, .insecure).entry-page
+      - --collapse-duration: 230ms
+  [@media -moz-pref("browser.urlbar.trustPanel.featureGate") @media (prefers-reduced-motion: no-preference)] #trust-icon-container.has-blocked-trackers:not(.breached, .insecure).entry-page #trust-icon-tracker-count-longform-wrapper
+      - animation-duration: var(--collapse-duration)
+      + animation-duration: var(--tracker-count-duration)
+      - animation-timing-function: cubic-bezier(0.2, 0, 0, 1)
+      + animation-timing-function: var(--tracker-count-easing)
+  [@media -moz-pref("browser.urlbar.trustPanel.featureGate") @media (prefers-reduced-motion: no-preference)] #trust-icon-container.has-blocked-trackers:not(.breached, .insecure).entry-page #trust-icon-tracker-count-shortform-wrapper
+      - animation-delay: calc(var(--initial-delay) + var(--shield-scale-down-duration) + var(--shield-scale-up-duration) + var(--longform-presence) + var(--collapse-duration))
+      + animation-delay: calc(var(--initial-delay) + var(--shield-scale-down-duration) + var(--shield-scale-up-duration) + var(--longform-presence))
+      - animation-duration: var(--collapse-duration)
+      + animation-duration: var(--tracker-count-duration)
+      - animation-timing-function: cubic-bezier(0.2, 0, 0, 1)
+      + animation-timing-function: var(--tracker-count-easing)
+  [@media -moz-pref("browser.urlbar.trustPanel.featureGate") @media (prefers-reduced-motion: no-preference)] #trust-icon-container.has-blocked-trackers:not(.breached, .insecure):not(.entry-page)[tracker-count-tab-switch]
+      + animation: tracker-count-tab-switch-resize var(--tracker-count-duration) var(--tracker-count-easing)
+      + box-sizing: border-box
+      + overflow: clip
+  [@media -moz-pref("browser.urlbar.trustPanel.featureGate") @media (prefers-reduced-motion: no-preference)] #trust-icon-container.has-blocked-trackers:not(.breached, .insecure):not(.entry-page)[tracker-count-tab-switch] #trust-icon-tracker-count-shortform-wrapper
+      + animation-name: show-shortform-tracker-count, fade-in-tracker-count-tab-switch
+  [@media -moz-pref("browser.urlbar.trustPanel.featureGate") @media (prefers-reduced-motion: no-preference)] #trust-icon-container[tracker-count-tab-switch]:not(.has-blocked-trackers, .breached, .insecure)
+      + animation: tracker-count-tab-switch-shrink var(--tracker-count-duration) var(--tracker-count-easing)
+      + box-sizing: border-box
+      + overflow: clip
+=== browser/themes/shared/preferences/applications.css  -2 +1
+  [@media (-moz-platform: macos)] menuitem[appHandlerIcon]
+      + padding-block: 1px 3px
+      - padding-bottom: 3px
+      - padding-top: 1px
+=== browser/themes/shared/preferences/fxaPairDevice.css  -1 +1
+  #qrWrapper
+      + margin-block-start: 28px
+      - margin-top: 28px
+=== browser/themes/shared/preferences/preferences.css  -53 +49
+  #aiBlockedMessage
+      + margin-block-start: var(--space-medium)
+      - margin-top: var(--space-medium)
+  #blockCookies
+      + margin-block-start: 1.5em
+      - margin-top: 1.5em
+  #experimentalCategory-reset
+      + margin-block-start: var(--space-small)
+      - margin-top: var(--space-small)
+  #fxaAccountDisabled
+      + margin-block-end: calc(-1 * var(--space-large))
+      - margin-bottom: calc(-1 * var(--space-large))
+  #fxaGroup
+      + margin-block-end: 32px
+      - margin-bottom: 32px
+  #historyPane
+      + margin-block-start: 4px
+      - margin-top: 4px
+  #keepRow
+      + margin-block-start: 1.5em
+      - margin-top: 1.5em
+  #moreFromMozillaCategory #solo-ai
+      - background-image: url("chrome://browser/skin/preferences/solo-ai-logo.svg")
+  #moreFromMozillaCategory .mozilla-product-item
+      + margin-block-start: 30px
+      - margin-top: 30px
+  #noFxaAccount > label:first-child
+      + margin-block-end: 0.6em
+      - margin-bottom: 0.6em
+  #pane-experimental-featureGates > .featureGate:not(.visually-hidden) ~ .featureGate:not(.visually-hidden)
+      + margin-block-start: var(--space-xlarge)
+      - margin-top: var(--space-xlarge)
+  #search-container
+      + inset-block-start: 0
+      + margin-block-end: var(--search-container-margin)
+      - margin-bottom: var(--search-container-margin)
+      + padding-block: var(--page-space-block-start) var(--search-container-padding)
+      - padding-bottom: var(--search-container-padding)
+      - padding-top: var(--page-space-block-start)
+      - top: 0
+  #search-tooltip-container
+      + inset-block-start: 0
+      - top: 0
+  #syncStatusContainer
+      + margin-block-start: 32px
+      - margin-top: 32px
+  #warning-message
+      + margin-block-start: 8px
+      - margin-top: 8px
+  .browser-icon-item[disabled]::after
+      + inset-block-start: 50%
+      - top: 50%
+  .dialogTitleBar
+      + border-block-end: 1px solid var(--border-color)
+      - border-bottom: 1px solid var(--border-color)
+  .fxaMobilePromo
+      + margin-block-end: var(--space-xxlarge)
+      + margin-block-start: 2px !important
+      - margin-bottom: var(--space-xxlarge)
+      - margin-top: 2px !important
+  .indent:not(#browserPrivateEngineSelection) > description
+      + margin-block-start: calc(var(--space-xsmall) * -1)
+      - margin-top: calc(var(--space-xsmall) * -1)
+  .info-box-container.smaller-font-size .info-icon
+      + margin-block-start: 0.3em
+      - margin-top: 0.3em
+  .info-icon
+      + margin-block-start: 0.4em
+      - margin-top: 0.4em
+  .main-content
+      + padding-block-start: 0
+      - padding-top: 0
+  .search-tooltip
+      + margin-block-start: -18px
+      - margin-top: -18px
+  .search-tooltip::after
+      + border-block-start-color: #ffe900
+      - border-top-color: #ffe900
+      + inset-block-start: 100%
+      - top: 100%
+  .search-tooltip::before
+      + border-block-start-color: #d7b600
+      - border-top-color: #d7b600
+      + inset-block-start: 100%
+      - top: 100%
+  .separator
+      + border-block-end: 1px solid var(--border-color)
+      - border-bottom: 1px solid var(--border-color)
+  .subsection-heading
+      + margin-block-end: var(--space-small)
+      - margin-bottom: var(--space-small)
+  .sync-engines-list + hbox
+      + margin-block-start: 0
+      - margin-top: 0
+      + padding-block-start: var(--space-large)
+      - padding-top: var(--space-large)
+  .sync-engines-list > div
+      + margin-block-start: 0
+      - margin-top: 0
+      + padding-block-start: var(--space-large)
+      - padding-top: var(--space-large)
+  .text-link
+      + margin-block-end: 0
+      - margin-bottom: 0
+  .translations-manage-language:first-child
+      + border-block-end: 1px solid var(--border-color)
+      - border-bottom: 1px solid var(--border-color)
+      + margin-block-end: 8px
+      - margin-bottom: 8px
+  description.indent
+      + margin-block-start: calc(var(--space-xsmall) * -1)
+      - margin-top: calc(var(--space-xsmall) * -1)
+  dialog > .sync-engines-list + hbox
+      + padding-block-start: 0
+      - padding-top: 0
+  dialog > .sync-engines-list > div
+      + padding-block-start: 0
+      - padding-top: 0
+  [@media (-moz-platform: macos)] #browserUseBlank
+      + margin-block-start: 10px
+      - margin-top: 10px
+  [@media (-moz-platform: macos)] #browserUseBookmark
+      + margin-block-start: 10px
+      - margin-top: 10px
+  [@media (-moz-platform: macos)] #browserUseCurrent
+      + margin-block-start: 10px
+      - margin-top: 10px
+  [@media (forced-colors: active)] .search-tooltip::after
+      + border-block-start-color: Canvas
+      - border-top-color: Canvas
+  [@media (forced-colors: active)] .search-tooltip::before
+      + border-block-start-color: CanvasText
+      - border-top-color: CanvasText
+  [@media -moz-pref("browser.nova.enabled")] .containers-identity-item
+      - --box-icon-background: var(--identity-fill-tint)
+      - --box-icon-border-radius: var(--border-radius-circle)
+      + --box-icon-start-fill: var(--identity-color)
+      - --box-icon-start-fill: var(--identity-fill-color)
+  [@media not -moz-pref("browser.settings-redesign.enabled")] .subcategory:not([hidden]) ~ .subcategory
+      + border-block-start: 1px solid var(--border-color)
+      - border-top: 1px solid var(--border-color)
+      + padding-block-start: var(--space-xxlarge)
+      - padding-top: var(--space-xxlarge)
+=== browser/themes/shared/preferences/privacy.css  -11 +11
+  #contentBlockingCategories
+      + margin-block-start: 16px
+      - margin-top: 16px
+  #deleteOnCloseNote
+      + margin-block-start: 8px
+      - margin-top: 8px
+  #fpiIncompatibilityWarning
+      + margin-block-start: 16px
+      - margin-top: 16px
+  #rfpIncompatibilityWarning
+      + margin-block-start: 16px
+      - margin-top: 16px
+  .content-blocking-exceptions
+      + border-block-start: 1px solid var(--border-color)
+      - border-top: 1px solid var(--border-color)
+      + padding-block-start: 18px
+      - padding-top: 18px
+  .content-blocking-extra-blocking-desc
+      + inset-block-start: 0.65em
+      - top: 0.65em
+  .content-blocking-warning:not([hidden]) + .content-blocking-warning
+      + margin-block-start: 0
+      - margin-top: 0
+  .extra-information-label
+      + margin-block-start: 18px
+      - margin-top: 18px
+  .privacy-extra-information > .indent
+      + margin-block-end: 18px
+      - margin-bottom: 18px
+  [data-subcategory=trackingprotection]
+      + margin-block-start: 10px
+      - margin-top: 10px
+=== browser/themes/shared/preferences/search.css  -1 +1
+  #addEnginesBox
+      + margin-block-end: 1em
+      - margin-bottom: 1em
+=== browser/themes/shared/preferences/siteDataSettings.css  -1 +1
+  #contentContainer
+      + margin-block-end: 10px
+      - margin-bottom: 10px
+=== browser/themes/shared/sanitizeDialog_v2.css  -2 +3
+  .checkboxWithDescription
+      - padding: 8px 0
+      + padding: var(--space-small) 0
+  .checkboxWithDescription .clearingItemCheckbox
+      + margin-block: 0
+  dialog[inbrowserwindow] groupbox:last-child
+      - margin-block-end: 16px
+      + margin-block: var(--space-small) var(--space-xsmall)
+=== browser/themes/shared/sidebar.css  -15 +42
+  :root
+      - --motion-dur-sidebar-enter: 0.2s
+      - --motion-dur-sidebar-exit: 0.16s
+      - --motion-dur-sidebar-panel-content-fade: 0.13s
+      - --motion-dur-sidebar-panel-enter: 0.23s
+      - --motion-dur-sidebar-panel-exit: 0.19s
+      - --motion-ease-emphasized: cubic-bezier(0.2, 0, 0, 1)
+      - --motion-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1)
+  :root:active-view-transition-type(expand, panel-open, launcher-show)::view-transition-new(tabbrowser-tabbox)
+      + display: none
+  :root:active-view-transition-type(launcher-enter)::view-transition-group(*)
+      - animation-duration: var(--motion-dur-sidebar-enter)
+      + animation-duration: var(--sidebar-motion-duration-enter)
+  :root:active-view-transition-type(launcher-enter, launcher-exit, panel-open, panel-close)::view-transition-group(*)
+      - animation-timing-function: var(--motion-ease-emphasized)
+      + animation-timing-function: var(--sidebar-motion-easing)
+  :root:active-view-transition-type(launcher-exit)::view-transition-group(*)
+      - animation-duration: var(--motion-dur-sidebar-exit)
+      + animation-duration: var(--sidebar-motion-duration-exit)
+  :root:active-view-transition-type(panel-close)::view-transition-group(*)
+      - animation-duration: var(--motion-dur-sidebar-panel-exit)
+      + animation-duration: var(--sidebar-panel-motion-duration-exit)
+  :root:active-view-transition-type(panel-open)::view-transition-group(*)
+      - animation-duration: var(--motion-dur-sidebar-panel-enter)
+      + animation-duration: var(--sidebar-panel-motion-duration-enter)
+  :root:active-view-transition-type(panel-switch)::view-transition-group(*)
+      - animation-duration: var(--motion-dur-sidebar-panel-content-fade)
+      + animation-duration: var(--sidebar-panel-content-motion-duration-fade)
+      - animation-timing-function: var(--motion-ease-standard)
+      + animation-timing-function: var(--sidebar-panel-content-motion-easing-fade)
+  :root[sidebar-expand-on-hover]:active-view-transition-type(launcher-enter, launcher-exit)::view-transition-group(*)
+      + animation-duration: var(--sidebar-expand-on-hover-duration)
+  :root[uidensity=compact]
+      - --sidebar-launcher-button-padding-inline: 2px
+      + --sidebar-launcher-button-padding-inline: 4px
+      + --sidebar-launcher-button-size: calc(var(--icon-size-small) + 2 * var(--toolbarbutton-padding-inner-compact))
+  @keyframes sidebar-content-corner-end-round
+      + (keyframes)
+  @keyframes sidebar-content-corner-end-square
+      + (keyframes)
+  @keyframes sidebar-content-corner-start-round
+      + (keyframes)
+  @keyframes sidebar-content-corner-start-square
+      + (keyframes)
+  [@media -moz-pref("browser.nova.enabled")] :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)::view-transition-image-pair(tabbrowser-tabbox)
+      + animation-duration: inherit
+      + animation-fill-mode: both
+      + animation-timing-function: inherit
+      + border-block-start: var(--border-width) solid var(--sidebar-content-separator-color)
+      + overflow: clip
+  [@media -moz-pref("browser.nova.enabled")] :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)::view-transition-new(tabbrowser-tabbox)
+      + margin-block-start: calc(-1 * var(--border-width))
+  [@media -moz-pref("browser.nova.enabled")] :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)::view-transition-old(tabbrowser-tabbox)
+      + margin-block-start: calc(-1 * var(--border-width))
+  [@media -moz-pref("browser.nova.enabled")] :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square):not([sidebar-positionend])::view-transition-image-pair(tabbrowser-tabbox)
+      + border-inline-start: var(--border-width) solid var(--sidebar-content-separator-color)
+      + border-start-start-radius: var(--border-radius-medium)
+  [@media -moz-pref("browser.nova.enabled")] :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square):not([sidebar-positionend])::view-transition-new(tabbrowser-tabbox)
+      + margin-inline-start: calc(-1 * var(--border-width))
+  [@media -moz-pref("browser.nova.enabled")] :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square):not([sidebar-positionend])::view-transition-old(tabbrowser-tabbox)
+      + margin-inline-start: calc(-1 * var(--border-width))
+  [@media -moz-pref("browser.nova.enabled")] :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square):not([sidebar-positionend]):active-view-transition-type(content-corner-opposite-round)::view-transition-image-pair(tabbrowser-tabbox)
+      + border-inline-end: var(--border-width) solid var(--sidebar-content-separator-color)
+      + border-start-end-radius: var(--border-radius-medium)
+  [@media -moz-pref("browser.nova.enabled")] :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square):not([sidebar-positionend]):active-view-transition-type(content-corner-opposite-round)::view-transition-new(tabbrowser-tabbox)
+      + margin-inline-end: calc(-1 * var(--border-width))
+  [@media -moz-pref("browser.nova.enabled")] :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square):not([sidebar-positionend]):active-view-transition-type(content-corner-opposite-round)::view-transition-old(tabbrowser-tabbox)
+      + margin-inline-end: calc(-1 * var(--border-width))
+  [@media -moz-pref("browser.nova.enabled")] :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square):not([sidebar-positionend]):active-view-transition-type(content-corner-round)::view-transition-image-pair(tabbrowser-tabbox)
+      + animation-name: sidebar-content-corner-start-round
+  [@media -moz-pref("browser.nova.enabled")] :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square):not([sidebar-positionend]):active-view-transition-type(content-corner-square)::view-transition-image-pair(tabbrowser-tabbox)
+      + animation-name: sidebar-content-corner-start-square
+  [@media -moz-pref("browser.nova.enabled")] :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)[sidebar-positionend]::view-transition-image-pair(tabbrowser-tabbox)
+      + border-inline-end: var(--border-width) solid var(--sidebar-content-separator-color)
+      + border-start-end-radius: var(--border-radius-medium)
+  [@media -moz-pref("browser.nova.enabled")] :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)[sidebar-positionend]::view-transition-new(tabbrowser-tabbox)
+      + margin-inline-end: calc(-1 * var(--border-width))
+  [@media -moz-pref("browser.nova.enabled")] :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)[sidebar-positionend]::view-transition-old(tabbrowser-tabbox)
+      + margin-inline-end: calc(-1 * var(--border-width))
+  [@media -moz-pref("browser.nova.enabled")] :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)[sidebar-positionend]:active-view-transition-type(content-corner-opposite-round)::view-transition-image-pair(tabbrowser-tabbox)
+      + border-inline-start: var(--border-width) solid var(--sidebar-content-separator-color)
+      + border-start-start-radius: var(--border-radius-medium)
+  [@media -moz-pref("browser.nova.enabled")] :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)[sidebar-positionend]:active-view-transition-type(content-corner-opposite-round)::view-transition-new(tabbrowser-tabbox)
+      + margin-inline-start: calc(-1 * var(--border-width))
+  [@media -moz-pref("browser.nova.enabled")] :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)[sidebar-positionend]:active-view-transition-type(content-corner-opposite-round)::view-transition-old(tabbrowser-tabbox)
+      + margin-inline-start: calc(-1 * var(--border-width))
+  [@media -moz-pref("browser.nova.enabled")] :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)[sidebar-positionend]:active-view-transition-type(content-corner-round)::view-transition-image-pair(tabbrowser-tabbox)
+      + animation-name: sidebar-content-corner-end-round
+  [@media -moz-pref("browser.nova.enabled")] :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)[sidebar-positionend]:active-view-transition-type(content-corner-square)::view-transition-image-pair(tabbrowser-tabbox)
+      + animation-name: sidebar-content-corner-end-square
+=== browser/themes/shared/tabbrowser/content-area.css  -0 +175
+  #more-actions-button[highlighted]::part(button)
+      + background-color: var(--button-background-color-ghost-hover)
+      + color: var(--button-text-color-ghost-hover)
+  #more-actions-manage-settings
+      + --button-font-weight: normal
+      + --button-padding: var(--space-xsmall) var(--manage-settings-end) var(--space-xsmall) var(--manage-settings-start)
+      + --manage-settings-end: calc(var(--selection-row-switch-inset) + var(--size-item-large) + var(--space-medium))
+      + --manage-settings-start: calc(var(--selection-row-icon-inset) - var(--border-width))
+      + --space-small: var(--selection-row-icon-inset)
+  #more-actions-manage-settings:dir(rtl)
+      + --button-padding: var(--space-xsmall) var(--manage-settings-start) var(--space-xsmall) var(--manage-settings-end)
+  #selection-callout-panel
+      + --panel-background-color: inherit
+      + --panel-border-radius: 20px
+      + --panel-box-shadow-margin: 0px
+      + --panel-box-shadow: none
+      + --panel-padding: var(--selection-callout-caret-room) 0
+      + --panel-text-color: inherit
+      + --selection-callout-caret-room: 16px
+      + --selection-callout-edge-end: var(--color-orange-30)
+      + --selection-callout-edge-fill: var(--panel-background-color)
+      + --selection-callout-edge-start: var(--color-violet-30)
+      + --selection-callout-link-hit-size: 26px
+  #selection-callout-panel .selection-callout-content
+      + display: flex
+      + flex-direction: column
+      + gap: 4px
+  #selection-callout-panel .selection-callout-edge
+      + fill: var(--selection-callout-edge-fill)
+      + stroke-width: 1
+      + stroke: url("#selection-callout-edge")
+  #selection-callout-panel .selection-callout-gradient-end
+      + stop-color: var(--selection-callout-edge-end)
+  #selection-callout-panel .selection-callout-gradient-start
+      + stop-color: var(--selection-callout-edge-start)
+  #selection-callout-panel .selection-callout-mark
+      + height: 39px
+      + width: 39px
+  #selection-callout-panel .selection-callout-mark-column
+      + align-items: center
+      + display: flex
+      + flex-direction: column
+      + flex: none
+  #selection-callout-panel .selection-callout-message
+      + font-size: 13px
+      + line-height: 1.3
+      + margin: 0
+  #selection-callout-panel .selection-callout-more-link
+      + block-size: var(--icon-size)
+      + display: inline-block
+      + font-size: 0
+      + inline-size: var(--icon-size)
+      + margin-inline: 1px
+      + position: relative
+      + vertical-align: middle
+      + z-index: 0
+  #selection-callout-panel .selection-callout-more-link::after
+      + background-color: currentColor
+      + content: ""
+      + inset: 0
+      + mask-image: url("chrome://global/skin/icons/more.svg")
+      + mask-position: center
+      + mask-repeat: no-repeat
+      + mask-size: contain
+      + position: absolute
+  #selection-callout-panel .selection-callout-more-link::before
+      + border-radius: 50%
+      + content: ""
+      + height: var(--selection-callout-link-hit-size)
+      + inset-block-start: calc(50% - var(--selection-callout-link-hit-size) / 2)
+      + inset-inline-start: calc(50% - var(--selection-callout-link-hit-size) / 2)
+      + position: absolute
+      + width: var(--selection-callout-link-hit-size)
+      + z-index: -1
+  #selection-callout-panel .selection-callout-more-link:focus-visible::before
+      + outline: var(--focus-outline)
+  #selection-callout-panel .selection-callout-more-link:hover::before
+      + background-color: var(--button-background-color-ghost-hover)
+  #selection-callout-panel .selection-callout-more-link:hover:active::before
+      + background-color: var(--button-background-color-ghost-active)
+  #selection-callout-panel .selection-callout-new-badge
+      + margin-block-start: calc(var(--space-xsmall) * -1)
+  #selection-callout-panel .selection-callout-row
+      + align-items: center
+      + display: flex
+      + gap: 10px
+  #selection-callout-panel .selection-callout-shape
+      + filter: drop-shadow(0 3px 12px var(--box-shadow-color-lighter-layer-2)) drop-shadow(0 0.375px 1.5px var(--box-shadow-color-lighter-layer-1))
+      + inset-inline-start: 0
+      + overflow: visible
+      + pointer-events: none
+      + position: absolute
+      + top: calc(var(--selection-callout-caret-room) * -1)
+      + z-index: 0
+  #selection-callout-panel .selection-callout-title
+      + font-size: 15px
+      + font-weight: var(--font-weight-semibold)
+      + line-height: 1.25
+      + margin: 0
+  #selection-callout-panel > .panel-subview-body
+      + border-radius: var(--panel-border-radius)
+      + box-sizing: border-box
+      + overflow: visible
+      + padding: 12px 15px
+      + position: relative
+      + width: 288px
+  #selection-callout-panel > .panel-subview-body > :not(.selection-callout-shape)
+      + position: relative
+      + z-index: 1
+  #selection-callout-panel::part(content)
+      + background: transparent
+      + border-radius: 0
+      + border: 0
+      + color: var(--panel-text-color)
+      + overflow: visible
+  #selection-more-actions-panel
+      + --selection-row-icon-inset: calc((var(--size-item-large) - var(--icon-size)) / 2)
+      + --selection-row-switch-inset: calc((var(--size-item-large) - var(--size-item-small)) / 2)
+  #selection-more-actions-panel > .panel-subview-body
+      + gap: 0
+      + padding-block: 0
+  #selection-more-actions-panel moz-toggle
+      + --space-small: var(--selection-row-icon-inset)
+      + border-radius: var(--button-border-radius)
+      + display: flex
+      + flex-direction: column
+      + justify-content: center
+      + min-height: var(--size-item-large)
+      + padding-inline: var(--selection-row-icon-inset) var(--selection-row-switch-inset)
+  #selection-more-actions-panel moz-toggle:hover
+      + background-color: var(--button-background-color-ghost-hover)
+      + color: var(--button-text-color-ghost-hover)
+  #selection-more-actions-panel::part(content)
+      + padding: var(--space-small)
+  #selection-shortcut-action-panel .copy-action-confirmation
+      + align-items: center
+      + block-size: var(--icon-size-xlarge)
+      + display: flex
+      + flex: none
+      + margin-block: 2px
+      + white-space: nowrap
+  #selection-shortcut-action-panel .copy-action-confirmation-icon
+      + -moz-context-properties: fill
+      + background-image: url("chrome://global/skin/icons/check.svg")
+      + background-position: center
+      + background-repeat: no-repeat
+      + background-size: var(--icon-size-default)
+      + block-size: var(--icon-size-xlarge)
+      + display: none
+      + fill: currentColor
+      + flex: none
+      + inline-size: var(--icon-size-xlarge)
+  #selection-shortcut-action-panel .copy-action-confirmation[copied]
+      + background-color: var(--color-accent-primary)
+      + border-radius: var(--border-radius-circle)
+      + color: var(--button-text-color-primary)
+      + font-size: var(--font-size-root)
+      + font-weight: var(--font-weight-semibold)
+      + margin-inline-end: 2px
+      + padding-inline-end: var(--space-medium)
+  #selection-shortcut-action-panel .copy-action-confirmation[copied] .copy-action-confirmation-icon
+      + display: block
+  #selection-shortcut-action-panel .more-actions-separator
+      + align-self: center
+      + background-color: var(--border-color)
+      + height: 18px
+      + margin-inline: var(--space-xsmall)
+      + width: 1px
+  #selection-shortcut-action-panel[copied] #more-actions-button
+      + display: none
+  #selection-shortcut-action-panel[copy-fading]
+      + opacity: 0
+      + transition: opacity 240ms ease-out
+  .more-actions-notice
+      + background-color: var(--background-color-warning)
+      + border-radius: var(--border-radius-large)
+      + box-sizing: border-box
+      + margin: 0 0 var(--space-xsmall)
+      + min-width: 100%
+      + padding: var(--space-small) var(--space-medium)
+      + width: 0
+  .more-actions-notice-chevron
+      + background-color: currentColor
+      + block-size: var(--icon-size-xsmall)
+      + display: inline-block
+      + inline-size: var(--icon-size-xsmall)
+      + mask-image: url("chrome://global/skin/icons/arrow-right-12.svg")
+      + mask-position: center
+      + mask-repeat: no-repeat
+      + mask-size: contain
+      + vertical-align: middle
+  .more-actions-notice-chevron:dir(rtl)
+      + scale: -1 1
+  [@media (-moz-platform: macos)] #selection-callout-panel
+      + -moz-window-shadow: none
+      + appearance: none
+      + background-color: transparent
+  [@media (forced-colors)] #selection-callout-panel
+      + --selection-callout-edge-fill: Canvas
+  [@media (forced-colors)] #selection-callout-panel .selection-callout-edge
+      + stroke: CanvasText
+  [@media (prefers-contrast)] #selection-callout-panel .selection-callout-edge
+      + stroke: var(--border-color)
+  [@media (prefers-reduced-motion: reduce)] #selection-shortcut-action-panel[copy-fading]
+      + transition: none
+  [@media -moz-pref("browser.highlightToSearch.featureGate")] #ask-chat-shortcuts
+      + max-width: 320px
+      + min-width: 240px
+  [@media -moz-pref("browser.highlightToSearch.featureGate")] #ask-chat-shortcuts toolbarbutton.subviewbutton
+      + min-height: var(--size-item-large)
+      + padding-block: 0
+  [@media -moz-pref("browser.highlightToSearch.featureGate")] #selection-more-actions-panel > .panel-subview-body
+      + font: menu
+  [@media -moz-pref("browser.highlightToSearch.featureGate")] #selection-shortcut-action-panel
+      + --panel-subview-body-padding: 1px
+      + --selection-button-size: 36px
+  [@media -moz-pref("browser.highlightToSearch.featureGate")] #selection-shortcut-action-panel #ai-action-button::part(button)::after
+      + margin-inline-start: var(--space-xsmall)
+  [@media -moz-pref("browser.highlightToSearch.featureGate")] #selection-shortcut-action-panel .copy-action-confirmation
+      + block-size: var(--selection-button-size)
+      + margin-block: 1px
+  [@media -moz-pref("browser.highlightToSearch.featureGate")] #selection-shortcut-action-panel .copy-action-confirmation-icon
+      + block-size: var(--selection-button-size)
+      + inline-size: var(--selection-button-size)
+  [@media -moz-pref("browser.highlightToSearch.featureGate")] #selection-shortcut-action-panel moz-button
+      + --button-min-height: var(--selection-button-size)
+      + --button-size-icon: var(--selection-button-size)
+=== browser/themes/shared/tabbrowser/tab-hover-preview.css  -5 +2
+  [@media -moz-pref("browser.nova.enabled")] .tab-preview-container-icon
+      + fill: var(--identity-color)
+      - fill: var(--identity-fill-color)
+  [@media -moz-pref("browser.nova.enabled")] .tab-preview-container-indicator
+      - background-color: var(--identity-fill-tint)
+      - border-radius: var(--border-radius-circle)
+      - padding: var(--space-xxsmall) var(--space-small)
+  [@media -moz-pref("browser.nova.enabled")] .tab-preview-container-label
+      + color: var(--identity-color)
+      - color: var(--identity-fill-color)
+=== browser/themes/shared/tabbrowser/tabs.css  -70 +91
+  #allTabsMenu-groupsView:empty
+      - display: none
+  #pinned-tabs-container[orient=vertical]:-moz-locale-dir(rtl)[overflowing]::part(scrollbox)
+      + mask-position: 0 0, left
+  #pinned-tabs-container[orient=vertical]::part(overflow-end-indicator)
+      - background-image: linear-gradient(to top, transparent 0%, light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.05)))
+      - background-repeat: no-repeat
+      + display: none
+      - height: 16px
+      - margin-block: -16px 0
+      - margin-block: 0 -16px
+      - pointer-events: none
+      - position: relative
+      - transform: scaleY(-1)
+      - z-index: 1
+  #pinned-tabs-container[orient=vertical]::part(overflow-start-indicator)
+      - background-image: linear-gradient(to top, transparent 0%, light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.05)))
+      - background-repeat: no-repeat
+      + display: none
+      - height: 16px
+      - margin-block: 0 -16px
+      - pointer-events: none
+      - position: relative
+      - z-index: 1
+  #pinned-tabs-container[orient=vertical]::part(scrollbox)
+      + --tab-overflow-scrollbar-strip: round(down, env(scrollbar-inline-size) / 2, 1px)
+  #pinned-tabs-container[orient=vertical]:not([scrolledtoend])::part(scrollbox)
+      + --tab-overflow-fade-end: var(--tab-height-with-margin-padding)
+  #pinned-tabs-container[orient=vertical]:not([scrolledtostart])::part(scrollbox)
+      + --tab-overflow-fade-start: var(--tab-height-with-margin-padding)
+  #pinned-tabs-container[orient=vertical][overflowing]::part(scrollbox)
+      + mask-image: linear-gradient(to bottom, transparent, black min(var(--tab-overflow-fade-start), 25%), black max(calc(100% - var(--tab-overflow-fade-end)), 75%), transparent), linear-gradient(black, black)
+      + mask-position: 0 0, right
+      + mask-repeat: no-repeat
+      + mask-size: auto, var(--tab-overflow-scrollbar-strip) 100%
+      + scroll-padding-block: min(var(--tab-height-with-margin-padding), 25%)
+  #tabbrowser-arrowscrollbox[orient=vertical]:-moz-locale-dir(rtl)[overflowing]::part(scrollbox)
+      + mask-position: 0 0, left
+  #tabbrowser-arrowscrollbox[orient=vertical]::part(overflow-end-indicator)
+      - background-image: linear-gradient(to top, transparent 0%, light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.05)))
+      - background-repeat: no-repeat
+      + display: none
+      - height: 16px
+      - margin-block: -16px 0
+      - margin-block: 0 -16px
+      - pointer-events: none
+      - position: relative
+      - transform: scaleY(-1)
+      - z-index: 1
+  #tabbrowser-arrowscrollbox[orient=vertical]::part(overflow-start-indicator)
+      - background-image: linear-gradient(to top, transparent 0%, light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.05)))
+      - background-repeat: no-repeat
+      + display: none
+      - height: 16px
+      - margin-block: 0 -16px
+      - pointer-events: none
+      - position: relative
+      - z-index: 1
+  #tabbrowser-arrowscrollbox[orient=vertical]::part(scrollbox)
+      + --tab-overflow-scrollbar-strip: round(down, env(scrollbar-inline-size) / 2, 1px)
+  #tabbrowser-arrowscrollbox[orient=vertical]:not([scrolledtoend])::part(scrollbox)
+      + --tab-overflow-fade-end: var(--tab-height-with-margin-padding)
+  #tabbrowser-arrowscrollbox[orient=vertical]:not([scrolledtostart])::part(scrollbox)
+      + --tab-overflow-fade-start: var(--tab-height-with-margin-padding)
+  #tabbrowser-arrowscrollbox[orient=vertical][overflowing]::part(scrollbox)
+      + mask-image: linear-gradient(to bottom, transparent, black min(var(--tab-overflow-fade-start), 25%), black max(calc(100% - var(--tab-overflow-fade-end)), 75%), transparent), linear-gradient(black, black)
+      + mask-position: 0 0, right
+      + mask-repeat: no-repeat
+      + mask-size: auto, var(--tab-overflow-scrollbar-strip) 100%
+      + scroll-padding-block: min(var(--tab-height-with-margin-padding), 25%)
+  #tabbrowser-tabs tab-split-view-wrapper
+      - --tab-context-line-block-offset: var(--tab-context-line-split-view-block-offset)
+  #tabbrowser-tabs[orient=vertical]
+      + --tab-height-with-margin-padding: calc(var(--tab-padding-block-start) + var(--tab-padding-block-end) + var(--tab-min-height) + 2 * var(--tab-margin-block))
+  #tabbrowser-tabs[orient=vertical] tab-group > tab-split-view-wrapper > .tabbrowser-tab .tab-group-line
+      - inset-block-end: calc(var(--space-xsmall) * -1)
+      + inset-block-end: calc(var(--split-view-wrapper-padding) * -1)
+      - inset-block-start: calc(var(--space-xsmall) * -2)
+      + inset-block-start: calc(var(--split-view-wrapper-padding) * -2)
+  #tabbrowser-tabs[orient=vertical]:not([expanded])::after
+      + margin-inline-end: calc(var(--tab-margin-inline-inner) + var(--tab-collapsed-scrollbar-extra))
+  :root
+      + --tab-collapsed-scrollbar-extra: 0px
+      - --tab-height-with-margin-padding: calc(5px + var(--tab-min-height) + (2 * var(--tab-margin-block)))
+  [@media (-moz-overlay-scrollbars)] #pinned-tabs-container[orient=vertical]::part(scrollbox)
+      + --tab-overflow-scrollbar-strip: var(--tab-margin-inline-inner)
+  [@media (-moz-overlay-scrollbars)] #tabbrowser-arrowscrollbox[orient=vertical]::part(scrollbox)
+      + --tab-overflow-scrollbar-strip: var(--tab-margin-inline-inner)
+  [@media (-moz-overlay-scrollbars)] #tabbrowser-tabs[expanded] > :root:not([sidebar-expand-on-hover]) #pinned-tabs-container[orient=vertical]::part(scrollbox)
+      + --tab-overflow-scrollbar-strip: calc(var(--tab-container-margin-inline-pinned-expanded) + var(--tab-margin-inline-pinned-expanded))
+  [@media (-moz-platform: macos)] #pinned-tabs-container[orient=vertical]::part(scrollbox)
+      + --tab-overflow-scrollbar-strip: 11px
+  [@media (-moz-platform: macos)] #tabbrowser-arrowscrollbox[orient=vertical]::part(scrollbox)
+      + --tab-overflow-scrollbar-strip: 11px
+  [@media (prefers-reduced-motion: no-preference)] #pinned-tabs-container[orient=vertical]::part(scrollbox)
+      + transition: --tab-overflow-fade-start 150ms ease, --tab-overflow-fade-end 150ms ease
+  [@media (prefers-reduced-motion: no-preference)] #tabbrowser-arrowscrollbox[orient=vertical]::part(scrollbox)
+      + transition: --tab-overflow-fade-start 150ms ease, --tab-overflow-fade-end 150ms ease
+  [@media -moz-pref("browser.nova.enabled")] #pinned-tabs-container[orient=vertical]::part(overflow-end-indicator)
+      - background-image: linear-gradient(to top, transparent, var(--toolbox-background-color))
+      - mask-image: linear-gradient(to right, transparent 8px, black calc(2 * 8px), black calc(100% - 2 * 8px), transparent calc(100% - 8px))
+  [@media -moz-pref("browser.nova.enabled")] #pinned-tabs-container[orient=vertical]::part(overflow-start-indicator)
+      - background-image: linear-gradient(to top, transparent, var(--toolbox-background-color))
+      - mask-image: linear-gradient(to right, transparent 8px, black calc(2 * 8px), black calc(100% - 2 * 8px), transparent calc(100% - 8px))
+  [@media -moz-pref("browser.nova.enabled")] #tabbrowser-arrowscrollbox[orient=vertical]::part(overflow-end-indicator)
+      - background-image: linear-gradient(to top, transparent, var(--toolbox-background-color))
+      - mask-image: linear-gradient(to right, transparent 8px, black calc(2 * 8px), black calc(100% - 2 * 8px), transparent calc(100% - 8px))
+  [@media -moz-pref("browser.nova.enabled")] #tabbrowser-arrowscrollbox[orient=vertical]::part(overflow-start-indicator)
+      - background-image: linear-gradient(to top, transparent, var(--toolbox-background-color))
+      - mask-image: linear-gradient(to right, transparent 8px, black calc(2 * 8px), black calc(100% - 2 * 8px), transparent calc(100% - 8px))
+  [@media -moz-pref("browser.nova.enabled")] #tabbrowser-tabs[orient=horizontal] .tabbrowser-tab[usercontextid] .tab-context-line
+      + border-block: calc(var(--tab-context-line-thickness) / 2) solid transparent
+      + border-radius: var(--tab-context-line-thickness) var(--tab-context-line-thickness) 0 0
+      + height: 0
+  [@media -moz-pref("browser.nova.enabled")] #tabbrowser-tabs[orient=horizontal] .tabbrowser-tab[usercontextid]:not([pinned]) .tab-context-line
+      + inset-block-start: calc(var(--tab-margin-block) + var(--tab-context-line-outer-offset))
+      + inset-inline: var(--tab-context-line-inline-offset)
+  [@media -moz-pref("browser.nova.enabled")] #tabbrowser-tabs[orient=horizontal] tab-split-view-wrapper .tabbrowser-tab[usercontextid]:not([pinned]) .tab-context-line
+      + inset-block-start: calc(var(--tab-margin-block) + var(--tab-context-line-outer-offset) - var(--split-view-tab-strip-inset))
+      + inset-inline: calc(var(--split-view-tab-padding-inline) + var(--tab-context-line-inline-offset))
+  [@media -moz-pref("browser.nova.enabled")] #tabbrowser-tabs[orient=vertical] .tabbrowser-tab[usercontextid]:not([pinned]) .tab-context-line
+      + border-block: none
+      + border-end-end-radius: var(--tab-context-line-thickness)
+      + border-inline: calc(var(--tab-context-line-thickness) / 2) solid transparent
+      + border-radius: 0
+      + border-start-end-radius: var(--tab-context-line-thickness)
+      + height: var(--tab-context-line-short-length)
+      + inset-block: 0
+      + inset-inline-end: calc(var(--tab-margin-inline-inner) + var(--tab-context-line-outer-offset))
+      + margin-block: auto
+      + width: 0
+  [@media -moz-pref("browser.nova.enabled")] #tabbrowser-tabs[orient=vertical] tab-split-view-wrapper .tabbrowser-tab[usercontextid]
+      + overflow-clip-margin: calc(var(--split-view-wrapper-padding) - var(--tab-context-line-outer-offset))
+  [@media -moz-pref("browser.nova.enabled")] #tabbrowser-tabs[orient=vertical] tab-split-view-wrapper .tabbrowser-tab[usercontextid]:not([pinned]) .tab-context-line
+      + inset-inline: auto var(--tab-context-line-outer-offset)
+  [@media -moz-pref("browser.nova.enabled")] #tabbrowser-tabs[orient=vertical] tab-split-view-wrapper[hascontainertab]
+      + padding-inline-end: calc(var(--split-view-wrapper-padding) - var(--tab-context-line-outer-offset))
+  [@media -moz-pref("browser.nova.enabled")] #tabbrowser-tabs[orient=vertical]:not([expanded]) .tabbrowser-tab[usercontextid]:not([pinned], tab-split-view-wrapper *) .tab-context-line
+      + inset-inline: calc(var(--tab-margin-inline-inner) + var(--tab-collapsed-background-width) + var(--tab-context-line-gap)) auto
+  [@media -moz-pref("browser.nova.enabled")] .all-tabs-item > toolbarbutton.all-tabs-container-indicator::before
+      + background-color: transparent
+      - background-color: var(--identity-fill-tint)
+      - border-radius: var(--border-radius-circle)
+      + fill: var(--identity-color)
+      - fill: var(--identity-fill-color)
+  [@media -moz-pref("browser.nova.enabled")] .tabbrowser-tab[usercontextid] .tab-context-line
+      + background: var(--identity-color) border-box border-box
+      + margin: 0
+      + position: absolute
+  [@media -moz-pref("browser.nova.enabled")] .tabbrowser-tab[usercontextid] > .tab-stack > .tab-background > .tab-context-line
+      - background: var(--identity-stroke-color) border-box border-box
+      - border-block: 1px solid transparent
+      - border-radius: var(--border-radius-xsmall)
+      - height: 0
+      - margin-block-start: var(--tab-context-line-block-offset)
+      - margin-inline-start: var(--tab-context-line-inline-offset)
+      - width: calc(100% - 2 * var(--tab-context-line-inline-offset))
+  [@media -moz-pref("browser.nova.enabled")] .tabbrowser-tab[usercontextid][pinned] .tab-context-line
+      + border-block: calc(var(--tab-context-line-thickness) / 2) solid transparent
+      + border-radius: var(--tab-context-line-thickness) var(--tab-context-line-thickness) 0 0
+      + height: 0
+      + inset-block-start: calc(var(--tab-margin-block) + var(--tab-context-line-outer-offset))
+      + inset-inline: 0
+      + margin-inline: auto
+      + width: var(--tab-context-line-short-length)
+  [@media -moz-pref("browser.nova.enabled")] :is(#tabbrowser-tabs[orient=horizontal], :root:not([sidebar-expand-on-hover]) #tabbrowser-tabs[orient=vertical][expanded]) .tabbrowser-tab[usercontextid]:not([visuallyselected], [multiselected], [pinned]) > .tab-stack > .tab-background > .tab-context-line
+      - background-color: transparent
+      - background-image: linear-gradient(to left, transparent, var(--identity-stroke-color) var(--tab-label-mask-size))
+  [@media -moz-pref("browser.nova.enabled")] :is(#tabbrowser-tabs[orient=horizontal], :root:not([sidebar-expand-on-hover]) #tabbrowser-tabs[orient=vertical][expanded]) .tabbrowser-tab[usercontextid]:not([visuallyselected], [multiselected], [pinned]) > .tab-stack > .tab-background > .tab-context-line:-moz-locale-dir(rtl)
+      - background-image: linear-gradient(to right, transparent, var(--identity-stroke-color) var(--tab-label-mask-size))
+  [@media -moz-pref("browser.nova.enabled")] :root
+      - --tab-context-line-block-offset: 3px
+      + --tab-context-line-gap: 2px
+      + --tab-context-line-inline-offset: 8px
+      - --tab-context-line-inline-offset: calc(var(--tab-padding-inline) + 2px)
+      + --tab-context-line-outer-offset: calc(-1 * (var(--tab-context-line-gap) + var(--tab-context-line-thickness)))
+      + --tab-context-line-short-length: 16px
+      - --tab-context-line-split-view-block-offset: 1px
+      + --tab-context-line-thickness: 2px
+  [@media -moz-pref("browser.nova.enabled")] :root[sidebar-expand-on-hover] .tabbrowser-tab[usercontextid] > .tab-stack > .tab-background > .tab-context-line
+      - width: calc(var(--tab-collapsed-background-width) - 2 * var(--tab-context-line-inline-offset))
+  [@media -moz-pref("browser.nova.enabled")] :root[uidensity=compact]
+      + --tab-collapsed-scrollbar-extra: 0px
+      - --tab-context-line-block-offset: 1px
+      - --tab-context-line-split-view-block-offset: 0px
+  [@media -moz-pref("browser.nova.enabled")] :root[uidensity=compact] #pinned-tabs-container[orient=vertical][hascontainertab]
+      + --tab-height-with-margin-padding: calc(var(--tab-padding-block-start) + var(--tab-padding-block-end) + var(--tab-min-height) + 2 * var(--tab-margin-block))
+      + --tab-padding-block-start: calc(-1 * (var(--tab-margin-block) + var(--tab-context-line-outer-offset)))
+  [@media -moz-pref("browser.nova.enabled") @container vertical-tabs-container (min-width: 211px)] :root:not([sidebar-expand-on-hover]) #tabbrowser-tabs[expanded] #tabbrowser-tabs[orient=vertical] tab-split-view-wrapper[hascontainertab]
+      + padding-inline-end: var(--split-view-wrapper-padding)
+  [@media -moz-pref("browser.nova.enabled") @container vertical-tabs-container (min-width: 211px)] :root:not([sidebar-expand-on-hover]) #tabbrowser-tabs[orient=vertical][expanded] tab-split-view-wrapper .tabbrowser-tab[usercontextid] .tab-context-line
+      + border-block: calc(var(--tab-context-line-thickness) / 2) solid transparent
+      + border-inline: none
+      + border-radius: var(--tab-context-line-thickness) var(--tab-context-line-thickness) 0 0
+      + height: 0
+      + inset-block: calc(-1 * (var(--tab-context-line-thickness) + var(--split-view-wrapper-padding))) auto
+      + inset-inline: 0
+      + margin-block: 0
+      + margin-inline: auto
+      + width: var(--tab-context-line-short-length)
+  [@media -moz-pref("browser.nova.enabled") @media -moz-pref("sidebar.verticalTabs")] :root
+      - --tab-context-line-block-offset: 3px
+      - --tab-context-line-inline-offset: var(--tab-padding-inline)
+      - --tab-context-line-split-view-block-offset: 3px
+  [@media -moz-pref("browser.nova.enabled") @media -moz-pref("sidebar.verticalTabs")] :root[uidensity=compact]
+      - --tab-context-line-block-offset: 2px
+      - --tab-context-line-inline-offset: calc(var(--tab-padding-inline) + 1px)
+      - --tab-context-line-split-view-block-offset: 1px
+  [@media -moz-pref("browser.nova.enabled") @media -moz-pref("sidebar.verticalTabs") and (not (-moz-overlay-scrollbars))] :root:not([uidensity=touch])
+      + --tab-collapsed-scrollbar-extra: 2px
+  [@media -moz-pref("browser.nova.enabled") @media not (forced-colors)] .tabbrowser-tab[usercontextid]
+      + --tab-border-color-accent: linear-gradient(96deg, var(--tab-border-color-selected-leading) 20.68%, var(--tab-border-color-selected-trailing) 79.34%)
+      + --tab-border-color-selected-leading: var(--identity-color)
+      + --tab-border-color-selected-trailing: var(--identity-color)
+      + --tab-border-color-selected: var(--identity-color)
+  [@media -moz-pref("browser.nova.enabled") @media not (forced-colors)] .tabbrowser-tab[usercontextid] > .tab-stack > .tab-background[multiselected]
+      + outline-color: var(--identity-color)
+=== browser/themes/shared/toolbarbutton-icons.css  -4 +4
+  :root:not([customizing]) toolbar .toolbarbutton-1[disabled]
+      + color: var(--button-text-color-ghost-disabled)
+  @keyframes fire-button-flame-fade-out
+      - (keyframes)
+  @keyframes fire-button-flame-hide-after-grow
+      + (keyframes)
+  toolbar .toolbarbutton-1:is(#nav-bar-overflow-button, #PanelUI-menu-button)[disabled]
+      + color: var(--button-text-color-ghost-disabled)
+  [@media (forced-colors)] :root:not([customizing]) toolbar .toolbarbutton-1[disabled]
+      - color: var(--button-text-color-disabled)
+  [@media (forced-colors)] toolbar .toolbarbutton-1:is(#nav-bar-overflow-button, #PanelUI-menu-button)[disabled]
+      - color: var(--button-text-color-disabled)
+  [@media not (forced-colors) @media -moz-pref("browser.nova.enabled") @media (prefers-reduced-motion: no-preference)] #fire-button[cui-areatype=toolbar]:not([overflowedItem]):not([disabled]):hover > .toolbarbutton-animatable-box > .fire-button-flame-rest
+      - animation: fire-button-flame-shape 800ms steps(var(--fire-button-flame-frames)), fire-button-flame-fade-out 800ms
+      + animation: fire-button-flame-shape 800ms steps(var(--fire-button-flame-frames)), fire-button-flame-hide-after-grow 800ms
+=== browser/themes/shared/toolbarbuttons.css  -2 +3
+  #PanelUI-menu-button
+      + padding-inline-end: var(--toolbar-end-edge-padding, var(--toolbar-padding-inline))
+      - padding-inline-end: var(--toolbar-padding-inline)
+  .toolbarbutton-1[disabled]
+      + opacity: var(--toolbarbutton-opacity-disabled)
+  :root:not([customizing]) .toolbarbutton-1[disabled]
+      - opacity: var(--toolbarbutton-opacity-disabled)
+  :root[customizing] .toolbarbutton-1[disabled]
+      + opacity: 1
+=== browser/themes/shared/urlbar.css  -5 +9
+  #urlbar-input
+      + --urlbar-overflow-fade-size: 3ch
+  .urlbar-input
+      + min-width: 0
+  .urlbar-input-box
+      - margin-inline-start: var(--urlbar-input-gap)
+      + margin-inline: var(--urlbar-input-gap)
+  .urlbar:not([focused])[textoverflow=both] > .urlbar-input-container > .urlbar-input-box > #urlbar-input
+      - mask-image: linear-gradient(to right, transparent, black 3ch, black calc(100% - 3ch), transparent)
+      + mask-image: linear-gradient(to right, transparent, black var(--urlbar-overflow-fade-size), black calc(100% - var(--urlbar-overflow-fade-size)), transparent)
+  .urlbar:not([focused])[textoverflow=left] > .urlbar-input-container > .urlbar-input-box > #urlbar-input
+      - mask-image: linear-gradient(to right, transparent, black 3ch)
+      + mask-image: linear-gradient(to right, transparent, black var(--urlbar-overflow-fade-size))
+  .urlbar:not([focused])[textoverflow=left][domaindir=rtl] > .urlbar-input-container > .urlbar-input-box > #urlbar-input
+      - mask-image: linear-gradient(to right, transparent var(--urlbar-scheme-size), black calc(var(--urlbar-scheme-size) + 3ch))
+      + mask-image: linear-gradient(to right, transparent var(--urlbar-scheme-size), black calc(var(--urlbar-scheme-size) + var(--urlbar-overflow-fade-size)))
+  .urlbar:not([focused])[textoverflow=right] > .urlbar-input-container > .urlbar-input-box > #urlbar-input
+      - mask-image: linear-gradient(to left, transparent, black 3ch)
+      + mask-image: linear-gradient(to left, transparent, black var(--urlbar-overflow-fade-size))
+  [@media (-moz-platform: macos) and (not -moz-pref("layout.css.anchor-positioning.follows-transforms.enabled"))] .urlbarView:popover-open
+      + max-height: min(calc(100% - var(--urlbarview-joint-background-outset-block) - var(--fullscreen-menubar-shift, 0px)), 100vh)
+      + translate: 0 var(--fullscreen-menubar-shift, 0)
+=== browser/themes/shared/urlbar/view-nova.css  -9 +8
+  .urlbarView-row:is([type=switchtab], [type=remotetab], [type=clipboard]) .urlbarView-action.urlbarView-user-context
+      - background-color: var(--identity-fill-tint)
+      + fill: var(--identity-color)
+      - fill: var(--identity-fill-color)
+  .urlbarView-row:is([type=switchtab], [type=remotetab], [type=clipboard]) .urlbarView-switchToTab-accessory.urlbarView-user-context
+      - background-color: var(--identity-fill-tint)
+      + fill: var(--identity-color)
+      - fill: var(--identity-fill-color)
+  .urlbarView-row:not([selected]) .urlbarView-explanation
+      - color: var(--link-color)
+  .urlbarView-row[is-top-pick]
+      - --urlbarview-icon-border-radius: var(--urlbarview-top-pick-icon-border-radius)
+      - --urlbarview-icon-size: var(--urlbarview-top-pick-icon-size)
+  .urlbarView-row[selected] .urlbarView-row:is([type=switchtab], [type=remotetab], [type=clipboard]) .urlbarView-action.urlbarView-user-context
+      + fill: currentColor
+  .urlbarView-row[selected] .urlbarView-row:is([type=switchtab], [type=remotetab], [type=clipboard]) .urlbarView-switchToTab-accessory.urlbarView-user-context
+      + fill: currentColor
+  .urlbarView-row[top-pick-type=large]
+      + --urlbarview-icon-border-radius: var(--urlbarview-top-pick-icon-border-radius)
+      + --urlbarview-icon-size: var(--urlbarview-top-pick-icon-size)
+  .urlbarView-row[top-pick-type=small]
+      + --urlbarview-icon-border-radius: var(--urlbarview-rich-search-suggestion-icon-border-radius)
+      + --urlbarview-icon-size: var(--urlbarview-rich-search-suggestion-icon-size)
+  [@media not -moz-pref("browser.urlbar.quicksuggest.ampTopPickUseNovaIconSize")] .urlbarView-row[type$=_adm_sponsored][is-top-pick]
+      - --urlbarview-icon-border-radius: var(--urlbarview-rich-search-suggestion-icon-border-radius)
+      - --urlbarview-icon-size: var(--urlbarview-rich-search-suggestion-icon-size)
+=== browser/themes/shared/urlbar/view-proton.css  -1 +0
+  .urlbarView-row:not([selected]) .urlbarView-explanation
+      - color: var(--link-color)
+=== browser/themes/shared/usercontext/container-editor.css  -1 +1
+  [@media -moz-pref("browser.nova.enabled")] .container-editor .color-swatches .userContext-icon
+      + background-color: var(--identity-color)
+      - background-color: var(--identity-stroke-color)
+=== browser/themes/windows/downloads/downloads.css  -3 +0
+  :root
+      - --downloads-item-details-opacity: 0.6
+      - --downloads-item-disabled-opacity: 0.6
+      - --downloads-item-font-size-factor: 0.9
+=== browser/themes/windows/places/organizer.css  -1 +0
+  [@media (forced-colors)] #placesToolbar > toolbarbutton[disabled]
+      - color: var(--button-text-color-disabled)
+=== toolkit/content/widgets/datetimebox.css  -0 +1
+  [@media -moz-pref("dom.forms.retain_focus_on_disabled.enabled")] :host(:disabled:not([readonly])) .datetime-edit-field
+      + -moz-user-focus: normal
+=== toolkit/content/widgets/moz-promo/moz-promo.css  -0 +1
+  :host([dismissable][imagedisplay=padded][imagealignment=end]) ::slotted([slot=image])
+      + margin-inline-end: calc(var(--space-small) + var(--button-size-icon) - var(--promo-padding))
+=== toolkit/content/widgets/panel-list/panel-list.css  -0 +1
+  :host([popover]:not(:popover-open, [showing]))
+      + display: none
+=== toolkit/themes/shared/arrowscrollbox.css  -2 +2
+  toolbarbutton[disabled]
+      + color: var(--button-text-color-ghost-disabled)
+      - fill-opacity: var(--toolbarbutton-opacity-disabled)
+      + opacity: var(--toolbarbutton-opacity-disabled)
+  [@media (forced-colors)] toolbarbutton[disabled]
+      - color: var(--button-text-color-disabled)
+=== toolkit/themes/shared/design-system/dist/tokens-brand.css  -6 +0
+  @import / @layer (in order)
+      was @import url("chrome://global/skin/design-system/tokens-shared.css");
+      was @layer tokens-foundation-brand {...}
+      was @layer tokens-prefers-contrast {...}
+      was @layer tokens-forced-colors {...}
+      was @layer tokens-foundation-brand-nova {...}
+      was @layer tokens-forced-colors-nova {...}
+      now @import url("chrome://global/skin/design-system/tokens-shared.css");
+      now @layer tokens-foundation-brand {...}
+      now @layer tokens-forced-colors {...}
+      now @layer tokens-foundation-brand-nova {...}
+      now @layer tokens-forced-colors-nova {...}
+  [@layer tokens-forced-colors @media (forced-colors)] :host(.anonymous-content-host)
+      - --button-text-color-ghost-disabled: var(--button-text-color-disabled)
+  [@layer tokens-forced-colors @media (forced-colors)] :root
+      - --button-text-color-ghost-disabled: var(--button-text-color-disabled)
+  [@layer tokens-prefers-contrast @media (prefers-contrast)] :host(.anonymous-content-host)
+      - --button-text-color-ghost-disabled: var(--button-text-color-disabled)
+  [@layer tokens-prefers-contrast @media (prefers-contrast)] :root
+      - --button-text-color-ghost-disabled: var(--button-text-color-disabled)
+  [@media -moz-pref("browser.nova.enabled") @layer tokens-forced-colors-nova @media (forced-colors)] :host(.anonymous-content-host)
+      - --button-text-color-ghost-disabled: GrayText
+  [@media -moz-pref("browser.nova.enabled") @layer tokens-forced-colors-nova @media (forced-colors)] :root
+      - --button-text-color-ghost-disabled: GrayText
+=== toolkit/themes/shared/design-system/dist/tokens-platform.css  -4 +4
+  [@layer tokens-browser-theme @media not ((forced-colors) or (-moz-native-theme))] :host(.anonymous-content-host)
+      + --toolbarbutton-icon-fill: light-dark(color-mix(in srgb, currentColor 69%, transparent), currentColor)
+      - --toolbarbutton-icon-fill: light-dark(var(--color-gray-70), var(--color-gray-0))
+  [@layer tokens-browser-theme @media not ((forced-colors) or (-moz-native-theme))] :root:is([theme-in-app], :not([lwtheme]))
+      + --toolbarbutton-icon-fill: light-dark(color-mix(in srgb, currentColor 69%, transparent), currentColor)
+      - --toolbarbutton-icon-fill: light-dark(var(--color-gray-70), var(--color-gray-0))
+  [@media -moz-pref("browser.nova.enabled") @layer tokens-browser-theme-nova @media not ((forced-colors) or (-moz-native-theme))] :host(.anonymous-content-host)
+      - --button-text-color-menu-selected: light-dark(var(--button-text-color-ghost-selected), var(--button-text-color-selected))
+      + --button-text-color-menu-selected: var(--button-text-color-ghost-selected)
+  [@media -moz-pref("browser.nova.enabled") @layer tokens-browser-theme-nova @media not ((forced-colors) or (-moz-native-theme))] :root:is([theme-in-app], :not([lwtheme]))
+      - --button-text-color-menu-selected: light-dark(var(--button-text-color-ghost-selected), var(--button-text-color-selected))
+      + --button-text-color-menu-selected: var(--button-text-color-ghost-selected)
+=== toolkit/themes/shared/design-system/dist/tokens-shared.css  -20 +62
+  [@layer tokens-forced-colors @media (forced-colors)] :host(.anonymous-content-host)
+      + --button-text-color-ghost-disabled: var(--button-text-color-disabled)
+  [@layer tokens-forced-colors @media (forced-colors)] :root
+      + --button-text-color-ghost-disabled: var(--button-text-color-disabled)
+  [@layer tokens-foundation] :host(.anonymous-content-host)
+      + --button-text-color-ghost-active: currentColor
+      - --button-text-color-ghost-active: inherit
+      + --button-text-color-ghost-disabled: currentColor
+      - --button-text-color-ghost-disabled: inherit
+      + --button-text-color-ghost-hover: currentColor
+      - --button-text-color-ghost-hover: inherit
+      + --button-text-color-ghost: currentColor
+      - --button-text-color-ghost: inherit
+      + --motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1)
+      + --motion-easing-standard: cubic-bezier(0.2, 0.8, 0.2, 1)
+      + --panel-motion-duration-enter: 150ms
+      + --panel-motion-duration-exit: 120ms
+      + --panel-motion-duration-fade: 120ms
+      + --panel-motion-easing: var(--motion-easing-emphasized)
+      + --panel-motion-scale: 0.96
+      + --panel-motion-translate-y: -4px
+      + --sidebar-motion-duration-enter: 200ms
+      + --sidebar-motion-duration-exit: 160ms
+      + --sidebar-motion-easing: var(--motion-easing-emphasized)
+      + --sidebar-panel-content-motion-duration-fade: 130ms
+      + --sidebar-panel-content-motion-easing-fade: var(--motion-easing-standard)
+      + --sidebar-panel-motion-duration-enter: 230ms
+      + --sidebar-panel-motion-duration-exit: 190ms
+      + --toolbarbutton-icon-fill: light-dark(color-mix(in srgb, currentColor 69%, transparent), currentColor)
+      - --toolbarbutton-icon-fill: light-dark(var(--color-gray-70), var(--color-gray-0))
+  [@layer tokens-foundation] :root
+      + --button-text-color-ghost-active: currentColor
+      - --button-text-color-ghost-active: inherit
+      + --button-text-color-ghost-disabled: currentColor
+      - --button-text-color-ghost-disabled: inherit
+      + --button-text-color-ghost-hover: currentColor
+      - --button-text-color-ghost-hover: inherit
+      + --button-text-color-ghost: currentColor
+      - --button-text-color-ghost: inherit
+      + --motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1)
+      + --motion-easing-standard: cubic-bezier(0.2, 0.8, 0.2, 1)
+      + --panel-motion-duration-enter: 150ms
+      + --panel-motion-duration-exit: 120ms
+      + --panel-motion-duration-fade: 120ms
+      + --panel-motion-easing: var(--motion-easing-emphasized)
+      + --panel-motion-scale: 0.96
+      + --panel-motion-translate-y: -4px
+      + --sidebar-motion-duration-enter: 200ms
+      + --sidebar-motion-duration-exit: 160ms
+      + --sidebar-motion-easing: var(--motion-easing-emphasized)
+      + --sidebar-panel-content-motion-duration-fade: 130ms
+      + --sidebar-panel-content-motion-easing-fade: var(--motion-easing-standard)
+      + --sidebar-panel-motion-duration-enter: 230ms
+      + --sidebar-panel-motion-duration-exit: 190ms
+      + --toolbarbutton-icon-fill: light-dark(color-mix(in srgb, currentColor 69%, transparent), currentColor)
+      - --toolbarbutton-icon-fill: light-dark(var(--color-gray-70), var(--color-gray-0))
+  [@layer tokens-prefers-contrast @media (prefers-contrast)] :host(.anonymous-content-host)
+      + --button-text-color-ghost-disabled: currentColor
+      + --button-text-color-menu: currentColor
+      + --text-color-deemphasized: currentColor
+      - --text-color-deemphasized: inherit
+  [@layer tokens-prefers-contrast @media (prefers-contrast)] :root
+      + --button-text-color-ghost-disabled: currentColor
+      + --button-text-color-menu: currentColor
+      + --text-color-deemphasized: currentColor
+      - --text-color-deemphasized: inherit
+  [@media -moz-pref("browser.nova.enabled") @layer tokens-forced-colors-nova @media (forced-colors)] :host(.anonymous-content-host)
+      + --button-text-color-menu-active: var(--button-text-color-menu-hover)
+      + --button-text-color-menu: MenuText
+  [@media -moz-pref("browser.nova.enabled") @layer tokens-forced-colors-nova @media (forced-colors)] :root
+      + --button-text-color-menu-active: var(--button-text-color-menu-hover)
+      + --button-text-color-menu: MenuText
+  [@media -moz-pref("browser.nova.enabled") @layer tokens-foundation-nova] :host(.anonymous-content-host)
+      - --button-text-color-menu-active: light-dark(var(--button-text-color-ghost-active), var(--button-text-color-active))
+      + --button-text-color-menu-active: var(--button-text-color-ghost-active)
+      - --button-text-color-menu-disabled: light-dark(var(--button-text-color-ghost-disabled), var(--button-text-color-disabled))
+      + --button-text-color-menu-disabled: var(--button-text-color-ghost-disabled)
+      - --button-text-color-menu-hover: light-dark(var(--button-text-color-ghost-hover), var(--button-text-color-hover))
+      + --button-text-color-menu-hover: var(--button-text-color-ghost-hover)
+      - --button-text-color-menu-selected: light-dark(var(--button-text-color-ghost-selected), var(--button-text-color-selected))
+      + --button-text-color-menu-selected: var(--button-text-color-ghost-selected)
+      + --button-text-color-menu: var(--button-text-color-ghost)
+  [@media -moz-pref("browser.nova.enabled") @layer tokens-foundation-nova] :root
+      - --button-text-color-menu-active: light-dark(var(--button-text-color-ghost-active), var(--button-text-color-active))
+      + --button-text-color-menu-active: var(--button-text-color-ghost-active)
+      - --button-text-color-menu-disabled: light-dark(var(--button-text-color-ghost-disabled), var(--button-text-color-disabled))
+      + --button-text-color-menu-disabled: var(--button-text-color-ghost-disabled)
+      - --button-text-color-menu-hover: light-dark(var(--button-text-color-ghost-hover), var(--button-text-color-hover))
+      + --button-text-color-menu-hover: var(--button-text-color-ghost-hover)
+      - --button-text-color-menu-selected: light-dark(var(--button-text-color-ghost-selected), var(--button-text-color-selected))
+      + --button-text-color-menu-selected: var(--button-text-color-ghost-selected)
+      + --button-text-color-menu: var(--button-text-color-ghost)
+=== toolkit/themes/shared/design-system/storybook/tokens-table.css  -0 +21
+  .motion-preview
+      + align-items: center
+      + background-color: var(--background-color-space-demo)
+      + border-radius: var(--border-radius-small)
+      + display: flex
+      + height: 50px
+      + padding-inline: var(--space-small)
+      + width: 75%
+  .motion-preview .item
+      + animation: motion-preview-slide 1.5s infinite alternate
+      + background-color: var(--background-color-padding-demo)
+      + border-radius: var(--border-radius-circle)
+      + height: var(--size-item-small)
+      + width: var(--size-item-small)
+  .motion-preview .surface
+      + animation: motion-preview-transform 1.5s infinite alternate
+      + background-color: var(--background-color-padding-demo)
+      + border-radius: var(--border-radius-small)
+      + height: var(--size-item-large)
+      + width: 100%
+  @keyframes motion-preview-slide
+      + (keyframes)
+  @keyframes motion-preview-transform
+      + (keyframes)
+  [@media (prefers-reduced-motion: reduce)] .motion-preview .item
+      + animation: none
+  [@media (prefers-reduced-motion: reduce)] .motion-preview .surface
+      + animation: none
+=== toolkit/themes/shared/findbar.css  -2 +6
+  .findbar-find-next[disabled]
+      + border-color: var(--toolbarbutton-outline-color-disabled)
+      + fill: var(--toolbarbutton-icon-fill-disabled)
+      + opacity: var(--toolbarbutton-opacity-disabled)
+  .findbar-find-next[disabled] > .toolbarbutton-icon
+      - opacity: var(--toolbarbutton-opacity-disabled)
+  .findbar-find-previous[disabled]
+      + border-color: var(--toolbarbutton-outline-color-disabled)
+      + fill: var(--toolbarbutton-icon-fill-disabled)
+      + opacity: var(--toolbarbutton-opacity-disabled)
+  .findbar-find-previous[disabled] > .toolbarbutton-icon
+      - opacity: var(--toolbarbutton-opacity-disabled)
+=== toolkit/themes/shared/popup.css  -22 +26
+  .animatable-menupopup
+      + --panel-animation-direction-y: 1
+      + --panel-animation-offset: calc(var(--panel-motion-translate-y) * var(--panel-animation-direction-y))
+      + --panel-animation-origin-x: 100%
+      + --panel-animation-origin-y: 0%
+      + transform-origin: var(--panel-animation-origin-x) var(--panel-animation-origin-y)
+      - transition-timing-function: var(--animation-easing-function), ease-out
+  .animatable-menupopup:dir(rtl)
+      + --panel-animation-origin-x: 0%
+  .animatable-menupopup:is([animate=false], [animate=open])
+      - transition-timing-function: var(--animation-easing-function), ease-in-out
+  .animatable-menupopup:not([animate=false])
+      - transition-duration: 0.18s
+      + transition: transform var(--panel-motion-duration-enter) var(--panel-motion-easing), opacity var(--panel-motion-duration-fade) var(--panel-motion-easing), -moz-window-transform var(--panel-motion-duration-enter) var(--panel-motion-easing), -moz-window-opacity var(--panel-motion-duration-fade) var(--panel-motion-easing)
+  .animatable-menupopup:where([side=bottom])
+      + --panel-animation-direction-y: -1
+      + --panel-animation-origin-y: 100%
+  .animatable-menupopup[animate=cancel]
+      - -moz-window-transform: none
+      - transform: none
+      + transition: transform var(--panel-motion-duration-exit) var(--panel-motion-easing), opacity var(--panel-motion-duration-fade) var(--panel-motion-easing), -moz-window-transform var(--panel-motion-duration-exit) var(--panel-motion-easing), -moz-window-opacity var(--panel-motion-duration-fade) var(--panel-motion-easing)
+  panel[type=arrow]
+      + --panel-animation-direction-y: 1
+      + --panel-animation-offset: calc(var(--panel-motion-translate-y) * var(--panel-animation-direction-y))
+      + --panel-animation-origin-x: 100%
+      + --panel-animation-origin-y: 0%
+      + transform-origin: var(--panel-animation-origin-x) var(--panel-animation-origin-y)
+      - transition-timing-function: var(--animation-easing-function), ease-out
+  panel[type=arrow]:dir(rtl)
+      + --panel-animation-origin-x: 0%
+  panel[type=arrow]:is([animate=false], [animate=open])
+      - transition-timing-function: var(--animation-easing-function), ease-in-out
+  panel[type=arrow]:not([animate=false])
+      - transition-duration: 0.18s
+      + transition: transform var(--panel-motion-duration-enter) var(--panel-motion-easing), opacity var(--panel-motion-duration-fade) var(--panel-motion-easing), -moz-window-transform var(--panel-motion-duration-enter) var(--panel-motion-easing), -moz-window-opacity var(--panel-motion-duration-fade) var(--panel-motion-easing)
+  panel[type=arrow]:where([side=bottom])
+      + --panel-animation-direction-y: -1
+      + --panel-animation-origin-y: 100%
+  panel[type=arrow][animate=cancel]
+      - -moz-window-transform: none
+      - transform: none
+      + transition: transform var(--panel-motion-duration-exit) var(--panel-motion-easing), opacity var(--panel-motion-duration-fade) var(--panel-motion-easing), -moz-window-transform var(--panel-motion-duration-exit) var(--panel-motion-easing), -moz-window-opacity var(--panel-motion-duration-fade) var(--panel-motion-easing)
+  [@media (-moz-platform: macos)] .animatable-menupopup
+      + --panel-animation-direction-y: 0
+      - transition-property: -moz-window-transform, -moz-window-opacity
+  [@media (-moz-platform: macos)] panel[type=arrow]
+      + --panel-animation-direction-y: 0
+      - transition-property: -moz-window-transform, -moz-window-opacity
+  [@media (-moz-platform: macos) @media not (prefers-reduced-motion)] .animatable-menupopup
+      - -moz-window-transform: translateY(-70px)
+      + -moz-window-transform: translateY(var(--panel-animation-offset)) scale(var(--panel-motion-scale))
+  [@media (-moz-platform: macos) @media not (prefers-reduced-motion)] .animatable-menupopup:where([side=bottom])
+      - -moz-window-transform: translateY(70px)
+  [@media (-moz-platform: macos) @media not (prefers-reduced-motion)] panel[type=arrow]
+      - -moz-window-transform: translateY(-70px)
+      + -moz-window-transform: translateY(var(--panel-animation-offset)) scale(var(--panel-motion-scale))
+  [@media (-moz-platform: macos) @media not (prefers-reduced-motion)] panel[type=arrow]:where([side=bottom])
+      - -moz-window-transform: translateY(70px)
+  [@media (not (-moz-platform: macos)) and (not (prefers-reduced-motion))] .animatable-menupopup
+      - transform: translateY(-70px)
+      + transform: translateY(var(--panel-animation-offset)) scale(var(--panel-motion-scale))
+      - transition-property: transform, opacity
+  [@media (not (-moz-platform: macos)) and (not (prefers-reduced-motion))] .animatable-menupopup:where([side=bottom])
+      - transform: translateY(70px)
+  [@media (not (-moz-platform: macos)) and (not (prefers-reduced-motion))] panel[type=arrow]
+      - transform: translateY(-70px)
+      + transform: translateY(var(--panel-animation-offset)) scale(var(--panel-motion-scale))
+      - transition-property: transform, opacity
+  [@media (not (-moz-platform: macos)) and (not (prefers-reduced-motion))] panel[type=arrow]:where([side=bottom])
+      - transform: translateY(70px)
+=== toolkit/themes/shared/popupnotification.css  -0 +1
+  .popup-notification-description-second-name
+      + word-break: break-all
+=== toolkit/themes/shared/toolbarbutton.css  -1 +2
+  toolbarbutton:where([disabled])
+      - color: GrayText
+      + color: var(--button-text-color-ghost-disabled)
+      + opacity: var(--button-opacity-disabled)

@@ -1,0 +1,19 @@
+# browser.urlbar.unifiedSearchButton.always
+## files mentioning it (2)
+   browser/app/profile/firefox.js
+   browser/themes/shared/urlbar.css
+## CSS, pref on: 3 identifiers, 2 used by CCSS
+   .searchmode-switcher                          css/generalui/searchbar_glassplus_indicator_hidden.css css/locationbar/urlbar_searchmode_switcher_hidden.css
+   .urlbar                                       css/generalui/nova_classic_appearance.css css/generalui/searchbar_glassplus_indicator_hidden.css
+## CSS, pref off: 7 identifiers, 4 used by CCSS
+   #identity-box                                 css/buttons/icons_custom_icons_fx88.css css/buttons/icons_custom_icons_fx88_colorized.css css/locationbar/ac_popup_megabar_compact_results.css css/locationbar/identitybox_colors.css …+9
+   #tracking-protection-icon-container           css/locationbar/icons_colorized.css css/locationbar/identitybox_colors.css css/locationbar/identitybox_padlock_icon_arrow.css css/locationbar/identitybox_padlock_icon_classic.css …+6
+   #urlbar                                       css/buttons/custom_backforward_connected.css css/buttons/custom_backforward_connected_to_location_bar.css css/buttons/icons_custom_icons_fx88.css css/buttons/icons_custom_icons_fx88_colorized.css …+34
+   .urlbar                                       css/generalui/nova_classic_appearance.css css/generalui/searchbar_glassplus_indicator_hidden.css
+## CSS, either way (another condition decides): 0 identifiers, 0 used by CCSS
+## JS in those files: 0 identifiers, 0 used by CCSS
+## blocks that depend on another condition too (1)
+   browser/themes/shared/urlbar.css (off): off: -moz-pref("browser.urlbar.searchModeSwitcher.featureGate") or -moz-pref("browser.urlbar.scotchBonnet.enableOverride")
+## identifiers only on the pref-on side or in its JS that CCSS does not use (1):
+   .searchmode-switcher-content
+

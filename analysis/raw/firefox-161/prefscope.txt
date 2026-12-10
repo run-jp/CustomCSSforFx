@@ -1,0 +1,920 @@
+# sidebar.revamp
+## files mentioning it (21)
+   browser/app/profile/firefox.js
+   browser/base/content/browser-sets.js
+   browser/base/content/browser.js
+   browser/base/content/webext-panels.css
+   browser/base/content/webext-panels.js
+   browser/components/ProfileDataUpgrader.sys.mjs
+   browser/components/aboutwelcome/content/aboutwelcome.bundle.js
+   browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.bundle.js
+   browser/components/customizableui/CustomizableUI.sys.mjs
+   browser/components/customizableui/CustomizableWidgets.sys.mjs
+   browser/components/customizableui/ToolbarContextMenu.sys.mjs
+   browser/components/genai/GenAI.sys.mjs
+   browser/components/genai/chat.css
+   browser/components/genai/chat.js
+   browser/components/sidebar/SidebarManager.sys.mjs
+   browser/components/sidebar/browser-sidebar.js
+   browser/themes/shared/browser-colors.css
+   browser/themes/shared/sidebar.css
+   browser/themes/shared/tabbrowser/content-area.css
+   browser/themes/shared/toolbarbutton-icons.css
+   toolkit/components/messaging-system/lib/SpecialMessageActions.sys.mjs
+## CSS, pref on: 10 identifiers, 10 used by CCSS
+   #navigator-toolbox                            css/appbutton/appbutton_in_titlebar.css css/appbutton/appbutton_in_titlebar_autocolor.css css/appbutton/appbutton_in_titlebar_autocolor57p.css css/appbutton/appbutton_in_titlebar_icon_only.css …+56
+   #sidebar                                      css/generalui/nova_classic_appearance.css css/generalui/sidebar_appearance_dark.css css/generalui/sidebar_appearance_dark_v2.css css/generalui/sidebar_appearance_grey.css …+5
+   #sidebar-box                                  css/generalui/nova_classic_appearance.css css/generalui/sidebar_header_icons_colorized.css css/generalui/sidebar_header_lwtheme.css css/generalui/sidebar_show_on_hover.css …+1
+   #sidebar-button                               css/buttons/custom_backforward_connected_to_location_bar.css css/buttons/icons_colorized.css css/buttons/icons_custom_icons.css css/buttons/icons_custom_icons_crystal.css …+18
+   #sidebar-panel-header                         css/generalui/nova_classic_appearance.css css/generalui/sidebar_appearance_dark.css css/generalui/sidebar_appearance_dark_v2.css css/generalui/sidebar_appearance_grey.css …+1
+   #sidebar-splitter                             css/generalui/nova_classic_appearance.css
+   #tabbrowser-tabbox                            css/generalui/nova_classic_appearance.css
+   .browserContainer                             css/generalui/findbar_close_at_findbars_start.css css/generalui/findbar_compact.css css/generalui/findbar_on_top.css css/generalui/nova_classic_appearance.css …+3
+   .sidebar-browser-stack                        css/generalui/nova_classic_appearance.css css/generalui/sidebar_appearance_dark.css css/generalui/sidebar_appearance_dark_v2.css css/generalui/sidebar_appearance_grey.css …+1
+   .sidebar-splitter                             css/generalui/nova_classic_appearance.css
+## CSS, pref off: 5 identifiers, 5 used by CCSS
+   #sidebar-box                                  css/generalui/nova_classic_appearance.css css/generalui/sidebar_header_icons_colorized.css css/generalui/sidebar_header_lwtheme.css css/generalui/sidebar_show_on_hover.css …+1
+   #sidebar-button                               css/buttons/custom_backforward_connected_to_location_bar.css css/buttons/icons_colorized.css css/buttons/icons_custom_icons.css css/buttons/icons_custom_icons_crystal.css …+18
+   #sidebar-container                            css/generalui/nova_classic_appearance.css css/generalui/sidebar_show_on_hover.css
+   #sidebar-panel-header                         css/generalui/nova_classic_appearance.css css/generalui/sidebar_appearance_dark.css css/generalui/sidebar_appearance_dark_v2.css css/generalui/sidebar_appearance_grey.css …+1
+   .sidebar-splitter                             css/generalui/nova_classic_appearance.css
+## CSS, either way (another condition decides): 1 identifiers, 0 used by CCSS
+## JS in those files: 14 identifiers, 6 used by CCSS
+   #browser                                      css/generalui/nova_classic_appearance.css css/tabs/tabs_below_main_content.css css/toolbars/addonbar_move_bookmarks_toolbar_to_bottom.css
+   #sidebar-container                            css/generalui/nova_classic_appearance.css css/generalui/sidebar_show_on_hover.css
+   #sidebar-header                               css/generalui/sidebar_appearance_dark.css css/generalui/sidebar_appearance_dark_v2.css css/generalui/sidebar_appearance_grey.css css/generalui/sidebar_appearance_grey_v2.css …+3
+   #sidebar-switcher-megalist                    css/generalui/sidebar_header_icons.css css/generalui/sidebar_header_icons_colorized.css
+   #tabbrowser-tabbox                            css/generalui/nova_classic_appearance.css
+   .panel-subview-body                           css/buttons/buttons_on_navbar_aero_appearance.css css/generalui/nova_classic_appearance.css css/generalui/overflow_menu_horizontal_remove_text.css css/generalui/popup_compact_menus.css …+1
+## blocks that depend on another condition too (9)
+   browser/components/genai/chat.css (both): on: -moz-pref("sidebar.visibility", "hide-launcher")
+   browser/themes/shared/browser-colors.css (off): off: not ((forced-colors) or (-moz-native-theme))
+   browser/themes/shared/sidebar.css (on): on: not -moz-pref("sidebar.visibility", "hide-launcher")
+   browser/themes/shared/sidebar.css (on): on: not -moz-pref("sidebar.visibility", "hide-launcher") and -moz-pref("browser.nova.enabled")
+   browser/themes/shared/tabbrowser/content-area.css (on): on: not -moz-pref("browser.nova.enabled") and -moz-pref("sidebar.position_start")
+   browser/themes/shared/tabbrowser/content-area.css (on): on: not -moz-pref("browser.nova.enabled") and not -moz-pref("sidebar.position_start")
+   browser/themes/shared/tabbrowser/content-area.css (on): on: not -moz-pref("browser.nova.enabled")
+   browser/themes/shared/toolbarbutton-icons.css (on): on: -moz-pref("sidebar.verticalTabs")
+   browser/themes/shared/toolbarbutton-icons.css (on): on: -moz-pref("sidebar.verticalTabs")
+## identifiers only on the pref-on side or in its JS that CCSS does not use (8):
+   #customizationMenuSeparator #mainKeyset #sidebarRevampSeparator #toolbar-context-customize-sidebar #toolbar-context-toggle-vertical-tabs #webext-panels-browser .customize-context-moveToPanel .customize-context-removeFromToolbar
+
+# browser.profiles.enabled
+## files mentioning it (5)
+   browser/app/profile/firefox.js
+   browser/components/asrouter/modules/ASRouterTargeting.sys.mjs
+   browser/components/backup/resources/PreferencesBackupResource.sys.mjs
+   browser/components/migration/FirefoxSelectableProfileMigrator.sys.mjs
+   browser/components/profiles/SelectableProfileService.sys.mjs
+## CSS, pref on: 0 identifiers, 0 used by CCSS
+## CSS, pref off: 0 identifiers, 0 used by CCSS
+## CSS, either way (another condition decides): 0 identifiers, 0 used by CCSS
+## JS in those files: 0 identifiers, 0 used by CCSS
+## identifiers only on the pref-on side or in its JS that CCSS does not use (0):
+   
+
+# security.certerrors.felt-privacy-v1
+## files mentioning it (4)
+   browser/app/profile/firefox.js
+   toolkit/content/net-error-card.mjs
+   toolkit/modules/RemotePageAccessManager.sys.mjs
+   toolkit/themes/shared/aboutNetError.css
+## CSS, pref on: 6 identifiers, 1 used by CCSS
+   .container                                    css/aboutlogins/aboutlogins_alternative_appearance.css css/aboutlogins/aboutlogins_alternative_appearance_aero.css css/generalui/notification_old_size.css css/generalui/nova_classic_appearance_content.css
+## CSS, pref off: 0 identifiers, 0 used by CCSS
+## CSS, either way (another condition decides): 0 identifiers, 0 used by CCSS
+## JS in those files: 0 identifiers, 0 used by CCSS
+## blocks that depend on another condition too (7)
+   toolkit/themes/shared/aboutNetError.css (on): on: (max-width: 640px)
+   toolkit/themes/shared/aboutNetError.css (on): on: (max-width: 640px)
+   toolkit/themes/shared/aboutNetError.css (on): on: (max-width: 480px)
+   toolkit/themes/shared/aboutNetError.css (on): on: (max-width: 320px)
+   toolkit/themes/shared/aboutNetError.css (on): on: not -moz-pref("browser.netError.illustration.enabled")
+   toolkit/themes/shared/aboutNetError.css (on): on: (max-width: 640px)
+   toolkit/themes/shared/aboutNetError.css (on): on: (max-width: 640px)
+## identifiers only on the pref-on side or in its JS that CCSS does not use (5):
+   #viewCertificate .felt-privacy-body .felt-privacy-container .img-container .no-connection
+
+# browser.theme.native-theme
+## files mentioning it (5)
+   browser/actors/ThemePickerChild.sys.mjs
+   browser/actors/ThemePickerParent.sys.mjs
+   browser/modules/BrowserUsageTelemetry.sys.mjs
+   toolkit/content/widgets/theme-picker/theme-picker-direct-controller.mjs
+   toolkit/mozapps/extensions/content/components/native-theme-colors-checkbox.mjs
+## CSS, pref on: 0 identifiers, 0 used by CCSS
+## CSS, pref off: 0 identifiers, 0 used by CCSS
+## CSS, either way (another condition decides): 0 identifiers, 0 used by CCSS
+## JS in those files: 0 identifiers, 0 used by CCSS
+## identifiers only on the pref-on side or in its JS that CCSS does not use (0):
+   
+
+# browser.urlbar.trustPanel.featureGate
+## files mentioning it (6)
+   browser/app/profile/firefox.js
+   browser/base/content/browser-siteProtections.js
+   browser/components/preferences/config/privacy.mjs
+   browser/themes/shared/identity-block/identity-block.css
+   browser/themes/shared/urlbar.css
+   browser/tools/mozscreenshots/controlCenter/browser_controlCenter.js
+## CSS, pref on: 25 identifiers, 12 used by CCSS
+   #identity-box                                 css/buttons/icons_custom_icons_fx88.css css/buttons/icons_custom_icons_fx88_colorized.css css/locationbar/ac_popup_megabar_compact_results.css css/locationbar/identitybox_colors.css …+9
+   #identity-icon-box                            css/locationbar/identitybox_padlock_icon_hidden.css css/locationbar/urlbar_background_color.css
+   #tracking-protection-icon-container           css/locationbar/icons_colorized.css css/locationbar/identitybox_colors.css css/locationbar/identitybox_padlock_icon_arrow.css css/locationbar/identitybox_padlock_icon_classic.css …+6
+   #trust-icon-container                         css/buttons/icons_custom_icons_fx88.css css/buttons/icons_custom_icons_fx88_colorized.css css/locationbar/identitybox_colors.css css/locationbar/identitybox_padlock_icon_arrow.css …+7
+   #trust-label                                  css/locationbar/identitybox_labels_hidden.css
+   #urlbar                                       css/buttons/custom_backforward_connected.css css/buttons/custom_backforward_connected_to_location_bar.css css/buttons/icons_custom_icons_fx88.css css/buttons/icons_custom_icons_fx88_colorized.css …+34
+   .chickletShown                                css/locationbar/identitybox_padlock_icon_hidden.css
+   .chromeUI                                     css/locationbar/identitybox_colors.css css/locationbar/identitybox_labels_hidden.css
+   .extensionPage                                css/buttons/icons_custom_icons_fx88.css css/buttons/icons_custom_icons_fx88_colorized.css css/locationbar/identitybox_colors.css css/locationbar/identitybox_labels_hidden.css
+   .insecure                                     css/buttons/icons_custom_icons_fx88.css css/buttons/icons_custom_icons_fx88_colorized.css css/locationbar/identitybox_colors.css css/locationbar/identitybox_padlock_icon_arrow.css …+4
+   .secure                                       css/buttons/icons_custom_icons_fx88.css css/buttons/icons_custom_icons_fx88_colorized.css css/locationbar/identitybox_colors.css css/locationbar/identitybox_padlock_icon_arrow.css …+4
+   .urlbar-input-container                       css/buttons/icons_custom_icons_fx88.css css/buttons/icons_custom_icons_fx88_colorized.css css/generalui/nova_classic_appearance.css css/locationbar/icons_colorized.css …+7
+## CSS, pref off: 0 identifiers, 0 used by CCSS
+## CSS, either way (another condition decides): 0 identifiers, 0 used by CCSS
+## JS in those files: 0 identifiers, 0 used by CCSS
+## blocks that depend on another condition too (9)
+   browser/themes/shared/identity-block/identity-block.css (on): on: (prefers-reduced-motion: no-preference)
+   browser/themes/shared/identity-block/identity-block.css (on): on: (width < 800px)
+   browser/themes/shared/identity-block/identity-block.css (on): on: (prefers-reduced-motion: reduce)
+   browser/themes/shared/identity-block/identity-block.css (on): on: (prefers-reduced-motion: no-preference)
+   browser/themes/shared/identity-block/identity-block.css (on): on: (prefers-reduced-motion: no-preference)
+   browser/themes/shared/identity-block/identity-block.css (on): on: (prefers-reduced-motion: no-preference) and (width >= 800px)
+   browser/themes/shared/urlbar.css (both): off: -moz-pref("sidebar.verticalTabs")
+   browser/themes/shared/urlbar.css (both): on: (max-width: 770px); off: -moz-pref("sidebar.verticalTabs") and (max-width: 770px)
+   browser/themes/shared/urlbar.css (both): on: (max-width: 550px); off: -moz-pref("sidebar.verticalTabs") and (max-width: 550px)
+## identifiers only on the pref-on side or in its JS that CCSS does not use (13):
+   #trust-icon #trust-icon-tracker-count-longform #trust-icon-tracker-count-longform-wrapper #trust-icon-tracker-count-shortform #trust-icon-tracker-count-shortform-wrapper .breach-animating .breached .entry-page .file .has-blocked-trackers .inactive .scanning .warning
+
+# browser.search.widget.new
+## files mentioning it (9)
+   browser/app/profile/firefox.js
+   browser/base/content/browser-init.js
+   browser/components/search/SearchUIUtils.sys.mjs
+   browser/components/search/content/searchbar.js
+   browser/components/uitour/UITour.sys.mjs
+   browser/components/urlbar/UrlbarPrefs.sys.mjs
+   browser/components/urlbar/content/SearchbarInput.mjs
+   browser/components/urlbar/content/SmartbarInput.mjs
+   browser/themes/shared/urlbar.css
+## CSS, pref on: 1 identifiers, 1 used by CCSS
+   #searchbar                                    css/generalui/increase_ui_font_size.css css/generalui/nova_classic_appearance.css css/generalui/searchbar_go_button_hidden.css css/locationbar/compact_mode_reduce_fontsize.css …+8
+## CSS, pref off: 1 identifiers, 1 used by CCSS
+   #searchbar-new                                css/generalui/increase_ui_font_size.css css/generalui/searchbar_go_button_hidden.css css/locationbar/compact_mode_reduce_fontsize.css css/locationbar/icons_colorized.css …+7
+## CSS, either way (another condition decides): 0 identifiers, 0 used by CCSS
+## JS in those files: 6 identifiers, 6 used by CCSS
+   #searchbar                                    css/generalui/increase_ui_font_size.css css/generalui/nova_classic_appearance.css css/generalui/searchbar_go_button_hidden.css css/locationbar/compact_mode_reduce_fontsize.css …+8
+   #searchbar-new                                css/generalui/increase_ui_font_size.css css/generalui/searchbar_go_button_hidden.css css/locationbar/compact_mode_reduce_fontsize.css css/locationbar/icons_colorized.css …+7
+   #star-button-box                              css/locationbar/icons_colorized.css css/locationbar/starbutton_alternative_icon.css css/locationbar/starbutton_alternative_icon_v2.css
+   .searchbar-search-button                      css/generalui/searchbar_glassplus_indicator_hidden.css
+   .searchbar-textbox                            css/generalui/increase_ui_font_size.css css/generalui/nova_classic_appearance.css css/generalui/searchbar_go_button_hidden.css css/locationbar/compact_mode_reduce_fontsize.css …+2
+   .searchmode-switcher                          css/generalui/searchbar_glassplus_indicator_hidden.css css/locationbar/urlbar_searchmode_switcher_hidden.css
+## identifiers only on the pref-on side or in its JS that CCSS does not use (0):
+   
+
+# browser.tabs.splitView.enabled
+## files mentioning it (5)
+   browser/app/profile/firefox.js
+   browser/base/content/nsContextMenu.sys.mjs
+   browser/components/tabbrowser/content/tab-context-menu.js
+   browser/components/tabbrowser/content/tab.mjs
+   toolkit/components/messaging-system/lib/SpecialMessageActions.sys.mjs
+## CSS, pref on: 0 identifiers, 0 used by CCSS
+## CSS, pref off: 0 identifiers, 0 used by CCSS
+## CSS, either way (another condition decides): 0 identifiers, 0 used by CCSS
+## JS in those files: 7 identifiers, 0 used by CCSS
+## identifiers only on the pref-on side or in its JS that CCSS does not use (7):
+   #context-openlinkincontainertab #context_addNote #context_editNote #context_moveTabToSplitView #context_reloadTab #context_reverseSplitView #context_separateSplitView
+
+# browser.nova.enabled
+## files mentioning it (134)
+   browser/app/profile/firefox.js
+   browser/base/content/browser.js
+   browser/components/aboutwelcome/content/aboutwelcome.css
+   browser/components/aboutwelcome/modules/AboutWelcomeDefaults.sys.mjs
+   browser/components/aiwindow/ui/components/ai-action-confirmation/ai-action-confirmation.css
+   browser/components/aiwindow/ui/components/ai-chat-card/ai-chat-card.css
+   browser/components/aiwindow/ui/components/ai-chat-content/ai-chat-content.css
+   browser/components/aiwindow/ui/components/ai-chat-content/chat-assistant-citations/chat-assistant-citations.css
+   browser/components/aiwindow/ui/components/ai-chat-content/chat-assistant-footer/applied-memories-button.css
+   browser/components/aiwindow/ui/components/ai-chat-content/chat-assistant-footer/assistant-message-footer.css
+   browser/components/aiwindow/ui/components/ai-chat-message/ai-chat-message.css
+   browser/components/aiwindow/ui/components/ai-chat-table/ai-chat-table.css
+   browser/components/aiwindow/ui/components/ai-clarifying-question/ai-clarifying-question.css
+   browser/components/aiwindow/ui/components/ai-grouped-chip-container/ai-grouped-chip-container.css
+   browser/components/aiwindow/ui/components/ai-window/ai-window.css
+   browser/components/aiwindow/ui/components/aitab-page/aitab-list/aitab-list.css
+   browser/components/aiwindow/ui/components/aitab-page/aitab-table/aitab-table.css
+   browser/components/aiwindow/ui/components/input-cta/input-cta.css
+   browser/components/aiwindow/ui/components/input-model-select/input-model-select.css
+   browser/components/aiwindow/ui/components/smartwindow-chip/smartwindow-chip.css
+   browser/components/aiwindow/ui/components/smartwindow-footer/smartwindow-footer.css
+   browser/components/aiwindow/ui/components/smartwindow-heading/smartwindow-heading.css
+   browser/components/aiwindow/ui/components/smartwindow-history-menu/smartwindow-history-menu.css
+   browser/components/aiwindow/ui/components/smartwindow-panel-list/smartwindow-panel-list.css
+   browser/components/aiwindow/ui/components/smartwindow-promo/smartwindow-promo.css
+   browser/components/aiwindow/ui/components/smartwindow-prompts/smartwindow-prompts.css
+   browser/components/aiwindow/ui/components/website-chip-container/website-chip-container.css
+   browser/components/aiwindow/ui/content/ai-window-content.css
+   browser/components/aiwindow/ui/content/ai-window-shared.css
+   browser/components/aiwindow/ui/content/firstrun.css
+   browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css
+   browser/components/asrouter/content/components/menu-message/menu-message.css
+   browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs
+   browser/components/contextualidentity/content/container-select.css
+   browser/components/contextualidentity/content/usercontext.css
+   browser/components/controlcenter/content/components/breach-alert-panel.css
+   browser/components/customizableui/CustomizableUI.sys.mjs
+   browser/components/customizableui/content/panelUI.js
+   browser/components/extensions/extension-popup-panel.css
+   browser/components/firefoxview/SyncedTabsController.sys.mjs
+   browser/components/firefoxview/chats.mjs
+   browser/components/firefoxview/firefox-view-synced-tabs-error-handler.sys.mjs
+   browser/components/firefoxview/firefoxview.css
+   browser/components/firefoxview/fxview-empty-state.css
+   browser/components/firefoxview/history.mjs
+   browser/components/firefoxview/opentabs-tab-row.css
+   browser/components/firefoxview/recentlyclosed.mjs
+   browser/components/ipprotection/content/ipprotection-content.css
+   browser/components/ipprotection/content/ipprotection-status-box.css
+   browser/components/multilineeditor/multiline-editor.css
+   browser/components/preferences/config/appearance.mjs
+   browser/components/privatebrowsing/content/aboutPrivateBrowsing.js
+   browser/components/profiles/ProfilesParent.sys.mjs
+   browser/components/profiles/SelectableProfileService.sys.mjs
+   browser/components/search/SearchUIUtils.sys.mjs
+   browser/components/sidebar/sidebar-bookmark-list.css
+   browser/components/sidebar/sidebar-customize.css
+   browser/components/sidebar/sidebar-history.mjs
+   browser/components/sidebar/sidebar-main.css
+   browser/components/sidebar/sidebar-opentabs-preview.css
+   browser/components/sidebar/sidebar-opentabs.css
+   browser/components/sidebar/sidebar-pins-promo.css
+   browser/components/sidebar/sidebar-pins-promo.mjs
+   browser/components/sidebar/sidebar-tab-list.css
+   browser/components/sidebar/sidebar-tab-row.css
+   browser/components/sidebar/sidebar.css
+   browser/components/tabbrowser/content/tab-bar-visibility.js
+   browser/components/tabbrowser/content/tab-hover-preview.mjs
+   browser/components/tabbrowser/content/tabgroup-menu.js
+   browser/components/urlbar/UrlbarNewTabComponentRegistrant.sys.mjs
+   browser/components/urlbar/UrlbarPrefs.sys.mjs
+   browser/components/urlbar/content/SearchModeSwitcher.mjs
+   browser/components/urlbar/content/SmartbarInput.mjs
+   browser/components/urlbar/content/UrlbarInputBase.mjs
+   browser/components/urlbar/content/UrlbarView.mjs
+   browser/extensions/newtab/css/activity-stream.css
+   browser/extensions/newtab/css/nova/activity-stream.css
+   browser/extensions/newtab/lib/PrefsFeed.sys.mjs
+   browser/modules/BrowserUsageTelemetry.sys.mjs
+   browser/modules/UIDensityTelemetry.sys.mjs
+   browser/themes/osx/browser.css
+   browser/themes/shared/browser-colors.css
+   browser/themes/shared/browser-shared.css
+   browser/themes/shared/controlcenter/panel.css
+   browser/themes/shared/customizableui/panelUI-shared.css
+   browser/themes/shared/downloads/downloads.inc.css
+   browser/themes/shared/downloads/progressmeter.css
+   browser/themes/shared/preferences/preferences.css
+   browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css
+   browser/themes/shared/sidebar.css
+   browser/themes/shared/smartbar.css
+   browser/themes/shared/smartwindowGroupTabs.css
+   browser/themes/shared/tabbrowser/content-area.css
+   browser/themes/shared/tabbrowser/tab-groups-list.css
+   browser/themes/shared/tabbrowser/tab-hover-preview.css
+   browser/themes/shared/tabbrowser/tab.tokens.css
+   browser/themes/shared/tabbrowser/tabs.css
+   browser/themes/shared/toolbarbutton-icons.css
+   browser/themes/shared/urlbar.css
+   browser/themes/shared/urlbar/dynamic-results.css
+   browser/themes/shared/urlbar/urlbar.tokens.css
+   browser/themes/shared/urlbar/urlbarview.tokens.css
+   browser/themes/shared/urlbar/variables.css
+   browser/themes/shared/urlbar/view.css
+   browser/themes/shared/usercontext/container-editor.css
+   browser/themes/windows/browser.css
+   toolkit/components/contextualidentity/ContextualIdentityService.sys.mjs
+   toolkit/components/pdfjs/content/web/viewer.css
+   toolkit/components/satchel/megalist/content/megalist.css
+   toolkit/content/widgets/infobar.css
+   toolkit/content/widgets/moz-badge/moz-badge.tokens.css
+   toolkit/content/widgets/moz-input-color/moz-input-color.tokens.css
+   toolkit/content/widgets/moz-message-bar/moz-message-bar.tokens.css
+   toolkit/content/widgets/moz-page-nav/moz-page-nav.tokens.css
+   toolkit/content/widgets/moz-promo/moz-promo.tokens.css
+   toolkit/content/widgets/moz-select/moz-select.tokens.css
+   toolkit/content/widgets/moz-toggle/moz-toggle.tokens.css
+   toolkit/content/widgets/panel-list/panel-item.tokens.css
+   toolkit/content/widgets/panel-list/panel-list.tokens.css
+   toolkit/modules/LightweightThemeConsumer.sys.mjs
+   toolkit/modules/RemotePageAccessManager.sys.mjs
+   toolkit/mozapps/extensions/content/aboutaddons-utils.mjs
+   toolkit/mozapps/extensions/content/aboutaddons.css
+   toolkit/mozapps/extensions/content/components/addons-promo.css
+   toolkit/mozapps/extensions/internal/ThemesBundledLocalization.sys.mjs
+   toolkit/themes/shared/design-system/config/helpers/general/override-identifiers.mjs
+   toolkit/themes/shared/design-system/config/helpers/nova-newtab-format/newtab-file-header.mjs
+   toolkit/themes/shared/design-system/dist/tokens-brand.css
+   toolkit/themes/shared/design-system/dist/tokens-platform.css
+   toolkit/themes/shared/design-system/dist/tokens-shared.css
+   toolkit/themes/shared/design-system/src/panel.css
+   toolkit/themes/shared/design-system/src/toolbar.css
+   toolkit/themes/shared/findbar.css
+   toolkit/themes/shared/pictureinpicture/player.css
+## CSS, pref on: 348 identifiers, 154 used by CCSS
+   #TabsToolbar                                  config/color_variables_transparent.css config/custom_tab_color_settings.css css/appbutton/appbutton_in_titlebar.css css/appbutton/appbutton_in_titlebar_icon_only.css …+46
+   #ai-window-switch-ai                          css/generalui/nova_classic_appearance.css
+   #ai-window-switch-classic                     css/generalui/nova_classic_appearance.css
+   #ai-window-toggle                             css/generalui/nova_classic_appearance.css
+   #appMenu-addon-banners                        css/generalui/nova_classic_appearance.css
+   #appMenu-fxa-label2                           css/appbutton/appbutton_popup_icons.css css/appbutton/appbutton_popup_icons_colorized.css css/generalui/nova_classic_appearance.css
+   #appMenu-fxa-status2                          css/appbutton/appbutton_popup_sync_hidden.css css/generalui/nova_classic_appearance.css css/generalui/popup_compact_menus.css css/generalui/popup_items_hover_appearance_aero.css …+1
+   #appMenu-mainView                             css/generalui/nova_classic_appearance.css
+   #appMenu-menu-message                         css/generalui/nova_classic_appearance.css
+   #appMenu-nova-fxa-label                       css/generalui/nova_classic_appearance.css
+   #appMenu-popup                                css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css css/generalui/popup_compact_menus.css css/generalui/popup_menus_space_before_label.css
+   #appMenu-update-banner                        css/generalui/nova_classic_appearance.css
+   #browser                                      css/generalui/nova_classic_appearance.css css/tabs/tabs_below_main_content.css css/toolbars/addonbar_move_bookmarks_toolbar_to_bottom.css
+   #downloadsPanel-blockedSubview                css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   #downloadsPanel-blockedSubview-buttons        css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   #empty-addons-message                         css/generalui/nova_classic_appearance_content.css
+   #empty-addons-promo                           css/generalui/nova_classic_appearance_content.css
+   #expand-on-hover                              css/generalui/nova_classic_appearance_extra.css
+   #fire-button                                  css/generalui/nova_classic_appearance.css
+   #firefox-view-button                          css/buttons/firefox_view_button_alternative_icon.css css/buttons/firefox_view_button_hidden.css css/buttons/icons_colorized.css css/generalui/nova_classic_appearance.css …+6
+   #hide-sidebar                                 css/generalui/nova_classic_appearance_extra.css
+   #info-body                                    css/generalui/nova_classic_appearance_content.css
+   #navigator-toolbox                            css/appbutton/appbutton_in_titlebar.css css/appbutton/appbutton_in_titlebar_autocolor.css css/appbutton/appbutton_in_titlebar_autocolor57p.css css/appbutton/appbutton_in_titlebar_icon_only.css …+56
+   #notifications-toolbar                        css/generalui/nova_classic_appearance.css
+   #pinned-tabs-container                        css/generalui/nova_classic_appearance.css css/tabs/classic_squared_tabs.css css/tabs/classic_squared_tabs_australized.css css/tabs/default_tabs_photon.css …+3
+   #searchbar                                    css/generalui/increase_ui_font_size.css css/generalui/nova_classic_appearance.css css/generalui/searchbar_go_button_hidden.css css/locationbar/compact_mode_reduce_fontsize.css …+8
+   #selection-shortcut-action-panel              css/generalui/nova_classic_appearance.css
+   #sidebar                                      css/generalui/nova_classic_appearance.css css/generalui/sidebar_appearance_dark.css css/generalui/sidebar_appearance_dark_v2.css css/generalui/sidebar_appearance_grey.css …+5
+   #sidebar-box                                  css/generalui/nova_classic_appearance.css css/generalui/sidebar_header_icons_colorized.css css/generalui/sidebar_header_lwtheme.css css/generalui/sidebar_show_on_hover.css …+1
+   #sidebar-container                            css/generalui/nova_classic_appearance.css css/generalui/sidebar_show_on_hover.css
+   #sidebar-launcher-splitter                    css/generalui/nova_classic_appearance.css
+   #sidebar-panel-header                         css/generalui/nova_classic_appearance.css css/generalui/sidebar_appearance_dark.css css/generalui/sidebar_appearance_dark_v2.css css/generalui/sidebar_appearance_grey.css …+1
+   #sidebar-splitter                             css/generalui/nova_classic_appearance.css
+   #sidebar-tools-and-extensions-splitter        css/generalui/nova_classic_appearance.css
+   #tab-group-suggestion-button                  css/generalui/nova_classic_appearance.css
+   #tab-group-suggestions-container              css/generalui/nova_classic_appearance.css
+   #tab-group-suggestions-optin-container        css/generalui/nova_classic_appearance.css
+   #tab-group-suggestions-separator              css/generalui/nova_classic_appearance_extra.css
+   #tab-preview-panel                            css/generalui/nova_classic_appearance.css
+   #tabbrowser-tabbox                            css/generalui/nova_classic_appearance.css
+   #tabbrowser-tabpanels                         css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   #tabbrowser-tabs                              config/custom_tab_color_settings.css css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css css/tabs/alltabs_button_only_visible_in_overflow_mode.css …+16
+   #tabgroup-panel-content                       css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   #trustpanel-blocker-section                   css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   #trustpanel-graphic-image                     css/generalui/nova_classic_appearance.css
+   #trustpanel-graphic-image-legacy              css/generalui/nova_classic_appearance_extra.css
+   #trustpanel-graphic-section                   css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   #trustpanel-graphic-section-text              css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   #trustpanel-insecure-section                  css/generalui/nova_classic_appearance.css
+   #trustpanel-popup                             css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   #userContext-icons                            css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   #userContext-indicator                        css/generalui/nova_classic_appearance.css
+   #userContext-label                            css/generalui/nova_classic_appearance.css
+   #vertical-pinned-tabs-splitter                css/generalui/nova_classic_appearance.css
+   .PanelUI-subView                              css/generalui/nova_classic_appearance.css css/generalui/popup_compact_menus.css css/generalui/popup_menus_space_before_label.css
+   .actions-list                                 css/generalui/nova_classic_appearance.css
+   .addon-banner-item                            css/generalui/nova_classic_appearance.css
+   .addon-card-message                           css/generalui/nova_classic_appearance_content.css
+   .ai-window-switch-description                 css/generalui/nova_classic_appearance.css
+   .all-tabs-container-indicator                 css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   .all-tabs-item                                css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   .amo-link-container                           css/generalui/nova_classic_appearance_content.css
+   .appMenu-update-banner-pulse-ring             css/generalui/nova_classic_appearance.css
+   .appMenu-update-banner-text                   css/generalui/nova_classic_appearance.css
+   .appMenu-update-banner-title                  css/generalui/nova_classic_appearance.css
+   .browserContainer                             css/generalui/findbar_close_at_findbars_start.css css/generalui/findbar_compact.css css/generalui/findbar_on_top.css css/generalui/nova_classic_appearance.css …+3
+   .card                                         css/aboutaddons/addonlists_compact.css css/aboutaddons/addonlists_compact_more_compact.css css/aboutaddons/addonlists_only_show_buttons_on_hover.css css/aboutaddons/addonlists_show_buttons_instead_of_menu_popup.css …+4
+   .color-swatches                               css/generalui/nova_classic_appearance.css
+   .container                                    css/aboutlogins/aboutlogins_alternative_appearance.css css/aboutlogins/aboutlogins_alternative_appearance_aero.css css/generalui/notification_old_size.css css/generalui/nova_classic_appearance_content.css
+   .container-editor                             css/generalui/nova_classic_appearance.css
+   .containers-identity-item                     css/generalui/nova_classic_appearance_content.css
+   .deck-selected                                css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   .dialogOverlay                                css/generalui/nova_classic_appearance.css
+   .downloadProgress                             css/generalui/nova_classic_appearance.css
+   .downloadsPanel-blockedSubview-image          css/generalui/nova_classic_appearance_extra.css
+   .downloadsPanel-blockedSubview-title-box      css/generalui/nova_classic_appearance.css
+   .footer-button                                css/generalui/nova_classic_appearance.css
+   .fxview-tab-row-container-indicator           css/generalui/nova_classic_appearance.css
+   .group-preview-button                         css/generalui/nova_classic_appearance_extra.css
+   .info                                         css/generalui/nova_classic_appearance_content.css
+   .info-border                                  css/generalui/nova_classic_appearance_content.css
+   .infobar                                      css/generalui/notification_old_size.css css/generalui/nova_classic_appearance_extra.css
+   .logo                                         css/aboutaddons/addons_manager_alternative_appearance_compact_categories.css css/generalui/nova_classic_appearance_content.css
+   .logo-and-wordmark                            css/generalui/nova_classic_appearance_content.css
+   .main                                         css/generalui/nova_classic_appearance_content_extra.css
+   .main-content                                 css/aboutpreferences/preferences_alternative_appearance.css css/aboutpreferences/preferences_alternative_appearance_v2.css
+   .medium-top-margin                            css/generalui/nova_classic_appearance.css
+   .menuitem-iconic                              css/generalui/context_bfrsb_labels_with_icons.css css/generalui/context_bfrsb_labels_without_icons.css css/generalui/nova_classic_appearance.css css/generalui/popup_compact_menus.css …+1
+   .notabs                                       css/generalui/nova_classic_appearance_extra.css
+   .notificationbox-stack                        css/generalui/nova_classic_appearance_extra.css
+   .nova-subheader                               css/generalui/nova_classic_appearance_content.css
+   .nova-tagline                                 css/generalui/nova_classic_appearance_content.css
+   .panel-banner-item                            css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   .panel-footer                                 css/generalui/nova_classic_appearance.css
+   .panel-header                                 css/buttons/unified_extensions_button_popup_icons_only.css css/buttons/unified_extensions_button_popup_icons_only_horizontal.css css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   .panel-subview-body                           css/buttons/buttons_on_navbar_aero_appearance.css css/generalui/nova_classic_appearance.css css/generalui/overflow_menu_horizontal_remove_text.css css/generalui/popup_compact_menus.css …+1
+   .panel-view-body-unscrollable                 css/generalui/nova_classic_appearance.css
+   .preview-row                                  css/generalui/nova_classic_appearance.css
+   .private                                      css/generalui/nova_classic_appearance_content.css
+   .private-browsing-indicator-with-label        css/generalui/nova_classic_appearance.css css/generalui/private_mode_indicator_hidden.css css/tabs/tabs_below_titlebar_above_navigation_toolbar.css
+   .proton-zap                                   css/generalui/nova_classic_appearance.css
+   .reusable-relay-masks                         css/generalui/nova_classic_appearance.css
+   .select-option-icon                           css/generalui/nova_classic_appearance.css
+   .selected                                     css/aboutlogins/aboutlogins_alternative_appearance.css css/generalui/nova_classic_appearance.css
+   .separator                                    css/aboutnewtab/dark_appearance.css
+   .sidebar-browser-stack                        css/generalui/nova_classic_appearance.css css/generalui/sidebar_appearance_dark.css css/generalui/sidebar_appearance_dark_v2.css css/generalui/sidebar_appearance_grey.css …+1
+   .sidebar-panel                                css/generalui/nova_classic_appearance.css
+   .sidebar-splitter                             css/generalui/nova_classic_appearance.css
+   .smartbar                                     css/generalui/nova_classic_appearance.css
+   .split-view-panel                             css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   .split-view-splitter                          css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   .subviewbutton                                css/buttons/buttons_on_bookmarks_toolbar_aero_appearance.css css/buttons/buttons_on_bookmarks_toolbar_aero_appearance_items.css css/buttons/buttons_on_bookmarks_toolbar_classic_appearance.css css/buttons/buttons_on_bookmarks_toolbar_classic_appearance_dark.css …+20
+   .subviewbutton-back                           css/generalui/nova_classic_appearance.css
+   .swatch                                       css/generalui/nova_classic_appearance.css
+   .swgt-group-icon                              css/generalui/nova_classic_appearance.css
+   .tab-background                               css/generalui/nova_classic_appearance.css css/tabs/classic_squared_tabs.css css/tabs/classic_squared_tabs_australized.css css/tabs/default_tabs_enhanced.css …+5
+   .tab-close-button                             css/buttons/icons_colorized.css css/generalui/close_icon_firefox3.css css/generalui/close_icon_gchrome.css css/generalui/close_icon_red.css …+16
+   .tab-context-line                             css/generalui/nova_classic_appearance.css css/tabs/default_tabs_no_tab_line.css css/tabs/default_tabs_photon.css css/tabs/default_tabs_photon_alt.css …+2
+   .tab-group-editor-mode-create                 css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   .tab-group-editor-name                        css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   .tab-group-editor-panel                       css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   .tab-group-editor-swatch                      css/generalui/nova_classic_appearance.css
+   .tab-group-editor-swatches                    css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   .tab-group-icon                               css/generalui/nova_classic_appearance.css
+   .tab-group-icon-closed                        css/generalui/nova_classic_appearance.css
+   .tab-group-icon-collapsed                     css/generalui/nova_classic_appearance.css
+   .tab-group-label                              css/generalui/nova_classic_appearance.css
+   .tab-group-label-container                    css/generalui/nova_classic_appearance.css css/tabs/default_tabs_no_tab_line.css
+   .tab-group-label-hover-highlight              css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   .tab-group-line                               css/generalui/nova_classic_appearance.css css/tabs/default_tabs_no_tab_line.css
+   .tab-group-overflow-count                     css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   .tab-group-overflow-count-container           css/generalui/nova_classic_appearance.css css/tabs/default_tabs_no_tab_line.css
+   .tab-group-row-icon                           css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   .tab-icon-overlay                             css/generalui/nova_classic_appearance.css css/tabs/classic_squared_tabs.css css/tabs/classic_squared_tabs_australized.css css/tabs/tab_audio_icon.css …+1
+   .tab-preview-container-icon                   css/generalui/nova_classic_appearance.css
+   .tab-preview-container-label                  css/generalui/nova_classic_appearance.css
+   .tab-stack                                    css/generalui/nova_classic_appearance.css css/tabs/classic_squared_tabs.css css/tabs/classic_squared_tabs_australized.css css/tabs/default_tabs_enhanced.css …+4
+   .tabbrowser-tab                               config/custom_tab_color_settings.css config/custom_tab_text_settings.css css/generalui/close_icon_firefox3.css css/generalui/close_icon_gchrome.css …+44
+   .toolbarbutton-animatable-box                 css/buttons/buttons_on_navbar_squared_buttons.css css/buttons/icons_colorized.css css/buttons/icons_custom_icons.css css/buttons/icons_custom_icons_crystal.css …+18
+   .toolbarbutton-badge-stack                    css/appbutton/appbutton_in_titlebar.css css/appbutton/appbutton_in_titlebar_icon_only.css css/appbutton/appbutton_on_navbar_color_aurora.css css/appbutton/appbutton_on_navbar_color_autocolor.css …+35
+   .toolbarbutton-icon                           config/custom_tab_color_settings.css css/appbutton/appbutton_in_titlebar.css css/appbutton/appbutton_in_titlebar_icon_only.css css/appbutton/appbutton_in_titlebar_icon_only_browser_logo.css …+84
+   .toolbarbutton-text                           css/appbutton/appbutton_in_titlebar.css css/appbutton/appbutton_in_titlebar_icon_only.css css/appbutton/appbutton_on_navbar_color_aurora.css css/appbutton/appbutton_on_navbar_color_autocolor.css …+33
+   .tools-overflow                               css/generalui/nova_classic_appearance.css
+   .trustpanel-card-content                      css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   .trustpanel-card-main                         css/generalui/nova_classic_appearance_extra.css
+   .trustpanel-graphic-inner                     css/generalui/nova_classic_appearance.css
+   .trustpanel-header                            css/generalui/nova_classic_appearance.css
+   .update-postponed-bar                         css/generalui/nova_classic_appearance_content.css
+   .urlbar                                       css/generalui/nova_classic_appearance.css css/generalui/searchbar_glassplus_indicator_hidden.css
+   .urlbar-background                            css/buttons/custom_backforward_connected_to_location_bar.css css/generalui/nova_classic_appearance.css css/locationbar/megabar_disable_openviewonfocus.css css/locationbar/megabar_expanding_breakout_disabled.css …+4
+   .urlbarView                                   css/generalui/nova_classic_appearance.css css/locationbar/ac_popup_firefox_background_logo.css css/locationbar/ac_popup_megabar_compact_results.css css/locationbar/ac_popup_megabar_result_highlighting_aero.css …+11
+   .urlbarView-row                               css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css css/locationbar/ac_popup_megabar_compact_results.css css/locationbar/ac_popup_megabar_result_highlighting_aero.css …+10
+   .userContext-icon                             css/generalui/nova_classic_appearance.css
+   .wordmark                                     css/generalui/nova_classic_appearance_content.css
+## CSS, pref off: 82 identifiers, 61 used by CCSS
+   #PanelUI-ipprotection                         css/generalui/nova_classic_appearance.css
+   #ai-window-switch-ai                          css/generalui/nova_classic_appearance.css
+   #ai-window-switch-classic                     css/generalui/nova_classic_appearance.css
+   #ai-window-toggle                             css/generalui/nova_classic_appearance.css
+   #appMenu-fxa-label2                           css/appbutton/appbutton_popup_icons.css css/appbutton/appbutton_popup_icons_colorized.css css/generalui/nova_classic_appearance.css
+   #appMenu-fxa-status2                          css/appbutton/appbutton_popup_sync_hidden.css css/generalui/nova_classic_appearance.css css/generalui/popup_compact_menus.css css/generalui/popup_items_hover_appearance_aero.css …+1
+   #downloadsListBox                             css/generalui/nova_classic_appearance.css
+   #downloadsPanel-blockedSubview-buttons        css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   #downloadsPanel-blockedSubview-details1       css/generalui/nova_classic_appearance.css
+   #downloadsPanel-blockedSubview-details2       css/generalui/nova_classic_appearance.css
+   #downloadsPanel-blockedSubview-title          css/generalui/nova_classic_appearance.css
+   #ipprotection-experiment-badge                css/generalui/nova_classic_appearance.css
+   #ipprotection-header-content                  css/generalui/nova_classic_appearance.css
+   #searchbar                                    css/generalui/increase_ui_font_size.css css/generalui/nova_classic_appearance.css css/generalui/searchbar_go_button_hidden.css css/locationbar/compact_mode_reduce_fontsize.css …+8
+   #sidebar-box                                  css/generalui/nova_classic_appearance.css css/generalui/sidebar_header_icons_colorized.css css/generalui/sidebar_header_lwtheme.css css/generalui/sidebar_show_on_hover.css …+1
+   #sidebar-container                            css/generalui/nova_classic_appearance.css css/generalui/sidebar_show_on_hover.css
+   #tabbrowser-tabbox                            css/generalui/nova_classic_appearance.css
+   #tabbrowser-tabs                              config/custom_tab_color_settings.css css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css css/tabs/alltabs_button_only_visible_in_overflow_mode.css …+16
+   .addon-card-message                           css/generalui/nova_classic_appearance_content.css
+   .ai-window-switch-description                 css/generalui/nova_classic_appearance.css
+   .all-tabs-close-button                        css/generalui/nova_classic_appearance.css
+   .bookmark-folder-label                        css/generalui/nova_classic_appearance.css
+   .browserContainer                             css/generalui/findbar_close_at_findbars_start.css css/generalui/findbar_compact.css css/generalui/findbar_on_top.css css/generalui/nova_classic_appearance.css …+3
+   .browserSidebarContainer                      css/generalui/nova_classic_appearance.css
+   .close-icon                                   css/aboutpreferences/preferences_alternative_appearance.css css/aboutpreferences/preferences_alternative_appearance_v2.css css/generalui/close_icon_firefox3.css css/generalui/close_icon_gchrome.css …+10
+   .container                                    css/aboutlogins/aboutlogins_alternative_appearance.css css/aboutlogins/aboutlogins_alternative_appearance_aero.css css/generalui/notification_old_size.css css/generalui/nova_classic_appearance_content.css
+   .dialogOverlay                                css/generalui/nova_classic_appearance.css
+   .downloadButton                               css/generalui/nova_classic_appearance.css
+   .extensions                                   css/generalui/nova_classic_appearance.css
+   .findbar-closebutton                          css/generalui/findbar_close_at_findbars_start.css css/generalui/findbar_on_top.css css/generalui/nova_classic_appearance.css
+   .findbar-find-next                            css/generalui/nova_classic_appearance.css
+   .findbar-find-previous                        css/generalui/nova_classic_appearance.css
+   .findbar-textbox                              css/generalui/findbar_on_top.css css/generalui/nova_classic_appearance.css
+   .private-browsing-indicator-button            css/generalui/nova_classic_appearance.css css/generalui/private_mode_indicator_hidden.css css/tabs/tabs_below_titlebar_above_navigation_toolbar.css
+   .recentlyclosed                               css/generalui/nova_classic_appearance_content_extra.css
+   .responsive-mode                              css/generalui/nova_classic_appearance.css
+   .searchmode-switcher-panel-list               css/generalui/nova_classic_appearance_extra.css
+   .sidebar-splitter                             css/generalui/nova_classic_appearance.css
+   .smartbar                                     css/generalui/nova_classic_appearance.css
+   .tab-audio-button                             css/generalui/nova_classic_appearance.css css/tabs/tab_audio_icon.css css/tabs/tab_audio_icon_colorized.css css/tabs/tab_audio_icon_favicon_hidden.css …+1
+   .tab-background                               css/generalui/nova_classic_appearance.css css/tabs/classic_squared_tabs.css css/tabs/classic_squared_tabs_australized.css css/tabs/default_tabs_enhanced.css …+5
+   .tab-close-button                             css/buttons/icons_colorized.css css/generalui/close_icon_firefox3.css css/generalui/close_icon_gchrome.css css/generalui/close_icon_red.css …+16
+   .tab-content                                  config/custom_tab_color_settings.css css/generalui/nova_classic_appearance.css css/tabs/classic_squared_tabs.css css/tabs/classic_squared_tabs_australized.css …+10
+   .tab-context-line                             css/generalui/nova_classic_appearance.css css/tabs/default_tabs_no_tab_line.css css/tabs/default_tabs_photon.css css/tabs/default_tabs_photon_alt.css …+2
+   .tab-group-editor-name                        css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   .tab-group-editor-panel                       css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   .tab-group-label                              css/generalui/nova_classic_appearance.css
+   .tab-group-label-hover-highlight              css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   .tab-group-line                               css/generalui/nova_classic_appearance.css css/tabs/default_tabs_no_tab_line.css
+   .tab-stack                                    css/generalui/nova_classic_appearance.css css/tabs/classic_squared_tabs.css css/tabs/classic_squared_tabs_australized.css css/tabs/default_tabs_enhanced.css …+4
+   .tabbrowser-tab                               config/custom_tab_color_settings.css config/custom_tab_text_settings.css css/generalui/close_icon_firefox3.css css/generalui/close_icon_gchrome.css …+44
+   .toolbarbutton-badge-stack                    css/appbutton/appbutton_in_titlebar.css css/appbutton/appbutton_in_titlebar_icon_only.css css/appbutton/appbutton_on_navbar_color_aurora.css css/appbutton/appbutton_on_navbar_color_autocolor.css …+35
+   .toolbarbutton-icon                           config/custom_tab_color_settings.css css/appbutton/appbutton_in_titlebar.css css/appbutton/appbutton_in_titlebar_icon_only.css css/appbutton/appbutton_in_titlebar_icon_only_browser_logo.css …+84
+   .update-postponed-bar                         css/generalui/nova_classic_appearance_content.css
+   .urlbar                                       css/generalui/nova_classic_appearance.css css/generalui/searchbar_glassplus_indicator_hidden.css
+   .urlbar-background                            css/buttons/custom_backforward_connected_to_location_bar.css css/generalui/nova_classic_appearance.css css/locationbar/megabar_disable_openviewonfocus.css css/locationbar/megabar_expanding_breakout_disabled.css …+4
+   .urlbar-input                                 css/generalui/nova_classic_appearance.css
+   .urlbar-input-container                       css/buttons/icons_custom_icons_fx88.css css/buttons/icons_custom_icons_fx88_colorized.css css/generalui/nova_classic_appearance.css css/locationbar/icons_colorized.css …+7
+   .urlbarView-dynamic-calculator-action         css/generalui/nova_classic_appearance.css
+   .urlbarView-dynamic-unitConversion-action     css/generalui/nova_classic_appearance.css
+   .urlbarView-results                           css/generalui/nova_classic_appearance.css css/locationbar/ac_popup_megabar_result_separator.css css/locationbar/ac_popup_megabar_title_and_url_50percent_width.css css/locationbar/ac_popup_megabar_title_and_url_two_lines.css …+2
+## CSS, either way (another condition decides): 1 identifiers, 1 used by CCSS
+   #navigator-toolbox                            css/appbutton/appbutton_in_titlebar.css css/appbutton/appbutton_in_titlebar_autocolor.css css/appbutton/appbutton_in_titlebar_autocolor57p.css css/appbutton/appbutton_in_titlebar_icon_only.css …+56
+## JS in those files: 23 identifiers, 13 used by CCSS
+   #TabsToolbar                                  config/color_variables_transparent.css config/custom_tab_color_settings.css css/appbutton/appbutton_in_titlebar.css css/appbutton/appbutton_in_titlebar_icon_only.css …+46
+   #appMenu_helpSwitchDevice                     css/appbutton/appbutton_popup_icons.css css/appbutton/appbutton_popup_icons_colorized.css
+   #info-body                                    css/generalui/nova_classic_appearance_content.css
+   #info-title                                   css/generalui/nova_classic_appearance_content.css
+   .nova-subheader                               css/generalui/nova_classic_appearance_content.css
+   .panel-banner-item                            css/generalui/nova_classic_appearance.css css/generalui/nova_classic_appearance_extra.css
+   .searchmode-switcher-panel-description        css/generalui/nova_classic_appearance_extra.css
+   .sidebar-placesTree                           css/generalui/sidebar_appearance_dark_v2.css css/generalui/sidebar_appearance_grey_v2.css
+   .urlbar-input                                 css/generalui/nova_classic_appearance.css
+   .urlbar-input-container                       css/buttons/icons_custom_icons_fx88.css css/buttons/icons_custom_icons_fx88_colorized.css css/generalui/nova_classic_appearance.css css/locationbar/icons_colorized.css …+7
+   .urlbarView                                   css/generalui/nova_classic_appearance.css css/locationbar/ac_popup_firefox_background_logo.css css/locationbar/ac_popup_megabar_compact_results.css css/locationbar/ac_popup_megabar_result_highlighting_aero.css …+11
+   .urlbarView-results                           css/generalui/nova_classic_appearance.css css/locationbar/ac_popup_megabar_result_separator.css css/locationbar/ac_popup_megabar_title_and_url_50percent_width.css css/locationbar/ac_popup_megabar_title_and_url_two_lines.css …+2
+   .urlbarView-tabGroup                          css/generalui/nova_classic_appearance.css
+## blocks that depend on another condition too (185)
+   browser/components/aboutwelcome/content/aboutwelcome.css (on): on: not (prefers-contrast)
+   browser/components/aboutwelcome/content/aboutwelcome.css (on): on: not (prefers-contrast)
+   browser/components/aboutwelcome/content/aboutwelcome.css (on): on: not (prefers-contrast)
+   browser/components/aiwindow/ui/components/ai-action-confirmation/ai-action-confirmation.css (on): on: not (forced-colors)
+   browser/components/aiwindow/ui/components/ai-chat-card/ai-chat-card.css (on): on: not (forced-colors)
+   browser/components/aiwindow/ui/components/ai-chat-content/ai-chat-content.css (on): on: not (forced-colors)
+   browser/components/aiwindow/ui/components/ai-chat-content/ai-chat-content.css (on): on: not (forced-colors)
+   browser/components/aiwindow/ui/components/ai-chat-content/ai-chat-content.css (on): on: not (forced-colors)
+   browser/components/aiwindow/ui/components/ai-chat-content/ai-chat-content.css (on): on: not (forced-colors)
+   browser/components/aiwindow/ui/components/ai-chat-content/chat-assistant-footer/applied-memories-button.css (on): on: not (forced-colors)
+   browser/components/aiwindow/ui/components/ai-chat-content/chat-assistant-footer/applied-memories-button.css (off): off: (width > 250px) and not (forced-colors)
+   browser/components/aiwindow/ui/components/ai-chat-table/ai-chat-table.css (on): on: not (forced-colors)
+   browser/components/aiwindow/ui/components/ai-window/ai-window.css (on): on: not (forced-colors)
+   browser/components/aiwindow/ui/components/ai-window/ai-window.css (on): on: not (forced-colors)
+   browser/components/aiwindow/ui/components/aitab-page/aitab-list/aitab-list.css (off): off: not (forced-colors)
+   browser/components/aiwindow/ui/components/aitab-page/aitab-table/aitab-table.css (off): off: not (forced-colors)
+   browser/components/aiwindow/ui/components/input-cta/input-cta.css (on): on: not (forced-colors)
+   browser/components/aiwindow/ui/components/input-cta/input-cta.css (on): on: not (forced-colors) and not (forced-colors)
+   browser/components/aiwindow/ui/components/input-cta/input-cta.css (on): on: not (forced-colors)
+   browser/components/aiwindow/ui/components/input-cta/input-cta.css (on): on: not (forced-colors)
+   browser/components/aiwindow/ui/components/smartwindow-chip/smartwindow-chip.css (on): on: not (prefers-reduced-motion)
+   browser/components/aiwindow/ui/components/smartwindow-footer/smartwindow-footer.css (on): on: not (forced-colors)
+   browser/components/aiwindow/ui/components/smartwindow-history-menu/smartwindow-history-menu.css (off): off: not (forced-colors)
+   browser/components/aiwindow/ui/components/smartwindow-history-menu/smartwindow-history-menu.css (on): on: not (forced-colors)
+   browser/components/aiwindow/ui/components/smartwindow-history-menu/smartwindow-history-menu.css (on): on: not (forced-colors)
+   browser/components/aiwindow/ui/components/smartwindow-history-menu/smartwindow-history-menu.css (on): on: not (forced-colors)
+   browser/components/aiwindow/ui/components/smartwindow-history-menu/smartwindow-history-menu.css (on): on: not (forced-colors)
+   browser/components/aiwindow/ui/components/smartwindow-history-menu/smartwindow-history-menu.css (on): on: not (forced-colors)
+   browser/components/aiwindow/ui/components/smartwindow-panel-list/smartwindow-panel-list.css (off): off: not (forced-colors)
+   browser/components/aiwindow/ui/components/smartwindow-panel-list/smartwindow-panel-list.css (on): on: not (forced-colors)
+   browser/components/aiwindow/ui/components/website-chip-container/website-chip-container.css (on): on: not ((prefers-contrast) or (forced-colors))
+   browser/components/aiwindow/ui/components/website-chip-container/website-chip-container.css (on): on: not ((prefers-contrast) or (forced-colors))
+   browser/components/aiwindow/ui/content/ai-window-content.css (on): on: not (forced-colors)
+   browser/components/aiwindow/ui/content/ai-window-shared.css (on): on: not (forced-colors)
+   browser/components/aiwindow/ui/content/firstrun.css (off): off: not (forced-colors)
+   browser/components/aiwindow/ui/content/firstrun.css (on): on: not (forced-colors)
+   browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css (on): on: not (prefers-contrast)
+   browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css (on): on: not (prefers-contrast)
+   browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css (on): on: not (prefers-contrast)
+   browser/components/sidebar/sidebar-main.css (on): on: not -moz-pref("sidebar.verticalTabs")
+   browser/components/sidebar/sidebar-main.css (on): on: not -moz-pref("sidebar.verticalTabs")
+   browser/components/sidebar/sidebar-opentabs.css (on): on: not (prefers-contrast)
+   browser/components/sidebar/sidebar-pins-promo.css (on): on: (prefers-contrast)
+   browser/components/sidebar/sidebar-pins-promo.css (on): on: not (prefers-contrast)
+   browser/components/sidebar/sidebar-tab-row.css (on): on: not (prefers-contrast)
+   browser/themes/osx/browser.css (on): on: (-moz-native-theme)
+   browser/themes/shared/browser-colors.css (on): on: not ((forced-colors) or (-moz-native-theme))
+   browser/themes/shared/browser-colors.css (off): off: not (prefers-contrast)
+   browser/themes/shared/browser-shared.css (on): on: not (forced-colors)
+   browser/themes/shared/customizableui/panelUI-shared.css (on): on: (prefers-reduced-motion: no-preference)
+   browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css (on): on: not (prefers-contrast)
+   browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css (on): on: not (prefers-contrast)
+   browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css (on): on: not (prefers-contrast)
+   browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css (on): on: not (prefers-contrast)
+   browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css (on): on: not (prefers-contrast)
+   browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css (on): on: -moz-pref("browser.privateWindowRedesign.enabled") and not (prefers-contrast)
+   browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css (on): on: -moz-pref("browser.privateWindowRedesign.enabled")
+   browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css (on): on: -moz-pref("browser.privateWindowRedesign.enabled") and not (prefers-contrast)
+   browser/themes/shared/sidebar.css (on): on: -moz-pref("sidebar.revamp") and (not -moz-pref("sidebar.visibility", "hide-launcher"))
+   browser/themes/shared/sidebar.css (off): off: (-moz-overlay-scrollbars)
+   browser/themes/shared/sidebar.css (on): on: not -moz-pref("sidebar.verticalTabs")
+   browser/themes/shared/sidebar.css (on): on: -moz-pref("sidebar.verticalTabs")
+   browser/themes/shared/smartbar.css (on): on: not (forced-colors)
+   browser/themes/shared/tabbrowser/content-area.css (on): on: (-moz-platform: macos)
+   browser/themes/shared/tabbrowser/content-area.css (on): on: (-moz-platform: macos)
+   browser/themes/shared/tabbrowser/content-area.css (on): on: (-moz-platform: macos)
+   browser/themes/shared/tabbrowser/content-area.css (on): on: (-moz-platform: macos)
+   browser/themes/shared/tabbrowser/content-area.css (both): off: -moz-pref("sidebar.verticalTabs")
+   browser/themes/shared/tabbrowser/content-area.css (off): off: -moz-pref("sidebar.revamp") and -moz-pref("sidebar.position_start")
+   browser/themes/shared/tabbrowser/content-area.css (off): off: -moz-pref("sidebar.revamp") and not -moz-pref("sidebar.position_start")
+   browser/themes/shared/tabbrowser/content-area.css (off): off: -moz-pref("sidebar.revamp")
+   browser/themes/shared/tabbrowser/content-area.css (on): on: (-moz-platform: macos)
+   browser/themes/shared/tabbrowser/content-area.css (off): off: -moz-pref("sidebar.position_start")
+   browser/themes/shared/tabbrowser/tab.tokens.css (on): on: (forced-colors)
+   browser/themes/shared/tabbrowser/tab.tokens.css (on): on: not ((forced-colors) or (-moz-native-theme))
+   browser/themes/shared/tabbrowser/tabs.css (on): on: -moz-pref("sidebar.verticalTabs")
+   browser/themes/shared/tabbrowser/tabs.css (on): on: -moz-pref("sidebar.verticalTabs") and (not (-moz-overlay-scrollbars))
+   browser/themes/shared/tabbrowser/tabs.css (on): on: -moz-pref("sidebar.visibility", "expand-on-hover")
+   browser/themes/shared/tabbrowser/tabs.css (on): on: -moz-pref("sidebar.visibility", "expand-on-hover")
+   browser/themes/shared/tabbrowser/tabs.css (off): off: not (forced-colors)
+   browser/themes/shared/tabbrowser/tabs.css (on): on: not ((prefers-contrast) or (-moz-native-theme))
+   browser/themes/shared/tabbrowser/tabs.css (on): on: not (forced-colors)
+   browser/themes/shared/tabbrowser/tabs.css (on): on: not ((prefers-contrast) or (-moz-native-theme))
+   browser/themes/shared/toolbarbutton-icons.css (on): on: not (forced-colors)
+   browser/themes/shared/toolbarbutton-icons.css (on): on: not (forced-colors) and (prefers-reduced-motion: no-preference)
+   browser/themes/shared/urlbar.css (on): on: not ((-moz-native-theme) or (forced-colors))
+   browser/themes/shared/urlbar.css (off): off: (-moz-platform: macos) and (prefers-contrast)
+   browser/themes/shared/urlbar/urlbar.tokens.css (on): on: (prefers-contrast)
+   browser/themes/shared/urlbar/urlbar.tokens.css (on): on: (forced-colors)
+   browser/themes/shared/urlbar/urlbar.tokens.css (on): on: not ((forced-colors) or (-moz-native-theme))
+   browser/themes/shared/urlbar/urlbarview.tokens.css (on): on: (forced-colors)
+   browser/themes/shared/urlbar/urlbarview.tokens.css (on): on: not ((forced-colors) or (-moz-native-theme))
+   browser/themes/windows/browser.css (off): off: (prefers-contrast)
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova")
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova") and (max-width: 880px)
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova") and (max-width: 800px)
+   toolkit/components/pdfjs/content/web/viewer.css (on): on: -moz-pref("pdfjs.enableNova") and (max-width: 700px)
+   toolkit/content/widgets/infobar.css (on): on: (prefers-contrast)
+   toolkit/content/widgets/moz-badge/moz-badge.tokens.css (on): on: (forced-colors)
+   toolkit/content/widgets/moz-input-color/moz-input-color.tokens.css (on): on: (forced-colors)
+   toolkit/content/widgets/moz-message-bar/moz-message-bar.tokens.css (on): on: (forced-colors)
+   toolkit/content/widgets/moz-page-nav/moz-page-nav.tokens.css (on): on: (forced-colors)
+   toolkit/content/widgets/moz-promo/moz-promo.tokens.css (on): on: (forced-colors)
+   toolkit/themes/shared/design-system/dist/tokens-brand.css (on): on: (forced-colors)
+   toolkit/themes/shared/design-system/dist/tokens-platform.css (on): on: not ((forced-colors) or (-moz-native-theme))
+   toolkit/themes/shared/design-system/dist/tokens-shared.css (on): on: (prefers-contrast)
+   toolkit/themes/shared/design-system/dist/tokens-shared.css (on): on: (forced-colors)
+## identifiers only on the pref-on side or in its JS that CCSS does not use (201):
+   #addSignatureActionContainer #addSignatureDialog #addSignatureDoorHanger #addSignatureDrawContainer #ai-window-wrapper #attachmentsView #close-button #commentManagerDialog #container #content-container #editorCommentsSidebar #editorCommentsSidebarCloseButton #editorCommentsSidebarCount #editorCommentsSidebarHeader #editorCommentsSidebarList #editorCommentsSidebarListContainer #editorSignatureParamsToolbar #editorUndoBar #feature-callout #findInput #findInputContainer #findResultsCount #findbar #findbarMessageContainer #ipprotection-content-wrapper #menu_closeWindow #multi-stage-message-root #nova-promo #nova-promo-link #outerContainer #private-browsing-myths #private-window-basics #scaleSelectContainer #secondary #secondaryToolbar #secondaryToolbarButtonContainer #startPrivateBrowsing #tabGroupEditor_moveGroupToNewWindow #tabGroupEditor_saveAndCloseGroup #thickness #thumbnailsView #toolbarContainer #toolbarViewer #toolbarViewerLeft #viewsManager #viewsManagerContent .action-buttons .action-checklist .action-checklist-divider .action-contextualidentity .ai-chat-card-thumbnail-fallback .altText .annotationEditorLayer .anonymous-content-host .appMenu-update-banner-description .background .background-arrow .backup .basicColorPicker .buttons .centered .chat-bubble .chat-bubble-inner .chat-bubble-user .chat-content-wrapper .chat-inner-wrapper .chip .chip-container-scroller .chip-label .chip-remove .citations .close-sidebar-button .colorPicker .commentCount .commentPopup .dialog .divider .doorHanger .doorHangerRight .draggingThumbnail .dropdown .dropdownToolbarButton .editToolbar .editorParamsSlider .editorParamsToolbar .editorParamsToolbarContainer .empty-state-card .fire-button-flame .fire-button-flame-flare .fire-button-flame-rest .fire-button-flame-settled .flair .footer-action-button .fox-icon-legacy .freeTextEditor .fullpage-action-button .fullpage-top-box-shadow .has-interacted .hidden .hiddenMediumView .hiddenSmallView .highlightEditor .history-menu .history-menu-back .history-menu-button .icon-cell .icon-container .icon-foxy .icon-row .identity-color-blue .identity-color-cyan .identity-color-gray .identity-color-green .identity-color-orange .identity-color-pink .identity-color-purple .identity-color-red .identity-color-violet .identity-color-yellow .inactive …
+
+# browser.settings-redesign.enabled
+## files mentioning it (17)
+   browser/app/profile/firefox.js
+   browser/components/preferences/config/LegacyPaneMappings.mjs
+   browser/components/preferences/config/accessibility.mjs
+   browser/components/preferences/config/passwords-autofill.mjs
+   browser/components/preferences/config/privacy.mjs
+   browser/components/preferences/config/tabs-browsing.mjs
+   browser/components/preferences/findInPage.js
+   browser/components/preferences/main.js
+   browser/components/preferences/preferences.js
+   browser/components/preferences/widgets/setting-element/setting-element.mjs
+   browser/components/preferences/widgets/setting-group/setting-group.mjs
+   browser/components/uitour/UITour-lib.js
+   browser/components/urlbar/UrlbarPrefs.sys.mjs
+   browser/components/urlbar/content/SearchModeSwitcher.mjs
+   browser/themes/shared/preferences/preferences.css
+   toolkit/components/formautofill/FormAutofillParent.sys.mjs
+   toolkit/components/search/SearchEngine.sys.mjs
+## CSS, pref on: 1 identifiers, 0 used by CCSS
+## CSS, pref off: 2 identifiers, 0 used by CCSS
+## CSS, either way (another condition decides): 0 identifiers, 0 used by CCSS
+## JS in those files: 7 identifiers, 1 used by CCSS
+   #categories                                   css/aboutpreferences/preferences_alternative_appearance.css css/aboutpreferences/preferences_alternative_appearance_v2.css css/aboutpreferences/sync_category_always_hidden.css
+## identifiers only on the pref-on side or in its JS that CCSS does not use (7):
+   #dialogStack #dialogTemplate #fips-desc #fips-title #sorry-message-query .search-header .spotlight
+
+# browser.privateWindowRedesign.enabled
+## files mentioning it (9)
+   browser/actors/AboutPrivateBrowsingChild.sys.mjs
+   browser/app/profile/firefox.js
+   browser/components/aboutwelcome/content/aboutwelcome.css
+   browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css
+   browser/components/asrouter/modules/OnboardingMessageProvider.sys.mjs
+   browser/components/privatebrowsing/content/aboutPrivateBrowsing.js
+   browser/components/storybook/stories/private-browsing-kit-intro.stories.mjs
+   browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css
+   toolkit/modules/RemotePageAccessManager.sys.mjs
+## CSS, pref on: 21 identifiers, 7 used by CCSS
+   .info                                         css/generalui/nova_classic_appearance_content.css
+   .logo                                         css/aboutaddons/addons_manager_alternative_appearance_compact_categories.css css/generalui/nova_classic_appearance_content.css
+   .logo-and-wordmark                            css/generalui/nova_classic_appearance_content.css
+   .main-content                                 css/aboutpreferences/preferences_alternative_appearance.css css/aboutpreferences/preferences_alternative_appearance_v2.css
+   .nova-subheader                               css/generalui/nova_classic_appearance_content.css
+   .nova-tagline                                 css/generalui/nova_classic_appearance_content.css
+   .private                                      css/generalui/nova_classic_appearance_content.css
+## CSS, pref off: 0 identifiers, 0 used by CCSS
+## CSS, either way (another condition decides): 0 identifiers, 0 used by CCSS
+## JS in those files: 9 identifiers, 3 used by CCSS
+   #info-body                                    css/generalui/nova_classic_appearance_content.css
+   #info-title                                   css/generalui/nova_classic_appearance_content.css
+   .nova-subheader                               css/generalui/nova_classic_appearance_content.css
+## blocks that depend on another condition too (7)
+   browser/components/aboutwelcome/content/aboutwelcome.css (on): on: not (prefers-contrast)
+   browser/components/aboutwelcome/content/aboutwelcome.css (on): on: (prefers-contrast)
+   browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css (on): on: not (prefers-contrast)
+   browser/components/asrouter/content/components/asrouter-newtab-multistage/asrouter-newtab-multistage.css (on): on: (prefers-contrast)
+   browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css (on): on: -moz-pref("browser.nova.enabled") and not (prefers-contrast)
+   browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css (on): on: -moz-pref("browser.nova.enabled")
+   browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css (on): on: -moz-pref("browser.nova.enabled") and not (prefers-contrast)
+## identifiers only on the pref-on side or in its JS that CCSS does not use (18):
+   #about-private-browsing-logo #about-private-browsing-mask-intro #about-private-browsing-search-banner-title #nova-promo-link #private-browsing-myths #private-window-basics #search-banner .PRIVATE_WINDOW_BASICS_SCREEN .additional-cta .cta-link .intro-playing .nova-promo-wrapper .onboardingContainer .screen .search-inner-wrapper .section-main .zap-border .zap-shadow
+
+# sidebar.updatedBookmarks.enabled
+## files mentioning it (3)
+   browser/app/profile/firefox.js
+   browser/components/extensions/parent/ext-menus.js
+   browser/components/sidebar/browser-sidebar.js
+## CSS, pref on: 0 identifiers, 0 used by CCSS
+## CSS, pref off: 0 identifiers, 0 used by CCSS
+## CSS, either way (another condition decides): 0 identifiers, 0 used by CCSS
+## JS in those files: 2 identifiers, 1 used by CCSS
+   #sidebar-switcher-target                      css/generalui/sidebar_appearance_dark.css css/generalui/sidebar_appearance_dark_v2.css css/generalui/sidebar_appearance_grey.css css/generalui/sidebar_appearance_grey_v2.css …+1
+## identifiers only on the pref-on side or in its JS that CCSS does not use (1):
+   #placesContext
+
+# privacy.userContext.enabled
+## files mentioning it (18)
+   browser/app/profile/firefox.js
+   browser/base/content/browser.js
+   browser/base/content/nsContextMenu.sys.mjs
+   browser/components/enterprisepolicies/Policies.sys.mjs
+   browser/components/places/PlacesUIUtils.sys.mjs
+   browser/components/preferences/config/tabs-browsing.mjs
+   browser/components/preferences/main.js
+   browser/components/preferences/widgets/setting-control/setting-control.stories.mjs
+   browser/components/sidebar/sidebar-bookmarks.mjs
+   browser/components/syncedtabs/TabListView.sys.mjs
+   browser/components/tabbrowser/content/browser-allTabsMenu.js
+   browser/components/tabbrowser/content/tab-context-menu.js
+   browser/components/tabbrowser/content/tabs.mjs
+   browser/components/urlbar/UrlbarPrefs.sys.mjs
+   browser/components/urlbar/content/UrlbarView.mjs
+   toolkit/components/contextualidentity/ContextualIdentityService.sys.mjs
+   toolkit/components/extensions/parent/ext-contextualIdentities.js
+   toolkit/components/extensions/parent/ext-tabs-base.js
+## CSS, pref on: 0 identifiers, 0 used by CCSS
+## CSS, pref off: 0 identifiers, 0 used by CCSS
+## CSS, either way (another condition decides): 0 identifiers, 0 used by CCSS
+## JS in those files: 22 identifiers, 6 used by CCSS
+   #context_sendTabToDevice                      css/generalui/send_to_device_menuitems_hidden.css
+   #new-tab-button                               css/buttons/icons_colorized.css css/buttons/icons_custom_icons.css css/buttons/icons_custom_icons_crystal.css css/buttons/icons_custom_icons_firebird.css …+20
+   #vertical-tabs-newtab-button                  css/generalui/nova_classic_appearance.css
+   #widget-overflow                              css/generalui/overflow_menu_horizontal_remove_text.css css/generalui/overflow_menu_remove_text.css css/generalui/popup_compact_menus.css
+   .item                                         css/generalui/nova_classic_appearance.css
+   .selected                                     css/aboutlogins/aboutlogins_alternative_appearance.css css/generalui/nova_classic_appearance.css
+## identifiers only on the pref-on side or in its JS that CCSS does not use (16):
+   #add-tab-to-group-separator #allTabsMenu-closeDuplicateTabs #allTabsMenu-containerTabsButton #allTabsMenu-groupsSubView-body #allTabsMenu-hiddenTabsButton #allTabsMenu-hiddenTabsSeparator #cmd_file_importFromAnotherBrowser #context-openlinkincontainertab #context_reopenInContainer #context_selectAllTabs #menu_close #menu_closeWindow #menu_newUserContext #new-tab-button-popup .item-tabs-list .tab
+
+# browser.mini-window.enabled
+## files mentioning it (8)
+   browser/app/profile/firefox.js
+   browser/base/content/nsContextMenu.sys.mjs
+   browser/components/DesktopActorRegistry.sys.mjs
+   browser/components/customizableui/CustomizableWidgets.sys.mjs
+   browser/components/miniwindow/MiniWindowManager.sys.mjs
+   browser/components/screenshots/ScreenshotsUtils.sys.mjs
+   browser/components/tabbrowser/Tabbrowser.sys.mjs
+   browser/components/tabbrowser/content/tab-context-menu.js
+## CSS, pref on: 0 identifiers, 0 used by CCSS
+## CSS, pref off: 0 identifiers, 0 used by CCSS
+## CSS, either way (another condition decides): 0 identifiers, 0 used by CCSS
+## JS in those files: 4 identifiers, 0 used by CCSS
+## identifiers only on the pref-on side or in its JS that CCSS does not use (4):
+   #context-reveal-password #context-use-mini-window #context_openANewTab #context_openTabInMiniWindow
+
+# browser.smartwindow.aitab.menus
+## files mentioning it (2)
+   browser/app/profile/firefox.js
+   browser/components/aiwindow/ui/modules/AIWindowMenu.sys.mjs
+## CSS, pref on: 0 identifiers, 0 used by CCSS
+## CSS, pref off: 0 identifiers, 0 used by CCSS
+## CSS, either way (another condition decides): 0 identifiers, 0 used by CCSS
+## JS in those files: 1 identifiers, 0 used by CCSS
+## identifiers only on the pref-on side or in its JS that CCSS does not use (1):
+   #chatsHistoryMenu
+
+# browser.smartwindow.resumeCards.enabled
+## files mentioning it (2)
+   browser/app/profile/firefox.js
+   browser/components/aiwindow/ui/components/ai-window/ai-window.mjs
+## CSS, pref on: 0 identifiers, 0 used by CCSS
+## CSS, pref off: 0 identifiers, 0 used by CCSS
+## CSS, either way (another condition decides): 0 identifiers, 0 used by CCSS
+## JS in those files: 0 identifiers, 0 used by CCSS
+## identifiers only on the pref-on side or in its JS that CCSS does not use (0):
+   
+
+# browser.tabs.groups.alternateMenu
+## files mentioning it (4)
+   browser/app/profile/firefox.js
+   browser/components/asrouter/modules/FeatureCalloutMessages.sys.mjs
+   browser/components/customizableui/content/panelUI.js
+   browser/components/tabbrowser/content/tabgroup.mjs
+## CSS, pref on: 0 identifiers, 0 used by CCSS
+## CSS, pref off: 0 identifiers, 0 used by CCSS
+## CSS, either way (another condition decides): 0 identifiers, 0 used by CCSS
+## JS in those files: 1 identifiers, 1 used by CCSS
+   #PanelUI-menu-button                          css/appbutton/appbutton_hidden.css css/appbutton/appbutton_in_titlebar.css css/appbutton/appbutton_in_titlebar_aurora.css css/appbutton/appbutton_in_titlebar_autocolor.css …+52
+## identifiers only on the pref-on side or in its JS that CCSS does not use (0):
+   
+
+# browser.urlbar.suggest.temporal
+## files mentioning it (3)
+   browser/app/profile/firefox.js
+   browser/components/preferences/config/search.mjs
+   browser/components/urlbar/UrlbarPrefs.sys.mjs
+## CSS, pref on: 0 identifiers, 0 used by CCSS
+## CSS, pref off: 0 identifiers, 0 used by CCSS
+## CSS, either way (another condition decides): 0 identifiers, 0 used by CCSS
+## JS in those files: 0 identifiers, 0 used by CCSS
+## identifiers only on the pref-on side or in its JS that CCSS does not use (0):
+   
+

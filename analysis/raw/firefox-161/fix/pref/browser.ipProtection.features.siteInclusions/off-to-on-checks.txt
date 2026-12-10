@@ -1,0 +1,15 @@
+## identifiers that vanished entirely (ccss_hits)
+## #id / .class gone as that kind (word may survive)
+## var() used by CCSS whose definition is gone
+## variables CCSS overrides that Firefox stopped reading
+## [attr="true"] selectors vs toggleAttribute
+inDOMFullscreen value-uses 6->5 toggleAttribute 0->0  CCSS files 10
+overflowedItem value-uses 16->15 toggleAttribute 0->0  CCSS files 16
+remote value-uses 18->17 toggleAttribute 2->2  CCSS files 2
+## #id/.class newly hidden by Firefox's own CSS (display: none)
+## layout declarations (position/overflow/display/contain/box-sizing) changed for #id/.class CCSS uses
+.close-icon 14 ['css/aboutpreferences/preferences_alternative_appearance.css', 'css/aboutpreferences/preferences_alternative_appearance_v2.css', 'css/generalui/close_icon_firefox3.css']
+   - position: absolute
+.panel-subview-body 5 ['css/buttons/buttons_on_navbar_aero_appearance.css', 'css/generalui/nova_classic_appearance.css', 'css/generalui/overflow_menu_horizontal_remove_text.css']
+   + box-sizing: border-box
+   + position: relative

@@ -1,0 +1,57 @@
+## ledger prefs (release old->new, Nightly old->new, CSS on/off blocks, UI files)
+  sidebar.revamp                                rel True->True  ngt True->True  css 16/8  files 19->19  => release-on
+      new sidebar (#sidebar-main launcher, sidebar-panel-header; JS hides #sidebar-header; release on from fx157). added fx141
+  sidebar.revamp.round-content-area             rel None->None  ngt None->None  css 0/0  files 0->0  => absent
+      rounded content area next to the revamped sidebar. added fx141
+  browser.profiles.enabled                      rel True->True  ngt True->True  css 0/0  files 4->4  => release-on (no off branch left in CSS)
+      profile manager UI (app menu, about:profiles). added fx141
+  browser.privatebrowsing.felt-privacy-v1       rel None->None  ngt None->None  css 0/0  files 0->0  => absent
+      new private browsing UI (release on from fx152: only the about:privatebrowsing page and its content-area gradient; pref removed in fx153, always on). added fx141
+  security.certerrors.felt-privacy-v1           rel True->True  ngt True->True  css 8/0  files 2->2  => release-on
+      new certificate error pages. added fx141
+  browser.theme.native-theme                    rel None->None  ngt None->None  css 0/0  files 1->1  => unresolved (no default read; check by hand)
+      native (system) theme styling. added fx141
+  browser.urlbar.trustPanel.featureGate         rel True->True  ngt True->True  css 10/3  files 4->4  => release-on
+      trust panel: #trust-icon-container replaces #identity-icon-box / #tracking-protection-icon-container. added fx142
+  browser.search.widget.new                     rel True->True  ngt True->True  css 1/1  files 8->8  => release-on
+      new search bar: <moz-urlbar id="searchbar-new"> replaces #searchbar (hidden). added fx143
+  browser.tabs.dragDrop.multiselectStacking     rel None->None  ngt None->None  css 0/0  files 0->0  => absent
+      multi-select drag stacking (tabs under the dragged one get visibility: hidden; release on from fx147). added fx147
+  browser.tabs.splitView.enabled                rel True->True  ngt True->True  css 0/0  files 3->3  => release-on (no off branch left in CSS)
+      split view (two tabs side by side, tab-split-view-wrapper). added fx148
+  browser.design-tokens.nova                    rel None->None  ngt None->None  css 0/0  files 0->0  => absent
+      Nova design tokens (forerunner of browser.nova.enabled). added fx150
+  browser.urlbar.nova.featureGate               rel None->None  ngt None->None  css 0/0  files 0->0  => absent
+      Nova URL bar (forerunner of browser.nova.enabled). added fx150
+  browser.nova.enabled                          rel True->True  ngt True->True  css 269/85  files 117->119  => release-on
+      Nova redesign (rounded toolbar, tabs, urlbar; @media -moz-pref blocks and conditional @import; release on from fx157). added fx151
+  browser.settings-redesign.enabled             rel True->True  ngt True->True  css 2/3  files 14->14  => release-on
+      new about:preferences layout (release on from fx152: "Account and sync" etc., managed notice above the search field). added fx151
+  browser.privateWindowRedesign.enabled         rel False->False  ngt False->False  css 7/0  files 6->6  => off
+      redesigned about:privatebrowsing page (off in 158 release and Nightly). added fx158
+  sidebar.updatedBookmarks.enabled              rel False->False  ngt True->True  css 0/0  files 2->2  => nightly-on
+      updated bookmarks sidebar (JS hides #sidebar-header when on; off in 151 release and Nightly). added fx151
+  privacy.userContext.enabled                   rel True->True  ngt True->True  css 0/0  files 14->14  => release-on (no off branch left in CSS)
+      container tabs (release on from fx153: New Container Tab menu items, container menu on the new tab button, Containers section in Settings). added fx153
+  browser.mini-window.enabled                   rel True->True  ngt True->True  css 0/0  files 7->7  => release-on (no off branch left in CSS)
+      mini window (small always-on-top single-tab window, :root[mini-window]; tab and page context menu items, #mini-window-button widget; release on from fx160). added fx160
+  browser.smartwindow.aitab.menus               rel False->False  ngt True->True  css 0/0  files 1->1  => nightly-on
+      AI window app menu items (#chatsHistoryMenu; needs browser.smartwindow.aitab.enabled; nightly only in fx160). added fx160
+  browser.smartwindow.resumeCards.enabled       rel True->True  ngt True->True  css 0/0  files 1->1  => release-on (no off branch left in CSS)
+      resume cards in the AI window start page (ai-window content; release on from fx160). added fx160
+  browser.tabs.groups.alternateMenu             rel False->True  ngt True->True  css 0/0  files 2->3  => release-flip
+      tab group menu in the app menu instead of the all tabs menu (panelUI.js, tabgroup.mjs; nightly only in fx160). added fx160
+  browser.urlbar.suggest.temporal               rel True->True  ngt True->True  css 0/0  files 1->2  => release-on (no off branch left in CSS)
+      seasonal (temporal) Firefox Suggest rows in the address bar results (release on from fx160). added fx160
+  browser.highlightToSearch.featureGate         rel False->False  ngt False->False  css 2/0  files 3->5  => off
+      selection shortcut panel on selected page text (#selection-shortcut-action-panel; off in release fx161). added fx161
+  browser.highlightToSearch.detectPageMenus     rel None->True  ngt None->True  css 0/0  files 0->1  => release-flip
+      selection shortcut panel stays away while the page shows its own menu (GenAIChild; needs browser.highlightToSearch.featureGate). added fx161
+  browser.ipProtection.features.siteInclusions  rel False->True  ngt False->True  css 0/0  files 4->4  => release-flip
+      IP protection panel: per-site include/exclude rows (ipprotection panel and button; release on from fx161). added fx161
+  browser.urlbar.unifiedSearchButton.always     rel False->False  ngt False->True  css 2/4  files 1->1  => nightly-on
+      address bar search button always shown (.searchmode-switcher, #identity-box; nightly only in fx161). added fx161
+## candidates (not in the ledger)
+  browser.smartwindow.location.enabled          rel None->True  ngt None->True  css 0/0  UI files 1
+  dom.forms.retain_focus_on_disabled.enabled    rel None->None  ngt None->None  css 1/0  UI files 1
+  layout.css.anchor-positioning.follows-transforms.enabled rel None->None  ngt None->None  css 0/1  UI files 1

@@ -1,0 +1,45 @@
+## release default changed
+  browser.highlightToSearch.callout.seen: (none) -> false
+  browser.highlightToSearch.detectPageMenus: (none) -> true
+  browser.ipProtection.features.siteInclusions: false -> true
+  browser.migrate.chrome.history.visit.limit: (none) -> 5
+  browser.newtabpage.activity-stream.discoverystream.locale-weather-config: "bg,cs,da,de,el,en-CA,en-GB,en-US,es-ES,et,fi,fr,hr,hu,is,it,lv,nb-NO,nl,pl,pt-PT,ro,sk,sl,sv-SE,tr" -> "ar,bg,cs,da,de,el,en-CA,en-GB,en-US,es-ES,et,fi,fr,hr,hu,is,it,lv,nb-NO,nl,pl,pt-PT,ro,ru,sk,sl,sv-SE,tr,zh-CN,zh-TW"
+  browser.newtabpage.activity-stream.discoverystream.region-weather-config: "AT,BE,BG,CA,CH,CY,CZ,DE,DK,EE,ES,FI,FR,GB,GR,HR,HU,IE,IS,IT,LI,LT,LV,MT,NL,NO,PL,PT,RO,SE,SG,SI,SK,US" -> "AT,BE,BG,CA,CH,CY,CZ,DE,DK,EE,ES,FI,FR,GB,GL,GR,HK,HR,HU,IE,IQ,IS,IT,LI,LT,LV,MT,NL,NO,PL,PT,RO,RU,SE,SI,SK,US"
+  browser.places.nativeMenu.maxFolderResults: (none) -> (unresolved)
+  browser.places.nativeMenu.maxResults: (none) -> (unresolved)
+  browser.settings-redesign.enabled: true -> true, locked
+  browser.smartwindow.auth.guest.mode: (none) -> "fetch"
+  browser.smartwindow.auth.impl: (none) -> "fxa"
+  browser.smartwindow.firstrun.singlePageWithAutoModel: (none) -> false
+  browser.smartwindow.location.enabled: (none) -> true
+  browser.smartwindow.manageTabs.includeChatTab: (none) -> false
+  browser.smartwindow.mistralRelease: true -> (none)
+  browser.tabs.groups.alternateMenu: false -> true
+  browser.tabs.groups.onboardingCallouts.enabled: false -> (none)
+  browser.urlbar.quicksuggest.ampTopPickScoreForLargeIcon: (none) -> ""
+  browser.urlbar.quicksuggest.ampTopPickUseNovaIconSize: false -> (none)
+  browser.urlbar.unifiedSearchButton.historyInSearchMode: (none) -> false
+  browser.widgets.generated.apiKey: (none) -> ""
+  browser.widgets.generated.enabled: (none) -> false
+  browser.widgets.generated.endpoint: (none) -> ""
+  browser.widgets.generated.localPrompt: (none) -> false
+  browser.widgets.generated.loglevel: (none) -> "Warn"
+  browser.widgets.generated.maxTurns: (none) -> 20
+  browser.widgets.generated.model: (none) -> ""
+  media.peerconnection.mtransport_process: true -> (none)
+  nimbus.profilesdatastoreservice.enabled: true -> (none)
+  nimbus.profilesdatastoreservice.read.enabled: true -> (none)
+  nimbus.profilesdatastoreservice.sync.enabled: true -> (none)
+  security.sandbox.socket.process.level: (unresolved) -> (none)
+## Nightly/early-beta default changed (release unchanged)
+  browser.smartwindow.mistralRelease: true -> (none)
+  browser.tabs.groups.onboardingCallouts.enabled: false -> (none)
+  browser.urlbar.quicksuggest.ampTopPickUseNovaIconSize: false -> (none)
+  browser.urlbar.resultExplanations.featureGate: false -> true
+  browser.urlbar.unifiedSearchButton.always: false -> true
+  media.peerconnection.mtransport_process: true -> (none)
+  nimbus.profilesdatastoreservice.enabled: true -> (none)
+  nimbus.profilesdatastoreservice.read.enabled: true -> (none)
+  nimbus.profilesdatastoreservice.sync.enabled: true -> (none)
+  security.sandbox.socket.process.level: (unresolved) -> (none)
+  security.utility_pkcs11_module_process.enabled: (none) -> true
