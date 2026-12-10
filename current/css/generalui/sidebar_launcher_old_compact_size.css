@@ -1,0 +1,12 @@
+/* Firefox userChrome.css tweaks ********************************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
+/****************************************************************************************/
+
+/* sidebar launcher with horizontal tabs and compact density: the old 32px buttons with 2px on
+   both sides (36px launcher), not the 28px buttons with 4px on both sides */
+@media not -moz-pref("sidebar.verticalTabs") {
+  :root[uidensity="compact"] {
+    --sidebar-launcher-button-size: var(--size-item-large) !important;
+    --sidebar-launcher-button-padding-inline: 2px !important;
+  }
+}
