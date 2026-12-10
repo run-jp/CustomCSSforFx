@@ -1,0 +1,13 @@
+/* Firefox userChrome.css tweaks ********************************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
+/****************************************************************************************/
+
+/* toolbar icons (buttons, bookmark favicons without an own color): the old fixed grey fill of
+   the default themes in light mode, not a share of the toolbar text color, so the icons keep
+   their shade when an option or color preset darkens the toolbar text; themes that set the fill
+   themselves (style attribute) and the high contrast modes keep theirs */
+@media not ((forced-colors) or (-moz-native-theme)) {
+  :root:is([theme-in-app], :not([lwtheme])):not([style^="--toolbarbutton-icon-fill:"], [style*=" --toolbarbutton-icon-fill:"]) {
+    --toolbarbutton-icon-fill: light-dark(var(--color-gray-70), var(--color-gray-0)) !important;
+  }
+}
