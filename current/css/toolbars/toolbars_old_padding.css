@@ -14,3 +14,8 @@
   padding-top: 1px !important;
   padding-bottom: 1px !important;
 }
+
+/* grouped buttons (zoom, edit) on toolbars: 2px apart from their neighbors */
+toolbar .toolbaritem-combined-buttons {
+  margin-inline: 2px !important;
+}
