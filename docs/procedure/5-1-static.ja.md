@@ -54,3 +54,4 @@ CSS は `cssdiff.txt`、マークアップはソースの差分を読みます�
 - ブラウザの CSS は `browser/themes/shared/` のツールバー、タブ、アドレスバー、サイドバー、メニュー、パネルを確認する。
 - 共通の CSS は `toolkit/themes/shared/` のメニュー、ポップアップ、共通ルール、デザインシステムの変数を確認する。
 - マークアップは `navigator-toolbox.inc.xhtml` と `browser.xhtml` 周辺を確認する。新 UI が有効になるバージョンでは、`prefscope.txt` が挙げるファイルと該当する JavaScript の分岐も読む。
+- `python3 -I tools/remtokens.py .work/trees/<前の版> .work/trees/<新しい版>` で、px の値が rem のトークン(`--space-*` など)に置き換わった宣言を出す。ブラウザーのウィンドウは文字が 12px なので、値が同じ名前のままでも 2px → 1.5px のように小さくなる。一覧の宣言はすべて、既定の構成で見える部品か、Nova 有効だけの規則か、Shadow DOM の中かを仕分け、見える部品は Firefox で 1 つ前の版と寸法を比べる。
