@@ -36,7 +36,7 @@
 }
 
 @media (-moz-content-prefers-color-scheme: dark) {
-	:root:not([style*='--lwt-header-image']) :is(#appMenu-new-private-window-button2,#appMenu-history-button,#appMenuSearchHistory,#appMenu-print-button2,#appMenu-chats-history-button) > .toolbarbutton-icon,
+	:root:not([style*='--lwt-header-image']) :is(#appMenu-new-private-window-button2,#appMenu-history-button,#appMenuSearchHistory,#appMenu-print-button2,#appMenu-chats-history-button,#appMenu-translate-button) > .toolbarbutton-icon,
 	:root:not([style*='--lwt-header-image']) #PanelUI-history :is(#appMenuRecentlyClosedTabs,#appMenuRecentlyClosedWindows,#appMenu-restoreSession) > .toolbarbutton-icon {
 	  fill: #ff00ff !important;
 	}
