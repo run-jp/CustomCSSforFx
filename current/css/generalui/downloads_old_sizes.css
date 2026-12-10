@@ -1,0 +1,68 @@
+/* Firefox userChrome.css tweaks ********************************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
+/****************************************************************************************/
+
+/* downloads and the clear history dialog: the px sizes from before Firefox switched them to
+   rem-based design tokens, the old details font size and the old badge colors */
+
+/* downloads panel: details at 90% of the item font, the progress bar 5px below the name */
+#downloadsSummaryDetails,
+#downloadsPanel .downloadDetails {
+  font-size: 90% !important;
+  /* keeps the details line as high as the name line (.downloadTarget) */
+  margin: 4px 0 calc(1em / 0.9 - 1em) !important;
+}
+#downloadsPanel .downloadProgress {
+  margin-block: 5px 1px !important;
+}
+
+/* downloads panel: blocked download view */
+.downloadsPanel-blockedSubview-image {
+  margin-inline-end: 25px !important;
+}
+.downloadsPanel-blockedSubview-title-box {
+  margin-block: 21.5px 0 !important;
+}
+#downloadsPanel-blockedSubview-title,
+#downloadsPanel-blockedSubview-details1,
+#downloadsPanel-blockedSubview-details2 {
+  font-size: 90% !important;
+}
+
+/* downloads button: the old colors of the info and severe badges */
+#downloads-button[attention="info"] > .toolbarbutton-badge-stack > .toolbarbutton-badge {
+  fill: light-dark(#0090ed, #80ebff) !important;
+}
+#downloads-button[attention="severe"] > .toolbarbutton-badge-stack > .toolbarbutton-badge {
+  fill: light-dark(rgb(226, 40, 80), rgb(255, 132, 138)) !important;
+}
+
+/* library window: download list (about:downloads: downloads_old_sizes_content.css) */
+:root[windowtype="Places:Organizer"] .downloadTypeIcon {
+  margin: 8px 13px !important;
+}
+:root[windowtype="Places:Organizer"] .downloadDetails {
+  opacity: 0.7 !important;
+  font-size: 95% !important;
+  margin: 4px 0 calc(1em / 0.95 - 1em) !important;
+}
+:root[windowtype="Places:Organizer"] .downloadButton {
+  padding: 0 12px !important;
+}
+:root[windowtype="Places:Organizer"] .downloadButton > .button-box {
+  padding: 8px !important;
+}
+:root[windowtype="Places:Organizer"] .downloadProgress {
+  margin-block: 5px 1px !important;
+}
+
+/* clear history dialog */
+#SanitizeDialog .checkboxWithDescription {
+  padding: 8px 0 !important;
+}
+#SanitizeDialog .checkboxWithDescription .clearingItemCheckbox {
+  margin-block: 6px !important;
+}
+#SanitizeDialog dialog[inbrowserwindow] groupbox:last-child {
+  margin-block: 0 16px !important;
+}

@@ -1,0 +1,29 @@
+/* Firefox userContent.css tweaks *******************************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
+/****************************************************************************************/
+
+/* about:downloads: the px sizes from before Firefox switched them to rem-based design tokens
+   and the old details font size (the library window: downloads_old_sizes.css) */
+@-moz-document url("about:downloads") {
+  #contentAreaDownloadsView {
+    padding: 18px !important;
+  }
+  #contentAreaDownloadsView .downloadTypeIcon {
+    margin: 8px 13px !important;
+  }
+  #contentAreaDownloadsView .downloadDetails {
+    opacity: 0.7 !important;
+    font-size: 95% !important;
+    /* keeps the details line as high as the name line (.downloadTarget) */
+    margin: 4px 0 calc(1em / 0.95 - 1em) !important;
+  }
+  #contentAreaDownloadsView .downloadButton {
+    padding: 0 12px !important;
+  }
+  #contentAreaDownloadsView .downloadButton > .button-box {
+    padding: 8px !important;
+  }
+  #contentAreaDownloadsView .downloadProgress {
+    margin-block: 5px 1px !important;
+  }
+}
