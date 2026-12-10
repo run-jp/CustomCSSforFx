@@ -301,6 +301,20 @@ with open(POLICIES, encoding='utf-8') as _f:
     BOOKMARKS = len(json.load(_f)['policies']['Bookmarks'])
 
 
+# The search button of the address bar shows a magnifier until the default engine's icon has
+# loaded, then the icon: which one a capture got depended on load speed. Wait for the icon (up
+# to 10 s) and have the button take it. Chrome JS for Marionette.js(), part of BM_SORT.
+SEARCH_ICON = r"""
+  try {
+    await Services.search.init();
+    const engine = await Services.search.getDefault();
+    for (let i = 0; i < 50 && !(await engine.getIconURL()); i++) await sleep(200);
+    const sw = w.gURLBar?.searchModeSwitcher;
+    if (sw) { await sw.updateSearchIcon(); await sleep(300); }
+  } catch (e) {}
+"""
+
+
 # Bookmarks from distribution\policies.json arrive a while after startup, in no fixed order, and
 # the last one can arrive only at the next start (2026-12-05: 89 of 90 in the 1st start). So the
 # 1st start waits until the toolbar stops changing, the 2nd start waits for all of them (setup
@@ -319,7 +333,7 @@ BM_SORT = r"""
   const key = t => (t || '').replace(/\d+/g, d => d.padStart(6, '0'));
   kids.sort((a, b) => key(a.title) < key(b.title) ? -1 : key(a.title) > key(b.title) ? 1 : 0);
   if (kids.length) await BM.reorder(BM.toolbarGuid, kids.map(k => k.guid));
-"""
+""" + SEARCH_ICON
 
 
 def start_fx(fx, profile):

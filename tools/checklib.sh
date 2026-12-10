@@ -59,4 +59,24 @@ resolve_tree() {
     touch "$tmp/done"; cache_put "$tmp" "$c"
   fi
   rm -rf "$d"; cp -a "$c/tree" "$d"; cp "$c/log" "$log"
+  cache_used "$c"
+}
+
+# cache_used <entry>: notes a cache entry this check-step.sh run read or wrote (the list is in
+# $CCSS_CACHE_USED, which check-step.sh sets); cache_prune removes the entries it did not note
+cache_used() { [ -z "$CCSS_CACHE_USED" ] || basename "$1" >> "$CCSS_CACHE_USED"; }
+
+# cache_prune: removes the cache entries (resolved-*, cssdiff-*, about 60 MB per resolved tree)
+# that this run did not use: they belong to trees, prefs or tools of earlier runs. Also the
+# tmp.* of runs that stopped. Run only after every step succeeded.
+cache_prune() {
+  [ -n "$CCSS_CACHE" ] && [ -f "$CCSS_CACHE_USED" ] || return 0
+  local e n=0
+  for e in "$CCSS_CACHE"/resolved-* "$CCSS_CACHE"/cssdiff-* "$CCSS_CACHE"/tmp.*; do
+    [ -e "$e" ] || continue
+    grep -qxF "$(basename "$e")" "$CCSS_CACHE_USED" && continue
+    rm -rf "$e"; n=$((n+1))
+  done
+  rm -f "$CCSS_CACHE_USED"
+  echo "cache: removed $n entries not used by this run" >&2
 }

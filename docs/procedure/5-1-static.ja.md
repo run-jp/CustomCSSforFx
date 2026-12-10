@@ -8,7 +8,7 @@
 tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 analysis/pref-ledger.tsv
 ```
 
-終了コードが 0 で、`wrote …` が表示され、出力先に `check-step.done` があることを確認します。実行開始時には `check-step.started` が作られ、前回の完了マーカーと、その回の出力先にある前回結果が取り除かれます。修正前後の結果を保存するには、別の出力先で実行します。各段の所要時間は出力先の `timing.txt` に出ます。`cssdiff.txt` と設定を解決した Firefox のツリーは、ツリーとツールが同じなら `.work/cache/` から再利用されます(`CCSS_NO_CACHE=1` で作り直す)。
+終了コードが 0 で、`wrote …` が表示され、出力先に `check-step.done` があることを確認します。実行開始時には `check-step.started` が作られ、前回の完了マーカーと、その回の出力先にある前回結果が取り除かれます。修正前後の結果を保存するには、別の出力先で実行します。各段の所要時間は出力先の `timing.txt` に出ます。`cssdiff.txt` と設定を解決した Firefox のツリーは、ツリーとツールが同じなら `.work/cache/` から再利用されます(`CCSS_NO_CACHE=1` で作り直す)。完走した実行は、その回で使わなかったキャッシュ(前の版のツリーや古いツールの組み合わせ)を消します。
 
 | 調べること | 見る出力やツール |
 | --- | --- |
