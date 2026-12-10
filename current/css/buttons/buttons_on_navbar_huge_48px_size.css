@@ -28,6 +28,10 @@
   width: 32px !important;
   height: 32px !important;
 }
+/* the account button draws the avatar in its own image, sized by --icon-size */
+#main-window:not([customizing]) #nav-bar #fxa-toolbar-menu-button {
+  --icon-size: 32px !important;
+}
 
 #main-window:not([customizing]) #nav-bar-customization-target > toolbarbutton :is(.scrollbutton-up,.scrollbutton-down) .toolbarbutton-icon {
   width: unset !important;
