@@ -33,6 +33,6 @@
 toolbar .toolbaritem-combined-buttons {
   margin-inline-start: 2px !important;
 }
-toolbar .toolbaritem-combined-buttons:is([widget-type="button-and-view"], [widget-type="custom"]):not(.toolbaritem-menu-buttons) {
+toolbar .toolbaritem-combined-buttons:is([widget-type="button-and-view"], [widget-type="custom"]) {
   margin-inline-end: 2px !important;
 }
