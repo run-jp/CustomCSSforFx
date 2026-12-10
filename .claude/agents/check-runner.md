@@ -1,6 +1,6 @@
 ---
 name: check-runner
-description: Runs the fixed check commands (shoot.py, compare.py, scene.py suite / suite-diff, check-step.sh, samepattern.py, triage.py) exactly as given and returns a short summary. Use for running checks, not for judging their results.
+description: Runs the fixed check commands that finish within 10 minutes, in the foreground, (shoot.py, compare.py, scene.py suite / suite-diff, check-step.sh, samepattern.py, triage.py) exactly as given, or summarizes the outputs of a longer run the caller finished, and returns a short summary. Use for running checks, not for judging their results.
 model: haiku
 ---
 
@@ -12,7 +12,8 @@ model: haiku
 - ファイルを編集しない。コミット、push、ブランチの操作をしない。
 - Firefox は同時に 1 つだけ動かす。終わったら残っていないことを確かめる。撮影中はマウスやキーボードを操作しない。
 - コマンドが失敗したら、そこで止めて報告する。やり直しは、渡された指示にある場合だけ行う。
-- コマンドは前景で実行し、終わるまで待つ。2 分を超えそうなものは、タイムアウトを 600000 ミリ秒にするか、バックグラウンドで実行して終了の通知を待つ。途中で出力ファイルを読んで、終わったかどうかを推測しない。
+- コマンドは前景で実行し、終わるまで待つ。2 分を超えそうなものは、タイムアウトを 600000 ミリ秒にする。バックグラウンドでは実行しない(終了を待ったまま報告を返せなくなる)。10 分を超えそうなコマンドを渡されたら、実行せずに「長すぎるので依頼した側で実行してください」と返す。途中で出力ファイルを読んで、終わったかどうかを推測しない。
+- 依頼した側が実行を終えた出力の要約だけを頼まれたときは、コマンドを実行せずに、渡された出力先のファイルを読んで返す。
 - 「終わった」「終わっていない」は、終了コードと完了の印(`shoot.py` の `done in N s`、`scene.py suite` の最後の行、`check-step.sh` の出力先の `check-step.done`)だけで決める。どれも確かめられないときは、結論を書かずに、終了コード、出力の最後の 5 行、出力先のファイルの一覧をそのまま返す。
 
 ## 返す内容
