@@ -62,6 +62,11 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(.icon-cell) {
+    background: unset !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   @media (not ((forced-colors) or (-moz-native-theme))) {
     :where(:root:is([theme-in-app], :not([lwtheme])):not([style^="--chrome-content-separator-color:"], [style*=" --chrome-content-separator-color:"])) {
       --chrome-content-separator-color: unset !important;
@@ -3901,6 +3906,32 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(.preview-row) {
+    border-radius: var(--border-radius-medium) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.icon-cell) {
+    height: calc(var(--icon-height) + (2 * var(--border-width))) !important;
+    border: var(--border-width) dashed light-dark(var(--promo-light-icon-border), var(--promo-dark-icon-border)) !important;
+    border-radius: var(--border-radius-medium) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  @media (prefers-contrast) {
+    :where(.icon-cell) {
+      border-color: var(--border-color) !important;
+    }
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  @media not (prefers-contrast) {
+    :where(.icon-foxy) {
+      background-color: light-dark(#c7b2ff, #623ac3) !important;
+    }
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(:root:not([style^="--chrome-content-separator-color:"], [style*=" --chrome-content-separator-color:"])) {
     --chrome-content-separator-color: var(--card-border-color) !important;
   }
@@ -4637,6 +4668,26 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(.icon-cell > img) {
+    -moz-context-properties: fill !important;
+    fill: light-dark(#9059ff, #f4f0ff) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  @media (prefers-contrast) {
+    :where(.icon-cell > img) {
+      fill: currentColor !important;
+    }
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.icon-foxy > img) {
+    -moz-context-properties: fill, stroke !important;
+    fill: light-dark(#c7b2ff, #623ac3) !important;
+    stroke: light-dark(#9059ff, #7844f0) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(.browserContainer > findbar) {
     background-color: var(--toolbar-background-color) !important;
     border-top-color: var(--chrome-content-separator-color) !important;
@@ -4731,6 +4782,7 @@
 @media -moz-pref("browser.nova.enabled") {
   :where(.urlbarView-action-btn > img) {
     margin-inline-end: 0.4em !important;
+    -moz-context-properties: fill, fill-opacity !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -10525,13 +10577,6 @@
 }
 @-moz-document url-prefix("chrome://browser/content/sidebar/") {
   @media -moz-pref("browser.nova.enabled") {
-    :where(.icon-cell) {
-      background: unset !important;
-    }
-  }
-}
-@-moz-document url-prefix("chrome://browser/content/sidebar/") {
-  @media -moz-pref("browser.nova.enabled") {
     :where(.sidebar-panel) {
       padding-block-start: unset !important;
     }
@@ -12829,40 +12874,6 @@
 }
 @-moz-document url-prefix("chrome://browser/content/sidebar/") {
   @media -moz-pref("browser.nova.enabled") {
-    :where(.preview-row) {
-      border-radius: var(--border-radius-medium) !important;
-    }
-  }
-}
-@-moz-document url-prefix("chrome://browser/content/sidebar/") {
-  @media -moz-pref("browser.nova.enabled") {
-    :where(.icon-cell) {
-      height: calc(var(--icon-height) + (2 * var(--border-width))) !important;
-      border: var(--border-width) dashed light-dark(var(--promo-light-icon-border), var(--promo-dark-icon-border)) !important;
-      border-radius: var(--border-radius-medium) !important;
-    }
-  }
-}
-@-moz-document url-prefix("chrome://browser/content/sidebar/") {
-  @media -moz-pref("browser.nova.enabled") {
-    @media (prefers-contrast) {
-      :where(.icon-cell) {
-        border-color: var(--border-color) !important;
-      }
-    }
-  }
-}
-@-moz-document url-prefix("chrome://browser/content/sidebar/") {
-  @media -moz-pref("browser.nova.enabled") {
-    @media not (prefers-contrast) {
-      :where(.icon-foxy) {
-        background-color: light-dark(#c7b2ff, #623ac3) !important;
-      }
-    }
-  }
-}
-@-moz-document url-prefix("chrome://browser/content/sidebar/") {
-  @media -moz-pref("browser.nova.enabled") {
     :where(.fxview-tab-row-container-indicator) {
       fill: var(--identity-icon-color) !important;
     }
@@ -12879,32 +12890,6 @@
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-checkbox:not(:last-of-type)) {
       border-bottom: 0.5px solid var(--panel-separator-color) !important;
-    }
-  }
-}
-@-moz-document url-prefix("chrome://browser/content/sidebar/") {
-  @media -moz-pref("browser.nova.enabled") {
-    :where(.icon-cell > img) {
-      -moz-context-properties: fill !important;
-      fill: light-dark(#9059ff, #f4f0ff) !important;
-    }
-  }
-}
-@-moz-document url-prefix("chrome://browser/content/sidebar/") {
-  @media -moz-pref("browser.nova.enabled") {
-    @media (prefers-contrast) {
-      :where(.icon-cell > img) {
-        fill: currentColor !important;
-      }
-    }
-  }
-}
-@-moz-document url-prefix("chrome://browser/content/sidebar/") {
-  @media -moz-pref("browser.nova.enabled") {
-    :where(.icon-foxy > img) {
-      -moz-context-properties: fill, stroke !important;
-      fill: light-dark(#c7b2ff, #623ac3) !important;
-      stroke: light-dark(#9059ff, #7844f0) !important;
     }
   }
 }
