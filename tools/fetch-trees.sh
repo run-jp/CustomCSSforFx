@@ -1,9 +1,10 @@
 #!/bin/bash
 # usage: fetch-trees.sh <work dir> <version or Firefox install dir>...
-# A version is the full release number (160.0.1) or a major number (160, meaning 160.0).
-# An install dir (one holding application.ini) stands for the Version it was built as,
-# so the tree matches the Firefox that is checked on screen.
-# Fetches FIREFOX_<v with dots as _>_RELEASE from mozilla-firefox/firefox as a shallow,
+# A version is the full release number (160.0.1, or 153.9.0esr for an ESR build) or a major
+# number (160, meaning 160.0). An install dir (one holding application.ini) stands for the
+# Version it was built as, with "esr" added when it was built from an ESR repository
+# (SourceRepository .../mozilla-esr<N>), so the tree matches the Firefox that is checked on screen.
+# Fetches FIREFOX_<v with dots as _>_RELEASE (FIREFOX_153_9_0esr_RELEASE) from mozilla-firefox/firefox as a shallow,
 # blob-less clone and exports, per version, <work dir>/trees/<v>/ containing
 #  - the paths in sparse-checkout.txt (all file types, tests excluded), and
 #  - every non-test .css/.mjs/.js/.xhtml/.inc/.html/.xml file under browser/ and toolkit/
@@ -19,9 +20,11 @@ for a in "$@"; do
     v=$(sed -n 's/^Version=//p' "$a/application.ini" | tr -d '
 ')
     [ -n "$v" ] || { echo "no Version in $a/application.ini" >&2; exit 1; }
+    ! grep -q '^SourceRepository=.*/mozilla-esr[0-9]' "$a/application.ini" || v=${v}esr
   else v=$a; fi
-  case $v in *[!0-9.]*|.*|*.|*..*|"") echo "not a release version: $v" >&2; exit 1;; esac
-  case $v in *.*) ;; *) v=$v.0;; esac
+  n=${v%esr}
+  case $n in *[!0-9.]*|.*|*.|*..*|"") echo "not a release version: $v" >&2; exit 1;; esac
+  case $n in *.*) ;; *) v=$n.0${v#"$n"};; esac
   vers+=("$v")
 done
 set -- "${vers[@]}"
