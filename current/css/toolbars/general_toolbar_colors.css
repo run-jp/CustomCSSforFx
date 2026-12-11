@@ -32,15 +32,18 @@
 
 /**/
 
-:root:not([lwtheme]) #PersonalToolbar #bookmarks-menu-button::after,
-:root:not([lwtheme]) toolbar > toolbarbutton > .toolbarbutton-text,
-:root:not([lwtheme]) toolbar #stop-reload-button toolbarbutton > .toolbarbutton-text,
-:root:not([lwtheme]) toolbar #PanelUI-button toolbarbutton > .toolbarbutton-text,
-:root:not([lwtheme]) toolbar > toolbarbutton >.toolbarbutton-badge-stack .toolbarbutton-text,
-:root:not([lwtheme]) #nav-bar-customization-target > toolbarbutton > .toolbarbutton-text,
-:root:not([lwtheme]) #PlacesToolbarItems toolbarbutton > :is(label,description) {
-  color: var(--general_toolbar_text_color, inherit) !important;
-  text-shadow: 1px 1px 1px var(--general_toolbar_text_shadow, inherit) !important;
+/* the text colour belongs to the toolbar colours above: none of them with dark themes */
+@media not (prefers-color-scheme: dark) {
+	:root:not([lwtheme]) #PersonalToolbar #bookmarks-menu-button::after,
+	:root:not([lwtheme]) toolbar > toolbarbutton > .toolbarbutton-text,
+	:root:not([lwtheme]) toolbar #stop-reload-button toolbarbutton > .toolbarbutton-text,
+	:root:not([lwtheme]) toolbar #PanelUI-button toolbarbutton > .toolbarbutton-text,
+	:root:not([lwtheme]) toolbar > toolbarbutton >.toolbarbutton-badge-stack .toolbarbutton-text,
+	:root:not([lwtheme]) #nav-bar-customization-target > toolbarbutton > .toolbarbutton-text,
+	:root:not([lwtheme]) #PlacesToolbarItems toolbarbutton > :is(label,description) {
+	  color: var(--general_toolbar_text_color, inherit) !important;
+	  text-shadow: 1px 1px 1px var(--general_toolbar_text_shadow, inherit) !important;
+	}
 }
 
 /* findbar: like the toolbars above, keep the light colours away from dark themes
