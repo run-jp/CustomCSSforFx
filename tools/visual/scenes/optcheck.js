@@ -21,6 +21,19 @@ return (async () => {
     }
     return true;
   };
+  // most of the rectangle lies inside every ancestor that clips its content (a collapsed menu bar
+  // keeps its labels in the layout, cut off by its zero height)
+  const unclipped = (el, r) => {
+    for (let e = el.parentNode; e; e = e.nodeType == 11 ? e.host : e.parentNode) {
+      if (e.nodeType != 1) continue;
+      const cs = e.ownerDocument.defaultView.getComputedStyle(e);
+      if (!cs || (cs.overflowX == 'visible' && cs.overflowY == 'visible')) continue;
+      const b = e.getBoundingClientRect();
+      const ix = Math.min(r.x + r.width, b.x + b.width) - Math.max(r.x, b.x), iy = Math.min(r.y + r.height, b.y + b.height) - Math.max(r.y, b.y);
+      if (ix <= 0 || iy <= 0 || ix * iy < 0.5 * r.width * r.height) return false;
+    }
+    return true;
+  };
   const label = (el) => (el.id ? '#' + el.id : el.localName + (el.className && typeof el.className == 'string' ? '.' + el.className.trim().split(/\s+/)[0] : ''));
   function texts(root, win, area, bounds, max) {
     const doc = root.ownerDocument || root;
@@ -32,11 +45,11 @@ return (async () => {
           if (s.length < 2 || !c.parentNode || c.parentNode.nodeType != 1 || !shown(c.parentNode)) continue;
           const rg = doc.createRange();
           rg.selectNodeContents(c);
-          for (const r of rg.getClientRects()) if (inside(r, bounds)) out.texts.push({area, what: label(c.parentNode) + ' "' + s.slice(0, 30) + '"', rect: scr(win, r)});
+          for (const r of rg.getClientRects()) if (inside(r, bounds) && unclipped(c.parentNode, r)) out.texts.push({area, what: label(c.parentNode) + ' "' + s.slice(0, 30) + '"', rect: scr(win, r)});
         } else if (c.nodeType == 1) {
           if (c.localName == 'label' && c.hasAttribute('value') && !c.firstChild) {
             const r = c.getBoundingClientRect();
-            if (shown(c) && inside(r, bounds) && c.getAttribute('value').trim().length > 1) out.texts.push({area, what: label(c) + ' "' + c.getAttribute('value').slice(0, 30) + '"', rect: scr(win, r)});
+            if (shown(c) && inside(r, bounds) && unclipped(c, r) && c.getAttribute('value').trim().length > 1) out.texts.push({area, what: label(c) + ' "' + c.getAttribute('value').slice(0, 30) + '"', rect: scr(win, r)});
           }
           if (c.shadowRoot) walk(c.shadowRoot);
           walk(c);
@@ -90,9 +103,11 @@ return (async () => {
     if (!shown(b) || b.closest('#urlbar-container, #search-container, toolbarpaletteitem') || b.parentNode.closest('toolbarbutton')) continue;
     const r = b.getBoundingClientRect();
     if (r.width < 4) continue;
+    // Firefox pads the first and last item of the toolbar on its outer side: not part of the button's size
+    const bcs = w.getComputedStyle(b), extra = Math.abs(parseFloat(bcs.paddingLeft) - parseFloat(bcs.paddingRight));
     const vis = b.querySelector(':scope > .toolbarbutton-badge-stack, :scope > .toolbarbutton-icon');
     const vr = vis ? vis.getBoundingClientRect() : r;
-    out.buttons.push({id: b.id || label(b), w: Math.round(r.width), h: Math.round(r.height), iw: Math.round(vr.width), ih: Math.round(vr.height),
+    out.buttons.push({id: b.id || label(b), w: Math.round(r.width - extra), h: Math.round(r.height), iw: Math.round(vr.width), ih: Math.round(vr.height),
                       text: !!b.querySelector(':scope > .toolbarbutton-text') && w.getComputedStyle(b.querySelector(':scope > .toolbarbutton-text')).display != 'none',
                       menu: b.getAttribute('type') == 'menu' || !!b.querySelector(':scope > .toolbarbutton-menu-dropmarker, :scope > dropmarker')});
   }
