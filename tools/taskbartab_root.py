@@ -18,6 +18,13 @@ import os, re, sys
 NEW = ':is(#main-window, :root[taskbartab])'
 OLD = re.compile(r'(?<!:is\()#main-window(?![-\w])')
 PREV = ':root:is(#main-window, [taskbartab])'  # an earlier form that raised the specificity
+def for_vertical_tabs(s, i):
+    # the selector of the list around position i names [tabs-hidden]
+    a = max(s.rfind(c, 0, i) for c in ',{}') + 1
+    b = min([j for j in (s.find(c, i) for c in ',{') if j >= 0] or [len(s)])
+    return '[tabs-hidden]' in s[a:b]
+
+
 IMPORT = re.compile(r'^@import\s+"\./([^"]+\.css)"', re.M)
 
 
@@ -46,14 +53,23 @@ def main():
         for i in range(0, len(parts), 2):
             if check:
                 for m in list(OLD.finditer(parts[i])) + list(re.finditer(re.escape(PREV), parts[i])):
+                    if for_vertical_tabs(parts[i], m.start()):
+                        continue
                     line = ''.join(parts[:i]).count('\n') + parts[i][:m.start()].count('\n') + 1
                     print(f'{os.path.relpath(p, root)}:{line}')
                     n += 1
             else:
-                k0 = parts[i].count(PREV)
-                parts[i] = parts[i].replace(PREV, NEW)
-                parts[i], k = OLD.subn(NEW, parts[i])
-                n += k + k0
+                k = 0
+                for rx in (re.compile(re.escape(PREV)), OLD):
+                    s = parts[i]
+                    def sub(m):
+                        nonlocal k
+                        if for_vertical_tabs(s, m.start()):
+                            return m.group(0)
+                        k += 1
+                        return NEW
+                    parts[i] = rx.sub(sub, s)
+                n += k
         total += n
         if n and not check:
             with open(p, 'w', encoding='utf-8', newline='') as f:
