@@ -25,6 +25,7 @@ A = Firefox 153.0.4 + `firefox-153-2026-12-07`、B = Firefox 153.9.0esr + 同じ
 - 新サイドバー ja の A → B(`report-abnew-ja`)の差の範囲は en と同じ。
 - suite:B → C の差は `selector-check`(shadow-cross 4 → 0)と `downloads-huge`(進行の輪を Firefox の大きさに。新サイドバーではボタンの高さ 64 → 52)。
 - menu_sweep(C の en・ja、A の ja):`out of line: 0`。styleprobe(B → C):なくなった識別子は消した規則のもの、増えたのは足した規則のもので、値の変化 0。
+- アカウントのパネル(ログイン済みのプロフィール):「オンにする」の見た目は修正前と同じ。アイコンの規則を持つボタン 53 個のうち、Fluent が文字だけを入れてアイコンの要素がないのはこのボタンだけ(en・ja)。
 - selector_check(旧・新サイドバー)0 件、shadow-cross 0 件。chromeurls 0 件。undefvarcheck 0 件。deadcheck の `--kind` 0 件(タグは 3 件)、`--markup` はタグと同じ(実行時に組み立てる名前と拡張機能の id)。
 - `buttons_on_navbar_huge_48px_size`(新サイドバー):ナビゲーションツールバー 64 → 48px、サイドバーのボタン 68×64 → 52×48、アカウントのアバター 32px。ほかの `buttons_on_navbar_*` 10 本は直す必要なし。
 - `sidebar_appearance_grey(_v2)` と組み込みの Dark、`_dark(_v2)` と Light:パネルの検索欄とカードがモジュールの色に合う。`lwtheme_bright` / `_dark`:逆の明るさのテーマで文字が背景と同じ色にならない。
@@ -37,7 +38,7 @@ A = Firefox 153.0.4 + `firefox-153-2026-12-07`、B = Firefox 153.9.0esr + 同じ
 | 1 | バッジ付きのボタンを 48px に。アバター 32px、拡張機能のアイコンの幅、ダウンロードの進行の輪 | `buttons_on_navbar_huge_48px_size` | `b78c2bf` `1b940fe` `e168e28` `52dcb7c` |
 | 2 | パネルの `color-scheme` をモジュールの色に | `sidebar_appearance_grey(_v2)`、`_dark(_v2)` | `b853519` |
 | 3 | 木の文字色をテーマの明るさで分ける | `sidebar_appearance_lwtheme_bright` / `_dark` | `0dfaf36` |
-| 4 | 153 にある画像を指す | `appbutton_popup_icons`、`addonlists_show_buttons_instead_of_menu_popup`、`top_toolbar_colors_*` | `02d93e3` `65d1be5` |
+| 4 | 153 にある画像を指す。アカウントのパネルの「オンにする」(同期)にはアイコンの要素がない(Fluent が文字だけを入れる)ので、その規則は消す | `appbutton_popup_icons`、`addonlists_show_buttons_instead_of_menu_popup`、`top_toolbar_colors_*` | `02d93e3` `55c90dc` |
 | 5 | 組み込みの Dark・ダークモードの色 | 色付きのモジュール 9 本 | `d3b4ba6` `7ae813f` |
 | 6 | 何にも当たらない規則、利用者のスタイルが届かない規則 | 多数 | `1cb7083` `58e7287` `5d12c7b` `0fe9747` `163d980` `8dc0bf7` `78f0943` |
 | 7 | 旧サイドバーのメニューの新しい項目のアイコン | `sidebar_header_icons(_colorized)` | `4b598c8` |
