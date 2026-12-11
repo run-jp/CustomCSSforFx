@@ -117,7 +117,8 @@ A = Firefox 160.0.1 + `firefox-160-2026-12-10`(`fd4e7ea`)、B = Firefox 161.0.1 
 
 ## 未確認・判断待ち
 
-なし。
+- PDF ビューアー(pdf.js)の Nova の見た目:161 の `viewer.css` は `-moz-pref("pdfjs.enableNova") and -moz-pref("browser.nova.enabled")` の分岐を 80 か所持ち、`pdfjs.enableNova` の既定は true。`tools/nova_classic.py` の対象(`ROOTS`)に `toolkit/components/pdfjs` はない。依頼者の判断で、162 の対応のときに調べて対応する(この項目に限る)。
+- コンテナーの設定画面(about:preferences のコンテナー)と編集の画面の Nova の見た目:撮っていない(タブの色とコンテナーの選択は Nova 有効と無効で差なし)。依頼者の判断で、162 の対応のときに PDF ビューアーと合わせて撮って確かめる。
 
 ## 作業時間
 
