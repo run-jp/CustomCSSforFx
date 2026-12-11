@@ -31,17 +31,6 @@
   fill: currentColor;
 }
 
-#PanelUI-fxa-menu-setup-sync-button > .toolbarbutton-icon {
-  -moz-context-properties: fill;
-  list-style-image: url("chrome://browser/skin/developer.svg");
-  padding-inline-end: 4px;
-  fill: currentColor;
-}
-:is(#PanelUI-fxa-menu-setup-sync-button > .toolbarbutton-icon) > .menu-icon,
-:is(#PanelUI-fxa-menu-setup-sync-button > .toolbarbutton-icon).menu-icon {
-  content: url("chrome://browser/skin/developer.svg");
-}
-
 #appMenu_helpSwitchDevice > .toolbarbutton-icon,
 #PanelUI-fxa-menu-connect-device-button > .toolbarbutton-icon {
   -moz-context-properties: fill;
