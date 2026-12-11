@@ -32,15 +32,18 @@
 
 /**/
 
-:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) #PersonalToolbar #bookmarks-menu-button::after,
-:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) toolbar > toolbarbutton > .toolbarbutton-text,
-:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) toolbar #stop-reload-button toolbarbutton > .toolbarbutton-text,
-:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) toolbar #PanelUI-button toolbarbutton > .toolbarbutton-text,
-:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) toolbar > toolbarbutton >.toolbarbutton-badge-stack .toolbarbutton-text,
-:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) #nav-bar-customization-target > toolbarbutton > .toolbarbutton-text,
-:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) #PlacesToolbarItems toolbarbutton > :is(label,description) {
-  color: var(--general_toolbar_text_color, inherit) !important;
-  text-shadow: 1px 1px 1px var(--general_toolbar_text_shadow, inherit) !important;
+/* the text colour belongs to the toolbar colours above: none of them with dark themes */
+@media not (prefers-color-scheme: dark) {
+	:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) #PersonalToolbar #bookmarks-menu-button::after,
+	:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) toolbar > toolbarbutton > .toolbarbutton-text,
+	:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) toolbar #stop-reload-button toolbarbutton > .toolbarbutton-text,
+	:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) toolbar #PanelUI-button toolbarbutton > .toolbarbutton-text,
+	:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) toolbar > toolbarbutton >.toolbarbutton-badge-stack .toolbarbutton-text,
+	:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) #nav-bar-customization-target > toolbarbutton > .toolbarbutton-text,
+	:root:not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"]))) #PlacesToolbarItems toolbarbutton > :is(label,description) {
+	  color: var(--general_toolbar_text_color, inherit) !important;
+	  text-shadow: 1px 1px 1px var(--general_toolbar_text_shadow, inherit) !important;
+	}
 }
 
 /* findbar: like the toolbars above, keep the light colours away from dark themes
