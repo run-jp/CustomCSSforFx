@@ -1,4 +1,4 @@
-# Scenes that the 15 fixed cases do not show: a tab mid-drag, the new-UI prefs switched, the find bar, ...
+# Scenes that the fixed cases do not show: a tab mid-drag, the new-UI prefs switched, the find bar, ...
 # (procedure: 操作や設定を切り替えた状態の確認). Each command restarts Firefox <work>\fx<fx> with the profile <work>\profiles\fx<fx>,
 # puts CCSS from --rev in it (with --enable / --disable options), drives it through Marionette and
 # writes the screenshots to <work>\shots (CCSS_SHOTS), never inside the repository.
@@ -601,6 +601,248 @@ def cmd_suite_diff(a):
     print('same:', ', '.join(same) if same else '(none)')
 
 
+# ---------------------------------------------------------------- optcheck
+# The theme switched to in each Firefox start: a built-in theme by its add-on id, or a folder of
+# themes/ installed as a temporary add-on (a theme that sets [lwtheme]).
+OPT_THEMES = {'default': 'default-theme@mozilla.org', 'dark': 'firefox-compact-dark@mozilla.org',
+              'lwt-bright': 'themes/lwt-bright', 'lwt-dark': 'themes/lwt-dark'}
+OPT_STATES = ('bookmarks', 'history', 'appmenu')
+OPT_MIN_CONTRAST = 1.6   # text whose darkest or lightest pixel is this close to the background cannot be read
+OPT_FIELD_SPLIT = (0.25, 0.5)  # relative luminance: below the first is dark, above the second light
+OPT_SIZE_SLACK = 4       # px a navigation toolbar button may differ from the common button width
+
+
+def opt_modules(rev):
+    """The options of userChrome.css at rev: [(name, on by default, group)], in file order. name is
+    folder/name (config/name for the color presets); group numbers the lists that userChrome.css marks
+    "only use one option at a time" (None outside them)."""
+    import re
+    import subprocess
+    t = subprocess.run([V.git(), '-C', V.REPO, 'show', f'{rev}:current/userChrome.css'], capture_output=True,
+                       text=True, encoding='utf-8', check=True).stdout
+    out, group, n = [], None, 0
+    for line in t.splitlines():
+        m = re.match(r'\s*(/\*\s*)?@import "\./((?:css/[^/"]+|config)/([^/"]+))\.css";', line)
+        if m:
+            path, name = m.group(2), m.group(3)
+            if 'nova_classic' not in name:
+                out.append(('config/' + name if path.startswith('config/') else path.split('/')[1] + '/' + name,
+                            not m.group(1), group))
+            continue
+        if 'only use one option at a time' in line:
+            n += 1
+            group = n
+        elif line.lstrip().startswith('/*') and '*/' not in line:
+            group = None  # the next section
+    return out
+
+
+def opt_family(name):
+    folder, base = name.split('/')
+    return folder, '_'.join(base.split('_')[:2])
+
+
+def opt_select(a):
+    import subprocess
+    allm = [m for m, on, _ in opt_modules(a.rev) if not on]
+    picked = list(a.modules)
+    if a.part:
+        k, n = (int(x) for x in a.part.split('/'))
+        picked += [m for i, m in enumerate(allm) if i % n == k % n]
+    if a.changed:
+        files = subprocess.run([V.git(), '-C', V.REPO, 'diff', '--name-only', a.changed, '--', 'current/css'],
+                               capture_output=True, text=True, check=True).stdout.split()
+        fams = {opt_family(f.split('/', 2)[2][:-4]) for f in files if f.endswith('.css')}
+        picked += [m for m in allm if opt_family(m) in fams]
+    return list(dict.fromkeys(picked))
+
+
+def lum(c):
+    def ch(v):
+        v /= 255
+        return v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+    return 0.2126 * ch(c[0]) + 0.7152 * ch(c[1]) + 0.0722 * ch(c[2])
+
+
+def ratio(l1, l2):
+    return (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05)
+
+
+def dominant(img, rect):
+    from collections import Counter
+    x, y, w, h = rect
+    x0, y0 = max(0, x), max(0, y)
+    x1, y1 = min(img.width, x + w), min(img.height, y + h)
+    if x1 - x0 < 2 or y1 - y0 < 2:
+        return None, []
+    px = list(img.crop((x0, y0, x1, y1)).getdata())
+    q = Counter((r >> 3, g >> 3, b >> 3) for r, g, b in px[:: max(1, len(px) // 4000)])
+    k = q.most_common(1)[0][0]
+    return (k[0] * 8 + 4, k[1] * 8 + 4, k[2] * 8 + 4), px
+
+
+def opt_judge(r, img):
+    """Problems of one state: text that cannot be read, a field of the other color scheme than its
+    sidebar panel, a navigation toolbar button of another size than the others."""
+    probs = []
+    def over(a, b):
+        return a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
+    for t in r['texts']:
+        if t['area'] == 'toolbox' and r['panel'] and over(t['rect'], r['panel']):
+            continue  # under the open panel
+        bg, px = dominant(img, t['rect'])
+        if bg is None:
+            continue
+        lb = lum(bg)
+        best = max(ratio(lum(p), lb) for p in px)
+        if best < OPT_MIN_CONTRAST:
+            probs.append({'kind': 'text', 'area': t['area'], 'what': t['what'], 'value': round(best, 2)})
+    if r['fields'] and r['panel']:
+        pbg, _ = dominant(img, r['panel'])
+        if pbg is not None:
+            lp = lum(pbg)
+            for f in r['fields']:
+                fbg, _ = dominant(img, f['rect'])
+                if fbg is None:
+                    continue
+                lf = lum(fbg)
+                lo, hi = OPT_FIELD_SPLIT
+                if (lf < lo and lp > hi) or (lf > hi and lp < lo):
+                    probs.append({'kind': 'scheme', 'area': 'sidebar', 'what': f['what'],
+                                  'value': f'field {fbg} on panel {pbg}'})
+    bs = [b for b in r['buttons'] if not b['text'] and not b['menu']]
+    if len(bs) >= 3:
+        from collections import Counter
+        mw = Counter(b['w'] for b in bs).most_common(1)[0][0]
+        for b in bs:
+            if abs(b['w'] - mw) > OPT_SIZE_SLACK:
+                probs.append({'kind': 'size', 'area': 'toolbox', 'what': '#' + b['id'],
+                              'value': f"{b['w']}x{b['h']} (most buttons {mw} wide, toolbar {r['navbar']} high)"})
+    return probs
+
+
+def cmd_optcheck(a):
+    """Turn on one option at a time and judge each one on its own, with no earlier version to
+    compare with: with each theme of --themes (the default theme, the built-in Dark theme, a bright
+    and a dark theme that set [lwtheme]) and each sidebar of --sidebar, the bookmarks and history
+    sidebar panels and the app menu are opened; text that cannot be read (its pixels are no further
+    than 1.6:1 from the background), an input field or card of the other color scheme than its sidebar
+    panel, and a navigation toolbar button wider or narrower than the others are listed. A start with
+    no option ('none') comes first; what it shows too is Firefox's or the shipped set's, and is left
+    out of the list. Options: --modules, --part K/N (every N-th of the options that userChrome.css
+    has off, starting at K), --changed <rev range> (the options of the same family as the files
+    changed there). Writes <out> (JSON) and one sheet per option and sidebar (rows: themes, columns:
+    the states) to <work>/shots/<tag>/."""
+    from PIL import Image
+    mods = opt_select(a)
+    if not mods:
+        raise SystemExit('no options picked (--modules, --part or --changed)')
+    themes = a.themes.split(',')
+    for t in themes:
+        if t not in OPT_THEMES:
+            raise SystemExit(f'unknown theme {t} (have: {", ".join(OPT_THEMES)})')
+    sheets = os.path.join(V.SHOTS, a.tag)
+    V.assert_outside_repo(sheets)
+    os.makedirs(sheets, exist_ok=True)
+    with open(os.path.join(SCENES, 'optcheck.js'), encoding='utf-8') as f:
+        js = f.read()
+    print(f'optcheck: {len(mods)} options x {len(a.sidebar.split(","))} sidebars x {len(themes)} themes', flush=True)
+    opts = opt_modules(a.rev)
+    groups = {x: gx for x, _, gx in opts}
+    saved = newui_save(a)
+    prof = os.path.join(V.WORK, 'profiles', f'fx{a.fx}')
+    runs, t0 = [], time.time()
+    # each option's results go to <out>.partial.jsonl as soon as it is done; a new start with the
+    # same --out and --rev goes on after the options that are there
+    V.assert_outside_repo(a.out)
+    part = a.out + '.partial.jsonl'
+    rev = V.short_rev(a.rev)
+    done = set()
+    if os.path.exists(part):
+        with open(part, encoding='utf-8') as f:
+            for line in f:
+                try:
+                    rec = json.loads(line)
+                except ValueError:
+                    continue  # a line cut off by a stop
+                if rec.get('rev') == rev:
+                    runs.extend(rec['runs'])
+                    done.add((rec['sidebar'], rec['option']))
+        if done:
+            print(f'optcheck: going on after {len(done)} option(s) in {part}', flush=True)
+    try:
+        for sb in a.sidebar.split(','):
+            for m in ['none'] + mods:
+                if (sb, m) in done:
+                    continue
+                mine = len(runs)
+                with open(os.path.join(prof, 'user.js'), 'wb') as f:
+                    f.write((saved.get('user.js') or b'') + ''.join(
+                        V.pref_line(kv) for kv in a.pref + [f'sidebar.revamp={"true" if sb == "new" else "false"}']).encode('utf-8'))
+                a.enable, a.disable = ([] if m == 'none' else [m]), []
+                grp = groups.get(m)
+                if grp is not None:  # "only use one option at a time": the one on by default goes off
+                    a.disable = [x for x, on, gx in opts if on and gx == grp]
+                print(f'### {m} ({sb} sidebar)', flush=True)
+                start(a)
+                time.sleep(2)
+                cells = []
+                for th in themes:
+                    tid = OPT_THEMES[th]
+                    if '/' in tid:
+                        src = "AddonManager.installTemporaryAddon(new FileUtils.File(" + json.dumps(os.path.join(V.HERE, *tid.split('/'))) + "))"
+                    else:
+                        src = "AddonManager.getAddonByID(" + json.dumps(tid) + ").then(x => x.enable())"
+                    mn.js("const {AddonManager}=ChromeUtils.importESModule('resource://gre/modules/AddonManager.sys.mjs');\nreturn " + src + ".then(() => 1);")
+                    time.sleep(2.5)
+                    for st in OPT_STATES:
+                        try:
+                            r = mn.js('w.focus();\n' + js.replace('@STATE@', st))
+                        except Exception as e:  # one failing state must not hide the others
+                            runs.append({'sidebar': sb, 'option': m, 'theme': th, 'state': st, 'error': str(e)})
+                            cells.append(None)
+                            continue
+                        time.sleep(0.7)
+                        dpr = r['dpr']
+                        img = V.grab(0, 0, 1300 * dpr, 760 * dpr).convert('RGB')
+                        probs = opt_judge(r, img)
+                        runs.append({'sidebar': sb, 'option': m, 'theme': th, 'state': st, 'problems': probs,
+                                     'texts': len(r['texts']), 'fields': len(r['fields']), 'buttons': len(r['buttons'])})
+                        cells.append(img.resize((img.width // 2, img.height // 2)))
+                    mn.js(SUITE_RESET)
+                mn.js("const {AddonManager}=ChromeUtils.importESModule('resource://gre/modules/AddonManager.sys.mjs');\n"
+                      "return AddonManager.getAddonByID('default-theme@mozilla.org').then(x => x.enable()).then(() => 1);")
+                time.sleep(1)
+                cw, ch = 650, 380
+                sheet = Image.new('RGB', (cw * len(OPT_STATES), ch * len(themes)), 'white')
+                for i, c in enumerate(cells):
+                    if c is not None:
+                        sheet.paste(c.crop((0, 0, cw, ch)), ((i % len(OPT_STATES)) * cw, (i // len(OPT_STATES)) * ch))
+                sheet.save(os.path.join(sheets, f'{m.replace("/", "-")}-{sb}.png'))
+                with open(part, 'a', encoding='utf-8') as f:
+                    f.write(json.dumps({'rev': rev, 'sidebar': sb, 'option': m, 'runs': runs[mine:]}, ensure_ascii=False) + chr(10))
+    finally:
+        newui_restore(a, saved)
+    # leave out what the start without an option shows too
+    base = {(x['sidebar'], x['theme'], x['state'], p['kind'], p['what'])
+            for x in runs if x['option'] == 'none' for p in x.get('problems', [])}
+    found = 0
+    for x in runs:
+        if x['option'] == 'none':
+            continue
+        x['new'] = [p for p in x.get('problems', []) if (x['sidebar'], x['theme'], x['state'], p['kind'], p['what']) not in base]
+        for p in x['new']:
+            found += 1
+            print(f"PROBLEM {x['option']} | {x['sidebar']} sidebar | {x['theme']} | {x['state']} | {p['kind']} {p['area']} {p['what']} = {p['value']}")
+        if 'error' in x:
+            found += 1
+            print(f"ERROR {x['option']} | {x['sidebar']} sidebar | {x['theme']} | {x['state']} | {x['error'][:200]}")
+    V.assert_outside_repo(a.out)
+    with open(a.out, 'w', encoding='utf-8') as f:
+        json.dump({'fx': a.fx, 'rev': V.short_rev(a.rev), 'options': mods, 'themes': themes, 'runs': runs}, f, ensure_ascii=False, indent=1)
+    print(f'optcheck: {found} problem(s) in {len(mods)} options, {round(time.time() - t0)} s -> {a.out}, sheets in {sheets}')
+
+
 # ---------------------------------------------------------------- arguments
 ap = argparse.ArgumentParser(description='Capture a scene the fixed cases do not show. See docs/procedure/5-5-scene-style.ja.md.')
 sub = ap.add_subparsers(dest='cmd', required=True)
@@ -663,6 +905,19 @@ p.add_argument('--out', required=True, help='results JSON (outside the repositor
 p.add_argument('--only', nargs='+', default=[], help='run only these measures')
 p.add_argument('--keep-profile', action='store_true', help='use the scene profile as it is (default: make it anew first)')
 p.add_argument('--pref', action='append', default=[], help='name=value pref for every start of this run (repeat the flag)')
+p = command('optcheck', cmd_optcheck, ff=False)
+p.add_argument('--fx', default=os.environ.get('CCSS_FX'), required=not os.environ.get('CCSS_FX'),
+               help='Firefox version: <work>\\fx<fx>\\firefox.exe (default: CCSS_FX)')
+p.add_argument('--rev', default='master', help='CCSS revision (default: master)')
+p.add_argument('--tag', required=True, help='folder of the sheets under <work>/shots')
+p.add_argument('--out', required=True, help='results JSON (outside the repository)')
+p.add_argument('--modules', nargs='+', default=[], help='options to check (folder/name, e.g. generalui/sidebar_appearance_grey)')
+p.add_argument('--part', default='', help='K/N: every N-th option that userChrome.css has off, starting at K')
+p.add_argument('--changed', default='', help='rev range: also the options of the same family as the files changed there')
+p.add_argument('--themes', default='default,dark,lwt-bright,lwt-dark', help='comma list of ' + ', '.join(OPT_THEMES))
+p.add_argument('--sidebar', default='new', help='old, new or old,new (sidebar.revamp false / true)')
+p.add_argument('--pref', action='append', default=[], help='name=value pref for every start (repeat the flag)')
+p.set_defaults(enable=[], disable=[])
 p = command('suite-diff', cmd_suite_diff, ff=False)
 p.add_argument('a')
 p.add_argument('b')

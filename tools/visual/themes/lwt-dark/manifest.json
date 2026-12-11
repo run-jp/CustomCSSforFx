@@ -1,0 +1,26 @@
+{
+  "manifest_version": 2,
+  "name": "CCSS check: dark theme",
+  "version": "1.0",
+  "browser_specific_settings": { "gecko": { "id": "lwt-dark@ccss-check.invalid" } },
+  "theme": {
+    "colors": {
+      "frame": "#15141a",
+      "frame_inactive": "#1c1b22",
+      "tab_background_text": "#fbfbfe",
+      "tab_selected": "#42414d",
+      "tab_text": "#fbfbfe",
+      "tab_line": "#00ddff",
+      "toolbar": "#2b2a33",
+      "toolbar_text": "#fbfbfe",
+      "toolbar_field": "#1c1b22",
+      "toolbar_field_text": "#fbfbfe",
+      "popup": "#42414d",
+      "popup_text": "#fbfbfe",
+      "sidebar": "#38373f",
+      "sidebar_text": "#fbfbfe",
+      "bookmark_text": "#fbfbfe"
+    },
+    "properties": { "color_scheme": "dark" }
+  }
+}

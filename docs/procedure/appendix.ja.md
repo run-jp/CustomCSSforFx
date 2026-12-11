@@ -39,6 +39,8 @@
 | `visual/shoot.py` / `visual/compare.py` / `visual/scene.py` / `visual/styleprobe.py` | 実機の撮影と比較、操作の撮影、計算済みスタイルの比較 |
 | `visual/menu_sweep.py` | アプリメニューの全画面で、`appbutton_popup_icons` のアイコンで文字の位置がずれる項目の一覧(状態によってだけ出る項目も表示させる) |
 | `visual/scene.py suite` / `suite-diff`、`visual/scenes/` | 版ごとに回す決まった測定(`scenes/suite.json`)を、オプションの組み合わせごとに 1 回の起動で行い、2 つの結果の違う値だけを出す |
+| `visual/scene.py optcheck`、`visual/scenes/optcheck.js`、`visual/themes/` | 既定で無効のオプションを 1 本ずつ有効にし、4 つのテーマと新旧のサイドバーで、読めない文字、パネルと明るさの違う入力欄、大きさの違うツールバーのボタンを、前の版と比べずに出す |
+| `visual/runchain.py` | 長い実行の手順を、セッションから切り離した別のプロセスで順に流す。手順ごとの全出力、終わった手順、1 分ごとの生存の印を残し、始め直すと終わっていない手順から続ける |
 | `visual/selector_check.js` | Firefox が読めないセレクターと未知のメディア特性、Shadow DOM の外から中を指すセレクターの一覧(`scene.py run --js` で実行) |
 | `undefvarcheck.py` | フォールバックのない `var()` で、Firefox も CCSS も定義しない名前の一覧 |
 | `deadcheck.py` | Firefox のソースのどこにもないセレクター・変数の棚卸し(`--markup` で Firefox の CSS にだけ残る名前、`CustomizableUI.sys.mjs` の移行の処理にだけ残る名前、誰も読まない変数も。`--kind` でクラスとしては使われていない名前の `.クラス`) |

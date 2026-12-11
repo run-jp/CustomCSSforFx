@@ -51,6 +51,23 @@ CASES = [
          enable=['sidebar_header_icons_colorized', 'sidebar_items_compact', 'findbar_on_top',
                  'addonbar_move_bookmarks_toolbar_to_bottom', 'bookmarks_toolbar_multiple_lines'], scenes=['Core'],
          why='Sidebar, find bar on top and the bookmarks toolbar moved to the bottom: the content-area layout files.'),
+    # Color options with a theme of the other brightness: the theme's own colors show through
+    # wherever the option does not reach (the panels of the sidebar, text that only one kind of
+    # theme should get).
+    dict(name='sidebar-grey-dark', theme='firefox-compact-dark@mozilla.org',
+         enable=['sidebar_appearance_grey'], scenes=['sidebar'],
+         why='A light sidebar option with the built-in Dark theme: the panels must follow the option, not the theme.'),
+    dict(name='sidebar-dark-light', theme='firefox-compact-light@mozilla.org',
+         enable=['sidebar_appearance_dark'], scenes=['sidebar'],
+         why='A dark sidebar option with the built-in Light theme.'),
+    dict(name='sidebar-lwt-dark-light', theme='firefox-compact-light@mozilla.org',
+         enable=['sidebar_appearance_lwtheme_dark'], scenes=['sidebar'],
+         why='The text color for dark themes with a light theme: it must not apply.'),
+    dict(name='sidebar-lwt-bright-dark', theme='firefox-compact-dark@mozilla.org',
+         enable=['sidebar_appearance_lwtheme_bright'], scenes=['sidebar'],
+         why='The text color for bright themes with a dark theme: it must not apply.'),
+    dict(name='huge-sidebar', enable=['buttons_on_navbar_huge_48px_size'], prefs=['sidebar.revamp=true'], scenes=['toolbox'],
+         why='48px toolbar buttons with the Sidebars button of the new sidebar, a button with a badge.'),
     # Options that change the look a lot, taken from a real-world setup (2026-12-04)
     dict(name='winclassic', disable=['buttons_on_navbar_classic_appearance'],
          enable=['buttons_on_navbar_windows_classic_theme_appearance', 'icons_custom_icons_fx45'],
