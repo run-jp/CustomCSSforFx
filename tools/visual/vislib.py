@@ -135,9 +135,60 @@ def hide_cursor():
 
 
 # ---------------------------------------------------------------- capture
+def covering_windows(x, y, w, h):
+    """Visible windows of other programs that lie above the topmost Firefox window and
+    overlap the screen rectangle: (process name, title) for each."""
+    if os.name != 'nt':
+        return []
+    from ctypes import wintypes
+    u, k, dwm = ctypes.windll.user32, ctypes.windll.kernel32, ctypes.windll.dwmapi
+    found, out = [], []
+    proto = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+
+    def name_of(hwnd):
+        pid = wintypes.DWORD()
+        u.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
+        hp = k.OpenProcess(0x1000, False, pid.value)  # PROCESS_QUERY_LIMITED_INFORMATION
+        if not hp:
+            return '?'
+        buf, n = ctypes.create_unicode_buffer(520), wintypes.DWORD(520)
+        ok = k.QueryFullProcessImageNameW(hp, 0, buf, ctypes.byref(n))
+        k.CloseHandle(hp)
+        return os.path.basename(buf.value).lower() if ok else '?'
+
+    def each(hwnd, _):  # top of the z-order first
+        if not u.IsWindowVisible(hwnd) or u.IsIconic(hwnd):
+            return True
+        cloaked = wintypes.DWORD()
+        dwm.DwmGetWindowAttribute(hwnd, 14, ctypes.byref(cloaked), 4)  # DWMWA_CLOAKED
+        if cloaked.value:
+            return True
+        r = wintypes.RECT()
+        u.GetWindowRect(hwnd, ctypes.byref(r))
+        if r.right <= x or r.left >= x + w or r.bottom <= y or r.top >= y + h:
+            return True
+        prog = name_of(hwnd)
+        if prog == 'firefox.exe':
+            n = u.GetWindowTextLengthW(hwnd)
+            if n:  # a browser window: what lies below it does not show
+                return False
+            return True  # a popup of Firefox (menus, panels)
+        t = ctypes.create_unicode_buffer(256)
+        u.GetWindowTextW(hwnd, t, 256)
+        found.append((prog, t.value))
+        return True
+    u.EnumWindows(proto(each), 0)
+    # the shell's own layers (taskbar, input host) do not count
+    return [f for f in found if f[0] not in ('textinputhost.exe', 'shellexperiencehost.exe', 'startmenuexperiencehost.exe', 'searchhost.exe')]
+
+
 def grab(x, y, w, h):
     """The screen rectangle (screen pixels) as an RGB image. Same GDI copy as the old
-    .NET CopyFromScreen (no CAPTUREBLT)."""
+    .NET CopyFromScreen (no CAPTUREBLT). Stops when a window of another program covers
+    part of it."""
+    cover = covering_windows(int(x), int(y), int(w), int(h))
+    if cover:
+        raise RuntimeError(f'another window covers the capture: {cover}')
     return ImageGrab.grab(bbox=(int(x), int(y), int(x) + int(w), int(y) + int(h)))
 
 
