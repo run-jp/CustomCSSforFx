@@ -518,8 +518,9 @@ def cmd_suite(a):
     """Run the fixed measurements of scenes/suite.json for one CCSS revision. Measures with the same
     enable / disable / pref share one Firefox start. The scene profile is made anew first (as reset
     does), so that toolbars, history and prefs left by earlier runs do not change the values; pass
-    --keep-profile to skip that. Writes <out>.json (results by measure) and the captures
-    <work>/shots/<tag>-<measure>.png. user.js and prefs.js are put back afterwards."""
+    --keep-profile to skip that. --pref name=value sets a pref for every start (a measure's own
+    pref of the same name comes after it and wins). Writes <out>.json (results by measure) and the
+    captures <work>/shots/<tag>-<measure>.png. user.js and prefs.js are put back afterwards."""
     with open(os.path.join(SCENES, 'suite.json'), encoding='utf-8') as f:
         ms = json.load(f)['measures']
     if a.only:
@@ -530,7 +531,7 @@ def cmd_suite(a):
         ms = [m for m in ms if m['name'] in a.only]
     groups = {}
     for m in ms:
-        key = (tuple(m.get('enable', [])), tuple(m.get('disable', [])), tuple(m.get('pref', [])))
+        key = (tuple(m.get('enable', [])), tuple(m.get('disable', [])), tuple(a.pref) + tuple(m.get('pref', [])))
         groups.setdefault(key, []).append(m)
     results = {}
     if not a.keep_profile:
@@ -565,7 +566,7 @@ def cmd_suite(a):
         newui_restore(a, saved)
     V.assert_outside_repo(a.out)
     with open(a.out, 'w', encoding='utf-8') as f:
-        json.dump({'fx': a.fx, 'rev': V.short_rev(a.rev), 'results': results}, f, ensure_ascii=False, indent=1)
+        json.dump({'fx': a.fx, 'rev': V.short_rev(a.rev), 'pref': a.pref, 'results': results}, f, ensure_ascii=False, indent=1)
     print(f'suite: {len(results)} measures in {len(groups)} starts, {round(time.time() - t0)} s -> {a.out}')
 
 
@@ -661,6 +662,7 @@ p.add_argument('--tag', required=True, help='prefix of the capture names, e.g. b
 p.add_argument('--out', required=True, help='results JSON (outside the repository)')
 p.add_argument('--only', nargs='+', default=[], help='run only these measures')
 p.add_argument('--keep-profile', action='store_true', help='use the scene profile as it is (default: make it anew first)')
+p.add_argument('--pref', action='append', default=[], help='name=value pref for every start of this run (repeat the flag)')
 p = command('suite-diff', cmd_suite_diff, ff=False)
 p.add_argument('a')
 p.add_argument('b')
