@@ -1,0 +1,137 @@
+# changed areas (x0,y0-x1,y1 px, changed px) per scene; crops in img/<case>--<scene>-z<N>.png (-z.png when one area). Scenes are one group only when the areas and what A and B show there are the same; each case's own crops are listed.
+
+appmenu: 12 case(s): default, alpenglow, tabs-photon, tabs-compact, tabs-below, tabs-multirow, menus, buttons, urlbar, winclassic, transparent, my-local-setup
+  1208,739-1246,747  351 px  default--appmenu-z.png
+  same in: alpenglow--appmenu-z.png, tabs-photon--appmenu-z.png, tabs-compact--appmenu-z.png, tabs-below--appmenu-z.png, tabs-multirow--appmenu-z.png, menus--appmenu-z.png, buttons--appmenu-z.png, urlbar--appmenu-z.png, winclassic--appmenu-z.png, transparent--appmenu-z.png, my-local-setup--appmenu-z.png
+
+appmenu: 1 case(s): dark
+  1208,739-1246,747  351 px  dark--appmenu-z.png
+
+appmenu: 1 case(s): tabs-vertical
+  1093,739-1121,747  261 px  tabs-vertical--appmenu-z.png
+
+appmenu: 1 case(s): sidebar-bars
+  1208,714-1246,722  351 px  sidebar-bars--appmenu-z.png
+
+appmenu-bookmarks: 2 case(s): default, winclassic
+  1208,739-1246,747  351 px  default--appmenu-bookmarks-z1.png
+  98,600-110,607  74 px  default--appmenu-bookmarks-z2.png
+  98,280-110,287  69 px  default--appmenu-bookmarks-z3.png
+  98,248-110,255  67 px  default--appmenu-bookmarks-z4.png
+  104,568-110,575  43 px  default--appmenu-bookmarks-z5.png
+  104,376-110,383  41 px  default--appmenu-bookmarks-z6.png
+  104,344-110,351  40 px  default--appmenu-bookmarks-z7.png
+  104,440-110,447  39 px  default--appmenu-bookmarks-z8.png
+  ... 7 more areas (see the -z.png of the whole)
+  same in: winclassic--appmenu-bookmarks-z.png
+
+appmenu-bookmarks: 1 case(s): menus
+  86,187-98,502  585 px  menus--appmenu-bookmarks-z1.png
+  1208,739-1246,747  351 px  menus--appmenu-bookmarks-z2.png
+
+appmenu-bookmarks: 1 case(s): my-local-setup
+  1103,304-1109,511  382 px  my-local-setup--appmenu-bookmarks-z1.png
+  1208,739-1246,747  351 px  my-local-setup--appmenu-bookmarks-z2.png
+  1096,228-1109,286  201 px  my-local-setup--appmenu-bookmarks-z3.png
+  1096,528-1109,556  101 px  my-local-setup--appmenu-bookmarks-z4.png
+
+appmenu-history: 4 case(s): default, menus, winclassic, my-local-setup
+  1208,739-1246,747  351 px  default--appmenu-history-z.png
+  same in: menus--appmenu-history-z.png, winclassic--appmenu-history-z.png, my-local-setup--appmenu-history-z.png
+
+appmenu-moretools: 4 case(s): default, menus, winclassic, my-local-setup
+  1208,739-1246,747  351 px  default--appmenu-moretools-z.png
+  same in: menus--appmenu-moretools-z.png, winclassic--appmenu-moretools-z.png, my-local-setup--appmenu-moretools-z.png
+
+bmfolder-toolbar: 4 case(s): default, menus, winclassic, my-local-setup
+  1208,739-1246,747  351 px  default--bmfolder-toolbar-z.png
+  same in: menus--bmfolder-toolbar-z.png, winclassic--bmfolder-toolbar-z.png, my-local-setup--bmfolder-toolbar-z.png
+
+bmmenu: 4 case(s): default, menus, winclassic, my-local-setup
+  1208,739-1246,747  351 px  default--bmmenu-z.png
+  same in: menus--bmmenu-z.png, winclassic--bmmenu-z.png, my-local-setup--bmmenu-z.png
+
+bmmenu-toolbarsub: 4 case(s): default, menus, winclassic, my-local-setup
+  1208,739-1246,747  351 px  default--bmmenu-toolbarsub-z.png
+  same in: menus--bmmenu-toolbarsub-z.png, winclassic--bmmenu-toolbarsub-z.png, my-local-setup--bmmenu-toolbarsub-z.png
+
+menubar: 13 case(s): default, alpenglow, bare, tabs-photon, tabs-compact, tabs-below, tabs-multirow, menus, buttons, urlbar, winclassic, transparent, my-local-setup
+  1208,739-1246,747  351 px  default--menubar-z.png
+  same in: alpenglow--menubar-z.png, bare--menubar-z.png, tabs-photon--menubar-z.png, tabs-compact--menubar-z.png, tabs-below--menubar-z.png, tabs-multirow--menubar-z.png, menus--menubar-z.png, buttons--menubar-z.png, urlbar--menubar-z.png, winclassic--menubar-z.png, transparent--menubar-z.png, my-local-setup--menubar-z.png
+
+menubar: 1 case(s): dark
+  1208,739-1246,747  351 px  dark--menubar-z.png
+
+menubar: 1 case(s): tabs-vertical
+  1093,739-1121,747  261 px  tabs-vertical--menubar-z.png
+
+menubar: 1 case(s): sidebar-bars
+  1208,714-1246,722  351 px  sidebar-bars--menubar-z.png
+
+pagecontext: 13 case(s): default, alpenglow, bare, tabs-photon, tabs-compact, tabs-below, tabs-multirow, menus, buttons, urlbar, winclassic, transparent, my-local-setup
+  1208,739-1246,747  351 px  default--pagecontext-z.png
+  same in: alpenglow--pagecontext-z.png, bare--pagecontext-z.png, tabs-photon--pagecontext-z.png, tabs-compact--pagecontext-z.png, tabs-below--pagecontext-z.png, tabs-multirow--pagecontext-z.png, menus--pagecontext-z.png, buttons--pagecontext-z.png, urlbar--pagecontext-z.png, winclassic--pagecontext-z.png, transparent--pagecontext-z.png, my-local-setup--pagecontext-z.png
+
+pagecontext: 1 case(s): dark
+  1208,739-1246,747  351 px  dark--pagecontext-z.png
+
+pagecontext: 1 case(s): tabs-vertical
+  1093,739-1121,747  261 px  tabs-vertical--pagecontext-z.png
+
+pagecontext: 1 case(s): sidebar-bars
+  1208,714-1246,722  351 px  sidebar-bars--pagecontext-z.png
+
+sidebar: 12 case(s): default, alpenglow, bare, tabs-photon, tabs-compact, tabs-below, tabs-multirow, menus, buttons, urlbar, winclassic, transparent
+  1042,698-1065,706  216 px  default--sidebar-z.png
+  same in: alpenglow--sidebar-z.png, bare--sidebar-z.png, tabs-photon--sidebar-z.png, tabs-compact--sidebar-z.png, tabs-below--sidebar-z.png, tabs-multirow--sidebar-z.png, menus--sidebar-z.png, buttons--sidebar-z.png, urlbar--sidebar-z.png, winclassic--sidebar-z.png, transparent--sidebar-z.png
+
+sidebar: 1 case(s): dark
+  1042,698-1065,706  216 px  dark--sidebar-z.png
+
+sidebar: 1 case(s): tabs-vertical
+  1011,698-1026,706  144 px  tabs-vertical--sidebar-z.png
+
+sidebar: 1 case(s): sidebar-bars
+  1042,714-1065,722  216 px  sidebar-bars--sidebar-z.png
+
+sidebar: 1 case(s): my-local-setup
+  1041,698-1064,706  216 px  my-local-setup--sidebar-z.png
+
+tabcontext: 13 case(s): default, alpenglow, bare, tabs-photon, tabs-compact, tabs-below, tabs-multirow, menus, buttons, urlbar, winclassic, transparent, my-local-setup
+  1208,739-1246,747  351 px  default--tabcontext-z.png
+  same in: alpenglow--tabcontext-z.png, bare--tabcontext-z.png, tabs-photon--tabcontext-z.png, tabs-compact--tabcontext-z.png, tabs-below--tabcontext-z.png, tabs-multirow--tabcontext-z.png, menus--tabcontext-z.png, buttons--tabcontext-z.png, urlbar--tabcontext-z.png, winclassic--tabcontext-z.png, transparent--tabcontext-z.png, my-local-setup--tabcontext-z.png
+
+tabcontext: 1 case(s): dark
+  1208,739-1246,747  351 px  dark--tabcontext-z.png
+
+tabcontext: 1 case(s): tabs-vertical
+  1093,739-1121,747  261 px  tabs-vertical--tabcontext-z.png
+
+tabcontext: 1 case(s): sidebar-bars
+  1208,714-1246,722  351 px  sidebar-bars--tabcontext-z.png
+
+urlbar: 13 case(s): default, alpenglow, bare, tabs-photon, tabs-compact, tabs-below, tabs-multirow, menus, buttons, urlbar, winclassic, transparent, my-local-setup
+  1208,739-1246,747  351 px  default--urlbar-z.png
+  same in: alpenglow--urlbar-z.png, bare--urlbar-z.png, tabs-photon--urlbar-z.png, tabs-compact--urlbar-z.png, tabs-below--urlbar-z.png, tabs-multirow--urlbar-z.png, menus--urlbar-z.png, buttons--urlbar-z.png, urlbar--urlbar-z.png, winclassic--urlbar-z.png, transparent--urlbar-z.png, my-local-setup--urlbar-z.png
+
+urlbar: 1 case(s): dark
+  1208,739-1246,747  351 px  dark--urlbar-z.png
+
+urlbar: 1 case(s): tabs-vertical
+  1093,739-1121,747  261 px  tabs-vertical--urlbar-z.png
+
+urlbar: 1 case(s): sidebar-bars
+  1208,714-1246,722  351 px  sidebar-bars--urlbar-z.png
+
+window: 13 case(s): default, alpenglow, bare, tabs-photon, tabs-compact, tabs-below, tabs-multirow, menus, buttons, urlbar, winclassic, transparent, my-local-setup
+  1208,739-1246,747  351 px  default--window-z.png
+  same in: alpenglow--window-z.png, bare--window-z.png, tabs-photon--window-z.png, tabs-compact--window-z.png, tabs-below--window-z.png, tabs-multirow--window-z.png, menus--window-z.png, buttons--window-z.png, urlbar--window-z.png, winclassic--window-z.png, transparent--window-z.png, my-local-setup--window-z.png
+
+window: 1 case(s): dark
+  1208,739-1246,747  351 px  dark--window-z.png
+
+window: 1 case(s): tabs-vertical
+  1093,739-1121,747  261 px  tabs-vertical--window-z.png
+
+window: 1 case(s): sidebar-bars
+  1208,714-1246,722  351 px  sidebar-bars--window-z.png

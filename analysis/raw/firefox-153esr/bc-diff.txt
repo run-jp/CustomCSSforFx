@@ -1,0 +1,5 @@
+selector-check: 1 value(s) differ
+  : "selector-check: 0\n\nshadow-cross: 4\ncss/toolbars/top_toolbar_colors_tabs_not_on_top.css :: :root:not([lwtheme]) #scrollbutton-up (subject in the shadow tree of arrowscrollbox, tabgroup-panel-content, pinned-tabs-container)\ncss/toolbars/top_toolbar_colors_tabs_not_on_top.css :: :root:not([lwtheme]) #scrollbutton-down (subject in the shadow tree of arrowscrollbox, tabgroup-panel-content, pinned-tabs-container)\ncss/toolbars/top_toolbar_colors_tabs_on_top.css :: :root:not([lwtheme]) #scrollbutton-up (subject in the shadow tree of arrowscrollbox, tabgroup-panel-content, pinned-tabs-container)\ncss/toolbars/top_toolbar_colors_tabs_on_top.css :: :root:not([lwtheme]) #scrollbutton-down (subject in the shadow tree of arrowscrollbox, tabgroup-panel-content, pinned-tabs-container)" -> "selector-check: 0\n\nshadow-cross: 0\n"
+downloads-huge: 1 value(s) differ
+  outerBgSize: "36px 36px" -> "auto"
+same: tabstrip, urlbar, urlbar-rows, downloads, tabstrip-multirow, tabstrip-below, selected-tab-photon, menu-scrollbar, findbar

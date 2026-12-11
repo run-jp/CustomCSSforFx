@@ -1,0 +1,1069 @@
+# 255 names in the CSS lines changed by firefox-153-2026-12-07..153esr
+# "on" = imported by default; a name in more than 15 modules shows only its count and the "on" ones (--all: every module)
+
+## names only in removed lines (an old name: a module still naming it is the same cause)
+#PersonalToolbar  STILL IN: css/buttons/bookmarks_menu_button_localized_label_on_bookmarks_toolbar.css, css/buttons/buttons_on_bookmarks_toolbar_aero_appearance.css, css/buttons/buttons_on_bookmarks_toolbar_aero_appearance_items.css, css/buttons/buttons_on_bookmarks_toolbar_classic_appearance.css, css/buttons/buttons_on_bookmarks_toolbar_classic_appearance_dark.css, css/buttons/buttons_on_bookmarks_toolbar_classic_appearance_items.css, css/buttons/buttons_on_bookmarks_toolbar_classic_appearance_items_dark.css, css/buttons/buttons_on_bookmarks_toolbar_old_size_and_appearance.css, css/tabs/tabs_below_navigation_toolbar.css, css/tabs/tabs_below_navigation_toolbar_higher_navbar_position.css, css/toolbars/addonbar_fullscreen_autohide.css, css/toolbars/addonbar_move_bookmarks_toolbar_to_bottom.css, css/toolbars/addonbar_move_bookmarks_toolbar_to_bottom_tabs_on_bottom_compatibility.css, css/toolbars/addonbar_status_in_addonbar.css, css/toolbars/bookmarks_toolbar_above_navigation_toolbar.css, css/toolbars/bookmarks_toolbar_above_navigation_toolbar_when_tab_not_top.css, css/toolbars/bookmarks_toolbar_autohide.css, css/toolbars/bookmarks_toolbar_fixed_width.css, css/toolbars/bookmarks_toolbar_in_fullscreen_mode.css, css/toolbars/bookmarks_toolbar_multiple_lines.css, css/toolbars/bookmarks_toolbar_old_height.css, css/toolbars/general_toolbar_colors.css, css/toolbars/toolbar_mode_icons_and_text.css, css/toolbars/toolbar_mode_text.css, css/toolbars/toolbars_old_padding.css, css/toolbars/top_toolbar_colors_tabs_not_on_top.css
+#PlacesToolbar  STILL IN: css/buttons/buttons_on_bookmarks_toolbar_aero_appearance_items.css, css/buttons/buttons_on_bookmarks_toolbar_classic_appearance_items.css, css/buttons/buttons_on_bookmarks_toolbar_classic_appearance_items_dark.css, css/buttons/buttons_on_bookmarks_toolbar_old_size_and_appearance.css, css/tabs/tabs_below_navigation_toolbar.css, css/toolbars/bookmarks_toolbar_multiple_lines.css
+#downloads-indicator-progress-outer  named nowhere now
+#personal-bookmarks  STILL IN: css/toolbars/additional_bookmarks_toolbar_below_navbar.css, css/toolbars/addonbar_move_bookmarks_toolbar_to_bottom.css, css/toolbars/bookmarks_toolbar_multiple_lines.css
+#private-browsing-indicator  named nowhere now
+#private-browsing-indicator-with-label  STILL IN: css/tabs/classic_squared_tabs.css, css/tabs/classic_squared_tabs_australized.css, css/tabs/default_tabs_photon.css, css/tabs/default_tabs_photon_alt.css, css/tabs/tabs_below_navigation_toolbar.css
+#scrollbutton-down  STILL IN: css/generalui/popup_menupopup_with_scrollbars.css, css/tabs/classic_squared_tabs.css, css/tabs/classic_squared_tabs_australized.css, css/tabs/default_tabs_photon.css, css/tabs/default_tabs_photon_alt.css
+#scrollbutton-up  STILL IN: css/generalui/popup_menupopup_with_scrollbars.css, css/tabs/classic_squared_tabs.css, css/tabs/classic_squared_tabs_australized.css, css/tabs/default_tabs_photon.css, css/tabs/default_tabs_photon_alt.css, css/tabs/tabs_multiple_lines.css
+#search-container  STILL IN: css/aboutpreferences/preferences_alternative_appearance.css, css/aboutpreferences/preferences_alternative_appearance_v2.css, css/buttons/buttons_on_navbar_classic_appearance.css, css/buttons/buttons_on_navbar_classic_appearance_dark.css, css/buttons/buttons_on_navbar_classic_appearance_v2.css, css/buttons/buttons_on_navbar_glass_appearance.css, css/buttons/buttons_on_navbar_osx_appearance.css, css/toolbars/additional_bookmarks_toolbar_below_navbar.css, css/toolbars/addonbar_move_bookmarks_toolbar_to_bottom.css, css/toolbars/searchbar_on_menubar_fix.css
+#searchIcon  named nowhere now
+#snippet  named nowhere now
+#snippets  named nowhere now
+#titlebar-close  named nowhere now
+#titlebar-max  named nowhere now
+#titlebar-min  named nowhere now
+#urlbarView-results  named nowhere now
+#widget-overflow  STILL IN: css/generalui/overflow_menu_horizontal_remove_text.css, css/generalui/overflow_menu_remove_text.css, css/generalui/popup_compact_menus.css
+.chevron  named nowhere now
+.file  named nowhere now
+.navigation  named nowhere now
+.private-browsing-indicator  named nowhere now
+.private-browsing-indicator-icon  named nowhere now
+.private-browsing-indicator-label  named nowhere now
+.scrollbutton-down  named nowhere now
+.scrollbutton-up  named nowhere now
+.tabbrowser-arrowscrollbox  named nowhere now
+.tabs-newtab-button  named nowhere now
+.unified-extensions-item  STILL IN: css/buttons/unified_extensions_button_popup_icons_only.css, css/buttons/unified_extensions_button_popup_icons_only_horizontal.css, css/generalui/popup_compact_menus.css
+.unified-extensions-item-open-menu  named nowhere now
+[badged  STILL IN: css/aboutaddons/addonlists_show_buttons_instead_of_menu_popup.css
+[clicktoscroll  named nowhere now
+[inDOMFullscreen  STILL IN: css/tabs/tabs_below_main_content.css, css/tabs/tabs_below_navigation_toolbar.css, css/tabs/tabs_below_navigation_toolbar_higher_navbar_position.css, css/tabs/tabs_below_titlebar_above_navigation_toolbar.css, css/toolbars/addonbar_fullscreen_autohide.css, css/toolbars/addonbar_move_bookmarks_toolbar_to_bottom.css, css/toolbars/bookmarks_toolbar_autohide.css, css/toolbars/bookmarks_toolbar_in_fullscreen_mode.css, css/toolbars/menubar_in_fullscreen_mode.css, css/toolbars/menubar_in_fullscreen_mode_alt.css
+[remote  STILL IN: css/generalui/overflow_menu_horizontal_remove_text.css, css/generalui/overflow_menu_remove_text.css
+
+## names in changed lines, fewest modules first
+#about-config-search  1 modules  (changed in: css/aboutconfig/aboutconfig_compact_appearance.css)
+        css/aboutconfig/aboutconfig_compact_appearance.css
+#appMenu-fullscreen-button2  1 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu-zoomEnlarge-button2  1 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu-zoomReduce-button2  1 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#downloads-indicator-progress-inner  1 modules  (changed in: css/buttons/buttons_on_navbar_huge_48px_size.css)
+        css/buttons/buttons_on_navbar_huge_48px_size.css
+#preferences-body  1 modules  (changed in: css/aboutpreferences/preferences_alternative_appearance_aero.css)
+        css/aboutpreferences/preferences_alternative_appearance_aero.css
+#search-go-button  1 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+#sidebar-icon  1 modules  (changed in: css/generalui/sidebar_header_icons_colorized.css)
+        css/generalui/sidebar_header_icons_colorized.css
+#taskbar-tabs-favicon  1 modules  (changed in: css/appbutton/appbutton_in_titlebar.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+.ac-separator  1 modules  (changed in: css/locationbar/ac_popup_megabar_result_highlighting_aero.css)
+        css/locationbar/ac_popup_megabar_result_highlighting_aero.css
+.theme-enable-button  1 modules  (changed in: css/aboutaddons/addonlists_show_buttons_instead_of_menu_popup.css)
+        css/aboutaddons/addonlists_show_buttons_instead_of_menu_popup.css
+.titlebar-close  1 modules  (changed in: css/toolbars/menubar_color.css, css/toolbars/top_toolbar_colors_tabs_not_on_top.css, css/toolbars/top_toolbar_colors_tabs_not_on_top_v2.css, css/toolbars/top_toolbar_colors_tabs_on_top.css)
+        css/toolbars/menubar_color.css
+.titlebar-max  1 modules  (changed in: css/toolbars/menubar_color.css, css/toolbars/top_toolbar_colors_tabs_not_on_top.css, css/toolbars/top_toolbar_colors_tabs_not_on_top_v2.css, css/toolbars/top_toolbar_colors_tabs_on_top.css)
+        css/toolbars/menubar_color.css
+.titlebar-min  1 modules  (changed in: css/toolbars/menubar_color.css, css/toolbars/top_toolbar_colors_tabs_not_on_top.css, css/toolbars/top_toolbar_colors_tabs_not_on_top_v2.css, css/toolbars/top_toolbar_colors_tabs_on_top.css)
+        css/toolbars/menubar_color.css
+.titlebar-restore  1 modules  (changed in: css/toolbars/menubar_color.css, css/toolbars/top_toolbar_colors_tabs_not_on_top.css, css/toolbars/top_toolbar_colors_tabs_not_on_top_v2.css, css/toolbars/top_toolbar_colors_tabs_on_top.css)
+        css/toolbars/menubar_color.css
+.unknownIdentity  1 modules  (changed in: css/locationbar/identitybox_colors.css)
+        css/locationbar/identitybox_colors.css
+#PanelUI-fxa-menu-account-signout-button  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#PanelUI-fxa-menu-connect-device-button  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#PanelUI-fxa-menu-empty-profiles-button  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#PanelUI-fxa-menu-setup-sync-button  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#PanelUI-fxa-menu-sync-prefs-button  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#PanelUI-fxa-menu-syncnow-button  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#PanelUI-historyMore  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu-bookmarks-button  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu-chats-history-button  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu-downloads-button  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu-empty-profiles-button  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu-extensions-themes-button  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu-find-button2  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu-fxa-label2  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu-help-button2  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu-history-button  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu-more-button2  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu-new-classic-window-button  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu-new-private-window-button2  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu-new-tab-button2  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu-new-window-button2  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu-print-button2  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu-quit-button2  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu-report-broken-site-button  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu-restoreSession  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu-save-file-button2  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu-settings-button  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu-tab-groups-button  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu-translate-button  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu-unified-extensions-button  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu-zoom-controls  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenuClearRecentHistory  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenuRecentlyClosedTabs  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenuRecentlyClosedWindows  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenuSearchHistory  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu_aboutName  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu_feedbackPage  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu_helpSafeMode  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu_helpSwitchDevice  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu_menu_HelpPopup_reportPhishingtoolmenu  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu_menu_openHelp  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appMenu_troubleShooting  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appmenu-abouttranslations-button  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#appmenu-moreTools-button  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#fxa-manage-account-button  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#import-button  2 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+        css/buttons/icons_custom_icons_fx88.css
+#logins-button  2 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+        css/buttons/icons_custom_icons_fx88.css
+#panelMenuBookmarkThisPage  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#panelMenu_showAllBookmarks  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#panelMenu_viewBookmarksToolbar  2 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+#password-notification-icon  2 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+        css/buttons/icons_white_icons.css
+#reader-mode-button-icon  2 modules  (changed in: css/locationbar/icons_colorized.css)
+        css/locationbar/icons_colorized.css
+        css/locationbar/reader_alternative_icon.css
+#screenshot-button  2 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+        css/buttons/icons_custom_icons_fx88.css
+#sidebar-menu-close  2 modules  (changed in: css/generalui/sidebar_header_icons_colorized.css)
+        css/generalui/sidebar_header_icons.css
+        css/generalui/sidebar_header_icons_colorized.css
+#sidebar-reverse-position  2 modules  (changed in: css/generalui/sidebar_header_icons_colorized.css)
+        css/generalui/sidebar_header_icons.css
+        css/generalui/sidebar_header_icons_colorized.css
+#sidebar-switcher-bookmarks  2 modules  (changed in: css/generalui/sidebar_header_icons_colorized.css)
+        css/generalui/sidebar_header_icons.css
+        css/generalui/sidebar_header_icons_colorized.css
+#sidebar-switcher-genai-chat  2 modules  (changed in: css/generalui/sidebar_header_icons.css, css/generalui/sidebar_header_icons_colorized.css)
+        css/generalui/sidebar_header_icons.css
+        css/generalui/sidebar_header_icons_colorized.css
+#sidebar-switcher-genai-page-assist  2 modules  (changed in: css/generalui/sidebar_header_icons.css, css/generalui/sidebar_header_icons_colorized.css)
+        css/generalui/sidebar_header_icons.css
+        css/generalui/sidebar_header_icons_colorized.css
+#sidebar-switcher-history  2 modules  (changed in: css/generalui/sidebar_header_icons_colorized.css)
+        css/generalui/sidebar_header_icons.css
+        css/generalui/sidebar_header_icons_colorized.css
+#sidebar-switcher-megalist  2 modules  (changed in: css/generalui/sidebar_header_icons.css, css/generalui/sidebar_header_icons_colorized.css)
+        css/generalui/sidebar_header_icons.css
+        css/generalui/sidebar_header_icons_colorized.css
+#sidebar-switcher-tabs  2 modules  (changed in: css/generalui/sidebar_header_icons_colorized.css)
+        css/generalui/sidebar_header_icons.css
+        css/generalui/sidebar_header_icons_colorized.css
+#urlbar-go-button  2 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+        css/locationbar/go_button_in_location_bar_hidden.css
+--menuitem-icon  2 modules  (changed in: css/appbutton/appbutton_popup_icons.css, css/toolbars/top_toolbar_colors_tabs_not_on_top.css, css/toolbars/top_toolbar_colors_tabs_not_on_top_v2.css, css/toolbars/top_toolbar_colors_tabs_on_top.css)
+    on  css/appbutton/appbutton_popup_icons.css
+        css/buttons/icons_custom_icons_fx88.css
+.chromeUI  2 modules  (changed in: css/locationbar/identitybox_colors.css)
+        css/locationbar/identitybox_colors.css
+        css/locationbar/identitybox_labels_hidden.css
+.httpsOnlyErrorPage  2 modules  (changed in: css/buttons/icons_custom_icons_fx88.css, css/buttons/icons_custom_icons_fx88_colorized.css)
+        css/buttons/icons_custom_icons_fx88.css
+        css/buttons/icons_custom_icons_fx88_colorized.css
+.mixedActiveBlocked  2 modules  (changed in: css/buttons/icons_custom_icons_fx88.css, css/buttons/icons_custom_icons_fx88_colorized.css)
+        css/buttons/icons_custom_icons_fx88.css
+        css/buttons/icons_custom_icons_fx88_colorized.css
+.notSecureText  2 modules  (changed in: css/locationbar/identitybox_colors.css)
+        css/locationbar/identitybox_colors.css
+        css/locationbar/identitybox_labels_hidden.css
+.private-browsing-indicator-with-label  2 modules  (changed in: css/generalui/private_mode_indicator_hidden.css, css/tabs/tabs_below_titlebar_above_navigation_toolbar.css)
+    on  css/generalui/private_mode_indicator_hidden.css
+        css/tabs/tabs_below_titlebar_above_navigation_toolbar.css
+.toolbar-items  2 modules  (changed in: css/tabs/classic_squared_tabs.css)
+    on  css/tabs/classic_squared_tabs.css
+        css/tabs/classic_squared_tabs_australized.css
+[attention  2 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+        css/buttons/icons_white_icons.css
+#PanelUI-bookmarks  3 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+        css/generalui/popup_menus_space_before_label.css
+#PanelUI-fxa-menu-sendtab-button  3 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+        css/generalui/send_to_device_menuitems_hidden.css
+#PanelUI-history  3 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+        css/generalui/popup_menus_space_before_label.css
+#appMenu-passwords-button  3 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+        css/appbutton/appbutton_popup_logins_and_passwords_hidden.css
+#downloads-indicator-icon  3 modules  (changed in: css/buttons/buttons_on_navbar_huge_48px_size.css, css/buttons/icons_colorized.css)
+        css/buttons/buttons_on_navbar_huge_48px_size.css
+    on  css/buttons/icons_colorized.css
+        css/buttons/icons_white_icons.css
+#fxa-toolbar-menu-button  3 modules  (changed in: css/buttons/buttons_on_navbar_huge_48px_size.css, css/buttons/icons_colorized.css)
+        css/buttons/buttons_on_navbar_huge_48px_size.css
+        css/buttons/buttons_on_navbar_squared_buttons.css
+    on  css/buttons/icons_colorized.css
+#panelMenu_searchBookmarks  3 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+        css/generalui/searchbookmarks_hidden.css
+--ccss-scrollbutton-fill  3 modules  (changed in: css/buttons/icons_white_icons.css, css/toolbars/top_toolbar_colors_tabs_not_on_top.css, css/toolbars/top_toolbar_colors_tabs_on_top.css)
+        css/buttons/icons_white_icons.css
+        css/toolbars/top_toolbar_colors_tabs_not_on_top.css
+        css/toolbars/top_toolbar_colors_tabs_on_top.css
+--icon-size  3 modules  (changed in: css/buttons/buttons_on_navbar_huge_48px_size.css)
+    on  css/aboutpreferences/preferences_alternative_appearance.css
+        css/aboutpreferences/preferences_alternative_appearance_v2.css
+        css/buttons/buttons_on_navbar_huge_48px_size.css
+--toolbarbutton-icon-fill  3 modules  (changed in: css/buttons/icons_white_icons.css, css/toolbars/top_toolbar_colors_tabs_not_on_top.css, css/toolbars/top_toolbar_colors_tabs_on_top.css)
+        css/buttons/icons_white_icons.css
+        css/toolbars/top_toolbar_colors_tabs_not_on_top.css
+        css/toolbars/top_toolbar_colors_tabs_on_top.css
+.certErrorPage  3 modules  (changed in: css/locationbar/identitybox_colors.css)
+        css/buttons/icons_custom_icons_fx88.css
+        css/buttons/icons_custom_icons_fx88_colorized.css
+        css/locationbar/identitybox_colors.css
+.search-go-button  3 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+        css/generalui/searchbar_go_button_hidden.css
+        css/locationbar/icons_colorized.css
+[_moz-menuactive  3 modules  (changed in: css/toolbars/menubar_color.css)
+        css/generalui/popup_menus_menu_background.css
+        css/toolbars/menubar_alternative_menu_hover_color.css
+        css/toolbars/menubar_color.css
+[muted  3 modules  (changed in: css/tabs/tab_audio_icon_colorized.css)
+        css/tabs/tab_audio_icon.css
+        css/tabs/tab_audio_icon_colorized.css
+        css/tabs/tab_audio_icon_favicon_hidden.css
+[pageproxystate  3 modules  (changed in: css/locationbar/identitybox_colors.css)
+        css/locationbar/icons_colorized.css
+        css/locationbar/identitybox_colors.css
+        css/locationbar/tracking_protection_alternative_icon.css
+[part  3 modules  (changed in: css/buttons/icons_white_icons.css, css/toolbars/top_toolbar_colors_tabs_not_on_top.css, css/toolbars/top_toolbar_colors_tabs_on_top.css)
+        css/buttons/icons_white_icons.css
+        css/toolbars/top_toolbar_colors_tabs_not_on_top.css
+        css/toolbars/top_toolbar_colors_tabs_on_top.css
+#downloads-button  4 modules  (changed in: css/buttons/buttons_on_navbar_huge_48px_size.css, css/buttons/icons_colorized.css)
+        css/buttons/buttons_on_navbar_huge_48px_size.css
+        css/buttons/buttons_on_navbar_squared_buttons.css
+    on  css/buttons/icons_colorized.css
+        css/buttons/icons_white_icons.css
+--appbutton_in_titlebar  4 modules  (changed in: css/appbutton/appbutton_in_titlebar.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+        css/appbutton/appbutton_in_titlebar_icon_only.css
+        css/appbutton/appbutton_in_titlebar_label_and_icon.css
+        css/tabs/tabs_below_navigation_toolbar_higher_navbar_position.css
+.extensionPage  4 modules  (changed in: css/locationbar/identitybox_colors.css)
+        css/buttons/icons_custom_icons_fx88.css
+        css/buttons/icons_custom_icons_fx88_colorized.css
+        css/locationbar/identitybox_colors.css
+        css/locationbar/identitybox_labels_hidden.css
+.tab-audio-button  4 modules  (changed in: css/tabs/tab_audio_icon_colorized.css)
+        css/tabs/tab_audio_icon.css
+        css/tabs/tab_audio_icon_colorized.css
+        css/tabs/tab_audio_icon_favicon_hidden.css
+        css/tabs/tab_audio_icon_hidden.css
+.tab-icon-overlay  4 modules  (changed in: css/tabs/tab_audio_icon_colorized.css)
+    on  css/tabs/classic_squared_tabs.css
+        css/tabs/classic_squared_tabs_australized.css
+        css/tabs/tab_audio_icon.css
+        css/tabs/tab_audio_icon_colorized.css
+.toolbarbutton-animatable-image  4 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+        css/buttons/icons_white_icons.css
+        css/toolbars/addonbar_move_bookmarks_toolbar_to_bottom.css
+        css/toolbars/toolbar_mode_icons_and_text.css
+.urlbar-go-button  4 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+        css/generalui/searchbar_go_button_hidden.css
+        css/locationbar/go_button_in_location_bar_hidden.css
+        css/locationbar/icons_colorized.css
+.webextension-browser-action  4 modules  (changed in: css/buttons/buttons_on_navbar_huge_48px_size.css)
+        css/buttons/buttons_on_navbar_huge_48px_size.css
+        css/buttons/buttons_on_navbar_squared_buttons.css
+        css/buttons/unified_extensions_button_popup_icons_only.css
+        css/buttons/unified_extensions_button_popup_icons_only_horizontal.css
+[autohide  4 modules  (changed in: css/appbutton/appbutton_in_titlebar.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+        css/appbutton/appbutton_in_titlebar_icon_only.css
+        css/tabs/tabs_below_navigation_toolbar.css
+        css/tabs/tabs_below_titlebar_above_navigation_toolbar.css
+#context-back  5 modules  (changed in: css/generalui/context_bfrsb_icons_colorized.css)
+        css/generalui/context_bfrsb_icons_colorized.css
+        css/generalui/context_bfrsb_labels_with_icons.css
+    on  css/generalui/context_bfrsb_labels_without_icons.css
+        css/generalui/popup_compact_menus.css
+        css/generalui/popup_items_hover_appearance_aero.css
+#context-bookmarkpage  5 modules  (changed in: css/generalui/context_bfrsb_icons_colorized.css)
+        css/generalui/context_bfrsb_icons_colorized.css
+        css/generalui/context_bfrsb_labels_with_icons.css
+    on  css/generalui/context_bfrsb_labels_without_icons.css
+        css/generalui/popup_compact_menus.css
+        css/generalui/popup_items_hover_appearance_aero.css
+#context-forward  5 modules  (changed in: css/generalui/context_bfrsb_icons_colorized.css)
+        css/generalui/context_bfrsb_icons_colorized.css
+        css/generalui/context_bfrsb_labels_with_icons.css
+    on  css/generalui/context_bfrsb_labels_without_icons.css
+        css/generalui/popup_compact_menus.css
+        css/generalui/popup_items_hover_appearance_aero.css
+#context-reload  5 modules  (changed in: css/generalui/context_bfrsb_icons_colorized.css)
+        css/generalui/context_bfrsb_icons_colorized.css
+        css/generalui/context_bfrsb_labels_with_icons.css
+    on  css/generalui/context_bfrsb_labels_without_icons.css
+        css/generalui/popup_compact_menus.css
+        css/generalui/popup_items_hover_appearance_aero.css
+#context-stop  5 modules  (changed in: css/generalui/context_bfrsb_icons_colorized.css)
+        css/generalui/context_bfrsb_icons_colorized.css
+        css/generalui/context_bfrsb_labels_with_icons.css
+    on  css/generalui/context_bfrsb_labels_without_icons.css
+        css/generalui/popup_compact_menus.css
+        css/generalui/popup_items_hover_appearance_aero.css
+#sidebar-switcher-target  5 modules  (changed in: css/generalui/sidebar_header_icons_colorized.css)
+        css/generalui/sidebar_appearance_dark.css
+        css/generalui/sidebar_appearance_dark_v2.css
+        css/generalui/sidebar_appearance_grey.css
+        css/generalui/sidebar_appearance_grey_v2.css
+        css/generalui/sidebar_header_icons_colorized.css
+.titlebar-button  5 modules  (changed in: css/tabs/classic_squared_tabs.css, css/toolbars/top_toolbar_colors_tabs_not_on_top.css, css/toolbars/top_toolbar_colors_tabs_not_on_top_v2.css, css/toolbars/top_toolbar_colors_tabs_on_top.css)
+    on  css/tabs/classic_squared_tabs.css
+        css/tabs/classic_squared_tabs_australized.css
+        css/toolbars/top_toolbar_colors_tabs_not_on_top.css
+        css/toolbars/top_toolbar_colors_tabs_not_on_top_v2.css
+        css/toolbars/top_toolbar_colors_tabs_on_top.css
+[privatebrowsingmode  5 modules  (changed in: css/appbutton/appbutton_in_titlebar.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+        css/locationbar/urlbar_background_color.css
+        css/locationbar/urlbar_background_color_dark.css
+        css/tabs/tabs_below_navigation_toolbar.css
+        css/tabs/tabs_multiple_lines.css
+.toolbarbutton-badge  6 modules  (changed in: css/appbutton/appbutton_in_titlebar.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+        css/appbutton/appbutton_in_titlebar_icon_only.css
+        css/buttons/buttons_on_navbar_more_compact_mode.css
+        css/buttons/buttons_on_navbar_squared_buttons.css
+        css/generalui/increase_ui_font_size.css
+        css/toolbars/addonbar_move_bookmarks_toolbar_to_bottom.css
+#main-menubar  7 modules  (changed in: css/toolbars/menubar_color.css)
+        config/color_variables_transparent.css
+        css/toolbars/menubar_alternative_menu_hover_color.css
+        css/toolbars/menubar_color.css
+        css/toolbars/menubar_fog_hidden.css
+        css/toolbars/top_toolbar_colors_tabs_not_on_top.css
+        css/toolbars/top_toolbar_colors_tabs_not_on_top_v2.css
+        css/toolbars/top_toolbar_colors_tabs_on_top.css
+#sidebar-header  7 modules  (changed in: css/generalui/sidebar_header_icons_colorized.css)
+        css/generalui/sidebar_appearance_dark.css
+        css/generalui/sidebar_appearance_dark_v2.css
+        css/generalui/sidebar_appearance_grey.css
+        css/generalui/sidebar_appearance_grey_v2.css
+        css/generalui/sidebar_header_icons_colorized.css
+        css/generalui/sidebar_header_lwtheme.css
+        css/generalui/sidebar_width_unrestricted.css
+#urlbar-results  7 modules  (changed in: css/locationbar/ac_popup_megabar_result_highlighting_aero.css)
+        css/generalui/increase_ui_font_size.css
+        css/locationbar/ac_popup_item_title_visible_on_hover_only.css
+    on  css/locationbar/ac_popup_megabar_compact_results.css
+        css/locationbar/ac_popup_megabar_result_highlighting_aero.css
+        css/locationbar/ac_popup_megabar_result_separator.css
+        css/locationbar/ac_popup_megabar_searchwith_and_visit_items_hidden.css
+        css/locationbar/ac_popup_result_font_size.css
+.addon  7 modules  (changed in: css/aboutaddons/addonlists_show_buttons_instead_of_menu_popup.css)
+        css/aboutaddons/addonlists_compact.css
+        css/aboutaddons/addonlists_compact_more_compact.css
+        css/aboutaddons/addonlists_only_show_buttons_on_hover.css
+        css/aboutaddons/addonlists_show_buttons_instead_of_menu_popup.css
+        css/aboutaddons/addonlists_show_buttons_instead_of_menu_popup_compact_view.css
+        css/aboutaddons/addonlists_show_buttons_instead_of_menu_popup_more_compact_view.css
+    on  css/aboutaddons/addons_manager_alternative_appearance.css
+.sidebar-placesTreechildren  7 modules  (changed in: css/generalui/sidebar_appearance_lwtheme_bright.css, css/generalui/sidebar_appearance_lwtheme_dark.css)
+        css/generalui/sidebar_appearance_dark.css
+        css/generalui/sidebar_appearance_dark_v2.css
+        css/generalui/sidebar_appearance_grey.css
+        css/generalui/sidebar_appearance_grey_v2.css
+        css/generalui/sidebar_appearance_lwtheme_bright.css
+        css/generalui/sidebar_appearance_lwtheme_dark.css
+        css/generalui/sidebar_items_compact.css
+.urlbarView-action  7 modules  (changed in: css/locationbar/ac_popup_megabar_result_highlighting_aero.css)
+        css/generalui/increase_ui_font_size.css
+        css/locationbar/ac_popup_megabar_result_highlighting_aero.css
+    on  css/locationbar/ac_popup_megabar_title_and_url_50percent_width.css
+        css/locationbar/ac_popup_megabar_title_and_url_two_lines.css
+        css/locationbar/ac_popup_megabar_url_and_title_50percent_width.css
+        css/locationbar/ac_popup_megabar_url_only.css
+        css/locationbar/ac_popup_result_font_size.css
+.urlbarView-url  7 modules  (changed in: css/locationbar/ac_popup_megabar_result_highlighting_aero.css)
+        css/generalui/increase_ui_font_size.css
+        css/locationbar/ac_popup_megabar_result_highlighting_aero.css
+    on  css/locationbar/ac_popup_megabar_title_and_url_50percent_width.css
+        css/locationbar/ac_popup_megabar_title_and_url_two_lines.css
+        css/locationbar/ac_popup_megabar_url_and_title_50percent_width.css
+        css/locationbar/ac_popup_megabar_url_only.css
+        css/locationbar/ac_popup_result_font_size.css
+[label  7 modules  (changed in: css/appbutton/appbutton_in_titlebar.css, css/appbutton/appbutton_in_titlebar_autocolor.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+    on  css/appbutton/appbutton_in_titlebar_autocolor.css
+        css/appbutton/appbutton_in_titlebar_autocolor57p.css
+        css/appbutton/appbutton_in_titlebar_label_and_icon.css
+        css/appbutton/appbutton_on_navbar_color_autocolor.css
+        css/appbutton/appbutton_on_navbar_color_autocolor57p.css
+        css/toolbars/bookmarks_toolbar_bookmark_labels_hidden.css
+[multiselected  7 modules  (changed in: css/tabs/classic_squared_tabs.css, css/tabs/classic_squared_tabs_australized.css)
+    on  css/tabs/classic_squared_tabs.css
+        css/tabs/classic_squared_tabs_australized.css
+        css/tabs/classic_squared_tabs_old_bordercolor_for_lwthemes.css
+        css/tabs/default_tabs_enhanced.css
+        css/tabs/default_tabs_photon.css
+        css/tabs/default_tabs_photon_alt.css
+        css/tabs/default_tabs_with_colors.css
+#sidebar  8 modules  (changed in: css/generalui/sidebar_appearance_dark.css, css/generalui/sidebar_appearance_dark_v2.css, css/generalui/sidebar_appearance_grey.css, css/generalui/sidebar_appearance_grey_v2.css)
+        css/generalui/sidebar_appearance_dark.css
+        css/generalui/sidebar_appearance_dark_v2.css
+        css/generalui/sidebar_appearance_grey.css
+        css/generalui/sidebar_appearance_grey_v2.css
+        css/generalui/sidebar_appearance_lwtheme_bright.css
+        css/generalui/sidebar_appearance_lwtheme_dark.css
+        css/generalui/sidebar_show_on_hover.css
+        css/generalui/sidebar_width_unrestricted.css
+#sidebar-box  8 modules  (changed in: css/generalui/sidebar_appearance_dark.css, css/generalui/sidebar_appearance_dark_v2.css, css/generalui/sidebar_appearance_grey.css, css/generalui/sidebar_appearance_grey_v2.css, css/generalui/sidebar_header_icons_colorized.css)
+        css/generalui/sidebar_appearance_dark.css
+        css/generalui/sidebar_appearance_dark_v2.css
+        css/generalui/sidebar_appearance_grey.css
+        css/generalui/sidebar_appearance_grey_v2.css
+        css/generalui/sidebar_header_icons_colorized.css
+        css/generalui/sidebar_header_lwtheme.css
+        css/generalui/sidebar_show_on_hover.css
+        css/generalui/sidebar_width_unrestricted.css
+#tabbrowser-arrowscrollbox  8 modules  (changed in: css/buttons/icons_white_icons.css, css/toolbars/top_toolbar_colors_tabs_not_on_top.css, css/toolbars/top_toolbar_colors_tabs_on_top.css)
+        css/buttons/icons_white_icons.css
+    on  css/tabs/classic_squared_tabs.css
+        css/tabs/classic_squared_tabs_australized.css
+        css/tabs/default_tabs_photon.css
+        css/tabs/default_tabs_photon_alt.css
+        css/tabs/tabs_multiple_lines.css
+        css/toolbars/top_toolbar_colors_tabs_not_on_top.css
+        css/toolbars/top_toolbar_colors_tabs_on_top.css
+#titlebar  8 modules  (changed in: css/tabs/classic_squared_tabs.css)
+    on  css/tabs/classic_squared_tabs.css
+        css/tabs/classic_squared_tabs_australized.css
+        css/tabs/default_tabs_photon.css
+        css/tabs/default_tabs_photon_alt.css
+        css/tabs/tabs_below_navigation_toolbar.css
+        css/toolbars/top_toolbar_colors_tabs_not_on_top.css
+        css/toolbars/top_toolbar_colors_tabs_not_on_top_v2.css
+        css/toolbars/top_toolbar_colors_tabs_on_top.css
+.mixedActiveContent  8 modules  (changed in: css/buttons/icons_custom_icons_fx88.css, css/buttons/icons_custom_icons_fx88_colorized.css, css/locationbar/identitybox_colors.css, css/locationbar/identitybox_padlock_icon_arrow.css, css/locationbar/identitybox_padlock_icon_classic.css, css/locationbar/identitybox_padlock_icon_classic2.css, css/locationbar/identitybox_padlock_icon_modern.css, css/locationbar/identitybox_padlock_icon_modern2.css)
+        css/buttons/icons_custom_icons_fx88.css
+        css/buttons/icons_custom_icons_fx88_colorized.css
+        css/locationbar/identitybox_colors.css
+        css/locationbar/identitybox_padlock_icon_arrow.css
+        css/locationbar/identitybox_padlock_icon_classic.css
+        css/locationbar/identitybox_padlock_icon_classic2.css
+        css/locationbar/identitybox_padlock_icon_modern.css
+        css/locationbar/identitybox_padlock_icon_modern2.css
+.mixedDisplayContent  8 modules  (changed in: css/locationbar/identitybox_colors.css)
+        css/buttons/icons_custom_icons_fx88.css
+        css/buttons/icons_custom_icons_fx88_colorized.css
+        css/locationbar/identitybox_colors.css
+        css/locationbar/identitybox_padlock_icon_arrow.css
+        css/locationbar/identitybox_padlock_icon_classic.css
+        css/locationbar/identitybox_padlock_icon_classic2.css
+        css/locationbar/identitybox_padlock_icon_modern.css
+        css/locationbar/identitybox_padlock_icon_modern2.css
+.mixedDisplayContentLoadedActiveBlocked  8 modules  (changed in: css/locationbar/identitybox_colors.css)
+        css/buttons/icons_custom_icons_fx88.css
+        css/buttons/icons_custom_icons_fx88_colorized.css
+        css/locationbar/identitybox_colors.css
+        css/locationbar/identitybox_padlock_icon_arrow.css
+        css/locationbar/identitybox_padlock_icon_classic.css
+        css/locationbar/identitybox_padlock_icon_classic2.css
+        css/locationbar/identitybox_padlock_icon_modern.css
+        css/locationbar/identitybox_padlock_icon_modern2.css
+.notSecure  8 modules  (changed in: css/buttons/icons_custom_icons_fx88.css, css/buttons/icons_custom_icons_fx88_colorized.css, css/locationbar/identitybox_colors.css, css/locationbar/identitybox_padlock_icon_arrow.css, css/locationbar/identitybox_padlock_icon_classic.css, css/locationbar/identitybox_padlock_icon_classic2.css, css/locationbar/identitybox_padlock_icon_modern.css, css/locationbar/identitybox_padlock_icon_modern2.css)
+        css/buttons/icons_custom_icons_fx88.css
+        css/buttons/icons_custom_icons_fx88_colorized.css
+        css/locationbar/identitybox_colors.css
+        css/locationbar/identitybox_padlock_icon_arrow.css
+        css/locationbar/identitybox_padlock_icon_classic.css
+        css/locationbar/identitybox_padlock_icon_classic2.css
+        css/locationbar/identitybox_padlock_icon_modern.css
+        css/locationbar/identitybox_padlock_icon_modern2.css
+.urlbarView-title  8 modules  (changed in: css/locationbar/ac_popup_megabar_result_highlighting_aero.css)
+        css/generalui/increase_ui_font_size.css
+        css/locationbar/ac_popup_item_title_visible_on_hover_only.css
+        css/locationbar/ac_popup_megabar_result_highlighting_aero.css
+    on  css/locationbar/ac_popup_megabar_title_and_url_50percent_width.css
+        css/locationbar/ac_popup_megabar_title_and_url_two_lines.css
+        css/locationbar/ac_popup_megabar_url_and_title_50percent_width.css
+        css/locationbar/ac_popup_megabar_url_only.css
+        css/locationbar/ac_popup_result_font_size.css
+.verifiedDomain  8 modules  (changed in: css/buttons/icons_custom_icons_fx88.css, css/buttons/icons_custom_icons_fx88_colorized.css, css/locationbar/identitybox_colors.css, css/locationbar/identitybox_padlock_icon_arrow.css, css/locationbar/identitybox_padlock_icon_classic.css, css/locationbar/identitybox_padlock_icon_classic2.css, css/locationbar/identitybox_padlock_icon_modern.css, css/locationbar/identitybox_padlock_icon_modern2.css)
+        css/buttons/icons_custom_icons_fx88.css
+        css/buttons/icons_custom_icons_fx88_colorized.css
+        css/locationbar/identitybox_colors.css
+        css/locationbar/identitybox_padlock_icon_arrow.css
+        css/locationbar/identitybox_padlock_icon_classic.css
+        css/locationbar/identitybox_padlock_icon_classic2.css
+        css/locationbar/identitybox_padlock_icon_modern.css
+        css/locationbar/identitybox_padlock_icon_modern2.css
+.weakCipher  8 modules  (changed in: css/locationbar/identitybox_colors.css)
+        css/buttons/icons_custom_icons_fx88.css
+        css/buttons/icons_custom_icons_fx88_colorized.css
+        css/locationbar/identitybox_colors.css
+        css/locationbar/identitybox_padlock_icon_arrow.css
+        css/locationbar/identitybox_padlock_icon_classic.css
+        css/locationbar/identitybox_padlock_icon_classic2.css
+        css/locationbar/identitybox_padlock_icon_modern.css
+        css/locationbar/identitybox_padlock_icon_modern2.css
+#firefox-view-button  9 modules  (changed in: css/buttons/icons_colorized.css)
+        css/buttons/firefox_view_button_alternative_icon.css
+        css/buttons/firefox_view_button_hidden.css
+    on  css/buttons/icons_colorized.css
+    on  css/tabs/classic_squared_tabs.css
+        css/tabs/classic_squared_tabs_australized.css
+        css/tabs/default_tabs_photon.css
+        css/tabs/default_tabs_photon_alt.css
+        css/tabs/tabs_below_navigation_toolbar.css
+        css/tabs/tabs_multiple_lines.css
+#urlbar-input-container  9 modules  (changed in: css/locationbar/identitybox_colors.css)
+        css/locationbar/icons_colorized.css
+        css/locationbar/identitybox_colors.css
+        css/locationbar/identitybox_replace_search_icon_with_globe.css
+        css/locationbar/megabar_disable_openviewonfocus.css
+    on  css/locationbar/megabar_expanding_breakout_disabled.css
+        css/locationbar/tracking_protection_alternative_icon.css
+        css/locationbar/urlbar_background_color.css
+        css/locationbar/urlbar_background_color_dark.css
+        css/locationbar/urlbar_border_roundness.css
+[inactive  9 modules  (changed in: css/appbutton/appbutton_in_titlebar.css, css/tabs/classic_squared_tabs.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+        css/appbutton/appbutton_in_titlebar_icon_only.css
+        css/appbutton/appbutton_in_titlebar_label_and_icon.css
+    on  css/tabs/classic_squared_tabs.css
+        css/tabs/classic_squared_tabs_australized.css
+        css/tabs/tabs_below_main_content.css
+        css/tabs/tabs_below_navigation_toolbar.css
+        css/tabs/tabs_below_navigation_toolbar_higher_navbar_position.css
+        css/tabs/tabs_below_titlebar_above_navigation_toolbar.css
+#identity-icon  10 modules  (changed in: css/buttons/icons_custom_icons_fx88.css, css/buttons/icons_custom_icons_fx88_colorized.css, css/locationbar/identitybox_padlock_icon_arrow.css, css/locationbar/identitybox_padlock_icon_classic.css, css/locationbar/identitybox_padlock_icon_classic2.css, css/locationbar/identitybox_padlock_icon_modern.css, css/locationbar/identitybox_padlock_icon_modern2.css)
+        css/buttons/icons_custom_icons_fx88.css
+        css/buttons/icons_custom_icons_fx88_colorized.css
+        css/locationbar/identitybox_colors.css
+        css/locationbar/identitybox_padlock_icon_arrow.css
+        css/locationbar/identitybox_padlock_icon_classic.css
+        css/locationbar/identitybox_padlock_icon_classic2.css
+        css/locationbar/identitybox_padlock_icon_modern.css
+        css/locationbar/identitybox_padlock_icon_modern2.css
+        css/locationbar/identitybox_replace_search_icon_with_globe.css
+        css/locationbar/urlbar_background_color_dark.css
+#tracking-protection-icon-container  10 modules  (changed in: css/locationbar/identitybox_colors.css, css/locationbar/identitybox_padlock_icon_arrow.css, css/locationbar/identitybox_padlock_icon_classic.css, css/locationbar/identitybox_padlock_icon_classic2.css, css/locationbar/identitybox_padlock_icon_modern.css, css/locationbar/identitybox_padlock_icon_modern2.css)
+        css/locationbar/icons_colorized.css
+        css/locationbar/identitybox_colors.css
+        css/locationbar/identitybox_padlock_icon_arrow.css
+        css/locationbar/identitybox_padlock_icon_classic.css
+        css/locationbar/identitybox_padlock_icon_classic2.css
+        css/locationbar/identitybox_padlock_icon_hidden.css
+        css/locationbar/identitybox_padlock_icon_modern.css
+        css/locationbar/identitybox_padlock_icon_modern2.css
+        css/locationbar/tracking_protection_alternative_icon.css
+        css/locationbar/urlbar_icons_aero_appearance.css
+.titlebar-buttonbox-container  10 modules  (changed in: css/appbutton/appbutton_in_titlebar.css, css/tabs/classic_squared_tabs.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+        css/appbutton/appbutton_in_titlebar_icon_only.css
+        css/appbutton/appbutton_in_titlebar_label_and_icon.css
+    on  css/tabs/classic_squared_tabs.css
+        css/tabs/classic_squared_tabs_australized.css
+        css/tabs/tabs_below_main_content.css
+        css/tabs/tabs_below_navigation_toolbar.css
+        css/tabs/tabs_below_navigation_toolbar_higher_navbar_position.css
+        css/tabs/tabs_below_titlebar_above_navigation_toolbar.css
+    on  css/toolbars/tabs_toolbar_adjustments.css
+.urlbarView  10 modules  (changed in: css/locationbar/ac_popup_firefox_background_logo.css)
+        css/locationbar/ac_popup_firefox_background_logo.css
+    on  css/locationbar/ac_popup_megabar_compact_results.css
+        css/locationbar/ac_popup_megabar_result_highlighting_aero.css
+        css/locationbar/ac_popup_megabar_title_and_url_two_lines.css
+        css/locationbar/ac_popup_megabar_url_only.css
+        css/locationbar/megabar_disable_openviewonfocus.css
+        css/locationbar/starbutton_alternative_icon.css
+        css/locationbar/starbutton_alternative_icon_v2.css
+        css/locationbar/urlbar_background_color.css
+        css/locationbar/urlbar_border_roundness.css
+#searchbar  11 modules  (changed in: css/toolbars/searchbar_on_menubar_fix.css)
+        css/generalui/increase_ui_font_size.css
+        css/generalui/searchbar_go_button_hidden.css
+        css/locationbar/compact_mode_reduce_fontsize.css
+        css/locationbar/icons_colorized.css
+        css/locationbar/urlbar_background_color.css
+        css/locationbar/urlbar_background_color_dark.css
+        css/locationbar/urlbar_border_roundness.css
+    on  css/locationbar/urlbar_restore_visible_border.css
+        css/toolbars/additional_bookmarks_toolbar_below_navbar.css
+        css/toolbars/addonbar_move_bookmarks_toolbar_to_bottom.css
+    on  css/toolbars/searchbar_on_menubar_fix.css
+#searchbar-new  11 modules  (changed in: css/toolbars/searchbar_on_menubar_fix.css)
+        css/generalui/increase_ui_font_size.css
+        css/generalui/searchbar_go_button_hidden.css
+        css/locationbar/compact_mode_reduce_fontsize.css
+        css/locationbar/icons_colorized.css
+        css/locationbar/urlbar_background_color.css
+        css/locationbar/urlbar_background_color_dark.css
+        css/locationbar/urlbar_border_roundness.css
+    on  css/locationbar/urlbar_restore_visible_border.css
+        css/toolbars/additional_bookmarks_toolbar_below_navbar.css
+        css/toolbars/addonbar_move_bookmarks_toolbar_to_bottom.css
+    on  css/toolbars/searchbar_on_menubar_fix.css
+#trust-icon-container  11 modules  (changed in: css/buttons/icons_custom_icons_fx88.css, css/buttons/icons_custom_icons_fx88_colorized.css, css/locationbar/identitybox_colors.css, css/locationbar/identitybox_padlock_icon_arrow.css, css/locationbar/identitybox_padlock_icon_classic.css, css/locationbar/identitybox_padlock_icon_classic2.css, css/locationbar/identitybox_padlock_icon_modern.css, css/locationbar/identitybox_padlock_icon_modern2.css)
+        css/buttons/icons_custom_icons_fx88.css
+        css/buttons/icons_custom_icons_fx88_colorized.css
+        css/locationbar/identitybox_colors.css
+        css/locationbar/identitybox_padlock_icon_arrow.css
+        css/locationbar/identitybox_padlock_icon_classic.css
+        css/locationbar/identitybox_padlock_icon_classic2.css
+        css/locationbar/identitybox_padlock_icon_hidden.css
+        css/locationbar/identitybox_padlock_icon_modern.css
+        css/locationbar/identitybox_padlock_icon_modern2.css
+        css/locationbar/urlbar_background_color.css
+        css/locationbar/urlbar_icons_aero_appearance.css
+.button-box  11 modules  (changed in: css/generalui/close_icon_firefox3.css, css/generalui/close_icon_gchrome.css, css/generalui/close_icon_red.css, css/generalui/close_icon_windows10.css, css/generalui/close_icon_windows10inverted.css, css/generalui/close_icon_windows10red.css, css/generalui/close_icon_windows10redv2.css, css/generalui/close_icon_windows7.css, css/generalui/close_icon_windows7inverted.css, css/generalui/close_icon_windows7v2.css)
+        css/generalui/close_icon_firefox3.css
+        css/generalui/close_icon_gchrome.css
+        css/generalui/close_icon_red.css
+        css/generalui/close_icon_windows10.css
+        css/generalui/close_icon_windows10inverted.css
+        css/generalui/close_icon_windows10red.css
+        css/generalui/close_icon_windows10redv2.css
+        css/generalui/close_icon_windows7.css
+        css/generalui/close_icon_windows7inverted.css
+        css/generalui/close_icon_windows7v2.css
+        css/generalui/searchbar_popup_engines_show_labels.css
+.button-icon  11 modules  (changed in: css/generalui/close_icon_firefox3.css, css/generalui/close_icon_gchrome.css, css/generalui/close_icon_red.css, css/generalui/close_icon_windows10.css, css/generalui/close_icon_windows10inverted.css, css/generalui/close_icon_windows10red.css, css/generalui/close_icon_windows10redv2.css, css/generalui/close_icon_windows7.css, css/generalui/close_icon_windows7inverted.css, css/generalui/close_icon_windows7v2.css)
+        css/generalui/close_icon_firefox3.css
+        css/generalui/close_icon_gchrome.css
+        css/generalui/close_icon_red.css
+        css/generalui/close_icon_windows10.css
+        css/generalui/close_icon_windows10inverted.css
+        css/generalui/close_icon_windows10red.css
+        css/generalui/close_icon_windows10redv2.css
+        css/generalui/close_icon_windows7.css
+        css/generalui/close_icon_windows7inverted.css
+        css/generalui/close_icon_windows7v2.css
+        css/generalui/searchbar_popup_engines_show_labels.css
+.urlbar-input-container  11 modules  (changed in: css/locationbar/identitybox_colors.css)
+        css/buttons/icons_custom_icons_fx88.css
+        css/buttons/icons_custom_icons_fx88_colorized.css
+        css/locationbar/icons_colorized.css
+        css/locationbar/identitybox_colors.css
+        css/locationbar/identitybox_replace_search_icon_with_globe.css
+        css/locationbar/megabar_disable_openviewonfocus.css
+    on  css/locationbar/megabar_expanding_breakout_disabled.css
+        css/locationbar/tracking_protection_alternative_icon.css
+        css/locationbar/urlbar_background_color.css
+        css/locationbar/urlbar_background_color_dark.css
+        css/locationbar/urlbar_border_roundness.css
+[sizemode  11 modules  (changed in: css/appbutton/appbutton_in_titlebar.css, css/tabs/classic_squared_tabs.css, css/toolbars/searchbar_on_menubar_fix.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+        css/appbutton/appbutton_in_titlebar_icon_only.css
+        css/appbutton/appbutton_in_titlebar_label_and_icon.css
+    on  css/tabs/classic_squared_tabs.css
+        css/tabs/tabs_below_main_content.css
+        css/tabs/tabs_below_navigation_toolbar.css
+        css/tabs/tabs_below_navigation_toolbar_higher_navbar_position.css
+        css/tabs/tabs_below_titlebar_above_navigation_toolbar.css
+        css/toolbars/addonbar_move_bookmarks_toolbar_to_bottom.css
+        css/toolbars/menubar_in_fullscreen_mode_alt.css
+    on  css/toolbars/searchbar_on_menubar_fix.css
+.urlbarView-row  12 modules  (changed in: css/locationbar/ac_popup_megabar_result_highlighting_aero.css)
+    on  css/locationbar/ac_popup_megabar_compact_results.css
+        css/locationbar/ac_popup_megabar_result_highlighting_aero.css
+        css/locationbar/ac_popup_megabar_result_separator.css
+        css/locationbar/ac_popup_megabar_searchwith_and_visit_items_hidden.css
+        css/locationbar/ac_popup_megabar_suggest_label_hidden.css
+    on  css/locationbar/ac_popup_megabar_title_and_url_50percent_width.css
+        css/locationbar/ac_popup_megabar_title_and_url_two_lines.css
+        css/locationbar/ac_popup_megabar_url_and_title_50percent_width.css
+        css/locationbar/ac_popup_megabar_url_only.css
+        css/locationbar/starbutton_alternative_icon.css
+        css/locationbar/starbutton_alternative_icon_v2.css
+        css/locationbar/urlbar_background_color.css
+[hidden  12 modules  (changed in: css/locationbar/identitybox_padlock_icon_arrow.css, css/locationbar/identitybox_padlock_icon_classic.css, css/locationbar/identitybox_padlock_icon_classic2.css, css/locationbar/identitybox_padlock_icon_modern.css, css/locationbar/identitybox_padlock_icon_modern2.css)
+        css/generalui/context_bfrsb_labels_with_icons.css
+        css/locationbar/identitybox_colors.css
+        css/locationbar/identitybox_padlock_icon_arrow.css
+        css/locationbar/identitybox_padlock_icon_classic.css
+        css/locationbar/identitybox_padlock_icon_classic2.css
+        css/locationbar/identitybox_padlock_icon_hidden.css
+        css/locationbar/identitybox_padlock_icon_modern.css
+        css/locationbar/identitybox_padlock_icon_modern2.css
+    on  css/tabs/classic_squared_tabs.css
+        css/tabs/classic_squared_tabs_australized.css
+        css/tabs/default_tabs_photon.css
+        css/tabs/tabs_fully_squared.css
+.close-icon  13 modules  (changed in: css/generalui/close_icon_firefox3.css, css/generalui/close_icon_gchrome.css, css/generalui/close_icon_red.css, css/generalui/close_icon_windows10.css, css/generalui/close_icon_windows10inverted.css, css/generalui/close_icon_windows10red.css, css/generalui/close_icon_windows10redv2.css, css/generalui/close_icon_windows7.css, css/generalui/close_icon_windows7inverted.css, css/generalui/close_icon_windows7v2.css)
+    on  css/aboutpreferences/preferences_alternative_appearance.css
+        css/aboutpreferences/preferences_alternative_appearance_v2.css
+        css/generalui/close_icon_firefox3.css
+        css/generalui/close_icon_gchrome.css
+        css/generalui/close_icon_red.css
+        css/generalui/close_icon_windows10.css
+        css/generalui/close_icon_windows10inverted.css
+        css/generalui/close_icon_windows10red.css
+        css/generalui/close_icon_windows10redv2.css
+        css/generalui/close_icon_windows7.css
+        css/generalui/close_icon_windows7inverted.css
+        css/generalui/close_icon_windows7v2.css
+        css/tabs/tab_close_icon_size.css
+#identity-box  14 modules  (changed in: css/buttons/icons_custom_icons_fx88.css, css/buttons/icons_custom_icons_fx88_colorized.css, css/locationbar/ac_popup_megabar_compact_results.css, css/locationbar/identitybox_colors.css, css/locationbar/identitybox_padlock_icon_arrow.css, css/locationbar/identitybox_padlock_icon_classic.css, css/locationbar/identitybox_padlock_icon_classic2.css, css/locationbar/identitybox_padlock_icon_modern.css, css/locationbar/identitybox_padlock_icon_modern2.css)
+        css/buttons/custom_backforward_connected_to_location_bar.css
+        css/buttons/icons_custom_icons_fx88.css
+        css/buttons/icons_custom_icons_fx88_colorized.css
+    on  css/locationbar/ac_popup_megabar_compact_results.css
+        css/locationbar/identitybox_colors.css
+        css/locationbar/identitybox_labels_hidden.css
+        css/locationbar/identitybox_padlock_icon_arrow.css
+        css/locationbar/identitybox_padlock_icon_classic.css
+        css/locationbar/identitybox_padlock_icon_classic2.css
+        css/locationbar/identitybox_padlock_icon_hidden.css
+        css/locationbar/identitybox_padlock_icon_modern.css
+        css/locationbar/identitybox_padlock_icon_modern2.css
+        css/locationbar/identitybox_replace_search_icon_with_globe.css
+        css/locationbar/urlbar_searchmode_switcher_hidden.css
+#vertical-tabs  14 modules  (changed in: css/tabs/classic_squared_tabs.css, css/tabs/classic_squared_tabs_australized.css, css/tabs/classic_squared_tabs_old_bordercolor_for_lwthemes.css, css/tabs/newtab_tab_size_equals_tab_size.css, css/tabs/tabs_fully_squared.css)
+    on  css/tabs/classic_squared_tabs.css
+        css/tabs/classic_squared_tabs_australized.css
+        css/tabs/classic_squared_tabs_old_bordercolor_for_lwthemes.css
+        css/tabs/default_tabs_photon.css
+        css/tabs/default_tabs_photon_alt.css
+        css/tabs/default_tabs_with_colors.css
+        css/tabs/newtab_tab_size_equals_tab_size.css
+    on  css/tabs/tab_close_always_visible.css
+        css/tabs/tab_close_hidden.css
+        css/tabs/tab_close_icon_size.css
+        css/tabs/tab_close_on_active_tab_only.css
+        css/tabs/tab_close_show_on_hover_only.css
+        css/tabs/tab_icon_unloaded_tabs_lower_opacity.css
+        css/tabs/tabs_fully_squared.css
+[style  14 modules  (changed in: css/appbutton/appbutton_popup_icons_colorized.css, css/buttons/icons_colorized.css, css/generalui/context_bfrsb_icons_colorized.css, css/generalui/sidebar_header_icons_colorized.css, css/locationbar/icons_colorized.css, css/locationbar/identitybox_colors.css, css/tabs/tab_audio_icon_colorized.css, css/toolbars/default_dark_theme_darker.css, css/toolbars/menubar_color.css)
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+    on  css/buttons/icons_colorized.css
+        css/generalui/context_bfrsb_icons_colorized.css
+        css/generalui/sidebar_header_icons_colorized.css
+        css/locationbar/icons_colorized.css
+        css/locationbar/identitybox_colors.css
+        css/tabs/tab_audio_icon_colorized.css
+        css/tabs/tabs_below_navigation_toolbar.css
+        css/toolbars/default_dark_theme_darker.css
+        css/toolbars/default_dark_theme_darker_v2.css
+    on  css/toolbars/general_toolbar_colors.css
+        css/toolbars/menubar_color.css
+        css/webcontent/toplevel_image_classic_v1.css
+        css/webcontent/toplevel_image_classic_v2.css
+#nav-bar-customization-target  17 modules  (changed in: css/buttons/buttons_on_navbar_classic_appearance.css, css/buttons/buttons_on_navbar_huge_48px_size.css)
+    on  css/buttons/buttons_on_navbar_classic_appearance.css
+    on  css/toolbars/general_toolbar_colors.css
+[lwtheme-brighttext  17 modules  (changed in: css/buttons/icons_colorized.css, css/generalui/sidebar_header_icons_colorized.css, css/locationbar/identitybox_colors.css, css/tabs/classic_squared_tabs_old_bordercolor_for_lwthemes.css)
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+    on  css/buttons/icons_colorized.css
+    on  css/tabs/classic_squared_tabs.css
+    on  css/toolbars/general_toolbar_colors.css
+[selected  17 modules  (changed in: css/tabs/classic_squared_tabs.css, css/tabs/classic_squared_tabs_australized.css)
+    on  css/aboutaddons/addons_manager_alternative_appearance.css
+    on  css/tabs/classic_squared_tabs.css
+#tabbrowser-tabs  18 modules  (changed in: css/tabs/classic_squared_tabs.css, css/tabs/classic_squared_tabs_australized.css)
+    on  css/tabs/classic_squared_tabs.css
+    on  css/tabs/tab_close_always_visible.css
+#PlacesChevron  19 modules  (changed in: css/appbutton/appbutton_in_titlebar.css, css/buttons/buttons_on_navbar_classic_appearance.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+    on  css/buttons/buttons_on_navbar_classic_appearance.css
+.tab-close-button  19 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+    on  css/tabs/classic_squared_tabs.css
+    on  css/tabs/tab_close_always_visible.css
+#bookmarks-toolbar-placeholder  20 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+#characterencoding-button  21 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+#cut-button  21 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+#developer-button  21 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+#email-link-button  21 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+#find-button  21 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+#fullscreen-button  21 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+#history-panelmenu  21 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+#library-button  21 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+#new-window-button  21 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+#panic-button  21 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+#paste-button  21 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+#preferences-button  21 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+#print-button  21 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+#privatebrowsing-button  21 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+#save-page-button  21 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+#sync-button  21 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+[lwtheme  21 modules  (changed in: css/buttons/icons_colorized.css, css/buttons/icons_white_icons.css, css/tabs/classic_squared_tabs.css, css/tabs/classic_squared_tabs_australized.css, css/toolbars/top_toolbar_colors_tabs_not_on_top.css, css/toolbars/top_toolbar_colors_tabs_on_top.css)
+    on  css/buttons/icons_colorized.css
+    on  css/locationbar/urlbar_background_old_colors.css
+    on  css/locationbar/urlbar_restore_visible_border.css
+    on  css/tabs/classic_squared_tabs.css
+    on  css/toolbars/general_toolbar_colors.css
+#sidebar-button  22 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+.toolbarbutton-animatable-box  22 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+#reload-button  23 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+#stop-button  23 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+#unified-extensions-button  23 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+#zoom-in-button  23 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+#zoom-out-button  23 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+[type  23 modules  (changed in: css/appbutton/appbutton_in_titlebar.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+    on  css/buttons/buttons_on_navbar_classic_appearance.css
+    on  css/locationbar/ac_popup_megabar_title_and_url_50percent_width.css
+#stop-reload-button  24 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+    on  css/toolbars/general_toolbar_colors.css
+.tab-content  24 modules  (changed in: css/toolbars/default_dark_theme_darker.css)
+    on  css/tabs/classic_squared_tabs.css
+.toolbarbutton-1  24 modules  (changed in: css/appbutton/appbutton_in_titlebar.css, css/buttons/buttons_on_navbar_classic_appearance.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+    on  css/buttons/buttons_on_navbar_classic_appearance.css
+    on  css/toolbars/searchbar_on_menubar_fix.css
+[customizing  24 modules  (changed in: css/buttons/buttons_on_navbar_classic_appearance.css, css/buttons/buttons_on_navbar_huge_48px_size.css)
+    on  css/buttons/buttons_on_navbar_classic_appearance.css
+#bookmarks-menu-button  25 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/bookmarks_menu_button_localized_label_on_bookmarks_toolbar.css
+    on  css/buttons/icons_colorized.css
+    on  css/toolbars/general_toolbar_colors.css
+#new-tab-button  25 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+#alltabs-button  27 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+#toolbar-menubar  27 modules  (changed in: css/appbutton/appbutton_in_titlebar.css, css/tabs/classic_squared_tabs.css, css/toolbars/default_dark_theme_darker.css, css/toolbars/searchbar_on_menubar_fix.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+    on  css/tabs/classic_squared_tabs.css
+    on  css/toolbars/general_toolbar_colors.css
+    on  css/toolbars/searchbar_on_menubar_fix.css
+    on  css/toolbars/toolbars_old_padding.css
+[checked  27 modules  (changed in: css/appbutton/appbutton_in_titlebar.css, css/buttons/buttons_on_navbar_classic_appearance.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/buttons/buttons_on_navbar_classic_appearance.css
+#nav-bar-overflow-button  28 modules  (changed in: css/appbutton/appbutton_in_titlebar.css, css/buttons/icons_colorized.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+    on  css/buttons/icons_colorized.css
+[customtitlebar  28 modules  (changed in: css/appbutton/appbutton_in_titlebar.css, css/appbutton/appbutton_in_titlebar_autocolor.css, css/tabs/classic_squared_tabs.css, css/tabs/tabs_below_titlebar_above_navigation_toolbar.css, css/toolbars/menubar_color.css, css/toolbars/searchbar_on_menubar_fix.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+    on  css/appbutton/appbutton_in_titlebar_autocolor.css
+    on  css/tabs/classic_squared_tabs.css
+    on  css/toolbars/searchbar_on_menubar_fix.css
+#tabs-newtab-button  29 modules  (changed in: css/tabs/classic_squared_tabs.css, css/tabs/classic_squared_tabs_australized.css, css/tabs/classic_squared_tabs_old_bordercolor_for_lwthemes.css, css/tabs/newtab_button_always_visible.css, css/tabs/newtab_tab_size_equals_tab_size.css, css/tabs/tabs_fully_squared.css, css/tabs/tabs_multiple_lines.css, css/tabs/tabs_multiple_lines_force_newtab_button_visibility.css)
+    on  css/tabs/classic_squared_tabs.css
+[disabled  29 modules  (changed in: css/appbutton/appbutton_in_titlebar.css, css/buttons/buttons_on_navbar_classic_appearance.css, css/toolbars/top_toolbar_colors_tabs_not_on_top.css, css/toolbars/top_toolbar_colors_tabs_on_top.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+    on  css/buttons/buttons_on_navbar_classic_appearance.css
+#PanelUI-button  33 modules  (changed in: css/appbutton/appbutton_in_titlebar.css, css/appbutton/appbutton_in_titlebar_autocolor.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+    on  css/appbutton/appbutton_in_titlebar_autocolor.css
+    on  css/buttons/buttons_on_navbar_classic_appearance.css
+    on  css/toolbars/general_toolbar_colors.css
+#copy-button  33 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/buttons_on_navbar_classic_appearance.css
+    on  css/buttons/icons_colorized.css
+[uidensity  33 modules  (changed in: css/appbutton/appbutton_in_titlebar.css, css/buttons/buttons_on_navbar_huge_48px_size.css, css/locationbar/ac_popup_megabar_compact_results.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+    on  css/locationbar/ac_popup_megabar_compact_results.css
+.toolbarbutton-text  36 modules  (changed in: css/appbutton/appbutton_in_titlebar.css, css/buttons/buttons_on_navbar_classic_appearance.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/buttons/bookmarks_menu_button_localized_label_on_bookmarks_toolbar.css
+    on  css/buttons/buttons_on_navbar_classic_appearance.css
+    on  css/toolbars/general_toolbar_colors.css
+#urlbar  37 modules  (changed in: css/buttons/icons_custom_icons_fx88.css, css/buttons/icons_custom_icons_fx88_colorized.css, css/locationbar/icons_colorized.css, css/locationbar/identitybox_colors.css, css/locationbar/identitybox_padlock_icon_arrow.css, css/locationbar/identitybox_padlock_icon_classic.css, css/locationbar/identitybox_padlock_icon_classic2.css, css/locationbar/identitybox_padlock_icon_modern.css, css/locationbar/identitybox_padlock_icon_modern2.css)
+    on  css/locationbar/ac_popup_megabar_compact_results.css
+    on  css/locationbar/ac_popup_megabar_title_and_url_50percent_width.css
+    on  css/locationbar/megabar_expanding_breakout_disabled.css
+    on  css/locationbar/urlbar_restore_visible_border.css
+    on  css/toolbars/general_toolbar_colors.css
+.toolbarbutton-badge-stack  37 modules  (changed in: css/appbutton/appbutton_in_titlebar.css, css/buttons/buttons_on_navbar_classic_appearance.css, css/buttons/buttons_on_navbar_huge_48px_size.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+    on  css/buttons/buttons_on_navbar_classic_appearance.css
+    on  css/tabs/classic_squared_tabs.css
+    on  css/toolbars/general_toolbar_colors.css
+.tabbrowser-tab  48 modules  (changed in: css/tabs/classic_squared_tabs.css, css/tabs/classic_squared_tabs_australized.css, css/toolbars/default_dark_theme_darker.css)
+    on  css/tabs/classic_squared_tabs.css
+    on  css/tabs/missing_tab_favicon_restored_default.css
+    on  css/tabs/tab_close_always_visible.css
+    on  css/tabs/tab_icon_colors.css
+#TabsToolbar  49 modules  (changed in: css/appbutton/appbutton_in_titlebar.css, css/buttons/icons_colorized.css, css/buttons/icons_white_icons.css, css/generalui/private_mode_indicator_hidden.css, css/tabs/classic_squared_tabs.css, css/tabs/classic_squared_tabs_australized.css, css/tabs/classic_squared_tabs_old_bordercolor_for_lwthemes.css, css/tabs/newtab_tab_size_equals_tab_size.css, css/tabs/tabs_below_titlebar_above_navigation_toolbar.css, css/tabs/tabs_fully_squared.css, css/toolbars/default_dark_theme_darker.css, css/toolbars/top_toolbar_colors_tabs_not_on_top.css, css/toolbars/top_toolbar_colors_tabs_on_top.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+    on  css/buttons/icons_colorized.css
+    on  css/tabs/classic_squared_tabs.css
+    on  css/tabs/tab_close_always_visible.css
+    on  css/toolbars/general_toolbar_colors.css
+    on  css/toolbars/tabs_toolbar_adjustments.css
+    on  css/toolbars/toolbars_old_padding.css
+#forward-button  50 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/icons_colorized.css
+#PanelUI-menu-button  55 modules  (changed in: css/appbutton/appbutton_in_titlebar.css, css/appbutton/appbutton_in_titlebar_autocolor.css, css/buttons/icons_colorized.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+    on  css/appbutton/appbutton_in_titlebar_autocolor.css
+    on  css/buttons/buttons_on_navbar_classic_appearance.css
+    on  css/buttons/icons_colorized.css
+#navigator-toolbox  59 modules  (changed in: css/appbutton/appbutton_in_titlebar.css, css/appbutton/appbutton_in_titlebar_autocolor.css, css/buttons/icons_white_icons.css, css/generalui/private_mode_indicator_hidden.css, css/tabs/classic_squared_tabs.css, css/tabs/newtab_tab_size_equals_tab_size.css, css/toolbars/default_dark_theme_darker.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+    on  css/appbutton/appbutton_in_titlebar_autocolor.css
+    on  css/tabs/classic_squared_tabs.css
+    on  css/toolbars/toolbars_old_padding.css
+#back-button  62 modules  (changed in: css/buttons/icons_colorized.css)
+    on  css/buttons/buttons_on_navbar_classic_appearance.css
+    on  css/buttons/icons_colorized.css
+[open  69 modules  (changed in: css/appbutton/appbutton_in_titlebar.css, css/appbutton/appbutton_in_titlebar_autocolor.css, css/buttons/buttons_on_navbar_classic_appearance.css, css/locationbar/icons_colorized.css, css/locationbar/identitybox_colors.css, css/toolbars/menubar_color.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+    on  css/appbutton/appbutton_in_titlebar_autocolor.css
+    on  css/buttons/buttons_on_navbar_classic_appearance.css
+    on  css/generalui/bookmark_icons_colorized.css
+    on  css/locationbar/urlbar_restore_visible_border.css
+#nav-bar  76 modules  (changed in: css/appbutton/appbutton_in_titlebar.css, css/buttons/buttons_on_navbar_classic_appearance.css, css/buttons/buttons_on_navbar_huge_48px_size.css, css/toolbars/default_dark_theme_darker.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+    on  css/buttons/buttons_on_navbar_classic_appearance.css
+    on  css/tabs/classic_squared_tabs.css
+    on  css/toolbars/general_toolbar_colors.css
+    on  css/toolbars/toolbars_old_padding.css
+.menu-icon  82 modules  (changed in: css/generalui/context_bfrsb_icons_colorized.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/generalui/bookmark_icons_colorized.css
+    on  css/generalui/context_bfrsb_labels_without_icons.css
+.toolbarbutton-icon  85 modules  (changed in: css/appbutton/appbutton_in_titlebar.css, css/appbutton/appbutton_popup_icons_colorized.css, css/buttons/buttons_on_bookmarks_toolbar_old_size_and_appearance.css, css/buttons/buttons_on_navbar_classic_appearance.css, css/buttons/buttons_on_navbar_huge_48px_size.css, css/generalui/close_icon_firefox3.css, css/generalui/close_icon_gchrome.css, css/generalui/close_icon_red.css, css/generalui/close_icon_windows10.css, css/generalui/close_icon_windows10inverted.css, css/generalui/close_icon_windows10red.css, css/generalui/close_icon_windows10redv2.css, css/generalui/close_icon_windows7.css, css/generalui/close_icon_windows7inverted.css, css/generalui/close_icon_windows7v2.css, css/tabs/classic_squared_tabs.css, css/tabs/classic_squared_tabs_australized.css, css/toolbars/menubar_color.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+    on  css/appbutton/appbutton_popup_icons.css
+    on  css/appbutton/appbutton_popup_icons_colorized.css
+    on  css/buttons/buttons_on_navbar_classic_appearance.css
+    on  css/tabs/classic_squared_tabs.css
+    on  css/toolbars/general_toolbar_colors.css
+    on  css/toolbars/searchbar_on_menubar_fix.css
+#main-window  99 modules  (changed in: css/appbutton/appbutton_in_titlebar.css, css/appbutton/appbutton_in_titlebar_autocolor.css, css/buttons/buttons_on_navbar_classic_appearance.css, css/buttons/buttons_on_navbar_huge_48px_size.css, css/generalui/private_mode_indicator_hidden.css, css/locationbar/ac_popup_megabar_compact_results.css, css/tabs/classic_squared_tabs.css, css/tabs/tabs_below_titlebar_above_navigation_toolbar.css, css/toolbars/menubar_color.css, css/toolbars/searchbar_on_menubar_fix.css)
+    on  css/appbutton/appbutton_in_titlebar.css
+    on  css/appbutton/appbutton_in_titlebar_autocolor.css
+    on  css/buttons/buttons_on_navbar_classic_appearance.css
+    on  css/locationbar/ac_popup_megabar_compact_results.css
+    on  css/tabs/classic_squared_tabs.css
+    on  css/toolbars/searchbar_on_menubar_fix.css
