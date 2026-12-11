@@ -45,6 +45,6 @@
 
 /* Fx 153+: Firefox puts the gap before the address on the identity box (--urlbar-input-gap);
    keep it there. The variable is not set before 153, so the margin is unset as before */
-#main-window:not([uidensity=compact]) #identity-box {
+:is(#main-window, :root[taskbartab]):not([uidensity=compact]) #identity-box {
   margin-inline-end: var(--urlbar-input-gap) !important;
 }

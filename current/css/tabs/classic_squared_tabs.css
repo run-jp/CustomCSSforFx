@@ -327,7 +327,7 @@
 	  padding-top: 6px !important;
 	  padding-bottom: 6px !important;
 	}
-	#main-window[sizemode="maximized"]:is([customtitlebar]) #toolbar-menubar[autohide]:not([inactive="true"]) .titlebar-button {
+	:is(#main-window, :root[taskbartab])[sizemode="maximized"]:is([customtitlebar]) #toolbar-menubar[autohide]:not([inactive="true"]) .titlebar-button {
 	  padding-top: 4px !important;
 	  padding-bottom: 4px !important;
 	}
@@ -436,17 +436,17 @@
 }
 
 /* Fx65+ fixes */
-#main-window[sizemode="maximized"]:is([customtitlebar]) #TabsToolbar {
+:is(#main-window, :root[taskbartab])[sizemode="maximized"]:is([customtitlebar]) #TabsToolbar {
   margin-top: -3px !important;
 }
 
-#main-window #navigator-toolbox #titlebar :is(#TabsToolbar,#vertical-tabs) > .toolbar-items {
+:is(#main-window, :root[taskbartab]) #navigator-toolbox #titlebar :is(#TabsToolbar,#vertical-tabs) > .toolbar-items {
   padding-top: 0 !important;
   margin-top: 0 !important;
 }
 
 @media (-moz-platform: windows) {
-  #main-window[sizemode="maximized"] .titlebar-buttonbox-container {
+  :is(#main-window, :root[taskbartab])[sizemode="maximized"] .titlebar-buttonbox-container {
 	margin-inline-end: -2px !important;
   }
 }
@@ -543,7 +543,7 @@
   position: unset !important;
 }
 
-#main-window:-moz-window-inactive #titlebar {
+:is(#main-window, :root[taskbartab]):-moz-window-inactive #titlebar {
   opacity: 1.0 !important;
 }
 
