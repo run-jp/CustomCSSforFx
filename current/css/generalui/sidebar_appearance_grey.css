@@ -68,3 +68,11 @@ sidebar-customize,
 #sidebar {
   color-scheme: light !important;
 }
+
+/* the sidebar panels: with a theme that has sidebar colors, they set their own color scheme */
+@-moz-document url-prefix("chrome://browser/content/sidebar/"), url("chrome://browser/content/places/bookmarksSidebar.xhtml"),
+  url("chrome://browser/content/places/historySidebar.xhtml"), url("chrome://browser/content/syncedtabs/sidebar.xhtml") {
+  :root {
+    color-scheme: light !important;
+  }
+}
