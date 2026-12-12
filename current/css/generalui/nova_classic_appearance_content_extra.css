@@ -168,7 +168,7 @@
       gap: 4px !important;
     }
     /* ButtonBorder without Nova */
-    :root[mozdisallowselectionprint] .editorParamsColor {
+    :root[mozdisallowselectionprint] .editorParamsColor:not(:hover) {
       border-color: #8f8f9d !important;
     }
   }
@@ -427,9 +427,6 @@
   /* system colors Nova draws differently (tools/syscolors.py writes the rules with a class or an id):
      the tree column headers and the groove separators keep the Firefox 156 colors (the line
      between the column headers of pages is a border-image of common-shared.css) */
-  :is(treecol:not(#contentView treecol), .tree-columnpicker-button) {
-    box-shadow: inset 0 -1px #8f8f9d !important;
-  }
   separator.groove:not([orient="vertical"]) {
     border-top-color: #8f8f9d !important;
     border-bottom-color: #8f8f9d !important;
@@ -437,6 +434,48 @@
   separator.groove[orient="vertical"] {
     border-left-color: #8f8f9d !important;
     border-right-color: #8f8f9d !important;
+  }
+}
+/* the two pages that restore a session have no line below the column headers */
+@-moz-document regexp("about:(?!sessionrestore|welcomeback).*"), url-prefix("chrome://browser/content/preferences/dialogs/"), url("chrome://browser/content/sanitize_v2.xhtml") {
+  :is(treecol:not(#contentView treecol), .tree-columnpicker-button:not(:focus-visible)) {
+    box-shadow: inset 0 -1px #8f8f9d !important;
+  }
+}
+
+/* the links of the page path of the settings: the plain focus outline */
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings") {
+  moz-breadcrumb {
+    --focus-outline: auto 1px !important;
+    --focus-outline-offset: 0 !important;
+    --border-radius-xsmall: 0 !important;
+  }
+}
+
+/* private windows: the light banner and the cyan promotion button of Firefox 156 */
+@-moz-document url-prefix("about:privatebrowsing") {
+  @media not ((forced-colors) or (prefers-contrast)) {
+    html.private {
+      --button-background-color-hover: rgba(12, 12, 13, 0.1) !important;
+      --button-background-color-active: rgba(12, 12, 13, 0.15) !important;
+    }
+    html.private .search-banner {
+      background-color: #f9f9fe !important;
+      color: #0c0c0d !important;
+    }
+    .promo-cta .primary {
+      background-color: rgb(0, 221, 255) !important;
+      color: rgb(43, 42, 51) !important;
+    }
+    .promo-cta .primary:focus-visible {
+      outline-color: rgb(0, 221, 255) !important;
+    }
+    .promo-cta .primary:hover {
+      background-color: rgb(128, 235, 255) !important;
+    }
+    .promo-cta .primary:hover:active {
+      background-color: rgb(170, 242, 255) !important;
+    }
   }
 }
 

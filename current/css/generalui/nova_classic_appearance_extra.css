@@ -522,6 +522,25 @@ toolbarbutton.subviewbutton:not(.subviewbutton-iconic, .bookmark-item, .toolbarb
 :where(#tabbrowser-tabs[orient="vertical"]:not([expanded]) .tab-close-button) {
   fill: var(--tab-text-color-selected) !important;
 }
+/* and the hover background of the other close icons, not that of the ghost buttons */
+@media not (forced-colors) {
+  :where(.tab-close-button:hover) {
+    background-color: color-mix(in srgb, currentColor 10%, transparent 90%) !important;
+  }
+  :where(.tab-close-button:hover:active) {
+    background-color: color-mix(in srgb, currentColor 20%, transparent 80%) !important;
+  }
+}
+/* new tab button of vertical tabs: no other background while it is pressed */
+:where(#tabbrowser-arrowscrollbox[orient="vertical"] > #tabbrowser-arrowscrollbox-periphery > #tabs-newtab-button:hover:active,
+       #vertical-tabs-newtab-button:hover:active) {
+  background-color: var(--tab-background-color-hover) !important;
+}
+
+/* the text fields of the password panel: the plain focus outline */
+#password-notification-username, #password-notification-password {
+  --focus-outline: auto 1px !important;
+}
 
 /* new tab button of expanded vertical tabs: the label has the color of the button, which options set */
 :where(:is(#tabs-newtab-button, #vertical-tabs-newtab-button) > .toolbarbutton-text) {
@@ -1263,7 +1282,7 @@ moz-box-group > .last {
 @media not ((forced-colors) or (prefers-contrast)) {
   :where(#identity-popup-remove-cert-exception, #full-page-translations-panel-translate-hint-action,
          #sharing-warning-proceed-to-tab, #PanelUI-profiler-startRecording, #PanelUI-profiler-stopAndDiscard,
-         #PanelUI-profiler-stopAndCapture, #fullscreen-exit-button) {
+         #PanelUI-profiler-stopAndCapture, #fullscreen-exit-button):where(:not(:hover)) {
     border-color: #8f8f9d !important;
   }
   :where(#webRTC-selectSpeaker-richlistbox) {
