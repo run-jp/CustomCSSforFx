@@ -461,11 +461,12 @@ toolbarbutton.subviewbutton:not(.subviewbutton-iconic, .bookmark-item, .toolbarb
   fill: var(--toolbarbutton-icon-fill) !important;
 }
 
-/* all tabs button: a downward arrow on the tab strip, the tabs icon elsewhere */
-#alltabs-button {
+/* all tabs button: a downward arrow on the tab strip, the tabs icon elsewhere (:where(): the icon
+   options set another image) */
+:where(#alltabs-button) {
   list-style-image: url("chrome://browser/skin/tabs.svg") !important;
 }
-#TabsToolbar #alltabs-button {
+:where(#TabsToolbar #alltabs-button) {
   list-style-image: url("chrome://global/skin/icons/arrow-down.svg") !important;
 }
 
@@ -474,12 +475,12 @@ toolbarbutton.subviewbutton:not(.subviewbutton-iconic, .bookmark-item, .toolbarb
 .tabbrowser-tab .tab-close-button {
   color: inherit !important;
 }
-#tabbrowser-tabs[orient="vertical"]:not([expanded]) .tab-close-button {
+:where(#tabbrowser-tabs[orient="vertical"]:not([expanded]) .tab-close-button) {
   fill: var(--tab-text-color-selected) !important;
 }
 
 /* new tab button of expanded vertical tabs: the label has the color of the button, which options set */
-:is(#tabs-newtab-button, #vertical-tabs-newtab-button) > .toolbarbutton-text {
+:where(:is(#tabs-newtab-button, #vertical-tabs-newtab-button) > .toolbarbutton-text) {
   color: inherit !important;
 }
 
