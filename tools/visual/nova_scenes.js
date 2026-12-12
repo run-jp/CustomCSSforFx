@@ -8,7 +8,8 @@
 //   python3 -I tools/visual/scene.py run --fx <N> --rev <rev> --name nova-on //     --js "$(cat tools/visual/nova_scenes.js)" > on.txt
 //   python3 -I tools/visual/scene.py run --fx <N> --rev <rev> --name nova-off //     --pref browser.nova.enabled=false --js "$(cat tools/visual/nova_scenes.js)" > off.txt
 //   (vertical tabs: add --pref sidebar.verticalTabs=true --pref sidebar.revamp=true
-//    --pref sidebar.expandOnHover=true to both)
+//    --pref sidebar.expandOnHover=true to both; with expandOnHover=false the strip is expanded.
+//    Compare both: the tabs have other rules in each)
 //   python3 -I tools/visual/nova_scenes_compare.py off.txt on.txt [--skip rect,width,height]
 // The output is a line "OUT" and the JSON of the scenes. Close Firefox after each run.
 return (async()=>{ const d=w.document; const res={};
@@ -19,6 +20,7 @@ return (async()=>{ const d=w.document; const res={};
  const sp=Services.scriptSecurityManager.getSystemPrincipal();
  const step=async(tag,fn)=>{ try{ await fn(); }catch(e){ res[tag+'-EXC']={e:String(e)}; } };
  await sleep(1500);
+ if (Services.prefs.getBoolPref('sidebar.verticalTabs',false) && !Services.prefs.getBoolPref('sidebar.expandOnHover',true)) { w.SidebarController._state.launcherExpanded=true; await sleep(1500); }
  await step('ctxtab', async()=>{ const t=g.addTab('about:blank',{userContextId:1,triggeringPrincipal:sp}); g.selectedTab=t; await sleep(1200); dump('ctxtab'); });
  await step('alltabs', async()=>{ w.gTabsPanel.showAllTabsPanel(); await sleep(1500); dump('alltabs', d.querySelector('panel[panelopen]')||d.getElementById('customizationui-widget-panel')); await closeAll(); });
  await step('grp', async()=>{ const ts=[]; for(let i=0;i<4;i++) ts.push(g.addTab('about:blank',{triggeringPrincipal:sp})); await sleep(800); const grp=g.addTabGroup(ts,{label:'G'}); await sleep(800); g.selectedTab=ts[1]; await sleep(300); grp.collapsed=true; await sleep(1200); dump('grp'); });
