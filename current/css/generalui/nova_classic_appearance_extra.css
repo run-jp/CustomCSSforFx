@@ -475,6 +475,11 @@ toolbarbutton.subviewbutton:not(.subviewbutton-iconic, .bookmark-item, .toolbarb
   fill: var(--tab-text-color-selected) !important;
 }
 
+/* new tab button of expanded vertical tabs: the label has the color of the button, which options set */
+:is(#tabs-newtab-button, #vertical-tabs-newtab-button) > .toolbarbutton-text {
+  color: inherit !important;
+}
+
 /* vertical tabs: the space above the first tab that is not pinned */
 #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:nth-child(1 of :not([hidden], [pinned])) {
   --tab-padding-block-start: var(--space-xsmall) !important;
