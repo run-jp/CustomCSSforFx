@@ -1,0 +1,1461 @@
+rev: da5ca496
+{
+ "bookmarks": 90,
+ "toolbar": 90,
+ "first": [
+  "Bookmark 1",
+  "Bookmark 2",
+  "Bookmark 3"
+ ]
+}
+{
+ "pinned": 2,
+ "tabs": 5
+}
+OUT
+normal | menu#file-menu:1 | padding=1px 6px 1.5px margin=0px radius=0px font=12px size=29.9x20.5
+normal | menu#edit-menu:1 | padding=1px 6px 1.5px margin=0px radius=0px font=12px size=32.1x20.5
+normal | menu#view-menu:1 | padding=1px 6px 1.5px margin=0px radius=0px font=12px size=37.3x20.5
+normal | menu#history-menu:1 | padding=1px 6px 1.5px margin=0px radius=0px font=12px size=49.6x20.5
+normal | menu#bookmarksMenu:1 | padding=1px 6px 1.5px margin=0px radius=0px font=12px size=70.6x20.5
+normal | menu#profiles-menu:1 | padding=1px 6px 1.5px margin=0px radius=0px font=12px size=50.5x20.5
+normal | menu#tools-menu:1 | padding=1px 6px 1.5px margin=0px radius=0px font=12px size=39.1x20.5
+normal | menu#helpMenu:1 | padding=1px 6px 1.5px margin=0px radius=0px font=12px size=36.8x20.5
+normal | toolbar#TabsToolbar.browser-toolbar.browser-titlebar:1 | padding=0px 2px 0px 95px margin=0px radius=0px font=12px size=1284.0x39.0
+normal | tabs#tabbrowser-tabs:1 | padding=1px 0px 0px margin=0px radius=0px font=12px size=1023.0x39.0
+normal | arrowscrollbox#pinned-tabs-container:1 | padding=0px margin=0px radius=0px font=12px size=90.0x38.0
+normal | tab.tabbrowser-tab:1 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=30.0x38.0
+normal | stack.tab-stack:1 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=30.0x38.0
+normal | vbox.tab-background:1 | padding=0px margin=0px radius=3px 3px 8px 8px font=12px size=30.0x38.0
+normal | hbox.tab-loading-burst:1 | padding=0px margin=0px radius=0px font=12px size=30.0x38.0
+normal | hbox.tab-content:1 | padding=0px 6px margin=0px radius=3px 3px 0px 0px font=12px size=30.0x38.0
+normal | stack.tab-icon-stack:1 | padding=0px margin=0px radius=0px font=12px size=16.0x16.0
+normal | img.tab-icon-image:1 | padding=0px margin=0px radius=0px font=12px size=16.0x16.0
+normal | label.tab-text.tab-label:1 | padding=0px margin=0px radius=0px font=12px size=45.4x20.4
+normal | tab.tabbrowser-tab:2 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=30.0x38.0
+normal | stack.tab-stack:2 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=30.0x38.0
+normal | vbox.tab-background:2 | padding=0px margin=0px radius=3px 3px 8px 8px font=12px size=30.0x38.0
+normal | hbox.tab-loading-burst:2 | padding=0px margin=0px radius=0px font=12px size=30.0x38.0
+normal | hbox.tab-content:2 | padding=0px 6px margin=0px radius=3px 3px 0px 0px font=12px size=30.0x38.0
+normal | stack.tab-icon-stack:2 | padding=0px margin=0px radius=0px font=12px size=16.0x16.0
+normal | img.tab-icon-image:2 | padding=0px margin=0px radius=0px font=12px size=16.0x16.0
+normal | label.tab-text.tab-label:2 | padding=0px margin=0px radius=0px font=12px size=132.8x20.4
+normal | tab.identity-color-orange.identity-icon-briefcase:1 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=30.0x38.0
+normal | stack.tab-stack:3 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=30.0x38.0
+normal | vbox.tab-background:3 | padding=0px margin=0px radius=3px 3px 8px 8px font=12px size=30.0x38.0
+normal | hbox.tab-context-line:1 | padding=0px margin=0px 4px radius=2px font=12px size=22.0x2.0
+normal | hbox.tab-loading-burst:3 | padding=0px margin=0px radius=0px font=12px size=30.0x36.0
+normal | hbox.tab-content:3 | padding=0px 6px margin=0px radius=3px 3px 0px 0px font=12px size=30.0x38.0
+normal | stack.tab-icon-stack:3 | padding=0px margin=0px radius=0px font=12px size=16.0x16.0
+normal | img.tab-icon-image:3 | padding=0px margin=0px radius=0px font=12px size=16.0x16.0
+normal | label.tab-text.tab-label:3 | padding=0px margin=0px radius=0px font=12px size=136.4x20.4
+normal | arrowscrollbox#tabbrowser-arrowscrollbox:1 | padding=0px margin=0px radius=0px font=12px size=933.0x38.0
+normal | tab.tabbrowser-tab:3 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+normal | stack.tab-stack:4 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+normal | vbox.tab-background:4 | padding=0px margin=0px radius=3px 3px 8px 8px font=12px size=142.8x38.0
+normal | hbox.tab-loading-burst:4 | padding=0px margin=0px radius=0px font=12px size=142.8x38.0
+normal | hbox.tab-content:4 | padding=0px 8px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+normal | stack.tab-icon-stack:4 | padding=0px margin=0px radius=0px font=12px size=15.0x16.0
+normal | img.tab-icon-image:4 | padding=0px margin=0px 4px 0px -5px radius=0px font=12px size=16.0x16.0
+normal | vbox.tab-label-container:1 | padding=0px 0px 2px margin=0px radius=0px font=12px size=99.8x22.4
+normal | label.tab-text.tab-label:4 | padding=0px margin=0px radius=0px font=12px size=159.9x20.4
+normal | image.tab-close-button.close-icon:1 | padding=2px margin=0px -6px 0px 2px radius=0px font=12px size=14.0x14.0
+normal | tab.tabbrowser-tab:4 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+normal | stack.tab-stack:5 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+normal | vbox.tab-background:5 | padding=0px margin=0px radius=3px 3px 8px 8px font=12px size=142.8x38.0
+normal | hbox.tab-loading-burst:5 | padding=0px margin=0px radius=0px font=12px size=142.8x38.0
+normal | hbox.tab-content:5 | padding=0px 8px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+normal | stack.tab-icon-stack:5 | padding=0px margin=0px radius=0px font=12px size=15.0x16.0
+normal | img.tab-icon-image:5 | padding=0px margin=0px 4px 0px -5px radius=0px font=12px size=16.0x16.0
+normal | vbox.tab-label-container:2 | padding=0px 0px 2px margin=0px radius=0px font=12px size=99.8x22.4
+normal | label.tab-text.tab-label:5 | padding=0px margin=0px radius=0px font=12px size=43.7x20.4
+normal | image.tab-close-button.close-icon:2 | padding=2px margin=0px -6px 0px 2px radius=0px font=12px size=14.0x14.0
+normal | tab.tabbrowser-tab:5 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+normal | stack.tab-stack:6 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+normal | vbox.tab-background:6 | padding=0px margin=0px radius=3px 3px 8px 8px font=12px size=142.8x38.0
+normal | hbox.tab-loading-burst:6 | padding=0px margin=0px radius=0px font=12px size=142.8x38.0
+normal | hbox.tab-content:6 | padding=0px 8px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+normal | stack.tab-icon-stack:6 | padding=0px margin=0px radius=0px font=12px size=15.0x16.0
+normal | img.tab-icon-image:6 | padding=0px margin=0px 4px 0px -5px radius=0px font=12px size=16.0x16.0
+normal | vbox.tab-label-container:3 | padding=0px 0px 2px margin=0px radius=0px font=12px size=99.8x22.4
+normal | label.tab-text.tab-label:6 | padding=0px margin=0px radius=0px font=12px size=89.9x20.4
+normal | image.tab-close-button.close-icon:3 | padding=2px margin=0px -6px 0px 2px radius=0px font=12px size=14.0x14.0
+normal | tab.tabbrowser-tab:6 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+normal | stack.tab-stack:7 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+normal | vbox.tab-background:7 | padding=0px margin=0px radius=3px 3px 8px 8px font=12px size=142.8x38.0
+normal | hbox.tab-loading-burst:7 | padding=0px margin=0px radius=0px font=12px size=142.8x38.0
+normal | hbox.tab-content:7 | padding=0px 8px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+normal | stack.tab-icon-stack:7 | padding=0px margin=0px radius=0px font=12px size=15.0x16.0
+normal | img.tab-icon-image:7 | padding=0px margin=0px 4px 0px -5px radius=0px font=12px size=16.0x16.0
+normal | vbox.tab-label-container:4 | padding=0px 0px 2px margin=0px radius=0px font=12px size=99.8x22.4
+normal | label.tab-text.tab-label:7 | padding=0px margin=0px radius=0px font=12px size=136.4x20.4
+normal | image.tab-close-button.close-icon:4 | padding=2px margin=0px -6px 0px 2px radius=0px font=12px size=14.0x14.0
+normal | vbox.tab-group-label-container:1 | padding=0px 3px 0px 0px margin=0px 0px 0px 3px radius=0px font=12px size=30.2x38.0
+normal | vbox.tab-group-label-hover-highlight:1 | padding=0px margin=0px radius=0px font=12px size=27.2x18.0
+normal | label.tab-group-label:1 | padding=0px 4px margin=auto 0px radius=6px font=12px size=27.2x18.0
+normal | tab.tabbrowser-tab:7 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+normal | stack.tab-stack:8 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+normal | vbox.tab-background:8 | padding=0px margin=0px radius=3px 3px 8px 8px font=12px size=142.8x38.0
+normal | hbox.tab-loading-burst:8 | padding=0px margin=0px radius=0px font=12px size=142.8x38.0
+normal | hbox.tab-group-line:1 | padding=0px margin=0px radius=0px 1px 1px 0px font=12px size=140.8x2.0
+normal | hbox.tab-content:8 | padding=0px 8px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+normal | stack.tab-icon-stack:8 | padding=0px margin=0px radius=0px font=12px size=15.0x16.0
+normal | img.tab-icon-image:8 | padding=0px margin=0px 4px 0px -5px radius=0px font=12px size=16.0x16.0
+normal | vbox.tab-label-container:5 | padding=0px 0px 2px margin=0px radius=0px font=12px size=99.8x22.4
+normal | label.tab-text.tab-label:8 | padding=0px margin=0px radius=0px font=12px size=132.8x20.4
+normal | image.tab-close-button.close-icon:5 | padding=2px margin=0px -6px 0px 2px radius=0px font=12px size=14.0x14.0
+normal | tab-split-view-wrapper:1 | padding=2px 0px margin=4px 0px radius=8px font=12px size=158.0x30.0
+normal | tab.identity-color-blue.identity-icon-fingerprint:1 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=79.0x26.0
+normal | stack.tab-stack:9 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=79.0x26.0
+normal | vbox.tab-background:9 | padding=0px margin=0px 0px 0px 1.5px radius=3px 3px 8px 8px font=12px size=77.5x26.0
+normal | hbox.tab-context-line:2 | padding=0px margin=0px 4px radius=2px font=12px size=69.5x2.0
+normal | hbox.tab-loading-burst:9 | padding=0px margin=0px radius=0px font=12px size=77.5x24.0
+normal | hbox.tab-content:9 | padding=0px 8px margin=0px radius=3px 3px 0px 0px font=12px size=79.0x26.0
+normal | stack.tab-icon-stack:9 | padding=0px margin=0px radius=0px font=12px size=15.0x16.0
+normal | img.tab-icon-image:9 | padding=0px margin=0px 4px 0px -5px radius=0px font=12px size=16.0x16.0
+normal | vbox.tab-label-container:6 | padding=0px 0px 2px margin=0px radius=0px font=12px size=36.0x22.4
+normal | label.tab-text.tab-label:9 | padding=0px margin=0px radius=0px font=12px size=136.4x20.4
+normal | image.tab-close-button.close-icon:6 | padding=2px margin=0px -6px 0px 2px radius=0px font=12px size=14.0x14.0
+normal | tab.identity-color-blue.identity-icon-fingerprint:2 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=79.0x26.0
+normal | stack.tab-stack:10 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=79.0x26.0
+normal | vbox.tab-background:10 | padding=0px margin=0px 1.5px 0px 0px radius=3px 3px 8px 8px font=12px size=77.5x26.0
+normal | hbox.tab-context-line:3 | padding=0px margin=0px 4px radius=2px font=12px size=69.5x2.0
+normal | hbox.tab-loading-burst:10 | padding=0px margin=0px radius=0px font=12px size=77.5x24.0
+normal | hbox.tab-content:10 | padding=0px 8px margin=0px radius=3px 3px 0px 0px font=12px size=79.0x26.0
+normal | stack.tab-icon-stack:10 | padding=0px margin=0px radius=0px font=12px size=15.0x16.0
+normal | img.tab-icon-image:10 | padding=0px margin=0px 4px 0px -5px radius=0px font=12px size=16.0x16.0
+normal | vbox.tab-label-container:7 | padding=0px 0px 2px margin=0px radius=0px font=12px size=36.0x22.4
+normal | label.tab-text.tab-label:10 | padding=0px margin=0px radius=0px font=12px size=136.4x20.4
+normal | image.tab-close-button.close-icon:7 | padding=2px margin=0px -6px 0px 2px radius=0px font=12px size=14.0x14.0
+normal | hbox#tabbrowser-arrowscrollbox-periphery:1 | padding=0px margin=0px radius=0px font=12px size=28.0x38.0
+normal | toolbarbutton#tabs-newtab-button.toolbarbutton-1:1 | padding=0px 2px margin=0px 0px -1px radius=3px 3px 0px 0px font=12px size=28.0x39.0
+normal | image.toolbarbutton-icon:1 | padding=0px margin=0px radius=8px font=12px size=14.0x14.0
+normal | toolbarbutton#alltabs-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | padding=0px 2px margin=0px radius=0px font=12px size=24.0x39.0
+normal | stack.toolbarbutton-badge-stack:1 | padding=0px margin=0px 2px radius=8px font=12px size=16.0x16.0
+normal | toolbar#nav-bar.browser-toolbar:1 | padding=0px margin=0px radius=0px font=12px size=1284.0x40.0
+normal | toolbarbutton#sidebar-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | padding=0px 2px margin=0px radius=0px font=12px size=36.0x40.0
+normal | stack.toolbarbutton-badge-stack:2 | padding=8px margin=0px radius=8px font=12px size=32.0x32.0
+normal | toolbarbutton#back-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | padding=0px 2px margin=0px radius=0px font=12px size=36.0x40.0
+normal | image.toolbarbutton-icon:2 | padding=8px margin=0px radius=8px font=12px size=32.0x32.0
+normal | toolbarbutton#forward-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | padding=0px 2px margin=0px radius=0px font=12px size=36.0x40.0
+normal | image.toolbarbutton-icon:3 | padding=8px margin=0px radius=8px font=12px size=32.0x32.0
+normal | toolbarbutton#reload-button.toolbarbutton-1:1 | padding=0px 2px margin=0px radius=0px font=12px size=36.0x40.0
+normal | image.toolbarbutton-icon:4 | padding=8px margin=0px radius=8px font=12px size=32.0x32.0
+normal | moz-urlbar#urlbar.urlbar:1 | padding=0px margin=auto radius=0px font=13.7969px size=848.6x32.0
+normal | div.urlbar-input-container:1 | padding=0px 1px margin=0px radius=8px font=13.7969px size=848.6x32.0
+normal | toolbarbutton#fxa-toolbar-menu-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | padding=0px 2px margin=0px radius=0px font=12px size=36.0x40.0
+normal | stack.toolbarbutton-badge-stack:3 | padding=8px margin=0px radius=8px font=12px size=32.0x32.0
+normal | toolbarbutton#unified-extensions-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | padding=0px 2px margin=0px radius=0px font=12px size=36.0x40.0
+normal | image.toolbarbutton-icon:5 | padding=8px margin=0px radius=8px font=12px size=32.0x32.0
+normal | toolbarbutton#PanelUI-menu-button.toolbarbutton-1:1 | padding=0px 25.2px 0px 16.8px margin=0px radius=0px 0px 4px 4px font=12px size=89.3x22.0
+normal | stack.toolbarbutton-badge-stack:4 | padding=0px 8px margin=0px radius=8px font=12px size=38.0x26.0
+normal | toolbar#PersonalToolbar.browser-toolbar.customization-target:1 | padding=1px 0px margin=0px radius=0px font=12px size=1284.0x30.0
+normal | toolbaritem#personal-bookmarks:1 | padding=0px margin=0px radius=0px font=12px size=1284.0x28.0
+normal | hbox#PlacesToolbar:1 | padding=0px margin=0px radius=0px font=12px size=1284.0x28.0
+normal | hbox#PlacesToolbarDropIndicatorHolder:1 | padding=0px margin=0px radius=0px font=12px size=8.0x21.0
+normal | image#PlacesToolbarDropIndicator:1 | padding=0px margin=0px radius=0px font=12px size=8.0x18.0
+normal | scrollbox#PlacesToolbarItems:1 | padding=0px margin=0px radius=0px font=12px size=1256.0x28.0
+normal | toolbarbutton.bookmark-item:1 | padding=4px margin=2px radius=8px font=12px size=91.2x24.0
+normal | image.toolbarbutton-icon:6 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:1 | padding=0px margin=0px radius=0px font=12px size=63.2x16.0
+normal | toolbarbutton.bookmark-item:2 | padding=4px margin=2px radius=8px font=12px size=91.2x24.0
+normal | image.toolbarbutton-icon:7 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:2 | padding=0px margin=0px radius=0px font=12px size=63.2x16.0
+normal | toolbarbutton.bookmark-item:3 | padding=4px margin=2px radius=8px font=12px size=91.2x24.0
+normal | image.toolbarbutton-icon:8 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:3 | padding=0px margin=0px radius=0px font=12px size=63.2x16.0
+normal | toolbarbutton.bookmark-item:4 | padding=4px margin=2px radius=8px font=12px size=91.2x24.0
+normal | image.toolbarbutton-icon:9 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:4 | padding=0px margin=0px radius=0px font=12px size=63.2x16.0
+normal | toolbarbutton.bookmark-item:5 | padding=4px margin=2px radius=8px font=12px size=91.2x24.0
+normal | image.toolbarbutton-icon:10 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:5 | padding=0px margin=0px radius=0px font=12px size=63.2x16.0
+normal | toolbarbutton.bookmark-item:6 | padding=4px margin=2px radius=8px font=12px size=91.2x24.0
+normal | image.toolbarbutton-icon:11 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:6 | padding=0px margin=0px radius=0px font=12px size=63.2x16.0
+normal | toolbarbutton.bookmark-item:7 | padding=4px margin=2px radius=8px font=12px size=91.2x24.0
+normal | image.toolbarbutton-icon:12 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:7 | padding=0px margin=0px radius=0px font=12px size=63.2x16.0
+normal | toolbarbutton.bookmark-item:8 | padding=4px margin=2px radius=8px font=12px size=91.2x24.0
+normal | image.toolbarbutton-icon:13 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:8 | padding=0px margin=0px radius=0px font=12px size=63.2x16.0
+normal | toolbarbutton.bookmark-item:9 | padding=4px margin=2px radius=8px font=12px size=91.2x24.0
+normal | image.toolbarbutton-icon:14 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:9 | padding=0px margin=0px radius=0px font=12px size=63.2x16.0
+normal | toolbarbutton.bookmark-item:10 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:15 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:10 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:11 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:16 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:11 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:12 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:17 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:12 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:13 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:18 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:13 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:14 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:19 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:14 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:15 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:20 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:15 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:16 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:21 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:16 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:17 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:22 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:17 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:18 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:23 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:18 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:19 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:24 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:19 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:20 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:25 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:20 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:21 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:26 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:21 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:22 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:27 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:22 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:23 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:28 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:23 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:24 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:29 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:24 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:25 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:30 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:25 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:26 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:31 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:26 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:27 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:32 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:27 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:28 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:33 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:28 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:29 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:34 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:29 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:30 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:35 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:30 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:31 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:36 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:31 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:32 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:37 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:32 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:33 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:38 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:33 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:34 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:39 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:34 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:35 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:40 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:35 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:36 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:41 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:36 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:37 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:42 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:37 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:38 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:43 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:38 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:39 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:44 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:39 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:40 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:45 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:40 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:41 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:46 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:41 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:42 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:47 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:42 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:43 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:48 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:43 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:44 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:49 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:44 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:45 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:50 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:45 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:46 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:51 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:46 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:47 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:52 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:47 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:48 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:53 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:48 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:49 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:54 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:49 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:50 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:55 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:50 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:51 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:56 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:51 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:52 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:57 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:52 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:53 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:58 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:53 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:54 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:59 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:54 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:55 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:60 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:55 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:56 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:61 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:56 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:57 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:62 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:57 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:58 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:63 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:58 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:59 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:64 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:59 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:60 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:65 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:60 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:61 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:66 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:61 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:62 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:67 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:62 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:63 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:68 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:63 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:64 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:69 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:64 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:65 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:70 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:65 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:66 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:71 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:66 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:67 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:72 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:67 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:68 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:73 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:68 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:69 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:74 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:69 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:70 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:75 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:70 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:71 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:76 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:71 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:72 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:77 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:72 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:73 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:78 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:73 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:74 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:79 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:74 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:75 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:80 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:75 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:76 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:81 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:76 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:77 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:82 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:77 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:78 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:83 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:78 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:79 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:84 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:79 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:80 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:85 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:80 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:81 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:86 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:81 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:82 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:87 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:82 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:83 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:88 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:83 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:84 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:89 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:84 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:85 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:90 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:85 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:86 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:91 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:86 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:87 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:92 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:87 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:88 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:93 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:88 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:89 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:94 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:89 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton.bookmark-item:90 | padding=4px margin=2px radius=8px font=12px size=97.7x24.0
+normal | image.toolbarbutton-icon:95 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+normal | label.toolbarbutton-text:90 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+normal | toolbarbutton#PlacesChevron.toolbarbutton-1:1 | padding=0px 2px margin=2px 0px radius=0px font=12px size=28.0x24.0
+normal | image.toolbarbutton-icon:96 | padding=4px margin=0px radius=8px font=12px size=24.0x24.0
+normal | vbox#sidebar-box.chromeclass-extrachrome.chrome-block:1 | padding=0px 0px 6px margin=0px radius=0px font=12px size=340.0x642.0
+normal | sidebar-main>>div.wrapper:1 | padding=0px margin=0px radius=0px font=12px size=50.0x642.0
+normal | sidebar-main>>div.buttons-wrapper:1 | padding=0px margin=0px radius=0px font=12px size=50.0x642.0
+normal | sidebar-main>>button-group.tools-and-extensions.actions-list:1 | padding=0px margin=0px radius=0px font=12px size=50.0x149.0
+normal | sidebar-main>>moz-button:1 | padding=0px margin=0px radius=0px font=12px size=50.0x39.5
+normal | sidebar-main>>moz-button:2 | padding=0px margin=0px radius=0px font=12px size=50.0x35.0
+normal | sidebar-main>>moz-button:3 | padding=0px margin=0px radius=0px font=12px size=50.0x35.0
+normal | sidebar-main>>moz-button:4 | padding=0px margin=0px radius=0px font=12px size=50.0x39.5
+normal | sidebar-main>>div.bottom-actions.actions-list:1 | padding=0px margin=0px radius=0px font=12px size=50.0x44.0
+normal | sidebar-main>>moz-button:5 | padding=0px margin=0px radius=0px font=12px size=50.0x44.0
+compact | menu#file-menu:1 | padding=1px 6px 1.5px margin=0px radius=0px font=12px size=29.9x20.5
+compact | menu#edit-menu:1 | padding=1px 6px 1.5px margin=0px radius=0px font=12px size=32.1x20.5
+compact | menu#view-menu:1 | padding=1px 6px 1.5px margin=0px radius=0px font=12px size=37.3x20.5
+compact | menu#history-menu:1 | padding=1px 6px 1.5px margin=0px radius=0px font=12px size=49.6x20.5
+compact | menu#bookmarksMenu:1 | padding=1px 6px 1.5px margin=0px radius=0px font=12px size=70.6x20.5
+compact | menu#profiles-menu:1 | padding=1px 6px 1.5px margin=0px radius=0px font=12px size=50.5x20.5
+compact | menu#tools-menu:1 | padding=1px 6px 1.5px margin=0px radius=0px font=12px size=39.1x20.5
+compact | menu#helpMenu:1 | padding=1px 6px 1.5px margin=0px radius=0px font=12px size=36.8x20.5
+compact | toolbar#TabsToolbar.browser-toolbar.browser-titlebar:1 | padding=0px 2px 0px 95px margin=0px radius=0px font=12px size=1284.0x39.0
+compact | tabs#tabbrowser-tabs:1 | padding=1px 0px 0px margin=0px radius=0px font=12px size=1023.0x39.0
+compact | arrowscrollbox#pinned-tabs-container:1 | padding=0px margin=0px radius=0px font=12px size=90.0x38.0
+compact | tab.tabbrowser-tab:1 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=30.0x38.0
+compact | stack.tab-stack:1 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=30.0x38.0
+compact | vbox.tab-background:1 | padding=0px margin=0px radius=3px 3px 8px 8px font=12px size=30.0x38.0
+compact | hbox.tab-loading-burst:1 | padding=0px margin=0px radius=0px font=12px size=30.0x38.0
+compact | hbox.tab-content:1 | padding=0px 6px margin=0px radius=3px 3px 0px 0px font=12px size=30.0x38.0
+compact | stack.tab-icon-stack:1 | padding=0px margin=0px radius=0px font=12px size=16.0x16.0
+compact | img.tab-icon-image:1 | padding=0px margin=0px radius=0px font=12px size=16.0x16.0
+compact | label.tab-text.tab-label:1 | padding=0px margin=0px radius=0px font=12px size=45.4x20.4
+compact | tab.tabbrowser-tab:2 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=30.0x38.0
+compact | stack.tab-stack:2 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=30.0x38.0
+compact | vbox.tab-background:2 | padding=0px margin=0px radius=3px 3px 8px 8px font=12px size=30.0x38.0
+compact | hbox.tab-loading-burst:2 | padding=0px margin=0px radius=0px font=12px size=30.0x38.0
+compact | hbox.tab-content:2 | padding=0px 6px margin=0px radius=3px 3px 0px 0px font=12px size=30.0x38.0
+compact | stack.tab-icon-stack:2 | padding=0px margin=0px radius=0px font=12px size=16.0x16.0
+compact | img.tab-icon-image:2 | padding=0px margin=0px radius=0px font=12px size=16.0x16.0
+compact | label.tab-text.tab-label:2 | padding=0px margin=0px radius=0px font=12px size=132.8x20.4
+compact | tab.identity-color-orange.identity-icon-briefcase:1 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=30.0x38.0
+compact | stack.tab-stack:3 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=30.0x38.0
+compact | vbox.tab-background:3 | padding=0px margin=0px radius=3px 3px 8px 8px font=12px size=30.0x38.0
+compact | hbox.tab-context-line:1 | padding=0px margin=0px 4px radius=2px font=12px size=22.0x2.0
+compact | hbox.tab-loading-burst:3 | padding=0px margin=0px radius=0px font=12px size=30.0x36.0
+compact | hbox.tab-content:3 | padding=0px 6px margin=0px radius=3px 3px 0px 0px font=12px size=30.0x38.0
+compact | stack.tab-icon-stack:3 | padding=0px margin=0px radius=0px font=12px size=16.0x16.0
+compact | img.tab-icon-image:3 | padding=0px margin=0px radius=0px font=12px size=16.0x16.0
+compact | label.tab-text.tab-label:3 | padding=0px margin=0px radius=0px font=12px size=136.4x20.4
+compact | arrowscrollbox#tabbrowser-arrowscrollbox:1 | padding=0px margin=0px radius=0px font=12px size=933.0x38.0
+compact | tab.tabbrowser-tab:3 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+compact | stack.tab-stack:4 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+compact | vbox.tab-background:4 | padding=0px margin=0px radius=3px 3px 8px 8px font=12px size=142.8x38.0
+compact | hbox.tab-loading-burst:4 | padding=0px margin=0px radius=0px font=12px size=142.8x38.0
+compact | hbox.tab-content:4 | padding=0px 8px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+compact | stack.tab-icon-stack:4 | padding=0px margin=0px radius=0px font=12px size=15.0x16.0
+compact | img.tab-icon-image:4 | padding=0px margin=0px 4px 0px -5px radius=0px font=12px size=16.0x16.0
+compact | vbox.tab-label-container:1 | padding=0px 0px 2px margin=0px radius=0px font=12px size=99.8x22.4
+compact | label.tab-text.tab-label:4 | padding=0px margin=0px radius=0px font=12px size=159.9x20.4
+compact | image.tab-close-button.close-icon:1 | padding=2px margin=0px -6px 0px 2px radius=0px font=12px size=14.0x14.0
+compact | tab.tabbrowser-tab:4 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+compact | stack.tab-stack:5 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+compact | vbox.tab-background:5 | padding=0px margin=0px radius=3px 3px 8px 8px font=12px size=142.8x38.0
+compact | hbox.tab-loading-burst:5 | padding=0px margin=0px radius=0px font=12px size=142.8x38.0
+compact | hbox.tab-content:5 | padding=0px 8px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+compact | stack.tab-icon-stack:5 | padding=0px margin=0px radius=0px font=12px size=15.0x16.0
+compact | img.tab-icon-image:5 | padding=0px margin=0px 4px 0px -5px radius=0px font=12px size=16.0x16.0
+compact | vbox.tab-label-container:2 | padding=0px 0px 2px margin=0px radius=0px font=12px size=99.8x22.4
+compact | label.tab-text.tab-label:5 | padding=0px margin=0px radius=0px font=12px size=43.7x20.4
+compact | image.tab-close-button.close-icon:2 | padding=2px margin=0px -6px 0px 2px radius=0px font=12px size=14.0x14.0
+compact | tab.tabbrowser-tab:5 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+compact | stack.tab-stack:6 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+compact | vbox.tab-background:6 | padding=0px margin=0px radius=3px 3px 8px 8px font=12px size=142.8x38.0
+compact | hbox.tab-loading-burst:6 | padding=0px margin=0px radius=0px font=12px size=142.8x38.0
+compact | hbox.tab-content:6 | padding=0px 8px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+compact | stack.tab-icon-stack:6 | padding=0px margin=0px radius=0px font=12px size=15.0x16.0
+compact | img.tab-icon-image:6 | padding=0px margin=0px 4px 0px -5px radius=0px font=12px size=16.0x16.0
+compact | vbox.tab-label-container:3 | padding=0px 0px 2px margin=0px radius=0px font=12px size=99.8x22.4
+compact | label.tab-text.tab-label:6 | padding=0px margin=0px radius=0px font=12px size=89.9x20.4
+compact | image.tab-close-button.close-icon:3 | padding=2px margin=0px -6px 0px 2px radius=0px font=12px size=14.0x14.0
+compact | tab.tabbrowser-tab:6 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+compact | stack.tab-stack:7 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+compact | vbox.tab-background:7 | padding=0px margin=0px radius=3px 3px 8px 8px font=12px size=142.8x38.0
+compact | hbox.tab-loading-burst:7 | padding=0px margin=0px radius=0px font=12px size=142.8x38.0
+compact | hbox.tab-content:7 | padding=0px 8px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+compact | stack.tab-icon-stack:7 | padding=0px margin=0px radius=0px font=12px size=15.0x16.0
+compact | img.tab-icon-image:7 | padding=0px margin=0px 4px 0px -5px radius=0px font=12px size=16.0x16.0
+compact | vbox.tab-label-container:4 | padding=0px 0px 2px margin=0px radius=0px font=12px size=99.8x22.4
+compact | label.tab-text.tab-label:7 | padding=0px margin=0px radius=0px font=12px size=136.4x20.4
+compact | image.tab-close-button.close-icon:4 | padding=2px margin=0px -6px 0px 2px radius=0px font=12px size=14.0x14.0
+compact | vbox.tab-group-label-container:1 | padding=0px 3px 0px 0px margin=0px 0px 0px 3px radius=0px font=12px size=30.2x38.0
+compact | vbox.tab-group-label-hover-highlight:1 | padding=0px margin=0px radius=0px font=12px size=27.2x18.0
+compact | label.tab-group-label:1 | padding=0px 4px margin=auto 0px radius=6px font=12px size=27.2x18.0
+compact | tab.tabbrowser-tab:7 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+compact | stack.tab-stack:8 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+compact | vbox.tab-background:8 | padding=0px margin=0px radius=3px 3px 8px 8px font=12px size=142.8x38.0
+compact | hbox.tab-loading-burst:8 | padding=0px margin=0px radius=0px font=12px size=142.8x38.0
+compact | hbox.tab-group-line:1 | padding=0px margin=0px radius=0px 1px 1px 0px font=12px size=140.8x2.0
+compact | hbox.tab-content:8 | padding=0px 8px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x38.0
+compact | stack.tab-icon-stack:8 | padding=0px margin=0px radius=0px font=12px size=15.0x16.0
+compact | img.tab-icon-image:8 | padding=0px margin=0px 4px 0px -5px radius=0px font=12px size=16.0x16.0
+compact | vbox.tab-label-container:5 | padding=0px 0px 2px margin=0px radius=0px font=12px size=99.8x22.4
+compact | label.tab-text.tab-label:8 | padding=0px margin=0px radius=0px font=12px size=132.8x20.4
+compact | image.tab-close-button.close-icon:5 | padding=2px margin=0px -6px 0px 2px radius=0px font=12px size=14.0x14.0
+compact | tab-split-view-wrapper:1 | padding=2px 0px margin=4px 0px radius=8px font=12px size=158.0x30.0
+compact | tab.identity-color-blue.identity-icon-fingerprint:1 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=79.0x26.0
+compact | stack.tab-stack:9 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=79.0x26.0
+compact | vbox.tab-background:9 | padding=0px margin=0px 0px 0px 1.5px radius=3px 3px 8px 8px font=12px size=77.5x26.0
+compact | hbox.tab-context-line:2 | padding=0px margin=0px 4px radius=2px font=12px size=69.5x2.0
+compact | hbox.tab-loading-burst:9 | padding=0px margin=0px radius=0px font=12px size=77.5x24.0
+compact | hbox.tab-content:9 | padding=0px 8px margin=0px radius=3px 3px 0px 0px font=12px size=79.0x26.0
+compact | stack.tab-icon-stack:9 | padding=0px margin=0px radius=0px font=12px size=15.0x16.0
+compact | img.tab-icon-image:9 | padding=0px margin=0px 4px 0px -5px radius=0px font=12px size=16.0x16.0
+compact | vbox.tab-label-container:6 | padding=0px 0px 2px margin=0px radius=0px font=12px size=36.0x22.4
+compact | label.tab-text.tab-label:9 | padding=0px margin=0px radius=0px font=12px size=136.4x20.4
+compact | image.tab-close-button.close-icon:6 | padding=2px margin=0px -6px 0px 2px radius=0px font=12px size=14.0x14.0
+compact | tab.identity-color-blue.identity-icon-fingerprint:2 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=79.0x26.0
+compact | stack.tab-stack:10 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=79.0x26.0
+compact | vbox.tab-background:10 | padding=0px margin=0px 1.5px 0px 0px radius=3px 3px 8px 8px font=12px size=77.5x26.0
+compact | hbox.tab-context-line:3 | padding=0px margin=0px 4px radius=2px font=12px size=69.5x2.0
+compact | hbox.tab-loading-burst:10 | padding=0px margin=0px radius=0px font=12px size=77.5x24.0
+compact | hbox.tab-content:10 | padding=0px 8px margin=0px radius=3px 3px 0px 0px font=12px size=79.0x26.0
+compact | stack.tab-icon-stack:10 | padding=0px margin=0px radius=0px font=12px size=15.0x16.0
+compact | img.tab-icon-image:10 | padding=0px margin=0px 4px 0px -5px radius=0px font=12px size=16.0x16.0
+compact | vbox.tab-label-container:7 | padding=0px 0px 2px margin=0px radius=0px font=12px size=36.0x22.4
+compact | label.tab-text.tab-label:10 | padding=0px margin=0px radius=0px font=12px size=136.4x20.4
+compact | image.tab-close-button.close-icon:7 | padding=2px margin=0px -6px 0px 2px radius=0px font=12px size=14.0x14.0
+compact | hbox#tabbrowser-arrowscrollbox-periphery:1 | padding=0px margin=0px radius=0px font=12px size=28.0x38.0
+compact | toolbarbutton#tabs-newtab-button.toolbarbutton-1:1 | padding=0px 2px margin=0px 0px -1px radius=3px 3px 0px 0px font=12px size=28.0x39.0
+compact | image.toolbarbutton-icon:1 | padding=0px margin=0px radius=8px font=12px size=14.0x14.0
+compact | toolbarbutton#alltabs-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | padding=0px 2px margin=0px radius=0px font=12px size=24.0x39.0
+compact | stack.toolbarbutton-badge-stack:1 | padding=0px margin=0px 2px radius=8px font=12px size=16.0x16.0
+compact | toolbar#nav-bar.browser-toolbar:1 | padding=0px margin=0px radius=0px font=12px size=1284.0x34.0
+compact | toolbarbutton#sidebar-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | padding=0px 2px margin=0px radius=0px font=12px size=32.0x34.0
+compact | stack.toolbarbutton-badge-stack:2 | padding=6px margin=0px radius=8px font=12px size=28.0x28.0
+compact | toolbarbutton#back-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | padding=0px 2px margin=0px radius=0px font=12px size=32.0x34.0
+compact | image.toolbarbutton-icon:2 | padding=6px margin=0px radius=8px font=12px size=28.0x28.0
+compact | toolbarbutton#forward-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | padding=0px 2px margin=0px radius=0px font=12px size=32.0x34.0
+compact | image.toolbarbutton-icon:3 | padding=6px margin=0px radius=8px font=12px size=28.0x28.0
+compact | toolbarbutton#reload-button.toolbarbutton-1:1 | padding=0px 2px margin=0px radius=0px font=12px size=32.0x34.0
+compact | image.toolbarbutton-icon:4 | padding=6px margin=0px radius=8px font=12px size=28.0x28.0
+compact | moz-urlbar#urlbar.urlbar:1 | padding=0px margin=auto radius=0px font=13.7969px size=864.6x26.0
+compact | div.urlbar-input-container:1 | padding=0px 1px margin=0px radius=8px font=13.7969px size=864.6x26.0
+compact | toolbarbutton#fxa-toolbar-menu-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | padding=0px 2px margin=0px radius=0px font=12px size=32.0x34.0
+compact | stack.toolbarbutton-badge-stack:3 | padding=6px margin=0px radius=8px font=12px size=28.0x28.0
+compact | toolbarbutton#unified-extensions-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | padding=0px 2px margin=0px radius=0px font=12px size=32.0x34.0
+compact | image.toolbarbutton-icon:5 | padding=6px margin=0px radius=8px font=12px size=28.0x28.0
+compact | toolbarbutton#PanelUI-menu-button.toolbarbutton-1:1 | padding=0px 25.2px 0px 16.8px margin=0px radius=0px 0px 4px 4px font=12px size=89.3x22.0
+compact | stack.toolbarbutton-badge-stack:4 | padding=0px 6px margin=0px radius=8px font=12px size=34.0x26.0
+compact | toolbar#PersonalToolbar.browser-toolbar.customization-target:1 | padding=1px 0px margin=0px radius=0px font=12px size=1284.0x30.0
+compact | toolbaritem#personal-bookmarks:1 | padding=0px margin=0px radius=0px font=12px size=1284.0x28.0
+compact | hbox#PlacesToolbar:1 | padding=0px margin=0px radius=0px font=12px size=1284.0x28.0
+compact | hbox#PlacesToolbarDropIndicatorHolder:1 | padding=0px margin=0px radius=0px font=12px size=8.0x21.0
+compact | image#PlacesToolbarDropIndicator:1 | padding=0px margin=0px radius=0px font=12px size=8.0x18.0
+compact | scrollbox#PlacesToolbarItems:1 | padding=0px margin=0px radius=0px font=12px size=1258.0x28.0
+compact | toolbarbutton.bookmark-item:1 | padding=1px 4px margin=2px 1px radius=8px font=12px size=91.2x24.0
+compact | image.toolbarbutton-icon:6 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:1 | padding=0px margin=0px radius=0px font=12px size=63.2x16.0
+compact | toolbarbutton.bookmark-item:2 | padding=1px 4px margin=2px 1px radius=8px font=12px size=91.2x24.0
+compact | image.toolbarbutton-icon:7 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:2 | padding=0px margin=0px radius=0px font=12px size=63.2x16.0
+compact | toolbarbutton.bookmark-item:3 | padding=1px 4px margin=2px 1px radius=8px font=12px size=91.2x24.0
+compact | image.toolbarbutton-icon:8 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:3 | padding=0px margin=0px radius=0px font=12px size=63.2x16.0
+compact | toolbarbutton.bookmark-item:4 | padding=1px 4px margin=2px 1px radius=8px font=12px size=91.2x24.0
+compact | image.toolbarbutton-icon:9 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:4 | padding=0px margin=0px radius=0px font=12px size=63.2x16.0
+compact | toolbarbutton.bookmark-item:5 | padding=1px 4px margin=2px 1px radius=8px font=12px size=91.2x24.0
+compact | image.toolbarbutton-icon:10 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:5 | padding=0px margin=0px radius=0px font=12px size=63.2x16.0
+compact | toolbarbutton.bookmark-item:6 | padding=1px 4px margin=2px 1px radius=8px font=12px size=91.2x24.0
+compact | image.toolbarbutton-icon:11 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:6 | padding=0px margin=0px radius=0px font=12px size=63.2x16.0
+compact | toolbarbutton.bookmark-item:7 | padding=1px 4px margin=2px 1px radius=8px font=12px size=91.2x24.0
+compact | image.toolbarbutton-icon:12 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:7 | padding=0px margin=0px radius=0px font=12px size=63.2x16.0
+compact | toolbarbutton.bookmark-item:8 | padding=1px 4px margin=2px 1px radius=8px font=12px size=91.2x24.0
+compact | image.toolbarbutton-icon:13 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:8 | padding=0px margin=0px radius=0px font=12px size=63.2x16.0
+compact | toolbarbutton.bookmark-item:9 | padding=1px 4px margin=2px 1px radius=8px font=12px size=91.2x24.0
+compact | image.toolbarbutton-icon:14 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:9 | padding=0px margin=0px radius=0px font=12px size=63.2x16.0
+compact | toolbarbutton.bookmark-item:10 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:15 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:10 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:11 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:16 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:11 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:12 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:17 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:12 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:13 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:18 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:13 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:14 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:19 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:14 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:15 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:20 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:15 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:16 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:21 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:16 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:17 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:22 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:17 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:18 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:23 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:18 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:19 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:24 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:19 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:20 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:25 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:20 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:21 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:26 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:21 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:22 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:27 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:22 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:23 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:28 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:23 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:24 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:29 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:24 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:25 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:30 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:25 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:26 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:31 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:26 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:27 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:32 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:27 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:28 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:33 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:28 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:29 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:34 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:29 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:30 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:35 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:30 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:31 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:36 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:31 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:32 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:37 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:32 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:33 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:38 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:33 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:34 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:39 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:34 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:35 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:40 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:35 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:36 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:41 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:36 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:37 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:42 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:37 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:38 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:43 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:38 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:39 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:44 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:39 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:40 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:45 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:40 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:41 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:46 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:41 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:42 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:47 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:42 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:43 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:48 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:43 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:44 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:49 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:44 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:45 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:50 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:45 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:46 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:51 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:46 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:47 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:52 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:47 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:48 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:53 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:48 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:49 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:54 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:49 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:50 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:55 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:50 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:51 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:56 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:51 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:52 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:57 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:52 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:53 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:58 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:53 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:54 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:59 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:54 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:55 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:60 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:55 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:56 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:61 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:56 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:57 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:62 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:57 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:58 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:63 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:58 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:59 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:64 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:59 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:60 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:65 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:60 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:61 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:66 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:61 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:62 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:67 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:62 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:63 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:68 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:63 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:64 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:69 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:64 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:65 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:70 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:65 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:66 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:71 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:66 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:67 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:72 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:67 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:68 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:73 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:68 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:69 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:74 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:69 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:70 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:75 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:70 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:71 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:76 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:71 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:72 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:77 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:72 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:73 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:78 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:73 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:74 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:79 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:74 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:75 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:80 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:75 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:76 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:81 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:76 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:77 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:82 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:77 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:78 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:83 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:78 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:79 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:84 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:79 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:80 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:85 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:80 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:81 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:86 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:81 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:82 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:87 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:82 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:83 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:88 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:83 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:84 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:89 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:84 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:85 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:90 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:85 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:86 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:91 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:86 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:87 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:92 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:87 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:88 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:93 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:88 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:89 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:94 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:89 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton.bookmark-item:90 | padding=1px 4px margin=2px 1px radius=8px font=12px size=97.7x24.0
+compact | image.toolbarbutton-icon:95 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+compact | label.toolbarbutton-text:90 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+compact | toolbarbutton#PlacesChevron.toolbarbutton-1:1 | padding=0px 1px margin=2px 0px radius=0px font=12px size=26.0x24.0
+compact | image.toolbarbutton-icon:96 | padding=4px margin=0px radius=8px font=12px size=24.0x24.0
+compact | vbox#sidebar-box.chromeclass-extrachrome.chrome-block:1 | padding=0px 0px 6px margin=0px radius=0px font=12px size=280.0x648.0
+compact | sidebar-main>>div.wrapper:1 | padding=0px margin=0px radius=0px font=12px size=36.0x648.0
+compact | sidebar-main>>div.buttons-wrapper:1 | padding=0px margin=0px radius=0px font=12px size=36.0x648.0
+compact | sidebar-main>>button-group.tools-and-extensions.actions-list:1 | padding=0px margin=0px radius=0px font=12px size=36.0x149.0
+compact | sidebar-main>>moz-button:1 | padding=0px margin=0px radius=0px font=12px size=36.0x39.5
+compact | sidebar-main>>moz-button:2 | padding=0px margin=0px radius=0px font=12px size=36.0x35.0
+compact | sidebar-main>>moz-button:3 | padding=0px margin=0px radius=0px font=12px size=36.0x35.0
+compact | sidebar-main>>moz-button:4 | padding=0px margin=0px radius=0px font=12px size=36.0x39.5
+compact | sidebar-main>>div.bottom-actions.actions-list:1 | padding=0px margin=0px radius=0px font=12px size=36.0x44.0
+compact | sidebar-main>>moz-button:5 | padding=0px margin=0px radius=0px font=12px size=36.0x44.0
+touch | menu#file-menu:1 | padding=1px 6px 1.5px margin=0px radius=0px font=12px size=29.9x20.5
+touch | menu#edit-menu:1 | padding=1px 6px 1.5px margin=0px radius=0px font=12px size=32.1x20.5
+touch | menu#view-menu:1 | padding=1px 6px 1.5px margin=0px radius=0px font=12px size=37.3x20.5
+touch | menu#history-menu:1 | padding=1px 6px 1.5px margin=0px radius=0px font=12px size=49.6x20.5
+touch | menu#bookmarksMenu:1 | padding=1px 6px 1.5px margin=0px radius=0px font=12px size=70.6x20.5
+touch | menu#profiles-menu:1 | padding=1px 6px 1.5px margin=0px radius=0px font=12px size=50.5x20.5
+touch | menu#tools-menu:1 | padding=1px 6px 1.5px margin=0px radius=0px font=12px size=39.1x20.5
+touch | menu#helpMenu:1 | padding=1px 6px 1.5px margin=0px radius=0px font=12px size=36.8x20.5
+touch | toolbar#TabsToolbar.browser-toolbar.browser-titlebar:1 | padding=0px 2px 0px 95px margin=0px radius=0px font=12px size=1284.0x49.0
+touch | tabs#tabbrowser-tabs:1 | padding=1px 0px 0px margin=0px radius=0px font=12px size=1023.0x49.0
+touch | arrowscrollbox#pinned-tabs-container:1 | padding=0px margin=0px radius=0px font=12px size=90.0x48.0
+touch | tab.tabbrowser-tab:1 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=30.0x48.0
+touch | stack.tab-stack:1 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=30.0x48.0
+touch | vbox.tab-background:1 | padding=0px margin=0px radius=3px 3px 8px 8px font=12px size=30.0x48.0
+touch | hbox.tab-loading-burst:1 | padding=0px margin=0px radius=0px font=12px size=30.0x48.0
+touch | hbox.tab-content:1 | padding=0px 6px margin=0px radius=3px 3px 0px 0px font=12px size=30.0x48.0
+touch | stack.tab-icon-stack:1 | padding=0px margin=0px radius=0px font=12px size=16.0x16.0
+touch | img.tab-icon-image:1 | padding=0px margin=0px radius=0px font=12px size=16.0x16.0
+touch | label.tab-text.tab-label:1 | padding=0px margin=0px radius=0px font=12px size=45.4x20.4
+touch | tab.tabbrowser-tab:2 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=30.0x48.0
+touch | stack.tab-stack:2 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=30.0x48.0
+touch | vbox.tab-background:2 | padding=0px margin=0px radius=3px 3px 8px 8px font=12px size=30.0x48.0
+touch | hbox.tab-loading-burst:2 | padding=0px margin=0px radius=0px font=12px size=30.0x48.0
+touch | hbox.tab-content:2 | padding=0px 6px margin=0px radius=3px 3px 0px 0px font=12px size=30.0x48.0
+touch | stack.tab-icon-stack:2 | padding=0px margin=0px radius=0px font=12px size=16.0x16.0
+touch | img.tab-icon-image:2 | padding=0px margin=0px radius=0px font=12px size=16.0x16.0
+touch | label.tab-text.tab-label:2 | padding=0px margin=0px radius=0px font=12px size=132.8x20.4
+touch | tab.identity-color-orange.identity-icon-briefcase:1 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=30.0x48.0
+touch | stack.tab-stack:3 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=30.0x48.0
+touch | vbox.tab-background:3 | padding=0px margin=0px radius=3px 3px 8px 8px font=12px size=30.0x48.0
+touch | hbox.tab-context-line:1 | padding=0px margin=0px 4px radius=2px font=12px size=22.0x2.0
+touch | hbox.tab-loading-burst:3 | padding=0px margin=0px radius=0px font=12px size=30.0x46.0
+touch | hbox.tab-content:3 | padding=0px 6px margin=0px radius=3px 3px 0px 0px font=12px size=30.0x48.0
+touch | stack.tab-icon-stack:3 | padding=0px margin=0px radius=0px font=12px size=16.0x16.0
+touch | img.tab-icon-image:3 | padding=0px margin=0px radius=0px font=12px size=16.0x16.0
+touch | label.tab-text.tab-label:3 | padding=0px margin=0px radius=0px font=12px size=136.4x20.4
+touch | arrowscrollbox#tabbrowser-arrowscrollbox:1 | padding=0px margin=0px radius=0px font=12px size=933.0x48.0
+touch | tab.tabbrowser-tab:3 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x48.0
+touch | stack.tab-stack:4 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x48.0
+touch | vbox.tab-background:4 | padding=0px margin=0px radius=3px 3px 8px 8px font=12px size=142.8x48.0
+touch | hbox.tab-loading-burst:4 | padding=0px margin=0px radius=0px font=12px size=142.8x48.0
+touch | hbox.tab-content:4 | padding=0px 8px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x48.0
+touch | stack.tab-icon-stack:4 | padding=0px margin=0px radius=0px font=12px size=15.0x16.0
+touch | img.tab-icon-image:4 | padding=0px margin=0px 4px 0px -5px radius=0px font=12px size=16.0x16.0
+touch | vbox.tab-label-container:1 | padding=0px 0px 2px margin=0px radius=0px font=12px size=99.8x22.4
+touch | label.tab-text.tab-label:4 | padding=0px margin=0px radius=0px font=12px size=159.9x20.4
+touch | image.tab-close-button.close-icon:1 | padding=2px margin=0px -6px 0px 2px radius=0px font=12px size=14.0x14.0
+touch | tab.tabbrowser-tab:4 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x48.0
+touch | stack.tab-stack:5 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x48.0
+touch | vbox.tab-background:5 | padding=0px margin=0px radius=3px 3px 8px 8px font=12px size=142.8x48.0
+touch | hbox.tab-loading-burst:5 | padding=0px margin=0px radius=0px font=12px size=142.8x48.0
+touch | hbox.tab-content:5 | padding=0px 8px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x48.0
+touch | stack.tab-icon-stack:5 | padding=0px margin=0px radius=0px font=12px size=15.0x16.0
+touch | img.tab-icon-image:5 | padding=0px margin=0px 4px 0px -5px radius=0px font=12px size=16.0x16.0
+touch | vbox.tab-label-container:2 | padding=0px 0px 2px margin=0px radius=0px font=12px size=99.8x22.4
+touch | label.tab-text.tab-label:5 | padding=0px margin=0px radius=0px font=12px size=43.7x20.4
+touch | image.tab-close-button.close-icon:2 | padding=2px margin=0px -6px 0px 2px radius=0px font=12px size=14.0x14.0
+touch | tab.tabbrowser-tab:5 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x48.0
+touch | stack.tab-stack:6 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x48.0
+touch | vbox.tab-background:6 | padding=0px margin=0px radius=3px 3px 8px 8px font=12px size=142.8x48.0
+touch | hbox.tab-loading-burst:6 | padding=0px margin=0px radius=0px font=12px size=142.8x48.0
+touch | hbox.tab-content:6 | padding=0px 8px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x48.0
+touch | stack.tab-icon-stack:6 | padding=0px margin=0px radius=0px font=12px size=15.0x16.0
+touch | img.tab-icon-image:6 | padding=0px margin=0px 4px 0px -5px radius=0px font=12px size=16.0x16.0
+touch | vbox.tab-label-container:3 | padding=0px 0px 2px margin=0px radius=0px font=12px size=99.8x22.4
+touch | label.tab-text.tab-label:6 | padding=0px margin=0px radius=0px font=12px size=89.9x20.4
+touch | image.tab-close-button.close-icon:3 | padding=2px margin=0px -6px 0px 2px radius=0px font=12px size=14.0x14.0
+touch | tab.tabbrowser-tab:6 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x48.0
+touch | stack.tab-stack:7 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x48.0
+touch | vbox.tab-background:7 | padding=0px margin=0px radius=3px 3px 8px 8px font=12px size=142.8x48.0
+touch | hbox.tab-loading-burst:7 | padding=0px margin=0px radius=0px font=12px size=142.8x48.0
+touch | hbox.tab-content:7 | padding=0px 8px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x48.0
+touch | stack.tab-icon-stack:7 | padding=0px margin=0px radius=0px font=12px size=15.0x16.0
+touch | img.tab-icon-image:7 | padding=0px margin=0px 4px 0px -5px radius=0px font=12px size=16.0x16.0
+touch | vbox.tab-label-container:4 | padding=0px 0px 2px margin=0px radius=0px font=12px size=99.8x22.4
+touch | label.tab-text.tab-label:7 | padding=0px margin=0px radius=0px font=12px size=136.4x20.4
+touch | image.tab-close-button.close-icon:4 | padding=2px margin=0px -6px 0px 2px radius=0px font=12px size=14.0x14.0
+touch | vbox.tab-group-label-container:1 | padding=0px 3px 0px 0px margin=0px 0px 0px 3px radius=0px font=12px size=30.2x48.0
+touch | vbox.tab-group-label-hover-highlight:1 | padding=0px margin=0px radius=0px font=12px size=27.2x22.0
+touch | label.tab-group-label:1 | padding=0px 4px margin=auto 0px radius=6px font=12px size=27.2x22.0
+touch | tab.tabbrowser-tab:7 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x48.0
+touch | stack.tab-stack:8 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x48.0
+touch | vbox.tab-background:8 | padding=0px margin=0px radius=3px 3px 8px 8px font=12px size=142.8x48.0
+touch | hbox.tab-loading-burst:8 | padding=0px margin=0px radius=0px font=12px size=142.8x48.0
+touch | hbox.tab-group-line:1 | padding=0px margin=0px radius=0px 1px 1px 0px font=12px size=140.8x2.0
+touch | hbox.tab-content:8 | padding=0px 8px margin=0px radius=3px 3px 0px 0px font=12px size=142.8x48.0
+touch | stack.tab-icon-stack:8 | padding=0px margin=0px radius=0px font=12px size=15.0x16.0
+touch | img.tab-icon-image:8 | padding=0px margin=0px 4px 0px -5px radius=0px font=12px size=16.0x16.0
+touch | vbox.tab-label-container:5 | padding=0px 0px 2px margin=0px radius=0px font=12px size=99.8x22.4
+touch | label.tab-text.tab-label:8 | padding=0px margin=0px radius=0px font=12px size=132.8x20.4
+touch | image.tab-close-button.close-icon:5 | padding=2px margin=0px -6px 0px 2px radius=0px font=12px size=14.0x14.0
+touch | tab-split-view-wrapper:1 | padding=2px 0px margin=4px 0px radius=8px font=12px size=158.0x40.0
+touch | tab.identity-color-blue.identity-icon-fingerprint:1 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=86.0x36.0
+touch | stack.tab-stack:9 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=86.0x36.0
+touch | vbox.tab-background:9 | padding=0px margin=0px 0px 0px 1.5px radius=3px 3px 8px 8px font=12px size=84.5x36.0
+touch | hbox.tab-context-line:2 | padding=0px margin=0px 4px radius=2px font=12px size=76.5x2.0
+touch | hbox.tab-loading-burst:9 | padding=0px margin=0px radius=0px font=12px size=84.5x34.0
+touch | hbox.tab-content:9 | padding=0px 8px margin=0px radius=3px 3px 0px 0px font=12px size=86.0x36.0
+touch | stack.tab-icon-stack:9 | padding=0px margin=0px radius=0px font=12px size=15.0x16.0
+touch | img.tab-icon-image:9 | padding=0px margin=0px 4px 0px -5px radius=0px font=12px size=16.0x16.0
+touch | vbox.tab-label-container:6 | padding=0px 0px 2px margin=0px radius=0px font=12px size=43.0x22.4
+touch | label.tab-text.tab-label:9 | padding=0px margin=0px radius=0px font=12px size=136.4x20.4
+touch | image.tab-close-button.close-icon:6 | padding=2px margin=0px -6px 0px 2px radius=0px font=12px size=14.0x14.0
+touch | tab.identity-color-blue.identity-icon-fingerprint:2 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=86.0x36.0
+touch | stack.tab-stack:10 | padding=0px margin=0px radius=3px 3px 0px 0px font=12px size=86.0x36.0
+touch | vbox.tab-background:10 | padding=0px margin=0px 1.5px 0px 0px radius=3px 3px 8px 8px font=12px size=84.5x36.0
+touch | hbox.tab-context-line:3 | padding=0px margin=0px 4px radius=2px font=12px size=76.5x2.0
+touch | hbox.tab-loading-burst:10 | padding=0px margin=0px radius=0px font=12px size=84.5x34.0
+touch | hbox.tab-content:10 | padding=0px 8px margin=0px radius=3px 3px 0px 0px font=12px size=86.0x36.0
+touch | stack.tab-icon-stack:10 | padding=0px margin=0px radius=0px font=12px size=15.0x16.0
+touch | img.tab-icon-image:10 | padding=0px margin=0px 4px 0px -5px radius=0px font=12px size=16.0x16.0
+touch | vbox.tab-label-container:7 | padding=0px 0px 2px margin=0px radius=0px font=12px size=43.0x22.4
+touch | label.tab-text.tab-label:10 | padding=0px margin=0px radius=0px font=12px size=136.4x20.4
+touch | image.tab-close-button.close-icon:7 | padding=2px margin=0px -6px 0px 2px radius=0px font=12px size=14.0x14.0
+touch | hbox#tabbrowser-arrowscrollbox-periphery:1 | padding=0px margin=0px radius=0px font=12px size=28.0x48.0
+touch | toolbarbutton#tabs-newtab-button.toolbarbutton-1:1 | padding=0px 2px margin=0px 0px -1px radius=3px 3px 0px 0px font=12px size=28.0x49.0
+touch | image.toolbarbutton-icon:1 | padding=0px margin=0px radius=8px font=12px size=14.0x14.0
+touch | toolbarbutton#alltabs-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | padding=0px 2px margin=0px radius=0px font=12px size=24.0x49.0
+touch | stack.toolbarbutton-badge-stack:1 | padding=0px margin=0px 2px radius=8px font=12px size=16.0x16.0
+touch | toolbar#nav-bar.browser-toolbar:1 | padding=0px margin=0px radius=0px font=12px size=1284.0x44.0
+touch | toolbarbutton#sidebar-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | padding=0px 2px margin=0px radius=0px font=12px size=38.0x44.0
+touch | stack.toolbarbutton-badge-stack:2 | padding=9px margin=0px radius=8px font=12px size=34.0x34.0
+touch | toolbarbutton#back-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | padding=0px 2px margin=0px radius=0px font=12px size=38.0x44.0
+touch | image.toolbarbutton-icon:2 | padding=9px margin=0px radius=8px font=12px size=34.0x34.0
+touch | toolbarbutton#forward-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | padding=0px 2px margin=0px radius=0px font=12px size=38.0x44.0
+touch | image.toolbarbutton-icon:3 | padding=9px margin=0px radius=8px font=12px size=34.0x34.0
+touch | toolbarbutton#reload-button.toolbarbutton-1:1 | padding=0px 2px margin=0px radius=0px font=12px size=38.0x44.0
+touch | image.toolbarbutton-icon:4 | padding=9px margin=0px radius=8px font=12px size=34.0x34.0
+touch | moz-urlbar#urlbar.urlbar:1 | padding=0px margin=auto radius=0px font=13.7969px size=840.6x34.0
+touch | div.urlbar-input-container:1 | padding=0px 1px margin=0px radius=8px font=13.7969px size=840.6x34.0
+touch | toolbarbutton#fxa-toolbar-menu-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | padding=0px 2px margin=0px radius=0px font=12px size=38.0x44.0
+touch | stack.toolbarbutton-badge-stack:3 | padding=9px margin=0px radius=8px font=12px size=34.0x34.0
+touch | toolbarbutton#unified-extensions-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | padding=0px 2px margin=0px radius=0px font=12px size=38.0x44.0
+touch | image.toolbarbutton-icon:5 | padding=9px margin=0px radius=8px font=12px size=34.0x34.0
+touch | toolbarbutton#PanelUI-menu-button.toolbarbutton-1:1 | padding=0px 25.2px 0px 16.8px margin=0px radius=0px 0px 4px 4px font=12px size=89.3x22.0
+touch | stack.toolbarbutton-badge-stack:4 | padding=0px 9px margin=0px radius=8px font=12px size=40.0x26.0
+touch | toolbar#PersonalToolbar.browser-toolbar.customization-target:1 | padding=1px 0px margin=0px radius=0px font=12px size=1284.0x36.0
+touch | toolbaritem#personal-bookmarks:1 | padding=0px margin=0px radius=0px font=12px size=1284.0x34.0
+touch | hbox#PlacesToolbar:1 | padding=0px margin=0px radius=0px font=12px size=1284.0x34.0
+touch | hbox#PlacesToolbarDropIndicatorHolder:1 | padding=0px margin=0px radius=0px font=12px size=8.0x21.0
+touch | image#PlacesToolbarDropIndicator:1 | padding=0px margin=0px radius=0px font=12px size=8.0x18.0
+touch | scrollbox#PlacesToolbarItems:1 | padding=0px margin=0px radius=0px font=12px size=1256.0x34.0
+touch | toolbarbutton.bookmark-item:1 | padding=7px 4px margin=2px radius=8px font=12px size=91.2x30.0
+touch | image.toolbarbutton-icon:6 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:1 | padding=0px margin=0px radius=0px font=12px size=63.2x16.0
+touch | toolbarbutton.bookmark-item:2 | padding=7px 4px margin=2px radius=8px font=12px size=91.2x30.0
+touch | image.toolbarbutton-icon:7 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:2 | padding=0px margin=0px radius=0px font=12px size=63.2x16.0
+touch | toolbarbutton.bookmark-item:3 | padding=7px 4px margin=2px radius=8px font=12px size=91.2x30.0
+touch | image.toolbarbutton-icon:8 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:3 | padding=0px margin=0px radius=0px font=12px size=63.2x16.0
+touch | toolbarbutton.bookmark-item:4 | padding=7px 4px margin=2px radius=8px font=12px size=91.2x30.0
+touch | image.toolbarbutton-icon:9 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:4 | padding=0px margin=0px radius=0px font=12px size=63.2x16.0
+touch | toolbarbutton.bookmark-item:5 | padding=7px 4px margin=2px radius=8px font=12px size=91.2x30.0
+touch | image.toolbarbutton-icon:10 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:5 | padding=0px margin=0px radius=0px font=12px size=63.2x16.0
+touch | toolbarbutton.bookmark-item:6 | padding=7px 4px margin=2px radius=8px font=12px size=91.2x30.0
+touch | image.toolbarbutton-icon:11 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:6 | padding=0px margin=0px radius=0px font=12px size=63.2x16.0
+touch | toolbarbutton.bookmark-item:7 | padding=7px 4px margin=2px radius=8px font=12px size=91.2x30.0
+touch | image.toolbarbutton-icon:12 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:7 | padding=0px margin=0px radius=0px font=12px size=63.2x16.0
+touch | toolbarbutton.bookmark-item:8 | padding=7px 4px margin=2px radius=8px font=12px size=91.2x30.0
+touch | image.toolbarbutton-icon:13 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:8 | padding=0px margin=0px radius=0px font=12px size=63.2x16.0
+touch | toolbarbutton.bookmark-item:9 | padding=7px 4px margin=2px radius=8px font=12px size=91.2x30.0
+touch | image.toolbarbutton-icon:14 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:9 | padding=0px margin=0px radius=0px font=12px size=63.2x16.0
+touch | toolbarbutton.bookmark-item:10 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:15 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:10 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:11 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:16 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:11 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:12 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:17 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:12 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:13 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:18 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:13 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:14 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:19 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:14 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:15 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:20 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:15 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:16 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:21 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:16 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:17 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:22 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:17 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:18 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:23 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:18 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:19 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:24 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:19 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:20 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:25 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:20 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:21 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:26 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:21 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:22 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:27 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:22 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:23 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:28 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:23 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:24 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:29 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:24 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:25 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:30 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:25 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:26 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:31 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:26 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:27 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:32 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:27 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:28 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:33 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:28 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:29 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:34 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:29 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:30 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:35 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:30 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:31 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:36 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:31 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:32 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:37 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:32 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:33 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:38 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:33 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:34 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:39 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:34 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:35 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:40 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:35 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:36 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:41 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:36 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:37 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:42 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:37 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:38 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:43 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:38 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:39 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:44 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:39 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:40 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:45 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:40 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:41 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:46 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:41 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:42 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:47 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:42 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:43 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:48 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:43 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:44 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:49 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:44 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:45 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:50 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:45 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:46 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:51 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:46 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:47 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:52 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:47 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:48 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:53 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:48 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:49 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:54 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:49 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:50 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:55 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:50 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:51 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:56 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:51 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:52 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:57 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:52 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:53 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:58 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:53 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:54 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:59 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:54 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:55 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:60 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:55 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:56 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:61 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:56 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:57 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:62 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:57 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:58 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:63 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:58 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:59 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:64 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:59 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:60 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:65 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:60 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:61 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:66 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:61 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:62 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:67 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:62 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:63 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:68 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:63 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:64 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:69 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:64 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:65 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:70 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:65 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:66 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:71 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:66 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:67 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:72 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:67 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:68 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:73 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:68 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:69 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:74 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:69 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:70 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:75 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:70 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:71 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:76 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:71 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:72 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:77 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:72 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:73 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:78 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:73 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:74 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:79 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:74 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:75 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:80 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:75 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:76 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:81 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:76 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:77 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:82 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:77 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:78 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:83 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:78 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:79 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:84 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:79 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:80 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:85 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:80 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:81 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:86 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:81 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:82 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:87 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:82 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:83 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:88 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:83 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:84 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:89 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:84 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:85 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:90 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:85 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:86 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:91 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:86 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:87 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:92 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:87 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:88 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:93 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:88 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:89 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:94 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:89 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton.bookmark-item:90 | padding=7px 4px margin=2px radius=8px font=12px size=97.7x30.0
+touch | image.toolbarbutton-icon:95 | padding=0px margin=0px 4px 0px 0px radius=0px font=12px size=16.0x16.0
+touch | label.toolbarbutton-text:90 | padding=0px margin=0px radius=0px font=12px size=69.7x16.0
+touch | toolbarbutton#PlacesChevron.toolbarbutton-1:1 | padding=0px 2px margin=2px 0px radius=0px font=12px size=28.0x30.0
+touch | image.toolbarbutton-icon:96 | padding=4px margin=0px radius=8px font=12px size=24.0x30.0
+touch | vbox#sidebar-box.chromeclass-extrachrome.chrome-block:1 | padding=0px 0px 6px margin=0px radius=0px font=12px size=340.0x622.0
+touch | sidebar-main>>div.wrapper:1 | padding=0px margin=0px radius=0px font=12px size=50.0x622.0
+touch | sidebar-main>>div.buttons-wrapper:1 | padding=0px margin=0px radius=0px font=12px size=50.0x622.0
+touch | sidebar-main>>button-group.tools-and-extensions.actions-list:1 | padding=0px margin=0px radius=0px font=12px size=50.0x149.0
+touch | sidebar-main>>moz-button:1 | padding=0px margin=0px radius=0px font=12px size=50.0x39.5
+touch | sidebar-main>>moz-button:2 | padding=0px margin=0px radius=0px font=12px size=50.0x35.0
+touch | sidebar-main>>moz-button:3 | padding=0px margin=0px radius=0px font=12px size=50.0x35.0
+touch | sidebar-main>>moz-button:4 | padding=0px margin=0px radius=0px font=12px size=50.0x39.5
+touch | sidebar-main>>div.bottom-actions.actions-list:1 | padding=0px margin=0px radius=0px font=12px size=50.0x44.0
+touch | sidebar-main>>moz-button:5 | padding=0px margin=0px radius=0px font=12px size=50.0x44.0
+disabled | toolbarbutton#tabGroupEditor_addNewTabInGroup.subviewbutton:1 | color=rgb(0, 0, 0) opacity=0.5 icon=- text=-
+disabled | toolbarbutton#tabGroupEditor_moveGroupToNewWindow.subviewbutton:1 | color=rgb(0, 0, 0) opacity=0.5 icon=- text=-
+disabled | toolbarbutton#tabGroupEditor_shareTabGroup.subviewbutton:1 | color=rgb(0, 0, 0) opacity=0.5 icon=- text=-
+disabled | toolbarbutton#tabGroupEditor_copyAllLinks.subviewbutton:1 | color=rgb(0, 0, 0) opacity=0.5 icon=- text=-
+disabled | toolbarbutton#tabGroupEditor_saveAndCloseGroup.subviewbutton:1 | color=rgb(0, 0, 0) opacity=0.5 icon=- text=-
+disabled | toolbarbutton#tabGroupEditor_ungroupTabs.subviewbutton:1 | color=rgb(0, 0, 0) opacity=0.5 icon=- text=-
+disabled | toolbarbutton#tabGroupEditor_deleteGroup.subviewbutton:1 | color=oklch(0.48 0.2 15) opacity=0.5 icon=- text=-
+disabled | toolbarbutton#overflowMenu-customize-button.subviewbutton.panel-subview-footer-button:1 | color= opacity= icon=- text=-
+disabled | toolbarbutton#appMenu-update-banner.panel-banner-item.subviewbutton:1 | color=rgb(21, 20, 26) opacity=0.5 icon=1 text=rgb(21, 20, 26)
+disabled | toolbarbutton#appMenu-fxa-label2.subviewbutton:1 | color=rgb(21, 20, 26) opacity=0.5 icon=- text=-
+disabled | toolbarbutton#appMenu-create-profile-button.subviewbutton.subviewbutton-nav:1 | color=rgb(0, 0, 0) opacity=0.5 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton#appMenu-profiles-button.subviewbutton.subviewbutton-iconic:1 | color=rgb(0, 0, 0) opacity=0.5 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton#appMenu-new-tab-button2.subviewbutton:1 | color=rgb(0, 0, 0) opacity=0.5 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton#appMenu-new-window-button2.subviewbutton:1 | color=rgb(0, 0, 0) opacity=0.5 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton#appMenu-new-ai-window-button.subviewbutton:1 | color=rgb(0, 0, 0) opacity=0.5 icon=- text=rgb(0, 0, 0)
+disabled | toolbarbutton#appMenu-new-classic-window-button.subviewbutton:1 | color=rgb(0, 0, 0) opacity=0.5 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton#appMenu-new-private-window-button2.subviewbutton:1 | color=rgb(0, 0, 0) opacity=0.5 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton#appMenu-history-button.subviewbutton.subviewbutton-nav:1 | color=rgb(0, 0, 0) opacity=0.5 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton#appMenu-bookmarks-button.subviewbutton.subviewbutton-nav:1 | color=rgb(0, 0, 0) opacity=0.5 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton#appMenu-tab-groups-button.subviewbutton.subviewbutton-nav:1 | color=rgb(0, 0, 0) opacity=0.5 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton#appMenu-chats-history-button.subviewbutton:1 | color=rgb(0, 0, 0) opacity=0.5 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton#appMenu-downloads-button.subviewbutton:1 | color=rgb(0, 0, 0) opacity=0.5 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton#appMenu-passwords-button.subviewbutton:1 | color=rgb(0, 0, 0) opacity=0.5 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton#appMenu-extensions-themes-button.subviewbutton:1 | color=rgb(0, 0, 0) opacity=0.5 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton#appMenu-unified-extensions-button.subviewbutton:1 | color=rgb(0, 0, 0) opacity=0.5 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton#appMenu-print-button2.subviewbutton:1 | color=rgb(0, 0, 0) opacity=0.5 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton#appMenu-save-file-button2.subviewbutton:1 | color=rgb(0, 0, 0) opacity=0.5 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton#appMenu-translate-button.subviewbutton:1 | color=rgb(0, 0, 0) opacity=0.5 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton#appMenu-find-button2.subviewbutton:1 | color=rgb(0, 0, 0) opacity=0.5 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton#appMenu-zoomReduce-button2.subviewbutton.subviewbutton-iconic:1 | color=rgb(0, 0, 0) opacity=0.5 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton#appMenu-zoomReset-button2.subviewbutton:1 | color=rgb(0, 0, 0) opacity=1 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton#appMenu-zoomEnlarge-button2.subviewbutton.subviewbutton-iconic:1 | color=rgb(0, 0, 0) opacity=0.5 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton#appMenu-fullscreen-button2.subviewbutton.subviewbutton-iconic:1 | color=rgb(0, 0, 0) opacity=0.5 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton#appMenu-settings-button.subviewbutton:1 | color=rgb(0, 0, 0) opacity=0.5 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton#appMenu-more-button2.subviewbutton.subviewbutton-nav:1 | color=rgb(0, 0, 0) opacity=0.5 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton#appMenu-help-button2.subviewbutton.subviewbutton-nav:1 | color=rgb(0, 0, 0) opacity=0.5 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton#appMenu-referrals-button.subviewbutton:1 | color=rgb(0, 0, 0) opacity=0.5 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton#appMenu-quit-button2.subviewbutton:1 | color=rgb(0, 0, 0) opacity=0.5 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton.titlebar-button.titlebar-min:1 | color=rgb(21, 20, 26) opacity=1 icon=1 text=rgb(21, 20, 26)
+disabled | toolbarbutton.titlebar-button.titlebar-max:1 | color=rgb(21, 20, 26) opacity=1 icon=1 text=rgb(21, 20, 26)
+disabled | toolbarbutton.titlebar-button.titlebar-restore:1 | color=rgb(21, 20, 26) opacity=1 icon=1 text=rgb(21, 20, 26)
+disabled | toolbarbutton.titlebar-button.titlebar-close:1 | color=rgb(21, 20, 26) opacity=1 icon=1 text=rgb(21, 20, 26)
+disabled | toolbarbutton#tabs-newtab-button.toolbarbutton-1:1 | color=rgb(0, 0, 0) opacity=0.5 icon=1 text=rgb(0, 0, 0)
+disabled | toolbarbutton#vertical-tabs-newtab-button.toolbarbutton-1:1 | color=rgb(21, 20, 26) opacity=0.5 icon=1 text=rgb(21, 20, 26)
+disabled | toolbarbutton#new-tab-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | color=rgb(21, 20, 26) opacity=0.5 icon=1 text=rgb(21, 20, 26)
+disabled | toolbarbutton#alltabs-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | color=rgb(21, 20, 26) opacity=0.5 icon=1 text=rgb(21, 20, 26)
+disabled | toolbarbutton#smartwindow-group-tabs-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | color=rgb(21, 20, 26) opacity=0.5 icon=1 text=rgb(21, 20, 26)
+disabled | toolbarbutton#ai-window-toggle.toolbarbutton-1.chromeclass-toolbar-additional:1 | color=rgb(21, 20, 26) opacity=0.5 icon=1 text=rgb(21, 20, 26)
+disabled | toolbarbutton.private-browsing-indicator-button.toolbarbutton-1:1 | color=rgb(21, 20, 26) opacity=0.5 icon=1 text=rgb(21, 20, 26)
+disabled | toolbarbutton.content-analysis-indicator.toolbarbutton-1:1 | color=rgb(21, 20, 26) opacity=0.5 icon=1 text=rgb(21, 20, 26)
+disabled | toolbarbutton.titlebar-button.titlebar-min:2 | color=rgb(21, 20, 26) opacity=1 icon=1 text=rgb(21, 20, 26)
+disabled | toolbarbutton.titlebar-button.titlebar-max:2 | color=rgb(21, 20, 26) opacity=1 icon=1 text=rgb(21, 20, 26)
+disabled | toolbarbutton.titlebar-button.titlebar-restore:2 | color=rgb(21, 20, 26) opacity=1 icon=1 text=rgb(21, 20, 26)
+disabled | toolbarbutton.titlebar-button.titlebar-close:2 | color=rgb(21, 20, 26) opacity=1 icon=1 text=rgb(21, 20, 26)
+disabled | toolbarbutton#sidebar-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | color=rgb(21, 20, 26) opacity=1 icon=0.4 text=rgb(21, 20, 26)
+disabled | toolbarbutton#back-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | color=rgb(21, 20, 26) opacity=1 icon=0.4 text=rgb(21, 20, 26)
+disabled | toolbarbutton#forward-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | color=rgb(21, 20, 26) opacity=1 icon=0.4 text=rgb(21, 20, 26)
+disabled | toolbarbutton#reload-button.toolbarbutton-1:1 | color=rgb(21, 20, 26) opacity=1 icon=0.4 text=rgb(21, 20, 26)
+disabled | toolbarbutton#stop-button.toolbarbutton-1:1 | color=rgb(21, 20, 26) opacity=1 icon=0.4 text=rgb(21, 20, 26)
+disabled | toolbarbutton#urlbar-zoom-button:1 | color=rgb(0, 0, 0) opacity=1 icon=0.4 text=rgb(0, 0, 0)
+disabled | toolbarbutton#downloads-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | color=rgb(21, 20, 26) opacity=1 icon=0.4 text=rgb(21, 20, 26)
+disabled | toolbarbutton#fxa-toolbar-menu-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | color=rgb(21, 20, 26) opacity=1 icon=0.4 text=rgb(21, 20, 26)
+disabled | toolbarbutton#unified-extensions-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | color=rgb(21, 20, 26) opacity=1 icon=0.4 text=rgb(21, 20, 26)
+disabled | toolbarbutton#document-pip-return-to-opener-button.toolbarbutton-1:1 | color=rgb(21, 20, 26) opacity=1 icon=0.4 text=rgb(21, 20, 26)
+disabled | toolbarbutton#taskbar-tabs-audio.toolbarbutton-1.chromeclass-toolbar-additional:1 | color=rgb(21, 20, 26) opacity=1 icon=0.4 text=rgb(21, 20, 26)
+disabled | toolbarbutton#smartwindow-ask-button-inner.toolbarbutton-1:1 | color=oklch(0.41 0.17 290) opacity=0.5 icon=1 text=oklch(0.41 0.17 290)
+disabled | toolbarbutton#nav-bar-overflow-button.toolbarbutton-1.chromeclass-toolbar-additional:1 | color=rgb(21, 20, 26) opacity=1 icon=0.4 text=rgb(21, 20, 26)
+disabled | toolbarbutton#PanelUI-menu-button.toolbarbutton-1:1 | color=rgb(21, 20, 26) opacity=0.5 icon=1 text=rgb(21, 20, 26)
+disabled | toolbarbutton.private-browsing-indicator-button.toolbarbutton-1:2 | color=rgb(21, 20, 26) opacity=1 icon=0.4 text=rgb(21, 20, 26)
+disabled | toolbarbutton.content-analysis-indicator.toolbarbutton-1:2 | color=rgb(21, 20, 26) opacity=1 icon=0.4 text=rgb(21, 20, 26)
+disabled | toolbarbutton.titlebar-button.titlebar-min:3 | color=rgb(21, 20, 26) opacity=1 icon=1 text=rgb(21, 20, 26)
+disabled | toolbarbutton.titlebar-button.titlebar-max:3 | color=rgb(21, 20, 26) opacity=1 icon=1 text=rgb(21, 20, 26)
+disabled | toolbarbutton.titlebar-button.titlebar-restore:3 | color=rgb(21, 20, 26) opacity=1 icon=1 text=rgb(21, 20, 26)
+disabled | toolbarbutton.titlebar-button.titlebar-close:3 | color=rgb(21, 20, 26) opacity=1 icon=1 text=rgb(21, 20, 26)
+disabled | toolbarbutton#bookmarks-toolbar-placeholder.bookmark-item:1 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton#bookmarks-toolbar-button.toolbarbutton-1:1 | color=rgb(21, 20, 26) opacity=0.5 icon=1 text=rgb(21, 20, 26)
+disabled | toolbarbutton.bookmark-item:1 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:2 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:3 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:4 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:5 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:6 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:7 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:8 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:9 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:10 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:11 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:12 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:13 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:14 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:15 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:16 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:17 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:18 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:19 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:20 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:21 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:22 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:23 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:24 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:25 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:26 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:27 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:28 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:29 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:30 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:31 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:32 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:33 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:34 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:35 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:36 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:37 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:38 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:39 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:40 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:41 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:42 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:43 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:44 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:45 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:46 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:47 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:48 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:49 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:50 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:51 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:52 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:53 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:54 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:55 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:56 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:57 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:58 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:59 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:60 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:61 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:62 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:63 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:64 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:65 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:66 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:67 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:68 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:69 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:70 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:71 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:72 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:73 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:74 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:75 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:76 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:77 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:78 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:79 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:80 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:81 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:82 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:83 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:84 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:85 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:86 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:87 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:88 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:89 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton.bookmark-item:90 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton#PlacesChevron.toolbarbutton-1:1 | color=rgb(21, 20, 26) opacity=0.5 icon=1 text=rgb(21, 20, 26)
+disabled | toolbarbutton#sidebar-switcher-target.tabbable:1 | color=rgb(21, 20, 26) opacity=1 icon=- text=-
+disabled | toolbarbutton#sidebar-close.close-icon.tabbable:1 | color=rgb(21, 20, 26) opacity=1 icon=1 text=rgb(21, 20, 26)
+disabled | toolbarbutton:1 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled | toolbarbutton:2 | color=rgb(109, 109, 109) opacity=1 icon=1 text=rgb(109, 109, 109)
+disabled Library | toolbarbutton#back-button:1 | color=rgb(109, 109, 109) opacity=0.5 icon=1 text=rgb(109, 109, 109)
+disabled Library | toolbarbutton#forward-button:1 | color=rgb(109, 109, 109) opacity=0.5 icon=1 text=rgb(109, 109, 109)
+disabled Library | toolbarbutton#clearDownloadsButton.tabbable:1 | color=rgb(109, 109, 109) opacity=0.5 icon=1 text=rgb(109, 109, 109)

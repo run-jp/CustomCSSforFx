@@ -364,6 +364,8 @@ def nova_rows_plain(sel):
     return s
 
 
+# built-in elements whose shadow tree uses the tokens of a component (menulist.css)
+BUILT_IN = {'moz-select': ['menulist']}
 _SUBCLASSES = {}
 
 
@@ -372,7 +374,7 @@ def element_tags(tag):
     (container-select: class ContainerSelect extends MozSelect), as a selector list."""
     if tag not in _SUBCLASSES:
         base = ''.join(w.capitalize() for w in tag.split('-'))
-        tags = [tag]
+        tags = [tag] + BUILT_IN.get(tag, [])
         for f in sorted(glob.glob(os.path.join(TREE, '**', '*.mjs'), recursive=True)):
             try:
                 text = open(f, encoding='utf-8').read()

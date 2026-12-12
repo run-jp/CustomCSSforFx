@@ -12,9 +12,9 @@
 # point there), in the Nova switch (nova_classic.py), and style sheets of macOS and Linux.
 # Rules whose element is named only by its element name (tree, splitter) are not written: other
 # style sheets set those elements with rules the !important value would beat. They are listed on
-# standard error to be looked at by hand: the hand rules before the markers cover the ones that
-# show. Other rules of the same style sheet that set the property with a more precise selector
-# are left out with :not(), as pxkeep.py does.
+# standard error, with the variables that hold such a color, to be looked at by hand: the hand
+# rules before the markers cover the ones that show. Other rules of the same style sheet that set
+# the property with a more precise selector are left out with :not(), as pxkeep.py does.
 #
 # Chrome documents get the rules in nova_classic_appearance_extra.css (no @-moz-document: every
 # chrome document); pages and the dialogs of the settings get them in
@@ -53,7 +53,7 @@ CONTENT_DOC = 'url-prefix("about:"), url-prefix("chrome://browser/content/prefer
 OUT = {'chrome': 'current/css/generalui/nova_classic_appearance_extra.css',
        'content': 'current/css/generalui/nova_classic_appearance_content_extra.css'}
 INCONTENT = 'toolkit/themes/shared/in-content/common-shared.css'
-SKIP_COND = re.compile(r'forced-colors|prefers-contrast|' + re.escape(NOVA))
+SKIP_COND = re.compile(r'forced-colors|prefers-contrast|(?<!not )\(-moz-platform: (macos|linux)\)|' + re.escape(NOVA))
 
 
 def files(tree):
@@ -99,7 +99,10 @@ def main():
             continue
         r, _ = rows(os.path.join(tree, f))
         for (conds, sel, prop), val in r.items():
-            if not sel or prop.startswith('--') or not WORD.search(val) or SKIP_COND.search(' '.join(conds)):
+            if not sel or not WORD.search(val) or SKIP_COND.search(' '.join(conds)):
+                continue
+            if prop.startswith('--'):
+                print(f'variable: {f} | {sel} | {prop}: {val}', file=sys.stderr)
                 continue
             if re.search(r'::part\(|:host\b|::slotted\(', sel):
                 continue

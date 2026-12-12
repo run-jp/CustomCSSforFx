@@ -18,7 +18,8 @@
 # of SKIP. Variables of the old value that the new style
 # sheet no longer defines are replaced by their old values. Other rules of the new style sheet
 # that set the same property with a more precise selector (higher specificity, and in force
-# whenever the rule is) are left out with :not(): Firefox's rule wins there.
+# whenever the rule is) are left out with :not(): Firefox's rule wins there. Where such a rule sets
+# only a part of the property (margin-inline of a margin), its value is written back after the old one.
 #
 # Where a style sheet applies (PLACES): the browser window and the other chrome windows
 # (userChrome.css, root 12px), or a page or dialog (userContent.css, in @-moz-document, with its
@@ -63,6 +64,7 @@ PLACES = [
     (r'toolkit/mozapps/extensions/content/aboutaddons\.css$', ('content', 'url-prefix("about:addons")', 15, False)),
     (r'browser/themes/shared/preferences/',
      ('content', 'url-prefix("about:preferences"), url-prefix("about:settings")', 15, False)),
+    (r'browser/themes/shared/pageInfo\.css$', ('chrome', 'url("chrome://browser/content/pageinfo/pageInfo.xhtml")', 12, False)),
     # the Library window (bookmarks, history, downloads)
     (r'(organizer|allDownloadsView(\.inc)?)\.css$', ('chrome', None, 12, False)),
     (r'browser/themes/shared/UITour\.css$', ('chrome', None, 12, False)),
@@ -212,7 +214,7 @@ def subject_names(sel):
     those in :not() and attribute selectors"""
     s = re.sub(r'\[[^\]]*\]', '', subject(sel))
     s = re.sub(r':not\((?:[^()]|\([^()]*\))*\)', '', s)
-    return {m.group(1) for m in re.finditer(r'(?<![:\w-])([#.]?[a-zA-Z][\w-]*)', s)}
+    return {m.group(1) for m in re.finditer(r'(?:(?=[#.])|(?<![:\w-]))([#.]?[a-zA-Z][\w-]*)', s)}
 
 
 def specificity(sel):
@@ -243,6 +245,12 @@ def specificity(sel):
         typ += len(re.findall(r'(?<![#.\w-])[a-zA-Z][\w-]*', rest))
         best = max(best, (ids, cls, typ))
     return best
+
+
+def part_of(prop, whole):
+    """prop is a longhand of the shorthand whole (margin-inline of margin)"""
+    return (prop.startswith(whole + '-') and not whole.startswith('--') and whole not in ('fill', 'stroke')
+            and not (whole == 'border' and re.search(r'radius|spacing|collapse|image', prop)))
 
 
 def same(a, b):
@@ -300,7 +308,22 @@ def keep(old, new, f, root):
         if other and '::' not in sel:
             sel = sel + ':not(' + ', '.join(other) + ')'
         res.append((conds, sel, prop, vo, vn))
-    return res
+    parts = []
+    for conds, sel, prop, _, _ in out:
+        names = subject_names(sel)
+        for k, v in rn.items():
+            if (part_of(k[2], prop) and k[1] and k not in kept and NOVA not in ' '.join(k[0])
+                    and '::' not in k[1] and any(n[0] in '#.' for n in names & subject_names(k[1]))
+                    and specificity(k[1]) > specificity(sel)):
+                # not where a still more precise rule has its old value above
+                over = sorted({o[1] for o in out if o[2] == k[2] and '::' not in o[1]
+                               and same(subject_names(o[1]), subject_names(k[1]))
+                               and specificity(o[1]) > specificity(k[1])})
+                row = (k[0], k[1] + (':not(' + ', '.join(over) + ')' if over else ''), k[2],
+                       v.replace('!important', '').strip(), v)
+                if row not in parts:
+                    parts.append(row)
+    return res + parts
 
 
 def where(sel, scope):

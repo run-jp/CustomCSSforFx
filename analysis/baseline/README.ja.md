@@ -8,7 +8,9 @@
 | `nova-off-161` | 161.0.1 | `firefox-161-2026-12-11`(`51061bb`) | `browser.nova.enabled=false` |
 
 - `probe-ccss-off.json`、`probe-bare-off.json`:`styleprobe.py probe`(既定の構成。CustomCSSforFx ありとなし)。
-- `nova-scenes-off-h.txt`、`nova-scenes-off-v.txt`:`nova_scenes.js`(横のタブ、縦のタブ)。
+- `nova-scenes-off-h.txt`、`nova-scenes-off-v.txt`、`nova-scenes-off-ve.txt`:`nova_scenes.js`(横のタブ、折りたたんだ縦のタブ、展開した縦のタブ)。
+- `window-scan-off.txt`:`window_scan.js`(別ウィンドウとプライベートウィンドウ、明るいテーマと暗いテーマ)。
+- `state-scan-off-h.txt`、`state-scan-off-v.txt`、`state-scan-off-ve.txt`:`state_scan.js`(表示密度ごとの大きさ、無効なボタン。横、折りたたんだ縦、展開した縦のタブ)。
 - `urlrows-off.json`:`urlrows.py --nova false`。
 - `nova-classic-values/`:`nova_classic.py` を 156 と 161.0.1 のソースの木で実行した出力(`chrome`、`content`)と `--report`。
 - 記録の中のプロフィールの場所(`file:///…/profiles/<名前>/`)は `file:///<profile>/` に置き換えてある。新しい記録と比べるときは、同じように置き換えてから比べる。

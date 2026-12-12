@@ -31,7 +31,7 @@ def load(path):
         if 'e' in m or scene in ('notif-shadow', 'pp'):
             out[scene] = m
             continue
-        out[scene] = {re.sub(r'#\d{6,}-\d+', '#G', k): v for k, v in m.items()}
+        out[scene] = {re.sub(r'#\d{6,}-\d+', '#G', k): re.sub(r'file:///.*?/chrome/', 'file:///<profile>/chrome/', v) for k, v in m.items()}
     return out
 
 
