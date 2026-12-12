@@ -610,9 +610,10 @@ link[href$="/infobar.css"] ~ .container {
 
 /* Firefox 156 sizes of the declarations whose fixed values later versions replaced by design
    tokens (written by tools/pxkeep.py: do not edit between begin and end) */
-/* disabled toolbar buttons and panel items: gray text, the icon is not faded (the variables are set on
-   the button, so that rules for a certain button still win) */
-:where(toolbarbutton) {
+/* disabled buttons with Firefox's basic button style (bookmarks, sidebar header, Library): gray text,
+   the button is not faded; toolbar and panel buttons and the scroll buttons have rules of their own
+   that read the same variables */
+:where(toolbarbutton:not(.toolbarbutton-1, .subviewbutton, .toolbaritem-combined-buttons > *, #scrollbutton-up, #scrollbutton-down)) {
   --button-text-color-ghost-disabled: GrayText !important;
   --button-opacity-disabled: 1 !important;
 }
@@ -624,7 +625,7 @@ link[href$="/infobar.css"] ~ .container {
     --input-background-color: var(--organizer-content-background) !important;
   }
   #searchFilter {
-    --input-border-color: color-mix(in srgb, currentColor 50%, transparent) !important;
+    --input-border: 1px solid color-mix(in srgb, currentColor 50%, transparent) !important;
   }
 }
 
@@ -658,7 +659,7 @@ link[href$="/infobar.css"] ~ .container {
     :where(splitter[orient="vertical"]) {
       border-block-color: light-dark(ThreeDHighlight, #8f8f9d) light-dark(ThreeDShadow, #8f8f9d) !important;
     }
-    :where(treecol:not(#placeContent treecol)) {
+    :where(treecol) {
       border-inline-start-color: light-dark(ThreeDLightShadow, #8f8f9d) !important;
       box-shadow: inset 0 -1px light-dark(ThreeDLightShadow, #8f8f9d) !important;
     }
