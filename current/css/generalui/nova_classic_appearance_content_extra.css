@@ -133,6 +133,9 @@
   .resource-selection-details:not([open]) > summary {
     margin-block-end: 16px !important;
   }
+  .expand-collapse-icon {
+    margin-inline-end: calc(var(--space-small) + 8px) !important;
+  }
   p.migration-wizard-subheader {
     font-size: var(--embedded-wizard-subheader-font-size, 0.85em) !important;
   }
