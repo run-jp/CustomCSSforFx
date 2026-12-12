@@ -885,3 +885,39 @@ link[href$="/infobar.css"] ~ .container {
   }
 }
 /* pxkeep.py: end */
+
+/* system colors Nova draws differently (tools/syscolors.py writes the rules with a class or an id):
+   the tree column headers and the groove separators keep the Firefox 156 colors */
+:is(treecol:not(#contentView treecol), .tree-columnpicker-button) {
+  border-inline-start-color: light-dark(ThreeDLightShadow, #8f8f9d) !important;
+  box-shadow: inset 0 -1px light-dark(ThreeDLightShadow, #8f8f9d) !important;
+}
+separator.groove:not([orient="vertical"]) {
+  border-top-color: light-dark(ThreeDShadow, #8f8f9d) !important;
+  border-bottom-color: light-dark(ThreeDHighlight, #8f8f9d) !important;
+}
+separator.groove[orient="vertical"] {
+  border-left-color: light-dark(ThreeDShadow, #8f8f9d) !important;
+  border-right-color: light-dark(ThreeDHighlight, #8f8f9d) !important;
+}
+
+/* syscolors.py: begin */
+/* browser/themes/shared/tabbrowser/content-area.css */
+:where(#statuspanel-label:not(#tabbrowser-tabpanels[splitview] .split-view-splitter)) {
+  border-color: light-dark(ThreeDShadow, #8f8f9d) !important; /* ThreeDShadow */
+}
+/* browser/themes/windows/browser.css */
+@media (-moz-windows-accent-color-in-titlebar) {
+  :where(:root[customtitlebar][sizemode="normal"] #navigator-toolbox) {
+    border-top: 0.5px solid light-dark(#8f8f9d, ActiveBorder) !important; /* 0.5px solid ActiveBorder */
+  }
+  :where(:root[customtitlebar][sizemode="normal"] #navigator-toolbox:-moz-window-inactive) {
+    border-top-color: light-dark(#8f8f9d, InactiveBorder) !important; /* InactiveBorder */
+  }
+}
+/* toolkit/themes/shared/tree/tree.css */
+:where(.tree-columnpicker-button) {
+  border-inline-start: 1px solid light-dark(ThreeDLightShadow, #8f8f9d) !important; /* 1px solid ThreeDLightShadow */
+  box-shadow: inset 0 -1px light-dark(ThreeDLightShadow, #8f8f9d) !important; /* inset 0 -1px ThreeDLightShadow */
+}
+/* syscolors.py: end */
