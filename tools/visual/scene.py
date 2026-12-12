@@ -35,7 +35,8 @@ def start(a, recv_timeout=30):
     prof = os.path.join(V.WORK, 'profiles', f'fx{a.fx}')
     V.stop_fx()
     time.sleep(1)
-    for line in V.install_ccss(a.rev, prof, enable=a.enable, disable=a.disable):
+    for line in V.install_ccss(a.rev, prof, enable=a.enable, disable=a.disable,
+                               disable_all=getattr(a, 'disable_all', False)):
         print(line)
     print('rev:', V.short_rev(a.rev))
     # start from a fresh session (no leftover tab groups or tab order)
@@ -891,6 +892,7 @@ p.add_argument('--strip-old', action='store_true')
 command('findbar', cmd_findbar)
 command('addons', cmd_addons)
 p = command('run', cmd_run)
+p.add_argument('--disable-all', action='store_true', help='turn every option of userChrome.css off first (as the case bare)')
 p.add_argument('--js', default='return 1')
 p.add_argument('--content-js', default='', help='JS run after --js in the page of the selected tab; its result is printed')
 p.add_argument('--timeout', type=int, default=0, help='seconds the script may run (default: 90 s for the script, 30 s for its reply)')

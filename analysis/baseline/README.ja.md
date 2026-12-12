@@ -9,6 +9,7 @@
 
 - `probe-ccss-off.json`、`probe-bare-off.json`:`styleprobe.py probe`(既定の構成。CustomCSSforFx ありとなし)。
 - `nova-scenes-off-h.txt`、`nova-scenes-off-v.txt`、`nova-scenes-off-ve.txt`:`nova_scenes.js`(横のタブ、折りたたんだ縦のタブ、展開した縦のタブ)。
+- `nova-scenes-off-bare-h.txt`、`-bare-v.txt`、`-bare-ve.txt`、`-bare-title.txt`、`-bare-compact.txt`:オプションをすべて切った構成(`--disable-all`)の `nova_scenes.js`(横のタブ、折りたたんだ縦のタブ、展開した縦のタブ、タイトルバーあり、コンパクト)。`nova-scenes-off-title.txt`:既定のオプションでタイトルバーあり。`nova-off-156` だけにある。
 - `window-scan-off.txt`:`window_scan.js`(別ウィンドウとプライベートウィンドウ、明るいテーマと暗いテーマ)。
 - `sidebar-scan-off-light.txt`、`sidebar-scan-off-dark.txt`:`sidebar_scan.js`(サイドバーの各パネルの見出しと中身の位置・大きさ・色。明るい配色と暗い配色)。
 - `state-scan-off-h.txt`、`state-scan-off-v.txt`、`state-scan-off-ve.txt`:`state_scan.js`(表示密度ごとの大きさ、無効なボタン。横、折りたたんだ縦、展開した縦のタブ)。
