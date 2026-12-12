@@ -363,6 +363,26 @@ def nova_rows_plain(sel):
     return s
 
 
+_SUBCLASSES = {}
+
+
+def element_tags(tag):
+    """The element of a component and the custom elements whose classes extend its class
+    (container-select: class ContainerSelect extends MozSelect), as a selector list."""
+    if tag not in _SUBCLASSES:
+        base = ''.join(w.capitalize() for w in tag.split('-'))
+        tags = [tag]
+        for f in sorted(glob.glob(os.path.join(TREE, '**', '*.mjs'), recursive=True)):
+            try:
+                text = open(f, encoding='utf-8').read()
+            except (OSError, UnicodeDecodeError):
+                continue
+            for cls in re.findall(r'class\s+(\w+)\s+extends\s+' + base + r'\b', text):
+                tags += re.findall(r'customElements\.define\(\s*["\']([-a-z]+)["\'],\s*' + cls + r'\b', text)
+        _SUBCLASSES[tag] = tags
+    return _SUBCLASSES[tag]
+
+
 def load(tree, files):
     decls, layers, used = [], [], []
     for p in files:
@@ -707,10 +727,12 @@ def generate(decls, layers):
                 for y in ys:
                     wanted.append(((1, -r) if imp else (0, r), specificity(x), d.order, y, d))
                 # a component's token file also sets its tokens on :host, the element of the
-                # component, which its children inherit from (moz-page-nav.tokens.css: moz-page-nav)
+                # component, which its children inherit from (moz-page-nav.tokens.css: moz-page-nav), and on
+                # the elements of the components that extend it (container-select)
                 m = re.match(r'toolkit/content/widgets/.*/([-a-z]+)\.tokens\.css$', d.file)
                 if m and x == ':root' and any(y.startswith(':host') for y in d.sel):
-                    wanted.append(((1, -r) if imp else (0, r), specificity(x), d.order, m.group(1), d))
+                    wanted.append(((1, -r) if imp else (0, r), specificity(x), d.order,
+                                   ', '.join(element_tags(m.group(1))), d))
                     hosts.setdefault(d.file, set()).add(d.prop)
     # the component's own rules for its element (:host, :host([type="vibrant"])) come after its
     # tokens (they are not in a layer): written for the element too, after those tokens
@@ -726,7 +748,7 @@ def generate(decls, layers):
             for x in d.sel:
                 m = re.fullmatch(r':host(?:\((.*)\))?', x)
                 if m:
-                    y = tag + (m.group(1) or '')
+                    y = ', '.join(t + (m.group(1) or '') for t in element_tags(tag))
                     wanted.append(((0, len(layers) + 2), specificity(y), d.order, y, d))
     # a property Firefox sets only with Nova, on an element Firefox also styles without Nova:
     # without Nova no rule of these files sets it, so it takes its initial or inherited value
