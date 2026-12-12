@@ -1,0 +1,15 @@
+# Nova 無効の基準の記録
+
+「Nova 以前の見た目」の基準(手順書 5.1)の記録のうち、文字のデータです。撮影の画像はブランチ `baseline-images`、Firefox のソースの木と元の記録は作業フォルダーの `baseline/` にあります。
+
+| フォルダー | Firefox | CustomCSSforFx | 設定 |
+| --- | --- | --- | --- |
+| `nova-off-156`(基準) | 156.0.1 | `firefox-156-2026-12-08`(`da5ca49`) | `browser.nova.enabled=false`(156 の正式版の既定) |
+| `nova-off-161` | 161.0.1 | `firefox-161-2026-12-11`(`51061bb`) | `browser.nova.enabled=false` |
+
+- `probe-ccss-off.json`、`probe-bare-off.json`:`styleprobe.py probe`(既定の構成。CustomCSSforFx ありとなし)。
+- `nova-scenes-off-h.txt`、`nova-scenes-off-v.txt`:`nova_scenes.js`(横のタブ、縦のタブ)。
+- `urlrows-off.json`:`urlrows.py --nova false`。
+- `nova-classic-values/`:`nova_classic.py` を 156 と 161.0.1 のソースの木で実行した出力(`chrome`、`content`)と `--report`。
+- 記録の中のプロフィールの場所(`file:///…/profiles/<名前>/`)は `file:///<profile>/` に置き換えてある。新しい記録と比べるときは、同じように置き換えてから比べる。
+- ソースの木はリポジトリに入れない。156 は Firefox 156 のソース、161 は `FIREFOX_161_0_1_RELEASE`(`tools/fetch-trees.sh` で取り直せる)。

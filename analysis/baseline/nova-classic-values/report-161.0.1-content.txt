@@ -1,0 +1,241 @@
+# files
+toolkit/themes/shared/design-system/dist/tokens-shared.css
+toolkit/themes/shared/design-system/dist/tokens-brand.css
+toolkit/content/widgets/moz-badge/moz-badge.tokens.css
+toolkit/content/widgets/moz-input-color/moz-input-color.tokens.css
+toolkit/content/widgets/moz-message-bar/moz-message-bar.tokens.css
+toolkit/content/widgets/moz-page-nav/moz-page-nav.tokens.css
+toolkit/content/widgets/moz-promo/moz-promo.tokens.css
+toolkit/content/widgets/moz-select/moz-select.tokens.css
+toolkit/content/widgets/moz-toggle/moz-toggle.tokens.css
+toolkit/content/widgets/panel-list/panel-item.tokens.css
+toolkit/content/widgets/panel-list/panel-list.tokens.css
+toolkit/themes/shared/design-system/dist/tokens-platform.css
+browser/themes/shared/preferences/preferences.css
+toolkit/mozapps/extensions/content/aboutaddons.css
+browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css
+browser/components/firefoxview/firefoxview.css
+
+# set only while browser.nova.enabled is true (document, file, selector, property, value)
+url-prefix("about:")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--border-radius-xlarge	24px
+url-prefix("about:")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-05	#f7f6fb
+url-prefix("about:")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-10	#efedf2
+url-prefix("about:")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-15	#e3e2e7
+url-prefix("about:")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-25	#c7c6cb
+url-prefix("about:")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-35	#a6a4a9
+url-prefix("about:")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-40	#949297
+url-prefix("about:")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-45	#817f84
+url-prefix("about:")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-55	#515054
+url-prefix("about:")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-65	#312f33
+url-prefix("about:")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-75	#1d1b1f
+url-prefix("about:")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-85	#131215
+url-prefix("about:")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-0	#f2f0f8
+url-prefix("about:")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-10	#e7e1f8
+url-prefix("about:")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-20	#d2c8ec
+url-prefix("about:")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-30	#b6aad9
+url-prefix("about:")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-40	#9687c0
+url-prefix("about:")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-50	#75669f
+url-prefix("about:")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-60	#584a7d
+url-prefix("about:")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-70	#3e315f
+url-prefix("about:")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-80	#281d44
+url-prefix("about:")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-90	#180e30
+url-prefix("about:")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--icon-color-accent-primary-desaturated	CanvasText
+url-prefix("about:")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--input-background-color	var(--background-color-box)
+url-prefix("about:")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--toolbox-background-gradient	image(transparent)
+url-prefix("about:")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--toolbox-background-gradient-leading	Canvas
+url-prefix("about:")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--toolbox-background-gradient-trailing	Canvas
+url-prefix("about:addons")	toolkit/mozapps/extensions/content/aboutaddons.css	.addon-card-message, .update-postponed-bar	--message-bar-icon-container-align-items	center
+url-prefix("about:addons")	toolkit/mozapps/extensions/content/aboutaddons.css	.addon-card-message, .update-postponed-bar	--message-bar-icon-container-padding-block-start	calc(var(--message-bar-icon-container-padding) - var(--message-bar-icon-container-padding-offset))
+url-prefix("about:addons")	toolkit/mozapps/extensions/content/aboutaddons.css	.addon-card-message, .update-postponed-bar	margin-block-start	var(--card-padding)
+url-prefix("about:addons")	toolkit/mozapps/extensions/content/aboutaddons.css	[is="recommended-footer"] > .amo-link-container, [is="recommended-extensions-footer"] > .amo-link-container, [is="recommended-themes-footer"] > .amo-link-container, [is="recommended-themes-footer"] > .theme-recommendation, #empty-addons-message	display	none
+url-prefix("about:addons")	toolkit/mozapps/extensions/content/aboutaddons.css	[is="recommended-themes-footer"] > addons-promo	--addons-promo-text-padding-inline	0
+url-prefix("about:addons")	toolkit/mozapps/extensions/content/aboutaddons.css	addon-list:not([type="extension"]) #empty-addons-promo	display	none
+url-prefix("about:addons")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--border-radius-xlarge	24px
+url-prefix("about:addons")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-05	#f7f6fb
+url-prefix("about:addons")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-10	#efedf2
+url-prefix("about:addons")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-15	#e3e2e7
+url-prefix("about:addons")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-25	#c7c6cb
+url-prefix("about:addons")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-35	#a6a4a9
+url-prefix("about:addons")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-40	#949297
+url-prefix("about:addons")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-45	#817f84
+url-prefix("about:addons")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-55	#515054
+url-prefix("about:addons")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-65	#312f33
+url-prefix("about:addons")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-75	#1d1b1f
+url-prefix("about:addons")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-85	#131215
+url-prefix("about:addons")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-0	#f2f0f8
+url-prefix("about:addons")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-10	#e7e1f8
+url-prefix("about:addons")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-20	#d2c8ec
+url-prefix("about:addons")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-30	#b6aad9
+url-prefix("about:addons")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-40	#9687c0
+url-prefix("about:addons")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-50	#75669f
+url-prefix("about:addons")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-60	#584a7d
+url-prefix("about:addons")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-70	#3e315f
+url-prefix("about:addons")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-80	#281d44
+url-prefix("about:addons")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-90	#180e30
+url-prefix("about:addons")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--icon-color-accent-primary-desaturated	CanvasText
+url-prefix("about:addons")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--input-background-color	var(--background-color-box)
+url-prefix("about:addons")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--toolbox-background-gradient	image(transparent)
+url-prefix("about:addons")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--toolbox-background-gradient-leading	Canvas
+url-prefix("about:addons")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--toolbox-background-gradient-trailing	Canvas
+url-prefix("about:firefoxview")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--border-radius-xlarge	24px
+url-prefix("about:firefoxview")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-05	#f7f6fb
+url-prefix("about:firefoxview")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-10	#efedf2
+url-prefix("about:firefoxview")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-15	#e3e2e7
+url-prefix("about:firefoxview")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-25	#c7c6cb
+url-prefix("about:firefoxview")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-35	#a6a4a9
+url-prefix("about:firefoxview")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-40	#949297
+url-prefix("about:firefoxview")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-45	#817f84
+url-prefix("about:firefoxview")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-55	#515054
+url-prefix("about:firefoxview")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-65	#312f33
+url-prefix("about:firefoxview")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-75	#1d1b1f
+url-prefix("about:firefoxview")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-85	#131215
+url-prefix("about:firefoxview")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-0	#f2f0f8
+url-prefix("about:firefoxview")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-10	#e7e1f8
+url-prefix("about:firefoxview")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-20	#d2c8ec
+url-prefix("about:firefoxview")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-30	#b6aad9
+url-prefix("about:firefoxview")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-40	#9687c0
+url-prefix("about:firefoxview")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-50	#75669f
+url-prefix("about:firefoxview")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-60	#584a7d
+url-prefix("about:firefoxview")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-70	#3e315f
+url-prefix("about:firefoxview")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-80	#281d44
+url-prefix("about:firefoxview")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-90	#180e30
+url-prefix("about:firefoxview")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--icon-color-accent-primary-desaturated	CanvasText
+url-prefix("about:firefoxview")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--input-background-color	var(--background-color-box)
+url-prefix("about:firefoxview")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--toolbox-background-gradient	image(transparent)
+url-prefix("about:firefoxview")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--toolbox-background-gradient-leading	Canvas
+url-prefix("about:firefoxview")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--toolbox-background-gradient-trailing	Canvas
+url-prefix("about:preferences"), url-prefix("about:settings")	browser/themes/shared/preferences/preferences.css	.containers-identity-item	--box-icon-padding	round(up, var(--space-small), 0.5px)
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-platform.css	:root:is([theme-in-app], :not([lwtheme]))	--button-border-color	var(--color-accent-primary)
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-platform.css	:root:is([theme-in-app], :not([lwtheme]))	--info-bar-border-color	light-dark(var(--color-violet-desaturated-20), var(--color-gray-60))
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-platform.css	:root:is([theme-in-app], :not([lwtheme]))	--text-color	light-dark(var(--color-violet-desaturated-90), var(--color-violet-desaturated-0))
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-platform.css	:root:is([theme-in-app], :not([lwtheme]))	--toolbar-field-border-color-focus	var(--focus-outline-color)
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-platform.css	:root:is([theme-in-app], :not([lwtheme]))	--toolbox-background-gradient	linear-gradient( 96deg, color-mix(var(--toolbox-background-gradient-leading) 50%, transparent) 39.84%, color-mix(var(--toolbox-background-gradient-trailing) 50%, transparent) 101.72% )
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--border-radius-xlarge	24px
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-05	#f7f6fb
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-10	#efedf2
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-15	#e3e2e7
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-25	#c7c6cb
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-35	#a6a4a9
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-40	#949297
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-45	#817f84
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-55	#515054
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-65	#312f33
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-75	#1d1b1f
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-85	#131215
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-0	#f2f0f8
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-10	#e7e1f8
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-20	#d2c8ec
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-30	#b6aad9
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-40	#9687c0
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-50	#75669f
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-60	#584a7d
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-70	#3e315f
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-80	#281d44
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-90	#180e30
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--icon-color-accent-primary-desaturated	CanvasText
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--toolbox-background-gradient	image(transparent)
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--toolbox-background-gradient-leading	Canvas
+url-prefix("about:preferences"), url-prefix("about:settings")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--toolbox-background-gradient-trailing	Canvas
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	#nova-promo	flex	1
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	#private-browsing-myths:link, #nova-promo-link:link	color	var(--link-color)
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	#private-browsing-myths:link, #nova-promo-link:link, #private-window-basics:link	color	var(--link-color)
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	.logo-and-wordmark	margin-block	clamp(32px, 10vh, 120px) var(--space-medium)
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	.logo-and-wordmark	margin-block-end	var(--space-xlarge)
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	.logo-and-wordmark .wordmark	display	none
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	.nova-promo-wrapper	display	flex
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	.nova-promo-wrapper	margin-block-start	var(--space-xlarge)
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	.nova-promo-wrapper	width	100%
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	.nova-subheader	display	block
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	.nova-subheader	margin-block	0 52px
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	.nova-subheader	max-width	42em
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	.nova-subheader	text-align	center
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	.nova-tagline	display	block
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	.nova-tagline	font-size	var(--font-size-xlarge)
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	.nova-tagline	font-weight	var(--font-weight-semibold)
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	.nova-tagline	letter-spacing	0
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	.nova-tagline	line-height	100%
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	.nova-tagline	margin-block	0 var(--space-medium)
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	.nova-tagline	text-align	center
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	:is(#private-browsing-myths:link, #nova-promo-link:link):active	color	var(--link-color-active)
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	:is(#private-browsing-myths:link, #nova-promo-link:link):hover	color	var(--link-color-hover)
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	:is(#private-browsing-myths:link, #nova-promo-link:link, #private-window-basics:link):active	color	var(--link-color-active)
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	:is(#private-browsing-myths:link, #nova-promo-link:link, #private-window-basics:link):hover	color	var(--link-color-hover)
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private	color	var(--color-white)
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .container	align-items	center
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .container	display	flex
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .container	flex	1
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .container	flex-direction	column
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .container	width	100%
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .info	background	none
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .info	background-color	transparent
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .info	border	none
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .info	box-shadow	none
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .info	color	var(--text-color-deemphasized)
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .info	padding	0
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .info	text-align	center
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .info #info-body	margin-block-end	0
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .info #private-browsing-myths	display	inline-block
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .info #private-browsing-myths	margin-block-start	var(--space-medium)
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .info #private-window-basics	-moz-context-properties	fill
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .info #private-window-basics	background	url("chrome://global/skin/icons/info.svg") left center no-repeat
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .info #private-window-basics	background-size	var(--icon-size-small)
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .info #private-window-basics	display	inline-block
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .info #private-window-basics	fill	currentColor
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .info #private-window-basics	margin-block-start	var(--space-medium)
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .info #private-window-basics	padding-inline-start	var(--space-xlarge)
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .info #private-window-basics:dir(rtl)	background-position	right center
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .info-border	background	transparent
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .info-border	box-shadow	none
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .info-border	margin-block-end	0
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .info-border	margin-block-start	auto
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .info-border	padding-block	var(--space-xxlarge) 100px
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private .info-border	padding-inline	0
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private body::before	background	url("chrome://browser/skin/privatebrowsing/fox-tail.svg") no-repeat bottom right / cover
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private body::before	content	""
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private body::before	inset	0
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private body::before	pointer-events	none
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private body::before	position	fixed
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private body::before	z-index	-1
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private.intro-playing	--intro-body-gap	0s
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private.intro-playing	--intro-body-overlap	0.5s
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private.intro-playing	--intro-fade-duration	0.6s
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private.intro-playing	--intro-kit-duration	1.6s
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private.intro-playing	--intro-reveal-duration	3s
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private.intro-playing	--intro-search-start	calc(var(--intro-subheader-start) + var(--intro-reveal-duration) - var(--intro-body-overlap))
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private.intro-playing	--intro-subheader-start	calc(var(--intro-kit-duration) + var(--intro-fade-duration) + var(--intro-body-gap))
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private.intro-playing .nova-subheader	animation	pbw-intro-reveal var(--intro-reveal-duration) ease-out var(--intro-subheader-start) backwards
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private.intro-playing .nova-tagline	animation	pbw-intro-fade-in var(--intro-fade-duration) ease var(--intro-kit-duration) backwards
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private.intro-playing .search-inner-wrapper, html.private.intro-playing #private-window-basics	animation	pbw-intro-fade-in var(--intro-fade-duration) ease var(--intro-search-start) backwards
+url-prefix("about:privatebrowsing")	browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css	html.private:dir(rtl) body::before	transform	scaleX(-1)
+url-prefix("about:privatebrowsing")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--border-radius-xlarge	24px
+url-prefix("about:privatebrowsing")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-05	#f7f6fb
+url-prefix("about:privatebrowsing")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-10	#efedf2
+url-prefix("about:privatebrowsing")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-15	#e3e2e7
+url-prefix("about:privatebrowsing")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-25	#c7c6cb
+url-prefix("about:privatebrowsing")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-35	#a6a4a9
+url-prefix("about:privatebrowsing")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-40	#949297
+url-prefix("about:privatebrowsing")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-45	#817f84
+url-prefix("about:privatebrowsing")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-55	#515054
+url-prefix("about:privatebrowsing")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-65	#312f33
+url-prefix("about:privatebrowsing")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-75	#1d1b1f
+url-prefix("about:privatebrowsing")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-85	#131215
+url-prefix("about:privatebrowsing")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-0	#f2f0f8
+url-prefix("about:privatebrowsing")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-10	#e7e1f8
+url-prefix("about:privatebrowsing")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-20	#d2c8ec
+url-prefix("about:privatebrowsing")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-30	#b6aad9
+url-prefix("about:privatebrowsing")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-40	#9687c0
+url-prefix("about:privatebrowsing")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-50	#75669f
+url-prefix("about:privatebrowsing")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-60	#584a7d
+url-prefix("about:privatebrowsing")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-70	#3e315f
+url-prefix("about:privatebrowsing")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-80	#281d44
+url-prefix("about:privatebrowsing")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-90	#180e30
+url-prefix("about:privatebrowsing")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--icon-color-accent-primary-desaturated	CanvasText
+url-prefix("about:privatebrowsing")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--input-background-color	var(--background-color-box)
+url-prefix("about:privatebrowsing")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--toolbox-background-gradient	image(transparent)
+url-prefix("about:privatebrowsing")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--toolbox-background-gradient-leading	Canvas
+url-prefix("about:privatebrowsing")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--toolbox-background-gradient-trailing	Canvas
+
+# through ::part(), which user style sheets ignore: not written (document, file, selector, property)
+url-prefix("about:firefoxview")	browser/components/firefoxview/firefoxview.css	fxview-empty-state.recentlyclosed::part(image-container)	margin-inline-start
+url-prefix("about:firefoxview")	browser/components/firefoxview/firefoxview.css	fxview-empty-state.recentlyclosed::part(image-container)	min-width
+url-prefix("about:firefoxview")	browser/components/firefoxview/firefoxview.css	fxview-empty-state.recentlyclosed::part(main)	padding-inline-start

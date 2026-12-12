@@ -1,0 +1,772 @@
+# files
+toolkit/themes/shared/design-system/dist/tokens-shared.css
+toolkit/themes/shared/design-system/dist/tokens-platform.css
+toolkit/content/widgets/moz-badge/moz-badge.tokens.css
+toolkit/content/widgets/moz-input-color/moz-input-color.tokens.css
+toolkit/content/widgets/moz-message-bar/moz-message-bar.tokens.css
+toolkit/content/widgets/moz-page-nav/moz-page-nav.tokens.css
+toolkit/content/widgets/moz-promo/moz-promo.tokens.css
+toolkit/content/widgets/moz-select/moz-select.tokens.css
+toolkit/content/widgets/moz-toggle/moz-toggle.tokens.css
+toolkit/content/widgets/panel-list/panel-item.tokens.css
+toolkit/content/widgets/panel-list/panel-list.tokens.css
+browser/components/contextualidentity/content/container-select.css
+browser/components/contextualidentity/content/usercontext.css
+browser/components/sidebar/sidebar-main.css
+browser/components/sidebar/sidebar-opentabs-preview.css
+browser/components/sidebar/sidebar-pins-promo.css
+browser/themes/shared/browser-colors.css
+browser/themes/shared/browser-shared.css
+browser/themes/shared/controlcenter/panel.css
+browser/themes/shared/customizableui/panelUI-shared.css
+browser/themes/shared/downloads/downloads.inc.css
+browser/themes/shared/downloads/progressmeter.css
+browser/themes/shared/sidebar.css
+browser/themes/shared/smartbar.css
+browser/themes/shared/smartwindowGroupTabs.css
+browser/themes/shared/tabbrowser/content-area.css
+browser/themes/shared/tabbrowser/tab-groups-list.css
+browser/themes/shared/tabbrowser/tab-hover-preview.css
+browser/themes/shared/tabbrowser/tab.tokens.css
+browser/themes/shared/tabbrowser/tabs.css
+browser/themes/shared/toolbarbutton-icons.css
+browser/themes/shared/urlbar.css
+browser/themes/shared/urlbar/dynamic-results.css
+browser/themes/shared/urlbar/urlbar.tokens.css
+browser/themes/shared/urlbar/urlbarview.tokens.css
+browser/themes/shared/urlbar/variables.css
+browser/themes/shared/urlbar/view-nova.css
+browser/themes/shared/urlbar/view-proton.css
+browser/themes/shared/urlbar/view.css
+browser/themes/shared/usercontext/container-editor.css
+browser/themes/windows/browser.css
+toolkit/themes/shared/design-system/src/panel.css
+toolkit/themes/shared/design-system/src/toolbar.css
+toolkit/themes/shared/findbar.css
+browser/components/sidebar/sidebar-bookmark-list.css
+browser/components/sidebar/sidebar-customize.css
+browser/components/sidebar/sidebar-opentabs.css
+browser/components/sidebar/sidebar-tab-list.css
+browser/components/sidebar/sidebar-tab-row.css
+browser/components/sidebar/sidebar.css
+
+# set only while browser.nova.enabled is true (document, file, selector, property, value)
+browser window	browser/components/contextualidentity/content/usercontext.css	#userContext-icons	border-radius	var(--border-radius-circle)
+browser window	browser/components/contextualidentity/content/usercontext.css	#userContext-icons	cursor	pointer
+browser window	browser/components/contextualidentity/content/usercontext.css	#userContext-icons	gap	var(--space-xxsmall)
+browser window	browser/components/contextualidentity/content/usercontext.css	#userContext-icons	padding	var(--space-xxsmall) var(--space-small)
+browser window	browser/components/contextualidentity/content/usercontext.css	#userContext-icons:hover	background-color	color-mix(in srgb, var(--identity-color) 14%, transparent)
+browser window	browser/components/contextualidentity/content/usercontext.css	#userContext-icons:hover:active, #userContext-icons[open]	background-color	color-mix(in srgb, var(--identity-color) 21%, transparent)
+browser window	browser/components/contextualidentity/content/usercontext.css	#userContext-indicator	fill	var(--identity-color)
+browser window	browser/components/contextualidentity/content/usercontext.css	#userContext-indicator	order	1
+browser window	browser/components/contextualidentity/content/usercontext.css	#userContext-label	order	2
+browser window	browser/components/contextualidentity/content/usercontext.css	.identity-color-blue	--identity-color	light-dark(var(--color-blue-50), var(--color-blue-40))
+browser window	browser/components/contextualidentity/content/usercontext.css	.identity-color-cyan	--identity-color	var(--color-cyan-40)
+browser window	browser/components/contextualidentity/content/usercontext.css	.identity-color-gray	--identity-color	light-dark(var(--color-gray-40), var(--color-gray-15))
+browser window	browser/components/contextualidentity/content/usercontext.css	.identity-color-green	--identity-color	light-dark(var(--color-green-50), var(--color-green-40))
+browser window	browser/components/contextualidentity/content/usercontext.css	.identity-color-orange	--identity-color	var(--color-orange-40)
+browser window	browser/components/contextualidentity/content/usercontext.css	.identity-color-pink	--identity-color	var(--color-pink-40)
+browser window	browser/components/contextualidentity/content/usercontext.css	.identity-color-purple	--identity-color	var(--color-purple-40)
+browser window	browser/components/contextualidentity/content/usercontext.css	.identity-color-red	--identity-color	var(--color-red-40)
+browser window	browser/components/contextualidentity/content/usercontext.css	.identity-color-violet	--identity-color	var(--color-violet-50)
+browser window	browser/components/contextualidentity/content/usercontext.css	.identity-color-yellow	--identity-color	var(--color-yellow-30)
+browser window	browser/components/contextualidentity/content/usercontext.css	.subviewbutton[usercontextid] > .toolbarbutton-icon	fill	var(--identity-color)
+browser window	browser/components/sidebar/sidebar-pins-promo.css	.icon-cell	background	none
+browser window	browser/components/sidebar/sidebar-pins-promo.css	.icon-cell > img	stroke	currentColor
+browser window	browser/components/sidebar/sidebar-pins-promo.css	.icon-foxy	align-items	flex-end
+browser window	browser/components/sidebar/sidebar-pins-promo.css	.icon-row	align-self	stretch
+browser window	browser/themes/shared/browser-colors.css	:root:is([theme-in-app], :not([lwtheme]))	--chrome-content-separator-color	light-dark(rgba(201, 192, 227, 0.5), rgba(63, 62, 66, 0.5))
+browser window	browser/themes/shared/browser-colors.css	:root:is([theme-in-app], :not([lwtheme]))	--panel-icon-fill	var(--toolbarbutton-icon-fill)
+browser window	browser/themes/shared/browser-shared.css	#ai-window-switch-classic, #ai-window-switch-ai	border-radius	12px
+browser window	browser/themes/shared/browser-shared.css	#ai-window-toggle[cui-areatype="toolbar"]:not([overflowedItem]) > .toolbarbutton-badge-stack	padding	var(--toolbarbutton-padding-inner-touch-narrow)
+browser window	browser/themes/shared/browser-shared.css	#ai-window-toggle[cui-areatype="toolbar"]:not([overflowedItem]):not(:hover, [open="true"]) > .toolbarbutton-badge-stack::before	border	var(--border-width) solid var(--toolbarbutton-background-color-hover)
+browser window	browser/themes/shared/browser-shared.css	#ai-window-toggle[cui-areatype="toolbar"]:not([overflowedItem]):not(:hover, [open="true"]) > .toolbarbutton-badge-stack::before	border-radius	var(--border-radius-circle)
+browser window	browser/themes/shared/browser-shared.css	#ai-window-toggle[cui-areatype="toolbar"]:not([overflowedItem]):not(:hover, [open="true"]) > .toolbarbutton-badge-stack::before	content	""
+browser window	browser/themes/shared/browser-shared.css	#ai-window-toggle[cui-areatype="toolbar"]:not([overflowedItem]):not(:hover, [open="true"]) > .toolbarbutton-badge-stack::before	display	block
+browser window	browser/themes/shared/browser-shared.css	#ai-window-toggle[cui-areatype="toolbar"]:not([overflowedItem]):not(:hover, [open="true"]) > .toolbarbutton-badge-stack::before	inset	calc((100% - 26px) / 2)
+browser window	browser/themes/shared/browser-shared.css	#ai-window-toggle[cui-areatype="toolbar"]:not([overflowedItem]):not(:hover, [open="true"]) > .toolbarbutton-badge-stack::before	position	absolute
+browser window	browser/themes/shared/browser-shared.css	#notifications-toolbar	--info-bar-margin	0
+browser window	browser/themes/shared/browser-shared.css	.private-browsing-indicator-with-label	display	none
+browser window	browser/themes/shared/browser-shared.css	.reusable-relay-masks	gap	var(--space-small)
+browser window	browser/themes/shared/browser-shared.css	.reusable-relay-masks > button	align-items	center
+browser window	browser/themes/shared/browser-shared.css	.reusable-relay-masks > button	background-color	transparent
+browser window	browser/themes/shared/browser-shared.css	.reusable-relay-masks > button	border	1px solid var(--border-color-deemphasized)
+browser window	browser/themes/shared/browser-shared.css	.reusable-relay-masks > button	border-radius	var(--border-radius-circle)
+browser window	browser/themes/shared/browser-shared.css	.reusable-relay-masks > button	min-height	var(--size-item-large)
+browser window	browser/themes/shared/browser-shared.css	.reusable-relay-masks > button:hover	background-color	var(--button-background-color-hover)
+browser window	browser/themes/shared/browser-shared.css	.reusable-relay-masks > button:hover	border-color	var(--border-color-selected)
+browser window	browser/themes/shared/browser-shared.css	:is(#ai-window-switch-classic, #ai-window-switch-ai) .ai-window-switch-description	color	var(--text-color-deemphasized)
+browser window	browser/themes/shared/browser-shared.css	:is(#ai-window-switch-classic, #ai-window-switch-ai) .ai-window-switch-description	font-size	var(--font-size-small)
+browser window	browser/themes/shared/browser-shared.css	:is(#ai-window-switch-classic, #ai-window-switch-ai) .toolbarbutton-text	text-align	start
+browser window	browser/themes/shared/browser-shared.css	:root[ai-window]	--browser-area-z-index-tabbox	0
+browser window	browser/themes/shared/browser-shared.css	:root[ai-window]	--browser-area-z-index-toolbox	1
+browser window	browser/themes/shared/browser-shared.css	:root[ai-window] #sidebar-container	z-index	var(--browser-area-z-index-sidebar)
+browser window	browser/themes/shared/controlcenter/panel.css	#trustpanel-blocker-section	border-top	var(--border-width) solid var(--trustpanel-card-divider-color)
+browser window	browser/themes/shared/controlcenter/panel.css	#trustpanel-blocker-section	padding-top	var(--space-large)
+browser window	browser/themes/shared/controlcenter/panel.css	#trustpanel-graphic-image	background-image	var(--trustpanel-image-nova)
+browser window	browser/themes/shared/controlcenter/panel.css	#trustpanel-graphic-image	flex-shrink	0
+browser window	browser/themes/shared/controlcenter/panel.css	#trustpanel-graphic-image	height	var(--size-image-medium)
+browser window	browser/themes/shared/controlcenter/panel.css	#trustpanel-graphic-image	width	var(--size-image-medium)
+browser window	browser/themes/shared/controlcenter/panel.css	#trustpanel-graphic-image-legacy	display	none
+browser window	browser/themes/shared/controlcenter/panel.css	#trustpanel-graphic-section	align-items	flex-start
+browser window	browser/themes/shared/controlcenter/panel.css	#trustpanel-graphic-section	align-self	stretch
+browser window	browser/themes/shared/controlcenter/panel.css	#trustpanel-graphic-section	border	var(--border-width) solid var(--trustpanel-card-border-color)
+browser window	browser/themes/shared/controlcenter/panel.css	#trustpanel-graphic-section	display	flex
+browser window	browser/themes/shared/controlcenter/panel.css	#trustpanel-graphic-section	gap	var(--space-large)
+browser window	browser/themes/shared/controlcenter/panel.css	#trustpanel-insecure-section	border-top	var(--border-width) solid var(--trustpanel-card-divider-color)
+browser window	browser/themes/shared/controlcenter/panel.css	#trustpanel-insecure-section	padding-block-start	var(--space-large)
+browser window	browser/themes/shared/controlcenter/panel.css	#trustpanel-popup:is([tracking-protection="enabled"], [tracking-protection="disabled"])	--trustpanel-card-border-color	light-dark(color-mix(in srgb, black 6%, transparent), color-mix(in srgb, white 12%, transparent))
+browser window	browser/themes/shared/controlcenter/panel.css	#trustpanel-popup:is([tracking-protection="enabled"], [tracking-protection="disabled"])	--trustpanel-card-divider-color	light-dark(color-mix(in srgb, black 12%, transparent), color-mix(in srgb, white 12%, transparent))
+browser window	browser/themes/shared/controlcenter/panel.css	#trustpanel-popup[tracking-protection="disabled"] #trustpanel-graphic-section	background	var(--background-color-box-info)
+browser window	browser/themes/shared/controlcenter/panel.css	#trustpanel-popup[tracking-protection="warning"] #trustpanel-blocker-section, #trustpanel-popup[tracking-protection="disabled"] #trustpanel-blocker-section	display	none
+browser window	browser/themes/shared/controlcenter/panel.css	#trustpanel-popup[tracking-protection="warning"] #trustpanel-graphic-section, #trustpanel-popup[connection="not-secure"] #trustpanel-graphic-section, #trustpanel-popup[connection="cert-error-page"] #trustpanel-graphic-section	background	none
+browser window	browser/themes/shared/controlcenter/panel.css	.trustpanel-card-content	align-items	flex-start
+browser window	browser/themes/shared/controlcenter/panel.css	.trustpanel-card-content	align-self	stretch
+browser window	browser/themes/shared/controlcenter/panel.css	.trustpanel-card-content	display	flex
+browser window	browser/themes/shared/controlcenter/panel.css	.trustpanel-card-content	flex-direction	column
+browser window	browser/themes/shared/controlcenter/panel.css	.trustpanel-card-content	gap	var(--space-small)
+browser window	browser/themes/shared/controlcenter/panel.css	.trustpanel-card-content > label, .trustpanel-card-content > description, .trustpanel-card-content > .trustpanel-header	margin	0
+browser window	browser/themes/shared/controlcenter/panel.css	.trustpanel-card-content[hidden]	display	none
+browser window	browser/themes/shared/controlcenter/panel.css	.trustpanel-card-divided	border-top	var(--border-width) solid var(--trustpanel-card-divider-color)
+browser window	browser/themes/shared/controlcenter/panel.css	.trustpanel-card-main	align-items	flex-start
+browser window	browser/themes/shared/controlcenter/panel.css	.trustpanel-card-main	align-self	stretch
+browser window	browser/themes/shared/controlcenter/panel.css	.trustpanel-card-main	display	flex
+browser window	browser/themes/shared/controlcenter/panel.css	.trustpanel-card-main	gap	var(--space-large)
+browser window	browser/themes/shared/controlcenter/panel.css	.trustpanel-card-main	justify-content	center
+browser window	browser/themes/shared/controlcenter/panel.css	.trustpanel-card-main > .trustpanel-card-content	flex	1 0 0
+browser window	browser/themes/shared/controlcenter/panel.css	:root	--trustpanel-card-border-color	var(--border-color)
+browser window	browser/themes/shared/controlcenter/panel.css	:root	--trustpanel-card-divider-color	var(--border-color)
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-fxa-status2:not([fxastatus]) > #appMenu-fxa-label2	display	none
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-fxa-status2:not([fxastatus]) > #appMenu-nova-fxa-label	display	flex
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-mainView > .panel-subview-body > #appMenu-update-banner, #appMenu-popup #appMenu-mainView > .panel-subview-body > #appMenu-menu-message, #appMenu-popup #appMenu-mainView > .panel-subview-body > #appMenu-addon-banners > .addon-banner-item	margin-block	0 var(--panel-separator-padding-block)
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-mainView > .panel-subview-body > #appMenu-update-banner, #appMenu-popup #appMenu-mainView > .panel-subview-body > #appMenu-menu-message, #appMenu-popup #appMenu-mainView > .panel-subview-body > #appMenu-addon-banners > .addon-banner-item	margin-inline	var(--panel-separator-padding-inline)
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-menu-message menu-message	margin	0
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-menu-message menu-message	width	100%
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-update-banner:is([notificationid="update-manual"], [notificationid="update-unsupported"]) > .toolbarbutton-icon	-moz-context-properties	fill
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-update-banner:is([notificationid="update-manual"], [notificationid="update-unsupported"]) > .toolbarbutton-icon	background-image	url(chrome://global/skin/icons/warning.svg)
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-update-banner:is([notificationid="update-manual"], [notificationid="update-unsupported"]) > .toolbarbutton-icon	fill	var(--icon-color-warning)
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-update-banner:is([notificationid="update-manual"], [notificationid="update-unsupported"]), #appMenu-popup .addon-banner-item	--panel-banner-item-background-color	var(--background-color-warning)
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-update-banner:is([notificationid="update-manual"], [notificationid="update-unsupported"]), #appMenu-popup .addon-banner-item	--panel-banner-item-color	var(--button-text-color)
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-update-banner[notificationid="update-restart"]	align-items	flex-start
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-update-banner[notificationid="update-restart"]	position	relative
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-update-banner[notificationid="update-restart"] .appMenu-update-banner-text	display	flex
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-update-banner[notificationid="update-restart"] > .appMenu-update-banner-pulse-ring	--border-color	var(--panel-banner-item-icon-color)
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-update-banner[notificationid="update-restart"] > .appMenu-update-banner-pulse-ring	animation	appMenu-update-banner-pulse 2s ease-out infinite
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-update-banner[notificationid="update-restart"] > .appMenu-update-banner-pulse-ring	border	4px solid var(--border-color)
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-update-banner[notificationid="update-restart"] > .appMenu-update-banner-pulse-ring	border-radius	var(--border-radius-circle)
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-update-banner[notificationid="update-restart"] > .appMenu-update-banner-pulse-ring	display	block
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-update-banner[notificationid="update-restart"] > .appMenu-update-banner-pulse-ring	height	var(--icon-size-small)
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-update-banner[notificationid="update-restart"] > .appMenu-update-banner-pulse-ring	inset-block-start	var(--space-large)
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-update-banner[notificationid="update-restart"] > .appMenu-update-banner-pulse-ring	inset-inline-start	var(--promo-padding)
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-update-banner[notificationid="update-restart"] > .appMenu-update-banner-pulse-ring	opacity	0
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-update-banner[notificationid="update-restart"] > .appMenu-update-banner-pulse-ring	pointer-events	none
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-update-banner[notificationid="update-restart"] > .appMenu-update-banner-pulse-ring	position	absolute
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-update-banner[notificationid="update-restart"] > .appMenu-update-banner-pulse-ring	width	var(--icon-size-small)
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-update-banner[notificationid="update-restart"] > .toolbarbutton-text	display	none
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-update-banner[notificationid="update-restart"][no-description]	align-items	center
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-update-banner[notificationid="update-restart"][no-description]	padding-block	var(--space-medium)
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-update-banner[notificationid="update-restart"][no-description] .appMenu-update-banner-description	display	none
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-update-banner[notificationid="update-restart"][no-description] .appMenu-update-banner-title	margin-block-start	0
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-update-banner[notificationid="update-restart"][no-description] > .appMenu-update-banner-pulse-ring	inset-block	0
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup #appMenu-update-banner[notificationid="update-restart"][no-description] > .appMenu-update-banner-pulse-ring	margin-block	auto
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup .addon-banner-item::after	fill	var(--icon-color-warning)
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup .addon-banner-item::after	margin-inline	0
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup .addon-banner-item::after	order	-1
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup .panel-banner-item > .toolbarbutton-icon	--icon-color	var(--panel-banner-item-icon-color)
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup .panel-banner-item > .toolbarbutton-icon	fill	var(--icon-color)
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup .panel-banner-item > .toolbarbutton-icon	flex-shrink	0
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup .panel-banner-item > .toolbarbutton-icon	order	0
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup .panel-banner-item, #appMenu-popup .addon-banner-item	--panel-banner-item-active-bgcolor	color-mix(in srgb, var(--panel-banner-item-background-color) 70%, currentColor)
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup .panel-banner-item, #appMenu-popup .addon-banner-item	--panel-banner-item-background-color	light-dark(var(--promo-background-color-vibrant), var(--background-color-information))
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup .panel-banner-item, #appMenu-popup .addon-banner-item	--panel-banner-item-color	var(--promo-message-text-color-vibrant)
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup .panel-banner-item, #appMenu-popup .addon-banner-item	--panel-banner-item-hover-bgcolor	color-mix(in srgb, var(--panel-banner-item-background-color) 85%, currentColor)
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup .panel-banner-item, #appMenu-popup .addon-banner-item	--panel-banner-item-icon-color	light-dark(var(--icon-color-accent-primary-desaturated), var(--icon-color-information))
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup .panel-banner-item, #appMenu-popup .addon-banner-item	border	var(--promo-border-width) solid var(--promo-border-color-vibrant)
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup .panel-banner-item, #appMenu-popup .addon-banner-item	border-radius	var(--promo-border-radius)
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup .panel-banner-item, #appMenu-popup .addon-banner-item	gap	var(--space-small)
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup .panel-banner-item, #appMenu-popup .addon-banner-item	padding-block	var(--space-large)
+browser window	browser/themes/shared/customizableui/panelUI-shared.css	#appMenu-popup .panel-banner-item, #appMenu-popup .addon-banner-item	padding-inline	var(--promo-padding)
+browser window	browser/themes/shared/downloads/downloads.inc.css	#downloadsPanel-blockedSubview	padding	var(--space-small)
+browser window	browser/themes/shared/downloads/downloads.inc.css	#downloadsPanel-blockedSubview .subviewbutton-back	padding	var(--space-small)
+browser window	browser/themes/shared/downloads/downloads.inc.css	#downloadsPanel-blockedSubview > .panel-view-body-unscrollable	padding	var(--space-small)
+browser window	browser/themes/shared/downloads/downloads.inc.css	#downloadsPanel-blockedSubview-buttons	justify-content	flex-start
+browser window	browser/themes/shared/downloads/downloads.inc.css	#downloadsPanel-blockedSubview-buttons .footer-button	padding	var(--space-small) var(--space-xlarge)
+browser window	browser/themes/shared/downloads/downloads.inc.css	.downloadsPanel-blockedSubview-image	display	none
+browser window	browser/themes/shared/downloads/progressmeter.css	.downloadProgress	--background-color-canvas	light-dark(var(--color-gray-05), var(--color-gray-85))
+browser window	browser/themes/shared/sidebar.css	#sidebar-box	--sidebar-box-start-end-radius	var(--border-radius-medium)
+browser window	browser/themes/shared/sidebar.css	#sidebar-box	--sidebar-box-start-start-radius	var(--border-radius-medium)
+browser window	browser/themes/shared/sidebar.css	#sidebar-box	background-color	var(--sidebar-background-color)
+browser window	browser/themes/shared/sidebar.css	#sidebar-box	border	var(--border-width) solid var(--chrome-content-separator-color)
+browser window	browser/themes/shared/sidebar.css	#sidebar-box	border-block-end	none
+browser window	browser/themes/shared/sidebar.css	#sidebar-box	border-start-end-radius	var(--sidebar-box-start-end-radius)
+browser window	browser/themes/shared/sidebar.css	#sidebar-box	border-start-start-radius	var(--sidebar-box-start-start-radius)
+browser window	browser/themes/shared/sidebar.css	#sidebar-box	color	var(--sidebar-text-color)
+browser window	browser/themes/shared/sidebar.css	#sidebar-container[hidden] ~ #sidebar-box:not([sidebar-positionend]), :root[fullscreenNavToolboxHidden] #sidebar-box:not([sidebar-positionend])	--sidebar-box-start-start-radius	0
+browser window	browser/themes/shared/sidebar.css	#sidebar-container[hidden] ~ #sidebar-box:not([sidebar-positionend]), :root[fullscreenNavToolboxHidden] #sidebar-box:not([sidebar-positionend])	border-inline-start	none
+browser window	browser/themes/shared/sidebar.css	#sidebar-container[hidden] ~ #sidebar-box[sidebar-positionend], :root[fullscreenNavToolboxHidden] #sidebar-box[sidebar-positionend]	--sidebar-box-start-end-radius	0
+browser window	browser/themes/shared/sidebar.css	#sidebar-container[hidden] ~ #sidebar-box[sidebar-positionend], :root[fullscreenNavToolboxHidden] #sidebar-box[sidebar-positionend]	border-inline-end	none
+browser window	browser/themes/shared/sidebar.css	#sidebar-launcher-splitter	margin-inline	calc(-1 * var(--splitter-width)) 0
+browser window	browser/themes/shared/sidebar.css	#sidebar-panel-header[panel-has-custom-header] + .sidebar-browser-stack > #sidebar	border-start-end-radius	var(--sidebar-box-start-end-radius)
+browser window	browser/themes/shared/sidebar.css	#sidebar-panel-header[panel-has-custom-header] + .sidebar-browser-stack > #sidebar	border-start-start-radius	var(--sidebar-box-start-start-radius)
+browser window	browser/themes/shared/sidebar.css	.sidebar-splitter	border-radius	var(--border-radius-large)
+browser window	browser/themes/shared/sidebar.css	:is(:root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square):not([sidebar-positionend]), :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)[sidebar-positionend]:active-view-transition-type(content-corner-opposite-round))::view-transition-image-pair(tabbrowser-tabbox)	border-inline-start	var(--border-width) solid var(--sidebar-content-separator-color)
+browser window	browser/themes/shared/sidebar.css	:is(:root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square):not([sidebar-positionend]), :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)[sidebar-positionend]:active-view-transition-type(content-corner-opposite-round))::view-transition-image-pair(tabbrowser-tabbox)	border-start-start-radius	var(--border-radius-medium)
+browser window	browser/themes/shared/sidebar.css	:is(:root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square):not([sidebar-positionend]), :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)[sidebar-positionend]:active-view-transition-type(content-corner-opposite-round))::view-transition-old(tabbrowser-tabbox), :is(:root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square):not([sidebar-positionend]), :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)[sidebar-positionend]:active-view-transition-type(content-corner-opposite-round))::view-transition-new(tabbrowser-tabbox)	margin-inline-start	calc(-1 * var(--border-width))
+browser window	browser/themes/shared/sidebar.css	:is(:root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)[sidebar-positionend], :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square):not([sidebar-positionend]):active-view-transition-type(content-corner-opposite-round))::view-transition-image-pair(tabbrowser-tabbox)	border-inline-end	var(--border-width) solid var(--sidebar-content-separator-color)
+browser window	browser/themes/shared/sidebar.css	:is(:root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)[sidebar-positionend], :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square):not([sidebar-positionend]):active-view-transition-type(content-corner-opposite-round))::view-transition-image-pair(tabbrowser-tabbox)	border-start-end-radius	var(--border-radius-medium)
+browser window	browser/themes/shared/sidebar.css	:is(:root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)[sidebar-positionend], :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square):not([sidebar-positionend]):active-view-transition-type(content-corner-opposite-round))::view-transition-old(tabbrowser-tabbox), :is(:root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)[sidebar-positionend], :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square):not([sidebar-positionend]):active-view-transition-type(content-corner-opposite-round))::view-transition-new(tabbrowser-tabbox)	margin-inline-end	calc(-1 * var(--border-width))
+browser window	browser/themes/shared/sidebar.css	:root:is([inDOMFullscreen], [fullscreenNavToolboxHidden]) #sidebar-box	--sidebar-box-start-end-radius	0
+browser window	browser/themes/shared/sidebar.css	:root:is([inDOMFullscreen], [fullscreenNavToolboxHidden]) #sidebar-box	--sidebar-box-start-start-radius	0
+browser window	browser/themes/shared/sidebar.css	:root:is([inDOMFullscreen], [fullscreenNavToolboxHidden]) #sidebar-box	border-block-start	none
+browser window	browser/themes/shared/sidebar.css	:root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)::view-transition-image-pair(tabbrowser-tabbox)	animation-duration	inherit
+browser window	browser/themes/shared/sidebar.css	:root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)::view-transition-image-pair(tabbrowser-tabbox)	animation-fill-mode	both
+browser window	browser/themes/shared/sidebar.css	:root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)::view-transition-image-pair(tabbrowser-tabbox)	animation-timing-function	inherit
+browser window	browser/themes/shared/sidebar.css	:root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)::view-transition-image-pair(tabbrowser-tabbox)	border-block-start	var(--border-width) solid var(--sidebar-content-separator-color)
+browser window	browser/themes/shared/sidebar.css	:root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)::view-transition-image-pair(tabbrowser-tabbox)	overflow	clip
+browser window	browser/themes/shared/sidebar.css	:root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)::view-transition-old(tabbrowser-tabbox), :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)::view-transition-new(tabbrowser-tabbox)	margin-block-start	calc(-1 * var(--border-width))
+browser window	browser/themes/shared/sidebar.css	:root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square):not([sidebar-positionend]):active-view-transition-type(content-corner-round)::view-transition-image-pair(tabbrowser-tabbox)	animation-name	sidebar-content-corner-start-round
+browser window	browser/themes/shared/sidebar.css	:root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square):not([sidebar-positionend]):active-view-transition-type(content-corner-square)::view-transition-image-pair(tabbrowser-tabbox)	animation-name	sidebar-content-corner-start-square
+browser window	browser/themes/shared/sidebar.css	:root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)[sidebar-positionend]:active-view-transition-type(content-corner-round)::view-transition-image-pair(tabbrowser-tabbox)	animation-name	sidebar-content-corner-end-round
+browser window	browser/themes/shared/sidebar.css	:root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]):active-view-transition-type(content-corner-round, content-corner-square)[sidebar-positionend]:active-view-transition-type(content-corner-square)::view-transition-image-pair(tabbrowser-tabbox)	animation-name	sidebar-content-corner-end-square
+browser window	browser/themes/shared/sidebar.css	:root:not([uidensity="touch"])	--sidebar-launcher-button-padding-inline	var(--tab-margin-inline-inner)
+browser window	browser/themes/shared/sidebar.css	:root[lwtheme]	--sidebar-border-color	light-dark( color-mix(in srgb, currentColor 10%, var(--tabpanel-background-color)), color-mix(in srgb, currentColor 6%, var(--tabpanel-background-color)) )
+browser window	browser/themes/shared/sidebar.css	:root[lwtheme] #sidebar-box	border-color	var(--sidebar-border-color)
+browser window	browser/themes/shared/sidebar.css	:root[sidebar-expand-on-hover] #sidebar-box[sidebar-launcher-expanded][sidebar-panel-open]:not([sidebar-positionend])	margin-inline-start	var(--sidebar-launcher-collapsed-width)
+browser window	browser/themes/shared/sidebar.css	:root[sidebar-expand-on-hover] #sidebar-box[sidebar-launcher-expanded][sidebar-panel-open][sidebar-positionend]	margin-inline-end	var(--sidebar-launcher-collapsed-width)
+browser window	browser/themes/shared/sidebar.css	:root[sidebar-expand-on-hover] #tabbrowser-tabbox[sidebar-launcher-expanded]:not([sidebar-panel-open]):not([sidebar-positionend])	margin-inline-start	var(--sidebar-launcher-collapsed-width)
+browser window	browser/themes/shared/sidebar.css	:root[sidebar-expand-on-hover] #tabbrowser-tabbox[sidebar-launcher-expanded]:not([sidebar-panel-open])[sidebar-positionend]	margin-inline-end	var(--sidebar-launcher-collapsed-width)
+browser window	browser/themes/shared/sidebar.css	:root[sidebar-expand-on-hover][fullscreenNavToolboxHidden] #tabbrowser-tabbox:not([sidebar-panel-open])	margin-inline	0
+browser window	browser/themes/shared/smartbar.css	.smartbar > .urlbarView	box-sizing	border-box
+browser window	browser/themes/shared/smartbar.css	.smartbar > .urlbarView	padding	calc(var(--space-medium) - var(--urlbarview-row-gutter)) var(--space-large)
+browser window	browser/themes/shared/smartbar.css	.urlbarView-row	cursor	pointer
+browser window	browser/themes/shared/smartbar.css	.urlbarView-row:before	cursor	none
+browser window	browser/themes/shared/tabbrowser/content-area.css	#browser	box-sizing	border-box
+browser window	browser/themes/shared/tabbrowser/content-area.css	#browser	display	flex
+browser window	browser/themes/shared/tabbrowser/content-area.css	#navigator-toolbox	overflow	clip
+browser window	browser/themes/shared/tabbrowser/content-area.css	#navigator-toolbox	transition	background-color var(--inactive-window-transition)
+browser window	browser/themes/shared/tabbrowser/content-area.css	#navigator-toolbox	will-change	background-color
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabbox	box-sizing	border-box
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabbox	flex	1
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer	--content-area-start-radius	var(--border-radius-medium)
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer	--content-scrollbar-inset-block	0 var(--border-radius-medium)
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer	--content-scrollbar-inset-inline-end	var(--border-radius-medium)
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer	--content-scrollbar-inset-inline-start	var(--border-radius-medium)
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer	border-block-start	var(--border-width) solid var(--chrome-content-separator-color)
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer	box-shadow	none
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer	outline	none
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels > :not(.split-view-panel) .dialogOverlay[topmost="true"]	border-radius	0
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels[splitview] .split-view-panel > .browserContainer	--content-scrollbar-inset-block	var(--border-radius-medium)
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels[splitview] .split-view-panel > .browserContainer	--content-scrollbar-inset-inline-end	var(--border-radius-medium)
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels[splitview] .split-view-panel > .browserContainer	--content-scrollbar-inset-inline-start	var(--border-radius-medium)
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels[splitview] .split-view-panel > .browserContainer	border	var(--border-width) solid var(--chrome-content-separator-color)
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels[splitview] .split-view-panel > .browserContainer	border-radius	var(--border-radius-medium)
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels[splitview] .split-view-panel > .browserContainer > .notificationbox-stack > notification-message	--info-bar-background-color	var(--toolbar-background-color)
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels[splitview] .split-view-panel > .browserContainer > .notificationbox-stack > notification-message	border-block-end	var(--border-width) solid var(--chrome-content-separator-color)
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels[splitview] .split-view-panel > .browserContainer > .notificationbox-stack > notification-message	border-block-start	none
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels[splitview] .split-view-panel > .browserContainer > .notificationbox-stack > notification-message	margin	0
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels[splitview] .split-view-panel.deck-selected > .browserContainer	border-color	var(--focus-outline-color)
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels[splitview] .split-view-panel.deck-selected > .browserContainer	outline-width	calc(var(--focus-outline-width) - var(--border-width))
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels[splitview] .split-view-panel:not(.deck-selected) > .browserContainer split-view-footer	inset-block-end	calc(-1 * var(--border-width))
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels[splitview] .split-view-panel:not(.deck-selected) > .browserContainer split-view-footer	inset-inline-end	calc(-1 * var(--border-width))
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels[splitview] .split-view-splitter	background-color	transparent
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels[splitview] .split-view-splitter	border	none
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels[splitview] .split-view-splitter	border-radius	var(--border-radius-large)
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels[splitview] .split-view-splitter	margin-inline	1px
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels[splitview] .split-view-splitter	min-height	auto
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels[splitview] .split-view-splitter	min-width	auto
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels[splitview] .split-view-splitter	transition	background-color 0.5s ease-in-out
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels[splitview] .split-view-splitter	width	4px
+browser window	browser/themes/shared/tabbrowser/content-area.css	#tabbrowser-tabpanels[splitview] .split-view-splitter:hover	background-color	var(--focus-outline-color)
+browser window	browser/themes/shared/tabbrowser/content-area.css	:root:dir(ltr) :is(:root:not([inDOMFullscreen]) #tabbrowser-tabbox:is([sidebar-positionend]:is([sidebar-shown], [sidebar-panel-open]), [ai-window-open]) :is(#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer))	--content-scrollbar-inset-block	var(--content-area-start-radius) 0
+browser window	browser/themes/shared/tabbrowser/content-area.css	:root:dir(ltr) :is(:root:not([inDOMFullscreen], [macOSNativeFullscreen]) #tabbrowser-tabbox[sidebar-positionend][ai-window-open]:not([sidebar-shown], [sidebar-panel-open]) :is(#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer))	--content-scrollbar-inset-block	var(--content-area-start-radius) var(--border-radius-medium)
+browser window	browser/themes/shared/tabbrowser/content-area.css	:root:dir(rtl) :is(:root:not([inDOMFullscreen]) #tabbrowser-tabbox:not([sidebar-positionend]):is([sidebar-shown], [sidebar-panel-open]) :is(#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer), :root:not([inDOMFullscreen]) #tabbrowser-tabbox[sidebar-positionend][ai-window-open] :is(#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer))	--content-scrollbar-inset-block	var(--content-area-start-radius) 0
+browser window	browser/themes/shared/tabbrowser/content-area.css	:root:is([inDOMFullscreen], [fullscreenNavToolboxHidden]) :is(#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer)	--content-area-start-radius	0
+browser window	browser/themes/shared/tabbrowser/content-area.css	:root:is([inDOMFullscreen], [fullscreenNavToolboxHidden]) :is(#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer)	border-block-start	none
+browser window	browser/themes/shared/tabbrowser/content-area.css	:root:is([inDOMFullscreen], [inFullscreen]) .dialogOverlay[topmost="true"]	border-radius	0
+browser window	browser/themes/shared/tabbrowser/content-area.css	:root:is([macOSNativeFullscreen]) #tabbrowser-tabbox :is(:root:not([inDOMFullscreen]) #tabbrowser-tabbox:not([sidebar-positionend]):is([sidebar-shown], [sidebar-panel-open]) :is(#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer), :root:not([inDOMFullscreen]) #tabbrowser-tabbox[sidebar-positionend][ai-window-open] :is(#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer))	--content-scrollbar-inset-block	0
+browser window	browser/themes/shared/tabbrowser/content-area.css	:root:not([inDOMFullscreen]) #tabbrowser-tabbox:is([sidebar-positionend]:is([sidebar-shown], [sidebar-panel-open]), [ai-window-open]) :is(#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer)	--content-scrollbar-inset-inline-end	0
+browser window	browser/themes/shared/tabbrowser/content-area.css	:root:not([inDOMFullscreen]) #tabbrowser-tabbox:is([sidebar-positionend]:is([sidebar-shown], [sidebar-panel-open]), [ai-window-open]) :is(#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer)	border-inline-end	var(--border-width) solid var(--chrome-content-separator-color)
+browser window	browser/themes/shared/tabbrowser/content-area.css	:root:not([inDOMFullscreen]) #tabbrowser-tabbox:is([sidebar-positionend]:is([sidebar-shown], [sidebar-panel-open]), [ai-window-open]) :is(#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer)	border-start-end-radius	var(--content-area-start-radius)
+browser window	browser/themes/shared/tabbrowser/content-area.css	:root:not([inDOMFullscreen]) #tabbrowser-tabbox:not([sidebar-positionend]):is([sidebar-shown], [sidebar-panel-open]) :is(#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer), :root:not([inDOMFullscreen]) #tabbrowser-tabbox[sidebar-positionend][ai-window-open] :is(#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer)	--content-scrollbar-inset-block	0 var(--content-area-start-radius)
+browser window	browser/themes/shared/tabbrowser/content-area.css	:root:not([inDOMFullscreen]) #tabbrowser-tabbox:not([sidebar-positionend]):is([sidebar-shown], [sidebar-panel-open]) :is(#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer), :root:not([inDOMFullscreen]) #tabbrowser-tabbox[sidebar-positionend][ai-window-open] :is(#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer)	--content-scrollbar-inset-inline-start	0
+browser window	browser/themes/shared/tabbrowser/content-area.css	:root:not([inDOMFullscreen]) #tabbrowser-tabbox:not([sidebar-positionend]):is([sidebar-shown], [sidebar-panel-open]) :is(#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer), :root:not([inDOMFullscreen]) #tabbrowser-tabbox[sidebar-positionend][ai-window-open] :is(#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer)	border-inline-start	var(--border-width) solid var(--chrome-content-separator-color)
+browser window	browser/themes/shared/tabbrowser/content-area.css	:root:not([inDOMFullscreen]) #tabbrowser-tabbox:not([sidebar-positionend]):is([sidebar-shown], [sidebar-panel-open]) :is(#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer), :root:not([inDOMFullscreen]) #tabbrowser-tabbox[sidebar-positionend][ai-window-open] :is(#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer)	border-start-start-radius	var(--content-area-start-radius)
+browser window	browser/themes/shared/tabbrowser/content-area.css	:root:not([inDOMFullscreen]) #tabbrowser-tabpanels[splitview] > .split-view-panel:not(.deck-selected)	border-radius	var(--border-radius-medium)
+browser window	browser/themes/shared/tabbrowser/content-area.css	:root:not([inDOMFullscreen], [inFullscreen]) #tabbrowser-tabbox:is([sidebar-positionend]:is([sidebar-shown], [sidebar-panel-open]), [ai-window-open]) #tabbrowser-tabpanels > :not(.split-view-panel) .dialogOverlay[topmost="true"]	border-start-end-radius	calc(var(--border-radius-medium) - var(--border-width))
+browser window	browser/themes/shared/tabbrowser/content-area.css	:root:not([inDOMFullscreen], [inFullscreen]) #tabbrowser-tabbox:is([sidebar-shown], [sidebar-panel-open]):not([sidebar-positionend]) #tabbrowser-tabpanels > :not(.split-view-panel) .dialogOverlay[topmost="true"]	border-start-start-radius	calc(var(--border-radius-medium) - var(--border-width))
+browser window	browser/themes/shared/tabbrowser/content-area.css	:root:not([inDOMFullscreen], [inFullscreen]) #tabbrowser-tabpanels[splitview] .split-view-panel .dialogOverlay[topmost="true"]	border-radius	calc(var(--border-radius-medium) - var(--border-width))
+browser window	browser/themes/shared/tabbrowser/content-area.css	:root:not([inDOMFullscreen], [inFullscreen]) #tabbrowser-tabpanels[splitview] .split-view-panel.deck-selected .dialogOverlay[topmost="true"]	border-radius	var(--border-radius-medium)
+browser window	browser/themes/shared/tabbrowser/content-area.css	:root:not([inDOMFullscreen], [macOSNativeFullscreen]) #tabbrowser-tabbox[sidebar-positionend][ai-window-open]:not([sidebar-shown], [sidebar-panel-open]) :is(#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer)	--content-scrollbar-inset-inline-end	var(--border-radius-medium)
+browser window	browser/themes/shared/tabbrowser/content-area.css	:root[macOSNativeFullscreen] :is(#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer)	--content-scrollbar-inset-block	0
+browser window	browser/themes/shared/tabbrowser/content-area.css	:root[macOSNativeFullscreen] :is(#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer)	--content-scrollbar-inset-inline-end	0
+browser window	browser/themes/shared/tabbrowser/content-area.css	:root[macOSNativeFullscreen] :is(#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer)	--content-scrollbar-inset-inline-start	0
+browser window	browser/themes/shared/tabbrowser/content-area.css	:root[splitview-selected-column="0"] #tabbrowser-tabpanels[splitview] .split-view-splitter	margin-inline-start	2px
+browser window	browser/themes/shared/tabbrowser/content-area.css	:root[splitview-selected-column="1"] #tabbrowser-tabpanels[splitview] .split-view-splitter	margin-inline-end	2px
+browser window	browser/themes/shared/tabbrowser/content-area.css	:root[uidensity="compact"] :is(#tabbrowser-tabpanels[splitview] .split-view-splitter)	width	2px
+browser window	browser/themes/shared/tabbrowser/tab-groups-list.css	.tab-group-row-icon	content	url("chrome://browser/skin/tabbrowser/tab-group-label-22.svg")
+browser window	browser/themes/shared/tabbrowser/tab-hover-preview.css	#tab-preview-panel	--panel-border-radius	var(--border-radius-large)
+browser window	browser/themes/shared/tabbrowser/tab-hover-preview.css	#tabgroup-panel-content	--panel-padding	var(--space-small)
+browser window	browser/themes/shared/tabbrowser/tab-hover-preview.css	#tabgroup-panel-content .group-preview-button	border	1px solid var(--button-border-color-ghost)
+browser window	browser/themes/shared/tabbrowser/tab-hover-preview.css	.tab-preview-container-icon	order	1
+browser window	browser/themes/shared/tabbrowser/tab-hover-preview.css	.tab-preview-container-label	order	2
+browser window	browser/themes/shared/tabbrowser/tab.tokens.css	:root	--tab-border-color-accent	linear-gradient(96deg, var(--tab-border-color-selected-leading) 20.68%, var(--tab-border-color-selected-trailing) 79.34%)
+browser window	browser/themes/shared/tabbrowser/tab.tokens.css	:root	--tab-border-color-selected-leading	var(--tab-border-color-selected)
+browser window	browser/themes/shared/tabbrowser/tab.tokens.css	:root	--tab-border-color-selected-trailing	var(--tab-border-color-selected)
+browser window	browser/themes/shared/tabbrowser/tab.tokens.css	:root:is([theme-in-app], :not([lwtheme]))	--tab-background-color-hover	var(--toolbarbutton-background-color-hover)
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tab-group-suggestion-button	padding-block-start	var(--space-medium)
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tab-group-suggestions-container, #tab-group-suggestions-optin-container	margin-block-start	var(--space-medium)
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[movingtab-group] .tab-background[dragover-groupTarget]	outline-width	2px
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[movingtab-group] :is(#tabbrowser-tabs tab-split-view-wrapper)[dragover-groupTarget]	outline-width	2px
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="horizontal"] .tab-group-overflow-count-container	padding-inline-start	var(--space-xsmall)
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab[usercontextid] .tab-context-line, .tabbrowser-tab[usercontextid][pinned] .tab-context-line	border-block	calc(var(--tab-context-line-thickness) / 2) solid transparent
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab[usercontextid] .tab-context-line, .tabbrowser-tab[usercontextid][pinned] .tab-context-line	border-radius	var(--tab-context-line-thickness) var(--tab-context-line-thickness) 0 0
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab[usercontextid] .tab-context-line, .tabbrowser-tab[usercontextid][pinned] .tab-context-line	height	0
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab[usercontextid]:not([pinned]) .tab-context-line	inset-block-start	calc(var(--tab-margin-block) + var(--tab-context-line-outer-offset))
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab[usercontextid]:not([pinned]) .tab-context-line	inset-inline	var(--tab-context-line-inline-offset)
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="horizontal"] tab-split-view-wrapper .tab-group-line	inset-inline-end	calc(-1 * var(--tab-margin-overflow-clip))
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="horizontal"] tab-split-view-wrapper .tabbrowser-tab[usercontextid]:not([pinned]) .tab-context-line	inset-block-start	calc(var(--tab-margin-block) + var(--tab-context-line-outer-offset) - var(--split-view-tab-strip-inset))
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="horizontal"] tab-split-view-wrapper .tabbrowser-tab[usercontextid]:not([pinned]) .tab-context-line	inset-inline	calc(var(--split-view-tab-padding-inline) + var(--tab-context-line-inline-offset))
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="vertical"]	--tab-group-label-container-size	var(--tab-min-height)
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="vertical"]	--tab-group-label-hover-inset	2px
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="vertical"]	--tab-group-label-size	calc(var(--tab-group-label-container-size) - 2 * var(--tab-group-label-hover-inset))
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="vertical"] .tab-group-label-hover-highlight	block-size	var(--tab-group-label-container-size)
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="vertical"] .tab-group-label-hover-highlight	border-end-start-radius	calc(var(--tab-group-label-size) / 8 + var(--tab-group-label-hover-inset))
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="vertical"] .tab-group-label-hover-highlight	border-radius	calc(var(--tab-group-label-container-size) / 2)
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="vertical"] .tab-group-label-hover-highlight	padding-inline	var(--tab-group-label-hover-inset)
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="vertical"] .tab-icon-overlay:not([crashed]):is([soundplaying], [muted], [activemedia-blocked]):hover	border-color	var(--button-border-color-hover)
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="vertical"] .tab-icon-overlay:not([crashed]):is([soundplaying], [muted], [activemedia-blocked]):hover:active	border-color	var(--button-border-color-active)
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[usercontextid]:not([pinned]) .tab-context-line	border-block	none
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[usercontextid]:not([pinned]) .tab-context-line	border-end-end-radius	var(--tab-context-line-thickness)
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[usercontextid]:not([pinned]) .tab-context-line	border-inline	calc(var(--tab-context-line-thickness) / 2) solid transparent
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[usercontextid]:not([pinned]) .tab-context-line	border-radius	0
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[usercontextid]:not([pinned]) .tab-context-line	border-start-end-radius	var(--tab-context-line-thickness)
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[usercontextid]:not([pinned]) .tab-context-line	height	var(--tab-context-line-short-length)
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[usercontextid]:not([pinned]) .tab-context-line	inset-block	0
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[usercontextid]:not([pinned]) .tab-context-line	inset-inline-end	calc(var(--tab-margin-inline-inner) + var(--tab-context-line-outer-offset))
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[usercontextid]:not([pinned]) .tab-context-line	margin-block	auto
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[usercontextid]:not([pinned]) .tab-context-line	width	0
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="vertical"] tab-split-view-wrapper .tabbrowser-tab[usercontextid]	overflow-clip-margin	calc(var(--split-view-wrapper-padding) - var(--tab-context-line-outer-offset))
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="vertical"] tab-split-view-wrapper .tabbrowser-tab[usercontextid]:not([pinned]) .tab-context-line	inset-inline	auto var(--tab-context-line-outer-offset)
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="vertical"] tab-split-view-wrapper[hascontainertab]	padding-inline-end	calc(var(--split-view-wrapper-padding) - var(--tab-context-line-outer-offset))
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="vertical"]:not([expanded]) .tabbrowser-tab[usercontextid]:not([pinned], tab-split-view-wrapper *) .tab-context-line	inset-inline	calc(var(--tab-margin-inline-inner) + var(--tab-collapsed-background-width) + var(--tab-context-line-gap)) auto
+browser window	browser/themes/shared/tabbrowser/tabs.css	#tabbrowser-tabs[orient="vertical"][expanded] :is(tab-group[collapsed]:not([movingtabgroup]) .tab-group-label-hover-highlight:hover, tab-group[previewpanelactive] .tab-group-label-hover-highlight)	background-color	var(--tab-background-color-hover)
+browser window	browser/themes/shared/tabbrowser/tabs.css	.all-tabs-item > toolbarbutton.all-tabs-container-indicator	padding-inline-end	calc(24px + var(--space-small))
+browser window	browser/themes/shared/tabbrowser/tabs.css	.all-tabs-item > toolbarbutton.all-tabs-container-indicator::before	-moz-context-properties	fill
+browser window	browser/themes/shared/tabbrowser/tabs.css	.all-tabs-item > toolbarbutton.all-tabs-container-indicator::before	background-color	transparent
+browser window	browser/themes/shared/tabbrowser/tabs.css	.all-tabs-item > toolbarbutton.all-tabs-container-indicator::before	background-image	var(--identity-icon)
+browser window	browser/themes/shared/tabbrowser/tabs.css	.all-tabs-item > toolbarbutton.all-tabs-container-indicator::before	background-origin	content-box
+browser window	browser/themes/shared/tabbrowser/tabs.css	.all-tabs-item > toolbarbutton.all-tabs-container-indicator::before	background-position	center
+browser window	browser/themes/shared/tabbrowser/tabs.css	.all-tabs-item > toolbarbutton.all-tabs-container-indicator::before	background-repeat	no-repeat
+browser window	browser/themes/shared/tabbrowser/tabs.css	.all-tabs-item > toolbarbutton.all-tabs-container-indicator::before	background-size	16px
+browser window	browser/themes/shared/tabbrowser/tabs.css	.all-tabs-item > toolbarbutton.all-tabs-container-indicator::before	box-sizing	content-box
+browser window	browser/themes/shared/tabbrowser/tabs.css	.all-tabs-item > toolbarbutton.all-tabs-container-indicator::before	fill	var(--identity-color)
+browser window	browser/themes/shared/tabbrowser/tabs.css	.all-tabs-item > toolbarbutton.all-tabs-container-indicator::before	height	16px
+browser window	browser/themes/shared/tabbrowser/tabs.css	.all-tabs-item > toolbarbutton.all-tabs-container-indicator::before	padding	var(--space-xsmall)
+browser window	browser/themes/shared/tabbrowser/tabs.css	.all-tabs-item > toolbarbutton.all-tabs-container-indicator::before	transform	translateY(-50%)
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-background	background-clip	border-box
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-background	border	1px solid transparent
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-editor-panel	--input-background-color	var(--background-color-box)
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-editor-panel	--panel-menuitem-padding-block	var(--space-xsmall)
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-editor-panel	--panel-separator-padding	0
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-editor-panel .panel-footer	margin-block-start	var(--space-small)
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-editor-panel .panel-footer	margin-inline	var(--panel-menuitem-margin-inline)
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-editor-panel > .panel-header	justify-content	start
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-editor-panel > .panel-header	min-height	0
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-editor-panel > .panel-header	padding-block	var(--space-xsmall) var(--space-medium)
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-editor-panel > .panel-header	text-align	start
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-editor-panel toolbarseparator:not(#tab-group-suggestions-separator)	display	none
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-editor-panel:not(.tab-group-editor-mode-create) > .panel-header	clip-path	inset(50%)
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-editor-panel:not(.tab-group-editor-mode-create) > .panel-header	height	0
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-editor-panel:not(.tab-group-editor-mode-create) > .panel-header	min-height	0
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-editor-panel:not(.tab-group-editor-mode-create) > .panel-header	overflow	hidden
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-editor-panel:not(.tab-group-editor-mode-create) > .panel-header	pointer-events	none
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-editor-panel:not(.tab-group-editor-mode-create) > .panel-header	position	absolute
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-editor-panel:not(.tab-group-editor-mode-create) > .panel-header	width	0
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-editor-panel:not(.tab-group-editor-mode-create) > .tab-group-editor-name > label	clip-path	inset(50%)
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-editor-panel:not(.tab-group-editor-mode-create) > .tab-group-editor-name > label	height	0
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-editor-panel:not(.tab-group-editor-mode-create) > .tab-group-editor-name > label	overflow	hidden
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-editor-panel:not(.tab-group-editor-mode-create) > .tab-group-editor-name > label	pointer-events	none
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-editor-panel:not(.tab-group-editor-mode-create) > .tab-group-editor-name > label	position	absolute
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-editor-panel:not(.tab-group-editor-mode-create) > .tab-group-editor-name > label	width	0
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-label	border-end-start-radius	calc(var(--tab-group-label-size) / 8)
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-label:hover	background-color	var(--tab-group-background-color-hover)
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-overflow-count	background-color	color-mix(in srgb, var(--tab-group-background-color) 10%, transparent)
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-overflow-count	border-radius	var(--border-radius-circle)
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-overflow-count	height	var(--tab-group-counter-size)
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-overflow-count	line-height	calc(var(--tab-group-counter-size) - 2 * var(--space-xsmall))
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-overflow-count	min-width	var(--tab-group-counter-size)
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-overflow-count	text-align	center
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-overflow-count	text-overflow	ellipsis
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-group-overflow-count	white-space	nowrap
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tab-icon-overlay:not([crashed])	box-shadow	var(--box-shadow-level-1)
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tabbrowser-tab[usercontextid]	--tab-border-color-accent	linear-gradient(96deg, var(--tab-border-color-selected-leading) 20.68%, var(--tab-border-color-selected-trailing) 79.34%)
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tabbrowser-tab[usercontextid]	--tab-border-color-selected	var(--identity-color)
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tabbrowser-tab[usercontextid]	--tab-border-color-selected-leading	var(--identity-color)
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tabbrowser-tab[usercontextid]	--tab-border-color-selected-trailing	var(--identity-color)
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tabbrowser-tab[usercontextid] .tab-context-line	background	var(--identity-color) border-box border-box
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tabbrowser-tab[usercontextid] .tab-context-line	margin	0
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tabbrowser-tab[usercontextid] .tab-context-line	position	absolute
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tabbrowser-tab[usercontextid] > .tab-stack > .tab-background[multiselected]	outline-color	var(--identity-color)
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tabbrowser-tab[usercontextid][pinned] .tab-context-line	inset-block-start	calc(var(--tab-margin-block) + var(--tab-context-line-outer-offset))
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tabbrowser-tab[usercontextid][pinned] .tab-context-line	inset-inline	0
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tabbrowser-tab[usercontextid][pinned] .tab-context-line	margin-inline	auto
+browser window	browser/themes/shared/tabbrowser/tabs.css	.tabbrowser-tab[usercontextid][pinned] .tab-context-line	width	var(--tab-context-line-short-length)
+browser window	browser/themes/shared/tabbrowser/tabs.css	:is(#tabbrowser-tabs[orient="vertical"]:not([expanded]) .tab-icon-overlay:not([crashed]), .tab-icon-overlay[pinned]:not([crashed])):is([soundplaying], [muted], [activemedia-blocked]):hover	border-color	var(--button-border-color-hover)
+browser window	browser/themes/shared/tabbrowser/tabs.css	:is(#tabbrowser-tabs[orient="vertical"]:not([expanded]) .tab-icon-overlay:not([crashed]), .tab-icon-overlay[pinned]:not([crashed])):is([soundplaying], [muted], [activemedia-blocked]):hover:active	border-color	var(--button-border-color-active)
+browser window	browser/themes/shared/tabbrowser/tabs.css	:is(tab-group[collapsed]:not([movingtabgroup]) .tab-group-label-hover-highlight:hover, tab-group[previewpanelactive] .tab-group-label-hover-highlight) .tab-group-label	background-color	var(--tab-group-background-color-hover)
+browser window	browser/themes/shared/tabbrowser/tabs.css	:root	--tab-context-line-gap	2px
+browser window	browser/themes/shared/tabbrowser/tabs.css	:root	--tab-context-line-inline-offset	8px
+browser window	browser/themes/shared/tabbrowser/tabs.css	:root	--tab-context-line-outer-offset	calc(-1 * (var(--tab-context-line-gap) + var(--tab-context-line-thickness)))
+browser window	browser/themes/shared/tabbrowser/tabs.css	:root	--tab-context-line-short-length	16px
+browser window	browser/themes/shared/tabbrowser/tabs.css	:root	--tab-context-line-thickness	2px
+browser window	browser/themes/shared/tabbrowser/tabs.css	:root:not([uidensity="touch"])	--tab-collapsed-scrollbar-extra	2px
+browser window	browser/themes/shared/tabbrowser/tabs.css	:root:not([uidensity="touch"])	--tab-margin-inline-inner	9px
+browser window	browser/themes/shared/tabbrowser/tabs.css	:root[sidebar-expand-on-hover] #tabbrowser-tabs[orient="vertical"][expanded] tab-split-view-wrapper	border-radius	var(--border-radius-large)
+browser window	browser/themes/shared/tabbrowser/tabs.css	:root[theme-in-app] .tab-background:is([selected]:not([multiselected]))	background	var(--tab-border-color-accent) border-box border-area, var(--tab-background-color-selected) padding-box
+browser window	browser/themes/shared/tabbrowser/tabs.css	:root[theme-in-app] :is(#TabsToolbar #firefox-view-button[open] > .toolbarbutton-icon)	background	var(--tab-border-color-accent) border-box border-area, var(--tab-background-color-selected) padding-box
+browser window	browser/themes/shared/tabbrowser/tabs.css	:root[theme-in-app] :is(#TabsToolbar #firefox-view-button[open] > .toolbarbutton-icon)	border	1px solid transparent
+browser window	browser/themes/shared/tabbrowser/tabs.css	:root[uidensity="compact"]	--tab-collapsed-scrollbar-extra	0px
+browser window	browser/themes/shared/tabbrowser/tabs.css	:root[uidensity="compact"]	--tab-margin-block	2px
+browser window	browser/themes/shared/tabbrowser/tabs.css	:root[uidensity="compact"] #pinned-tabs-container[orient="vertical"][hascontainertab]	--tab-height-with-margin-padding	calc(var(--tab-padding-block-start) + var(--tab-padding-block-end) + var(--tab-min-height) + 2 * var(--tab-margin-block))
+browser window	browser/themes/shared/tabbrowser/tabs.css	:root[uidensity="compact"] #pinned-tabs-container[orient="vertical"][hascontainertab]	--tab-padding-block-start	calc(-1 * (var(--tab-margin-block) + var(--tab-context-line-outer-offset)))
+browser window	browser/themes/shared/tabbrowser/tabs.css	:root[uidensity="compact"] #tabbrowser-tabs[orient="vertical"]	--tab-padding-block-end	0px
+browser window	browser/themes/shared/tabbrowser/tabs.css	:root[uidensity="compact"] #tabbrowser-tabs[orient="vertical"]	--tab-padding-block-start	0px
+browser window	browser/themes/shared/tabbrowser/tabs.css	tab-group[collapsed] > .tab-group-label-container .tab-group-label[dragover-groupTarget]	background-color	var(--tab-group-color-invert)
+browser window	browser/themes/shared/tabbrowser/tabs.css	tab-group[collapsed] > .tab-group-label-container .tab-group-label[dragover-groupTarget]	box-shadow	none
+browser window	browser/themes/shared/tabbrowser/tabs.css	tab-group[collapsed] > .tab-group-label-container .tab-group-label[dragover-groupTarget]	color	var(--tab-group-text-color-invert)
+browser window	browser/themes/shared/tabbrowser/tabs.css	tab-group[collapsed] > .tab-group-label-container .tab-group-label[dragover-groupTarget]	outline	2px solid var(--tab-group-background-color)
+browser window	browser/themes/shared/tabbrowser/tabs.css	tab-group[collapsed]:not([hasactivetab]) > :is(#tabbrowser-tabs[orient="vertical"] .tab-group-label-container)	margin-block-end	calc(var(--tab-margin-block) + var(--tab-padding-block-end))
+browser window	browser/themes/shared/toolbarbutton-icons.css	#fire-button[cui-areatype="toolbar"]:not([overflowedItem])	--fire-button-flame-frames	19
+browser window	browser/themes/shared/toolbarbutton-icons.css	#fire-button[cui-areatype="toolbar"]:not([overflowedItem])	--fire-button-flare-end-color	light-dark(var(--color-red-40), var(--color-red-30))
+browser window	browser/themes/shared/toolbarbutton-icons.css	#fire-button[cui-areatype="toolbar"]:not([overflowedItem])	--fire-button-flare-start-color	light-dark(var(--color-orange-40), var(--color-orange-30))
+browser window	browser/themes/shared/toolbarbutton-icons.css	#fire-button[cui-areatype="toolbar"]:not([overflowedItem])	--fire-button-settled-end-color	light-dark(var(--color-red-50), var(--color-red-20))
+browser window	browser/themes/shared/toolbarbutton-icons.css	#fire-button[cui-areatype="toolbar"]:not([overflowedItem])	--fire-button-settled-start-color	light-dark(var(--color-orange-50), var(--color-orange-20))
+browser window	browser/themes/shared/toolbarbutton-icons.css	#fire-button[cui-areatype="toolbar"]:not([overflowedItem])	position	relative
+browser window	browser/themes/shared/toolbarbutton-icons.css	#fire-button[cui-areatype="toolbar"]:not([overflowedItem]) > .toolbarbutton-animatable-box	display	block
+browser window	browser/themes/shared/toolbarbutton-icons.css	#fire-button[cui-areatype="toolbar"]:not([overflowedItem]) > .toolbarbutton-animatable-box	height	18px
+browser window	browser/themes/shared/toolbarbutton-icons.css	#fire-button[cui-areatype="toolbar"]:not([overflowedItem]) > .toolbarbutton-animatable-box	inset-inline-start	calc(50% - var(--icon-size-small) / 2)
+browser window	browser/themes/shared/toolbarbutton-icons.css	#fire-button[cui-areatype="toolbar"]:not([overflowedItem]) > .toolbarbutton-animatable-box	top	calc(50% - 10px)
+browser window	browser/themes/shared/toolbarbutton-icons.css	#fire-button[cui-areatype="toolbar"]:not([overflowedItem]) > .toolbarbutton-animatable-box	visibility	hidden
+browser window	browser/themes/shared/toolbarbutton-icons.css	#fire-button[cui-areatype="toolbar"]:not([overflowedItem]) > .toolbarbutton-animatable-box	width	var(--icon-size-small)
+browser window	browser/themes/shared/toolbarbutton-icons.css	#fire-button[cui-areatype="toolbar"]:not([overflowedItem]) > .toolbarbutton-animatable-box > .fire-button-flame	inset	0
+browser window	browser/themes/shared/toolbarbutton-icons.css	#fire-button[cui-areatype="toolbar"]:not([overflowedItem]) > .toolbarbutton-animatable-box > .fire-button-flame	mask	url("chrome://browser/skin/flame-hover-animation.svg") 0 0 / auto 18px no-repeat
+browser window	browser/themes/shared/toolbarbutton-icons.css	#fire-button[cui-areatype="toolbar"]:not([overflowedItem]) > .toolbarbutton-animatable-box > .fire-button-flame	opacity	0
+browser window	browser/themes/shared/toolbarbutton-icons.css	#fire-button[cui-areatype="toolbar"]:not([overflowedItem]) > .toolbarbutton-animatable-box > .fire-button-flame	position	absolute
+browser window	browser/themes/shared/toolbarbutton-icons.css	#fire-button[cui-areatype="toolbar"]:not([overflowedItem]) > .toolbarbutton-animatable-box > .fire-button-flame-flare	background-image	linear-gradient(128.515deg, var(--fire-button-flare-start-color) 27.693%, var(--fire-button-flare-end-color) 76.239%)
+browser window	browser/themes/shared/toolbarbutton-icons.css	#fire-button[cui-areatype="toolbar"]:not([overflowedItem]) > .toolbarbutton-animatable-box > .fire-button-flame-rest	background-color	var(--toolbarbutton-icon-fill)
+browser window	browser/themes/shared/toolbarbutton-icons.css	#fire-button[cui-areatype="toolbar"]:not([overflowedItem]) > .toolbarbutton-animatable-box > .fire-button-flame-settled	background-image	linear-gradient(130.27deg, var(--fire-button-settled-start-color) 27.287%, var(--fire-button-settled-end-color) 74.4%)
+browser window	browser/themes/shared/toolbarbutton-icons.css	#fire-button[cui-areatype="toolbar"]:not([overflowedItem]) > .toolbarbutton-animatable-box > .fire-button-flame-settled	opacity	1
+browser window	browser/themes/shared/toolbarbutton-icons.css	#fire-button[cui-areatype="toolbar"]:not([overflowedItem]):not([disabled]):hover > .toolbarbutton-animatable-box	visibility	visible
+browser window	browser/themes/shared/toolbarbutton-icons.css	#fire-button[cui-areatype="toolbar"]:not([overflowedItem]):not([disabled]):hover > .toolbarbutton-animatable-box > .fire-button-flame-flare	animation	fire-button-flame-shape 800ms steps(var(--fire-button-flame-frames)), fire-button-flame-flare 800ms
+browser window	browser/themes/shared/toolbarbutton-icons.css	#fire-button[cui-areatype="toolbar"]:not([overflowedItem]):not([disabled]):hover > .toolbarbutton-animatable-box > .fire-button-flame-rest	animation	fire-button-flame-shape 800ms steps(var(--fire-button-flame-frames)), fire-button-flame-hide-after-grow 800ms
+browser window	browser/themes/shared/toolbarbutton-icons.css	#fire-button[cui-areatype="toolbar"]:not([overflowedItem]):not([disabled]):hover > .toolbarbutton-animatable-box > .fire-button-flame-settled	animation	fire-button-flame-shape 800ms steps(var(--fire-button-flame-frames)), fire-button-flame-fade-in 800ms
+browser window	browser/themes/shared/toolbarbutton-icons.css	#fire-button[cui-areatype="toolbar"]:not([overflowedItem]):not([disabled]):hover > .toolbarbutton-icon	fill	transparent
+browser window	browser/themes/shared/urlbar.css	:root:is([theme-in-app], :not([lwtheme])) :is(.urlbar, #searchbar)	--chrome-box-shadow	light-dark(rgba(89, 57, 168, 0.15), rgba(152, 113, 255, 0.15))
+browser window	browser/themes/shared/urlbar/urlbar.tokens.css	:root:is([theme-in-app], :not([lwtheme]))	--urlbar-box-background-color-active	light-dark(rgba(117, 102, 159, 0.6), rgba(176, 163, 210, 0.6))
+browser window	browser/themes/shared/urlbar/urlbar.tokens.css	:root:is([theme-in-app], :not([lwtheme]))	--urlbar-box-background-color-hover	var(--urlbarview-background-color-selected)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView	margin	var(--urlbarview-margin-block) var(--urlbarview-margin-inline)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-action, .urlbarView-switchToTab-accessory	font-size	var(--urlbarview-small-font-size)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-action, .urlbarView-switchToTab-accessory	white-space	nowrap
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-action-btn[data-action^="tabgroup-"]:hover	background-color	var(--tab-group-background-color-hover)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-button:not([primary])	outline	1px solid currentColor
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-button:not([primary])	outline-offset	-1px
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-explanation	align-items	baseline
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-explanation	display	flex
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-explanation	flex	1 0
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-explanation	justify-content	end
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-explanation	margin-inline	calc(var(--urlbarview-row-padding-inline) + var(--urlbarview-icon-margin-start))
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-explanation > .urlbarView-explanation-bookmarked:not(:empty)::before, .urlbarView-explanation > .urlbarView-explanation-last-visited:not(:empty)::before	content	var(--urlbarview-separator-char)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-explanation > .urlbarView-explanation-bookmarked:not(:empty)::before, .urlbarView-explanation > .urlbarView-explanation-last-visited:not(:empty)::before	margin	0 var(--urlbarview-separator-margin-inline)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-explanation > .urlbarView-explanation-bookmarked:not(:empty)::before, .urlbarView-explanation > .urlbarView-explanation-last-visited:not(:empty)::before	opacity	0
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-favicon	border-radius	var(--urlbarview-icon-border-radius)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-favicon	flex	0 0 var(--urlbarview-icon-size)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-favicon	mask-mode	luminance
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-favicon	mask-position	var(--urlbarview-favicon-mask-position)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-image-container	padding	var(--urlbar-snapped-1px-border-width)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-results	container-type	inline-size
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-results[wrap] :is(.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) :is(.urlbarView-action, .urlbarView-switchToTab-accessory).urlbarView-tab-group-container) > .urlbarView-tab-group-label-full, .urlbarView-results:not([wrap]) :is(.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) :is(.urlbarView-action, .urlbarView-switchToTab-accessory).urlbarView-tab-group-container) > .urlbarView-tab-group-label-short	display	none
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-results[wrap] > .urlbarView-row[has-url]:not([type="switchtab"], [type="remotetab"], [sponsored], [restyled-search]) > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top	display	grid
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-results[wrap] > .urlbarView-row[has-url]:not([type="switchtab"], [type="remotetab"], [sponsored], [restyled-search]) > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top	grid-template-areas	"title title" "url explanation"
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-results[wrap] > .urlbarView-row[has-url]:not([type="switchtab"], [type="remotetab"], [sponsored], [restyled-search]) > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top	grid-template-columns	minmax(0, 1fr) 0
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-results[wrap] > .urlbarView-row[has-url]:not([type="switchtab"], [type="remotetab"], [sponsored], [restyled-search]) > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-explanation	grid-area	explanation
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-results[wrap] > .urlbarView-row[has-url]:not([type="switchtab"], [type="remotetab"], [sponsored], [restyled-search]) > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap	grid-area	title
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-results[wrap] > .urlbarView-row[has-url]:not([type="switchtab"], [type="remotetab"], [sponsored], [restyled-search]) > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap	justify-self	start
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-results[wrap] > .urlbarView-row[has-url]:not([type="switchtab"], [type="remotetab"], [sponsored], [restyled-search]) > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap	max-width	100%
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-results[wrap] > .urlbarView-row[has-url]:not([type="switchtab"], [type="remotetab"], [sponsored], [restyled-search]) > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > .urlbarView-title-separator	display	none
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-results[wrap] > .urlbarView-row[has-url]:not([type="switchtab"], [type="remotetab"], [sponsored], [restyled-search]) > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-url	grid-area	url
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-results[wrap] > .urlbarView-row[tip-type="realtime_opt_in"] > .urlbarView-row-buttons	padding-block-end	var(--space-large)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-results[wrap] > .urlbarView-row[tip-type="realtime_opt_in"] > .urlbarView-row-inner	padding	var(--space-large)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-results[wrap] > .urlbarView-row[tip-type="realtime_opt_in"] > .urlbarView-row-inner > .urlbarView-favicon	border-radius	var(--border-radius-medium)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row	--urlbarview-icon-border-radius	0
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row	--urlbarview-icon-margin-end	calc(var(--urlbarview-icon-margin-end-base) + var(--urlbarview-icon-margin-start))
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row	--urlbarview-icon-margin-start	max(0px, (var(--urlbarview-rich-search-suggestion-icon-size) - var(--urlbarview-icon-size)) / 2)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row	--urlbarview-icon-size	var(--urlbarview-favicon-size)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row	--urlbarview-row-extra-padding-block	0px
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row	padding	var(--urlbarview-row-gutter)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row-body	flex	auto
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row-body	min-width	0
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row-body-description	max-width	80ch
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row-body-description, .urlbarView-row-body-bottom	font-size	var(--urlbarview-small-font-size)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row-body-description, .urlbarView-row-body-bottom	white-space	normal
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row-body-description:not(:empty) + .urlbarView-row-body-bottom:not(:empty)	margin-block-start	1em
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row-body-top	align-items	baseline
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row-body-top	display	flex
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row-body-top-no-wrap	align-items	baseline
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row-body-top-no-wrap	display	flex
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row-body-top-no-wrap	flex	1 1 calc(100% - var(--urlbarview-url-flex-basis))
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row-body-top-no-wrap	max-width	max-content
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row-body-top-no-wrap	min-width	0
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row-buttons	padding-block	var(--urlbarview-row-extra-padding-block)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row-inner	align-items	center
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row-inner	display	inline-flex
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row-inner	justify-content	start
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="adaptive-history"], [type="history"], [type^="history_"], [type="semantic-history"]) > .urlbarView-row-inner > .urlbarView-favicon	mask-image	url(chrome://browser/skin/urlbar/badge-history.svg#ltr-mask)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="adaptive-history"], [type="history"], [type^="history_"], [type="semantic-history"]) > .urlbarView-row-inner > .urlbarView-favicon:dir(rtl)	mask-image	url(chrome://browser/skin/urlbar/badge-history.svg#rtl-mask)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="adaptive-history"], [type="history"], [type^="history_"], [type="semantic-history"]) > .urlbarView-row-inner > .urlbarView-type-icon	background-image	url(chrome://browser/skin/urlbar/badge-history.svg#ltr-icon)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="adaptive-history"], [type="history"], [type^="history_"], [type="semantic-history"]) > .urlbarView-row-inner > .urlbarView-type-icon:dir(rtl)	background-image	url(chrome://browser/skin/urlbar/badge-history.svg#rtl-icon)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="bookmark"], [type^="bookmark_"]) > .urlbarView-row-inner > .urlbarView-favicon	mask-image	url(chrome://browser/skin/urlbar/badge-bookmark.svg#ltr-mask)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="bookmark"], [type^="bookmark_"]) > .urlbarView-row-inner > .urlbarView-favicon:dir(rtl)	mask-image	url(chrome://browser/skin/urlbar/badge-bookmark.svg#rtl-mask)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="bookmark"], [type^="bookmark_"]) > .urlbarView-row-inner > .urlbarView-type-icon	background-image	url(chrome://browser/skin/urlbar/badge-bookmark.svg#ltr-icon)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="bookmark"], [type^="bookmark_"]) > .urlbarView-row-inner > .urlbarView-type-icon:dir(rtl)	background-image	url(chrome://browser/skin/urlbar/badge-bookmark.svg#rtl-icon)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="remotetab"], [type="switchtab"], [type="tab"], [type^="tab_"]) > .urlbarView-row-inner > .urlbarView-favicon	mask-image	url(chrome://browser/skin/urlbar/badge-tab.svg#ltr-mask)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="remotetab"], [type="switchtab"], [type="tab"], [type^="tab_"]) > .urlbarView-row-inner > .urlbarView-favicon:dir(rtl)	mask-image	url(chrome://browser/skin/urlbar/badge-tab.svg#rtl-mask)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="remotetab"], [type="switchtab"], [type="tab"], [type^="tab_"]) > .urlbarView-row-inner > .urlbarView-type-icon	background-image	url(chrome://browser/skin/urlbar/badge-tab.svg#ltr-icon)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="remotetab"], [type="switchtab"], [type="tab"], [type^="tab_"]) > .urlbarView-row-inner > .urlbarView-type-icon:dir(rtl)	background-image	url(chrome://browser/skin/urlbar/badge-tab.svg#rtl-icon)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) :is(.urlbarView-action, .urlbarView-switchToTab-accessory)	-moz-context-properties	fill, fill-opacity
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) :is(.urlbarView-action, .urlbarView-switchToTab-accessory)	background-position	center
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) :is(.urlbarView-action, .urlbarView-switchToTab-accessory)	background-repeat	no-repeat
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) :is(.urlbarView-action, .urlbarView-switchToTab-accessory)	border	1px solid currentColor
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) :is(.urlbarView-action, .urlbarView-switchToTab-accessory)	border-radius	var(--urlbar-border-radius)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) :is(.urlbarView-action, .urlbarView-switchToTab-accessory)	margin-block	-5px
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) :is(.urlbarView-action, .urlbarView-switchToTab-accessory)	margin-inline-start	8px
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) :is(.urlbarView-action, .urlbarView-switchToTab-accessory)	padding	4px var(--space-medium)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) :is(.urlbarView-action, .urlbarView-switchToTab-accessory).urlbarView-switchToTab	background-image	url("chrome://browser/skin/open-tabs.svg")
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) :is(.urlbarView-action, .urlbarView-switchToTab-accessory).urlbarView-switchToTab	background-position-x	var(--space-medium)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) :is(.urlbarView-action, .urlbarView-switchToTab-accessory).urlbarView-switchToTab	background-size	var(--urlbarview-favicon-size)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) :is(.urlbarView-action, .urlbarView-switchToTab-accessory).urlbarView-switchToTab	padding-inline-start	calc(var(--space-medium) + var(--urlbarview-favicon-size) + var(--space-small))
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) :is(.urlbarView-action, .urlbarView-switchToTab-accessory).urlbarView-switchToTab:dir(rtl)	background-position-x	right var(--space-medium)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) :is(.urlbarView-action, .urlbarView-switchToTab-accessory).urlbarView-tab-group-container	background-color	var(--tab-group-background-color)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) :is(.urlbarView-action, .urlbarView-switchToTab-accessory).urlbarView-tab-group-container	border-color	transparent
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) :is(.urlbarView-action, .urlbarView-switchToTab-accessory).urlbarView-tab-group-container	color	var(--tab-group-text-color)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) :is(.urlbarView-action, .urlbarView-switchToTab-accessory).urlbarView-user-context	background-image	var(--user-context-icon)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) :is(.urlbarView-action, .urlbarView-switchToTab-accessory).urlbarView-user-context	background-size	14px
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) :is(.urlbarView-action, .urlbarView-switchToTab-accessory).urlbarView-user-context	border-color	transparent
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) :is(.urlbarView-action, .urlbarView-switchToTab-accessory).urlbarView-user-context	fill	var(--identity-color)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) :is(.urlbarView-action, .urlbarView-switchToTab-accessory).urlbarView-user-context	padding-inline	4px
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) :is(.urlbarView-action, .urlbarView-switchToTab-accessory).urlbarView-user-context	width	14px
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) :is(.urlbarView-action, .urlbarView-switchToTab-accessory).urlbarView-user-context::before	content	"\00A0"
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:not([has-action], [show-action-text], [restyled-search], [show-action-text]) .urlbarView-action, .urlbarView[action-override] .urlbarView-row[type="switchtab"] .urlbarView-action, .urlbarView-row[type="remotetab"]:is([selected], :hover) .urlbarView-action, .urlbarView-row:is([type="search"], [type="rich-search"], [restyled-search]):not([selected], :hover, [show-action-text]) .urlbarView-action, .urlbarView-row[sponsored]:is([selected], :hover) .urlbarView-action	visibility	collapse
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:not([has-explanation]) .urlbarView-explanation, .urlbarView-row[has-explanation]:not([selected], :hover) .urlbarView-explanation, .urlbarView:not([action-override]) .urlbarView-row[type="switchtab"] .urlbarView-explanation	visibility	collapse
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:not([has-url]) .urlbarView-url, .urlbarView:not([action-override]) .urlbarView-row[type="switchtab"] .urlbarView-url, .urlbarView-row[type="remotetab"]:not([selected], :hover) .urlbarView-url, .urlbarView-row[sponsored]:not([selected], :hover) .urlbarView-url, .urlbarView-row[restyled-search] .urlbarView-url	visibility	collapse
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:not([selected]) .urlbarView-type-icon	fill	var(--link-color)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:not([selected]) > .urlbarView-row-inner > .urlbarView-row-body > :is(.urlbarView-row-body-description, .urlbarView-row-body-bottom)	color	var(--urlbarview-text-color-secondary)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row:not([type="switchtab"]) .urlbarView-switchToTab-accessory, .urlbarView[action-override] .urlbarView-row[type="switchtab"] .urlbarView-switchToTab-accessory	visibility	collapse
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[dynamicType="realtime-flightStatus"] > .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-image-container	border	1px solid color-mix(in srgb, currentColor 10%, transparent)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[dynamicType="realtime-flightStatus"] > .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-image-container	padding	0
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[dynamicType="realtime-market"] > .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-image-container[is-arrow]	border	1px solid color-mix(in srgb, currentColor 10%, transparent)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[dynamicType="realtime-market"] > .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-image-container[is-arrow]	padding	0
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[dynamicType="realtime-sports"] > .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-image-container > .urlbarView-realtime-image	max-height	44px
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[dynamicType="realtime-sports"] > .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-image-container > .urlbarView-realtime-image	width	44px
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[dynamicType="realtime-sports"] > .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-image-container:not([has-team-icon])	border	1px solid color-mix(in srgb, currentColor 10%, transparent)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[dynamicType="realtime-sports"] > .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-image-container:not([has-team-icon])	padding	0
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[dynamicType="realtime-yelpRealtime"] > .urlbarView-realtime-root > .urlbarView-realtime-item > .urlbarView-realtime-image-container > .urlbarView-realtime-image	border-radius	var(--urlbarview-top-pick-icon-border-radius)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[dynamicType^="realtime-"]:not([row-selectable]) > .urlbarView-realtime-root	gap	calc(2 * var(--urlbarview-row-gutter))
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[dynamicType^="realtime-"]:not([row-selectable]) > .urlbarView-realtime-root > .urlbarView-realtime-item	border-radius	var(--urlbarview-row-border-radius)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[has-menu-button] .urlbarView-explanation	margin-inline-end	0
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[pinned] > .urlbarView-row-inner > .urlbarView-favicon	mask-image	url(chrome://browser/skin/urlbar/badge-pin.svg#ltr-mask)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[pinned] > .urlbarView-row-inner > .urlbarView-favicon:dir(rtl)	mask-image	url(chrome://browser/skin/urlbar/badge-pin.svg#rtl-mask)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[pinned] > .urlbarView-row-inner > .urlbarView-type-icon	background-image	url(chrome://browser/skin/urlbar/badge-pin.svg#ltr-icon)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[pinned] > .urlbarView-row-inner > .urlbarView-type-icon:dir(rtl)	background-image	url(chrome://browser/skin/urlbar/badge-pin.svg#rtl-icon)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[selected] :is(.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) :is(.urlbarView-action, .urlbarView-switchToTab-accessory).urlbarView-user-context)	fill	currentColor
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[source="actions"] > .urlbarView-row-inner > .urlbarView-favicon, #urlbar-engine-one-off-item-actions	-moz-context-properties	fill, fill-opacity
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[source="actions"] > .urlbarView-row-inner > .urlbarView-favicon, #urlbar-engine-one-off-item-actions	fill	currentColor
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[source="actions"] > .urlbarView-row-inner > .urlbarView-favicon, #urlbar-engine-one-off-item-actions	fill-opacity	var(--urlbar-icon-fill-opacity)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[source="actions"] > .urlbarView-row-inner > .urlbarView-favicon, #urlbar-engine-one-off-item-actions	list-style-image	url("chrome://browser/skin/lightning-bolt.svg")
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[source="bookmarks"] > .urlbarView-row-inner > .urlbarView-favicon, #urlbar-engine-one-off-item-bookmarks	-moz-context-properties	fill, fill-opacity
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[source="bookmarks"] > .urlbarView-row-inner > .urlbarView-favicon, #urlbar-engine-one-off-item-bookmarks	fill	var(--toolbarbutton-icon-fill-attention)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[source="bookmarks"] > .urlbarView-row-inner > .urlbarView-favicon, #urlbar-engine-one-off-item-bookmarks	fill-opacity	1
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[source="bookmarks"] > .urlbarView-row-inner > .urlbarView-favicon, #urlbar-engine-one-off-item-bookmarks	list-style-image	url("chrome://browser/skin/bookmark.svg")
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[source="bookmarks"][selected] > .urlbarView-row-inner > .urlbarView-favicon, #urlbar-engine-one-off-item-bookmarks[selected]	fill	currentColor
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[source="bookmarks"][selected] > .urlbarView-row-inner > .urlbarView-favicon, #urlbar-engine-one-off-item-bookmarks[selected]	fill-opacity	var(--urlbar-icon-fill-opacity)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[source="history"] > .urlbarView-row-inner > .urlbarView-favicon, #urlbar-engine-one-off-item-history	-moz-context-properties	fill, fill-opacity
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[source="history"] > .urlbarView-row-inner > .urlbarView-favicon, #urlbar-engine-one-off-item-history	fill	currentColor
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[source="history"] > .urlbarView-row-inner > .urlbarView-favicon, #urlbar-engine-one-off-item-history	fill-opacity	var(--urlbar-icon-fill-opacity)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[source="history"] > .urlbarView-row-inner > .urlbarView-favicon, #urlbar-engine-one-off-item-history	list-style-image	url("chrome://browser/skin/history.svg")
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[source="tabs"] > .urlbarView-row-inner > .urlbarView-favicon, #urlbar-engine-one-off-item-tabs	-moz-context-properties	fill, fill-opacity
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[source="tabs"] > .urlbarView-row-inner > .urlbarView-favicon, #urlbar-engine-one-off-item-tabs	fill	currentColor
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[source="tabs"] > .urlbarView-row-inner > .urlbarView-favicon, #urlbar-engine-one-off-item-tabs	fill-opacity	var(--urlbar-icon-fill-opacity)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[source="tabs"] > .urlbarView-row-inner > .urlbarView-favicon, #urlbar-engine-one-off-item-tabs	list-style-image	url("chrome://browser/skin/tab.svg")
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[sponsored]:not([selected]) .urlbarView-action	color	var(--text-color-deemphasized)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[tail-suggestion] .urlbarView-tail-prefix	display	inline-flex
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[tail-suggestion] > .urlbarView-row-inner > .urlbarView-favicon	visibility	hidden
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[tip-type="realtime_opt_in"]	background-clip	content-box
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[tip-type="realtime_opt_in"]	background-color	color-mix(in srgb, var(--button-background-color) 30%, transparent)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[tip-type="realtime_opt_in"]	border-radius	var(--border-radius-medium)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[tip-type="realtime_opt_in"]	color	var(--button-text-color)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[tip-type="realtime_opt_in"]	margin-block	var(--urlbarview-row-padding-block) calc(5 * var(--urlbarview-row-padding-block))
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[tip-type="realtime_opt_in"]	padding-block	0
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[tip-type="realtime_opt_in"] > .urlbarView-row-inner	padding	0
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[tip-type="realtime_opt_in"] > .urlbarView-row-inner > .urlbarView-favicon	align-self	stretch
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[tip-type="realtime_opt_in"] > .urlbarView-row-inner > .urlbarView-favicon	background-color	currentColor
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[tip-type="realtime_opt_in"] > .urlbarView-row-inner > .urlbarView-favicon	border-end-start-radius	var(--border-radius-medium)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[tip-type="realtime_opt_in"] > .urlbarView-row-inner > .urlbarView-favicon	border-start-start-radius	var(--border-radius-medium)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[tip-type="realtime_opt_in"] > .urlbarView-row-inner > .urlbarView-favicon	fill	currentColor
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[tip-type="realtime_opt_in"] > .urlbarView-row-inner > .urlbarView-favicon	flex-basis	98px
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[tip-type="realtime_opt_in"] > .urlbarView-row-inner > .urlbarView-favicon	height	auto
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[tip-type="realtime_opt_in"] > .urlbarView-row-inner > .urlbarView-favicon	margin-inline	0
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[tip-type="realtime_opt_in"] > .urlbarView-row-inner > .urlbarView-favicon	width	98px
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[tip-type="realtime_opt_in"] > .urlbarView-row-inner > .urlbarView-row-body	padding	var(--space-xlarge)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[tip-type="realtime_opt_in"] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > .urlbarView-title	font-weight	var(--font-weight-heading)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[top-pick-type="large"]	--urlbarview-icon-border-radius	var(--urlbarview-top-pick-icon-border-radius)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[top-pick-type="large"]	--urlbarview-icon-size	var(--urlbarview-top-pick-icon-size)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[top-pick-type="small"]	--urlbarview-icon-border-radius	var(--urlbarview-rich-search-suggestion-icon-border-radius)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[top-pick-type="small"]	--urlbarview-icon-size	var(--urlbarview-rich-search-suggestion-icon-size)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type$="_amo"]	--urlbarview-icon-border-radius	0
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type$="_amo"]	--urlbarview-icon-margin-end	var(--urlbarview-icon-margin-end-base)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type$="_amo"]	--urlbarview-icon-margin-start	0
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type$="_amo"]	--urlbarview-icon-size	24px
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type$="_amo"] > .urlbarView-row-inner > .urlbarView-favicon	background-color	var(--urlbar-box-background-color-focus)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type$="_amo"] > .urlbarView-row-inner > .urlbarView-favicon	border-radius	var(--urlbarview-top-pick-icon-border-radius)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type$="_amo"] > .urlbarView-row-inner > .urlbarView-favicon	color	var(--urlbar-box-text-color-focus)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type$="_amo"] > .urlbarView-row-inner > .urlbarView-favicon	padding	calc((var(--urlbarview-top-pick-icon-size) - 24px) / 2)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type$="_amo"]:is([selected], :hover) > .urlbarView-row-inner > .urlbarView-favicon	background-color	var(--urlbarview-result-button-selected-background-color)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type$="_important_dates"]	--urlbarview-icon-border-radius	0
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type$="_important_dates"]	--urlbarview-icon-size	24px
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type="adaptive-history"] > .urlbarView-row-inner > .urlbarView-type-icon::before	content	"A"
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type="rich-search"]	--urlbarview-icon-border-radius	var(--urlbarview-rich-search-suggestion-icon-border-radius)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type="rich-search"]	--urlbarview-icon-size	var(--urlbarview-rich-search-suggestion-icon-size)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type="semantic-history"] > .urlbarView-row-inner > .urlbarView-type-icon::before	content	"S"
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type="tabtosearch"]:not([selected]) > .urlbarView-row-inner > .urlbarView-favicon	-moz-context-properties	fill
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type="tabtosearch"]:not([selected]) > .urlbarView-row-inner > .urlbarView-favicon	color	var(--link-color)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type="tip"]	background-clip	padding-box
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type="tip"][tip-type="dismissalAcknowledgment"]	--urlbarview-icon-size	var(--urlbarview-rich-search-suggestion-icon-size)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type] > .urlbarView-row-inner > .urlbarView-type-icon::before	align-items	center
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type] > .urlbarView-row-inner > .urlbarView-type-icon::before	background-color	var(--button-background-color)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type] > .urlbarView-row-inner > .urlbarView-type-icon::before	border-radius	var(--border-radius-circle)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type] > .urlbarView-row-inner > .urlbarView-type-icon::before	color	var(--button-text-color)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type] > .urlbarView-row-inner > .urlbarView-type-icon::before	display	flex
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type] > .urlbarView-row-inner > .urlbarView-type-icon::before	font-size	10px
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type] > .urlbarView-row-inner > .urlbarView-type-icon::before	height	var(--icon-size-xsmall)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type] > .urlbarView-row-inner > .urlbarView-type-icon::before	justify-content	center
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type] > .urlbarView-row-inner > .urlbarView-type-icon::before	position	absolute
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-row[type] > .urlbarView-row-inner > .urlbarView-type-icon::before	width	var(--icon-size-xsmall)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-title	flex	1
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-url	flex	100 1 var(--urlbarview-url-flex-basis)
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-url	max-width	max-content
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-url	min-width	0
+browser window	browser/themes/shared/urlbar/view-nova.css	.urlbarView-url[overflow] ~ .urlbarView-explanation > .urlbarView-explanation-bookmarked::before, .urlbarView-url[overflow] ~ .urlbarView-explanation > .urlbarView-explanation-last-visited::before, .urlbarView-explanation > .urlbarView-explanation-bookmarked:not(:empty) + .urlbarView-explanation-last-visited::before	opacity	var(--opacity-deemphasized-strong)
+browser window	browser/themes/shared/urlbar/view-nova.css	:is(.urlbarView-row:not([has-url], [has-action], [restyled-search], [show-action-text]) .urlbarView-title-separator, .urlbarView:not([action-override]) .urlbarView-row[type="switchtab"] .urlbarView-title-separator, .urlbarView-row[type="remotetab"]:not([selected], :hover) .urlbarView-title-separator, .urlbarView-row:is([type="search"], [type="rich-search"], [restyled-search]):not([selected], :hover, [show-action-text]) .urlbarView-title-separator, .urlbarView-row[type="clipboard"] .urlbarView-title-separator, .urlbarView-title:empty + .urlbarView-tags:empty + .urlbarView-title-separator)::before	content	var(--urlbarview-separator-char-hidden)
+browser window	browser/themes/shared/urlbar/view-nova.css	:is(.urlbarView-row:not([has-url], [has-action], [restyled-search], [show-action-text]) .urlbarView-title-separator, .urlbarView:not([action-override]) .urlbarView-row[type="switchtab"] .urlbarView-title-separator, .urlbarView-row[type="remotetab"]:not([selected], :hover) .urlbarView-title-separator, .urlbarView-row:is([type="search"], [type="rich-search"], [restyled-search]):not([selected], :hover, [show-action-text]) .urlbarView-title-separator, .urlbarView-row[type="clipboard"] .urlbarView-title-separator, .urlbarView-title:empty + .urlbarView-tags:empty + .urlbarView-title-separator)::before	margin	0
+browser window	browser/themes/shared/urlbar/view-nova.css	:is(:host, :root)[uidensity="compact"]	--urlbarview-row-gutter	var(--space-xxsmall)
+browser window	browser/themes/shared/urlbar/view-nova.css	:root	--urlbarview-favicon-mask-position	calc((var(--urlbarview-favicon-size) - var(--urlbarview-favicon-mask-size)) / 2)
+browser window	browser/themes/shared/urlbar/view-nova.css	:root	--urlbarview-favicon-mask-size	24px
+browser window	browser/themes/shared/urlbar/view-nova.css	:root	--urlbarview-icon-margin-end-base	calc(var(--urlbar-icon-padding) + var(--identity-box-margin-inline))
+browser window	browser/themes/shared/urlbar/view-nova.css	:root	--urlbarview-padding	calc(var(--space-large) - var(--urlbarview-row-gutter))
+browser window	browser/themes/shared/urlbar/view-nova.css	:root	--urlbarview-rich-search-suggestion-icon-border-radius	var(--border-radius-small)
+browser window	browser/themes/shared/urlbar/view-nova.css	:root	--urlbarview-rich-search-suggestion-icon-size	28px
+browser window	browser/themes/shared/urlbar/view-nova.css	:root	--urlbarview-row-border-radius	var(--urlbarview-border-radius)
+browser window	browser/themes/shared/urlbar/view-nova.css	:root	--urlbarview-separator-char-hidden	"" / "—"
+browser window	browser/themes/shared/urlbar/view-nova.css	:root	--urlbarview-top-pick-icon-border-radius	calc( var(--urlbarview-row-border-radius) - min(var(--urlbarview-row-padding-block), var(--urlbarview-row-padding-inline)) )
+browser window	browser/themes/shared/urlbar/view-nova.css	:root	--urlbarview-top-pick-icon-size	58px
+browser window	browser/themes/shared/urlbar/view-nova.css	:root	--urlbarview-url-flex-basis	30%
+browser window	browser/themes/shared/urlbar/view-nova.css	:root:not([uidensity="compact"]) :is(.urlbarView-realtime-root > .urlbarView-realtime-item)	padding	var(--urlbarview-row-padding-inline)
+browser window	browser/themes/shared/urlbar/view-nova.css	:root[uidensity="touch"] .urlbarView-row[type="rich-search"]	--urlbarview-row-extra-padding-block	4px
+browser window	browser/themes/shared/urlbar/view-nova.css	:root[uidensity="touch"] :is(.urlbarView-row:not([type="tip"], [type="dynamic"]))	--urlbarview-row-extra-padding-block	11px
+browser window	browser/themes/shared/urlbar/view-nova.css	:where(.urlbar:not([noresults])) > .urlbarView	padding-block-start	var(--urlbarview-padding)
+browser window	browser/themes/shared/urlbar/view-nova.css	:where(:root[uidensity="compact"]) :is(:where(.urlbar:not([noresults])) > .urlbarView)	padding	var(--urlbarview-padding)
+browser window	browser/themes/shared/usercontext/container-editor.css	.container-editor .color-swatches .userContext-icon	background-color	var(--identity-color)
+browser window	browser/themes/shared/usercontext/container-editor.css	.container-editor .color-swatches .userContext-icon	background-image	none
+browser window	browser/themes/shared/usercontext/container-editor.css	.container-editor .color-swatches .userContext-icon	block-size	var(--size-item-medium)
+browser window	browser/themes/shared/usercontext/container-editor.css	.container-editor .color-swatches .userContext-icon	border-radius	var(--border-radius-circle)
+browser window	browser/themes/shared/usercontext/container-editor.css	.container-editor .color-swatches .userContext-icon	inline-size	var(--size-item-medium)
+browser window	browser/themes/shared/usercontext/container-editor.css	.container-editor .color-swatches .userContext-icon	margin	auto
+browser window	toolkit/themes/shared/design-system/dist/tokens-platform.css	:root:is([theme-in-app], :not([lwtheme]))	--button-border-color	var(--color-accent-primary)
+browser window	toolkit/themes/shared/design-system/dist/tokens-platform.css	:root:is([theme-in-app], :not([lwtheme]))	--info-bar-border-color	light-dark(var(--color-violet-desaturated-20), var(--color-gray-60))
+browser window	toolkit/themes/shared/design-system/dist/tokens-platform.css	:root:is([theme-in-app], :not([lwtheme]))	--text-color	light-dark(var(--color-violet-desaturated-90), var(--color-violet-desaturated-0))
+browser window	toolkit/themes/shared/design-system/dist/tokens-platform.css	:root:is([theme-in-app], :not([lwtheme]))	--toolbar-field-border-color-focus	var(--focus-outline-color)
+browser window	toolkit/themes/shared/design-system/dist/tokens-platform.css	:root:is([theme-in-app], :not([lwtheme]))	--toolbox-background-gradient	linear-gradient( 96deg, color-mix(var(--toolbox-background-gradient-leading) 50%, transparent) 39.84%, color-mix(var(--toolbox-background-gradient-trailing) 50%, transparent) 101.72% )
+browser window	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--border-radius-xlarge	24px
+browser window	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-05	#f7f6fb
+browser window	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-10	#efedf2
+browser window	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-15	#e3e2e7
+browser window	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-25	#c7c6cb
+browser window	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-35	#a6a4a9
+browser window	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-40	#949297
+browser window	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-45	#817f84
+browser window	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-55	#515054
+browser window	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-65	#312f33
+browser window	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-75	#1d1b1f
+browser window	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-85	#131215
+browser window	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-0	#f2f0f8
+browser window	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-10	#e7e1f8
+browser window	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-20	#d2c8ec
+browser window	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-30	#b6aad9
+browser window	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-40	#9687c0
+browser window	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-50	#75669f
+browser window	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-60	#584a7d
+browser window	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-70	#3e315f
+browser window	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-80	#281d44
+browser window	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-90	#180e30
+browser window	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--icon-color-accent-primary-desaturated	CanvasText
+browser window	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--page-main-content-width	664px
+browser window	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--toolbox-background-gradient	image(transparent)
+browser window	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--toolbox-background-gradient-leading	Canvas
+browser window	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--toolbox-background-gradient-trailing	Canvas
+browser window	toolkit/themes/shared/design-system/src/panel.css	:root[uidensity="compact"]	--panel-border-radius	calc(var(--panel-menuitem-border-radius) + var(--panel-menuitem-margin-inline))
+browser window	toolkit/themes/shared/design-system/src/panel.css	:root[uidensity="compact"]	--panel-menuitem-border-radius	calc((var(--icon-size) + 2 * var(--panel-menuitem-padding-block)) / 2)
+url-prefix("chrome://browser/content/sidebar/")	browser/components/sidebar/sidebar-customize.css	moz-checkbox:is(#expand-on-hover, #hide-sidebar)	margin-block-start	var(--space-small)
+url-prefix("chrome://browser/content/sidebar/")	browser/components/sidebar/sidebar-opentabs.css	.pinned-tabs moz-button.selected.inactive::part(button)	--tab-border-color-accent	linear-gradient( 96deg, color-mix(in srgb, var(--color-violet-30) 60%, transparent) 20.68%, color-mix(in srgb, light-dark(var(--color-orange-30), var(--color-violet-50)) 60%, transparent) 79.34% )
+url-prefix("chrome://browser/content/sidebar/")	browser/components/sidebar/sidebar-opentabs.css	.pinned-tabs moz-button.selected.inactive::part(button)	outline-color	color-mix(in srgb, var(--tab-border-color-selected) 60%, transparent)
+url-prefix("chrome://browser/content/sidebar/")	browser/components/sidebar/sidebar-opentabs.css	.pinned-tabs moz-button.selected::part(button)	background	var(--tab-border-color-accent) border-box border-area, var(--tab-background-color-selected) padding-box
+url-prefix("chrome://browser/content/sidebar/")	browser/components/sidebar/sidebar-opentabs.css	.pinned-tabs moz-button.selected::part(button)	border	1px solid transparent
+url-prefix("chrome://browser/content/sidebar/")	browser/components/sidebar/sidebar-opentabs.css	.pinned-tabs moz-button.selected::part(button)	color	var(--tab-text-color-selected)
+url-prefix("chrome://browser/content/sidebar/")	browser/components/sidebar/sidebar-opentabs.css	.pinned-tabs moz-button.selected::part(button)	outline	1px solid var(--tab-border-color-selected)
+url-prefix("chrome://browser/content/sidebar/")	browser/components/sidebar/sidebar-opentabs.css	.pinned-tabs moz-button.selected::part(button)	outline-offset	-1px
+url-prefix("chrome://browser/content/sidebar/")	browser/components/sidebar/sidebar-opentabs.css	.pinned-tabs moz-button::part(button)	border-color	transparent
+url-prefix("chrome://browser/content/sidebar/")	browser/components/sidebar/sidebar.css	.sidebar-panel	padding-block-start	var(--space-small)
+url-prefix("chrome://browser/content/sidebar/")	browser/components/sidebar/sidebar.css	moz-card	--card-background-color	transparent
+url-prefix("chrome://browser/content/sidebar/")	browser/components/sidebar/sidebar.css	moz-card .notabs	color	var(--text-color-deemphasized)
+url-prefix("chrome://browser/content/sidebar/")	browser/components/sidebar/sidebar.css	moz-card .notabs	padding-inline	var(--space-small)
+url-prefix("chrome://browser/content/sidebar/")	browser/components/sidebar/sidebar.css	moz-card::part(moz-card-heading-wrapper)	padding-inline	var(--space-small)
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-platform.css	:root:is([theme-in-app], :not([lwtheme]))	--button-border-color	var(--color-accent-primary)
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-platform.css	:root:is([theme-in-app], :not([lwtheme]))	--info-bar-border-color	light-dark(var(--color-violet-desaturated-20), var(--color-gray-60))
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-platform.css	:root:is([theme-in-app], :not([lwtheme]))	--text-color	light-dark(var(--color-violet-desaturated-90), var(--color-violet-desaturated-0))
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-platform.css	:root:is([theme-in-app], :not([lwtheme]))	--toolbar-field-border-color-focus	var(--focus-outline-color)
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-platform.css	:root:is([theme-in-app], :not([lwtheme]))	--toolbox-background-gradient	linear-gradient( 96deg, color-mix(var(--toolbox-background-gradient-leading) 50%, transparent) 39.84%, color-mix(var(--toolbox-background-gradient-trailing) 50%, transparent) 101.72% )
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--border-radius-xlarge	24px
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-05	#f7f6fb
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-10	#efedf2
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-15	#e3e2e7
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-25	#c7c6cb
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-35	#a6a4a9
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-40	#949297
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-45	#817f84
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-55	#515054
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-65	#312f33
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-75	#1d1b1f
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-gray-85	#131215
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-0	#f2f0f8
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-10	#e7e1f8
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-20	#d2c8ec
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-30	#b6aad9
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-40	#9687c0
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-50	#75669f
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-60	#584a7d
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-70	#3e315f
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-80	#281d44
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--color-violet-desaturated-90	#180e30
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--icon-color-accent-primary-desaturated	CanvasText
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--page-main-content-width	664px
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--toolbox-background-gradient	image(transparent)
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--toolbox-background-gradient-leading	Canvas
+url-prefix("chrome://browser/content/sidebar/")	toolkit/themes/shared/design-system/dist/tokens-shared.css	:root	--toolbox-background-gradient-trailing	Canvas
+
+# through ::part(), which user style sheets ignore: not written (document, file, selector, property)
+browser window	browser/components/contextualidentity/content/container-select.css	panel-item[icon]::part(button)	fill
+browser window	browser/themes/shared/urlbar.css	.searchmode-switcher-panel-list > panel-item::part(button)	border-radius
+browser window	browser/themes/shared/urlbar.css	.searchmode-switcher-panel-list > panel-item::part(button)	margin
+browser window	browser/themes/shared/urlbar.css	.searchmode-switcher-panel-list > panel-item::part(button)	padding-block
+browser window	browser/themes/shared/urlbar.css	.searchmode-switcher-panel-list > panel-item::part(button)	padding-inline-start
+url-prefix("chrome://browser/content/sidebar/")	browser/components/sidebar/sidebar-customize.css	moz-fieldset::part(inputs)	background-color
+url-prefix("chrome://browser/content/sidebar/")	browser/components/sidebar/sidebar-customize.css	moz-fieldset::part(inputs)	border
+url-prefix("chrome://browser/content/sidebar/")	browser/components/sidebar/sidebar.css	moz-card::part(summary)	padding-block
