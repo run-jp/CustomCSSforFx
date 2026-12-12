@@ -25,6 +25,14 @@
     opacity: unset !important;
   }
 
+  /* vertical tabs: the toolbars have no background of their own, the window's shows through */
+  @media -moz-pref("sidebar.verticalTabs") {
+    :where(.browser-toolbar:not(.browser-titlebar), #PersonalToolbar.browser-titlebar) {
+      background-color: transparent !important;
+      color: inherit !important;
+    }
+  }
+
   /* the all-tabs list item of a container tab: the generated file unsets the end padding only
      Nova gives it, which also drops the padding of .subviewbutton it has without Nova */
   .all-tabs-item > toolbarbutton.all-tabs-container-indicator {
@@ -500,13 +508,10 @@ toolbarbutton.subviewbutton:not(.subviewbutton-iconic, .bookmark-item, .toolbarb
    and the tab is as tall as the other tabs */
 #tabbrowser-tabs tab-split-view-wrapper .tabbrowser-tab {
   margin: 0 !important;
-  padding: 0 !important;
+  padding-block: 0 !important;
 
   > .tab-stack {
     padding-inline: 0 !important;
-  }
-  .tab-background {
-    min-height: auto !important;
   }
   .tab-label-container {
     height: auto !important;
@@ -527,6 +532,53 @@ toolbarbutton.subviewbutton:not(.subviewbutton-iconic, .bookmark-item, .toolbarb
   &:last-child .tab-background {
     margin-inline-start: 0 !important;
   }
+}
+
+/* tabs in a split view, where the options for the tabs may set other values: the height of the other
+   tabs, the space at the sides of the tab and the line between the two tabs, which is a border of
+   the tab and not of its content. The collapsed strip's wrapper is as wide as the strip allows */
+:where(#tabbrowser-tabs tab-split-view-wrapper .tabbrowser-tab) {
+  padding-inline: 0 !important;
+
+  > :where(.tab-stack) {
+    border-style: none !important;
+  }
+}
+:where(#tabbrowser-tabs tab-split-view-wrapper .tabbrowser-tab .tab-background) {
+  min-height: var(--tab-min-height) !important;
+}
+:where(#tabbrowser-tabs[orient="horizontal"] tab-split-view-wrapper .tabbrowser-tab) {
+  padding-inline: var(--split-view-tab-padding-inline) !important;
+}
+:where(#tabbrowser-tabs tab-split-view-wrapper .tabbrowser-tab:last-child) {
+  border-inline-start: 1px solid transparent !important;
+}
+:where(#tabbrowser-tabs tab-split-view-wrapper:not([hasactivetab]) .tabbrowser-tab:last-child) {
+  border-inline-start-color: var(--toolbarbutton-icon-fill) !important;
+}
+:where(#tabbrowser-tabs[orient="vertical"]:not([expanded]), :root[sidebar-expand-on-hover] #tabbrowser-tabs[orient="vertical"][expanded]) {
+  :where(tab-split-view-wrapper:not([hasactivetab]) .tabbrowser-tab:first-child) {
+    border-block-end: 1px solid var(--toolbarbutton-icon-fill) !important;
+  }
+  :where(tab-split-view-wrapper .tabbrowser-tab:last-child) {
+    border-inline-start-style: none !important;
+  }
+}
+@container vertical-tabs-container (max-width: 210px) {
+  :where(#tabbrowser-tabs[orient="vertical"][expanded] tab-split-view-wrapper:not([hasactivetab]) .tabbrowser-tab:first-child) {
+    border-block-end: 1px solid var(--toolbarbutton-icon-fill) !important;
+  }
+  :where(#tabbrowser-tabs[orient="vertical"][expanded] tab-split-view-wrapper .tabbrowser-tab:last-child) {
+    border-inline-start-style: none !important;
+  }
+}
+:where(#tabbrowser-tabs[orient="vertical"]:not([expanded]) tab-split-view-wrapper) {
+  align-self: auto !important;
+}
+
+/* compact density: the space above and below the text of the menu items in the panels */
+:where(:root[uidensity="compact"]) {
+  --panel-menuitem-padding-block: 4px !important;
 }
 
 /* findbar: the disabled previous and next buttons dim only their icon */
@@ -618,6 +670,25 @@ link[href$="/infobar.css"] ~ .container {
    which keeps its width (28px tabs + 2 * 7px) */
 :where(:root[uidensity="compact"] #tabbrowser-tabs[orient="vertical"]:not([expanded]) tab-split-view-wrapper) {
   --tab-margin-inline-inner: 9px !important;
+}
+
+/* space at the edges of the window: the toolbar's padding in the navigation bar, none in the tab
+   strip */
+@media -moz-pref("browser.nova.enabled") {
+  :where(#nav-bar) {
+    --toolbar-start-edge-padding: var(--toolbar-padding-inline) !important;
+    --toolbar-end-edge-padding: var(--toolbar-padding-inline) !important;
+  }
+  :where(#TabsToolbar) {
+    --toolbar-edge-padding: 0px !important;
+  }
+  /* the last button keeps the outer padding of all toolbar buttons */
+  :where(#TabsToolbar .toolbarbutton-1) {
+    --toolbar-edge-padding: var(--toolbarbutton-padding-outer) !important;
+  }
+  :where(:root[sizemode="normal"]:not([customtitlebar]) #TabsToolbar) {
+    padding-inline-start: 0 !important;
+  }
 }
 
 /* new sidebar: the header is one box with the panel below it, as in Firefox 156, where it was a part
