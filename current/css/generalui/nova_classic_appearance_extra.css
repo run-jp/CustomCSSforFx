@@ -293,6 +293,11 @@
   :where(#userContext-icons) {
     cursor: inherit !important;
   }
+  /* the color swatches of the container editor: the round corners moz-visual-picker-item gives
+     the image (::slotted(), which the generated border-radius: unset beats) */
+  .container-editor .color-swatches .swatch > .userContext-icon {
+    border-radius: var(--visual-picker-item-child-border-radius) !important;
+  }
   /* customize mode: the density menu as without Nova (Firefox's script hides it and shows a
      link to the settings page instead) */
   #customization-uidensity-button[hidden] {
