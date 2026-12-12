@@ -450,6 +450,53 @@
     --focus-outline-offset: 0 !important;
     --border-radius-xsmall: 0 !important;
   }
+  /* the dialogs: no border, the larger space inside */
+  dialog, .dialogBox {
+    --dialog-border-color: transparent !important;
+    --dialog-padding: var(--space-xlarge) !important;
+  }
+  /* groups with a heading: the small space below the heading or the description */
+  :is(legend, .description) ~ #inputs {
+    margin-top: var(--space-small) !important;
+  }
+  /* the message below the switch that blocks the AI features */
+  #aiBlockedMessage {
+    margin: var(--space-medium) calc(-1 * var(--space-large)) calc(-1 * var(--space-large)) !important;
+    border-block-start-color: var(--message-bar-border-color) !important;
+  }
+}
+
+/* the menus of the pages: the border without Nova */
+@-moz-document url-prefix("about:"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+  @media not ((forced-colors) or (prefers-contrast)) {
+    panel-list:not([inxulpanel]) {
+      --panel-list-border-color: light-dark(#bac2ca, #5b5b66) !important;
+    }
+  }
+}
+
+@-moz-document url-prefix("about:logins") {
+  :root {
+    --logins-dialog-border: 1px solid var(--card-border-color) !important;
+  }
+}
+
+@-moz-document url-prefix("about:networking") {
+  @media not ((forced-colors) or (prefers-contrast)) {
+    progress {
+      border-color: #8f8f9d !important;
+    }
+  }
+}
+
+/* the warnings at the top of the add-ons page: no space around them */
+@-moz-document url-prefix("about:addons") {
+  global-warnings {
+    margin-block: 0 !important;
+  }
+  message-bar-stack {
+    margin-block-start: 0 !important;
+  }
 }
 
 /* private windows: the light banner and the cyan promotion button of Firefox 156 */
@@ -484,12 +531,6 @@
   /* browser/themes/shared/sanitizeDialog_v2.css */
   :where(#sanitizeEverythingWarningBox) {
     border: 1px solid var(--border-color, light-dark(#8f8f9d, ThreeDDarkShadow)) !important; /* 1px solid var(--border-color, ThreeDDarkShadow) */
-  }
-}
-@-moz-document url-prefix("about:"), url-prefix("chrome://browser/content/preferences/dialogs/"), url("chrome://browser/content/sanitize_v2.xhtml") {
-  /* toolkit/themes/shared/tree/tree.css */
-  :where(.tree-columnpicker-button) {
-    box-shadow: inset 0 -1px #8f8f9d !important; /* inset 0 -1px ThreeDLightShadow */
   }
 }
 /* syscolors.py: end */
