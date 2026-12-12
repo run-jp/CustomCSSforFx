@@ -486,8 +486,9 @@ toolbarbutton.subviewbutton:not(.subviewbutton-iconic, .bookmark-item, .toolbarb
 }
 
 /* tabs in a split view: the tab fills the wrapper (no tab-strip inset), the background has the
-   small outer space on each side while the wrapper has the selected tab, and the tab is as tall
-   as the other tabs */
+   small outer space on each side (as in Firefox 156 also while the wrapper has no selected tab;
+   not in the collapsed vertical tab strip),
+   and the tab is as tall as the other tabs */
 #tabbrowser-tabs tab-split-view-wrapper .tabbrowser-tab {
   margin-block: 0 !important;
   padding-block: 0 !important;
@@ -502,15 +503,15 @@ toolbarbutton.subviewbutton:not(.subviewbutton-iconic, .bookmark-item, .toolbarb
     height: auto !important;
   }
 }
-#tabbrowser-tabs tab-split-view-wrapper[hasactivetab] .tabbrowser-tab .tab-background {
+#tabbrowser-tabs:not([orient="vertical"]:not([expanded])) tab-split-view-wrapper .tabbrowser-tab .tab-background {
   margin-inline: var(--space-xxsmall) !important;
 }
-:root:not([sidebar-expand-on-hover]) #tabbrowser-tabs[orient="vertical"][expanded] tab-split-view-wrapper[hasactivetab] .tabbrowser-tab:first-child .tab-background {
+:root:not([sidebar-expand-on-hover]) #tabbrowser-tabs[orient="vertical"][expanded] tab-split-view-wrapper .tabbrowser-tab:first-child .tab-background {
   @container vertical-tabs-container (min-width: 211px) {
     margin-inline-end: 0 !important;
   }
 }
-#tabbrowser-tabs[orient="horizontal"] tab-split-view-wrapper[hasactivetab] .tabbrowser-tab {
+#tabbrowser-tabs[orient="horizontal"] tab-split-view-wrapper .tabbrowser-tab {
   &:first-child .tab-background {
     margin-inline-end: 0 !important;
   }
