@@ -405,8 +405,8 @@ return (async () => {
 
 
 def cmd_run(a):
-    """Run any chrome JS (w = browser window, g = gBrowser, sleep(ms)), then capture a screen rectangle
-    (for trying a new scene). --pref name=value adds prefs for this run only (value as in user.js:
+    """Run any chrome JS (w = browser window, g = gBrowser, sleep(ms)), then --content-js in the page
+    of the selected tab, then capture a screen rectangle (for trying a new scene). --pref name=value adds prefs for this run only (value as in user.js:
     true, 3, "text"); user.js and prefs.js are put back afterwards."""
     saved = None
     if a.pref:
@@ -423,6 +423,13 @@ def cmd_run(a):
             mn.timeout(a.timeout + 10)
         time.sleep(2)
         show(mn.js('w.focus();\n' + a.js))
+        if a.content_js:
+            # the page of the selected tab (pages in a content process, such as the PDF viewer)
+            mn.send('Marionette:SetContext', {'value': 'content'})
+            try:
+                show(mn.raw(a.content_js))
+            finally:
+                mn.send('Marionette:SetContext', {'value': 'chrome'})
         time.sleep(a.wait)
         V.save_zoom(out(a.name), a.x, a.y, a.w, a.h, a.scale)
     finally:
@@ -885,6 +892,7 @@ command('findbar', cmd_findbar)
 command('addons', cmd_addons)
 p = command('run', cmd_run)
 p.add_argument('--js', default='return 1')
+p.add_argument('--content-js', default='', help='JS run after --js in the page of the selected tab; its result is printed')
 p.add_argument('--timeout', type=int, default=0, help='seconds the script may run (default: 90 s for the script, 30 s for its reply)')
 p.add_argument('--pref', action='append', default=[], help='name=value pref for this run only (repeat the flag)')
 for k, v in (('x', 0), ('y', 0), ('w', 700), ('h', 30), ('scale', 3), ('wait', 1)):

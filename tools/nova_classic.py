@@ -283,7 +283,8 @@ def documents(tree, target):
             ('url-prefix("about:addons")', brand + ['toolkit/mozapps/extensions/content/aboutaddons.css']),
             ('url-prefix("about:privatebrowsing")', brand + under('browser/themes/shared/privatebrowsing/')),
             ('url-prefix("about:firefoxview")', brand + ['browser/components/firefoxview/firefoxview.css']),
-            (PDFJS_GUARD, [PDFJS])]
+            # the PDF viewer: viewer.css imports tokens-brand.css when pdfjs.enableNova is true
+            (PDFJS_GUARD, [SHARED, BRAND, PDFJS])]
 
 
 # Address bar results. Without Nova a result row is
@@ -763,18 +764,58 @@ def generate(decls, layers):
     classic = {(family(d.file), k) for d in decls if d.nova is not True
                for x in d.sel for k in subjects(x) if strong(k)}
     own_vars = {d.prop for d in decls if d.nova is not True and d.prop.startswith('--')}
+    # the PDF viewer is a page of HTML elements whose style sheet is viewer.css alone: a property
+    # only Nova sets there, on an element no rule of viewer.css sets it on without Nova, takes the
+    # value of the built-in style sheets (revert) as without Nova. A rule without Nova counts when
+    # its subject has a name of the Nova rule's subject, the same pseudo-element, and its ids and
+    # classes (outside :not()) are all in the Nova rule (.dialog .mainContainer button is not
+    # .popupMenu > button); a property counts for the sides it sets (padding-inline is not
+    # padding-block)
+    def pseudo(x):
+        m = re.search(r'::[-a-z]+', last_compound(x))
+        return m.group(0) if m else ''
+
+    def names(x):
+        return set(re.findall(r'[#.][-\w]+', re.sub(r':not\((?:[^()]|\([^()]*\))*\)', '', x)))
+
+    def sides(prop):
+        """(group, axes) of a property: padding-inline-start: ('padding', {'inline'})"""
+        m = re.fullmatch(r'(margin|padding|inset|scroll-margin|scroll-padding)(?:-(.*))?', prop) or \
+            re.fullmatch(r'(border)(?:-(.*?))?(?:-(?:width|style|color))?', prop)
+        if not m or (prop.startswith('border') and 'radius' in prop):
+            return prop, {''}
+        part = m.group(2) or ''
+        axes = {'block'} if re.match(r'(top|bottom|block)', part) else \
+            {'inline'} if re.match(r'(left|right|inline)', part) else {'block', 'inline'}
+        return m.group(1), axes
+
+    pdf_off = [(set(subjects(x)), pseudo(x), names(x), e.prop, x) for e in decls
+               if e.file == PDFJS and e.nova is not True for x in e.sel]
+
+    def related(a, b):
+        (ga, xa), (gb, xb) = sides(a), sides(b)
+        return a == b or a in shorthands(b) or b in shorthands(a) or (ga == gb and xa & xb)
     for d in novaonly:
+        pdf = d.file == PDFJS and not d.prop.startswith('--')
         whole = WHOLE.get(d.file) and not d.prop.startswith('--') and not re.match(r'(display|overflow)\b', d.prop)
-        if not (UNSET.fullmatch(d.prop) or d.prop in OFF_TOKENS or d.prop in own_vars or whole):
-            continue
+        plain = UNSET.fullmatch(d.prop) or d.prop in OFF_TOKENS or d.prop in own_vars or whole
         for x in d.sel:
             if x.startswith(':host'):
                 continue
-            if {(family(d.file), k) for k in subjects(x) if strong(k)} & classic:
-                u = Decl()
-                u.sel, u.prop, u.val, u.conds, u.nova, u.layer, u.order, u.file = \
-                    d.sel, d.prop, 'unset', d.conds, None, None, d.order, d.file
-                wanted.append(((-1, 0), (0, 0, 0), d.order, x, u))
+            ks = set(subjects(x)) - {'*'}
+            # a rule of the same selector is written back after the reverted shorthand
+            if pdf and ks and not any(ks & s and ps == pseudo(x) and n <= names(x) and related(d.prop, p)
+                                       and not (y == x and p in touched and p != d.prop)
+                                       for s, ps, n, p, y in pdf_off):
+                val = 'revert'
+            elif plain and {(family(d.file), k) for k in subjects(x) if strong(k)} & classic:
+                val = 'unset'
+            else:
+                continue
+            u = Decl()
+            u.sel, u.prop, u.val, u.conds, u.nova, u.layer, u.order, u.file = \
+                d.sel, d.prop, val, d.conds, None, None, d.order, d.file
+            wanted.append(((-1, 0), (0, 0, 0), d.order, x, u))
     wanted.sort(key=lambda w: w[:3])
     return [(w[3], w[4]) for w in wanted], missing
 
@@ -1091,10 +1132,14 @@ def main():
     for doc, files in documents(tree, target):
         DOC = doc
         decls, layers, u = load(tree, files)
+        if doc == PDFJS_GUARD:
+            for d in decls:
+                if d.file != PDFJS:
+                    d.conds = ('@media -moz-pref("pdfjs.enableNova")',) + tuple(d.conds)
         w, m = generate(decls, layers)
         if not wanted:
             first = {(sel, d.prop, d.val, d.conds) for sel, d in w}
-        elif PLATFORM not in files and 'chrome://' not in doc:  # the rules the first document (all about: pages) already has
+        elif PLATFORM not in files and 'chrome://' not in doc and doc != PDFJS_GUARD:  # the rules the first document (all about: pages) already has
             w = [(sel, d) for sel, d in w if (sel, d.prop, d.val, d.conds) not in first]
         wanted += [(doc, sel, d) for sel, d in w]
         if target == 'chrome' and doc is None:
