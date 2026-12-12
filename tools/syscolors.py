@@ -119,6 +119,8 @@ def main():
             s = sel + ':not(' + ', '.join(other) + ')' if other and '::' not in sel else sel
             v = val.replace('!important', '').strip()
             for target, doc in ts:
+                if target == 'content' and '.tree-columnpicker-button' in names:
+                    continue  # written by hand in nova_classic_appearance_content_extra.css (not on every page, not with the focus)
                 if target == 'content' and f != INCONTENT and any(
                         fam == prop.split('-')[0] and names & n for n, fam in inc):
                     continue

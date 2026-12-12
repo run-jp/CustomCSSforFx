@@ -11,13 +11,15 @@ repository) gets:
   <name>.log        the whole output of each step
   done.txt          the steps that ended with exit code 0; a new start skips them
   heartbeat.txt     the time, the step running and its pid, rewritten every minute
-Each step closes every Firefox window when it ends. A step that stops in the middle is run
+The Firefox builds under CCSS_WORK are closed when a step ends. A step that stops in the middle is run
 again by a new start; tools that keep their own results as they go (optcheck) go on from them."""
 import os
 import subprocess
 import sys
 import threading
 import time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import vislib as V
 
 NO_WINDOW = {'creationflags': 0x08000000} if os.name == 'nt' else {}  # CREATE_NO_WINDOW: no console window for the steps
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -75,7 +77,7 @@ def run(d, steps_file):
                                  stdin=subprocess.DEVNULL, **NO_WINDOW)
             state['pid'] = p.pid
             code = p.wait()
-        subprocess.run(['taskkill', '/IM', 'firefox.exe', '/F'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **NO_WINDOW)
+        V.stop_fx()
         log.write(f'{now()} END {name} exit {code}\n')
         if code == 0:
             with open(done_path, 'a', encoding='utf-8') as f:

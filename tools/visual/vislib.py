@@ -330,14 +330,25 @@ def install_ccss(rev, profile, enable=(), disable=(), disable_all=False):
 
 
 # ---------------------------------------------------------------- Firefox process
-def fx_running():
-    r = subprocess.run(['tasklist', '/FI', 'IMAGENAME eq firefox.exe', '/NH'],
+def fx_pids():
+    """The processes of the Firefox builds under CCSS_WORK (never another Firefox of the machine)."""
+    r = subprocess.run(['powershell', '-NoProfile', '-Command',
+                        'Get-Process firefox -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Id)|$($_.Path)" }'],
                        capture_output=True, text=True, errors='replace')
-    return 'firefox.exe' in r.stdout.lower()
+    root = os.path.normcase(os.path.abspath(WORK)) + os.sep
+    return [x.split('|', 1)[0] for x in r.stdout.splitlines()
+            if '|' in x and os.path.normcase(x.split('|', 1)[1].strip()).startswith(root)]
+
+
+def fx_running():
+    return bool(fx_pids())
 
 
 def stop_fx():
-    subprocess.run(['taskkill', '/F', '/IM', 'firefox.exe'], capture_output=True)
+    pids = fx_pids()
+    if not pids:
+        return
+    subprocess.run(['taskkill', '/F'] + [y for x in pids for y in ('/PID', x)], capture_output=True)
     for _ in range(50):
         if not fx_running():
             break

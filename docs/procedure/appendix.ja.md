@@ -32,6 +32,8 @@
 | `pxkeep.py` | 固定の値がデザイントークンに置き換わって寸法や色が変わった宣言を、156 の値に戻す規則を `extra` の決まった範囲に書く |
 | `visual/window_scan.js`、`visual/state_scan.js`、`visual/scan_compare.py` | 別ウィンドウの色、表示密度ごとの大きさ、無効なボタンの見た目を 2 つの版で取って比べる |
 | `visual/document_scan.js` | 閉じたパネルや隠れた部品も含む、ウィンドウの全要素の計算済みスタイル(明るいテーマと暗いテーマ)。`scan_compare.py` で 2 つの版を比べる |
+| `visual/beaten_scan.py`、`visual/beaten_scan.js` | 窓、about: のページ、設定の小窓、PDF ビューア、プライベートウィンドウのページを順に開き、`nova_classic_*` の規則が Firefox のより詳細な規則に勝っている所を一覧にする。`--script` で `control_scan.js` を流す |
+| `visual/control_scan.js`、`visual/control_compare.py` | 同じ範囲の全要素の色・線・余白・並べ方と、操作部品のホバー・焦点・押した状態・無効、`::before` / `::after` を記録し、2 つの版の違いを値ごとにまとめる |
 | `visual/window_elements.js` | ウィンドウの要素の名前の木(`tools/window-elements.txt`)。`nova_classic.py` が読む |
 | `syscolors.py` | Nova で色が変わるシステムカラーを使う Firefox の宣言を、156 の色で書き直す規則を `extra` の決まった範囲に書く |
 | `tokendiff.py` | デザイントークンの値の変化(Nova の分岐の外と中に分けて) |

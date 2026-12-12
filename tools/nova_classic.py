@@ -1223,7 +1223,14 @@ def emit(wanted, out_path, version):
     ]
     prev = None
     for doc, sel, d in wanted:
-        sel = ', '.join(in_document(x) for x in split_list(theme_guard(sel, d.prop)))
+        sel = theme_guard(sel, d.prop)
+        # Firefox's rule for a bare tag loses to the rules a window has for its own buttons, an
+        # !important one does not: only in the browser window, whose elements the tool knows
+        # (so do the rules of the bookmark panel, whose parts the Library and the bookmark window
+        # have with the same names, without this style sheet)
+        if doc is None and (any(in_document(x) != x for x in split_list(sel)) or (d.file or '').endswith('/places/editBookmarkPanel.css')):
+            doc = 'url("chrome://browser/content/browser.xhtml")'
+        sel = ', '.join(in_document(x) for x in split_list(sel))
         # an !important declaration would also show the elements Firefox hides with [hidden]
         if d.prop == 'display' and not d.val.startswith('none'):
             sel = ', '.join(restrict(x, ':not([hidden])') for x in split_list(sel))
