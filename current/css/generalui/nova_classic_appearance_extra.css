@@ -129,7 +129,18 @@
     }
   }
   :where(#sidebar-tools-and-extensions-splitter:not(:hover)) {
+    background-color: ThreeDFace !important;
     background-image: var(--ccss-sidebar-tools-line) !important;
+  }
+  /* the tools in a row below the expanded vertical tabs: the small gap */
+  sidebar-main {
+    --ccss-sidebar-tools-gap: normal;
+  }
+  sidebar-main[expanded] {
+    --ccss-sidebar-tools-gap: var(--space-xxsmall);
+  }
+  :where(.tools-and-extensions[orientation="horizontal"]) {
+    gap: var(--ccss-sidebar-tools-gap) !important;
   }
 
   /* items of the search mode switcher's list: without Nova, ::part(button) gives them the room
