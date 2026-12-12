@@ -1,0 +1,3802 @@
+html #main-window
+ head
+  meta
+  meta #color-scheme-meta
+  title
+ body
+  stringbundleset #stringbundleset
+  popupset #mainPopupSet
+   menupopup #tabContextMenu
+    menuitem #context_openANewTab
+    menuitem #context_moveTabToNewGroup
+    menuitem #context_moveSplitViewToNewGroup
+    menu #context_moveTabToGroup
+     menupopup #context_moveTabToGroupPopupMenu
+      menuitem #context_moveTabToGroupNewGroup
+      menuseparator #open-tab-groups-separator-upper
+      menuseparator #open-tab-groups-separator-lower
+      menu #context_moveTabToSavedGroup
+       menupopup #context_moveTabToSavedGroupPopupMenu
+    menu #context_addTabToGroup
+     menupopup #context_addTabToGroupPopupMenu
+      menuitem #context_addTabToGroupNewGroup
+      menuseparator #add-tab-to-group-separator
+      menu #context_addTabToSavedGroup
+       menupopup #context_addTabToSavedGroupPopupMenu
+    menuitem #context_ungroupTab
+    menuitem #context_ungroupSplitView
+    menuitem #context_moveTabToSplitView
+    menuitem #context_separateSplitView
+    menuitem #context_reverseSplitView
+    menuseparator #context_openAndOrganizeSeparator
+    menuitem #context_reloadTab
+    menuitem #context_reloadSelectedTabs
+    menuitem #context_playTab
+    menuitem #context_playSelectedTabs
+    menuitem #context_toggleMuteTab
+    menuitem #context_toggleMuteSelectedTabs
+    menuitem #context_pinTab
+    menuitem #context_unpinTab
+    menuitem #context_pinSelectedTabs
+    menuitem #context_unpinSelectedTabs
+    menuitem #context_unloadTab
+    menuitem #context_duplicateTab
+    menuitem #context_duplicateTabs
+    menuseparator #context_tabStateSeparator
+    menu #context_askChat
+    menuitem #context_askChatSummarize
+    menuitem #context_createAITab
+    menuseparator #context_aiSeparator
+    menuitem #context_bookmarkSelectedTabs
+    menuitem #context_bookmarkTab
+    menuitem #context_addNote
+    menuitem #context_editNote
+    menu #context_moveTabOptions
+     menupopup #moveTabOptionsMenu
+      menuitem #context_moveToStart
+      menuitem #context_moveToEnd
+      menuitem #context_openTabInWindow
+      menuitem #context_openTabInMiniWindow
+      menuseparator #moveTabSeparator
+      menuseparator #context_moveTabToGroupSeparator
+      menuseparator #context_selectAllSeparator
+      menuseparator #context_moveTabPositionsSeparator
+    menu #context_reopenInContainer
+     menupopup #context_reopenInContainerPopupMenu
+    menuitem #context_selectAllTabs
+    menuseparator #context_tabToolsSeparator
+    menuitem #context_shareSelectedTabs
+    menuseparator #context_shareSelectedTabsSeparator
+    menu #context_sendTabToDevice .sync-ui-item
+     menupopup #context_sendTabToDevicePopupMenu .sync-ui-item
+    menuseparator #context_sendTabToDeviceSeparator .sync-ui-item
+    menuitem #context_closeTab
+    menuitem #context_closeDuplicateTabs
+    menu #context_closeTabOptions
+     menupopup #closeTabOptions
+      menuitem #context_closeTabsToTheStart
+      menuitem #context_closeTabsToTheEnd
+      menuseparator #context_closeOtherTabsSeparator
+      menuitem #context_closeOtherTabs
+    menuitem #context_undoCloseTab
+    menuseparator #context_fullscreenSeparator
+    menuitem #context_fullscreenAutohide .fullscreen-context-autohide
+    menuitem #context_fullscreenExit
+   menupopup #open-tab-group-context-menu
+    menuitem #open-tab-group-context-menu_moveToThisWindow
+    menuitem #open-tab-group-context-menu_moveToNewWindow
+    menuitem #open-tab-group-context-menu_share .badge-new
+    menuitem #open-tab-group-context-menu_delete
+   menupopup #saved-tab-group-context-menu
+    menuitem #saved-tab-group-context-menu_openInThisWindow
+    menuitem #saved-tab-group-context-menu_openInNewWindow
+    menuitem #saved-tab-group-context-menu_delete
+   menupopup #backForwardMenu
+   tooltip #aHTMLTooltip
+    description .tooltip-label
+   tooltip #remoteBrowserTooltip
+    description .tooltip-label
+   menupopup #new-tab-button-popup
+   tabgroup-menu #tab-group-editor
+    panel .tab-group-editor-panel
+     div .panel-header
+      h1 #tab-group-editor-title-create .tab-group-create-mode-only
+      h1 #tab-group-editor-title-edit .tab-group-edit-mode-only
+      h1 #tab-group-editor-title-suggest
+     toolbarseparator
+     div .tab-group-editor-name
+      label
+      input #tab-group-name
+     div #tab-group-main .panel-subview-body
+      div #tab-group-properties-and-actions
+       div #tab-group-editor-swatches-placeholder
+       toolbarseparator .tab-group-edit-mode-only
+       div .tab-group-edit-actions .tab-group-edit-mode-only
+        toolbarbutton #tabGroupEditor_addNewTabInGroup .subviewbutton
+        toolbarbutton #tabGroupEditor_moveGroupToNewWindow .subviewbutton
+        toolbarbutton #tabGroupEditor_shareTabGroup .subviewbutton
+         moz-badge
+          div .moz-badge
+           span .moz-badge-label
+        toolbarbutton #tabGroupEditor_copyAllLinks .subviewbutton
+        toolbarbutton #tabGroupEditor_createAITab .subviewbutton
+        toolbarbutton #tabGroupEditor_saveAndCloseGroup .subviewbutton
+        toolbarbutton #tabGroupEditor_ungroupTabs .subviewbutton
+        toolbarseparator .tab-group-edit-mode-only
+        toolbarbutton #tabGroupEditor_deleteGroup .subviewbutton
+       toolbarseparator #tab-group-suggestions-separator
+       moz-button #tab-group-suggestion-button .subviewbutton
+        button #main-button
+         span .button-background .labelled
+          label
+           span .text
+       div #tab-group-suggestions-message-container
+        moz-button #tab-group-suggestions-message
+         button #main-button
+          span .button-background .labelled
+           label
+            span .text
+        p
+       moz-button-group #tab-group-default-actions .panel-footer .tab-group-create-actions .tab-group-create-mode-only
+        moz-button #tab-group-editor-button-create
+         button #main-button
+          span .button-background .labelled
+           label
+            span .text
+        moz-button #tab-group-editor-button-cancel
+         button #main-button
+          span .button-background .labelled
+           label
+            span .text
+             span .accesskey
+      div #tab-group-suggestions-loading
+       div .tab-group-suggestions-loading-header
+       div .tab-group-suggestions-loading-block
+      moz-button-group #tab-group-suggestions-load-actions .panel-footer
+       moz-button #tab-group-suggestions-load-cancel
+        button #main-button
+         span .button-background .labelled
+          label
+           span .text
+            span .accesskey
+      div #tab-group-suggestions-container .panel-subview-body
+       moz-checkbox #tab-group-select-checkbox
+        div .content-wrapper
+         span .label-wrapper
+          label #label
+           input #input
+           span .text-container
+            span .text
+          div .description .text-deemphasized
+           span #description .description-text
+       div #tab-group-suggestions
+       p
+       moz-button-group .panel-footer .tab-group-create-actions
+        moz-button #tab-group-create-suggestions-button
+         button #main-button
+          span .button-background .labelled
+           label
+            span .text
+        moz-button #tab-group-cancel-suggestions-button
+         button #main-button
+          span .button-background .labelled
+           label
+            span .text
+             span .accesskey
+      div #tab-group-suggestions-optin-container
+   tabnote-menu #tab-note-menu
+    panel #tabNotePanel .panel-no-padding .tab-note-editor-panel
+     div #tab-note-editor-header .panel-header
+      h1 #tab-note-editor-title
+     toolbarseparator #tab-note-editor-separator
+     div .panel-subview-body .tab-note-editor-name
+      textarea #tab-note-text
+       div
+        br
+       div
+     div .panel-action-row .panel-footer
+      moz-button #tab-note-editor-button-delete
+       button #main-button
+        span .button-background
+         label
+      div #tab-note-overflow-indicator
+      moz-button-group #tab-note-default-actions
+       moz-button #tab-note-editor-button-save
+        button #main-button
+         span .button-background .labelled
+          label
+           span .text
+            span .accesskey
+       moz-button #tab-note-editor-button-cancel
+        button #main-button
+         span .button-background .labelled
+          label
+           span .text
+            span .accesskey
+   panel #sidebar-tools-overflow .panel-no-padding
+    button-group #tools-overflow-list .actions-list .overflow-list .tools-and-extensions
+   panel #sidebar-opentabs-preview .panel-no-padding
+    sidebar-opentabs-preview
+     h2 .preview-heading
+     div .preview-list
+     hr .preview-separator
+     button .show-all-button
+   panel #PopupAutoComplete
+   panel #PopupSearchAutoComplete
+   panel #selection-shortcut-action-panel .panel-no-padding
+    hbox .panel-subview-body
+     moz-button #ai-action-button
+      button #main-button
+       span .button-background
+        label
+     moz-button #search-action-button
+      button #main-button
+       span .button-background
+        label
+     moz-button #copy-action-button
+      button #main-button
+       span .button-background
+        label
+     span #more-actions-separator .more-actions-separator
+     span #copy-action-confirmation .copy-action-confirmation
+      span .copy-action-confirmation-icon
+      span .copy-action-confirmation-text
+     moz-button #more-actions-button
+      button #main-button
+       span .button-background
+        label
+   panel #chat-shortcuts-options-panel .panel-no-padding
+    vbox .panel-subview-body
+   panel #selection-more-actions-panel
+    vbox .panel-subview-body
+     moz-toggle #more-actions-ai-toggle
+      div .content-wrapper
+       span .label-wrapper
+        label #label
+        div .description .text-deemphasized
+         span #description .description-text
+       button #input .toggle-button
+     moz-toggle #more-actions-search-toggle
+      div .content-wrapper
+       span .label-wrapper
+        label #label
+         span .text-container
+          span .text
+        div .description .text-deemphasized
+         span #description .description-text
+       button #input .toggle-button
+     moz-toggle #more-actions-copy-toggle
+      div .content-wrapper
+       span .label-wrapper
+        label #label
+         span .text-container
+          span .text
+        div .description .text-deemphasized
+         span #description .description-text
+       button #input .toggle-button
+     toolbarseparator
+     p #more-actions-all-off-notice .more-actions-notice
+      span .more-actions-notice-chevron
+     moz-button #more-actions-manage-settings
+      button #main-button
+       span .button-background .labelled
+        label
+         span .text
+   panel #selection-callout-panel
+    vbox .panel-subview-body
+     svg .selection-callout-shape
+      defs
+       linearGradient #selection-callout-edge
+        stop .selection-callout-gradient-start
+        stop .selection-callout-gradient-end
+      path .selection-callout-edge
+     div .selection-callout-content
+      p .selection-callout-title
+      div .selection-callout-row
+       div .selection-callout-mark-column
+        img .selection-callout-mark
+        moz-badge .selection-callout-new-badge
+         div .moz-badge
+          span .moz-badge-label
+       p .selection-callout-message
+        span .selection-callout-more-link
+   box .screenshotsPagePanel
+    screenshots-buttons
+     moz-button-group
+      button #full-page .footer-button .primary .screenshot-button
+      button #visible-page .footer-button .screenshot-button
+   panel #invalid-form-popup
+    description
+   panel #editBookmarkPanel .panel-no-padding
+    box .panel-header
+     h1
+      span #editBookmarkPanelTitle
+    toolbarseparator #editBookmarkHeaderSeparator
+    vbox .panel-subview-body
+     div #editBookmarkPanelContent
+      label #editBMPanel_itemsCountText .editBMPanel_selectionCount
+      label .editBMPanel_nameRow .hideable
+      input #editBMPanel_namePicker .editBMPanel_nameRow .hideable
+      label .editBMPanel_locationRow .hideable
+      input #editBMPanel_locationField .editBMPanel_locationRow .hideable .uri-element
+      label .editBMPanel_folderRow .hideable
+      hbox .editBMPanel_folderRow .hideable
+       menulist #editBMPanel_folderMenuList .folder-icon
+        hbox #label-box
+         image
+         label #label
+         label #highlightable-label
+        dropmarker
+        menupopup .in-menulist
+         arrowscrollbox .menupopup-arrowscrollbox
+          toolbarbutton #scrollbutton-up
+           image .toolbarbutton-icon
+           label .toolbarbutton-text
+          spacer
+          scrollbox
+          toolbarbutton #scrollbutton-down
+           image .toolbarbutton-icon
+           label .toolbarbutton-text
+         menuitem #editBMPanel_toolbarFolderItem .folder-icon .menuitem-iconic
+          img .menu-icon
+          label .menu-text
+          label .menu-highlightable-text
+          label .menu-accel
+         menuitem #editBMPanel_bmRootItem .folder-icon .menuitem-iconic
+          img .menu-icon
+          label .menu-text
+          label .menu-highlightable-text
+          label .menu-accel
+         menuitem #editBMPanel_unfiledRootItem .folder-icon .menuitem-iconic
+          img .menu-icon
+          label .menu-text
+          label .menu-highlightable-text
+          label .menu-accel
+         menuitem #editBMPanel_mobileRootItem .folder-icon .menuitem-iconic
+          img .menu-icon
+          label .menu-text
+          label .menu-highlightable-text
+          label .menu-accel
+         menuseparator #editBMPanel_chooseFolderSeparator
+         menuitem #editBMPanel_chooseFolderMenuItem .folder-icon .menuitem-iconic
+          img .menu-icon
+          label .menu-text
+          label .menu-highlightable-text
+          label .menu-accel
+         menuseparator #editBMPanel_foldersSeparator
+       button #editBMPanel_foldersExpander .expander-down .panel-button
+        hbox .box-inherit .button-box
+         image .button-icon
+         label .button-text
+      vbox #editBMPanel_folderTreeRow .hideable
+       hbox #editBMPanel_newFolderBox
+        button #editBMPanel_newFolderButton
+         hbox .box-inherit .button-box
+          image .button-icon
+          label .button-text
+      label .editBMPanel_tagsRow .hideable
+      hbox .editBMPanel_tagsRow .hideable
+       input #editBMPanel_tagsField
+       popupset
+        panel #editBMPanel_tagsAutocomplete
+       button #editBMPanel_tagsSelectorExpander .expander-down .panel-button
+        hbox .box-inherit .button-box
+         image .button-icon
+         label .button-text
+      div #tags-field-info .caption-label .editBMPanel_tagsRow .hideable
+      div #editBMPanel_tagsSelectorRow .hideable
+       richlistbox #editBMPanel_tagsSelector
+      label .editBMPanel_keywordRow .hideable
+      input #editBMPanel_keywordField .editBMPanel_keywordRow .hideable
+      div #keyword-field-info .caption-label .editBMPanel_keywordRow .hideable
+     vbox #editBookmarkPanelBottomContent
+      checkbox #editBookmarkPanel_showForNewBookmarks
+       image .checkbox-check
+       hbox .checkbox-label-box
+        image .checkbox-icon
+        label .checkbox-label
+         span .accesskey
+     moz-button-group .panel-footer
+      moz-button #editBookmarkPanelDoneButton
+       button #main-button
+        span .button-background .labelled
+         label
+          span .text
+           span .accesskey
+      moz-button #editBookmarkPanelRemoveButton
+       button #main-button
+        span .button-background
+         label
+   panel #UITourTooltip
+    vbox
+     hbox #UITourTooltipBody
+      image #UITourTooltipIcon
+      vbox
+       hbox #UITourTooltipTitleContainer
+        label #UITourTooltipTitle
+        toolbarbutton #UITourTooltipClose .close-icon
+       description #UITourTooltipDescription
+     hbox #UITourTooltipButtons
+   panel #UITourHighlightContainer
+    box #UITourHighlight
+   stack .dialogStack .tab-dialog-box
+    vbox .dialogOverlay .dialogTemplate
+     hbox .dialogBox
+      browser .dialogFrame
+   menupopup #sidebarMenu-popup .toolbar-menupopup
+    menuitem #sidebar-switcher-bookmarks
+    menuitem #sidebar-switcher-history
+    menuitem #sidebar-switcher-tabs .sync-ui-item
+    menuitem #sidebar-switcher-genai-chat
+    menuitem #sidebar-switcher-megalist
+    menuseparator
+    menuseparator #sidebar-extensions-separator
+    menuitem #sidebar-reverse-position
+    menuitem #sidebar-menu-close
+   menupopup #sidebar-context-menu
+    menuitem #sidebar-context-menu-manage-extension
+    menuitem #sidebar-context-menu-remove-extension
+    menuitem #sidebar-context-menu-report-extension
+    menuseparator
+    menuitem #sidebar-context-menu-unpin-extension
+    menuitem #sidebar-context-menu-hide-sidebar
+    menuitem #sidebar-context-menu-customize-sidebar
+    menuitem #sidebar-context-menu-enable-vertical-tabs
+   menupopup #sidebar-history-menu
+    menucaption #sidebar-history-sort-by-heading
+     label .menu-text
+    menuitem #sidebar-history-sort-by-date
+    menuitem #sidebar-history-sort-by-site
+    menuitem #sidebar-history-sort-by-date-and-site
+    menuitem #sidebar-history-sort-by-last-visited
+    menuitem #sidebar-history-sort-by-most-visited
+    menuseparator
+    menuitem #sidebar-history-clear
+   menupopup #sidebar-history-context-menu
+    menuitem #sidebar-history-context-open-in-tab
+    menu #sidebar-history-context-menu-container-tab
+     menupopup #sidebar-history-context-menu-container-popup
+    menuitem #sidebar-history-context-open-in-window
+    menuitem #sidebar-history-context-open-in-private-window
+    menuseparator
+    menuitem #sidebar-history-context-delete-page
+    menuitem #sidebar-history-context-forget-site
+    menuitem #sidebar-history-context-copy-link
+    menuitem #sidebar-history-context-bookmark-page
+    menuitem #sidebar-history-context-open-all-in-tabs .sidebar-history-card-command .sidebar-history-multiselect-command
+    menuseparator .sidebar-history-card-command .sidebar-history-multiselect-command
+    menuitem #sidebar-history-context-delete-pages .sidebar-history-multiselect-command
+    menuitem #sidebar-history-context-delete-card .sidebar-history-card-command
+    menuitem #sidebar-history-context-forget-card-site .sidebar-history-card-command
+   menupopup #sidebar-synced-tabs-context-menu
+    menuitem #sidebar-synced-tabs-context-open-in-tab
+    menu #sidebar-synced-tabs-context-menu-container-tab
+     menupopup #sidebar-synced-tabs-context-menu-container-popup
+    menuitem #sidebar-synced-tabs-context-open-in-window
+    menuitem #sidebar-synced-tabs-context-open-in-private-window
+    menuseparator
+    menuitem #sidebar-context-menu-close-remote-tab
+    menuitem #sidebar-synced-tabs-context-bookmark-tab
+    menuitem #sidebar-synced-tabs-context-copy-link
+    menuitem #sidebar-synced-tabs-context-open-all-in-tabs
+    menuitem #sidebar-synced-tabs-context-connect-another-device
+    menuitem #sidebar-synced-tabs-context-manage-this-device
+   menupopup #sidebar-opentabs-menu
+    menucaption #sidebar-opentabs-sort-by-heading
+     label .menu-text
+    menuitem #sidebar-opentabs-sort-by-order
+    menuitem #sidebar-opentabs-sort-by-recency
+    menuseparator
+    menuitem #sidebar-opentabs-connect-another-device
+   menupopup #sidebar-opentabs-context-menu
+    menuitem #sidebar-opentabs-context-open-in-window
+    menuitem #sidebar-opentabs-context-open-in-private-window
+    menuseparator
+    menuitem #sidebar-opentabs-context-copy-link
+    menuitem #sidebar-opentabs-context-close-tab
+   menupopup #sidebar-bookmarks-context-menu
+    menuitem #sidebar-bookmarks-context-open-all-bookmarks
+    menuseparator #sidebar-bookmarks-context-sep-open-all
+    menuitem #sidebar-bookmarks-context-open-in-tab
+    menu #sidebar-bookmarks-context-open-in-container-tab
+     menupopup #sidebar-bookmarks-context-container-tab-popup
+    menuitem #sidebar-bookmarks-context-open-in-window
+    menuitem #sidebar-bookmarks-context-open-in-private-window
+    menuitem #sidebar-bookmarks-context-show-in-folder
+    menuseparator #sidebar-bookmarks-context-sep-open-options
+    menuitem #sidebar-bookmarks-context-edit-bookmark
+    menuitem #sidebar-bookmarks-context-delete-bookmark
+    menuseparator #sidebar-bookmarks-context-sep-sort
+    menuitem #sidebar-bookmarks-context-sort-by-name
+    menuseparator #sidebar-bookmarks-context-sep-cut-copy
+    menuitem #sidebar-bookmarks-context-cut
+    menuitem #sidebar-bookmarks-context-copy
+    menuitem #sidebar-bookmarks-context-paste
+    menuseparator #sidebar-bookmarks-context-sep-edit-copy
+    menuitem #sidebar-bookmarks-context-copy-link
+    menuseparator #sidebar-bookmarks-context-sep-add
+    menuitem #sidebar-bookmarks-context-add-bookmark
+    menuitem #sidebar-bookmarks-context-add-folder
+    menuitem #sidebar-bookmarks-context-add-separator
+   menupopup #split-view-menu
+    menuitem
+    menuseparator
+   menupopup #toolbar-context-menu
+    menuitem #toolbar-context-manage-extension .customize-context-manageExtension
+    menuitem #toolbar-context-remove-extension .customize-context-removeExtension
+    menuitem #toolbar-context-report-extension .customize-context-reportExtension
+    menuseparator
+    menuitem #toolbar-context-openANewTab
+    menuseparator #toolbarNavigatorItemsMenuSeparator
+    menuitem #toolbar-context-reloadSelectedTab
+    menuitem #toolbar-context-reloadSelectedTabs
+    menuitem #toolbar-context-bookmarkSelectedTab
+    menuitem #toolbar-context-bookmarkSelectedTabs
+    menuitem #toolbar-context-selectAllTabs
+    menuitem #toolbar-context-undoCloseTab
+    menuseparator #tabbarItemsMenuSeparator
+    menuitem #toolbar-context-customize-sidebar
+    menuitem #toolbar-context-toggle-vertical-tabs
+    menuseparator #sidebarRevampSeparator
+    menuitem #toolbar-context-move-to-panel .customize-context-moveToPanel
+    menuitem #toolbar-context-autohide-downloads-button
+    menuitem #toolbar-context-always-show-extensions-button
+    menuitem #toolbar-context-remove-from-toolbar .customize-context-removeFromToolbar
+    menuitem #toolbar-context-pin-to-toolbar .customize-context-pinToToolbar
+    menuseparator #toolbarDownloadsAnchorMenuSeparator
+    menuitem #toolbar-context-always-open-downloads-panel
+    menuseparator #customizationMenuSeparator
+    menuseparator #viewToolbarsMenuSeparator
+    menuitem #toolbar-context-customize .viewCustomizeToolbar
+    menuitem #toolbar-context-full-screen-autohide .fullscreen-context-autohide
+    menuitem #toolbar-context-full-screen-exit
+   menupopup #blockedPopupOptions
+    menuitem #blockedPopupAllowSite
+    menuitem #blockedPopupEdit
+    menuitem #blockedPopupDontShowMessage
+    menuseparator #blockedRedirectSeparator
+    menuseparator #blockedPopupsSeparator
+   menupopup #contentAreaContextMenu
+    menugroup #context-navigation
+     menuitem #context-back .menuitem-iconic
+     menuitem #context-forward .menuitem-iconic
+     menuitem #context-reload .menuitem-iconic
+     menuitem #context-stop .menuitem-iconic
+     menuitem #context-bookmarkpage .menuitem-iconic
+    menuseparator #context-sep-navigation
+    menuitem #context-viewsource-goToLine
+    menuitem #context-viewsource-wrapLongLines
+    menuitem #context-viewsource-highlightSyntax
+    menuseparator #context-sep-viewsource-commands
+    menuitem #spell-no-suggestions
+    menuitem #spell-add-to-dictionary
+    menuitem #spell-undo-add-to-dictionary
+    menuseparator #spell-suggestions-separator
+    menuitem #context-openlinkincurrent .context-menu-open-link
+    menuitem #context-openlinkincontainertab .context-menu-open-link
+    menuitem #context-openlinkintab .context-menu-open-link
+    menuitem #context-openlinkinsplitview .context-menu-open-link
+    menu #context-openlinkinusercontext-menu .context-menu-open-link
+     menupopup #context-openlinkinusercontext-popup
+    menuitem #context-openlink .context-menu-open-link
+    menuitem #context-openlinkprivate .context-menu-open-link
+    menuitem #context-openlinksmartwindow .context-menu-open-link
+    menuitem #context-previewlink
+    menuseparator #context-sep-open
+    menuitem #context-bookmarklink
+    menuitem #context-savelink
+    menuitem #context-copyemail
+    menuitem #context-copyphone
+    menuitem #context-copylink
+    menuitem #context-stripOnShareLink
+    menuseparator #context-sep-copylink
+    menu #context-sendlinktodevice .sync-ui-item
+     menupopup #context-sendlinktodevice-popup
+    menuseparator #context-sep-sendlinktodevice .sync-ui-item
+    menuitem #context-media-play
+    menuitem #context-media-pause
+    menuitem #context-media-mute
+    menuitem #context-media-unmute
+    menu #context-media-playbackrate
+     menupopup
+      menuitem
+    menuitem #context-media-loop
+    menuitem #context-leave-dom-fullscreen
+    menuitem #context-video-fullscreen
+    menuitem #context-media-hidecontrols
+    menuitem #context-media-showcontrols
+    menuseparator #context-media-sep-video-commands
+    menuitem #context-viewvideo
+    menuitem #context-video-pictureinpicture
+    menuseparator #context-media-sep-commands
+    menuitem #context-reloadimage
+    menuitem #context-viewimage
+    menuitem #context-saveimage
+    menuitem #context-video-saveimage
+    menuitem #context-savevideo
+    menuitem #context-saveaudio
+    menuitem #context-copyimage-contents
+    menuitem #context-copyimage
+    menuitem #context-copyvideourl
+    menuitem #context-copyaudiourl
+    menuitem #context-sendimage
+    menuitem #context-sendvideo
+    menuitem #context-sendaudio
+    menuitem #context-imagetext
+    menuitem #context-viewimageinfo
+    menuitem #context-viewimagedesc
+    menuitem #context-visual-search
+    menuseparator #context-sep-setbackground
+    menuitem #context-setDesktopBackground
+    menuseparator #context-sep-sharing
+    menuitem #context-savepage
+    menu #fill-login
+     menupopup #fill-login-popup
+    menuitem #fill-login-generated-password
+    menuitem #use-relay-mask
+    menuitem #manage-saved-logins
+    menuseparator #passwordmgr-items-separator
+    menuitem #context-undo
+    menuitem #context-redo
+    menuseparator #context-sep-redo
+    menuitem #context-cut
+    menuitem #context-copy
+    menuitem #context-paste
+    menuitem #context-paste-no-formatting
+    menuitem #context-delete
+    menuitem #context-selectall
+    menuitem #context-pdfjs-comment-selection
+    menuitem #context-pdfjs-highlight-selection
+    menuitem #context-reveal-password
+    menuitem #context-print-selection
+    menuseparator #context-sep-selectall
+    menuitem #context-copy-link-to-highlight
+    menuitem #context-copy-clean-link-to-highlight
+    menuitem #context-remove-highlight
+    menuseparator #context-sep-highlights
+    menuitem #context-pdfjs-undo
+    menuitem #context-pdfjs-redo
+    menuseparator #context-sep-pdfjs-redo
+    menuitem #context-pdfjs-cut
+    menuitem #context-pdfjs-copy
+    menuitem #context-pdfjs-paste
+    menuitem #context-pdfjs-delete
+    menuitem #context-pdfjs-select-all
+    menuseparator #context-sep-pdfjs-select-all
+    menuitem #context-pdfjs-copy-page
+    menuitem #context-pdfjs-cut-page
+    menuitem #context-pdfjs-delete-page
+    menuitem #context-pdfjs-save-page
+    menuseparator #context-sep-pdfjs-save-page
+    menuitem #context-take-screenshot
+    menuitem #context-use-mini-window
+    menuseparator #context-sep-screenshots
+    menuitem #context-add-engine
+    menuitem #context-searchselect
+    menuitem #context-searchselect-private
+    menuitem #context-translate-selection
+    menuitem #context-turn-on-highlight-menu
+    menu #context-ask-chat
+    menuitem #context-create-aitab
+    menuseparator #frame-sep
+    menu #frame
+     menupopup
+      menuitem #context-showonlythisframe
+      menuitem #context-openframeintab
+      menuitem #context-openframe
+      menuseparator #open-frame-sep
+      menuitem #context-reloadframe
+      menuseparator
+      menuitem #context-bookmarkframe
+      menuitem #context-saveframe
+      menuitem #context-printframe
+      menuseparator #print-frame-sep
+      menuitem #context-viewframesource
+      menuitem #context-viewframeinfo
+    menuseparator #spell-separator
+    menuitem #spell-check-enabled
+    menuitem #spell-add-dictionaries-main
+    menu #spell-dictionaries
+     menupopup #spell-dictionaries-menu
+      menuseparator #spell-language-separator
+      menuitem #spell-add-dictionaries
+    menuseparator #context-sep-bidi
+    menuitem #context-bidi-text-direction-toggle
+    menuitem #context-bidi-page-direction-toggle
+    menuseparator #inspect-separator
+    menuitem #context-viewpartialsource-selection
+    menuitem #context-viewsource
+    menuitem
+    menuitem #context-inspect
+    menuseparator #context-sep-sendpagetodevice .sync-ui-item
+    menu #context-sendpagetodevice .sync-ui-item
+     menupopup #context-sendpagetodevice-popup
+    menuseparator #context-media-eme-separator
+    menuitem #context-media-eme-learnmore .menuitem-iconic
+   menupopup #pictureInPictureToggleContextMenu
+    menuitem #context_HidePictureInPictureToggle
+    menuitem #context_MovePictureInPictureToggle
+   menupopup #placesContext
+    menuitem #placesContext_open
+    menuitem #placesContext_openBookmarkContainer:tabs
+    menuitem #placesContext_openBookmarkLinks:tabs
+    menuitem #placesContext_open:newtab
+    menu #placesContext_open:newcontainertab
+     menupopup #placesContext_open_newcontainertab_popup
+    menuitem #placesContext_openContainer:tabs
+    menuitem #placesContext_openLinks:tabs
+    menuitem #placesContext_open:newwindow
+    menuitem #placesContext_open:newprivatewindow
+    menuitem #placesContext_showInFolder
+    menuitem #contentsharing_sharefolder .badge-new
+    menuseparator #placesContext_openSeparator
+    menuitem #placesContext_show_bookmark:info
+    menuitem #placesContext_show:info
+    menuitem #placesContext_show_folder:info
+    menuitem #placesContext_deleteBookmark
+    menuitem #placesContext_removeTag
+    menuitem #placesContext_deleteFolder
+    menuitem #placesContext_delete
+    menuitem #placesContext_delete_history
+    menuitem #placesContext_deleteHost
+    menuitem #placesContext_sortBy:name
+    menuseparator #placesContext_deleteSeparator
+    menuitem #placesContext_cut
+    menuitem #placesContext_copy
+    menuitem #placesContext_paste_group
+    menuseparator #placesContext_editSeparator
+    menuitem #placesContext_new:bookmark
+    menuitem #placesContext_new:folder
+    menuitem #placesContext_new:separator
+    menuseparator #placesContext_newSeparator
+    menuitem #placesContext_paste
+    menuseparator #placesContext_pasteSeparator
+    menuitem #placesContext_createBookmark
+    menuitem #placesContext_showAllBookmarks
+   panel #ctrlTab-panel
+    hbox #ctrlTab-previews
+    hbox #ctrlTab-showAll-container
+   panel #tab-preview-panel
+    div .tab-preview-content-interactive
+    div .tab-preview-content-main
+     div .tab-preview-thumbnail-container
+     div .tab-preview-text-container
+      div .tab-preview-title
+      div .tab-preview-uri
+      div .tab-preview-container-indicator
+       span .tab-preview-container-label
+       image .tab-preview-container-icon
+      div .tab-preview-pid-activeness
+       div .tab-preview-pid
+       div .tab-preview-activeness
+   toolbarbutton .subviewbutton .subviewbutton-nav .tab-preview-add-note
+    stack .toolbarbutton-badge-stack
+     image .toolbarbutton-icon
+     label .toolbarbutton-badge
+    label .toolbarbutton-text
+    moz-badge
+     div .moz-badge
+      span .moz-badge-label
+   panel #tab-note-preview-panel
+    div .tab-note-preview-container
+     div .tab-note-preview-text
+     div .tab-note-preview-actions
+      div .tab-note-preview-expand
+   panel #tabgroup-preview-panel .animatable-menupopup .toolbar-menupopup
+    arrowscrollbox #tabgroup-panel-content .menupopup-arrowscrollbox
+     toolbarbutton #scrollbutton-up
+      image .toolbarbutton-icon
+      label .toolbarbutton-text
+     spacer
+     scrollbox
+     toolbarbutton #scrollbutton-down
+      image .toolbarbutton-icon
+      label .toolbarbutton-text
+   panel #pageActionPanel .cui-widget-panel .panel-no-padding
+    panelmultiview #pageActionPanelMultiView
+     panelview #pageActionPanelMainView .PanelUI-subView
+      vbox .panel-subview-body
+   panel #confirmation-hint
+    hbox #confirmation-hint-checkmark-animation-container
+     image #confirmation-hint-checkmark-image
+    vbox #confirmation-hint-message-container
+     label #confirmation-hint-message
+     label #confirmation-hint-description
+   menupopup #pageActionContextMenu
+    menuitem #pageActionContextMenuManageExtension .extensionPinned .extensionUnpinned .manageExtensionItem .pageActionContextMenuItem
+    menuitem #pageActionContextMenuRemoveExtension .extensionPinned .extensionUnpinned .pageActionContextMenuItem .removeExtensionItem
+   menupopup #userContext-indicator-menu
+    menuitem
+   panel #containerCreation-panel .panel-no-padding
+    box .panel-header
+     h1 #containerCreation-panel-title
+      span
+    toolbarseparator
+    vbox #containerCreation-panel-body .panel-subview-body
+    moz-button-group .panel-footer
+     moz-button #containerCreation-create-button
+      button #main-button
+       span .button-background .labelled
+        label
+         span .text
+     moz-button #containerCreation-cancel-button
+      button #main-button
+       span .button-background .labelled
+        label
+         span .text
+   tooltip #bhTooltip .places-tooltip
+    description .tooltip-label
+    box .places-tooltip-box
+     description .places-tooltip-title .tooltip-label
+     description .places-tooltip-uri .tooltip-label .uri-element
+   tooltip #tabbrowser-tab-tooltip .places-tooltip
+    description .tooltip-label
+    box .places-tooltip-box
+     description .places-tooltip-title .tooltip-label
+     hbox
+      image #places-tooltip-insecure-icon
+      description .places-tooltip-uri .tooltip-label .uri-element
+   tooltip #back-button-tooltip
+    description .tooltip-label
+    description #back-button-tooltip-description .tooltip-label
+   tooltip #forward-button-tooltip
+    description .tooltip-label
+    description #forward-button-tooltip-description .tooltip-label
+   panel #notification-popup
+   popupnotification #speech-recognition-model-download-notification
+    popupnotificationheader #speech-recognition-model-download-header
+     h1 #speech-recognition-model-download-header-text
+   popupnotification #speech-recognition-model-download-progress-notification
+    popupnotificationcontent #speech-recognition-model-download-progress-content
+     progress #speech-recognition-model-download-progress .speech-recognition-model-download-progress
+     description #speech-recognition-model-download-progress-status
+   popupnotification #webRTC-shareDevices-notification
+    popupnotificationcontent #webRTC-selectCamera
+     label #webRTC-selectCamera-label
+     div .webRTC-selectDevice-selector-container
+      image #webRTC-selectCamera-icon .webRTC-selectDevice-icon
+      menulist #webRTC-selectCamera-menulist
+       hbox #label-box
+        image
+        label #label
+        label #highlightable-label
+       dropmarker
+       menupopup #webRTC-selectCamera-menupopup .in-menulist
+        arrowscrollbox .menupopup-arrowscrollbox
+         toolbarbutton #scrollbutton-up
+          image .toolbarbutton-icon
+          label .toolbarbutton-text
+         spacer
+         scrollbox
+         toolbarbutton #scrollbutton-down
+          image .toolbarbutton-icon
+          label .toolbarbutton-text
+      label #webRTC-selectCamera-single-device-label .webRTC-selectDevice-label
+    popupnotificationcontent #webRTC-selectWindowOrScreen
+     label #webRTC-selectWindow-label
+     menulist #webRTC-selectWindow-menulist
+      hbox #label-box
+       image
+       label #label
+       label #highlightable-label
+      dropmarker
+      menupopup #webRTC-selectWindow-menupopup .in-menulist
+       arrowscrollbox .menupopup-arrowscrollbox
+        toolbarbutton #scrollbutton-up
+         image .toolbarbutton-icon
+         label .toolbarbutton-text
+        spacer
+        scrollbox
+        toolbarbutton #scrollbutton-down
+         image .toolbarbutton-icon
+         label .toolbarbutton-text
+     description #webRTC-all-windows-shared
+    popupnotificationcontent #webRTC-preview-section
+     vbox #webRTC-previewWarningBox
+      description #webRTC-previewWarning
+      hbox
+       a #webRTC-previewWarning-learnMore .popup-notification-learnmore-link
+    popupnotificationcontent #webRTC-selectMicrophone
+     label #webRTC-selectMicrophone-label
+     div .webRTC-selectDevice-selector-container
+      image #webRTC-selectMicrophone-icon .webRTC-selectDevice-icon
+      menulist #webRTC-selectMicrophone-menulist
+       hbox #label-box
+        image
+        label #label
+        label #highlightable-label
+       dropmarker
+       menupopup #webRTC-selectMicrophone-menupopup .in-menulist
+        arrowscrollbox .menupopup-arrowscrollbox
+         toolbarbutton #scrollbutton-up
+          image .toolbarbutton-icon
+          label .toolbarbutton-text
+         spacer
+         scrollbox
+         toolbarbutton #scrollbutton-down
+          image .toolbarbutton-icon
+          label .toolbarbutton-text
+      label #webRTC-selectMicrophone-single-device-label .webRTC-selectDevice-label
+    popupnotificationcontent #webRTC-selectSpeaker
+     div .webRTC-selectDevice-selector-container
+      image #webRTC-selectSpeaker-icon .webRTC-selectDevice-icon
+      richlistbox #webRTC-selectSpeaker-richlistbox
+      label #webRTC-selectSpeaker-single-device-label .webRTC-selectDevice-label
+   popupnotification #webSerial-choosePort-notification
+    popupnotificationcontent #webSerial-selectPort
+     label #webSerial-selectPort-label
+     menulist #webSerial-selectPort-menulist
+      hbox #label-box
+       image
+       label #label
+       label #highlightable-label
+      dropmarker
+      menupopup #webSerial-selectPort-menupopup .in-menulist
+       arrowscrollbox .menupopup-arrowscrollbox
+        toolbarbutton #scrollbutton-up
+         image .toolbarbutton-icon
+         label .toolbarbutton-text
+        spacer
+        scrollbox
+        toolbarbutton #scrollbutton-down
+         image .toolbarbutton-icon
+         label .toolbarbutton-text
+     description #webSerial-no-ports-available
+   popupnotification #servicesInstall-notification
+    popupnotificationcontent
+   popupnotification #password-notification
+    popupnotificationcontent
+     login-doorhanger-username-field #password-notification-username .login-doorhanger-field
+      div .content-wrapper
+       span .label-wrapper
+        label #label
+         span .text-container
+          span .text
+        div .description .text-deemphasized
+         span #description .description-text
+       div .autocomplete-container
+        input #input
+        span .ac-dropmarker
+     moz-input-password #password-notification-password .login-doorhanger-field
+      div .content-wrapper
+       span .label-wrapper
+        label #label
+         span .text-container
+          span .text
+        div .description .text-deemphasized
+         span #description .description-text
+       input #input
+   popupnotification #addon-progress-notification
+    popupnotificationcontent
+     progress #addon-progress-notification-progressmeter
+     label #addon-progress-notification-progresstext
+   popupnotification #addon-install-confirmation-notification
+    popupnotificationcontent #addon-install-confirmation-content
+   popupnotification #addon-webext-permissions-notification
+    popupnotificationcontent .addon-webext-perm-notification-content
+     description #addon-webext-perm-text .addon-webext-perm-text
+     label #addon-webext-perm-intro .addon-webext-perm-text
+     h2 #addon-webext-perm-title-required
+     ul #addon-webext-perm-list-required .addon-webext-perm-list
+     h2 #addon-webext-perm-title-data-collection
+     ul #addon-webext-perm-list-data-collection .addon-webext-perm-list
+     h2 #addon-webext-perm-title-optional
+     ul #addon-webext-perm-list-optional .addon-webext-perm-list
+   popupnotification #addon-install-blocked-notification
+    popupnotificationcontent #addon-install-blocked-content
+     description #addon-install-blocked-message .popup-notification-description
+     hbox
+      a #addon-install-blocked-info .popup-notification-learnmore-link
+   popupnotification #addon-install-failed-blocklist-notification
+    popupnotificationcontent #addon-install-failed-blocklist-content
+     a #addon-install-failed-blocklist-info .popup-notification-learnmore-link
+   popupnotification #canvas-permissions-prompt-notification
+    popupnotificationcontent
+     description .popup-notification-description
+     label #canvas-permissions-prompt-warning
+   popupnotification #credential-chooser-notification
+    popupnotificationheader #credential-chooser-header
+     div #credential-chooser-header-container
+      span #credential-chooser-header-text
+    popupnotificationcontent #credential-chooser-entry
+     div #credential-chooser-entry-selector-container
+     label .identity-credential-list-item
+      input .identity-credential-list-item-radio
+      img .identity-credential-list-item-icon
+      div .identity-credential-list-item-label-stack
+       div .identity-credential-list-item-label-primary
+       div .identity-credential-list-item-label-secondary
+   popupnotification #identity-credential-notification
+    popupnotificationheader #identity-credential-header
+     div #identity-credential-header-container
+      img .identity-credential-header-icon
+      span #identity-credential-header-text
+    popupnotificationcontent #identity-credential-provider
+     div #identity-credential-provider-selector-container
+     label .identity-credential-list-item
+      input .identity-credential-list-item-radio
+      img .identity-credential-list-item-icon
+      div .identity-credential-list-item-info
+       span .identity-credential-list-item-label-primary
+       span .identity-credential-list-item-label-secondary
+    popupnotificationcontent #identity-credential-policy
+     description #identity-credential-policy-explanation
+      label #identity-credential-privacy-policy .text-link
+      label #identity-credential-terms-of-service .text-link
+    popupnotificationcontent #identity-credential-account
+     div #identity-credential-account-selector-container
+     label .identity-credential-list-item
+      input .identity-credential-list-item-radio
+      img .identity-credential-list-item-icon
+      div .identity-credential-list-item-label-stack
+       div .identity-credential-list-item-label-primary
+       div .identity-credential-list-item-label-secondary
+   popupnotification #relay-integration-offer-notification
+    popupnotificationcontent
+     div
+      p
+       label .firefox-relay-learn-more-url .text-link
+       label .firefox-fxa-and-relay-offer-domain
+      p #firefox-relay-offer-what-relay-provides
+       strong
+      p #firefox-relay-offer-legal-notice
+       label .firefox-fxa-and-relay-offer-tos-url .text-link
+       label .firefox-fxa-and-relay-offer-privacy-url .text-link
+   popupnotification #fxa-and-relay-integration-offer-with-domain-and-value-prop-notification
+    popupnotificationcontent
+     div
+      p
+       label .firefox-relay-learn-more-url .text-link
+       label .firefox-fxa-and-relay-offer-domain
+      p .firefox-relay-offer-what-fxa-and-relay-provides
+   popupnotification #relay-integration-reuse-masks-notification
+    popupnotificationcontent
+     div
+      p .error-message
+      div .reusable-relay-masks
+   popupnotification #credit-card-save-update-notification .credit-card-capture-notification
+    popupnotificationcontent .credit-card-save-update-notification-content
+     div .credit-card-capture-content
+   popupnotification #address-save-update-notification .address-capture-notification
+    popupnotificationcontent .address-save-update-notification-content
+     div .address-capture-header
+      h1
+     div .address-capture-description
+      p
+     div .address-capture-content
+   popupnotification #address-edit-notification .address-capture-notification
+    popupnotificationcontent .address-edit-notification-content
+     div .address-capture-header
+      h1
+     div .address-capture-content
+   popupnotification #passport-save-notification .passport-capture-notification
+    popupnotificationcontent .passport-save-notification-content
+     div .passport-capture-header
+      h1
+     div .passport-capture-description
+      p
+     div .passport-capture-content
+   panel #widget-overflow .panel-no-padding
+    panelmultiview
+     panelview #widget-overflow-mainView
+      vbox .panel-subview-body
+       vbox #widget-overflow-list .widget-overflow-list
+       toolbarseparator #widget-overflow-fixed-separator
+       vbox #widget-overflow-fixed-list .customization-target .widget-overflow-list
+      toolbarseparator
+      toolbarbutton #overflowMenu-customize-button .panel-subview-footer-button .subviewbutton
+    menupopup #customizationPanelItemContextMenu
+     menuitem #customizationPanelItemContextMenuManageExtension .customize-context-manageExtension
+     menuitem #customizationPanelItemContextMenuRemoveExtension .customize-context-removeExtension
+     menuitem #customizationPanelItemContextMenuReportExtension .customize-context-reportExtension
+     menuseparator
+     menuitem #customizationPanelItemContextMenuPin .customize-context-moveToPanel
+     menuitem #customizationPanelItemContextMenuUnpin .customize-context-moveToToolbar
+     menuitem #customizationPanelItemContextMenuRemove .customize-context-removeFromPanel
+     menuitem .viewCustomizeToolbar
+   panel #unified-extensions-panel .panel-no-padding
+    panelmultiview
+     panelview #unified-extensions-view .cui-widget-panelview
+      box .panel-header
+       h1
+        span
+      toolbarseparator
+      vbox .panel-subview-body
+       div #unified-extensions-messages-container
+       vbox #overflowed-extensions-list
+       vbox #unified-extensions-area
+       vbox .unified-extensions-list
+       vbox #unified-extensions-empty-state
+        img
+        h2
+        description
+      toolbarbutton #unified-extensions-manage-extensions .panel-subview-footer-button .subviewbutton .unified-extensions-manage-extensions
+   panel #panic-button-success-notification
+    hbox #panic-button-success-header
+     image #panic-button-success-icon
+     vbox
+      description
+    button #panic-button-success-closebutton
+     hbox .box-inherit .button-box
+      image .button-icon
+      label .button-text
+   panel #appMenu-notification-popup .panel-no-padding .popup-notification-panel
+    popupnotification #appMenu-update-available-notification
+     popupnotificationcontent #update-available-notification-content
+      description #update-available-description
+    popupnotification #appMenu-update-manual-notification
+     popupnotificationcontent #update-manual-notification-content
+      description #update-manual-description
+    popupnotification #appMenu-update-unsupported-notification
+     popupnotificationcontent #update-unsupported-notification-content
+      description #update-unsupported-description
+    popupnotification #appMenu-update-restart-notification
+     popupnotificationcontent #update-restart-notification-content
+      description #update-restart-description
+    popupnotification #appMenu-update-other-instance-notification
+     popupnotificationcontent #update-other-instance-notification-content
+      description #update-other-instance-description
+    popupnotification #appMenu-addon-installed-notification
+     popupnotificationcontent .addon-installed-notification-content
+      description #addon-install-description
+      checkbox #addon-pin-toolbarbutton-checkbox
+       image .checkbox-check
+       hbox .checkbox-label-box
+        image .checkbox-icon
+        label .checkbox-label
+    popupnotification #appMenu-theme-installed-notification
+     popupnotificationcontent .addon-installed-notification-content
+      description #theme-install-description
+   menupopup #customizationPaletteItemContextMenu
+    menuitem #customizationPaletteItemContextMenuAddToToolbar .customize-context-addToToolbar
+    menuitem #customizationPaletteItemContextMenuAddToPanel .customize-context-addToPanel
+   panel #downloads-button-autohide-panel
+    checkbox #downloads-button-autohide-checkbox
+     image .checkbox-check
+     hbox .checkbox-label-box
+      image .checkbox-icon
+      label .checkbox-label
+   panel #appMenu-popup .cui-widget-panel .panel-no-padding
+    panelmultiview #appMenu-multiView
+   panel #extension-notification-panel .panel-no-padding .popup-notification-panel
+    popupnotification #extension-new-tab-notification .extension-controlled-notification
+     popupnotificationcontent
+      description #extension-new-tab-notification-description
+    popupnotification #extension-homepage-notification .extension-controlled-notification
+     popupnotificationcontent
+      description #extension-homepage-notification-description
+    popupnotification #extension-tab-hide-notification .extension-controlled-notification
+     popupnotificationcontent
+      description #extension-tab-hide-notification-description
+   panel #identity-popup .panel-no-padding .site-information-popup
+    panelmultiview #identity-popup-multiView
+     panelview #identity-popup-mainView .PanelUI-subView
+      box #identity-popup-mainView-panel-header .panel-header
+       h1
+        span #identity-popup-mainView-panel-header-span
+      toolbarseparator
+      vbox .panel-subview-body
+       toolbarbutton #identity-popup-security-button .identity-popup-security-connection .subviewbutton .subviewbutton-iconic
+        image .identity-popup-security-connection-icon .toolbarbutton-icon
+        hbox .toolbarbutton-text
+         label .identity-popup-connection-not-secure
+         label .identity-popup-connection-secure
+         label .identity-popup-connection-failure
+         label
+         label .identity-popup-connection-secure .upgraded
+       hbox #identity-popup-security .identity-popup-section .indented
+        vbox .identity-popup-security-content
+         vbox #identity-popup-security-description
+          description #identity-popup-security-ev-content-owner
+          description .identity-popup-warning-box .identity-popup-warning-gray
+          description #identity-popup-security-decription-custom-root .identity-popup-warning-box .identity-popup-warning-gray
+          description .identity-popup-warning-box .identity-popup-warning-yellow
+         vbox #identity-popup-security-httpsonlymode
+          label
+          menulist #identity-popup-security-httpsonlymode-menulist
+           hbox #label-box
+            image
+            label #label
+            label #highlightable-label
+           dropmarker
+           menupopup .in-menulist
+            arrowscrollbox .menupopup-arrowscrollbox
+             toolbarbutton #scrollbutton-up
+              image .toolbarbutton-icon
+              label .toolbarbutton-text
+             spacer
+             scrollbox
+             toolbarbutton #scrollbutton-down
+              image .toolbarbutton-icon
+              label .toolbarbutton-text
+            menuitem
+             img .menu-icon
+             label .menu-text
+             label .menu-highlightable-text
+             label .menu-accel
+            menuitem #identity-popup-security-menulist-off-item
+             img .menu-icon
+             label .menu-text
+             label .menu-highlightable-text
+             label .menu-accel
+          vbox #identity-popup-security-httpsonlymode-info
+           description
+      vbox #identity-popup-clear-sitedata-footer .panel-subview-footer-button
+       toolbarseparator
+       toolbarbutton #identity-popup-clear-sitedata-button .subviewbutton
+     panelview #identity-popup-securityView .PanelUI-subView
+      vbox .panel-subview-body
+       hbox .identity-popup-section .identity-popup-security-connection
+        image .identity-popup-security-connection-icon
+        description .identity-popup-connection-not-secure .security-view
+        description .identity-popup-connection-secure .security-view
+        box .only-trustpanel
+         description
+         description .identity-popup-connection-secure .upgraded
+       vbox #identity-popup-securityView-extended-info
+        hbox #identity-popup-content-cert-info
+         vbox
+          description #identity-popup-content-owner-label
+          description #identity-popup-content-owner .header
+          description #identity-popup-content-supplemental
+          description #identity-popup-content-verifier-label
+          description #identity-popup-content-verifier .header
+          description #identity-popup-content-etsi
+          description #identity-popup-content-cert-exception-overridden
+         image #identity-popup-content-eu-trust-mark
+        description #identity-popup-content-verifier-unknown .identity-popup-warning-box .identity-popup-warning-gray
+         label
+         a #identity-popup-custom-root-learn-more
+        button #identity-popup-remove-cert-exception .panel-button
+         hbox .box-inherit .button-box
+          image .button-icon
+          label .button-text
+        description
+        description .identity-popup-warning-box .identity-popup-warning-yellow
+        description .identity-popup-warning-box .identity-popup-warning-gray
+         label
+         a .identity-popup-mcb-learn-more
+        description .identity-popup-warning-box .identity-popup-warning-yellow
+         label
+         a .identity-popup-mcb-learn-more
+        hbox
+         a .identity-popup-mcb-learn-more
+        vbox #trustpanel-popup-security-httpsonlymode .only-trustpanel
+         label
+         menulist #trustpanel-popup-security-httpsonlymode-menulist
+          hbox #label-box
+           image
+           label #label
+           label #highlightable-label
+          dropmarker
+          menupopup .in-menulist
+           arrowscrollbox .menupopup-arrowscrollbox
+            toolbarbutton #scrollbutton-up
+             image .toolbarbutton-icon
+             label .toolbarbutton-text
+            spacer
+            scrollbox
+            toolbarbutton #scrollbutton-down
+             image .toolbarbutton-icon
+             label .toolbarbutton-text
+           menuitem
+            img .menu-icon
+            label .menu-text
+            label .menu-highlightable-text
+            label .menu-accel
+           menuitem #trustpanel-popup-security-menulist-off-item
+            img .menu-icon
+            label .menu-text
+            label .menu-highlightable-text
+            label .menu-accel
+         vbox #trustpanel-popup-security-httpsonlymode-info
+          description
+        vbox #identity-popup-content-tls-key-logging
+         description .header
+         description
+         a #identity-popup-tls-key-logging-learn-more
+      vbox #identity-popup-more-info-footer
+       toolbarseparator
+       toolbarbutton #identity-popup-more-info .panel-subview-footer-button .subviewbutton
+   panel #permission-popup .panel-no-padding
+    panelmultiview #permission-popup-multiView
+     panelview #permission-popup-mainView
+      box #permission-popup-mainView-panel-header .panel-header
+       h1
+        span #permission-popup-mainView-panel-header-span
+      toolbarseparator
+      hbox .permission-popup-section
+       vbox #permission-popup-permissions-content
+        vbox #permission-popup-permission-list
+         vbox #permission-popup-permission-list-default-anchor .permission-popup-permission-list-anchor
+         vbox .permission-popup-permission-list-anchor
+          vbox #permission-popup-storage-access-permission-list-header
+           hbox
+            image .permission-popup-permission-icon .storage-access-icon
+            label .permission-popup-permission-header-label
+           description #permission-popup-storage-access-permission-list-hint
+           hbox
+            a #permission-popup-storage-access-permission-learn-more
+        description #permission-popup-permission-reload-hint
+   panel #trustpanel-popup .panel-no-padding .site-information-popup
+    panelmultiview #trustpanel-popup-multiView
+     panelview #trustpanel-popup-mainView .PanelUI-subView
+      vbox #trustpanel-header-section
+       hbox #trustpanel-header-row
+        hbox #trustpanel-popup-host-wrapper
+         image #trustpanel-popup-icon
+         label #trustpanel-popup-host
+        toolbarbutton #trustpanel-popup-connection .subviewbutton .subviewbutton-nav
+         image #trustpanel-connection-icon
+         label #trustpanel-connection-label
+       breach-alert-panel #trustpanel-breach-alert-section
+       vbox #trustpanel-graphic-section
+        hbox .trustpanel-card-main
+         image #trustpanel-graphic-image-legacy
+         vbox #trustpanel-graphic-section-text .trustpanel-card-content
+          label #trustpanel-header .trustpanel-header
+          label .trustpanel-header
+          label #trustpanel-description
+          label
+         image #trustpanel-graphic-image
+        vbox #trustpanel-blocker-section .trustpanel-card-content .trustpanel-card-divided .trustpanel-graphic-inner
+         label #trustpanel-blocker-section-header .trustpanel-header
+         label
+         moz-button-group
+          moz-button #trustpanel-blocker-see-all
+           button #main-button
+            span .button-background .labelled
+             label
+        vbox #trustpanel-insecure-section .trustpanel-card-content .trustpanel-card-divided .trustpanel-graphic-inner
+         label .trustpanel-header
+         label
+       vbox #trustpanel-toggle-section
+        hbox #trustpanel-toggle-checkbox-container
+         label #trustpanel-etp-label .trustpanel-header
+         moz-toggle #trustpanel-toggle
+          div .content-wrapper
+           span .label-wrapper
+            label #label
+             button #input .toggle-button
+            div .description .text-deemphasized
+             span #description .description-text
+        label #trustpanel-etp-description
+       vbox #trackercount-toggle-section
+        hbox #trackercount-toggle-checkbox-container
+         label #trackercount-toggle-label .trustpanel-header
+         moz-toggle #trackercount-toggle
+          div .content-wrapper
+           span .label-wrapper
+            label #label
+             button #input .toggle-button
+            div .description .text-deemphasized
+             span #description .description-text
+       vbox #trustpanel-clear-cookies-footer
+        toolbarseparator
+        toolbarbutton #trustpanel-clear-cookies-button .subviewbutton .subviewbutton-nav
+       toolbarseparator
+       toolbarbutton #trustpanel-privacy-link .subviewbutton
+     panelview #trustpanel-securityInformationView .PanelUI-subView
+      vbox .panel-subview-body
+       hbox .identity-popup-section .identity-popup-security-connection
+        image .identity-popup-security-connection-icon
+        description .identity-popup-connection-not-secure .security-view
+        description .identity-popup-connection-secure .security-view
+        box .only-trustpanel
+         description
+         description .identity-popup-connection-secure .upgraded
+       vbox #identity-popup-securityView-extended-info
+        hbox #identity-popup-content-cert-info
+         vbox
+          description #identity-popup-content-owner-label
+          description #identity-popup-content-owner .header
+          description #identity-popup-content-supplemental
+          description #identity-popup-content-verifier-label
+          description #identity-popup-content-verifier .header
+          description #identity-popup-content-etsi
+          description #identity-popup-content-cert-exception-overridden
+         image #identity-popup-content-eu-trust-mark
+        description #identity-popup-content-verifier-unknown .identity-popup-warning-box .identity-popup-warning-gray
+         label
+         a #identity-popup-custom-root-learn-more
+        button #identity-popup-remove-cert-exception .panel-button
+         hbox .box-inherit .button-box
+          image .button-icon
+          label .button-text
+        description
+        description .identity-popup-warning-box .identity-popup-warning-yellow
+        description .identity-popup-warning-box .identity-popup-warning-gray
+         label
+         a .identity-popup-mcb-learn-more
+        description .identity-popup-warning-box .identity-popup-warning-yellow
+         label
+         a .identity-popup-mcb-learn-more
+        hbox
+         a .identity-popup-mcb-learn-more
+        vbox #trustpanel-popup-security-httpsonlymode .only-trustpanel
+         label
+         menulist #trustpanel-popup-security-httpsonlymode-menulist
+          hbox #label-box
+           image
+           label #label
+           label #highlightable-label
+          dropmarker
+          menupopup .in-menulist
+           arrowscrollbox .menupopup-arrowscrollbox
+            toolbarbutton #scrollbutton-up
+             image .toolbarbutton-icon
+             label .toolbarbutton-text
+            spacer
+            scrollbox
+            toolbarbutton #scrollbutton-down
+             image .toolbarbutton-icon
+             label .toolbarbutton-text
+           menuitem
+            img .menu-icon
+            label .menu-text
+            label .menu-highlightable-text
+            label .menu-accel
+           menuitem #trustpanel-popup-security-menulist-off-item
+            img .menu-icon
+            label .menu-text
+            label .menu-highlightable-text
+            label .menu-accel
+         vbox #trustpanel-popup-security-httpsonlymode-info
+          description
+        vbox #identity-popup-content-tls-key-logging
+         description .header
+         description
+         a #identity-popup-tls-key-logging-learn-more
+      toolbarseparator
+      toolbarbutton #trustpanel-siteinformation-morelink .subviewbutton
+     panelview #trustpanel-blockerView .PanelUI-subView
+      toolbarseparator
+      moz-message-bar #trustpanel-smartblock-section
+       div .container
+        div .icon-container
+         img .icon
+        div .content
+         div .text-container
+          div .text-content
+           div
+            span .link
+         span .actions
+       div
+        vbox
+         description
+         vbox #trustpanel-smartblock-toggle-container .trustpanel-smartblock-toggle-box
+      vbox #trustpanel-blocked .trustpanel-blocker-section
+       label #trustpanel-blocked-header .trustpanel-header
+       vbox .trustpanel-blocker-buttons
+      vbox #trustpanel-detected .trustpanel-blocker-section
+       label #trustpanel-tracking-header .trustpanel-header
+       label #trustpanel-tracking-description
+       vbox .trustpanel-blocker-buttons
+     panelview #trustpanel-blockerDetailsView .PanelUI-subView
+      toolbarseparator
+      vbox .trustpanel-blocker-section
+       label #trustpanel-blocker-details-header .trustpanel-header
+       label #trustpanel-blocker-details-content
+       toolbarseparator
+       label #trustpanel-blocker-details-list-header .trustpanel-header
+       vbox #trustpanel-blocker-items .panel-subview-body .trustpanel-blocker-section
+     panelview #trustpanel-clearcookiesView .PanelUI-subView
+      toolbarseparator
+      vbox .trustpanel-section
+       label
+       moz-button-group
+        moz-button #trustpanel-clear-cookie-clear
+         button #main-button
+          span .button-background .labelled
+           label
+        moz-button #trustpanel-clear-cookie-cancel
+         button #main-button
+          span .button-background .labelled
+           label
+   panel #protections-popup .panel-no-padding
+    panelmultiview #protections-popup-multiView
+     panelview #protections-popup-mainView .PanelUI-subView
+      vbox #protections-popup-mainView-panel-header-section
+       box #protections-popup-mainView-panel-header .panel-header .panel-header-with-additional-element .panel-header-with-info-button
+        h1 #protections-popup-main-header-label
+         span #protections-popup-mainView-panel-header-span
+        toolbarbutton #protections-popup-info-button .panel-info-button
+         image
+        toolbarbutton #protections-popup-toast-panel-tp-on-desc
+        toolbarbutton #protections-popup-toast-panel-tp-off-desc
+       toolbarseparator
+       div #info-message-container
+      toolbarseparator
+      vbox #protections-popup-main-body .panel-subview-body
+       vbox #protections-popup-tp-switch-section .protections-popup-section .protections-popup-switch-section
+        hbox #protections-popup-tp-switch-section-header .protections-popup-switch-section-header
+         vbox .protections-popup-tp-switch-box
+          moz-toggle #protections-popup-tp-switch
+           div .content-wrapper
+            span .label-wrapper
+             label #label
+              button #input .toggle-button
+             div .description .text-deemphasized
+              span #description .description-text
+       toolbarseparator
+       toolbarbutton #protections-popup-report-broken-site-button .subviewbutton .subviewbutton-nav
+       vbox #tracking-protection-container .protections-popup-section
+        description #protections-popup-no-trackers-found-description
+        tooltip #protections-popup-not-blocking-why-etp-on-tooltip
+         description .tooltip-label
+        tooltip #protections-popup-not-blocking-why-etp-off-tooltip
+         description .tooltip-label
+        vbox #protections-popup-content
+         vbox #protections-popup-category-list
+          toolbarbutton #protections-popup-category-trackers .protections-popup-category .subviewbutton .subviewbutton-iconic
+           image .protections-popup-category-icon .toolbarbutton-icon .trackers-icon
+           label .protections-popup-category-label .toolbarbutton-text
+          toolbarbutton #protections-popup-category-socialblock .protections-popup-category .subviewbutton .subviewbutton-iconic
+           image .protections-popup-category-icon .socialblock-icon .toolbarbutton-icon
+           label .protections-popup-category-label .toolbarbutton-text
+          toolbarbutton #protections-popup-category-cookies .protections-popup-category .subviewbutton .subviewbutton-iconic
+           image .protections-popup-category-icon .thirdpartycookies-icon .toolbarbutton-icon
+           label #protections-popup-cookies-category-label .protections-popup-category-label .toolbarbutton-text
+          toolbarbutton #protections-popup-category-cryptominers .protections-popup-category .subviewbutton .subviewbutton-iconic
+           image .cryptominers-icon .protections-popup-category-icon .toolbarbutton-icon
+           label .protections-popup-category-label .toolbarbutton-text
+          toolbarbutton #protections-popup-category-fingerprinters .protections-popup-category .subviewbutton .subviewbutton-iconic
+           image .fingerprinters-icon .protections-popup-category-icon .toolbarbutton-icon
+           label .protections-popup-category-label .toolbarbutton-text
+          description #protections-popup-blocking-section-header .protections-popup-section-header
+          vbox #protections-popup-smartblock-highlight-container .protections-popup-smartblock-section
+           description #protections-popup-smartblock-description .protections-popup-section-header
+           vbox #protections-popup-smartblock-toggle-container .protections-popup-smartblock-toggle-box
+          hbox #protections-popup-not-blocking-section-header .protections-popup-section-header
+           description #protections-popup-not-blocking-section-description
+           label #protections-popup-not-blocking-section-why
+          description #protections-popup-not-found-section-header .protections-popup-section-header
+      vbox #protections-popup-footer .panel-subview-footer-button
+       toolbarbutton #protections-popup-settings-button .protections-popup-footer-button .subviewbutton
+        image .protections-popup-footer-icon .protections-popup-settings-icon
+        label .protections-popup-footer-button-label .toolbarbutton-text
+        label #protections-popup-footer-protection-type-label .toolbarbutton-text
+       stack #protections-popup-show-report-stack
+        toolbarbutton #protections-popup-show-report-button .protections-popup-footer-button .subviewbutton
+         image .protections-popup-footer-icon .protections-popup-show-report-icon
+         label .protections-popup-footer-button-label .toolbarbutton-text
+        hbox #protections-popup-trackers-blocked-counter-box
+         description #protections-popup-trackers-blocked-counter-description
+       toolbarseparator #protections-popup-milestones-separator
+       hbox #protections-popup-milestones .protections-popup-section
+        toolbarbutton #protections-popup-milestones-content .subviewbutton
+         label #protections-popup-milestones-text
+         image #protections-popup-milestones-illustration
+     panelview #protections-popup-trackersView .PanelUI-subView
+      vbox #protections-popup-trackersView-description .protections-popup-description
+       description
+       hbox #protections-popup-trackersView-shim-allow-hint .protections-popup-shim-allow-hint
+        image .protections-popup-shim-allow-hint-icon
+        vbox
+         description
+         a .protections-popup-shim-allow-learn-more
+      toolbarseparator
+      vbox #protections-popup-trackersView-list .panel-subview-body .protections-popup-list
+      toolbarbutton #protections-popup-trackersView-settings-button .panel-subview-footer-button .subviewbutton
+     panelview #protections-popup-socialblockView .PanelUI-subView
+      vbox #protections-popup-socialblockView-heading .protections-popup-description
+       description
+       hbox #protections-popup-socialblockView-shim-allow-hint .protections-popup-shim-allow-hint
+        image .protections-popup-shim-allow-hint-icon
+        vbox
+         description
+         a .protections-popup-shim-allow-learn-more
+      toolbarseparator
+      vbox #protections-popup-socialblockView-list .panel-subview-body .protections-popup-list
+      toolbarbutton #protections-popup-socialblockView-settings-button .panel-subview-footer-button .subviewbutton
+     panelview #protections-popup-cookiesView .PanelUI-subView
+      vbox #protections-popup-cookiesView-heading .protections-popup-description
+       description
+      toolbarseparator
+      vbox #protections-popup-cookiesView-list .panel-subview-body .protections-popup-list
+      toolbarbutton #protections-popup-cookiesView-settings-button .panel-subview-footer-button .subviewbutton
+     panelview #protections-popup-fingerprintersView .PanelUI-subView
+      vbox #protections-popup-fingerprinters-heading .protections-popup-description
+       description
+       hbox #protections-popup-fingerprintersView-shim-allow-hint .protections-popup-shim-allow-hint
+        image .protections-popup-shim-allow-hint-icon
+        vbox
+         description
+         a .protections-popup-shim-allow-learn-more
+      toolbarseparator
+      vbox #protections-popup-fingerprintersView-list .panel-subview-body .protections-popup-list
+      toolbarbutton #protections-popup-fingerprintersView-settings-button .panel-subview-footer-button .subviewbutton
+     panelview #protections-popup-cryptominersView .PanelUI-subView
+      vbox #protections-popup-cryptominers-heading .protections-popup-description
+       description
+       hbox #protections-popup-cryptominersView-shim-allow-hint .protections-popup-shim-allow-hint
+        image .protections-popup-shim-allow-hint-icon
+        vbox
+         description
+         a .protections-popup-shim-allow-learn-more
+      toolbarseparator
+      vbox #protections-popup-cryptominersView-list .panel-subview-body .protections-popup-list
+      toolbarbutton #protections-popup-cryptominersView-settings-button .panel-subview-footer-button .subviewbutton
+   panel #downloadsPanel .cui-widget-panel .panel-no-padding
+    menupopup #downloadsContextMenu .download-state
+     menuitem .downloadPauseMenuItem
+     menuitem .downloadResumeMenuItem
+     menuitem .downloadUnblockMenuItem
+     menuitem .downloadUseSystemDefaultMenuItem
+     menuitem .downloadAlwaysUseSystemDefaultMenuItem
+     menuitem .downloadAlwaysOpenSimilarFilesMenuItem
+     menuitem .downloadShowMenuItem
+     menuseparator .downloadCommandsSeparator
+     menuitem .downloadOpenReferrerMenuItem
+     menuitem .downloadCopyLocationMenuItem
+     menuseparator .downloadLinksSeparator
+     menuitem .downloadDeleteFileMenuItem
+     menuitem .downloadRemoveFromHistoryMenuItem
+     menuitem
+    panelmultiview #downloadsPanel-multiView
+     panelview #downloadsPanel-mainView
+      vbox .panel-view-body-unscrollable
+       richlistbox #downloadsListBox
+       description #emptyDownloads
+      vbox #downloadsFooter
+       stack
+        hbox #downloadsSummary
+         image .downloadTypeIcon
+         vbox .downloadContainer
+          description #downloadsSummaryDescription
+          progress #downloadsSummaryProgress .downloadProgress
+          description #downloadsSummaryDetails
+        vbox #downloadsFooterButtons
+         toolbarseparator
+         button #downloadsHistory .downloadsPanelFooterButton .panel-subview-footer-button .subviewbutton .toolbarbutton-1
+          hbox .box-inherit .button-box
+           image .button-icon
+           label .button-text
+     panelview #downloadsPanel-blockedSubview .PanelUI-subView
+      vbox .panel-view-body-unscrollable
+       hbox .downloadsPanel-blockedSubview-title-box
+        description #downloadsPanel-blockedSubview-title
+        image .downloadsPanel-blockedSubview-image
+       description #downloadsPanel-blockedSubview-details1
+       description #downloadsPanel-blockedSubview-details2
+      moz-button-group #downloadsPanel-blockedSubview-buttons .panel-footer
+       moz-button #downloadsPanel-blockedSubview-deleteButton
+        button #main-button
+         span .button-background .labelled
+          label
+           span .text
+       moz-button #downloadsPanel-blockedSubview-unblockButton
+        button #main-button
+         span .button-background
+          label
+     panelview #downloadsPanel-privateBrowsing .PanelUI-subview
+      box .panel-header .panel-header-with-additional-element
+       h1
+        span
+      vbox .panel-view-body-unscrollable
+       description
+      moz-button-group .panel-footer
+       moz-button #downloadsPanel-privateBrowsing-acceptButton
+        button #main-button
+         span .button-background .labelled
+          label
+           span .text
+            span .accesskey
+       moz-button #downloadsPanel-privateBrowsing-deleteButton
+        button #main-button
+         span .button-background .labelled
+          label
+           span .text
+            span .accesskey
+   panel #share-panel .panel-no-padding
+    panelmultiview #share-panel-multiview
+     panelview #share-panel-mainView .PanelUI-subView
+      hbox .panel-header
+       h1
+        span #share-panel-heading
+      toolbarseparator
+      vbox .panel-subview-body
+       toolbarbutton #share-panel-copy-link .subviewbutton .subviewbutton-iconic
+       toolbarbutton #share-panel-os-share .subviewbutton .subviewbutton-iconic
+       toolbarbutton #share-panel-mail .subviewbutton .subviewbutton-iconic
+       toolbarbutton #share-panel-screenshot .subviewbutton .subviewbutton-iconic
+       toolbarbutton #share-panel-qr-code .subviewbutton .subviewbutton-iconic
+       toolbarbutton #share-panel-send-to-device .subviewbutton .subviewbutton-iconic
+     panelview #share-panel-deviceView .PanelUI-subView
+      hbox .panel-header
+       h1
+        span #share-panel-deviceView-heading
+      toolbarseparator
+      vbox #share-panel-deviceView-body .panel-subview-body
+   panel #select-translations-panel .panel-no-padding .translations-panel .translations-panel-view
+    div
+     hbox #select-translations-panel-header-row .panel-header .select-translations-panel-content
+      h1 .translations-panel-header-wrapper
+       span #select-translations-panel-header
+      toolbarbutton #select-translations-panel-settings-button .panel-info-button .translations-panel-settings-gear-icon
+     div #select-translations-panel-init-failure-content
+      hbox .select-translations-panel-content
+       moz-message-bar #select-translations-panel-init-failure-message-bar .select-translations-panel-message-bar
+        div .container
+         div .icon-container
+          img .icon
+         div .content
+          div .text-container
+           div .text-content
+            div
+             span .link
+          span .actions
+     div #select-translations-panel-unsupported-language-content
+      vbox .select-translations-panel-content
+       moz-message-bar #select-translations-panel-unsupported-language-message-bar .select-translations-panel-message-bar
+        div .container
+         div .icon-container
+          img .icon
+         div .content
+          div .text-container
+           div .text-content
+            div
+             span .link
+          span .actions
+      vbox .select-translations-panel-content
+       label #select-translations-panel-try-another-language-label .select-translations-panel-label
+       menulist #select-translations-panel-try-another-language
+        hbox #label-box
+         image
+         label #label
+         label #highlightable-label
+        dropmarker
+        menupopup #select-translations-panel-try-another-language-menupopup .in-menulist .translations-panel-language-menupopup-from
+         arrowscrollbox .menupopup-arrowscrollbox
+          toolbarbutton #scrollbutton-up
+           image .toolbarbutton-icon
+           label .toolbarbutton-text
+          spacer
+          scrollbox
+          toolbarbutton #scrollbutton-down
+           image .toolbarbutton-icon
+           label .toolbarbutton-text
+     div #select-translations-panel-main-content
+      hbox #select-translations-panel-lang-selection .select-translations-panel-content
+       vbox
+        label #select-translations-panel-from-label .select-translations-panel-label
+        menulist #select-translations-panel-from
+         hbox #label-box
+          image
+          label #label
+          label #highlightable-label
+         dropmarker
+         menupopup #select-translations-panel-from-menupopup .in-menulist .translations-panel-language-menupopup-from
+          arrowscrollbox .menupopup-arrowscrollbox
+           toolbarbutton #scrollbutton-up
+            image .toolbarbutton-icon
+            label .toolbarbutton-text
+           spacer
+           scrollbox
+           toolbarbutton #scrollbutton-down
+            image .toolbarbutton-icon
+            label .toolbarbutton-text
+       vbox
+        label #select-translations-panel-to-label .select-translations-panel-label
+        menulist #select-translations-panel-to
+         hbox #label-box
+          image
+          label #label
+          label #highlightable-label
+         dropmarker
+         menupopup #select-translations-panel-to-menupopup .in-menulist .translations-panel-language-menupopup-to
+          arrowscrollbox .menupopup-arrowscrollbox
+           toolbarbutton #scrollbutton-up
+            image .toolbarbutton-icon
+            label .toolbarbutton-text
+           spacer
+           scrollbox
+           toolbarbutton #scrollbutton-down
+            image .toolbarbutton-icon
+            label .toolbarbutton-text
+      vbox .select-translations-panel-content
+       textarea #select-translations-panel-text-area
+        div
+         br
+       moz-message-bar #select-translations-panel-translation-failure-message-bar .select-translations-panel-message-bar
+        div .container
+         div .icon-container
+          img .icon
+         div .content
+          div .text-container
+           div .text-content
+            div
+             span .link
+          span .actions
+     div #select-translations-panel-footer .panel-footer
+      moz-button #select-translations-panel-copy-button .select-translations-panel-copy-button
+       button #main-button
+        span .button-background .labelled
+         img
+         label
+          span .text
+      moz-button-group #select-translations-panel-footer-button-group .translations-panel-button-group
+       moz-button #select-translations-panel-done-button-primary
+        button #main-button
+         span .button-background .labelled
+          label
+           span .text
+       moz-button #select-translations-panel-translate-button
+        button #main-button
+         span .button-background .labelled
+          label
+           span .text
+       moz-button #select-translations-panel-try-again-button
+        button #main-button
+         span .button-background .labelled
+          label
+           span .text
+       moz-button #select-translations-panel-cancel-button
+        button #main-button
+         span .button-background .labelled
+          label
+           span .text
+       moz-button #select-translations-panel-done-button-secondary
+        button #main-button
+         span .button-background .labelled
+          label
+           span .text
+       moz-button #select-translations-panel-translate-full-page-button
+        button #main-button
+         span .button-background .labelled
+          label
+           span .text
+   panel #full-page-translations-panel .panel-no-padding .translations-panel
+    panelmultiview #full-page-translations-panel-multiview
+     panelview #full-page-translations-panel-view-default .PanelUI-subView .translations-panel-view
+      hbox .panel-header .translations-panel-header
+       h1 .translations-panel-header-wrapper
+        span #full-page-translations-panel-header
+       toolbarbutton #translations-panel-settings .panel-info-button .translations-panel-settings-gear-icon
+      vbox .translations-panel-content
+       div #full-page-translations-panel-intro
+        span
+        a #full-page-translations-panel-intro-learn-more-link
+       vbox #full-page-translations-panel-lang-selection
+        label #full-page-translations-panel-from-label
+        menulist #full-page-translations-panel-from
+         hbox #label-box
+          image
+          label #label
+          label #highlightable-label
+         dropmarker
+         menupopup #full-page-translations-panel-from-menupopup .in-menulist .translations-panel-language-menupopup-from
+          arrowscrollbox .menupopup-arrowscrollbox
+           toolbarbutton #scrollbutton-up
+            image .toolbarbutton-icon
+            label .toolbarbutton-text
+           spacer
+           scrollbox
+           toolbarbutton #scrollbutton-down
+            image .toolbarbutton-icon
+            label .toolbarbutton-text
+          menuitem
+           img .menu-icon
+           label .menu-text
+           label .menu-highlightable-text
+           label .menu-accel
+        label #full-page-translations-panel-to-label
+        menulist #full-page-translations-panel-to
+         hbox #label-box
+          image
+          label #label
+          label #highlightable-label
+         dropmarker
+         menupopup #full-page-translations-panel-to-menupopup .in-menulist .translations-panel-language-menupopup-to
+          arrowscrollbox .menupopup-arrowscrollbox
+           toolbarbutton #scrollbutton-up
+            image .toolbarbutton-icon
+            label .toolbarbutton-text
+           spacer
+           scrollbox
+           toolbarbutton #scrollbutton-down
+            image .toolbarbutton-icon
+            label .toolbarbutton-text
+          menuitem
+           img .menu-icon
+           label .menu-text
+           label .menu-highlightable-text
+           label .menu-accel
+       vbox #full-page-translations-panel-error
+        hbox .translations-panel-error-header
+         image .translations-panel-error-header-icon .translations-panel-error-icon
+         description #full-page-translations-panel-error-message
+        hbox #full-page-translations-panel-error-message-hint
+        hbox
+         button #full-page-translations-panel-translate-hint-action
+          hbox .box-inherit .button-box
+           image .button-icon
+           label .button-text
+      moz-button-group .panel-footer .translations-panel-button-group .translations-panel-footer
+       moz-button #full-page-translations-panel-translate
+        button #main-button
+         span .button-background .labelled
+          label
+           span .text
+       moz-button #full-page-translations-panel-restore-button
+        button #main-button
+         span .button-background .labelled
+          label
+           span .text
+       moz-button #full-page-translations-panel-cancel
+        button #main-button
+         span .button-background .labelled
+          label
+           span .text
+     panelview #full-page-translations-panel-view-unsupported-language .PanelUI-subView .translations-panel-view
+      hbox .panel-header .translations-panel-header
+       image .translations-panel-error-icon
+       h1 #full-page-translations-panel-unsupported-language-header
+        span
+      vbox .translations-panel-content
+       div
+        span #full-page-translations-panel-error-unsupported-hint
+        a #full-page-translations-panel-unsupported-learn-more-link
+      moz-button-group .panel-footer .translations-panel-footer
+       moz-button #full-page-translations-panel-dismiss-error
+        button #main-button
+         span .button-background .labelled
+          label
+           span .text
+       moz-button #full-page-translations-panel-change-source-language
+        button #main-button
+         span .button-background .labelled
+          label
+           span .text
+   panelview #allTabsMenu-allTabsView .PanelUI-subView
+    vbox .panel-subview-body
+     toolbarbutton #allTabsMenu-searchTabs .subviewbutton
+      image .toolbarbutton-icon
+      label .toolbarbutton-text
+     toolbarbutton #allTabsMenu-closeDuplicateTabs .subviewbutton
+      image .toolbarbutton-icon
+      label .toolbarbutton-text
+     toolbarbutton #allTabsMenu-containerTabsButton .subviewbutton .subviewbutton-nav
+      image .toolbarbutton-icon
+      label .toolbarbutton-text
+     toolbarseparator
+     vbox #allTabsMenu-groupsView
+     toolbarseparator #allTabsMenu-groupsSeparator
+     h2 #allTabsMenu-currentWindowHeader .subview-subheader
+     toolbarbutton #allTabsMenu-hiddenTabsButton .subviewbutton .subviewbutton-nav
+      image .toolbarbutton-icon
+      label .toolbarbutton-text
+     vbox #allTabsMenu-allTabsView-hiddenAudio-tabs
+     toolbarseparator #allTabsMenu-hiddenTabsSeparator
+     vbox #allTabsMenu-dropIndicatorHolder
+      vbox #allTabsMenu-dropIndicator
+     vbox #allTabsMenu-allTabsView-tabs .panel-subview-body
+     toolbarbutton #allTabsMenu-viewAllTabs .subviewbutton
+      image .toolbarbutton-icon
+      label .toolbarbutton-text
+   panelview #allTabsMenu-hiddenTabsView .PanelUI-subView
+    vbox #allTabsMenu-hiddenTabsView-tabs .panel-subview-body
+   panelview #allTabsMenu-containerTabsView .PanelUI-subView
+    vbox .panel-subview-body
+     toolbarseparator .container-tabs-submenu-separator
+     toolbarbutton .subviewbutton
+      image .toolbarbutton-icon
+      label .toolbarbutton-text
+   panelview #allTabsMenu-groupsSubView .PanelUI-subView
+    vbox #allTabsMenu-groupsSubView-body .panel-subview-body
+   tooltip #dynamic-shortcut-tooltip
+    description .tooltip-label
+   menupopup #SyncedTabsSidebarContext
+    menuitem #syncedTabsOpenSelected
+    menuitem #syncedTabsOpenSelectedInTab
+    menu #syncedTabsOpenSelectedInContainerTab
+     menupopup #SyncedTabsOpenSelectedInContainerTabMenu
+    menuitem #syncedTabsOpenSelectedInWindow
+    menuitem #syncedTabsOpenSelectedInPrivateWindow
+    menuseparator
+    menuitem #syncedTabsBookmarkSelected
+    menuitem #syncedTabsCopySelected
+    menuitem #syncedTabsOpenAllInTabs
+    menuitem #syncedTabsManageDevices
+    menuitem #syncedTabsRefresh
+   menupopup #SyncedTabsSidebarTabsFilterContext .textbox-contextmenu
+    menuitem
+    menuseparator
+    menuitem #syncedTabsRefreshFilter
+   hbox
+    svg #swipe-nav-icon .swipe-nav-icon
+     circle .swipe-nav-icon-circle-outline
+     circle .swipe-nav-icon-circle
+     path .swipe-nav-icon-arrow
+   panel #sharing-tabs-warning-panel
+    hbox
+     image .popup-notification-icon .screen-icon
+     vbox
+      label
+       span #sharing-warning-window-panel-header
+       span #sharing-warning-screen-panel-header
+      hbox
+       button #sharing-warning-proceed-to-tab
+        hbox .box-inherit .button-box
+         image .button-icon
+         label .button-text
+      hbox
+       checkbox #sharing-warning-disable-for-session
+        image .checkbox-check
+        hbox .checkbox-label-box
+         image .checkbox-icon
+         label .checkbox-label
+   panel #PictureInPicturePanel .panel-no-padding
+    box .panel-header
+     h1
+      span
+    toolbarseparator
+    vbox #PictureInPicturePanelBody
+     div
+     div
+      span .text-deemphasized
+      a #pip-learn-more-link
+    vbox #PictureInPicturePanelFooter
+     moz-toggle #respect-pipDisabled-switch
+      div .content-wrapper
+       span .label-wrapper
+        label #label
+         button #input .toggle-button
+         span .text-container
+          span .text
+        div .description .text-deemphasized
+         span #description .description-text
+   menupopup #unified-extensions-context-menu
+    menuitem #unified-extensions-context-menu-pin-to-toolbar .unified-extensions-context-menu-pin-to-toolbar
+    menuitem #unified-extensions-context-menu-move-widget-up .unified-extensions-context-menu-move-widget-up
+    menuitem #unified-extensions-context-menu-move-widget-down .unified-extensions-context-menu-move-widget-down
+    menuseparator .unified-extensions-context-menu-management-separator
+    menuitem #unified-extensions-context-menu-manage-extension .unified-extensions-context-menu-manage-extension
+    menuitem #unified-extensions-context-menu-remove-extension .unified-extensions-context-menu-remove-extension
+    menuitem #unified-extensions-context-menu-report-extension .unified-extensions-context-menu-report-extension
+   menupopup #full-page-translations-panel-settings-menupopup
+    menuitem #translations-panel-settings-always-offer-translation .always-offer-translations-menuitem
+    menuitem #translations-panel-settings-always-translate .always-translate-language-menuitem
+    menuitem #translations-panel-settings-never-translate .never-translate-language-menuitem
+    menuseparator
+    menuitem #translations-panel-settings-never-translate-site .never-translate-site-menuitem
+    menuitem #translations-panel-manage-languages .manage-languages-menuitem
+    menuitem #translations-panel-about
+   menupopup #select-translations-panel-settings-menupopup
+    menuitem #select-translations-panel-open-settings-page-menuitem .manage-languages-menuitem
+    menuitem #select-translations-panel-about-translations-menuitem
+   panel #private-browsing-info-panel .private-browsing-info-panel
+    vbox .private-browsing-info-body
+     hbox .private-browsing-info-header
+      image .private-browsing-info-icon
+      label #private-browsing-info-title .private-browsing-info-title
+     description .private-browsing-info-description
+      a
+  panelview #appMenu-mainView .PanelUI-subView
+   vbox .panel-subview-body
+    vbox #appMenu-addon-banners
+    toolbarbutton #appMenu-update-banner .panel-banner-item .subviewbutton
+     image .toolbarbutton-icon
+     box .appMenu-update-banner-pulse-ring
+     box .appMenu-update-banner-text
+      label #appMenu-update-banner-title .appMenu-update-banner-title .text-box-trim-start
+      label #appMenu-update-banner-description .appMenu-update-banner-description
+     label .toolbarbutton-text
+    toolbaritem #appMenu-menu-message
+    toolbaritem #appMenu-fxa-status2 .subviewbutton .toolbaritem-combined-buttons
+     div #appMenu-fxa-text
+     toolbarbutton #appMenu-fxa-label2 .subviewbutton
+      vbox
+       label #appMenu-header-title
+       label #appMenu-header-description
+     hbox #appMenu-fxa-signed-out-row
+      img .fxa-menu-signed-out-avatar
+      vbox .fxa-menu-signed-out-text
+       label #appMenu-fxa-signed-out-title .fxa-menu-signed-out-email
+       description #appMenu-fxa-signed-out-message .fxa-menu-signed-out-message
+      moz-button #appMenu-fxa-signed-out-sign-in-button
+       button #main-button
+        span .button-background .labelled
+         label
+          span .text
+     moz-button #appMenu-nova-fxa-label
+      button #main-button
+       span .button-background .labelled
+        label
+         span .text
+    hbox #appMenu-fxa-sign-in-promo
+     img .fxa-menu-sign-in-promo-image
+     vbox .fxa-menu-sign-in-promo-text
+      label .fxa-menu-sign-in-promo-heading
+      a #appMenu-fxa-sign-in-promo-link .fxa-menu-sign-in-promo-link
+     moz-button #appMenu-fxa-sign-in-promo-dismiss-button
+      button #main-button
+       span .button-background
+        img
+        label
+    toolbarbutton #appMenu-create-profile-button .subviewbutton .subviewbutton-nav
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #appMenu-profiles-button .profile-item .subviewbutton .subviewbutton-iconic .subviewbutton-nav
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarseparator #appMenu-fxa-separator .proton-zap
+    toolbarbutton #appMenu-new-tab-button2 .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #appMenu-new-window-button2 .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #appMenu-new-ai-window-button .subviewbutton
+     label .toolbarbutton-text
+     moz-badge #appMenu-new-ai-window-badge
+      div .moz-badge
+       span .moz-badge-label
+    toolbarbutton #appMenu-new-classic-window-button .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #appMenu-new-private-window-button2 .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarseparator
+    toolbarbutton #appMenu-history-button .subviewbutton .subviewbutton-nav
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #appMenu-bookmarks-button .subviewbutton .subviewbutton-nav
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #appMenu-tab-groups-button .subviewbutton .subviewbutton-nav
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #appMenu-chats-history-button .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #appMenu-downloads-button .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #appMenu-passwords-button .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #appMenu-extensions-themes-button .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #appMenu-unified-extensions-button .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #appMenu-print-button2 .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #appMenu-save-file-button2 .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #appMenu-translate-button .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #appMenu-find-button2 .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbaritem #appMenu-zoom-controls .subviewbutton .toolbaritem-combined-buttons
+     label .toolbarbutton-text
+     toolbarbutton #appMenu-zoomReduce-button2 .subviewbutton .subviewbutton-iconic
+      image .toolbarbutton-icon
+      label .toolbarbutton-text
+     toolbarbutton #appMenu-zoomReset-button2 .subviewbutton
+      image .toolbarbutton-icon
+      label .toolbarbutton-text
+     toolbarbutton #appMenu-zoomEnlarge-button2 .subviewbutton .subviewbutton-iconic
+      image .toolbarbutton-icon
+      label .toolbarbutton-text
+     toolbarbutton #appMenu-fullscreen-button2 .subviewbutton .subviewbutton-iconic
+      observes
+      image .toolbarbutton-icon
+      label .toolbarbutton-text
+    toolbarbutton #appMenu-settings-button .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #appMenu-more-button2 .subviewbutton .subviewbutton-nav
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #appMenu-help-button2 .subviewbutton .subviewbutton-nav
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarseparator #appMenu-referrals-separator
+    toolbarbutton #appMenu-referrals-button .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #appMenu-quit-button2 .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+  panelview #PanelUI-history
+   vbox .panel-subview-body
+    toolbarbutton #appMenuRecentlyClosedTabs .subviewbutton .subviewbutton-nav
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #appMenuRecentlyClosedWindows .subviewbutton .subviewbutton-nav
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #appMenuSearchHistory .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #appMenu-restoreSession .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarseparator
+    toolbarbutton #appMenuClearRecentHistory .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    h2 #panelMenu_recentHistory .subview-subheader
+    toolbaritem #appMenu_historyMenu
+   toolbarseparator
+   toolbarbutton #PanelUI-historyMore .panel-subview-footer-button .subviewbutton
+    image .toolbarbutton-icon
+    label .toolbarbutton-text
+   sync-promo #PanelUI-history-sync-promo
+    moz-promo
+     div .container
+      div .image-container
+       img
+      div .text-container
+       h2 .heading .heading-medium
+       p .message
+        span .actions-and-support-link-wrapper .active
+      moz-button .close
+       button #main-button
+        span .button-background
+         img
+         label
+     a
+  panelview #PanelUI-profiles
+   box #PanelUI-profiles-header .panel-header
+    toolbarbutton #profiles-appmenu-back-button .subviewbutton .subviewbutton-back .subviewbutton-iconic
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    h1 #profiles-header-title
+     span #profiles-header-content
+   vbox .panel-subview-body
+    vbox #current-profile
+     box #half-height-profile
+     image #profile-icon-image
+  panelview #appMenu-library-recentlyClosedTabs
+  panelview #appMenu-library-recentlyClosedWindows
+  panelview #PanelUI-containers
+   vbox #PanelUI-containersItems
+  panelview #PanelUI-helpView .PanelUI-subView
+   vbox #PanelUI-helpItems .panel-subview-body
+  panelview #PanelUI-bookmarks .PanelUI-subView
+   vbox .panel-subview-body
+    toolbarbutton #panelMenuBookmarkThisPage .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #panelMenu_searchBookmarks .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #panelMenu_viewBookmarksToolbar .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarseparator
+    h2 #panelMenu_recentBookmarks .subview-subheader
+    toolbaritem #panelMenu_bookmarksMenu
+   toolbarseparator
+   toolbarbutton #panelMenu_showAllBookmarks .panel-subview-footer-button .subviewbutton
+    image .toolbarbutton-icon
+    label .toolbarbutton-text
+   sync-promo #PanelUI-bookmarks-sync-promo
+    moz-promo
+     div .container
+      div .image-container
+       img
+      div .text-container
+       h2 .heading .heading-medium
+       p .message
+        span .actions-and-support-link-wrapper .active
+      moz-button .close
+       button #main-button
+        span .button-background
+         img
+         label
+     a
+  panelview #PanelUI-profiler
+   vbox #PanelUI-profiler-header
+    hbox #PanelUI-profiler-header-bar .panel-header .panel-header-with-additional-element .panel-header-with-info-button
+     h1
+      span
+     toolbarbutton #PanelUI-profiler-info-button .panel-info-button
+      image
+    toolbarseparator
+    vbox #PanelUI-profiler-info
+     hbox #PanelUI-profiler-info-graphic
+      spacer
+      vbox
+       spacer
+       image .PanelUI-profiler-info-icon
+     label .PanelUI-profiler-description-title
+     description .PanelUI-profiler-description
+     hbox
+      button #PanelUI-profiler-learn-more .PanelUI-profiler-button-link .text-link
+       hbox .box-inherit .button-box
+        image .button-icon
+        label .button-text
+   vbox #PanelUI-profiler-content
+    vbox #PanelUI-profiler-content-settings
+     label .PanelUI-profiler-content-label
+     menulist #PanelUI-profiler-presets
+      hbox #label-box
+       image
+       label #label
+       label #highlightable-label
+      dropmarker
+      menupopup #PanelUI-profiler-presets-menupopup .in-menulist
+       arrowscrollbox .menupopup-arrowscrollbox
+        toolbarbutton #scrollbutton-up
+         image .toolbarbutton-icon
+         label .toolbarbutton-text
+        spacer
+        scrollbox
+        toolbarbutton #scrollbutton-down
+         image .toolbarbutton-icon
+         label .toolbarbutton-text
+       menuitem #PanelUI-profiler-presets-custom
+        img .menu-icon
+        label .menu-text
+        label .menu-highlightable-text
+        label .menu-accel
+     description #PanelUI-profiler-content-description
+     hbox
+      button #PanelUI-profiler-content-edit-settings .PanelUI-profiler-button-link .text-link
+       hbox .box-inherit .button-box
+        image .button-icon
+        label .button-text
+    hbox #PanelUI-profiler-content-recording
+     image .PanelUI-profiler-recording-icon
+     label .PanelUI-profiler-recording-label
+    hbox #PanelUI-profiler-inactive .PanelUI-profiler-buttons
+     spacer
+     vbox
+      button #PanelUI-profiler-startRecording .PanelUI-profiler-button .PanelUI-profiler-button-primary
+       hbox .box-inherit .button-box
+        image .button-icon
+        label .button-text
+      label .PanelUI-profiler-shortcut
+    hbox #PanelUI-profiler-active .PanelUI-profiler-buttons
+     vbox
+      button #PanelUI-profiler-stopAndDiscard .PanelUI-profiler-button
+       hbox .box-inherit .button-box
+        image .button-icon
+        label .button-text
+      label .PanelUI-profiler-shortcut
+     vbox
+      button #PanelUI-profiler-stopAndCapture .PanelUI-profiler-button .PanelUI-profiler-button-primary
+       hbox .box-inherit .button-box
+        image .button-icon
+        label .button-text
+      label .PanelUI-profiler-shortcut
+  panelview #PanelUI-panicView
+   vbox .panel-subview-body
+    hbox #PanelUI-panic-timeframe
+     image #PanelUI-panic-timeframe-icon
+     vbox
+      description #PanelUI-panic-mainDesc
+      radiogroup #PanelUI-panic-timeSpan
+       radio #PanelUI-panic-5min .subviewradio
+        image .radio-check
+        hbox .radio-label-box
+         image .radio-icon
+         label .radio-label
+       radio #PanelUI-panic-2hr .subviewradio
+        image .radio-check
+        hbox .radio-label-box
+         image .radio-icon
+         label .radio-label
+       radio #PanelUI-panic-day .subviewradio
+        image .radio-check
+        hbox .radio-label-box
+         image .radio-icon
+         label .radio-label
+    vbox #PanelUI-panic-explanations
+     label #PanelUI-panic-actionlist-main-label
+     label #PanelUI-panic-actionlist-windows .PanelUI-panic-actionlist
+     label #PanelUI-panic-actionlist-cookies .PanelUI-panic-actionlist
+     label #PanelUI-panic-actionlist-history .PanelUI-panic-actionlist
+     label #PanelUI-panic-actionlist-newwindow .PanelUI-panic-actionlist
+     label #PanelUI-panic-warning
+    button #PanelUI-panic-view-button
+     hbox .box-inherit .button-box
+      image .button-icon
+      label .button-text
+  panelview #appmenu-moreTools .PanelUI-subView
+   vbox .panel-subview-body
+    toolbarbutton #appmenu-moreTools-button .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #appmenu-abouttranslations-button .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #appmenu-edit-pdf-button .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarseparator
+    h2 #appmenu-developer-tools .subview-subheader
+    vbox #appmenu-developer-tools-view
+  panelview #PanelUI-developer-tools .PanelUI-subview
+   vbox #PanelUI-developer-tools-view .panel-subview-body
+  panelview #PanelUI-remotetabs .PanelUI-subView
+   vbox .panel-subview-body
+    vbox #PanelUI-remotetabs-main
+     vbox #PanelUI-remotetabs-buttons
+      toolbarbutton #PanelUI-remotetabs-syncnow .subviewbutton
+       hbox
+        image .syncNowBtn
+        label .syncnow-label
+      toolbarbutton #PanelUI-remotetabs-view-managedevices .subviewbutton
+      toolbarseparator #PanelUI-remotetabs-separator
+     deck #PanelUI-remotetabs-deck
+      vbox #PanelUI-remotetabs-tabspane .deck-selected
+       vbox #PanelUI-remotetabs-tabslist
+      vbox #PanelUI-remotetabs-fetching
+      hbox #PanelUI-remotetabs-tabsdisabledpane
+       vbox .PanelUI-remotetabs-instruction-box
+        hbox
+         image .fxaSyncIllustrationIssue
+        label .PanelUI-remotetabs-instruction-label
+        hbox
+         moz-button #PanelUI-remotetabs-tabsdisabledpane-button .PanelUI-remotetabs-button
+          button #main-button
+           span .button-background .labelled
+            label
+             span .text
+      hbox #PanelUI-remotetabs-nodevicespane
+       vbox .PanelUI-remotetabs-instruction-box
+        hbox
+         image .fxaSyncIllustrationIssue
+        label .PanelUI-remotetabs-instruction-label
+        moz-button #PanelUI-remotetabs-connect-device-button .PanelUI-remotetabs-button
+         button #main-button
+          span .button-background .labelled
+           label
+            span .text
+    hbox
+     vbox #PanelUI-remotetabs-setupsync .PanelUI-remotetabs-instruction-box
+      image .fxaSyncIllustration
+      label .PanelUI-remotetabs-instruction-label
+      moz-button #PanelUI-remotetabs-setupsync-button .PanelUI-remotetabs-button
+       button #main-button
+        span .button-background .labelled
+         label
+          span .text
+     vbox #PanelUI-remotetabs-syncdisabled .PanelUI-remotetabs-instruction-box
+      image .fxaSyncIllustration
+      label .PanelUI-remotetabs-instruction-label
+      moz-button #PanelUI-remotetabs-syncdisabled-button .PanelUI-remotetabs-button
+       button #main-button
+        span .button-background .labelled
+         label
+          span .text
+     vbox #PanelUI-remotetabs-reauthsync .PanelUI-remotetabs-instruction-box
+      image .fxaSyncIllustrationIssue
+      label .PanelUI-remotetabs-instruction-label
+      moz-button #PanelUI-remotetabs-reauthsync-button .PanelUI-remotetabs-button
+       button #main-button
+        span .button-background .labelled
+         label
+          span .text
+     vbox #PanelUI-remotetabs-unverified .PanelUI-remotetabs-instruction-box
+      image .fxaSyncIllustrationIssue
+      label .PanelUI-remotetabs-instruction-label
+      moz-button #PanelUI-remotetabs-unverified-button .PanelUI-remotetabs-button
+       button #main-button
+        span .button-background .labelled
+         label
+          span .text
+  panelview #PanelUI-fxa .PanelUI-subView
+   vbox #PanelUI-fxa-menu .panel-subview-body
+    toolbaritem #PanelUI-fxa-menu-message
+    hbox #PanelUI-fxa-menu-signed-out-card
+     img .fxa-menu-signed-out-avatar
+     vbox .fxa-menu-signed-out-text
+      label #PanelUI-fxa-menu-signed-out-email .fxa-menu-signed-out-email
+      description #PanelUI-fxa-menu-signed-out-message .fxa-menu-signed-out-message
+     moz-button #PanelUI-fxa-menu-signed-out-sign-in-button
+      button #main-button
+       span .button-background .labelled
+        label
+         span .text
+    toolbarseparator #PanelUI-fxa-menu-signed-out-separator
+    toolbarbutton #PanelUI-fxa-menu-manage-account-button .subviewbutton
+     image .fxa-menu-manage-account-avatar
+     vbox
+      label #PanelUI-fxa-menu-manage-account-email .fxa-menu-manage-account-email
+      label .fxa-menu-manage-account-subtitle
+    toolbarseparator #PanelUI-fxa-menu-manage-account-separator
+    vbox #fxa-menu-header
+     label #fxa-menu-header-title
+     label #fxa-menu-header-description
+    hbox #PanelUI-fxa-menu-sign-in-promo
+     img .fxa-menu-sign-in-promo-image
+     vbox .fxa-menu-sign-in-promo-text
+      label .fxa-menu-sign-in-promo-heading
+      description .fxa-menu-sign-in-promo-message
+     moz-button #PanelUI-fxa-menu-sign-in-promo-button
+      button #main-button
+       span .button-background .labelled
+        label
+         span .text
+    vbox #PanelUI-signedin-panel
+     hbox #PanelUI-fxa-menu-sync-status-off-card .fxa-menu-sync-status-off-card
+      image .fxa-menu-sync-status-icon
+      vbox
+       label #PanelUI-fxa-menu-sync-status-off-title .fxa-menu-sync-status-title
+       label #PanelUI-fxa-menu-sync-status-off-description .fxa-menu-sync-status-description .fxa-menu-sync-status-description-error
+      moz-button #PanelUI-fxa-menu-sync-status-off-button
+       button #main-button
+        span .button-background .labelled
+         label
+          span .text
+     vbox #PanelUI-fxa-menu-devices-list
+     toolbarseparator #PanelUI-sign-out-separator
+     toolbarbutton #PanelUI-fxa-menu-account-signout-button .subviewbutton
+      image .toolbarbutton-icon
+      label .toolbarbutton-text
+    label #PanelUI-fxa-menu-profiles-header-label .subview-subheader
+    vbox #PanelUI-fxa-menu-profile-buttons
+    toolbarseparator #PanelUI-fxa-menu-profiles-separator
+    label #PanelUI-fxa-menu-secure-sync-header .subview-subheader
+    toolbarbutton #PanelUI-fxa-menu-sync-status-button .fxa-menu-sync-status-button .subviewbutton
+     image .fxa-menu-sync-status-icon
+     vbox
+      label #PanelUI-fxa-menu-sync-status-title .fxa-menu-sync-status-title
+      label #PanelUI-fxa-menu-sync-status-description .fxa-menu-sync-status-description
+    toolbarbutton #PanelUI-fxa-menu-get-firefox-mobile .subviewbutton .subviewbutton-iconic
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    vbox #PanelUI-fxa-cta-menu
+     toolbarseparator #PanelUI-fxa-menu-privacy-tools-separator
+     label .subview-subheader
+     toolbarbutton #PanelUI-fxa-menu-monitor-button .fxa-cta-button .subviewbutton .subviewbutton-iconic
+      hbox
+       image .PanelUI-fxa-menu-monitor-button .ctaMenuLogo
+       vbox
+        label .cta-menu-title
+        label .cta-menu-description .text-deemphasized
+     toolbarbutton #PanelUI-fxa-menu-relay-button .fxa-cta-button .subviewbutton .subviewbutton-iconic
+      hbox
+       image .PanelUI-fxa-menu-relay-button .ctaMenuLogo
+       vbox
+        label .cta-menu-title
+        label .cta-menu-description .text-deemphasized
+     toolbarbutton #PanelUI-fxa-menu-vpn-button .fxa-cta-button .subviewbutton .subviewbutton-iconic
+      hbox
+       image .PanelUI-fxa-menu-vpn-button .ctaMenuLogo
+       vbox
+        label .cta-menu-title
+        label .cta-menu-description .text-deemphasized
+  panelview #PanelUI-fxa-device-recent-tabs .PanelUI-subView
+   vbox .panel-subview-body
+    vbox #PanelUI-fxa-device-recent-tabs-list
+    label #PanelUI-fxa-device-no-open-tabs .PanelUI-remotetabs-notabsforclient-label
+    toolbarseparator #PanelUI-fxa-device-recent-tabs-footer-separator
+    toolbarbutton #PanelUI-fxa-device-view-all-tabs .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #PanelUI-fxa-device-send-current-page .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+  panelview #PanelUI-fxa-menu-secure-sync-subpanel .PanelUI-subView
+   vbox .panel-subview-body
+    toolbarbutton #PanelUI-fxa-menu-secure-sync-now .subviewbutton .subviewbutton-iconic
+     hbox .fxa-menu-secure-sync-now-content
+      image .syncNowBtn
+      label #PanelUI-fxa-menu-secure-sync-now-label
+    toolbarbutton #PanelUI-fxa-menu-secure-sync-settings .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarseparator
+    toolbarbutton #PanelUI-fxa-menu-secure-sync-add-device .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #PanelUI-fxa-menu-secure-sync-manage-devices .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #PanelUI-fxa-menu-secure-sync-device-missing .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+  panelview #PanelUI-fxa-menu-all-devices .PanelUI-subView
+   vbox .panel-subview-body
+    vbox #PanelUI-fxa-menu-all-devices-list
+   toolbarseparator #PanelUI-fxa-menu-all-devices-footer-separator
+   toolbarbutton #PanelUI-fxa-menu-all-devices-add-device .subviewbutton
+    image .toolbarbutton-icon
+    label .toolbarbutton-text
+   toolbarbutton #PanelUI-fxa-menu-all-devices-manage-devices .subviewbutton
+    image .toolbarbutton-icon
+    label .toolbarbutton-text
+   toolbarbutton #PanelUI-fxa-menu-all-devices-device-missing .panel-subview-footer-button .subviewbutton
+    image .toolbarbutton-icon
+    label .toolbarbutton-text
+  panelview #PanelUI-fxa-menu-all-profiles .PanelUI-subView
+   vbox .panel-subview-body
+    vbox #PanelUI-fxa-menu-all-profiles-list
+   toolbarseparator #PanelUI-fxa-menu-all-profiles-footer-separator
+   toolbarbutton #PanelUI-fxa-menu-all-profiles-manage-button .subviewbutton
+    image .toolbarbutton-icon
+    label .toolbarbutton-text
+   toolbarbutton #PanelUI-fxa-menu-all-profiles-create-button .panel-subview-footer-button .subviewbutton
+    image .toolbarbutton-icon
+    label .toolbarbutton-text
+  panelview #PanelUI-fxa-menu-create-profile .PanelUI-subView
+   vbox .panel-subview-body
+    vbox #PanelUI-fxa-menu-create-profile-content
+     image #PanelUI-fxa-menu-create-profile-illustration
+     vbox #PanelUI-fxa-menu-create-profile-text
+      description #PanelUI-fxa-menu-create-profile-heading
+      description #PanelUI-fxa-menu-create-profile-description
+     moz-button #PanelUI-fxa-menu-create-profile-confirm-button
+      button #main-button
+       span .button-background .labelled
+        label
+         span .text
+   toolbarseparator #PanelUI-fxa-menu-create-profile-footer-separator
+   toolbarbutton #PanelUI-fxa-menu-create-profile-learn-more-button .subviewbutton
+    image .toolbarbutton-icon
+    label .toolbarbutton-text
+   toolbarbutton #PanelUI-fxa-menu-create-profile-copy-button .subviewbutton
+    image .toolbarbutton-icon
+    label .toolbarbutton-text
+   toolbarbutton #PanelUI-fxa-menu-create-profile-manage-button .panel-subview-footer-button .subviewbutton
+    image .toolbarbutton-icon
+    label .toolbarbutton-text
+  panelview #PanelUI-fxa-menu-sendtab-sign-in .PanelUI-subView
+   vbox #PanelUI-fxa-sendtab-sign-in .panel-subview-body
+    toolbarbutton #PanelUI-fxa-menu-sendtab-sign-in-button .panel-subview-footer-button .subviewbutton
+  panelview #PanelUI-fxa-menu-sendtab-enable-sync .PanelUI-subView
+   vbox #PanelUI-fxa-sendtab-enable-sync .panel-subview-body
+    toolbarbutton #PanelUI-fxa-menu-sendtab-enable-sync-button .panel-subview-footer-button .subviewbutton
+  panelview #PanelUI-fxa-menu-sendtab-verify-account .PanelUI-subView
+   vbox #PanelUI-fxa-sendtab-verify-account .panel-subview-body
+    toolbarbutton #PanelUI-fxa-menu-sendtab-unverified-button .panel-subview-footer-button .subviewbutton
+    toolbarseparator #PanelUI-sendtab-verify-account-separator
+    toolbarbutton #PanelUI-fxa-menu-sendtab-verify-account-button .panel-subview-footer-button .subviewbutton
+  panelview #PanelUI-fxa-menu-sendtab-connect-phone .PanelUI-subView
+   vbox #PanelUI-fxa-sendtab-connect-phone .panel-subview-body
+    toolbarbutton #PanelUI-fxa-menu-sendtab-connect-phone-button .panel-subview-footer-button .subviewbutton
+    toolbarseparator #PanelUI-set-up-connect-phone-separator
+    toolbarbutton #PanelUI-fxa-menu-sendtab-no-phone-button .panel-subview-footer-button .subviewbutton
+  panelview #PanelUI-fxa-menu-inactive-tabs .PanelUI-remotetabs-clientcontainer .PanelUI-subView
+   label
+   vbox .panel-subview-body
+  panelview #appMenu-libraryView .PanelUI-subView
+   vbox .panel-subview-body
+    toolbarbutton #appMenu-library-bookmarks-button .subviewbutton .subviewbutton-nav
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #appMenu-library-history-button .subviewbutton .subviewbutton-nav
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #appMenu-library-downloads-button .subviewbutton
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+  panelview #reset-pbm-panel .PanelUI-subView
+   vbox #reset-pbm-panel-container
+    hbox #reset-pbm-panel-header
+     description
+    description #reset-pbm-panel-description
+    checkbox #reset-pbm-panel-checkbox
+     image .checkbox-check
+     hbox .checkbox-label-box
+      image .checkbox-icon
+      label .checkbox-label
+       span .accesskey
+    moz-button-group #reset-pbm-panel-footer .panel-footer
+     moz-button #reset-pbm-panel-confirm-button
+      button #main-button
+       span .button-background .labelled
+        label
+         span .text
+          span .accesskey
+     moz-button #reset-pbm-panel-cancel-button
+      button #main-button
+       span .button-background .labelled
+        label
+         span .text
+          span .accesskey
+  panelview #fire-button-panel .PanelUI-subView
+   vbox #fire-button-panel-container
+    hbox #fire-button-panel-header
+     description
+    description #fire-button-panel-description
+    description #fire-button-panel-choose-description
+    hbox #fire-button-panel-footer-row .panel-footer
+     button #fire-button-panel-choose-link .text-link
+     moz-button-group #fire-button-panel-footer
+      moz-button #fire-button-panel-confirm-button
+       button #main-button
+        span .button-background .labelled
+         label
+          span .text
+           span .accesskey
+      moz-button #fire-button-panel-cancel-button
+       button #main-button
+        span .button-background .labelled
+         label
+          span .text
+           span .accesskey
+  panelview #content-analysis-panel .PanelUI-subView
+   vbox #content-analysis-panel-container
+    hbox .panel-header
+     h1 #content-analysis-header
+    description #content-analysis-panel-description
+     a .learnMore
+  panelview #PanelUI-ipprotection .PanelUI-subView
+   hbox #PanelUI-ipprotection-header .panel-header .panel-header-with-info-button
+    h1
+     span #ipprotection-header-content
+     moz-badge #ipprotection-experiment-badge
+      div .moz-badge
+       span .moz-badge-label
+    moz-button #ipprotection-header-button .panel-info-button
+     button #main-button
+      span .button-background
+       img
+       label
+   toolbarseparator
+   vbox #PanelUI-ipprotection-content .panel-subview-body
+  panelview #PanelUI-ipprotection-locations .PanelUI-subView
+   hbox #PanelUI-ipprotection-locations-header .panel-header
+    h1
+     span
+   toolbarseparator
+   vbox #PanelUI-ipprotection-locations-content .panel-subview-body
+  panelview #ai-window-toggle-view .PanelUI-subView
+   vbox .panel-subview-body
+    toolbarbutton #ai-window-switch-classic .subviewbutton
+     image .toolbarbutton-icon
+     vbox
+      label .toolbarbutton-text
+      label .ai-window-switch-description .toolbarbutton-text
+    toolbarbutton #ai-window-switch-ai .subviewbutton
+     image .toolbarbutton-icon
+     vbox
+      hbox
+       label .toolbarbutton-text
+       moz-badge #ai-window-switch-ai-badge
+        div .moz-badge
+         span .moz-badge-label
+      label .ai-window-switch-description .toolbarbutton-text
+  panelview #appMenu-tabGroupsListView .PanelUI-subView
+   vbox .panel-subview-body
+    tab-groups-list
+     div .tab-groups-list-empty-state
+      img .tab-groups-list-empty-state-image
+      p .tab-groups-list-empty-state-header
+      p .tab-groups-list-empty-state-description
+      moz-button
+       button #main-button
+        span .button-background .labelled
+         label
+  panelview #toolbar-tabGroupsListView .PanelUI-subView
+   box .panel-header
+    h1
+     span
+   toolbarseparator
+   vbox .panel-subview-body
+    tab-groups-list
+     div .tab-groups-list-empty-state
+      img .tab-groups-list-empty-state-image
+      p .tab-groups-list-empty-state-header
+      p .tab-groups-list-empty-state-description
+      moz-button
+       button #main-button
+        span .button-background .labelled
+         label
+  panelview #report-broken-site-popup-mainView .PanelUI-subView .main-view .report-broken-site-view .screenshots-disabled
+   box .panel-header
+    h1
+     span
+   toolbarseparator
+   vbox #report-broken-site-panel-container .panel-subview-body
+    p .report-broken-site-url-label
+    url-input
+     div .has-favicon
+      img #favicon .icon
+      input
+       div
+        br
+      span #reset .icon
+      div #emphasized-url
+       div #emphasized-url-text
+       span #edit .icon
+     label .invalid-message .text-error
+    p #report-broken-site-reason-selector-intro
+    moz-box-group
+     div .scroll-container
+     moz-box-button #report-broken-site-popup-reason-account .first .progression .reason-button
+      button .button
+       div .text-content
+        label .label
+       img .icon .nav-icon
+     moz-box-button #report-broken-site-popup-reason-load .progression .reason-button
+      button .button
+       div .text-content
+        label .label
+       img .icon .nav-icon
+     moz-box-button #report-broken-site-popup-reason-media .progression .reason-button
+      button .button
+       div .text-content
+        label .label
+       img .icon .nav-icon
+     moz-box-button #report-broken-site-popup-reason-content .progression .reason-button
+      button .button
+       div .text-content
+        label .label
+       img .icon .nav-icon
+     moz-box-button #report-broken-site-popup-reason-notsupported .progression .reason-button
+      button .button
+       div .text-content
+        label .label
+       img .icon .nav-icon
+     moz-box-button #report-broken-site-popup-reason-adblocker .progression .reason-button
+      button .button
+       div .text-content
+        label .label
+       img .icon .nav-icon
+     moz-box-button #report-broken-site-popup-reason-slow .progression .reason-button
+      button .button
+       div .text-content
+        label .label
+       img .icon .nav-icon
+     moz-box-button #report-broken-site-popup-reason-checkout .progression .reason-button
+      button .button
+       div .text-content
+        label .label
+       img .icon .nav-icon
+     moz-box-button #report-broken-site-popup-reason-deceptive .progression .reason-button
+      button .button
+       div .text-content
+        label .label
+       img .icon .nav-icon
+     moz-box-button #report-broken-site-popup-reason-other .last .progression .reason-button
+      button .button
+       div .text-content
+        label .label
+       img .icon .nav-icon
+    vbox
+    div
+     p #report-broken-site-popup-intro .text-deemphasized
+      span
+      a #report-broken-site-popup-learn-more-link .popup-notification-learnmore-link
+  panelview #report-broken-site-popup-detailsView .PanelUI-subView .details-view .report-broken-site-view .screenshots-disabled
+   toolbarseparator
+   vbox .panel-subview-body
+    p .report-broken-site-url-label
+    url-input
+     div .has-favicon
+      img #favicon .icon
+      input
+       div
+        br
+      span #reset .icon
+      div #emphasized-url
+       div #emphasized-url-text
+       span #edit .icon
+     label .invalid-message .text-error
+    p #report-broken-site-details-instructions
+    textarea #report-broken-site-popup-description
+     div
+      br
+     div
+    label #report-broken-site-details-description-error .invalid-message .text-error
+    moz-toggle #report-broken-site-popup-blocked-trackers-toggle
+     div .content-wrapper
+      span .label-wrapper
+       label #label
+        button #input .toggle-button
+        span .text-container
+         span .text
+       div .description .text-deemphasized
+        span #description .description-text
+    moz-toggle #report-broken-site-popup-screenshot-toggle
+     div .content-wrapper
+      span .label-wrapper
+       label #label
+        button #input .toggle-button
+        span .text-container
+         span .text
+       div .description .text-deemphasized
+        span #description .description-text
+     img #report-broken-site-popup-screenshot
+    moz-button #report-broken-site-popup-send-more-info-button .arrow-button .progression
+     button #main-button
+      span .button-background .labelled
+       label
+        span .text
+       img
+    moz-button #report-broken-site-popup-preview-button .arrow-button .progression
+     button #main-button
+      span .button-background .labelled
+       label
+        span .text
+       img
+   moz-button-group .panel-footer
+    moz-button #report-broken-site-popup-send-button .progression .send-button
+     button #main-button
+      span .button-background .labelled
+       label
+        span .text
+    moz-button #report-broken-site-popup-details-cancel-button .cancel-button
+     button #main-button
+      span .button-background .labelled
+       label
+        span .text
+  panelview #report-broken-site-popup-previewView .PanelUI-subView .preview-view .report-broken-site-view .screenshots-disabled
+   vbox .panel-subview-body
+    vbox #report-broken-site-panel-preview-items .update
+   moz-button-group .panel-footer
+    moz-button #report-broken-site-popup-preview-send-button .send-button
+     button #main-button
+      span .button-background .labelled
+       label
+        span .text
+    moz-button #report-broken-site-popup-preview-cancel-button .cancel-button
+     button #main-button
+      span .button-background .labelled
+       label
+        span .text
+  panelview #report-broken-site-popup-reportSentView .PanelUI-subView .report-broken-site-view .sent-view
+   box .panel-header .panel-header-with-additional-element
+    image .additional-element-on-inline-start .checkmark-icon
+    h1
+     span
+   vbox .panel-subview-body
+    p #report-broken-site-panel-report-sent-text .subview-subheader
+   moz-button-group .panel-footer
+    moz-button #report-broken-site-popup-okay-button
+     button #main-button
+      span .button-background .labelled
+       label
+        span .text
+  box .unified-extensions-item-row-wrapper
+   toolbarbutton .subviewbutton .unified-extensions-item-action-button
+    image .unified-extensions-item-icon
+    vbox .unified-extensions-item-contents
+     label .unified-extensions-item-name
+     deck .unified-extensions-item-message-deck
+      label .deck-selected .unified-extensions-item-message .unified-extensions-item-message-default
+      label .unified-extensions-item-message .unified-extensions-item-message-hover
+      label .unified-extensions-item-message .unified-extensions-item-message-hover-menu-button
+   toolbarbutton .subviewbutton .subviewbutton-iconic .unified-extensions-item-menu-button
+    image .toolbarbutton-icon
+    label .toolbarbutton-text
+  unified-extensions-item-messagebar-wrapper
+   moz-message-bar .unified-extensions-item-messagebar
+    div .container
+     div .icon-container
+      img .icon
+     div .content
+      div .text-container
+       div .text-content
+        div
+         span .link
+      span .actions
+  div #titlestrings
+   span #mainWindowTitle
+   span #privateWindowTitle
+   span #privateWindowSuffixForContent
+  dialog #window-modal-dialog
+  vbox .dialogOverlay .dialogTemplate
+   hbox .dialogBox
+    browser .dialogFrame
+  toolbox #navigator-toolbox
+   toolbar #toolbar-menubar .browser-titlebar .browser-toolbar .customization-target
+    toolbaritem #menubar-items
+     menubar #main-menubar
+      menu #file-menu
+       img .menu-icon
+       label .menu-text
+       label .menu-accel
+       menupopup #menu_FilePopup
+        menuitem #menu_newNavigatorTab
+        menu #menu_newUserContext
+         menupopup #menu_newUserContextPopup
+        menuitem #menu_newNavigator
+        menuitem #menu_newAIWindow
+        menuitem #menu_newClassicWindow
+        menuitem #menu_newPrivateWindow
+        menuitem #menu_openLocation
+        menuitem #menu_openFile
+        menuitem #menu_close .show-only-for-keyboard
+        menuitem #menu_closeWindow .show-only-for-keyboard
+        menuseparator
+        menuitem #menu_savePage
+        menuitem #menu_sendLink
+        menuitem #menu_printSetup
+        menuitem #menu_print
+        menuitem #menu_importFromAnotherBrowser
+        menuitem #goOfflineMenuitem
+        menuitem #menu_FileQuitItem
+      menu #edit-menu
+       img .menu-icon
+       label .menu-text
+       label .menu-accel
+       menupopup #menu_EditPopup
+        menuitem #menu_undo
+        menuitem #menu_redo
+        menuseparator
+        menuitem #menu_cut
+        menuitem #menu_copy
+        menuitem #menu_paste
+        menuitem #menu_delete
+        menuitem #menu_selectAll
+        menuitem #menu_find
+        menuitem #menu_findAgain .show-only-for-keyboard
+        menuseparator #textfieldDirection-separator
+        menuitem #textfieldDirection-swap
+      menu #view-menu
+       img .menu-icon
+       label .menu-text
+       label .menu-accel
+       menupopup #menu_viewPopup
+        menu #viewToolbarsMenu
+         menupopup #view-menu-popup
+          menuseparator
+          menuitem #menu_customizeToolbars
+        menu #viewSidebarMenuMenu
+         menupopup #viewSidebarMenu
+          menuitem #menu_historySidebar
+          menuitem #menu_tabsSidebar .sync-ui-item
+          menuitem #menu_bookmarksSidebar
+          menuitem #menu_genaiChatSidebar
+          menuitem #menu_genaiPageAssistSidebar
+          menuitem #menu_megalistSidebar
+          menuitem #menu_resourceMonitorSidebar
+          menuitem #menu_openTabsSidebar
+          menuitem #menu_widgetsSidebar
+        menuseparator
+        menu #viewFullZoomMenu
+         menupopup
+          menuitem #menu_zoomEnlarge
+          menuitem #menu_zoomReduce
+          menuseparator
+          menuitem #menu_zoomReset
+          menuitem #toggle_zoom
+        menu #pageStyleMenu
+         menupopup #pageStyleMenuPopup
+          menuitem #menu_pageStyleNoStyle
+          menuitem #menu_pageStylePersistentOnly
+          menuseparator
+        menuitem #repair-text-encoding
+        menuitem #fullScreenItem
+        menuitem #menu_readerModeItem
+        menuitem #menu_showAllTabs
+        menuseparator #documentDirection-separator
+        menuitem #documentDirection-swap
+      menu #history-menu
+       img .menu-icon
+       label .menu-text
+       label .menu-accel
+       menupopup #historyMenuPopup
+        menuitem #menu_showAllHistory
+        menuitem #chatsHistoryMenu .chats-history-menuitem
+        menuitem #sanitizeItem
+        menuseparator #sanitizeSeparator
+        menuitem #sync-tabs-menuitem
+        menuitem #historyRemoteTabsPromo .sync-ui-item
+        menuitem #historyRestoreLastSession
+        menuitem #hiddenTabsMenu
+        menuitem #menu_searchHistory
+        menuitem #menu_searchTabs
+        menu #historyUndoMenu
+         menupopup #historyUndoPopup
+        menu #historyUndoWindowMenu
+         menupopup #historyUndoWindowPopup
+        menuseparator #startChatHistorySeparator
+        menuitem #recentChatsHeader .recent-chats-header
+        menuseparator #startHistorySeparator .hide-if-empty-places-result
+      menu #bookmarksMenu
+       img .menu-icon
+       label .menu-text
+       label .menu-accel
+       menupopup #bookmarksMenuPopup
+        menuitem #bookmarksShowAll
+        menuitem #bookmarksRemoteTabsPromo
+        menuseparator #organizeBookmarksSeparator
+        menuitem #menu_bookmarkThisPage
+        menuitem #menu_searchBookmarks
+        menuitem #menu_bookmarkAllTabs .show-only-for-keyboard
+        menuseparator #bookmarksToolbarSeparator
+        menu #bookmarksToolbarFolderMenu .bookmark-item .menu-iconic
+         menupopup #bookmarksToolbarFolderPopup
+        menu #menu_unsortedBookmarks .bookmark-item .menu-iconic
+         menupopup #otherBookmarksFolderPopup
+        menu #menu_mobileBookmarks .bookmark-item .menu-iconic
+         menupopup #mobileBookmarksFolderPopup
+        menuseparator #bookmarksMenuItemsSeparator
+      menu #profiles-menu
+       img .menu-icon
+       label .menu-text
+       label .menu-accel
+       menupopup #menu_ProfilesPopup
+        menuitem #menu_newProfile .menuitem-iconic
+        menuseparator #profilesSeparator
+        menuitem #menu_manageProfiles
+      menu #tools-menu
+       img .menu-icon
+       label .menu-text
+       label .menu-accel
+       menupopup #menu_ToolsPopup
+        menuitem #menu_openDownloads
+        menuitem #menu_openAddons
+        menuitem #sync-setup .sync-ui-item
+        menuitem #sync-enable .sync-ui-item
+        menuitem #sync-unverifieditem .sync-ui-item
+        menuitem #sync-syncnowitem .sync-ui-item
+        menuitem #sync-reauthitem .sync-ui-item
+        menuitem #menu_openFirefoxView
+        menuitem #menu_editPDF
+        menuseparator #devToolsSeparator
+        menu #browserToolsMenu
+         menupopup #menuWebDeveloperPopup
+          menuitem #menu_taskManager
+          menuitem #menu_pageSource
+        menuitem #menu_pageInfo
+        menuseparator #prefSep
+        menuitem #menu_preferences
+      menu #helpMenu
+       img .menu-icon
+       label .menu-text
+       label .menu-accel
+       menupopup #menu_HelpPopup
+        menuitem #menu_openHelp
+        menuitem #help_reportBrokenSite
+        menuitem #feedbackPage
+        menuitem #helpSafeMode
+        menuitem #troubleShooting
+        menuitem #menu_HelpPopup_reportPhishingtoolmenu
+        menuitem #menu_HelpPopup_reportPhishingErrortoolmenu
+        menuitem #helpSwitchDevice
+        menuitem #menu_referralsPage
+        menuseparator #aboutSeparator
+        menuitem #aboutName
+        menuseparator #helpPolicySeparator
+        menuitem #helpPolicySupport
+    spacer
+    hbox .titlebar-buttonbox-container
+     hbox .titlebar-buttonbox
+      toolbarbutton .titlebar-button .titlebar-min
+       image .toolbarbutton-icon
+       label .toolbarbutton-text
+      toolbarbutton .titlebar-button .titlebar-max
+       image .toolbarbutton-icon
+       label .toolbarbutton-text
+      toolbarbutton .titlebar-button .titlebar-restore
+       image .toolbarbutton-icon
+       label .toolbarbutton-text
+      toolbarbutton .titlebar-button .titlebar-close
+       image .toolbarbutton-icon
+       label .toolbarbutton-text
+   toolbar #TabsToolbar .browser-titlebar .browser-toolbar
+    hbox .titlebar-spacer
+    hbox .toolbar-items
+     toolbartabstop
+     hbox #TabsToolbar-customization-target .customization-target
+      tabs #tabbrowser-tabs
+       div #pinned-drop-indicator
+        img #pinned-drop-indicator-icon
+        span #pinned-drop-indicator-text
+       sidebar-pins-promo #drag-to-pin-promo-card
+       arrowscrollbox #pinned-tabs-container
+        toolbarbutton #scrollbutton-up
+         image .toolbarbutton-icon
+         label .toolbarbutton-text
+        spacer
+        scrollbox
+        toolbarbutton #scrollbutton-down
+         image .toolbarbutton-icon
+         label .toolbarbutton-text
+        tab .tabbrowser-tab
+         stack .tab-stack
+          vbox .tab-background
+           hbox .tab-context-line
+           hbox .tab-loading-burst
+           hbox .tab-group-line
+          hbox .tab-content
+           stack .tab-icon-stack
+            hbox .tab-throbber
+            hbox .tab-icon-pending
+            img .tab-icon-image
+            image .tab-sharing-icon-overlay
+            image .tab-icon-overlay
+            image .tab-note-icon-overlay
+           moz-button .tab-audio-button
+            button #main-button
+             span .button-background
+              label
+           vbox .tab-label-container
+            label .tab-label .tab-text
+           image .tab-note-icon
+           image .close-icon .tab-close-button
+       splitter #vertical-pinned-tabs-splitter
+       hbox .tab-drop-indicator
+       arrowscrollbox #tabbrowser-arrowscrollbox
+        toolbarbutton #scrollbutton-up
+         image .toolbarbutton-icon
+         label .toolbarbutton-text
+        spacer
+        scrollbox
+        toolbarbutton #scrollbutton-down
+         image .toolbarbutton-icon
+         label .toolbarbutton-text
+        tab .tabbrowser-tab
+         stack .tab-stack
+          vbox .tab-background
+           hbox .tab-context-line
+           hbox .tab-loading-burst
+           hbox .tab-group-line
+          hbox .tab-content
+           stack .tab-icon-stack
+            hbox .tab-throbber
+            hbox .tab-icon-pending
+            img .tab-icon-image
+            image .tab-sharing-icon-overlay
+            image .tab-icon-overlay
+            image .tab-note-icon-overlay
+           moz-button .tab-audio-button
+            button #main-button
+             span .button-background
+              label
+           vbox .tab-label-container
+            label .tab-label .tab-text
+           image .tab-note-icon
+           image .close-icon .tab-close-button
+        hbox #tabbrowser-arrowscrollbox-periphery
+         toolbartabstop
+         toolbarbutton #tabs-newtab-button .toolbarbutton-1
+          menupopup .new-tab-popup
+          image .toolbarbutton-icon
+          label .toolbarbutton-text
+         spacer .closing-tabs-spacer
+       toolbarbutton #vertical-tabs-newtab-button .toolbarbutton-1
+        menupopup .new-tab-popup
+        image .toolbarbutton-icon
+        label .toolbarbutton-text
+       span
+      toolbarbutton #new-tab-button .chromeclass-toolbar-additional .toolbarbutton-1
+       menupopup .new-tab-popup
+       image .toolbarbutton-icon
+       label .toolbarbutton-text
+      toolbarspring #customizableui-special-spring3 .chromeclass-toolbar-additional
+      toolbarbutton #alltabs-button .chromeclass-toolbar-additional .tabs-alltabs-button .toolbarbutton-1
+       stack .toolbarbutton-badge-stack
+        image .toolbarbutton-icon
+        label .toolbarbutton-badge
+       label .toolbarbutton-text
+      toolbarbutton #smartwindow-group-tabs-button .chromeclass-toolbar-additional .toolbarbutton-1
+       image .toolbarbutton-icon
+       label .toolbarbutton-text
+      toolbarbutton #ai-window-toggle .chromeclass-toolbar-additional .subviewbutton-nav .toolbarbutton-1
+       stack .toolbarbutton-badge-stack
+        image .toolbarbutton-icon
+        label .toolbarbutton-badge
+       label .toolbarbutton-text
+    hbox .private-browsing-indicator-with-label
+     image .private-browsing-indicator-icon
+     label .private-browsing-indicator-label
+    toolbarbutton .private-browsing-indicator-button .toolbarbutton-1
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton .content-analysis-indicator .content-analysis-indicator-icon .toolbarbutton-1
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    hbox .titlebar-buttonbox-container
+     hbox .titlebar-buttonbox
+      toolbarbutton .titlebar-button .titlebar-min
+       image .toolbarbutton-icon
+       label .toolbarbutton-text
+      toolbarbutton .titlebar-button .titlebar-max
+       image .toolbarbutton-icon
+       label .toolbarbutton-text
+      toolbarbutton .titlebar-button .titlebar-restore
+       image .toolbarbutton-icon
+       label .toolbarbutton-text
+      toolbarbutton .titlebar-button .titlebar-close
+       image .toolbarbutton-icon
+       label .toolbarbutton-text
+   toolbar #nav-bar .browser-toolbar
+    img #taskbar-tabs-favicon
+    hbox .titlebar-spacer
+    toolbartabstop
+    hbox #nav-bar-customization-target .customization-target
+     toolbarbutton #sidebar-button .chromeclass-toolbar-additional .toolbarbutton-1
+      stack .toolbarbutton-badge-stack
+       image .toolbarbutton-icon
+       label .toolbarbutton-badge
+      label .toolbarbutton-text
+     toolbarbutton #back-button .chromeclass-toolbar-additional .toolbarbutton-1
+      menupopup
+      image .toolbarbutton-icon
+      label .toolbarbutton-text
+     toolbarbutton #forward-button .chromeclass-toolbar-additional .toolbarbutton-1
+      menupopup
+      image .toolbarbutton-icon
+      label .toolbarbutton-text
+     toolbaritem #stop-reload-button .chromeclass-toolbar-additional
+      toolbarbutton #reload-button .toolbarbutton-1
+       image .toolbarbutton-icon
+       label .toolbarbutton-text
+      toolbarbutton #stop-button .toolbarbutton-1
+       image .toolbarbutton-icon
+       label .toolbarbutton-text
+     toolbarspring #customizableui-special-spring1 .chromeclass-toolbar-additional
+     toolbarspring #vertical-spacer .chromeclass-toolbar-additional .titlebar-spacer
+     toolbaritem #urlbar-container .urlbar-container
+      toolbartabstop
+      moz-urlbar #urlbar .urlbar
+       div .urlbar-background
+       div .urlbar-input-container
+        box #remote-control-box
+         image #remote-control-icon
+        moz-button .chromeclass-toolbar-additional .searchmode-switcher
+         button #main-button
+          span .button-background .labelled
+           img
+           label
+         span .urlbar-visually-hidden
+         span .searchmode-switcher-content
+          span .searchmode-switcher-wordmark
+          img .searchmode-switcher-dropmarker
+          span .searchmode-switcher-title
+          button .close-button .searchmode-switcher-close .toolbarbutton-icon
+        panel .searchmode-switcher-panel .toolbar-menupopup
+         panel-list #searchmode-switcher-panel-list-urlbar .searchmode-switcher-panel-list
+          div .arrow .top
+          div .list
+          div .arrow .bottom
+          div .searchmode-switcher-panel-description
+          hr .searchmode-switcher-panel-installed-engine-separator
+          hr .searchmode-switcher-panel-footer-separator
+        box #trust-icon-container .entry-page .secure
+         image #trust-icon
+         label #trust-label
+         span #trust-icon-tracker-count-longform-wrapper
+          label #trust-icon-tracker-count-longform
+         span #trust-icon-tracker-count-shortform-wrapper
+          label #trust-icon-tracker-count-shortform
+        box #tracking-protection-icon-container
+         box #tracking-protection-icon-box
+          image #tracking-protection-icon
+         tooltip #tracking-protection-icon-tooltip
+          description .tooltip-label
+          description #tracking-protection-icon-tooltip-label .tooltip-label
+        box #identity-box .localResource
+         box #identity-icon-box .identity-box-button
+          image #identity-icon
+          label #identity-icon-label
+         box #identity-permission-box .identity-box-button
+          image #permissions-granted-icon
+          box
+           image #webrtc-sharing-icon .sharing-icon
+           image #geo-sharing-icon .geo-icon .sharing-icon
+           image #xr-sharing-icon .sharing-icon .xr-icon
+           image #serial-sharing-icon .serial-icon .sharing-icon
+          box #blocked-permissions-container
+           image .blocked-permission-icon .geo-icon
+           image .blocked-permission-icon .xr-icon
+           image .blocked-permission-icon .desktop-notification-icon
+           image .blocked-permission-icon .camera-icon
+           image .blocked-permission-icon .microphone-icon
+           image .blocked-permission-icon .loopback-network-icon
+           image .blocked-permission-icon .local-network-icon
+           image .blocked-permission-icon .screen-icon
+           image .blocked-permission-icon .persistent-storage-icon
+           image .blocked-permission-icon .popup-icon
+           image .autoplay-media-icon .blocked-permission-icon
+           image .blocked-permission-icon .canvas-icon
+           image .blocked-permission-icon .midi-icon
+           image .blocked-permission-icon .serial-icon
+           image .blocked-permission-icon .install-icon
+         box #notification-popup-box .anchor-root
+          image #default-notification-icon .notification-anchor-icon
+          image #geo-notification-icon .geo-icon .notification-anchor-icon
+          image #loopback-network-notification-icon .loopback-network-icon .notification-anchor-icon
+          image #local-network-notification-icon .local-network-icon .notification-anchor-icon
+          image #xr-notification-icon .notification-anchor-icon .xr-icon
+          image #autoplay-media-notification-icon .autoplay-media-icon .notification-anchor-icon
+          image #addons-notification-icon .install-icon .notification-anchor-icon
+          image #canvas-notification-icon .notification-anchor-icon
+          image #indexedDB-notification-icon .indexedDB-icon .notification-anchor-icon
+          image #password-notification-icon .notification-anchor-icon
+          image #web-notifications-notification-icon .desktop-notification-icon .notification-anchor-icon
+          image #webRTC-shareDevices-notification-icon .camera-icon .notification-anchor-icon
+          image #webRTC-shareMicrophone-notification-icon .microphone-icon .notification-anchor-icon
+          image #webRTC-shareScreen-notification-icon .notification-anchor-icon .screen-icon
+          image #webRTC-shareSpeaker-notification-icon .notification-anchor-icon .speaker-icon
+          image #servicesInstall-notification-icon .notification-anchor-icon .service-icon
+          image #eme-notification-icon .drm-icon .notification-anchor-icon
+          image #persistent-storage-notification-icon .notification-anchor-icon .persistent-storage-icon
+          image #midi-notification-icon .midi-icon .notification-anchor-icon
+          image #serial-notification-icon .notification-anchor-icon .serial-icon
+          image #webauthn-notification-icon .notification-anchor-icon
+          image #identity-credential-notification-icon .notification-anchor-icon
+          image #storage-access-notification-icon .notification-anchor-icon .storage-access-icon
+        box #urlbar-label-box
+         label #urlbar-label-switchtab .urlbar-label
+         label #urlbar-label-extension .urlbar-label
+        div #urlbar-search-mode-indicator
+         span #urlbar-search-mode-indicator-title
+         div #urlbar-search-mode-indicator-close .close-button
+        div .urlbar-input-box
+         input #urlbar-scheme
+          div
+           br
+         input #urlbar-input .textbox-input .urlbar-input
+          div
+           br
+          div
+        hbox #urlbar-revert-button-container
+         toolbartabstop
+         image #urlbar-revert-button .urlbar-icon .urlbar-revert-button
+        img .urlbar-go-button .urlbar-icon
+        hbox #page-action-buttons
+         toolbartabstop
+         hbox #userContext-icons
+          label #userContext-label
+          image #userContext-indicator
+         hbox #reader-mode-button .urlbar-page-action
+          image #reader-mode-button-icon .urlbar-icon
+         hbox #picture-in-picture-button .urlbar-page-action
+          image #picture-in-picture-button-icon .urlbar-icon
+         hbox #taskbar-tabs-button .urlbar-page-action
+          image .urlbar-icon
+         hbox #translations-button .urlbar-page-action
+          image #translations-button-icon .urlbar-icon
+          image #translations-button-circle-arrows .urlbar-icon
+          span #translations-button-locale
+         toolbarbutton #urlbar-zoom-button
+          image .toolbarbutton-icon
+          label .toolbarbutton-text
+         hbox #split-view-button .urlbar-page-action
+          image #split-view-button-icon .urlbar-icon
+         hbox #share-button .urlbar-page-action
+          image .urlbar-icon
+         hbox #pageActionButton .urlbar-page-action
+          image .urlbar-icon
+         hbox #star-button-box .urlbar-page-action
+          image #star-button .urlbar-icon
+       div .urlbarView
+        div .urlbarView-background
+        panel-list .urlbarView-result-menu
+         div .arrow .top
+         div .list
+         div .arrow .bottom
+        div #urlbar-results .urlbarView-results
+        div .search-one-offs
+         hbox .search-panel-header .search-panel-one-offs-header
+          label .search-panel-one-offs-header-label
+         box .search-panel-one-offs-container
+          hbox .search-panel-one-offs
+          button .search-setting-button .searchbar-engine-one-off-item
+           hbox .box-inherit .button-box
+            image .button-icon
+            label .button-text
+         box
+          menupopup .search-one-offs-context-menu
+           menuitem .search-one-offs-context-open-in-new-tab
+           menuitem .search-one-offs-context-set-default
+           menuitem .search-one-offs-context-set-default-private
+     toolbarspring #customizableui-special-spring2 .chromeclass-toolbar-additional
+     toolbarbutton #downloads-button .chromeclass-toolbar-additional .toolbarbutton-1
+      stack .toolbarbutton-badge-stack
+       box #downloads-indicator-anchor
+        image #downloads-indicator-icon
+       box #downloads-indicator-progress-outer .toolbarbutton-animatable-box
+        box #downloads-indicator-progress-inner
+       box #downloads-indicator-start-box .toolbarbutton-animatable-box
+        image #downloads-indicator-start-image .toolbarbutton-animatable-image
+       box #downloads-indicator-finish-box .toolbarbutton-animatable-box
+        image #downloads-indicator-finish-image .toolbarbutton-animatable-image
+       image .toolbarbutton-icon
+       label .toolbarbutton-badge
+      label .toolbarbutton-text
+     toolbarbutton #fxa-toolbar-menu-button .chromeclass-toolbar-additional .subviewbutton-nav .toolbarbutton-1
+      stack .toolbarbutton-badge-stack
+       hbox
+        div .avatar-container
+         image #fxa-avatar-image
+        label #fxa-avatar-label
+       image .toolbarbutton-icon
+       label .toolbarbutton-badge
+      label .toolbarbutton-text
+     toolbarbutton #unified-extensions-button .chromeclass-toolbar-additional .toolbarbutton-1
+      image .toolbarbutton-icon
+      label .toolbarbutton-text
+    toolbarbutton #document-pip-return-to-opener-button .toolbarbutton-1
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #taskbar-tabs-audio .chromeclass-toolbar-additional .toolbarbutton-1
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #mini-window-audio-button .chromeclass-toolbar-additional .toolbarbutton-1
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #mini-window-restore-button .chromeclass-toolbar-additional .toolbarbutton-1
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton #mini-window-close-button .chromeclass-toolbar-additional .toolbarbutton-1
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbaritem #smartwindow-ask-button .chromeclass-toolbar-additional
+     toolbarbutton #smartwindow-ask-button-inner .toolbarbutton-1
+      image .toolbarbutton-icon
+      label .toolbarbutton-text
+    toolbarbutton #nav-bar-overflow-button .chromeclass-toolbar-additional .toolbarbutton-1
+     image .toolbarbutton-icon
+     box .toolbarbutton-animatable-box
+      image .toolbarbutton-animatable-image
+     label .toolbarbutton-text
+    toolbaritem #PanelUI-button
+     toolbarbutton #PanelUI-menu-button .toolbarbutton-1
+      stack .toolbarbutton-badge-stack
+       image .toolbarbutton-icon
+       label .toolbarbutton-badge
+      label .toolbarbutton-text
+    hbox .private-browsing-indicator-with-label
+     image .private-browsing-indicator-icon
+     label .private-browsing-indicator-label
+    toolbarbutton .private-browsing-indicator-button .toolbarbutton-1
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    toolbarbutton .content-analysis-indicator .content-analysis-indicator-icon .toolbarbutton-1
+     image .toolbarbutton-icon
+     label .toolbarbutton-text
+    hbox .titlebar-buttonbox-container
+     hbox .titlebar-buttonbox
+      toolbarbutton .titlebar-button .titlebar-min
+       image .toolbarbutton-icon
+       label .toolbarbutton-text
+      toolbarbutton .titlebar-button .titlebar-max
+       image .toolbarbutton-icon
+       label .toolbarbutton-text
+      toolbarbutton .titlebar-button .titlebar-restore
+       image .toolbarbutton-icon
+       label .toolbarbutton-text
+      toolbarbutton .titlebar-button .titlebar-close
+       image .toolbarbutton-icon
+       label .toolbarbutton-text
+   toolbar #PersonalToolbar .browser-toolbar .customization-target
+    toolbartabstop
+    hbox #personal-toolbar-empty
+     description #personal-toolbar-empty-description
+      a .text-link
+    toolbaritem #personal-bookmarks
+     toolbarbutton #bookmarks-toolbar-placeholder .bookmark-item
+      image .toolbarbutton-icon
+      label .toolbarbutton-text
+     toolbarbutton #bookmarks-toolbar-button .toolbarbutton-1
+      image .toolbarbutton-icon
+      label .toolbarbutton-text
+     hbox #PlacesToolbar
+      hbox #PlacesToolbarDropIndicatorHolder
+       image #PlacesToolbarDropIndicator
+      scrollbox #PlacesToolbarItems
+       toolbarbutton .bookmark-item
+        image .toolbarbutton-icon
+        label .toolbarbutton-text
+      toolbarbutton #PlacesChevron .toolbarbutton-1
+       menupopup #PlacesChevronPopup .toolbar-menupopup
+       image .toolbarbutton-icon
+       label .toolbarbutton-text
+   toolbar #notifications-toolbar .browser-toolbar
+    named-deck #tab-notification-deck
+   toolbarbutton #import-button .chromeclass-toolbar-additional .toolbarbutton-1
+    image .toolbarbutton-icon
+    label .toolbarbutton-text
+   toolbarbutton #new-window-button .chromeclass-toolbar-additional .toolbarbutton-1
+    image .toolbarbutton-icon
+    label .toolbarbutton-text
+   toolbarbutton #fullscreen-button .chromeclass-toolbar-additional .toolbarbutton-1
+    image .toolbarbutton-icon
+    label .toolbarbutton-text
+   toolbarbutton #bookmarks-menu-button .chromeclass-toolbar-additional .subviewbutton-nav .toolbarbutton-1
+    menupopup #BMB_bookmarksPopup .animatable-menupopup .toolbar-menupopup
+     menuitem #BMB_viewBookmarksSidebar
+     menuitem #BMB_searchBookmarks
+     menuitem #BMB_bookmarksShowAllTop
+     menuseparator
+     menu #BMB_bookmarksToolbar .bookmark-item .menu-iconic
+      menupopup #BMB_bookmarksToolbarPopup
+       menuitem #BMB_viewBookmarksToolbar
+       menuseparator
+     menu #BMB_unsortedBookmarks .bookmark-item .menu-iconic
+      menupopup #BMB_unsortedBookmarksPopup
+     menu #BMB_mobileBookmarks .bookmark-item .menu-iconic .subviewbutton
+      menupopup #BMB_mobileBookmarksPopup
+     menuseparator .hide-if-empty-places-result
+     menuitem #BMB_bookmarksShowAll
+    image .toolbarbutton-icon
+    label .toolbarbutton-text
+   toolbaritem #search-container .chromeclass-toolbar-additional .urlbar-container
+    toolbartabstop
+    searchbar #searchbar
+    moz-searchbar #searchbar-new .urlbar
+     div .urlbar-background
+     div .urlbar-input-container
+      moz-button .chromeclass-toolbar-additional .searchmode-switcher
+       button #main-button
+        span .button-background .labelled
+         img
+         label
+       span .urlbar-visually-hidden
+       span .searchmode-switcher-content
+        span .searchmode-switcher-wordmark
+        img .searchmode-switcher-dropmarker
+        span .searchmode-switcher-title
+        button .close-button .searchmode-switcher-close .toolbarbutton-icon
+      panel .searchmode-switcher-panel .toolbar-menupopup
+       panel-list #searchmode-switcher-panel-list-searchbar .searchmode-switcher-panel-list
+        div .arrow .top
+        div .list
+        div .arrow .bottom
+        div .searchmode-switcher-panel-description
+        hr .searchmode-switcher-panel-installed-engine-separator
+        hr .searchmode-switcher-panel-footer-separator
+      div .urlbar-input-box
+       input .textbox-input .urlbar-input
+        div
+         br
+        div
+      img .urlbar-go-button .urlbar-icon
+     div .urlbarView
+      div .urlbarView-background
+      panel-list .urlbarView-result-menu
+       div .arrow .top
+       div .list
+       div .arrow .bottom
+      div #searchbar-results .urlbarView-results
+   toolbarbutton #home-button .chromeclass-toolbar-additional .toolbarbutton-1
+    image .toolbarbutton-icon
+    label .toolbarbutton-text
+   toolbarbutton #library-button .chromeclass-toolbar-additional .subviewbutton-nav .toolbarbutton-1
+    image .toolbarbutton-icon
+    label .toolbarbutton-text
+  hbox #browser
+   box #sidebar-container
+    sidebar-main
+     box #vertical-tabs .customization-target
+   splitter #sidebar-launcher-splitter .chromeclass-extrachrome .sidebar-splitter
+   vbox #sidebar-box .chromeclass-extrachrome
+    box #sidebar-header
+     toolbarbutton #sidebar-switcher-target .tabbable
+      image #sidebar-icon
+      label #sidebar-title
+      image #sidebar-switcher-arrow
+     image #sidebar-throbber
+     spacer #sidebar-spacer
+     toolbarbutton #sidebar-close .close-icon .tabbable
+      image .toolbarbutton-icon
+      label .toolbarbutton-text
+    sidebar-panel-header #sidebar-panel-header
+     div .sidebar-panel-heading
+      h4 .sidebar-panel-title .text-truncated-ellipsis
+      sidebar-panel-switcher
+       button .switcher-button
+        span .switcher-label .text-truncated-ellipsis
+        img .switcher-arrow
+       panel-list
+        div .arrow .top
+        div .list
+        div .arrow .bottom
+    stack .sidebar-browser-stack
+     browser #sidebar
+   splitter #sidebar-splitter .chromeclass-extrachrome .sidebar-splitter
+   tabbox #tabbrowser-tabbox
+    tabpanels #tabbrowser-tabpanels
+     hbox #tabpanel-1 .browserSidebarContainer .deck-selected
+      box .browserContainer
+       stack .browserStack .exclude-letterboxing
+        browser
+        hbox #statuspanel
+         label #statuspanel-label
+     hbox #tabpanel-2 .browserSidebarContainer
+      box .browserContainer
+       stack .browserStack
+        browser
+     hbox #tabpanel-3 .browserSidebarContainer
+      box .browserContainer
+       stack .browserStack
+        browser
+     hbox #tabpanel-4 .browserSidebarContainer
+      box .browserContainer
+       stack .browserStack
+        browser
+     hbox #tabpanel-5 .browserSidebarContainer
+      box .browserContainer
+       stack .browserStack
+        browser
+   splitter #ai-window-splitter .chromeclass-extrachrome .sidebar-splitter
+   vbox #ai-window-box .ai-window-right-sidebar .chromeclass-extrachrome
+    stack .ai-window-browser-stack
+  box #customization-container
+   box #customization-content-container
+    box #customization-palette-container
+     label #customization-header
+     vbox #customization-palette
+     div #customization-pong-arena
+     spacer #customization-spacer
+    vbox #customization-panel-container
+     vbox #customization-panelWrapper
+      box .panel-arrowbox
+       image .panel-arrow
+      box .panel-arrowcontent
+       vbox #customization-panelHolder
+        description #customization-panelHeader
+        description #customization-panelDescription
+       box .panel-inner-arrowcontentfooter
+   hbox #customization-footer
+    checkbox #customization-titlebar-visibility-checkbox .customization-checkbox
+     image .checkbox-check
+     hbox .checkbox-label-box
+      image .checkbox-icon
+      label .checkbox-label
+    button #customization-toolbar-visibility-button .footer-button
+     menupopup #customization-toolbar-menu
+     hbox .box-inherit .button-box
+      hbox .box-inherit
+       image .button-icon
+       label .button-text
+      dropmarker .button-menu-dropmarker
+    button #customization-uidensity-button .footer-button
+     panel #customization-uidensity-menu
+      menuitem #customization-uidensity-menuitem-compact .customization-uidensity-menuitem .menuitem-iconic
+       img .menu-icon
+       label .menu-text
+       label .menu-highlightable-text
+       label .menu-accel
+      menuitem #customization-uidensity-menuitem-normal .customization-uidensity-menuitem .menuitem-iconic
+       img .menu-icon
+       label .menu-text
+       label .menu-highlightable-text
+       label .menu-accel
+      menuitem #customization-uidensity-menuitem-touch .customization-uidensity-menuitem .menuitem-iconic
+       img .menu-icon
+       label .menu-text
+       label .menu-highlightable-text
+       label .menu-accel
+      spacer #customization-uidensity-touch-spacer
+      checkbox #customization-uidensity-autotouchmode-checkbox
+       image .checkbox-check
+       hbox .checkbox-label-box
+        image .checkbox-icon
+        label .checkbox-label
+     hbox .box-inherit .button-box
+      hbox .box-inherit
+       image .button-icon
+       label .button-text
+      dropmarker .button-menu-dropmarker
+    label #customization-uidensity-link .customization-link .text-link
+    label #customization-lwtheme-link .customization-link .text-link
+    button #whimsy-button .footer-button
+     hbox .box-inherit .button-box
+      image .button-icon
+      label .button-text
+    spacer #customization-footer-spacer
+    moz-button #customization-undo-reset-button
+     button #main-button
+      span .button-background
+       label
+    moz-button #customization-reset-button
+     button #main-button
+      span .button-background
+       label
+    moz-button #customization-done-button
+     button #main-button
+      span .button-background
+       label
+  div #fullscreen-warning .pointerlockfswarning
+   div .pointerlockfswarning-domain-text
+    span .pointerlockfswarning-domain
+   div .pointerlockfswarning-generic-text
+   button #fullscreen-exit-button
+  div #pointerlock-warning .pointerlockfswarning
+   div .pointerlockfswarning-domain-text
+    span .pointerlockfswarning-domain
+   div .pointerlockfswarning-generic-text
+  div
+  div #fullscr-toggler

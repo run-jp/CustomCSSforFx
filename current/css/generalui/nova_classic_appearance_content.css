@@ -9403,8 +9403,14 @@
 }
 @-moz-document url-prefix("about:addons") {
   @media -moz-pref("browser.nova.enabled") {
-    :where(aboutaddons-themes-picker) {
+    :where(aboutaddons-themes-picker:where(:not([hidden]))) {
       display: block !important;
+    }
+  }
+}
+@-moz-document url-prefix("about:addons") {
+  @media -moz-pref("browser.nova.enabled") {
+    :where(aboutaddons-themes-picker) {
       display: none !important;
     }
   }
@@ -9488,8 +9494,14 @@
 }
 @-moz-document url-prefix("about:addons") {
   @media -moz-pref("browser.nova.enabled") {
-    :where(addon-page-header[current-view="list"][type="theme"] aboutaddons-themes-mode) {
+    :where(addon-page-header[current-view="list"][type="theme"] aboutaddons-themes-mode:where(:not([hidden]))) {
       display: block !important;
+    }
+  }
+}
+@-moz-document url-prefix("about:addons") {
+  @media -moz-pref("browser.nova.enabled") {
+    :where(addon-page-header[current-view="list"][type="theme"] aboutaddons-themes-mode) {
       display: none !important;
     }
   }
@@ -9659,7 +9671,7 @@
 }
 @-moz-document url-prefix("about:privatebrowsing") {
   @media -moz-pref("browser.nova.enabled") {
-    :where(.wordmark) {
+    :where(.wordmark:where(:not([hidden]))) {
       display: inline-block !important;
     }
   }
@@ -9938,14 +9950,14 @@
 }
 @media -moz-pref("browser.nova.enabled") {
   @media -moz-pref("pdfjs.enableNova") {
-    :where(:root[mozdisallowselectionprint] :is(.doorHanger, .doorHangerRight))::after {
+    :where(:root[mozdisallowselectionprint] :is(.doorHanger, .doorHangerRight):where(:not([hidden])))::after {
       display: revert !important;
     }
   }
 }
 @media -moz-pref("browser.nova.enabled") {
   @media -moz-pref("pdfjs.enableNova") {
-    :where(:root[mozdisallowselectionprint] :is(.doorHanger, .doorHangerRight))::before {
+    :where(:root[mozdisallowselectionprint] :is(.doorHanger, .doorHangerRight):where(:not([hidden])))::before {
       display: revert !important;
     }
   }
@@ -11856,7 +11868,7 @@
 }
 @media -moz-pref("browser.nova.enabled") {
   @media all and (max-width: 750px) {
-    :where(:root[mozdisallowselectionprint] #outerContainer .visibleMediumView:not(.hidden, [hidden])) {
+    :where(:root[mozdisallowselectionprint] #outerContainer .visibleMediumView:not(.hidden, [hidden]):where(:not([hidden]))) {
       display: contents !important;
     }
   }

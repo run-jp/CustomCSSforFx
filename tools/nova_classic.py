@@ -38,6 +38,9 @@ WINDOW_COMPONENTS = re.compile(r'^browser/components/(contextualidentity/content
 # the sidebar pages (chrome://browser/content/sidebar/sidebar-*.html) and their components
 SIDEBAR = re.compile(r'^browser/components/(?!' + WINDOW_SIDEBAR + ')sidebar/')
 SKIP = re.compile(r'/(osx|linux)/')
+# style sheets whose general names (.text-link, .close-button) are meant for a page or a component
+# of the sidebar only: not used for the other names of the window's elements
+OTHER_PAGES = re.compile(r'^browser/(themes/shared/syncedtabs|components/sidebar)/')
 # imported as a whole only with (True) or without (False) the pref
 WHOLE = {'browser/themes/shared/urlbar/view-nova.css': True,
          'browser/themes/shared/urlbar/view-proton.css': False}
@@ -637,6 +640,46 @@ def restrict(sel, comp):
     return (sel + f':where({comp})') if i < 0 else sel[:i] + f':where({comp})' + sel[i:]
 
 
+def elements():
+    """the elements of the browser window (tools/window-elements.txt, a tree by indentation), each
+    as the set of its names ({'tag:hbox', '#select-translations-panel-header-row',
+    '.panel-header'}) and of the names of its ancestors and itself; and for every name the numbers
+    of its elements"""
+    sets, around, by, path = [], [], {}, []
+    for line in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'window-elements.txt'), encoding='utf-8'):
+        tag, *names = line.split()
+        own = {'tag:' + tag, *names}
+        depth = len(line) - len(line.lstrip(' '))
+        path[depth:] = [(path[depth - 1] if depth else set()) | own]
+        sets.append(own)
+        around.append(path[depth])
+        for n in own:
+            by.setdefault(n, set()).add(len(sets) - 1)
+    return sets, around, by
+
+
+def reached(sel, window, cache={}):
+    """the numbers of the elements of the window that sel can style, by their names and the names
+    of their ancestors (states and attributes left aside)"""
+    if sel not in cache:
+        sets, around, by = window
+        ks = {k if strong(k) else 'tag:' + k for k in subjects(sel)} - {'tag:*'}
+        found = [by.get(k, set()) for k in ks]
+        ns = set()
+        if found and not any(k[0] == ':' for k in ks):
+            # .a.b: an element with all the names; :is(.a, .b): with one of them
+            ns = set().union(*found) if '(' in last_compound(sel) else set.intersection(*found)
+        flat = strip_guard(sel)
+        while True:  # the names outside parentheses and attribute selectors
+            f2 = re.sub(r'\([^()]*\)|\[[^\[\]]*\]', '', flat)
+            if f2 == flat:
+                break
+            flat = f2
+        need = set(re.findall(r'[#.][-\w]+', flat)) - {'#main-window'}
+        cache[sel] = {n for n in ns if need <= around[n]}
+    return cache[sel]
+
+
 def strong(key):
     """an id, class or pseudo-class (:root) names the element; a tag name does not"""
     return key[0] in '#.:'
@@ -706,7 +749,13 @@ def generate(decls, layers):
     # design token files count as one) with a selector for the same element, so that the
     # declarations for other states of the element keep their place
     # (author !important declarations come after all others, in reverse layer order)
+    # A rule Firefox has for one of these elements under another name
+    # (#select-translations-panel-header-row, which is also a .panel-header) would lose to the
+    # !important declarations: it is written too, for the elements with both names only. The
+    # names of the elements are known for the browser window.
     wanted, hosts = [], {}
+    window = elements() if DOC is None else None
+    others = []
     for d in decls:
         if d.nova is True or d.prop not in keys:
             continue
@@ -744,6 +793,9 @@ def generate(decls, layers):
                     wanted.append(((1, -r) if imp else (0, r), specificity(x), d.order,
                                    ', '.join(element_tags(m.group(1))), d))
                     hosts.setdefault(d.file, set()).add(d.prop)
+            elif window and not d.prop.startswith('--') and not OTHER_PAGES.search(d.file) \
+                    and not re.fullmatch(r'([-\w*]*\|)?[-\w]+', x):
+                others.append((((1, -rank(d)[0]) if imp else (0, rank(d)[0]), specificity(x), d.order), x, d))
     # the component's own rules for its element (:host, :host([type="vibrant"])) come after its
     # tokens (they are not in a layer): written for the element too, after those tokens
     for f, props in hosts.items():
@@ -825,6 +877,29 @@ def generate(decls, layers):
             u.sel, u.prop, u.val, u.conds, u.nova, u.layer, u.order, u.file = \
                 d.sel, d.prop, val, d.conds, None, None, d.order, d.file
             wanted.append(((-1, 0), (0, 0, 0), d.order, x, u))
+    if window:
+        sets = window[0]
+        # for each property and element, the first place in the cascade a declaration written
+        # for it has, and the names the written rules know the element by
+        place, known = {}, {}
+        for w in wanted:
+            if w[4].prop.startswith('--'):
+                continue
+            ks = {k if strong(k) else 'tag:' + k for k in subjects(w[3])}
+            for n in reached(w[3], window):
+                # a shorthand resets its longhands, a longhand only itself
+                at = (w[4].prop, n)
+                place[at] = min(place.get(at, w[:3]), w[:3])
+                known.setdefault(at, set()).update(ks & sets[n])
+        for key, x, d in others:
+            met = set()
+            for n in reached(x, window):
+                for p in (d.prop,) + shorthands(d.prop):
+                    if place.get((p, n), key) < key:
+                        met |= known[p, n]
+            own = {'tag:' + t for t in subject_tags(x)}
+            for n in [None] if met & own else sorted(met):
+                wanted.append(key + (x if n is None else restrict(x, n.removeprefix('tag:')), d))
     wanted.sort(key=lambda w: w[:3])
     return [(w[3], w[4]) for w in wanted], missing
 
@@ -1077,6 +1152,20 @@ def root_guard(sel, root):
     return ', '.join(out)
 
 
+# the HTML controls that components have in their shadow trees
+CONTROL = re.compile(r'(?:html\|)?(button|input|select|textarea|label|a|h[1-6]|p|img)(?![-\w])')
+
+
+def in_document(sel):
+    """a selector for a bare HTML tag (button:where(:hover)) for the document's own elements only:
+    user style sheets reach the shadow trees too, where Firefox's rule does not apply; the
+    descendant combinator does not cross into them"""
+    s = sel.strip()
+    if last_compound(s) == s and CONTROL.match(s) and not any(strong(k) for k in subjects(s)):
+        return ':root ' + s
+    return sel
+
+
 def emit(wanted, out_path, version):
     """wanted: [(@-moz-document condition or None, selector, declaration)]"""
     lines = [
@@ -1094,7 +1183,10 @@ def emit(wanted, out_path, version):
     ]
     prev = None
     for doc, sel, d in wanted:
-        sel = theme_guard(sel, d.prop)
+        sel = ', '.join(in_document(x) for x in split_list(theme_guard(sel, d.prop)))
+        # an !important declaration would also show the elements Firefox hides with [hidden]
+        if d.prop == 'display' and not d.val.startswith('none'):
+            sel = ', '.join(restrict(x, ':not([hidden])') for x in split_list(sel))
         if doc and doc.startswith('root:'):
             sel = root_guard(sel, doc[5:])
             doc = None
@@ -1108,7 +1200,6 @@ def emit(wanted, out_path, version):
             for c in conds:
                 opens.append(ind + c + ' {')
                 ind += '  '
-            # the [hidden] rule of Firefox's built-in style sheet is !important and wins anyway
             opens.append(ind + zero(sel) + ' {')
             lines.extend(opens)
             close = '\n'.join('  ' * (len(conds) - k) + '}' for k in range(len(conds) + 1))
