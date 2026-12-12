@@ -1274,6 +1274,12 @@ moz-box-group > .last {
   }
 }
 
+/* bookmark properties window: the generated margin of the bookmark panel's folder list also reaches
+   the same list in this window */
+:where(#bookmarkpropertiesdialog #editBMPanel_folderMenuList) {
+  margin-inline-end: 16px !important;
+}
+
 /* system colors Nova draws differently (tools/syscolors.py writes the rules with a class or an id):
    the tree column headers and the groove separators keep the Firefox 156 colors */
 :is(treecol:not(#contentView treecol), .tree-columnpicker-button) {
