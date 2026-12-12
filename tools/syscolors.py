@@ -52,6 +52,7 @@ WORD = re.compile(r'(?<![-\w])(' + '|'.join(sorted(set(CHROME) | set(CONTENT), k
 CONTENT_DOC = 'url-prefix("about:"), url-prefix("chrome://browser/content/preferences/dialogs/"), url("chrome://browser/content/sanitize_v2.xhtml")'
 OUT = {'chrome': 'current/css/generalui/nova_classic_appearance_extra.css',
        'content': 'current/css/generalui/nova_classic_appearance_content_extra.css'}
+INCONTENT = 'toolkit/themes/shared/in-content/common-shared.css'
 SKIP_COND = re.compile(r'forced-colors|prefers-contrast|' + re.escape(NOVA))
 
 
@@ -86,6 +87,12 @@ def main():
         sys.exit('usage: python3 -I tools/syscolors.py <Firefox source tree> [--write]')
     tree = a[0]
     groups = {'chrome': {}, 'content': {}}
+    # pages and the dialogs of the settings also load the in-content style sheet, whose rules for
+    # the same elements (treecol, .tree-columnpicker-button: border: none and a border-image) take
+    # the place of the global ones there: those declarations are left out of the pages
+    inc, _ = rows(os.path.join(tree, INCONTENT))
+    inc = [(subject_names(k[1]), k[2].split('-')[0]) for k in inc
+           if k[1] and NOVA not in ' '.join(k[0]) and not SKIP_COND.search(' '.join(k[0]))]
     for f in files(tree):
         ts = targets(f)
         if not ts:
@@ -109,6 +116,9 @@ def main():
             s = sel + ':not(' + ', '.join(other) + ')' if other and '::' not in sel else sel
             v = val.replace('!important', '').strip()
             for target, doc in ts:
+                if target == 'content' and f != INCONTENT and any(
+                        fam == prop.split('-')[0] and names & n for n, fam in inc):
+                    continue
                 m = CHROME if target == 'chrome' else CONTENT
                 nv = WORD.sub(lambda x: m.get(x.group(1).lower(), x.group(1)), v)
                 if nv != v:
