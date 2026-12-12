@@ -8,6 +8,9 @@
 # and whose size changed, the old value as !important, for the same selector and the same @media
 # / @supports conditions. The old tree is the Firefox version whose look the fork keeps.
 #
+# Colors: a fixed color (no variable) that became a variable whose resolved value is not the same
+# text is written back too, as the old color, when the rule names an id or a class of the element.
+#
 # Left out: declarations inside the Nova switch (-moz-pref("browser.nova.enabled"), handled by
 # nova_classic.py), selectors with ::part(), :host or ::slotted() (user style sheets do not reach
 # them that way), values whose numbers stay the same (only a color changed), circles that stay
@@ -63,6 +66,8 @@ PLACES = [
     # the Library window (bookmarks, history, downloads)
     (r'(organizer|allDownloadsView(\.inc)?)\.css$', ('chrome', None, 12, False)),
     (r'browser/themes/shared/UITour\.css$', ('chrome', None, 12, False)),
+    (r'toolkit/themes/shared/pictureinpicture/player\.css$',
+     ('chrome', 'url("chrome://global/content/pictureinpicture/player.xhtml")', 12, False)),
     (r'toolkit/content/widgets/', ('chrome', None, 12, True)),
 ]
 OUT = {'chrome': 'current/css/generalui/nova_classic_appearance_extra.css',
@@ -120,6 +125,21 @@ def size(val, toks, root, depth=0):
     for _ in range(4):
         v = re.sub(r'calc\(([-+*/\d.\spx()]+)\)', calc, v)
     return v
+
+
+COLOR_PROP = re.compile(r'(^|-)(color|fill|stroke|background|border|outline|box-shadow)(-|$)')
+
+
+def resolve(val, toks, depth=0):
+    """the value with every known variable resolved"""
+    if depth > 8:
+        return val
+    return re.sub(r'var\((--[\w-]+)\)', lambda m: resolve(toks[m.group(1)], toks, depth + 1)
+                  if m.group(1) in toks else m.group(0), val)
+
+
+def norm(val):
+    return ' '.join(val.lower().replace(', ', ',').split())
 
 
 def calc(m):
@@ -219,9 +239,19 @@ def keep(old, new, f, root):
     for key, vn in rn.items():
         conds, sel, prop = key
         vo = ro.get(key)
-        if vo is None or vo == vn or not TOKEN.search(vn) or TOKEN.search(vo):
+        if vo is None or vo == vn:
             continue
         if any(NOVA in c for c in conds) or re.search(r'::part\(|:host\b|::slotted\(', sel):
+            continue
+        if not TOKEN.search(vn) or TOKEN.search(vo):
+            # colors: a fixed color that became a variable whose color is another one
+            # (not for a subject that is only an element name: other style sheets set the color
+            # of those elements with more precise rules, which the old color would beat)
+            if (COLOR_PROP.search(prop) and not prop.startswith('--') and 'var(' not in vo and 'var(' in vn
+                    and any(n[0] in '#.' for n in subject_names(sel))):
+                vo = vo.replace('!important', '').strip()
+                if norm(vo) != norm(resolve(vn.replace('!important', ''), {**dn, **tn})):
+                    out.append((conds, sel, prop, vo, vn))
             continue
         vo = vo.replace('!important', '').strip()
         for _ in range(4):  # variables the new style sheet no longer defines
@@ -242,7 +272,8 @@ def keep(old, new, f, root):
         other = sorted({k[1] for k in rn if k[2] == prop and k[1] and k[1] != sel and k not in kept
                         and NOVA not in ' '.join(k[0]) and set(k[0]) <= set(conds)
                         and same(names, subject_names(k[1]))
-                        and specificity(k[1]) > specificity(sel)})
+                        and specificity(k[1]) > specificity(sel)
+                        and '::' not in k[1]})  # a pseudo-element in :not() drops the whole rule
         if other and '::' not in sel:
             sel = sel + ':not(' + ', '.join(other) + ')'
         res.append((conds, sel, prop, vo, vn))
