@@ -537,6 +537,18 @@ toolbarbutton.subviewbutton:not(.subviewbutton-iconic, .bookmark-item, .toolbarb
   background-color: var(--tab-background-color-hover) !important;
 }
 
+/* address bar results and search shortcuts under the mouse: the shade of Firefox 156 */
+@media not ((forced-colors) or (prefers-contrast)) {
+  :where(:root) {
+    --urlbarview-background-color-hover: color-mix(in srgb, currentColor 17%, transparent) !important;
+  }
+  @media not (-moz-native-theme) {
+    :where(:root:is([theme-in-app], :not([lwtheme]))) {
+      --urlbarview-background-color-hover: light-dark(rgb(240, 240, 244), color-mix(in srgb, currentColor 17%, transparent)) !important;
+    }
+  }
+}
+
 /* the text fields of the password panel: the plain focus outline */
 #password-notification-username, #password-notification-password {
   --focus-outline: auto 1px !important;

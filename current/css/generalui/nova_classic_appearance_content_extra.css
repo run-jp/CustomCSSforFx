@@ -453,11 +453,15 @@
   /* the dialogs: no border, the larger space inside */
   dialog, .dialogBox {
     --dialog-border-color: transparent !important;
-    --dialog-padding: var(--space-xlarge) !important;
   }
-  /* groups with a heading: the small space below the heading or the description */
-  :is(legend, .description) ~ #inputs {
-    margin-top: var(--space-small) !important;
+  dialog {
+    --dialog-background-color: light-dark(#fff, #1c1b22) !important;
+  }
+  .dialogBox {
+    --dialog-background-color: var(--background-color-box) !important;
+  }
+  dialog:not([aria-labelledby="heading"]) {
+    --dialog-padding: var(--space-xlarge) !important;
   }
   /* the message below the switch that blocks the AI features */
   #aiBlockedMessage {
@@ -475,8 +479,18 @@
   }
 }
 
+/* the windows opened from the settings: the background of their frame in dark mode */
+@-moz-document url-prefix("chrome://browser/content/preferences/dialogs/") {
+  @media (prefers-color-scheme: dark) and (not (forced-colors)) {
+    :root {
+      --background-color-canvas: #23222b !important;
+    }
+  }
+}
+
 @-moz-document url-prefix("about:logins") {
   :root {
+    --logins-dialog-background-color: light-dark(#fff, #1c1b22) !important;
     --logins-dialog-border: 1px solid var(--card-border-color) !important;
   }
 }
