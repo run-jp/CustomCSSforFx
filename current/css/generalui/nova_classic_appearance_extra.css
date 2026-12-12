@@ -872,6 +872,12 @@ link[href$="/infobar.css"] ~ .container {
 @-moz-document url("chrome://browser/content/places/places.xhtml") {
   :root {
     --input-background-color: var(--organizer-content-background) !important;
+    --organizer-deemphasized-color: light-dark(rgb(91, 91, 102), rgb(191, 191, 201)) !important;
+  }
+  @media not ((forced-colors) or (prefers-contrast)) {
+    #infoBox .caption-label {
+      color: light-dark(rgb(91, 91, 102), rgb(191, 191, 201)) !important;
+    }
   }
   #searchFilter {
     --input-border: 1px solid color-mix(in srgb, currentColor 50%, transparent) !important;
@@ -888,12 +894,18 @@ link[href$="/infobar.css"] ~ .container {
 /* the Library, page information and the other separate windows: the borders drawn with system colors
    have the colors of Firefox 156 (elements styled by their name only, which syscolors.py lists; the
    browser window is left out, other rules set the borders of these elements there) */
-@-moz-document regexp("chrome://(?!browser/content/browser\\.xhtml).*") {
+@-moz-document regexp("chrome://(?!browser/content/(browser\\.xhtml|migration/)).*") {
   @media not ((forced-colors) or (prefers-contrast)) {
     :root {
       --organizer-border-color: light-dark(ThreeDLightShadow, #8f8f9d) !important;
     }
-    :where(button:not([disabled], :hover, .expander-up, .expander-down, migration-wizard *, migration-wizard-root *)) {
+    :where(button:not([disabled], :hover, #infoBox .expander-up, #infoBox .expander-down)) {
+      border-color: #8f8f9d !important;
+    }
+    :where(button[disabled]) {
+      border-color: rgba(143, 143, 157, 0.498) !important;
+    }
+    :where(#updateDeck button[disabled]) {
       border-color: #8f8f9d !important;
     }
     :where(menulist[native]) {
@@ -927,10 +939,33 @@ link[href$="/infobar.css"] ~ .container {
     padding: var(--space-small) !important;
     border-radius: var(--border-radius-small) !important;
   }
+  #playbackRateSettings .panel-controls-box {
+    padding: 0 8px !important;
+  }
+  .playback-rate-header {
+    padding: 10px 8px 0 !important;
+    font-weight: normal !important;
+  }
+  #playback-rate-value {
+    font-weight: var(--font-weight-semibold) !important;
+  }
+  #playback-rate-slider {
+    padding: 0 !important;
+    margin: 12px 8px 4px !important;
+  }
+  .playback-rate-presets {
+    padding: 6px 8px 12px !important;
+  }
   .panel-controls-box {
     border-radius: var(--border-radius-medium) !important;
   }
   @media not (forced-colors) {
+    .grey-line {
+      background-color: #8f8f9d !important;
+    }
+    .playback-rate-preset:not([aria-pressed="true"]) {
+      color: white !important;
+    }
     #controls :is(button, input):focus-visible {
       outline: 3px solid #0060df !important;
       outline-offset: 0 !important;
@@ -942,17 +977,17 @@ link[href$="/infobar.css"] ~ .container {
 /* import window (opened when the settings cannot show the import): a page in a window of its own,
    which the values of the browser window above reach too */
 @-moz-document url-prefix("chrome://browser/content/migration/migration-dialog-window.html") {
-  :root {
-    --space-small: 8px !important;
-    --space-large: 16px !important;
-    --space-xlarge: 24px !important;
-  }
   @media not ((forced-colors) or (prefers-contrast)) {
     :root {
       --text-color: light-dark(#15141a, #fbfbfe) !important;
       --background-color-canvas: light-dark(#fff, #1c1b22) !important;
+      --button-background-color: color-mix(in srgb, currentColor 7%, transparent) !important;
+      --button-background-color-hover: color-mix(in srgb, currentColor 14%, transparent) !important;
+      --button-background-color-active: color-mix(in srgb, currentColor 21%, transparent) !important;
+      --button-text-color-primary: light-dark(#fff, #15141a) !important;
     }
     panel-list {
+      background-color: light-dark(#fff, #23222b) !important;
       border-color: light-dark(#bac2ca, #5b5b66) !important;
     }
   }
@@ -1118,6 +1153,68 @@ link[href$="/infobar.css"] ~ .container {
 /* browser/themes/shared/downloads/progressmeter.css */
 :where(.downloadProgress) {
   margin-block: 5px 1px !important; /* var(--space-small) var(--space-xxsmall) */
+}
+@-moz-document url("chrome://browser/content/migration/migration-dialog-window.html") {
+  /* browser/themes/shared/migration/migration-dialog-window.css */
+  :where(body) {
+    padding: 24px !important; /* var(--space-xlarge) */
+  }
+  /* browser/themes/shared/migration/migration-wizard.css */
+  :where(link[href$="/migration-wizard.css"] ~ ol, link[href$="/migration-wizard.css"] ~ * ol) {
+    padding-inline-start: 24px !important; /* var(--space-xlarge) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ ol:not(.error-icon), link[href$="/migration-wizard.css"] ~ * ol:not(.error-icon)) {
+    margin-block: 16px 0 !important; /* var(--space-large) 0 */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ li:not(:last-child), link[href$="/migration-wizard.css"] ~ * li:not(:last-child)) {
+    margin-block-end: 16px !important; /* var(--space-large) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ .loading-block, link[href$="/migration-wizard.css"] ~ * .loading-block) {
+    margin-block-start: 16px !important; /* var(--space-large) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ .buttons, link[href$="/migration-wizard.css"] ~ * .buttons) {
+    margin-block-start: 16px !important; /* var(--space-large) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ #browser-profile-selector, link[href$="/migration-wizard.css"] ~ * #browser-profile-selector) {
+    padding: 8px !important; /* var(--space-small) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ .migrator-description, link[href$="/migration-wizard.css"] ~ * .migrator-description) {
+    margin-inline-start: 11px !important; /* var(--space-medium) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ .resource-selection-preamble, link[href$="/migration-wizard.css"] ~ * .resource-selection-preamble) {
+    margin-block-start: 16px !important; /* var(--space-large) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ details:not([open]) summary, link[href$="/migration-wizard.css"] ~ * details:not([open]) summary) {
+    margin-block-end: 16px !important; /* var(--space-large) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ .resource-progress, link[href$="/migration-wizard.css"] ~ * .resource-progress) {
+    gap: 16px !important; /* var(--space-large) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ .progress-icon, link[href$="/migration-wizard.css"] ~ * .progress-icon) {
+    margin-inline-end: 8px !important; /* var(--space-small) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ .error-icon:not(#resource-type-list > label, div[name="page-selection"][show-import-all]:not([single-item]) label:not(#select-all)), link[href$="/migration-wizard.css"] ~ * .error-icon:not(#resource-type-list > label, div[name="page-selection"][show-import-all]:not([single-item]) label:not(#select-all))) {
+    margin-inline: 0 8px !important; /* 0 var(--space-small) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ .file-import-error:not(#profile-name, .migration-no-permissions-instructions-step2 > code, p.migration-wizard-subheader), link[href$="/migration-wizard.css"] ~ * .file-import-error:not(#profile-name, .migration-no-permissions-instructions-step2 > code, p.migration-wizard-subheader)) {
+    font-size: 0.84em !important; /* var(--font-size-small) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ .no-resources-found:not(#profile-name, .migration-no-permissions-instructions-step2 > code, p.migration-wizard-subheader), link[href$="/migration-wizard.css"] ~ * .no-resources-found:not(#profile-name, .migration-no-permissions-instructions-step2 > code, p.migration-wizard-subheader)) {
+    font-size: 0.84em !important; /* var(--font-size-small) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ .file-import-error, link[href$="/migration-wizard.css"] ~ * .file-import-error) {
+    margin-block-start: 16px !important; /* var(--space-large) */
+    margin-inline-start: 8px !important; /* var(--space-small) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ .no-resources-found, link[href$="/migration-wizard.css"] ~ * .no-resources-found) {
+    margin-block-start: 16px !important; /* var(--space-large) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ div[name="page-selection"][show-import-all] .resource-selection-details, link[href$="/migration-wizard.css"] ~ * div[name="page-selection"][show-import-all] .resource-selection-details) {
+    padding-inline-start: 8px !important; /* var(--space-small) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ .resource-selection-details > summary, link[href$="/migration-wizard.css"] ~ * .resource-selection-details > summary) {
+    margin-block: 16px 0 !important; /* var(--space-large) 0 */
+  }
 }
 @-moz-document url("chrome://browser/content/sanitize_v2.xhtml") {
   /* browser/themes/shared/sanitizeDialog_v2.css */
