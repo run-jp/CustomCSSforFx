@@ -423,9 +423,25 @@
 /* panels: the toolbar buttons in the panels and the overflow menu, the footer buttons and the
    bookmark and history items take the toolbar icon fill, not the text color; other panel buttons
    keep the fill of the panel (icon color options set their own) */
-:is(panelview .toolbarbutton-1, .widget-overflow-list .toolbarbutton-1, .toolbaritem-combined-buttons:is(:not([cui-areatype="toolbar"]), [overflowedItem="true"]) > toolbarbutton.toolbarbutton-1):not(.subviewbutton-iconic, #panic-button[open], [class*="ipprotection-"]),
-toolbarbutton.subviewbutton.bookmark-item {
+:where(:is(panelview .toolbarbutton-1, .widget-overflow-list .toolbarbutton-1, .toolbaritem-combined-buttons:is(:not([cui-areatype="toolbar"]), [overflowedItem="true"]) > toolbarbutton.toolbarbutton-1):not(.subviewbutton-iconic, #panic-button[open], [class*="ipprotection-"]),
+toolbarbutton.subviewbutton.bookmark-item) {
   fill: var(--toolbarbutton-icon-fill) !important;
+}
+
+/* the same disabled buttons in panels and in the customize palette are dimmed in customize mode
+   too (Firefox gives disabled toolbar buttons full opacity while customizing) */
+:root[customizing] :is(panelview .toolbarbutton-1, .widget-overflow-list .toolbarbutton-1, .toolbaritem-combined-buttons:is(:not([cui-areatype="toolbar"]), [overflowedItem="true"]) > toolbarbutton)[disabled] {
+  opacity: var(--button-opacity-disabled) !important;
+}
+
+/* search bar: the space of the search engine button and no space after the input */
+@media not -moz-pref("browser.urlbar.unifiedSearchButton.always") {
+  .urlbar:is([sap-name="searchbar"], [sap-name="newtab_searchbar"]) .searchmode-switcher > .searchmode-switcher-content {
+    gap: var(--space-small) !important;
+  }
+}
+.urlbar:not(#urlbar) > .urlbar-input-container > .urlbar-input-box {
+  margin-inline-end: 0 !important;
 }
 toolbarbutton.subviewbutton:not(.subviewbutton-iconic, .bookmark-item, .toolbarbutton-1) {
   fill: inherit !important;
@@ -465,7 +481,8 @@ toolbarbutton.subviewbutton:not(.subviewbutton-iconic, .bookmark-item, .toolbarb
 }
 
 /* tabs in a split view: the tab fills the wrapper (no tab-strip inset), the background has the
-   small outer space on each side, and the tab is as tall as the other tabs */
+   small outer space on each side while the wrapper has the selected tab, and the tab is as tall
+   as the other tabs */
 #tabbrowser-tabs tab-split-view-wrapper .tabbrowser-tab {
   margin-block: 0 !important;
   padding-block: 0 !important;
@@ -475,13 +492,20 @@ toolbarbutton.subviewbutton:not(.subviewbutton-iconic, .bookmark-item, .toolbarb
   }
   .tab-background {
     min-height: auto !important;
-    margin-inline: var(--space-xxsmall) !important;
   }
   .tab-label-container {
     height: auto !important;
   }
 }
-#tabbrowser-tabs[orient="horizontal"] tab-split-view-wrapper .tabbrowser-tab {
+#tabbrowser-tabs tab-split-view-wrapper[hasactivetab] .tabbrowser-tab .tab-background {
+  margin-inline: var(--space-xxsmall) !important;
+}
+:root:not([sidebar-expand-on-hover]) #tabbrowser-tabs[orient="vertical"][expanded] tab-split-view-wrapper[hasactivetab] .tabbrowser-tab:first-child .tab-background {
+  @container vertical-tabs-container (min-width: 211px) {
+    margin-inline-end: 0 !important;
+  }
+}
+#tabbrowser-tabs[orient="horizontal"] tab-split-view-wrapper[hasactivetab] .tabbrowser-tab {
   &:first-child .tab-background {
     margin-inline-end: 0 !important;
   }
@@ -577,6 +601,9 @@ link[href$="/infobar.css"] ~ .container {
    tokens (written by tools/pxkeep.py: do not edit between begin and end) */
 /* pxkeep.py: begin */
 /* browser/themes/shared/UITour.css */
+:where(#UITourHighlight:not(#UITourTooltipButtons > button.button-primary, #UITourTooltipButtons > button.button-primary:not(:active):hover, #UITourTooltipButtons > button:not(.button-link), #UITourTooltipButtons > button:not(.button-link, :active):hover)) {
+  background-color: rgba(0, 200, 215, 0.3) !important; /* color-mix(in srgb, var(--uitour-highlight-background-color-base) 30%, transparent) */
+}
 :where(#UITourTooltipTitleContainer) {
   margin-bottom: 10px !important; /* var(--space-medium) */
 }
@@ -618,6 +645,10 @@ link[href$="/infobar.css"] ~ .container {
 :where(#UITourTooltipButtons > button.button-primary) {
   padding-inline: 30px !important; /* var(--space-xxlarge) */
 }
+/* browser/themes/shared/addon-notification.css */
+:where(.addon-warning-icon) {
+  fill: #ffbf00 !important; /* var(--icon-color-warning) */
+}
 /* browser/themes/shared/addons/unified-extensions.css */
 :where(#unified-extensions-panel .unified-extensions-item) {
   margin-block: 2px !important; /* var(--space-xxsmall) !important */
@@ -625,11 +656,27 @@ link[href$="/infobar.css"] ~ .container {
 :where(:root[uidensity="compact"] panel:not([touchmode]) .unified-extensions-item-action-button) {
   padding-block: 4px !important; /* var(--space-xsmall) */
 }
+/* browser/themes/shared/controlcenter/panel.css */
+:where(.protections-popup-shim-allow-hint-icon:not(#identity-popup, #permission-popup, #protections-popup, #protections-popup[milestone="10000"] #protections-popup-milestones-illustration, #protections-popup[milestone="100000"] #protections-popup-milestones-illustration, #protections-popup[milestone="25000"] #protections-popup-milestones-illustration, #protections-popup[milestone="5000"] #protections-popup-milestones-illustration, #protections-popup[milestone="50000"] #protections-popup-milestones-illustration, #protections-popup[milestone="500000"] #protections-popup-milestones-illustration, #protections-popup[milestone] #protections-popup-milestones-illustration, #trustpanel-popup, .permission-popup-permission-remove-button > .button-box > .button-icon, .site-information-popup[connection="cert-error-page"] .identity-popup-security-connection, .site-information-popup[connection="net-error-page"] .identity-popup-security-connection, .site-information-popup[connection="secure-cert-user-overridden"] .identity-popup-security-connection)) {
+  fill: light-dark(#0090ed, #80ebff) !important; /* var(--icon-color-information) */
+}
+:where(.protections-popup-list-host-shim-allow-indicator:not(#identity-popup, #permission-popup, #protections-popup, #protections-popup[milestone="10000"] #protections-popup-milestones-illustration, #protections-popup[milestone="100000"] #protections-popup-milestones-illustration, #protections-popup[milestone="25000"] #protections-popup-milestones-illustration, #protections-popup[milestone="5000"] #protections-popup-milestones-illustration, #protections-popup[milestone="50000"] #protections-popup-milestones-illustration, #protections-popup[milestone="500000"] #protections-popup-milestones-illustration, #protections-popup[milestone] #protections-popup-milestones-illustration, #trustpanel-popup, .permission-popup-permission-remove-button > .button-box > .button-icon, .site-information-popup[connection="cert-error-page"] .identity-popup-security-connection, .site-information-popup[connection="net-error-page"] .identity-popup-security-connection, .site-information-popup[connection="secure-cert-user-overridden"] .identity-popup-security-connection)) {
+  fill: light-dark(#0090ed, #80ebff) !important; /* var(--icon-color-information) */
+}
+:where(#trustpanel-graphic-image:not(#protections-popup[milestone="10000"] #protections-popup-milestones-illustration, #protections-popup[milestone="100000"] #protections-popup-milestones-illustration, #protections-popup[milestone="25000"] #protections-popup-milestones-illustration, #protections-popup[milestone="5000"] #protections-popup-milestones-illustration, #protections-popup[milestone="50000"] #protections-popup-milestones-illustration, #protections-popup[milestone="500000"] #protections-popup-milestones-illustration, #protections-popup[milestone] #protections-popup-milestones-illustration)) {
+  fill: light-dark(#0090ed, #80ebff) !important; /* var(--icon-color-information) */
+}
+:where(#trustpanel-graphic-image-legacy:not(#protections-popup[milestone="10000"] #protections-popup-milestones-illustration, #protections-popup[milestone="100000"] #protections-popup-milestones-illustration, #protections-popup[milestone="25000"] #protections-popup-milestones-illustration, #protections-popup[milestone="5000"] #protections-popup-milestones-illustration, #protections-popup[milestone="50000"] #protections-popup-milestones-illustration, #protections-popup[milestone="500000"] #protections-popup-milestones-illustration, #protections-popup[milestone] #protections-popup-milestones-illustration)) {
+  fill: light-dark(#0090ed, #80ebff) !important; /* var(--icon-color-information) */
+}
+:where(.trustpanel-graphic-inner:not(#trustpanel-graphic-section)) {
+  background: light-dark(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.12)) !important; /* light-dark(var(--color-white-alpha-60), color-mix(in srgb, white 12%, transparent)) */
+}
 /* browser/themes/shared/customizableui/customizeMode.css */
 :where(#customization-header) {
   font-size: 1.2em !important; /* var(--font-size-heading-medium) */
 }
-:where(toolbarpaletteitem[removable="false"]:not(#customization-palette, #customization-palette[showing="true"], #customization-panelHolder > #widget-overflow-fixed-list::before, #customization-panelHolder > #widget-overflow-fixed-list:empty::before, #customization-panelHolder > #widget-overflow-fixed-list[draggingover]:empty::before, #wrapper-edit-controls > #edit-controls > toolbarbutton > .toolbarbutton-icon)) {
+:where(toolbarpaletteitem[removable="false"]:not(#customization-palette, #customization-palette[showing="true"], #wrapper-edit-controls > #edit-controls > toolbarbutton > .toolbarbutton-icon)) {
   opacity: 0.5 !important; /* var(--opacity-deemphasized-strong) */
 }
 :where(#customization-panelDescription) {
@@ -690,6 +737,9 @@ link[href$="/infobar.css"] ~ .container {
   top: calc(50% - 10px) !important; /* calc(50% - var(--icon-size-medium) / 2) */
   left: calc(50% - 10px) !important; /* calc(50% - var(--icon-size-medium) / 2) */
 }
+:where(#downloads-button[attention="severe"] > .toolbarbutton-badge-stack > .toolbarbutton-badge:not(#downloads-button > .toolbarbutton-badge-stack > #downloads-indicator-progress-outer, #downloads-button[attention="success"] > .toolbarbutton-badge-stack > #downloads-indicator-anchor > #downloads-indicator-icon)) {
+  fill: light-dark(rgb(226, 40, 80), rgb(255, 132, 138)) !important; /* var(--icon-color-critical) */
+}
 /* browser/themes/shared/downloads/progressmeter.css */
 :where(.downloadProgress) {
   margin-block: 5px 1px !important; /* var(--space-small) var(--space-xxsmall) */
@@ -730,7 +780,18 @@ link[href$="/infobar.css"] ~ .container {
     opacity: 0.7 !important; /* var(--opacity-deemphasized) */
   }
 }
+/* browser/themes/shared/search/searchbar.css */
+:where(.searchbar-engine-one-off-item:not([selected]):hover) {
+  color: inherit !important; /* var(--urlbarview-text-color-hover) */
+}
+/* browser/themes/shared/tabbrowser/ctrlTab.css */
+:where(.ctrlTab-favicon[src]:not(#ctrlTab-panel, #ctrlTab-showAll, #ctrlTab-showAll:focus, .ctrlTab-preview:focus > .ctrlTab-preview-inner)) {
+  background-color: #f9f9fa !important; /* var(--background-color-box) */
+}
 /* browser/themes/shared/toolbarbutton-icons.css */
+:where(#panic-button[open]:not(#ipprotection-button:is([overflowedItem="true"], [cui-areatype="panel"]).ipprotection-error, #ipprotection-button:is([overflowedItem="true"], [cui-areatype="panel"]).ipprotection-excluded, #ipprotection-button:is([overflowedItem="true"], [cui-areatype="panel"]).ipprotection-included, #ipprotection-button:is([overflowedItem="true"], [cui-areatype="panel"]).ipprotection-network-error, #ipprotection-button:is([overflowedItem="true"], [cui-areatype="panel"]).ipprotection-on, #ipprotection-button:is([overflowedItem="true"], [cui-areatype="panel"]).ipprotection-paused, #ipprotection-button:not([overflowedItem="true"], [cui-areatype="panel"]) .ipprotection-icon-layer[data-state="paused"], #profiler-button-button.profiler-active > image, #smartwindow-monitor-button[monitor-attention] > .toolbarbutton-badge-stack > .toolbarbutton-badge)) {
+  fill: light-dark(rgb(213, 32, 20), #ff848b) !important; /* var(--icon-color-critical) */
+}
 :where(#taskbar-tabs-favicon:not(#remote-control-toolbar-button[remote-control-running] > .toolbarbutton-badge-stack > .toolbarbutton-badge)) {
   margin: auto 8px !important; /* auto var(--space-small) */
 }
@@ -789,5 +850,38 @@ link[href$="/infobar.css"] ~ .container {
 }
 :where(#nav-bar :is(toolbarpaletteitem[place="toolbar"][id^="wrapper-customizableui-special-spring"], toolbarspring):where(:not(#vertical-spacer)):not(#nav-bar:not([customizing]) toolbarspring:not(#vertical-spacer))) {
   min-width: 10px !important; /* var(--size-item-xsmall) */
+}
+@-moz-document url("chrome://global/content/pictureinpicture/player.xhtml") {
+  /* toolkit/themes/shared/pictureinpicture/player.css */
+  :where(#audio-scrubber)::-moz-range-thumb {
+    background-color: white !important; /* var(--scrubber-thumb-background-color) */
+  }
+  :where(#playback-rate-value) {
+    color: #00ddff !important; /* var(--color-accent-primary) */
+  }
+  :where(#playback-rate-slider)::-moz-range-track {
+    background-color: #55545f !important; /* var(--color-gray-55) */
+  }
+  :where(#playback-rate-slider)::-moz-range-progress {
+    background-color: #00ddff !important; /* var(--color-accent-primary) */
+  }
+  :where(.playback-rate-preset:not(#audio-scrubber, #close, #close:is(:hover, :focus-visible), #scrubber, #unpip, #unpip:is(:hover, :focus-visible), .control-button:hover:enabled, .playback-rate-preset:active, .playback-rate-preset[aria-pressed="true"]:active, .playback-rate-preset[aria-pressed="true"]:hover)) {
+    background-color: #55545f !important; /* var(--button-background-color-muted) */
+  }
+  :where(.playback-rate-preset:not(#timestamp, .playback-rate-preset:active, .playback-rate-preset:hover, .playback-rate-preset[aria-pressed="true"]:active, .playback-rate-preset[aria-pressed="true"]:hover)) {
+    color: white !important; /* var(--button-text-color-muted) */
+  }
+  :where(.playback-rate-preset:hover:not(#audio-scrubber, #close, #close:is(:hover, :focus-visible), #scrubber, #unpip, #unpip:is(:hover, :focus-visible), .control-button:hover:enabled, .playback-rate-preset[aria-pressed="true"]:active, .playback-rate-preset[aria-pressed="true"]:hover)) {
+    background-color: #6b6a78 !important; /* var(--button-background-color-muted-hover) */
+  }
+  :where(.playback-rate-preset[aria-pressed="true"]:not(#timestamp, .playback-rate-preset[aria-pressed="true"]:active, .playback-rate-preset[aria-pressed="true"]:hover)) {
+    color: #2b2a33 !important; /* var(--button-text-color-primary) */
+  }
+  :where(.playback-rate-preset[aria-pressed="true"]:not(#audio-scrubber, #close, #close:is(:hover, :focus-visible), #scrubber, #unpip, #unpip:is(:hover, :focus-visible), .control-button:hover:enabled, .playback-rate-preset[aria-pressed="true"]:active, .playback-rate-preset[aria-pressed="true"]:hover)) {
+    background-color: #00ddff !important; /* var(--button-background-color-primary) */
+  }
+  :where(#scrubber)::-moz-range-thumb {
+    background-color: #bfbfc9 !important; /* var(--scrubber-thumb-background-color) */
+  }
 }
 /* pxkeep.py: end */
