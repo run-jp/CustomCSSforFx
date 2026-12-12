@@ -122,6 +122,7 @@
 @media -moz-pref("browser.nova.enabled") {
   @media -moz-pref("pdfjs.enableNova") {
     :root[mozdisallowselectionprint] dialog:not(.dialog) {
+      padding: 15px !important;
       background-color: var(--doorhanger-bg-color) !important;
       border: 1px solid rgb(0 0 0 / 0.5) !important;
       border-spacing: 4px !important;
