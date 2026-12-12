@@ -255,6 +255,46 @@ def css_files(tree):
     return sorted(set(files))
 
 
+WIDGETS = 'toolkit/content/widgets.css'  # only imports style sheets of toolkit/themes
+
+
+def load_order(tree, files):
+    """files in the order browser.xhtml loads them (its links, then the @import rules of each):
+    between rules of the same layer and specificity the later one wins. The style sheets of the
+    shadow trees and the ones a script adds come before them: they have no rules for the same
+    elements, or the window's own rules win."""
+    place = {}
+    for f in files + [WIDGETS]:
+        place.setdefault(os.path.basename(f), []).append(f)
+
+    def resolve(url):
+        """the file of a chrome:// or relative URL: the one whose folders are most like the URL's"""
+        if url == 'chrome://browser/skin/':
+            url += 'browser.css'
+        m = re.match(r'chrome://(browser|global)/(skin|content)/(.*)', url)
+        top = {'browser': 'browser/', 'global': 'toolkit/'}[m.group(1)] if m else ''
+        parts = (m.group(3) if m else url).split('/')
+        found = [f for f in place.get(parts[-1], []) if f.startswith(top)
+                 and (not m or ('/themes/' in f) == (m.group(2) == 'skin'))]
+        return max(found, key=lambda f: (sum(x in f.split('/') for x in parts[:-1]), -f.count('/')), default=None)
+
+    order = []
+
+    def add(f):
+        if f and f not in order and f not in path:
+            path.append(f)
+            t = strip(open(os.path.join(tree, f), encoding='utf-8', errors='replace').read())
+            for m in re.finditer(r'@import\s+(?:url\()?["\']([^"\']+)', t):
+                add(resolve(m.group(1)))
+            path.pop()
+            order.append(f)
+    path = []
+    page = open(os.path.join(tree, 'browser/base/content/browser.xhtml'), encoding='utf-8').read()
+    for m in re.finditer(r'<link\s+rel="stylesheet"\s+href="([^"]+)"', page):
+        add(resolve(m.group(1)))
+    return [f for f in files if f not in order] + [f for f in order if f in files]
+
+
 def documents(tree, target):
     """[(@-moz-document condition or None, style sheets in the order the document loads them)]"""
     files = css_files(tree)
@@ -263,7 +303,7 @@ def documents(tree, target):
         window = [p for p in files if (p.startswith(('browser/themes/', 'toolkit/themes/')) or WINDOW_COMPONENTS.search(p))
                   and not p.startswith((DS, 'browser/themes/addons/'))  # built-in themes: only when chosen
                   and not PAGE.search(p) and not SHADOW.search(p)]
-        return [(None, [SHARED, PLATFORM] + widgets + window),
+        return [(None, [SHARED, PLATFORM] + widgets + load_order(tree, window)),
                 ('url-prefix("chrome://browser/content/sidebar/")',
                  [SHARED, PLATFORM] + widgets + [p for p in files if SIDEBAR.search(p)]),
                 # sidebar panels that are pages of other parts (passwords, AI chatbot, page assist):
