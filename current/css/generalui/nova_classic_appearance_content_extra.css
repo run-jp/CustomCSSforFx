@@ -40,12 +40,18 @@
   }
 }
 
-/* Settings and their dialogs, the container menu (container-select, inside its shadow tree):
+/* Settings and their dialogs, the container menu (container-select, inside its shadow tree) and
+   the container editor:
    Nova paints the icons with --identity-color instead of --identity-icon-color */
 @-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
   @media -moz-pref("browser.nova.enabled") {
     .select-option-icon {
       fill: var(--identity-icon-color) !important;
+    }
+    /* the color swatches of the container editor: the round corners moz-visual-picker-item gives
+       the image (::slotted(), which the generated border-radius: unset beats) */
+    .container-editor .color-swatches .swatch > .userContext-icon {
+      border-radius: var(--visual-picker-item-child-border-radius) !important;
     }
   }
 }
@@ -344,8 +350,9 @@
   moz-box-group > .last {
     --box-border-radius-end: var(--box-border-radius-inner) !important;
   }
-  /* support links run with the text; in a fieldset description they do not wrap */
-  a[is="moz-support-link"]:not([hidden]) {
+  /* support links run with the text (Firefox 162 makes them inline-block; the components that
+     give them their own display keep it); in a fieldset description they do not wrap */
+  a[is="moz-support-link"]:not([hidden], .moz-page-nav-link, .support-link, :not(moz-fieldset) > [slot="support-link"]) {
     display: inline !important;
   }
   fieldset > .description a[is="moz-support-link"],
@@ -360,9 +367,9 @@
 
 @-moz-document url-prefix("about:"), url-prefix("chrome://browser/content/preferences/dialogs/"), url("chrome://browser/content/sanitize_v2.xhtml") {
   /* system colors Nova draws differently (tools/syscolors.py writes the rules with a class or an id):
-     the tree column headers and the groove separators keep the Firefox 156 colors */
+     the tree column headers and the groove separators keep the Firefox 156 colors (the line
+     between the column headers of pages is a border-image of common-shared.css) */
   :is(treecol:not(#contentView treecol), .tree-columnpicker-button) {
-    border-inline-start-color: #8f8f9d !important;
     box-shadow: inset 0 -1px #8f8f9d !important;
   }
   separator.groove:not([orient="vertical"]) {
@@ -385,7 +392,6 @@
 @-moz-document url-prefix("about:"), url-prefix("chrome://browser/content/preferences/dialogs/"), url("chrome://browser/content/sanitize_v2.xhtml") {
   /* toolkit/themes/shared/tree/tree.css */
   :where(.tree-columnpicker-button) {
-    border-inline-start: 1px solid #8f8f9d !important; /* 1px solid ThreeDLightShadow */
     box-shadow: inset 0 -1px #8f8f9d !important; /* inset 0 -1px ThreeDLightShadow */
   }
 }
