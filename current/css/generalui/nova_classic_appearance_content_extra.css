@@ -29,3 +29,279 @@
     }
   }
 }
+
+/* Settings, container settings: Nova pads the container icons of the list
+   (--box-icon-padding, a variable only Nova sets), which makes them smaller */
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings") {
+  @media -moz-pref("browser.nova.enabled") {
+    .containers-identity-item {
+      --box-icon-padding: 0 !important;
+    }
+  }
+}
+
+/* Settings: the search box and the "managed by your organization" bar above it. Firefox 156
+   lays them out as a block with the bar inline (the bar starts one line lower) */
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings") {
+  #search-container {
+    display: block !important;
+  }
+  #policies-container-content:not([hidden]) {
+    display: inline !important;
+  }
+}
+
+/* clearing browsing data: Firefox 156 lays the title out at the start of its row, has no close
+   button at the top (Cancel closes the window), colors the accept button as a primary button and
+   keeps the space of the checkboxes and below the list */
+@-moz-document url("chrome://browser/content/sanitize_v2.xhtml") {
+  :where(dialog #titleRow) {
+    display: flex !important;
+    margin-block-end: 0 !important;
+  }
+  :where(dialog #titleText) {
+    text-align: start !important;
+  }
+  :where(#sanitizeDialogClose) {
+    display: none !important;
+  }
+  :where(.checkboxWithDescription .clearingItemCheckbox) {
+    margin-block: 4px !important;
+  }
+  :where(dialog[inbrowserwindow] groupbox:last-child) {
+    margin-block: 0 16px !important;
+  }
+  :where(dialog) {
+    --button-background-color-primary: unset !important;
+    --button-background-color-primary-hover: unset !important;
+    --button-background-color-primary-active: unset !important;
+    --button-background-color-primary-disabled: unset !important;
+    --button-border-color-primary: unset !important;
+    --button-border-color-primary-hover: unset !important;
+    --button-border-color-primary-active: unset !important;
+    --button-text-color-primary: unset !important;
+    --button-text-color-primary-hover: unset !important;
+    --button-text-color-primary-active: unset !important;
+    --button-text-color-primary-disabled: unset !important;
+  }
+}
+
+/* importing data from the settings: the wizard keeps its own width in the dialog (Firefox 156) */
+@-moz-document url("chrome://browser/content/migration/migration-dialog-window.html") {
+  :where(:root[subdialog] migration-wizard) {
+    width: 22.34em !important;
+  }
+}
+
+/* add-ons manager: no space at the end of the main column (Firefox 156) */
+@-moz-document url-prefix("about:addons") {
+  :where(:root) {
+    --main-margin-end: 0px !important;
+  }
+}
+
+/* Firefox 156 sizes of the declarations whose fixed values later versions replaced by design
+   tokens (written by tools/pxkeep.py: do not edit between begin and end) */
+/* pxkeep.py: begin */
+@-moz-document url-prefix("about:policies") {
+  /* browser/components/enterprisepolicies/content/aboutPolicies.css */
+  :where(.arr_sep.odd:not(:last-child) td:not(:first-child)) {
+    border-bottom: 2px solid #f9f9fa !important; /* var(--border-width) solid var(--table-border-color) */
+  }
+  :where(.arr_sep.even:not(:last-child) td:not(:first-child)) {
+    border-bottom: 2px solid #ededf0 !important; /* var(--border-width) solid var(--table-border-color) */
+  }
+  :where(.last_row:not(:last-child) td) {
+    border-bottom: 2px solid #d7d7db !important; /* var(--border-width) solid var(--table-border-color) !important */
+  }
+}
+@-moz-document url-prefix("about:sessionrestore"), url-prefix("about:welcomeback") {
+  /* browser/themes/shared/aboutSessionRestore.css */
+  :where(#tabsToggle) {
+    padding-inline-end: 45px !important; /* var(--space-xxlarge) */
+  }
+}
+@-moz-document url-prefix("about:tabcrashed") {
+  /* browser/themes/shared/aboutTabCrashed.css */
+  :where(#reportBox) {
+    margin: 24px 0 !important; /* var(--space-xlarge) 0 */
+    padding: 14px !important; /* var(--space-large) */
+  }
+  :where(#options > li) {
+    margin-top: 11px !important; /* var(--space-medium) */
+  }
+  :where(#email:not(#reportBox > h2:first-child)) {
+    margin-top: 11px !important; /* var(--space-medium) */
+  }
+}
+@-moz-document url-prefix("about:blocked") {
+  /* browser/themes/shared/blockedSite.css */
+  :where(#errorDescriptionContainer) {
+    margin: 48px auto !important; /* var(--space-xxlarge) auto */
+  }
+}
+@-moz-document url("chrome://browser/content/migration/migration-dialog-window.html") {
+  /* browser/themes/shared/migration/migration-dialog-window.css */
+  :where(body) {
+    padding: 24px !important; /* var(--space-xlarge) */
+  }
+  /* browser/themes/shared/migration/migration-wizard.css */
+  :where(link[href$="/migration-wizard.css"] ~ ol, link[href$="/migration-wizard.css"] ~ * ol) {
+    padding-inline-start: 24px !important; /* var(--space-xlarge) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ ol:not(.error-icon), link[href$="/migration-wizard.css"] ~ * ol:not(.error-icon)) {
+    margin-block: 16px 0 !important; /* var(--space-large) 0 */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ li:not(:last-child), link[href$="/migration-wizard.css"] ~ * li:not(:last-child)) {
+    margin-block-end: 16px !important; /* var(--space-large) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ .loading-block, link[href$="/migration-wizard.css"] ~ * .loading-block) {
+    margin-block-start: 16px !important; /* var(--space-large) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ .buttons, link[href$="/migration-wizard.css"] ~ * .buttons) {
+    margin-block-start: 16px !important; /* var(--space-large) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ #browser-profile-selector, link[href$="/migration-wizard.css"] ~ * #browser-profile-selector) {
+    padding: 8px !important; /* var(--space-small) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ .migrator-description, link[href$="/migration-wizard.css"] ~ * .migrator-description) {
+    margin-inline-start: 11px !important; /* var(--space-medium) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ .resource-selection-preamble, link[href$="/migration-wizard.css"] ~ * .resource-selection-preamble) {
+    margin-block-start: 16px !important; /* var(--space-large) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ details:not([open]) summary, link[href$="/migration-wizard.css"] ~ * details:not([open]) summary) {
+    margin-block-end: 16px !important; /* var(--space-large) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ .resource-progress, link[href$="/migration-wizard.css"] ~ * .resource-progress) {
+    gap: 16px !important; /* var(--space-large) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ .progress-icon, link[href$="/migration-wizard.css"] ~ * .progress-icon) {
+    margin-inline-end: 8px !important; /* var(--space-small) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ .error-icon:not(#resource-type-list > label, div[name="page-selection"][show-import-all]:not([single-item]) label:not(#select-all)), link[href$="/migration-wizard.css"] ~ * .error-icon:not(#resource-type-list > label, div[name="page-selection"][show-import-all]:not([single-item]) label:not(#select-all))) {
+    margin-inline: 0 8px !important; /* 0 var(--space-small) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ .file-import-error:not(#profile-name, .migration-no-permissions-instructions-step2 > code, p.migration-wizard-subheader), link[href$="/migration-wizard.css"] ~ * .file-import-error:not(#profile-name, .migration-no-permissions-instructions-step2 > code, p.migration-wizard-subheader)) {
+    font-size: 0.84em !important; /* var(--font-size-small) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ .no-resources-found:not(#profile-name, .migration-no-permissions-instructions-step2 > code, p.migration-wizard-subheader), link[href$="/migration-wizard.css"] ~ * .no-resources-found:not(#profile-name, .migration-no-permissions-instructions-step2 > code, p.migration-wizard-subheader)) {
+    font-size: 0.84em !important; /* var(--font-size-small) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ .file-import-error, link[href$="/migration-wizard.css"] ~ * .file-import-error) {
+    margin-block-start: 16px !important; /* var(--space-large) */
+    margin-inline-start: 8px !important; /* var(--space-small) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ .no-resources-found, link[href$="/migration-wizard.css"] ~ * .no-resources-found) {
+    margin-block-start: 16px !important; /* var(--space-large) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ div[name="page-selection"][show-import-all] .resource-selection-details, link[href$="/migration-wizard.css"] ~ * div[name="page-selection"][show-import-all] .resource-selection-details) {
+    padding-inline-start: 8px !important; /* var(--space-small) */
+  }
+  :where(link[href$="/migration-wizard.css"] ~ .resource-selection-details > summary, link[href$="/migration-wizard.css"] ~ * .resource-selection-details > summary) {
+    margin-block: 16px 0 !important; /* var(--space-large) 0 */
+  }
+}
+@-moz-document url-prefix("about:privatebrowsing") {
+  /* browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css */
+  :where(.search-inner-wrapper:not(.promo.bottom .promo-image-small img)) {
+    height: 52px !important; /* var(--size-item-xlarge) */
+  }
+  :where(.banner-body h1:not(#info-title)) {
+    font-size: 18px !important; /* var(--font-size-heading-medium) */
+  }
+  :where(.banner-body h1) {
+    margin: 7px 0 !important; /* var(--space-small) 0 */
+  }
+  :where(.banner-body p:not(#info-title)) {
+    font-size: 15px !important; /* var(--font-size-root) */
+  }
+  :where(.banner-body p) {
+    margin: 4px 0 !important; /* var(--space-xsmall) 0 */
+  }
+  :where(.info h1:not(#info-title)) {
+    font-size: 18px !important; /* var(--font-size-heading-medium) */
+  }
+  :where(.promo h1:not(#info-title)) {
+    font-size: 18px !important; /* var(--font-size-heading-medium) */
+  }
+  :where(.search-banner-close-button) {
+    margin: 16px !important; /* var(--space-large) */
+  }
+  :where(.promo-cta .primary) {
+    margin: 8px 0 !important; /* var(--space-small) 0 */
+  }
+  :where(.promo.below-search:not(.promo.top > .promo-content)) {
+    padding: 22px !important; /* var(--space-xlarge) */
+  }
+}
+@-moz-document url("chrome://browser/content/sanitize_v2.xhtml") {
+  /* browser/themes/shared/sanitizeDialog_v2.css */
+  :where(#sanitizeEverythingWarningBox) {
+    padding: 16px !important; /* var(--space-large) */
+  }
+  :where(#sanitizeEverythingWarningDescBox) {
+    padding: 0 16px !important; /* 0 var(--space-large) */
+  }
+  :where(#titleText) {
+    margin-inline: 4px !important; /* var(--space-xsmall) */
+  }
+  :where(.checkboxWithDescription:not(#sanitizeEverythingWarningIcon)) {
+    padding: 8px 0 !important; /* var(--space-small) 0 */
+  }
+  :where(dialog[inbrowserwindow]:not(#sanitizeEverythingWarningIcon)) {
+    padding: 16px calc(16px - 4px) !important; /* var(--space-large) var(--space-medium) */
+  }
+  :where(dialog[inbrowserwindow] groupbox) {
+    margin-inline: 4px !important; /* var(--space-xsmall) */
+  }
+  :where(dialog[inbrowserwindow] #sanitizeEverythingWarningBox) {
+    margin-inline: 4px !important; /* var(--space-xsmall) */
+  }
+  :where(dialog[inbrowserwindow] #SanitizeDurationBox) {
+    margin-inline: 4px !important; /* var(--space-xsmall) */
+  }
+  :where(.data-size-loading:not(#sanitizeDurationLabel[value=""] + #sanitizeDurationChoice, #sanitizeDurationSuffixLabel, dialog[inbrowserwindow] #sanitizeDurationLabel)) {
+    margin-inline-start: 8px !important; /* var(--space-small) */
+  }
+  :where(.data-size-loading) {
+    gap: 4px !important; /* var(--space-xsmall) */
+  }
+  :where(.data-size-label) {
+    opacity: 0.7 !important; /* var(--opacity-deemphasized) */
+  }
+}
+@-moz-document url-prefix("about:addons") {
+  /* toolkit/mozapps/extensions/content/aboutaddons.css */
+  :where(:root) {
+    --main-margin-start: 28px !important; /* var(--space-xlarge) */
+  }
+  :where(#main) {
+    margin-bottom: 28px !important; /* var(--space-xxlarge) */
+  }
+  :where(message-bar-stack > *:not(.addon-detail-contribute, .addon-detail-contribute-button, .addon.card, .native-theme-checkbox-detail, .section)) {
+    margin-bottom: 8px !important; /* var(--space-small) */
+  }
+  :where(.list-section-heading:not(.addon.card)) {
+    margin-bottom: 16px !important; /* var(--space-medium) */
+  }
+  :where(.recommended-heading:not(.addon.card)) {
+    margin-bottom: 24px !important; /* var(--space-medium) */
+  }
+  :where(.recommended-heading:not(.update-postponed-bar:not([hidden]) + .addon-card-message, button.addon-detail-description-toggle, recommended-addon-card .addon-description:not(:empty))) {
+    margin-top: 48px !important; /* var(--space-medium) */
+  }
+  :where(.disco-description-statistics:not(.update-postponed-bar:not([hidden]) + .addon-card-message, button.addon-detail-description-toggle, recommended-addon-card .addon-description:not(:empty))) {
+    margin-top: 1em !important; /* var(--space-large) */
+  }
+  :where(.discopane-notice:not(#sidebar, .addon-detail-row input[type="checkbox"], button.tab-button)) {
+    margin: 24px 0 !important; /* var(--space-small) 0 */
+  }
+  /* toolkit/mozapps/extensions/content/aboutaddons.css */
+  @media (max-width: 950px) {
+    :where(:root) {
+      --main-margin-start: 16px !important; /* var(--space-large) */
+    }
+  }
+}
+/* pxkeep.py: end */

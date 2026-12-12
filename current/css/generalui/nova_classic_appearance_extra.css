@@ -3,7 +3,8 @@
 /****************************************************************************************/
 
 /* Firefox with browser.nova.enabled = true: the parts of the look without Nova that
-   nova_classic_appearance.css (generated) cannot give back. */
+   nova_classic_appearance.css (generated) cannot give back; at the end, the parts that later
+   versions changed also without Nova. */
 
 @media -moz-pref("browser.nova.enabled") {
 
@@ -203,9 +204,12 @@
     min-width: 6px !important;
     min-height: 0 !important;
   }
-  :where(#tabbrowser-tabpanels[splitview] .split-view-panel:not(.deck-selected) > .browserContainer split-view-footer) {
+  :where(#tabbrowser-tabpanels[splitview] .split-view-panel:not(.deck-selected) > .browserContainer address-footer) {
     inset-block-end: 0 !important;
     inset-inline-end: 0 !important;
+  }
+  :where(#tabbrowser-tabpanels[splitview] .split-view-panel.deck-selected)::after {
+    outline-offset: 0 !important;
   }
 
   /* the tab count of a collapsed tab group: Nova makes it a centered badge one line high,
@@ -233,6 +237,10 @@
   }
   :where(:root:has(#tabbrowser-tabs[orient="vertical"]) #tabgroup-preview-panel) {
     margin-block-start: calc(11px - var(--panel-box-shadow-margin)) !important;
+  }
+  /* the color swatches of the tab group editor: Nova makes them round */
+  :where(.tab-group-editor-swatches moz-visual-picker-item) {
+    --visual-picker-item-border-radius: var(--border-radius-medium) !important;
   }
 
   /* the site information panel (lock icon): Nova shows a small shield in a card instead of the
@@ -384,3 +392,402 @@
 
   }
 }
+
+/* Firefox 156 values of parts that later versions changed with and without Nova. The look this
+   fork keeps is the one of Firefox 156 without Nova */
+
+/* app menu: its width */
+:is(#appMenu-popup panelview, #report-broken-site-popup-mainView[mainview]) {
+  width: 22.5em !important;
+}
+
+/* app menu and account menu: the sign-in promo */
+:is(#appMenu-fxa-sign-in-promo, #PanelUI-fxa-menu-sign-in-promo) {
+  gap: 8px !important;
+
+  .fxa-menu-sign-in-promo-text {
+    gap: 2px !important;
+  }
+  .fxa-menu-sign-in-promo-heading {
+    font-size: var(--font-size-heading-medium) !important;
+  }
+}
+
+/* menu icons (container menu and all others): Windows puts them a small space lower */
+@media (-moz-platform: windows) {
+  .menu-icon {
+    margin-block: var(--space-xxsmall) 0 !important;
+  }
+}
+
+/* panels: the toolbar buttons in the panels and the overflow menu, the footer buttons and the
+   bookmark and history items take the toolbar icon fill, not the text color; other panel buttons
+   keep the fill of the panel (icon color options set their own) */
+:is(panelview .toolbarbutton-1, .widget-overflow-list .toolbarbutton-1, .toolbaritem-combined-buttons:is(:not([cui-areatype="toolbar"]), [overflowedItem="true"]) > toolbarbutton.toolbarbutton-1):not(.subviewbutton-iconic, #panic-button[open], [class*="ipprotection-"]),
+toolbarbutton.subviewbutton.bookmark-item {
+  fill: var(--toolbarbutton-icon-fill) !important;
+}
+toolbarbutton.subviewbutton:not(.subviewbutton-iconic, .bookmark-item, .toolbarbutton-1) {
+  fill: inherit !important;
+}
+
+/* the animations of the downloads button (download started, finished) and of the reload and stop
+   button: the toolbar icon fill, not the fill of the button (which an icon color option can set) */
+:is(#downloads-indicator-start-box, #downloads-indicator-finish-box, #reload-button > .toolbarbutton-animatable-box, #stop-button > .toolbarbutton-animatable-box) {
+  fill: var(--toolbarbutton-icon-fill) !important;
+}
+
+/* all tabs button: a downward arrow on the tab strip, the tabs icon elsewhere */
+#alltabs-button {
+  list-style-image: url("chrome://browser/skin/tabs.svg") !important;
+}
+#TabsToolbar #alltabs-button {
+  list-style-image: url("chrome://global/skin/icons/arrow-down.svg") !important;
+}
+
+/* tab close buttons: the tab's text color; collapsed vertical tabs: the icon in the selected tab's
+   text color */
+.tabbrowser-tab .tab-close-button {
+  color: inherit !important;
+}
+#tabbrowser-tabs[orient="vertical"]:not([expanded]) .tab-close-button {
+  fill: var(--tab-text-color-selected) !important;
+}
+
+/* vertical tabs: the space above the first tab that is not pinned */
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:nth-child(1 of :not([hidden], [pinned])) {
+  --tab-padding-block-start: var(--space-xsmall) !important;
+}
+
+/* sidebar: no space at the start when the sidebar launcher is hidden */
+#sidebar-container[hidden] ~ #sidebar-box {
+  padding-inline-start: 0 !important;
+}
+
+/* tabs in a split view: the tab fills the wrapper (no tab-strip inset), the background has the
+   small outer space on each side, and the tab is as tall as the other tabs */
+#tabbrowser-tabs tab-split-view-wrapper .tabbrowser-tab {
+  margin-block: 0 !important;
+  padding-block: 0 !important;
+
+  > .tab-stack {
+    padding-inline: 0 !important;
+  }
+  .tab-background {
+    min-height: auto !important;
+    margin-inline: var(--space-xxsmall) !important;
+  }
+  .tab-label-container {
+    height: auto !important;
+  }
+}
+#tabbrowser-tabs[orient="horizontal"] tab-split-view-wrapper .tabbrowser-tab {
+  &:first-child .tab-background {
+    margin-inline-end: 0 !important;
+  }
+  &:last-child .tab-background {
+    margin-inline-start: 0 !important;
+  }
+}
+
+/* findbar: the disabled previous and next buttons dim only their icon */
+:is(.findbar-find-previous, .findbar-find-next)[disabled] {
+  opacity: 1 !important;
+
+  > .toolbarbutton-icon {
+    opacity: var(--toolbarbutton-opacity-disabled) !important;
+  }
+}
+
+/* customize mode: the footer border and the dimmed flexible spaces in the palette */
+#customization-footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.15) !important;
+}
+toolbarpaletteitem > toolbarspring {
+  opacity: 0.6 !important;
+}
+
+/* buttons that became moz-button (customize mode footer, downloads panel): the padding of the
+   old buttons */
+:is(#customization-done-button, #customization-reset-button, #downloadsPanel-blockedSubview-buttons > moz-button, #downloadsPanel-privateBrowsing .panel-footer > moz-button) {
+  --button-padding: 6px 12px !important;
+}
+
+/* notification bars: the buttons are 30px tall and 8px apart */
+notification-message {
+  --button-padding-block-small: 6px !important;
+
+  > .notification-button-container {
+    gap: 8px !important;
+  }
+}
+
+/* notification bars, inside their shadow tree (infobar.css, which only notification bars load):
+   the icon on its colored circle, centered, the larger space between the text and the buttons,
+   and the space before the close button */
+link[href$="/infobar.css"] ~ .container {
+  > .icon-container {
+    background-color: var(--message-bar-icon-background-color) !important;
+    align-self: auto !important;
+  }
+  > .content {
+    gap: 0 12px !important;
+  }
+  > .close {
+    margin-inline-start: 8px !important;
+  }
+}
+
+/* clearing browsing data: Firefox 156 lays the title out at the start of its row, has no close
+   button at the top (Cancel closes the window), colors the accept button as a primary button and
+   keeps the space of the checkboxes and below the list */
+@-moz-document url("chrome://browser/content/sanitize_v2.xhtml") {
+  :where(dialog #titleRow) {
+    display: flex !important;
+    margin-block-end: 0 !important;
+  }
+  :where(dialog #titleText) {
+    text-align: start !important;
+  }
+  :where(#sanitizeDialogClose) {
+    display: none !important;
+  }
+  :where(.checkboxWithDescription .clearingItemCheckbox) {
+    margin-block: 4px !important;
+  }
+  :where(dialog[inbrowserwindow] groupbox:last-child) {
+    margin-block: 0 16px !important;
+  }
+  :where(dialog) {
+    --button-background-color-primary: unset !important;
+    --button-background-color-primary-hover: unset !important;
+    --button-background-color-primary-active: unset !important;
+    --button-background-color-primary-disabled: unset !important;
+    --button-border-color-primary: unset !important;
+    --button-border-color-primary-hover: unset !important;
+    --button-border-color-primary-active: unset !important;
+    --button-text-color-primary: unset !important;
+    --button-text-color-primary-hover: unset !important;
+    --button-text-color-primary-active: unset !important;
+    --button-text-color-primary-disabled: unset !important;
+  }
+}
+
+/* Firefox 156 sizes of the declarations whose fixed values later versions replaced by design
+   tokens (written by tools/pxkeep.py: do not edit between begin and end) */
+/* pxkeep.py: begin */
+/* browser/themes/shared/UITour.css */
+:where(#UITourTooltipTitleContainer) {
+  margin-bottom: 10px !important; /* var(--space-medium) */
+}
+:where(#UITourTooltipIcon:not(#UITourTooltipButtons > button:last-child, #UITourTooltipButtons > label:last-child)) {
+  margin-inline-end: 10px !important; /* var(--space-medium) */
+}
+:where(#UITourTooltipTitle) {
+  font-size: 1.45rem !important; /* var(--font-size-heading-large) */
+}
+:where(#UITourTooltipDescription) {
+  font-size: 1.15rem !important; /* var(--font-size-large) */
+}
+:where(#UITourTooltipClose:not(#UITourTooltipButtons > button:first-child, #UITourTooltipButtons > label:first-child)) {
+  margin-inline-start: 4px !important; /* var(--space-xsmall) */
+}
+:where(#UITourTooltipButtons) {
+  margin: 10px -16px -16px !important; /* var(--space-medium) calc(-1 * var(--panel-padding)) calc(-1 * var(--panel-padding)) */
+}
+:where(#UITourTooltipButtons > label) {
+  margin: 0 15px !important; /* 0 var(--space-large) */
+  font-size: 1.15rem !important; /* var(--font-size-large) */
+  padding-inline: 10px !important; /* var(--space-medium) */
+}
+:where(#UITourTooltipButtons > button) {
+  margin: 0 15px !important; /* 0 var(--space-large) */
+}
+:where(#UITourTooltipButtons > button[image] > .button-box > .button-icon) {
+  margin-inline-end: 5px !important; /* var(--space-xsmall) */
+}
+:where(#UITourTooltipButtons > button .button-text) {
+  font-size: 1.15rem !important; /* var(--font-size-large) */
+}
+:where(#UITourTooltipButtons > button:not(.button-link)) {
+  padding: 4px 30px !important; /* var(--space-xsmall) var(--space-xxlarge) */
+}
+:where(#UITourTooltipButtons > button.button-link:not(:hover)) {
+  padding-inline: 10px !important; /* var(--space-medium) */
+}
+:where(#UITourTooltipButtons > button.button-primary) {
+  padding-inline: 30px !important; /* var(--space-xxlarge) */
+}
+/* browser/themes/shared/addons/unified-extensions.css */
+:where(#unified-extensions-panel .unified-extensions-item) {
+  margin-block: 2px !important; /* var(--space-xxsmall) !important */
+}
+:where(:root[uidensity="compact"] panel:not([touchmode]) .unified-extensions-item-action-button) {
+  padding-block: 4px !important; /* var(--space-xsmall) */
+}
+/* browser/themes/shared/customizableui/customizeMode.css */
+:where(#customization-header) {
+  font-size: 1.2em !important; /* var(--font-size-heading-medium) */
+}
+:where(toolbarpaletteitem[removable="false"]:not(#customization-palette, #customization-palette[showing="true"], #customization-panelHolder > #widget-overflow-fixed-list::before, #customization-panelHolder > #widget-overflow-fixed-list:empty::before, #customization-panelHolder > #widget-overflow-fixed-list[draggingover]:empty::before, #wrapper-edit-controls > #edit-controls > toolbarbutton > .toolbarbutton-icon)) {
+  opacity: 0.5 !important; /* var(--opacity-deemphasized-strong) */
+}
+:where(#customization-panelDescription) {
+  font-size: 1.1em !important; /* var(--font-size-heading-medium) */
+}
+:where(#customization-panelHeader) {
+  font-size: 1.3em !important; /* var(--font-size-heading-large) */
+}
+/* browser/themes/shared/customizableui/panelUI-shared.css */
+:where(.subview-subheader:not(#PanelUI-fxa-menu-manage-account-button .fxa-menu-manage-account-subtitle, #PanelUI-ipprotection-locations-header h1, #PanelUI-profiler-content-recording, #confirmation-hint.with-description #confirmation-hint-message, #ipprotection-experiment-badge, #ipprotection-header-content, #protections-popup-message .protections-popup-message-title, #remote-control-panel-title, .panel-header > h1, .report-broken-site-view.sent-view > .panel-subview-body > .subview-subheader, :is(#PanelUI-fxa-menu-sign-in-promo, #appMenu-fxa-sign-in-promo) .fxa-menu-sign-in-promo-message, :is(#PanelUI-fxa-menu-signed-out-card, #appMenu-fxa-signed-out-row) .fxa-menu-signed-out-message)) {
+  font-size: 0.9em !important; /* var(--font-size-small) */
+}
+:where(.remote-tabs-undo-button:not(#PanelUI-fxa-menu-manage-account-button .fxa-menu-manage-account-subtitle, #PanelUI-ipprotection-locations-header h1, #PanelUI-profiler-content-recording, #confirmation-hint.with-description #confirmation-hint-message, #ipprotection-experiment-badge, #ipprotection-header-content, #protections-popup-message .protections-popup-message-title, #remote-control-panel-title, .panel-header > h1, .report-broken-site-view.sent-view > .panel-subview-body > .subview-subheader, :is(#PanelUI-fxa-menu-sign-in-promo, #appMenu-fxa-sign-in-promo) .fxa-menu-sign-in-promo-message, :is(#PanelUI-fxa-menu-signed-out-card, #appMenu-fxa-signed-out-row) .fxa-menu-signed-out-message)) {
+  font-size: 0.9em !important; /* var(--font-size-small) */
+}
+:where(#PanelUI-panic-actionlist-main-label:not(#PanelUI-fxa-menu-manage-account-button .fxa-menu-manage-account-subtitle, #PanelUI-ipprotection-locations-header h1, #confirmation-hint.with-description #confirmation-hint-message, #protections-popup-message .protections-popup-message-title, :is(#PanelUI-fxa-menu-sign-in-promo, #appMenu-fxa-sign-in-promo) .fxa-menu-sign-in-promo-message, :is(#PanelUI-fxa-menu-signed-out-card, #appMenu-fxa-signed-out-row) .fxa-menu-signed-out-message)) {
+  font-size: 0.9em !important; /* var(--font-size-small) */
+}
+/* browser/themes/shared/downloads/allDownloadsView.inc.css */
+:where(.downloadTypeIcon:not(#downloadsListBox, .downloadButton > .button-box > .button-icon)) {
+  margin: 8px 13px !important; /* var(--space-small) var(--space-large) */
+}
+:where(.downloadDetails) {
+  opacity: 0.7 !important; /* var(--opacity-deemphasized-strong) */
+  font-size: 95% !important; /* var(--font-size-small) */
+}
+:where(.downloadDetails:not(#downloadsListBox, .downloadButton > .button-box > .button-icon)) {
+  margin: 4px 0 calc(1em / 0.95 - 1em) !important; /* var(--space-xsmall) 0 0 */
+}
+:where(.downloadButton) {
+  padding: 0 12px !important; /* 0 var(--space-medium) */
+}
+:where(.downloadButton > .button-box) {
+  padding: 8px !important; /* var(--space-small) */
+}
+/* browser/themes/shared/downloads/download-blockedStates.css */
+:where(.downloadsPanel-blockedSubview-image) {
+  margin-inline-end: 25px !important; /* var(--space-xxlarge) */
+}
+:where(.downloadsPanel-blockedSubview-title-box) {
+  margin-block: 21.5px 0 !important; /* var(--space-xlarge) 0 */
+}
+/* browser/themes/shared/downloads/downloads.inc.css */
+:where(#downloadsSummaryDetails) {
+  font-size: calc(100% * var(--downloads-item-font-size-factor)) !important; /* var(--font-size-small) */
+}
+:where(.downloadDetails) {
+  font-size: calc(100% * var(--downloads-item-font-size-factor)) !important; /* var(--font-size-small) */
+}
+:where(#downloadsSummaryDetails:not(#downloadsListBox > richlistitem)) {
+  margin: 4px 0 calc(1em / var(--downloads-item-font-size-factor) - 1em) !important; /* var(--space-xsmall) 0 0 */
+}
+:where(.downloadDetails:not(#downloadsListBox, #downloadsListBox > richlistitem, #downloadsSummaryDescription, #emptyDownloads, .downloadButton > .button-box > .button-icon, .downloadButton > .button-box > .button-text)) {
+  margin: 4px 0 calc(1em / var(--downloads-item-font-size-factor) - 1em) !important; /* var(--space-xsmall) 0 0 */
+}
+/* browser/themes/shared/downloads/indicator.css */
+:where(#downloads-button > .toolbarbutton-badge-stack > .toolbarbutton-animatable-box) {
+  top: calc(50% - 10px) !important; /* calc(50% - var(--icon-size-medium) / 2) */
+  left: calc(50% - 10px) !important; /* calc(50% - var(--icon-size-medium) / 2) */
+}
+/* browser/themes/shared/downloads/progressmeter.css */
+:where(.downloadProgress) {
+  margin-block: 5px 1px !important; /* var(--space-small) var(--space-xxsmall) */
+}
+@-moz-document url("chrome://browser/content/sanitize_v2.xhtml") {
+  /* browser/themes/shared/sanitizeDialog_v2.css */
+  :where(#sanitizeEverythingWarningBox) {
+    padding: 16px !important; /* var(--space-large) */
+  }
+  :where(#sanitizeEverythingWarningDescBox) {
+    padding: 0 16px !important; /* 0 var(--space-large) */
+  }
+  :where(#titleText) {
+    margin-inline: 4px !important; /* var(--space-xsmall) */
+  }
+  :where(.checkboxWithDescription:not(#sanitizeEverythingWarningIcon)) {
+    padding: 8px 0 !important; /* var(--space-small) 0 */
+  }
+  :where(dialog[inbrowserwindow]:not(#sanitizeEverythingWarningIcon)) {
+    padding: 16px calc(16px - 4px) !important; /* var(--space-large) var(--space-medium) */
+  }
+  :where(dialog[inbrowserwindow] groupbox) {
+    margin-inline: 4px !important; /* var(--space-xsmall) */
+  }
+  :where(dialog[inbrowserwindow] #sanitizeEverythingWarningBox) {
+    margin-inline: 4px !important; /* var(--space-xsmall) */
+  }
+  :where(dialog[inbrowserwindow] #SanitizeDurationBox) {
+    margin-inline: 4px !important; /* var(--space-xsmall) */
+  }
+  :where(.data-size-loading:not(#sanitizeDurationLabel[value=""] + #sanitizeDurationChoice, #sanitizeDurationSuffixLabel, dialog[inbrowserwindow] #sanitizeDurationLabel)) {
+    margin-inline-start: 8px !important; /* var(--space-small) */
+  }
+  :where(.data-size-loading) {
+    gap: 4px !important; /* var(--space-xsmall) */
+  }
+  :where(.data-size-label) {
+    opacity: 0.7 !important; /* var(--opacity-deemphasized) */
+  }
+}
+/* browser/themes/shared/toolbarbutton-icons.css */
+:where(#taskbar-tabs-favicon:not(#remote-control-toolbar-button[remote-control-running] > .toolbarbutton-badge-stack > .toolbarbutton-badge)) {
+  margin: auto 8px !important; /* auto var(--space-small) */
+}
+/* browser/themes/shared/toolbarbuttons.css */
+:where(:root) {
+  --smartwindow-ask-btn-inner-padding-inline: 8px !important; /* var(--space-small) */
+  --smartwindow-ask-btn-inline-start-padding: 4px !important; /* var(--space-xsmall) */
+}
+:where(toolbar .toolbaritem-combined-buttons:not(:root[uidensity="compact"] toolbarbutton.bookmark-item:not(.subviewbutton))) {
+  margin-inline: 2px !important; /* var(--space-xxsmall) */
+}
+:where(toolbar .toolbaritem-combined-buttons > .toolbarbutton-combined-buttons-dropmarker > .toolbarbutton-icon:not(#smartwindow-ask-button-inner)) {
+  padding-inline: 2px !important; /* var(--space-xxsmall) */
+}
+:where(toolbar .toolbaritem-combined-buttons > .toolbarbutton-combined-buttons-dropmarker > .toolbarbutton-icon:not(#ipprotection-button:not(:is([overflowedItem="true"], [cui-areatype="panel"])) > .toolbarbutton-badge-stack > .toolbarbutton-icon, #ipprotection-button:not(:is([overflowedItem="true"], [cui-areatype="panel"])) > .toolbarbutton-icon, #nav-bar-overflow-button > .toolbarbutton-animatable-box, #nav-bar-overflow-button > .toolbarbutton-animatable-box > .toolbarbutton-animatable-image, #smartwindow-ask-button-inner > .toolbarbutton-icon)) {
+  width: calc(2 * 2px + 12px) !important; /* calc(2 * var(--space-xxsmall) + var(--toolbarbutton-icon-dimension)) */
+}
+:where(#personal-toolbar-empty-description) {
+  margin: 2px !important; /* var(--space-xxsmall) */
+}
+:where(toolbarbutton.bookmark-item:not(.subviewbutton)) {
+  margin: 2px !important; /* var(--space-xxsmall) */
+}
+:where(#personal-toolbar-empty-description:not([checked] > :is(#smartwindow-ask-button-inner > .toolbarbutton-icon))) {
+  padding: var(--bookmark-block-padding) 4px !important; /* var(--bookmark-block-padding) var(--space-xsmall) */
+}
+:where(toolbarbutton.bookmark-item:not(.subviewbutton):not([checked] > :is(#smartwindow-ask-button-inner > .toolbarbutton-icon))) {
+  padding: var(--bookmark-block-padding) 4px !important; /* var(--bookmark-block-padding) var(--space-xsmall) */
+}
+:where(#PersonalToolbar .toolbarbutton-1) {
+  margin-block: 2px !important; /* var(--space-xxsmall) */
+}
+:where(#managed-bookmarks > .toolbarbutton-icon:not(#PlacesToolbarItems > :is(.bookmark-item > .toolbarbutton-icon))) {
+  margin-inline-end: 4px !important; /* var(--space-xsmall) */
+}
+:where(#bookmarks-toolbar-placeholder > .toolbarbutton-icon:not(#PlacesToolbarItems > :is(.bookmark-item > .toolbarbutton-icon))) {
+  margin-inline-end: 4px !important; /* var(--space-xsmall) */
+}
+:where(#PlacesToolbarItems > .bookmark-item > .toolbarbutton-icon[label]:not([label=""])) {
+  margin-inline-end: 4px !important; /* var(--space-xsmall) */
+}
+:where(#PersonalToolbar #import-button > .toolbarbutton-icon) {
+  margin-inline-end: 4px !important; /* var(--space-xsmall) */
+}
+:where(#PersonalToolbar #aboutwelcome-button > .toolbarbutton-icon) {
+  margin-inline-end: 4px !important; /* var(--space-xsmall) */
+}
+:where(#PersonalToolbar #fxms-bmb-button > .toolbarbutton-icon) {
+  margin-inline-end: 4px !important; /* var(--space-xsmall) */
+}
+:where(#OtherBookmarks.bookmark-item[container] > .toolbarbutton-icon) {
+  margin-inline-end: 4px !important; /* var(--space-xsmall) */
+}
+:where(#PlacesToolbarItems > toolbarseparator:not([checked] > :is(#smartwindow-ask-button-inner > .toolbarbutton-icon))) {
+  padding: 4px !important; /* var(--space-xsmall) */
+}
+:where(#nav-bar :is(toolbarpaletteitem[place="toolbar"][id^="wrapper-customizableui-special-spring"], toolbarspring):where(:not(#vertical-spacer)):not(#nav-bar:not([customizing]) toolbarspring:not(#vertical-spacer))) {
+  min-width: 10px !important; /* var(--size-item-xsmall) */
+}
+/* pxkeep.py: end */

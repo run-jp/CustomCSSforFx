@@ -13,6 +13,7 @@
 	--default_tabs_bg_unloaded: linear-gradient(to bottom,#FFCC99,#CCCCCC);
 	--default_tabs_bg_newtab: linear-gradient(to bottom,#FFCC99,#CCCCCC);
 	--default_tabs_bg_newtab_hovered: linear-gradient(to bottom,#FF9900,#FF6600);
+	--default_tabs_text: black;
 }
 
 
@@ -29,6 +30,12 @@
 /*#main-window #navigator-toolbox #TabsToolbar {
   background: var(--default_tabs_toolbar_background) !important;
 }*/
+
+/* text color on the colored tabs: the colors above are light, so with a theme of light text
+   (a dark theme) the tab titles keep a dark color (custom_tab_text_settings.css wins) */
+#TabsToolbar #tabbrowser-tabs .tabbrowser-tab .tab-content {
+  color: var(--default_tabs_text) !important;
+}
 
 /* default tab *****************************/
 #TabsToolbar #tabbrowser-tabs .tabbrowser-tab .tab-content {

@@ -27,3 +27,16 @@
     --toolbar-field-border-color: ThreeDShadow !important;
   }
 }
+
+/* search button of the address bar and the search bar: the colors of the other buttons, not the
+   address bar's box colors */
+.searchmode-switcher {
+  --button-background-color-muted: inherit !important;
+  --button-background-color-muted-hover: inherit !important;
+  --button-background-color-muted-active: inherit !important;
+  --button-background-color-muted-selected: inherit !important;
+  --button-text-color-muted: inherit !important;
+  --button-text-color-muted-hover: inherit !important;
+  --button-text-color-muted-active: inherit !important;
+  --button-text-color-muted-selected: inherit !important;
+}
