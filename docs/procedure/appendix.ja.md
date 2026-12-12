@@ -31,6 +31,8 @@
 | `remtokens.py` | px の値が rem のトークンに置き換わった宣言と、ブラウザーのウィンドウ(文字 12px)での新しい値 |
 | `pxkeep.py` | 固定の値がデザイントークンに置き換わって寸法や色が変わった宣言を、156 の値に戻す規則を `extra` の決まった範囲に書く |
 | `visual/window_scan.js`、`visual/state_scan.js`、`visual/scan_compare.py` | 別ウィンドウの色、表示密度ごとの大きさ、無効なボタンの見た目を 2 つの版で取って比べる |
+| `visual/document_scan.js` | 閉じたパネルや隠れた部品も含む、ウィンドウの全要素の計算済みスタイル(明るいテーマと暗いテーマ)。`scan_compare.py` で 2 つの版を比べる |
+| `visual/window_elements.js` | ウィンドウの要素の名前の木(`tools/window-elements.txt`)。`nova_classic.py` が読む |
 | `syscolors.py` | Nova で色が変わるシステムカラーを使う Firefox の宣言を、156 の色で書き直す規則を `extra` の決まった範囲に書く |
 | `tokendiff.py` | デザイントークンの値の変化(Nova の分岐の外と中に分けて) |
 | `visual/urlrows.py` | アドレスバーの候補の各行の部品(アイコン、種類のバッジ、タイトル、URL など)の位置と計算済みスタイルを記録し、`--diff` で二つの記録を比べる(Nova だけにある見えない部品は除く。差があれば終了コード 1) |
