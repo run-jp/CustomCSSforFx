@@ -123,6 +123,19 @@
   :where(:root[subdialog] migration-wizard) {
     width: 22.34em !important;
   }
+  /* sizes of the import wizard that come from its own variables */
+  #resource-type-list > label {
+    margin-block: var(--resource-type-label-margin-block, 16px 0) !important;
+  }
+  div[name="page-selection"][show-import-all]:not([single-item]) label:not(#select-all) {
+    margin-inline: var(--resource-type-label-margin-inline, 24px 0) !important;
+  }
+  .resource-selection-details:not([open]) > summary {
+    margin-block-end: 16px !important;
+  }
+  p.migration-wizard-subheader {
+    font-size: var(--embedded-wizard-subheader-font-size, 0.85em) !important;
+  }
 }
 
 /* add-ons manager: no space at the end of the main column (Firefox 156) */

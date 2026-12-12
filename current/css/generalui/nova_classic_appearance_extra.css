@@ -902,8 +902,8 @@ link[href$="/infobar.css"] ~ .container {
     :where(button:not([disabled], :hover, #infoBox .expander-up, #infoBox .expander-down)) {
       border-color: #8f8f9d !important;
     }
-    :where(button[disabled]) {
-      border-color: rgba(143, 143, 157, 0.498) !important;
+    :where(button[disabled]:not(#infoBox .expander-up, #infoBox .expander-down)) {
+      border-color: light-dark(rgba(143, 143, 157, 0.498), #8f8f9d) !important;
     }
     :where(#updateDeck button[disabled]) {
       border-color: #8f8f9d !important;
@@ -977,6 +977,19 @@ link[href$="/infobar.css"] ~ .container {
 /* import window (opened when the settings cannot show the import): a page in a window of its own,
    which the values of the browser window above reach too */
 @-moz-document url-prefix("chrome://browser/content/migration/migration-dialog-window.html") {
+  /* sizes of the import wizard that come from its own variables */
+  #resource-type-list > label {
+    margin-block: var(--resource-type-label-margin-block, 16px 0) !important;
+  }
+  div[name="page-selection"][show-import-all]:not([single-item]) label:not(#select-all) {
+    margin-inline: var(--resource-type-label-margin-inline, 24px 0) !important;
+  }
+  .resource-selection-details:not([open]) > summary {
+    margin-block-end: 16px !important;
+  }
+  p.migration-wizard-subheader {
+    font-size: var(--embedded-wizard-subheader-font-size, 0.85em) !important;
+  }
   @media not ((forced-colors) or (prefers-contrast)) {
     :root {
       --text-color: light-dark(#15141a, #fbfbfe) !important;
