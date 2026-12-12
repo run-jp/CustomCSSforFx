@@ -7,7 +7,7 @@
    their shade when an option or color preset darkens the toolbar text; themes that set the fill
    themselves (style attribute) and the high contrast modes keep theirs */
 @media not ((forced-colors) or (-moz-native-theme)) {
-  :root:is([theme-in-app], :not([lwtheme])):not([style^="--toolbarbutton-icon-fill:"], [style*=" --toolbarbutton-icon-fill:"]) {
+  :root:is([theme-in-app], :not([lwtheme]:where(:not([theme-effective-id="firefox-privatewindow@mozilla.org"])))):not([style^="--toolbarbutton-icon-fill:"], [style*=" --toolbarbutton-icon-fill:"]) {
     --toolbarbutton-icon-fill: light-dark(var(--color-gray-70), var(--color-gray-0)) !important;
   }
 }
