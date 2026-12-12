@@ -682,7 +682,7 @@ link[href$="/infobar.css"] ~ .container {
 
 /* pxkeep.py: begin */
 /* browser/themes/shared/UITour.css */
-:where(#UITourHighlight:not(#UITourTooltipButtons > button.button-primary, #UITourTooltipButtons > button.button-primary:not(:active):hover, #UITourTooltipButtons > button:not(.button-link), #UITourTooltipButtons > button:not(.button-link, :active):hover)) {
+:where(#UITourHighlight:not(#UITourTooltipButtons > button:not(.button-link), #UITourTooltipButtons > button:not(.button-link, :active):hover)) {
   background-color: rgba(0, 200, 215, 0.3) !important; /* color-mix(in srgb, var(--uitour-highlight-background-color-base) 30%, transparent) */
 }
 :where(#UITourTooltipTitleContainer) {
@@ -723,8 +723,17 @@ link[href$="/infobar.css"] ~ .container {
 :where(#UITourTooltipButtons > button.button-link:not(:hover)) {
   padding-inline: 10px !important; /* var(--space-medium) */
 }
+:where(#UITourTooltipButtons > button.button-primary:not(#UITourTooltipButtons > button:not(.button-link, :active):hover)) {
+  background-color: rgb(116, 191, 67) !important; /* var(--button-background-color-primary) */
+}
+:where(#UITourTooltipButtons > button.button-primary:not(#UITourTooltipButtons > button.button-link:not(:hover))) {
+  color: white !important; /* var(--button-text-color-primary) */
+}
 :where(#UITourTooltipButtons > button.button-primary) {
   padding-inline: 30px !important; /* var(--space-xxlarge) */
+}
+:where(#UITourTooltipButtons > button.button-primary:not(:active):hover) {
+  background-color: rgb(105, 173, 61) !important; /* var(--button-background-color-primary-hover) */
 }
 /* browser/themes/shared/addon-notification.css */
 :where(.addon-warning-icon) {
@@ -932,6 +941,12 @@ link[href$="/infobar.css"] ~ .container {
 :where(#nav-bar :is(toolbarpaletteitem[place="toolbar"][id^="wrapper-customizableui-special-spring"], toolbarspring):where(:not(#vertical-spacer)):not(#nav-bar:not([customizing]) toolbarspring:not(#vertical-spacer))) {
   min-width: 10px !important; /* var(--size-item-xsmall) */
 }
+:where(:root[uidensity="compact"] toolbarbutton.bookmark-item:not(.subviewbutton)) {
+  margin-inline: 1px !important; /* 1px */
+}
+:where(#PlacesToolbarItems > :is(.bookmark-item > .toolbarbutton-icon):not(#OtherBookmarks.bookmark-item[container] > .toolbarbutton-icon, #PersonalToolbar #aboutwelcome-button > .toolbarbutton-icon, #PersonalToolbar #fxms-bmb-button > .toolbarbutton-icon, #PersonalToolbar #import-button > .toolbarbutton-icon, #PlacesToolbarItems > .bookmark-item > .toolbarbutton-icon[label]:not([label=""]))) {
+  margin-inline-end: 0 !important; /* 0 */
+}
 @-moz-document url("chrome://global/content/pictureinpicture/player.xhtml") {
   /* toolkit/themes/shared/pictureinpicture/player.css */
   :where(#audio-scrubber)::-moz-range-thumb {
@@ -1018,5 +1033,14 @@ separator.groove[orient="vertical"] {
 :where(.tree-columnpicker-button) {
   border-inline-start: 1px solid light-dark(ThreeDLightShadow, #8f8f9d) !important; /* 1px solid ThreeDLightShadow */
   box-shadow: inset 0 -1px light-dark(ThreeDLightShadow, #8f8f9d) !important; /* inset 0 -1px ThreeDLightShadow */
+}
+/* toolkit/themes/windows/global/global.css */
+:where(xul|separator.groove:not([orient="vertical"])) {
+  border-top: 1px solid light-dark(ThreeDShadow, #8f8f9d) !important; /* 1px solid ThreeDShadow */
+  border-bottom: 1px solid light-dark(ThreeDHighlight, #8f8f9d) !important; /* 1px solid ThreeDHighlight */
+}
+:where(xul|separator.groove[orient="vertical"]) {
+  border-left: 1px solid light-dark(ThreeDShadow, #8f8f9d) !important; /* 1px solid ThreeDShadow */
+  border-right: 1px solid light-dark(ThreeDHighlight, #8f8f9d) !important; /* 1px solid ThreeDHighlight */
 }
 /* syscolors.py: end */
