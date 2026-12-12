@@ -136,6 +136,14 @@
     :root[mozdisallowselectionprint] #secondaryToolbarButtonContainer > [role="radiogroup"] {
       display: revert !important;
     }
+    /* buttons of the sidebar: the generated rules of .toolbarButton also reach them, where viewer.css
+       has more specific ones */
+    :root[mozdisallowselectionprint] #viewsManager .viewsManagerButton {
+      border-radius: 8px !important;
+    }
+    :root[mozdisallowselectionprint] #viewsManager .viewsManagerButton:focus-visible {
+      outline: 2px solid var(--button-focus-outline-color) !important;
+    }
   }
 }
 
