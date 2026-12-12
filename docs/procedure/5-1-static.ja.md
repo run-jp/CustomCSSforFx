@@ -30,7 +30,15 @@ tools/check-step.sh .work/trees/N .work/trees/N+1 current .work/out/firefox-N+1 
 なくなっていたときは、次のとおりにします。
 
 - Nova 無効の CSS がない:`nova_classic.py` には、それが残っている最後の版の木を渡し、その版の値を使い続ける。N+1 で Nova の側に増えた規則は、`--report` の一覧と `cssdiff.txt` で見て、`nova_classic_appearance_extra.css` で扱う。
-- 設定がロックされている:確認用の Firefox だけで、AutoConfig の `unlockPref("browser.nova.enabled")` でロックを外して Nova 無効と比べる。Nova 無効の見た目が Firefox から消えたときは、Nova 無効がある最後の版の撮影と計算済みスタイルを基準にして比べる。
+- 設定がロックされている:確認用の Firefox だけで、AutoConfig の `unlockPref("browser.nova.enabled")` でロックを外して Nova 無効と比べる。Nova 無効の見た目が Firefox から消えたときは、下の基準の記録と比べる。
+
+#### Nova 無効の基準(Firefox 156)
+
+「Nova 以前の見た目」の基準は、Nova が正式版で既定で無効だった最後の版、Firefox 156.0.1 の既定の見た目(`firefox-156-2026-12-08` を入れたもの)に固定します。新しい版の Nova 無効の見た目は、Firefox が変えることがあるので、基準にしません。
+
+- 基準の記録は 3 か所に置く。文字のデータ(`styleprobe.py`、`nova_scenes.js`、`urlrows.py` の記録と `nova_classic.py` の出力)は `work` の `analysis/baseline/`、撮影の画像は画像だけのブランチ `baseline-images`、元の記録とソースの木は作業フォルダーの `baseline/`。作業フォルダーの記録は `baseline/nova-off-156/` に置く。中身は、156 のソースの木(`tree/156`)、撮影(`shots-en`、`shots-ja`)、`styleprobe.py` の記録(CustomCSSforFx あり `probe-ccss-off.json`、なし `probe-bare-off.json`)、`nova_scenes.js` の記録(横のタブ `nova-scenes-off-h.txt`、縦のタブ `nova-scenes-off-v.txt`)、`urlrows.py` の記録(`urlrows/`)。使った CustomCSSforFx のコミットは `ccss-rev.txt`。同じ形の Firefox 161.0.1 の Nova 無効の記録(`baseline/nova-off-161/`、`firefox-161-2026-12-11`)も残す。`baseline/` の記録と、156.0.1 と 161.0.1 の Firefox(`fx156`、`fx156-en`、`fx161`、`fx161-en`)は消さない。
+- 版ごとに、N+1 の Nova 無効を基準と比べる。ソースは、`nova_classic.py` を基準の木と N+1 の木で同じように実行し、同じセレクターとプロパティで値が違う宣言を一覧にする。実機は、N+1 の Firefox で `styleprobe.py probe --pref browser.nova.enabled=false`(CustomCSSforFx ありとなし)、`nova_scenes.js`(`--pref browser.nova.enabled=false`、`--timeout 600`)を取り、基準の記録と `styleprobe.py compare --sizes`、`nova_scenes_compare.py` で比べる。Nova 無効の撮影(B の Nova 無効)も基準の撮影と比べる。ページの中身の違い(Firefox のページそのものの変化)と、156 にない新しい部品は除いて見る。
+- 基準から変わった値は、項目ごとに 156 の値に戻すかを依頼者に聞く。戻すものは、`nova_classic_appearance_extra.css` または該当するモジュールに 156 の値で書く。
 
 ### 5.2 UI 設定の台帳を更新する
 
