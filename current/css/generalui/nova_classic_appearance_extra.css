@@ -610,6 +610,14 @@ link[href$="/infobar.css"] ~ .container {
 
 /* Firefox 156 sizes of the declarations whose fixed values later versions replaced by design
    tokens (written by tools/pxkeep.py: do not edit between begin and end) */
+/* the sidebar's header has the text color of the window (with the new sidebar only its content has the
+   sidebar's color) */
+@media -moz-pref("browser.nova.enabled") and -moz-pref("sidebar.revamp") {
+  :where(#sidebar-box) {
+    color: inherit !important;
+  }
+}
+
 /* disabled buttons with Firefox's basic button style (bookmarks, sidebar header, Library): gray text,
    the button is not faded; toolbar and panel buttons and the scroll buttons have rules of their own
    that read the same variables */
