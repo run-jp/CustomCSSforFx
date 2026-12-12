@@ -3888,25 +3888,25 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(button:where(:hover)) {
+  :where(:root button:where(:hover)) {
     background-color: -moz-buttonhoverface !important;
     border-color: -moz-buttonhoverborder !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(button:where(:hover:active)) {
+  :where(:root button:where(:hover:active)) {
     background-color: -moz-buttonactiveface !important;
     border-color: -moz-buttonactiveborder !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(button:where([disabled])) {
+  :where(:root button:where([disabled])) {
     border-color: -moz-buttondisabledborder !important;
     background-color: -moz-buttondisabledface !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(toolbarseparator)::before {
+  :where(toolbarseparator:where(:not([hidden])))::before {
     display: block !important;
   }
 }
@@ -3950,6 +3950,26 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(.addon-webext-perm-text:where(description)) {
+    margin-inline-start: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.addon-webext-perm-text:where(label)) {
+    margin-inline-start: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.unified-extensions-item-name:where(label)) {
+    margin: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.unified-extensions-item-message:where(label)) {
+    margin: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(:root:not([style^="--chrome-content-separator-color:"], [style*=" --chrome-content-separator-color:"])) {
     --chrome-content-separator-color: var(--card-border-color) !important;
   }
@@ -3986,8 +4006,23 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(.popup-notification-description:where(description)) {
+    margin-top: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(:root) {
     --trustpanel-highlight-bg: light-dark(var(--color-violet-10), var(--color-violet-90)) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.permission-popup-permission-header-label:where(label)) {
+    margin-inline-start: 8px !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.protections-popup-section-header:where(description)) {
+    margin: var(--panel-menuitem-margin) !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -4014,11 +4049,77 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(.appMenu-update-banner-description:where(label)) {
+    margin-block-end: calc((1cap - 1lh) / 2) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.fxa-menu-sync-status-title:where(label)) {
+    margin: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.fxa-menu-sync-status-description:where(label)) {
+    margin: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.PanelUI-remotetabs-instruction-label:where(label)) {
+    margin: 0 !important;
+    margin-top: var(--space-medium) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.PanelUI-remotetabs-notabsforclient-label:where(label)) {
+    margin-inline-start: 28px !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.subview-subheader:where(label)) {
+    margin: var(--panel-menuitem-margin) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.subviewbutton:where(#ai-window-switch-ai)) {
+    border-radius: var(--panel-menuitem-border-radius) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.subviewbutton:where(#ai-window-switch-classic)) {
+    border-radius: var(--panel-menuitem-border-radius) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.subviewbutton:where(button)) {
+    background-color: transparent !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(.panel-header) {
     justify-content: center !important;
     text-align: center !important;
     padding: var(--panel-menuitem-margin-inline) !important;
     min-height: var(--panel-header-min-height) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.PanelUI-profiler-description-title:where(label)) {
+    margin-block: var(--space-xxsmall) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.PanelUI-profiler-description:where(description)) {
+    margin-block: var(--space-xsmall) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.PanelUI-profiler-button:where(button)) {
+    background-color: var(--button-background-color) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.PanelUI-profiler-button-primary:where(button)) {
+    background-color: var(--color-accent-primary) !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -4038,6 +4139,16 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(.urlbar-label:where(label)) {
+    margin: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.searchbar-engine-one-off-item:where(button)) {
+    background-color: transparent !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(.sidebar-splitter) {
     --splitter-width: 4px !important;
   }
@@ -4047,6 +4158,11 @@
     :where(.sidebar-splitter) {
       --splitter-width: 2px !important;
     }
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.sidebar-splitter:where(#sidebar-launcher-splitter)) {
+    margin-inline: 0 !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -4231,6 +4347,11 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(.tab-label:where(label)) {
+    margin-inline: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(.tab-close-button) {
     width: var(--tab-content-button-size) !important;
     height: var(--tab-content-button-size) !important;
@@ -4273,8 +4394,25 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(.toolbarbutton-animatable-box) {
+  :where(.toolbarbutton-animatable-box:where(:not([hidden]))) {
     display: block !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.translations-panel-header:where(.panel-header)) {
+    text-align: initial !important;
+    padding: var(--panel-padding) !important;
+    padding-bottom: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.select-translations-panel-content:where(.panel-header)) {
+    padding-inline: var(--panel-padding) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.select-translations-panel-label:where(label)) {
+    margin-block-end: var(--space-small) !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -4354,6 +4492,13 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(.searchmode-switcher-close:where(.toolbarbutton-icon)) {
+    background: url(chrome://global/skin/icons/close.svg) no-repeat center !important;
+    background-size: round(62.5%, 2px) !important;
+    border: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(:root) {
     --urlbar-inner-border-radius: calc(var(--urlbarview-border-radius) - var(--urlbarview-padding)) !important;
     --urlbar-height: max(32px, 1.4em) !important;
@@ -4410,17 +4555,17 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(.urlbarView-row-inner) {
+  :where(.urlbarView-row-inner:where(:not([hidden]))) {
     display: inline-flex !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(.urlbarView-no-wrap) {
+  :where(.urlbarView-no-wrap:where(:not([hidden]))) {
     display: inline-flex !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(.urlbarView-row-body-top-no-wrap:where(:not([rich-suggestion], [rich-suggestion] *, .urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) *))) {
+  :where(.urlbarView-row-body-top-no-wrap:where(:not([rich-suggestion], [rich-suggestion] *, .urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) *)):where(:not([hidden]))) {
     display: inline-flex !important;
   }
 }
@@ -4606,9 +4751,33 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(.checkbox-label:where(label)) {
+    margin: 1px 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(.close-icon:where(.close-icon.findbar-closebutton)) {
     border-radius: var(--border-radius-small) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.close-icon:where(.tab-close-button)) {
+    padding: 2px !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.close-icon:where(.close-icon.findbar-closebutton)) {
     width: 20px !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.close-icon:where(.tab-close-button)) {
+    height: auto !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.text-box-trim-start:where(label)) {
+    margin-block-start: calc((1cap - 1lh) / 2) !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -4666,8 +4835,61 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(.tooltip-label:where(description)) {
+    margin: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(.panel-footer) {
     margin: var(--space-small) var(--space-large) var(--space-large) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.footer-button:where(button)) {
+    background-color: var(--button-background-color) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.menu-text:where(label)) {
+    margin: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.menu-accel:where(label)) {
+    margin: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  @media (-moz-platform: linux) {
+    :where(.menu-text:where(label)) {
+      margin-inline: 0 2px !important;
+    }
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  @media (-moz-platform: linux) {
+    :where(.menu-accel:where(label)) {
+      margin-inline: 0 2px !important;
+    }
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.menu-accel:where(label)) {
+    margin-inline: 0.74em 0.35em !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  @media (-moz-platform: macos) {
+    :where(.menu-accel:where(label)) {
+      margin-inline: 25px 0 !important;
+    }
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  @media (-moz-platform: linux) {
+    :where(.menu-accel:where(label)) {
+      margin-inline: var(--space-small) 0 !important;
+    }
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -4676,8 +4898,30 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(.radio-label:where(label)) {
+    margin: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  @media (-moz-platform: macos) {
+    :where(.radio-label:where(label)) {
+      margin: 1px 0 !important;
+    }
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.toolbarbutton-text:where(label)) {
+    margin: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(.toolbarbutton-text) {
     padding: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.button-text:where(label)) {
+    margin: 0 !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -4739,6 +4983,16 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(panelview .toolbarbutton-1:where(button)) {
+    background-color: transparent !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.PanelUI-panic-actionlist:where(label))::before {
+    margin-inline-end: var(--space-xsmall) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(.report-broken-site-view description) {
     margin: 0 !important;
   }
@@ -4762,6 +5016,11 @@
   :where(.search-panel-header > label) {
     margin-top: 2px !important;
     margin-bottom: 1px !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(tab-groups-list .subviewbutton:where(button)) {
+    background-color: var(--button-background-color-menu) !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -4809,6 +5068,16 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(button.text-link:where(button)) {
+    background-color: transparent !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(button.text-link:where(label)) {
+    margin: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(.narrate-control button) {
     min-height: 36px !important;
     background-repeat: no-repeat !important;
@@ -4824,8 +5093,18 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(panelmultiview .toolbaritem-combined-buttons > label:where(.toolbarbutton-text)) {
+    padding: var(--space-xsmall) 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(:is(toolbarbutton[itemtype="showmorebutton"], toolbarbutton[itemtype="showinactivebutton"]) > label) {
     margin-inline-start: calc(-1 * var(--space-small)) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(menubar > menu > .menu-text:where(label)) {
+    margin: 0 !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -4836,6 +5115,16 @@
 @media -moz-pref("browser.nova.enabled") {
   :where(.menuitem-iconic[data-usercontextid]) {
     --menuitem-icon-fill: var(--identity-icon-color) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.popup-notification-description[popupid="addon-webext-permissions"]:where(description)) {
+    margin-inline-start: -1px !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.popup-notification-description[popupid="addon-webext-permissions-notification"]:where(description)) {
+    margin-inline-start: -1px !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -4902,6 +5191,10 @@
 @media -moz-pref("browser.nova.enabled") {
   :where(.subviewbutton > .toolbarbutton-text) {
     text-align: start !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.subviewbutton > .toolbarbutton-text:where(:not([hidden]))) {
     display: block !important;
   }
 }
@@ -4933,8 +5226,33 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(.PanelUI-profiler-button:hover:where(button)) {
+    background-color: var(--button-background-color-hover) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.PanelUI-profiler-button-primary:hover:where(button)) {
+    background-color: var(--color-accent-primary-hover) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.downloadsPanelFooterButton:hover:where(button)) {
+    background-color: var(--button-background-color-ghost-hover) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.downloadsPanelFooterButton[open="true"]:where(button)) {
+    background-color: var(--button-background-color-ghost-active) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(:is(.address-capture-notification, .passport-capture-notification) :is(popupnotificationcontent, .panel-footer)) {
     margin-top: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.searchbar-engine-one-off-item[selected]:where(button)) {
+    background-color: var(--urlbarview-background-color-selected) !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -5200,6 +5518,18 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(.checkbox-label[native]:where(label)) {
+    margin: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  @media (-moz-platform: macos) {
+    :where(.checkbox-label[native]:where(label)) {
+      margin: 1px 0 !important;
+    }
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(.close-icon > .toolbarbutton-icon) {
     margin: 0 !important;
   }
@@ -5254,6 +5584,11 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(.footer-button[disabled]:where(button)) {
+    background-color: var(--button-background-color-disabled) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(.bottom-actions > moz-button:last-of-type) {
     --button-outer-padding-block-end: var(--space-medium) !important;
   }
@@ -5274,6 +5609,11 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(:is( panelview .toolbarbutton-1, toolbarbutton.subviewbutton, .widget-overflow-list .toolbarbutton-1, .toolbaritem-combined-buttons:is(:not([cui-areatype="toolbar"]), [overflowedItem="true"]) > toolbarbutton ):where(button)) {
+    background-color: var(--button-background-color-menu) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(.PanelUI-remotetabs-clientcontainer > toolbarbutton > .toolbarbutton-icon) {
     width: var(--icon-size) !important;
     height: var(--icon-size) !important;
@@ -5282,6 +5622,11 @@
 @media -moz-pref("browser.nova.enabled") {
   :where(.report-broken-site-view.preview-view toolbarseparator) {
     display: none !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.report-broken-site-view textarea + .invalid-message:where(label)) {
+    margin-block-start: var(--space-xsmall) !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -5464,6 +5809,11 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(button.text-link .button-text:where(label)) {
+    margin: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(.narrate-control button:first-of-type) {
     border-start-start-radius: var(--border-radius-small) !important;
     border-end-start-radius: var(--border-radius-small) !important;
@@ -5549,6 +5899,11 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(:root[uidensity="compact"] .protections-popup-section-header:where(description)) {
+    margin-block: 4px !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(:is(.panel-banner-item[notificationid="update-available"], .panel-banner-item[notificationid="update-downloading"], .panel-banner-item[notificationid="update-manual"], .panel-banner-item[notificationid="update-other-instance"], .panel-banner-item[notificationid="update-restart"]) > .toolbarbutton-icon) {
     background-image: url(chrome://browser/skin/update-badge.svg) !important;
     background-repeat: no-repeat !important;
@@ -5607,6 +5962,21 @@
     width: var(--icon-size-small) !important;
     height: var(--icon-size-small) !important;
     margin-inline-end: var(--space-xsmall) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.PanelUI-profiler-button:hover:active:where(button)) {
+    background-color: var(--button-background-color-active) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.PanelUI-profiler-button-primary:hover:active:where(button)) {
+    background-color: var(--color-accent-primary-active) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.searchbar-engine-one-off-item:not([selected]):hover:where(button)) {
+    background-color: var(--urlbarview-background-color-hover) !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -5764,7 +6134,7 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(.urlbarView-results[wrap] .urlbarView-tabGroup-narrowWidthMode) {
+  :where(.urlbarView-results[wrap] .urlbarView-tabGroup-narrowWidthMode:where(:not([hidden]))) {
     display: inline-block !important;
   }
 }
@@ -5900,6 +6270,48 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(.footer-button[default][disabled]:where(button)) {
+    background-color: var(--button-background-color-primary-disabled) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.footer-button.primary[disabled]:where(button)) {
+    background-color: var(--button-background-color-primary-disabled) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.footer-button:not([disabled]):hover:where(button)) {
+    background-color: var(--button-background-color-hover) !important;
+    border-color: var(--button-border-color-hover) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.footer-button:not([disabled])[open]:where(button)) {
+    background-color: var(--button-background-color-active) !important;
+    border-color: var(--button-border-color-active) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.footer-button:not([disabled])[default]:where(button)) {
+    background-color: var(--button-background-color-primary) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.footer-button:not([disabled]).primary:where(button)) {
+    background-color: var(--button-background-color-primary) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.footer-button:not([disabled])[default]:where(button)) {
+    border-color: var(--button-border-color-primary) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.footer-button:not([disabled]).primary:where(button)) {
+    border-color: var(--button-border-color-primary) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(.actions-list > moz-button:not(.tools-overflow):first-of-type) {
     --button-outer-padding-block-start: var(--space-small) !important;
   }
@@ -5930,6 +6342,11 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(:is( panelview .toolbarbutton-1, toolbarbutton.subviewbutton, .widget-overflow-list .toolbarbutton-1, .toolbaritem-combined-buttons:is(:not([cui-areatype="toolbar"]), [overflowedItem="true"]) > toolbarbutton )[disabled]:where(button)) {
+    background-color: var(--button-background-color-menu-disabled) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(.PanelUI-tabitem-container > toolbarbutton[itemtype="tab"] > .toolbarbutton-icon) {
     width: var(--icon-size) !important;
     height: var(--icon-size) !important;
@@ -5938,6 +6355,11 @@
 @media -moz-pref("browser.nova.enabled") {
   :where(:root[sidebar-expand-on-hover]:active-view-transition-type(launcher-enter, launcher-exit))::view-transition-group(*) {
     animation-duration: var(--sidebar-expand-on-hover-duration) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(tab-groups-list .subviewbutton:not([disabled]):hover:where(button)) {
+    background-color: var(--button-background-color-menu-hover) !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -6236,9 +6658,37 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(.footer-button:not([disabled]):hover:active:where(button)) {
+    background-color: var(--button-background-color-active) !important;
+    border-color: var(--button-border-color-active) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(:is(.footer-button:not([disabled])[default], .footer-button:not([disabled]).primary):hover:where(button)) {
+    background-color: var(--button-background-color-primary-hover) !important;
+    border-color: var(--button-border-color-primary-hover) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(:is(.footer-button:not([disabled])[default], .footer-button:not([disabled]).primary)[open]:where(button)) {
+    background-color: var(--button-background-color-primary-active) !important;
+    border-color: var(--button-border-color-primary-active) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(toolbarbutton[constrain-size="true"][cui-areatype="panel"] > .toolbarbutton-badge-stack > .toolbarbutton-icon) {
     height: var(--panel-and-palette-icon-size) !important;
     width: var(--panel-and-palette-icon-size) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(:is( panelview .toolbarbutton-1, toolbarbutton.subviewbutton, .widget-overflow-list .toolbarbutton-1, .toolbaritem-combined-buttons:is(:not([cui-areatype="toolbar"]), [overflowedItem="true"]) > toolbarbutton ):not([disabled]):hover:where(button)) {
+    background-color: var(--button-background-color-menu-hover) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(tab-groups-list .subviewbutton:not([disabled]):hover:active:where(button)) {
+    background-color: var(--button-background-color-menu-active) !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -6254,8 +6704,14 @@
 }
 @media -moz-pref("browser.nova.enabled") {
   @media -moz-pref("browser.urlbar.showDebuggingIcons") {
-    :where(.urlbarView-row[type] > .urlbarView-row-inner > .urlbarView-type-icon:where(:not([rich-suggestion], [rich-suggestion] *, .urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) *)))::before {
+    :where(.urlbarView-row[type] > .urlbarView-row-inner > .urlbarView-type-icon:where(:not([rich-suggestion], [rich-suggestion] *, .urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) *)):where(:not([hidden])))::before {
       display: flex !important;
+    }
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  @media -moz-pref("browser.urlbar.showDebuggingIcons") {
+    :where(.urlbarView-row[type] > .urlbarView-row-inner > .urlbarView-type-icon:where(:not([rich-suggestion], [rich-suggestion] *, .urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) *)))::before {
       position: absolute !important;
       background-color: var(--button-background-color) !important;
       color: var(--button-text-color) !important;
@@ -6384,7 +6840,7 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(.urlbarView-row[tail-suggestion] > .urlbarView-row-inner > .urlbarView-no-wrap > .urlbarView-tail-prefix) {
+  :where(.urlbarView-row[tail-suggestion] > .urlbarView-row-inner > .urlbarView-no-wrap > .urlbarView-tail-prefix:where(:not([hidden]))) {
     display: inline-flex !important;
   }
 }
@@ -6461,8 +6917,12 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(.urlbarView-row[rich-suggestion] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top) {
+  :where(.urlbarView-row[rich-suggestion] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top:where(:not([hidden]))) {
     display: flex !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.urlbarView-row[rich-suggestion] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top) {
     flex-wrap: nowrap !important;
     flex-direction: row !important;
     align-items: baseline !important;
@@ -6480,7 +6940,7 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(.urlbarView-results[wrap] > .urlbarView-row[type="tip"] > .urlbarView-row-inner) {
+  :where(.urlbarView-results[wrap] > .urlbarView-row[type="tip"] > .urlbarView-row-inner:where(:not([hidden]))) {
     display: flex !important;
   }
 }
@@ -6584,8 +7044,19 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(:is(.footer-button:not([disabled])[default], .footer-button:not([disabled]).primary):hover:active:where(button)) {
+    background-color: var(--button-background-color-primary-active) !important;
+    border-color: var(--button-border-color-primary-active) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(:root[lwtheme]:not([lwtheme-image]) :is(.browserContainer > findbar):-moz-window-inactive) {
     background-color: var(--lwt-accent-color-inactive, var(--lwt-accent-color)) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(:is( panelview .toolbarbutton-1, toolbarbutton.subviewbutton, .widget-overflow-list .toolbarbutton-1, .toolbaritem-combined-buttons:is(:not([cui-areatype="toolbar"]), [overflowedItem="true"]) > toolbarbutton ):not([disabled]):hover:active:where(button)) {
+    background-color: var(--button-background-color-menu-active) !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -6595,8 +7066,14 @@
 }
 @media -moz-pref("browser.nova.enabled") {
   @media -moz-pref("browser.urlbar.showDebuggingIcons") {
-    :where(.urlbarView-row[type] > .urlbarView-row-inner > .urlbarView-no-wrap > .urlbarView-type-icon)::before {
+    :where(.urlbarView-row[type] > .urlbarView-row-inner > .urlbarView-no-wrap > .urlbarView-type-icon:where(:not([hidden])))::before {
       display: flex !important;
+    }
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  @media -moz-pref("browser.urlbar.showDebuggingIcons") {
+    :where(.urlbarView-row[type] > .urlbarView-row-inner > .urlbarView-no-wrap > .urlbarView-type-icon)::before {
       position: absolute !important;
       background-color: var(--button-background-color) !important;
       color: var(--button-text-color) !important;
@@ -6745,16 +7222,24 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(.urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top:where(:not([rich-suggestion], [rich-suggestion] *))) {
+  :where(.urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top:where(:not([rich-suggestion], [rich-suggestion] *)):where(:not([hidden]))) {
     display: flex !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top:where(:not([rich-suggestion], [rich-suggestion] *))) {
     flex-wrap: nowrap !important;
     flex-direction: row !important;
     align-items: baseline !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(.urlbarView-row[rich-suggestion] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap) {
+  :where(.urlbarView-row[rich-suggestion] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap:where(:not([hidden]))) {
     display: flex !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.urlbarView-row[rich-suggestion] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap) {
     flex-wrap: nowrap !important;
     flex-direction: row !important;
     align-items: baseline !important;
@@ -6933,7 +7418,7 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(.urlbarView-row[tail-suggestion] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > .urlbarView-tail-prefix:where(:not([rich-suggestion], [rich-suggestion] *, .urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) *))) {
+  :where(.urlbarView-row[tail-suggestion] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > .urlbarView-tail-prefix:where(:not([rich-suggestion], [rich-suggestion] *, .urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) *)):where(:not([hidden]))) {
     display: inline-flex !important;
   }
 }
@@ -7039,8 +7524,12 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(.urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap:where(:not([rich-suggestion], [rich-suggestion] *))) {
+  :where(.urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap:where(:not([rich-suggestion], [rich-suggestion] *)):where(:not([hidden]))) {
     display: flex !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap:where(:not([rich-suggestion], [rich-suggestion] *))) {
     flex-wrap: nowrap !important;
     flex-direction: row !important;
     align-items: baseline !important;
@@ -7398,6 +7887,11 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(#userContext-label:where(label)) {
+    margin: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(#userContext-indicator) {
     fill: var(--identity-icon-color) !important;
   }
@@ -7405,6 +7899,78 @@
 @media -moz-pref("browser.nova.enabled") {
   :where(#sidebar-tools-and-extensions-splitter) {
     min-height: 2px !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#UITourTooltipTitle:where(label)) {
+    margin: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#UITourTooltipDescription:where(description)) {
+    margin-inline: 0 !important;
+    margin-bottom: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#speech-recognition-model-download-progress-status:where(description)) {
+    margin-block-start: var(--space-small) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#sharing-warning-proceed-to-tab:where(button)) {
+    background-color: var(--sharing-warning-background-color) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#identity-popup-security-httpsonlymode-menulist:where(menulist)) {
+    margin: 0.5em 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#identity-popup-content-owner-label:where(description)) {
+    margin-block: 0.5em !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#identity-popup-content-verifier-label:where(description)) {
+    margin-block: 0.5em !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#identity-popup-content-etsi:where(description)) {
+    margin-block: 0.5em !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#identity-popup-content-cert-exception-overridden:where(description)) {
+    margin-block: 0.5em !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#identity-popup-content-supplemental:where(description)) {
+    margin-block-end: 0.5em !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#identity-popup-content-verifier:where(description)) {
+    margin-block-end: 0.5em !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#protections-popup-no-trackers-found-description:where(description)) {
+    margin: auto 7.25em !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#permission-popup-permission-reload-hint:where(description)) {
+    margin-top: 8px !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#permission-popup-storage-access-permission-list-hint:where(description)) {
+    margin-top: 0.25em !important;
+    margin-inline-start: calc(var(--icon-size) + 8px) !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -7440,8 +8006,99 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(#customization-header:where(label)) {
+    margin: 20px 20px 15px !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#customization-uidensity-link:where(label)) {
+    margin-inline: var(--space-medium) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#customization-panelDescription:where(description)) {
+    margin: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#customization-panelHeader:where(description)) {
+    margin: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(#appMenu-nova-fxa-label) {
     display: none !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#fxa-avatar-label:where(label)) {
+    margin: 0 !important;
+    margin-inline-start: var(--space-small) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#PanelUI-panic-warning:where(label)) {
+    margin-top: var(--space-xlarge) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#PanelUI-panic-view-button:where(button)) {
+    background-color: var(--button-background-color-destructive) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#panic-button-success-closebutton:where(button)) {
+    background-color: var(--button-background-color) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#PanelUI-profiler-presets:where(menulist)) {
+    margin: var(--space-small) 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#PanelUI-profiler-content-description:where(description)) {
+    margin-block: var(--space-xsmall) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#reset-pbm-panel-description:where(description)) {
+    margin-inline: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#reset-pbm-panel-footer:where(.panel-footer)) {
+    margin-inline: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#fire-button-panel-description:where(description)) {
+    margin-inline: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#fire-button-panel-choose-description:where(description)) {
+    margin-inline: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#fire-button-panel-footer-row:where(.panel-footer)) {
+    margin-inline: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#emptyDownloads:where(description)) {
+    margin: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#downloadsSummaryDescription:where(description)) {
+    margin: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#downloadsSummaryDetails:where(description)) {
+    margin: var(--space-xsmall) 0 0 !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -7489,6 +8146,26 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(#identity-icon-label:where(label)) {
+    margin: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#webRTC-previewWarning:where(description)) {
+    margin-block-start: var(--space-large) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#editBMPanel_newFolderButton:where(button)) {
+    background-color: var(--button-background-color) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#editBMPanel_folderMenuList:where(menulist)) {
+    margin: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   @media -moz-pref("sidebar.revamp") {
     :where(#sidebar-box) {
       padding-block-end: var(--space-small) !important;
@@ -7528,6 +8205,11 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(#sidebar-title:where(label)) {
+    margin: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   @media -moz-pref("sidebar.visibility", "expand-on-hover") {
     :where(#sidebar) {
       box-shadow: none !important;
@@ -7560,6 +8242,11 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(#statuspanel-label:where(label)) {
+    margin: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(#tab-preview-panel) {
     --panel-padding: 0 !important;
   }
@@ -7567,6 +8254,11 @@
 @media -moz-pref("browser.nova.enabled") {
   :where(#vertical-pinned-tabs-splitter) {
     min-height: 2px !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#tab-group-suggestions-separator:where(toolbarseparator):where(:not([hidden]))) {
+    display: flex !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -7582,6 +8274,27 @@
 @media -moz-pref("browser.nova.enabled") {
   :where(#tab-group-suggestions-optin-container) {
     margin: var(--panel-menuitem-margin) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#personal-toolbar-empty-description:where(description)) {
+    margin: var(--space-xxsmall) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#full-page-translations-panel-translate-hint-action:where(button)) {
+    background-color: var(--button-background-color) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#select-translations-panel-header-row:where(.panel-header)) {
+    text-align: start !important;
+    padding-block: var(--space-small) 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#select-translations-panel-footer:where(.panel-footer)) {
+    margin-block: var(--space-medium) !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -7839,6 +8552,11 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(#customization-footer > .customization-link:where(label)) {
+    margin-block: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(#zoom-in-button > .toolbarbutton-text) {
     display: none !important;
   }
@@ -7857,6 +8575,36 @@
   :where(#appMenu-popup .addon-banner-item) {
     align-items: flex-start !important;
     margin-block-end: var(--space-small) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(:is(#PanelUI-fxa-menu-sign-in-promo, #appMenu-fxa-sign-in-promo) .fxa-menu-sign-in-promo-heading:where(label)) {
+    margin: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(:is(#PanelUI-fxa-menu-sign-in-promo, #appMenu-fxa-sign-in-promo) .fxa-menu-sign-in-promo-message:where(description)) {
+    margin: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(:is(#PanelUI-fxa-menu-signed-out-card, #appMenu-fxa-signed-out-row) .fxa-menu-signed-out-email:where(label)) {
+    margin-block: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(:is(#PanelUI-fxa-menu-signed-out-card, #appMenu-fxa-signed-out-row) .fxa-menu-signed-out-message:where(description)) {
+    margin-block: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#PanelUI-fxa-menu-manage-account-button .fxa-menu-manage-account-email:where(label)) {
+    margin-block: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#PanelUI-fxa-menu-manage-account-button .fxa-menu-manage-account-subtitle:where(label)) {
+    margin-block: 0 !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -7899,13 +8647,35 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(#PanelUI-panic-view-button:hover:where(button)) {
+    background-color: var(--button-background-color-destructive-hover) !important;
+    border-color: var(--button-border-color-destructive-hover) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(#PanelUI-panic-view-button > .toolbarbutton-text) {
     text-align: center !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(#panic-button-success-closebutton:hover:where(button)) {
+    background-color: var(--button-background-color-hover) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(#downloadsPanel-privateBrowsing > .panel-header) {
     text-align: start !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#editBMPanel_newFolderButton:hover:where(button)) {
+    background-color: var(--button-background-color-hover) !important;
+    border-color: var(--button-border-color-hover) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#editBookmarkPanel .expander-down:where(button)) {
+    background-color: var(--button-background-color) !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -7946,14 +8716,23 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(#smartwindow-ask-button-inner > .toolbarbutton-text) {
+  :where(#smartwindow-ask-button-inner > .toolbarbutton-text:where(:not([hidden]))) {
     display: block !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#smartwindow-ask-button-inner > .toolbarbutton-text) {
     padding-inline-end: var(--space-xsmall) !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
   :where(#smartwindow-group-tabs-button > .toolbarbutton-icon) {
     -moz-context-properties: fill, fill-opacity !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#full-page-translations-panel-translate-hint-action:hover:where(button)) {
+    background-color: var(--button-background-color-hover) !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -7967,8 +8746,23 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(#urlbar-zoom-button > .toolbarbutton-text) {
+  :where(:is(#urlbar-search-mode-indicator-close, .searchmode-switcher-close):hover:where(.toolbarbutton-icon)) {
+    background-color: var(--urlbar-box-background-color-hover) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(:is(#urlbar-search-mode-indicator-close, .searchmode-switcher-close):hover:where(button)) {
+    background-color: var(--urlbar-box-background-color-hover) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#urlbar-zoom-button > .toolbarbutton-text:where(:not([hidden]))) {
     display: flex !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#urlbar .search-panel-one-offs-header-label:where(label)) {
+    margin: 0 !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -8004,6 +8798,11 @@
     border: 1px solid !important;
     border-color: var(--button-border-color) !important;
     padding: var(--space-xsmall) var(--space-xxlarge) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(:is(#trustpanel-toggle-section, #trackercount-toggle-section)[disabled] label:where(#userContext-label)) {
+    color: var(--button-text-color-ghost-disabled) !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -8044,6 +8843,11 @@
 @media -moz-pref("browser.nova.enabled") {
   :where(#PanelUI-historyItems > toolbarbutton > .toolbarbutton-icon) {
     height: var(--icon-size) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#editBookmarkPanelContent > label:not(.editBMPanel_nameRow):where(.toolbarbutton-text)) {
+    padding-top: var(--panel-padding) !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -8119,8 +8923,12 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(:is(#appMenu-popup .panel-banner-item, #appMenu-popup .addon-banner-item) > .toolbarbutton-text) {
+  :where(:is(#appMenu-popup .panel-banner-item, #appMenu-popup .addon-banner-item) > .toolbarbutton-text:where(:not([hidden]))) {
     display: inline-block !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(:is(#appMenu-popup .panel-banner-item, #appMenu-popup .addon-banner-item) > .toolbarbutton-text) {
     padding: 0 !important;
   }
 }
@@ -8153,9 +8961,25 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(:root[fxadisabled="true"] #appMenu-fxa-separator:where(toolbarseparator)) {
+    display: none !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(#PanelUI-containersItems > .subviewbutton > .toolbarbutton-icon) {
     width: var(--icon-size) !important;
     height: var(--icon-size) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#PanelUI-panic-view-button:hover:active:where(button)) {
+    background-color: var(--button-background-color-destructive-active) !important;
+    border-color: var(--button-border-color-destructive-active) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#panic-button-success-closebutton:hover:active:where(button)) {
+    background-color: var(--button-background-color-active) !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -8163,6 +8987,18 @@
     top: calc(50% - var(--icon-size-medium) / 2) !important;
     width: var(--icon-size-medium) !important;
     height: var(--icon-size-medium) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#editBMPanel_newFolderButton:hover:active:where(button)) {
+    background-color: var(--button-background-color-active) !important;
+    border-color: var(--button-border-color-active) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(:is(#editBookmarkPanel .expander-up, #editBookmarkPanel .expander-down):hover:where(button)) {
+    background-color: var(--button-background-color-hover) !important;
+    border-color: var(--button-border-color-hover) !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -8260,6 +9096,21 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(#full-page-translations-panel-translate-hint-action:hover:active:where(button)) {
+    background-color: var(--button-background-color-active) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(:is(#urlbar-search-mode-indicator-close, .searchmode-switcher-close):hover:active:where(.toolbarbutton-icon)) {
+    background-color: var(--urlbar-box-background-color-active) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(:is(#urlbar-search-mode-indicator-close, .searchmode-switcher-close):hover:active:where(button)) {
+    background-color: var(--urlbar-box-background-color-active) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(#UITourTooltipButtons > button:not(.button-link, :active):hover) {
     background-color: var(--button-background-color-hover) !important;
     border-color: var(--button-border-color-hover) !important;
@@ -8321,6 +9172,12 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(:is(#editBookmarkPanel .expander-up, #editBookmarkPanel .expander-down):hover:active:where(button)) {
+    background-color: var(--button-background-color-active) !important;
+    border-color: var(--button-border-color-active) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(:root[sidebar-expand-on-hover] #sidebar-container[sidebar-launcher-expanded]) {
     z-index: var(--browser-area-z-index-sidebar-expand-on-hover) !important;
   }
@@ -8375,6 +9232,11 @@
     height: 15px !important;
     padding: 3.5px !important;
     box-shadow: var(--tab-box-shadow-selected) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#tabbrowser-tabs[orient="vertical"]:not([expanded]) .tab-close-button:where(.close-icon)) {
+    border-radius: var(--border-radius-circle) !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -8555,6 +9417,20 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  @media (-moz-platform: macos) and (not (-moz-mac-rtl)) {
+    :where(:is(:root:not([privatebrowsingmode="temporary"], [contentanalysisactive]) #TabsToolbar-customization-target > :is(toolbarbutton, toolbaritem):nth-last-child(1 of :not([hidden])), :root:not([privatebrowsingmode="temporary"], [contentanalysisactive]) #TabsToolbar-customization-target > toolbarpaletteitem:nth-last-child(1 of :not([hidden])) > :is(toolbarbutton, toolbaritem), :root[privatebrowsingmode="temporary"]:not([contentanalysisactive]) #TabsToolbar > .private-browsing-indicator-button, :root[contentanalysisactive] #TabsToolbar > .content-analysis-indicator):-moz-locale-dir(ltr):where(.subviewbutton-back)) {
+      padding-inline-end: var(--toolbar-edge-padding) !important;
+    }
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  @media (-moz-mac-rtl) {
+    :where(:is(:root:not([privatebrowsingmode="temporary"], [contentanalysisactive]) #TabsToolbar-customization-target > :is(toolbarbutton, toolbaritem):nth-last-child(1 of :not([hidden])), :root:not([privatebrowsingmode="temporary"], [contentanalysisactive]) #TabsToolbar-customization-target > toolbarpaletteitem:nth-last-child(1 of :not([hidden])) > :is(toolbarbutton, toolbaritem), :root[privatebrowsingmode="temporary"]:not([contentanalysisactive]) #TabsToolbar > .private-browsing-indicator-button, :root[contentanalysisactive] #TabsToolbar > .content-analysis-indicator):-moz-locale-dir(rtl):where(.subviewbutton-back)) {
+      padding-inline-end: var(--toolbar-edge-padding) !important;
+    }
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(:root[ai-window] :is(#ai-window-toggle[cui-areatype="toolbar"]:not([overflowedItem]) > .toolbarbutton-badge-stack)) {
     box-shadow: 0 0 16px 4px var(--smartwindow-toggle-shadow-color) inset !important;
   }
@@ -8579,6 +9455,18 @@
 @media -moz-pref("browser.nova.enabled") {
   :where(#tabbrowser-tabs[orient="horizontal"] tab-group[movingtabgroup][collapsed] > .tabbrowser-tab[visuallyselected]) {
     overflow-clip-margin: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(:root:not([customtitlebar], [inFullscreen]) :is(:root:not([privatebrowsingmode="temporary"], [contentanalysisactive]) #TabsToolbar-customization-target > :is(toolbarbutton, toolbaritem):nth-last-child(1 of :not([hidden])), :root:not([privatebrowsingmode="temporary"], [contentanalysisactive]) #TabsToolbar-customization-target > toolbarpaletteitem:nth-last-child(1 of :not([hidden])) > :is(toolbarbutton, toolbaritem), :root[privatebrowsingmode="temporary"]:not([contentanalysisactive]) #TabsToolbar > .private-browsing-indicator-button, :root[contentanalysisactive] #TabsToolbar > .content-analysis-indicator):where(.subviewbutton-back)) {
+    padding-inline-end: var(--toolbar-edge-padding) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  @media (-moz-platform: macos) {
+    :where(:root[inFullscreen] :is(:root:not([privatebrowsingmode="temporary"], [contentanalysisactive]) #TabsToolbar-customization-target > :is(toolbarbutton, toolbaritem):nth-last-child(1 of :not([hidden])), :root:not([privatebrowsingmode="temporary"], [contentanalysisactive]) #TabsToolbar-customization-target > toolbarpaletteitem:nth-last-child(1 of :not([hidden])) > :is(toolbarbutton, toolbaritem), :root[privatebrowsingmode="temporary"]:not([contentanalysisactive]) #TabsToolbar > .private-browsing-indicator-button, :root[contentanalysisactive] #TabsToolbar > .content-analysis-indicator):where(.subviewbutton-back)) {
+      padding-inline-end: var(--toolbar-edge-padding) !important;
+    }
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -8651,6 +9539,11 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(#tabbrowser-tabs[orient="vertical"][expanded][movingtab][movingtab-addToGroup]:not([movingtab-group], [movingtab-ungroup]) .tabbrowser-tab:is(:active, [multiselected]):where(.tabbrowser-tab)) {
+    margin-inline-start: var(--space-medium) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(tab-group:not([collapsed]) > .tabbrowser-tab:last-of-type > .tab-stack > .tab-background > :is(#tabbrowser-tabs[orient="horizontal"] .tab-group-line)) {
     inset-inline-end: calc(var(--tab-border-radius) / 2) !important;
   }
@@ -8661,11 +9554,46 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(#tabbrowser-tabs[orient="vertical"][expanded][movingtab][movingtab-addToGroup]:not([movingtab-group], [movingtab-ungroup]) tab-split-view-wrapper > .tabbrowser-tab:is(:active, [multiselected]):where(.tabbrowser-tab)) {
+    margin-inline-start: unset !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#trustpanel-popup #identity-popup-content-verifier-label:where(description)) {
+    margin-block-end: var(--space-xsmall) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#protections-popup[toast] #protections-popup-mainView-panel-header:where(.panel-header)) {
+    min-height: unset !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#protections-popup:not([milestone]) #protections-popup-milestones-separator:where(toolbarseparator)) {
+    display: none !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#widget-overflow:not([hasfixeditems]) #widget-overflow-fixed-separator:where(toolbarseparator)) {
+    display: none !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#appMenu-mainView[showing-fxa-menu-message] #appMenu-fxa-separator:where(toolbarseparator)) {
+    display: none !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(#appMenu-fxa-status2:not([fxastatus]) > #appMenu-fxa-label2) {
     padding: var(--space-small) var(--space-medium) !important;
     color: var(--button-text-color) !important;
     background-color: var(--button-background-color) !important;
     font-weight: var(--font-weight-semibold) !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#downloads-button > .toolbarbutton-badge-stack > #downloads-indicator-progress-outer:where(.toolbarbutton-animatable-box):where(:not([hidden]))) {
+    display: flex !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -8711,6 +9639,11 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(toolbarpaletteitem > #downloads-button > .toolbarbutton-badge-stack > #downloads-indicator-progress-outer:where(.toolbarbutton-animatable-box)) {
+    display: none !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(#navigator-toolbox:not([tabs-hidden]) #nav-bar > .private-browsing-indicator-with-label) {
     display: none !important;
   }
@@ -8727,8 +9660,28 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(#zoom-controls[cui-areatype="toolbar"] > #zoom-reset-button > .toolbarbutton-text) {
+  :where(#zoom-controls[cui-areatype="toolbar"] > #zoom-reset-button > .toolbarbutton-text:where(:not([hidden]))) {
     display: block !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#statuspanel:not([mirror]) > #statuspanel-label:-moz-locale-dir(ltr):where(label)) {
+    margin-right: 1em !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#statuspanel[mirror] > #statuspanel-label:-moz-locale-dir(rtl):where(label)) {
+    margin-right: 1em !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#statuspanel:not([mirror]) > #statuspanel-label:-moz-locale-dir(rtl):where(label)) {
+    margin-left: 1em !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#statuspanel[mirror] > #statuspanel-label:-moz-locale-dir(ltr):where(label)) {
+    margin-left: 1em !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -8820,6 +9773,22 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
+  :where(.tab-text:where(label)) {
+    margin: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(.toolbarbutton-badge:where(label)) {
+    margin: -5px 0 0 !important;
+    margin-inline-end: -4px !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(toolbarpaletteitem toolbarbutton[disabled]:where(#appMenu-fxa-label2)) {
+    color: inherit !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
   :where(toolbar toolbarpaletteitem toolbarbutton[checked] > :where(.toolbarbutton-icon, .toolbarbutton-text, .toolbarbutton-badge-stack)) {
     background-color: revert !important;
   }
@@ -8840,18 +9809,35 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(.bookmark-item > .toolbarbutton-text) {
+  :where(.bookmark-item > .toolbarbutton-text:where(:not([hidden]))) {
     display: block !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(.urlbarView-title-separator.urlbarView-dynamic-contextualSearch-separator) {
+  :where(.urlbarView-title-separator.urlbarView-dynamic-contextualSearch-separator:where(:not([hidden]))) {
     display: block !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  @media (-moz-platform: macos) {
+    :where(toolbar[mode="icons"] > *|* > .toolbarbutton-badge:where(label)) {
+      margin-inline-end: -10px !important;
+    }
   }
 }
 @media -moz-pref("browser.nova.enabled") {
   :where(xul|toolbar[mode="text"] .toolbarbutton-text) {
     padding: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(xul|toolbar[mode="text"] .toolbarbutton-text:where(label)) {
+    margin: 3px 5px !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(:root[uidensity="compact"] .toolbarbutton-badge:where(label)) {
+    margin-inline-end: -7px !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -8896,6 +9882,47 @@
 @media -moz-pref("browser.nova.enabled") {
   :where(.urlbarView[action-override] .urlbarView-row[type=switchtab] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > .urlbarView-action:where(:not([rich-suggestion], [rich-suggestion] *, .urlbarView-row:is([icon-size], [type="rich-search"], [type="weather"]:not([dynamicType]), .with-bottom-url) *))) {
     padding-inline: 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(:is(#PanelUI-menu-button[badge-status="update-available"], #PanelUI-menu-button[badge-status="update-downloading"], #PanelUI-menu-button[badge-status="update-manual"], #PanelUI-menu-button[badge-status="update-other-instance"], #PanelUI-menu-button[badge-status="update-restart"], #PanelUI-menu-button[badge-status="update-unsupported"]) > .toolbarbutton-badge-stack > .toolbarbutton-badge:where(label)) {
+    margin: -5px 0 0 !important;
+    margin-inline-end: -3px !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#downloads-button[attention="info"] > .toolbarbutton-badge-stack > .toolbarbutton-badge:where(label)) {
+    margin: -7px 0 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#downloads-button[attention="warning"] > .toolbarbutton-badge-stack > .toolbarbutton-badge:where(label)) {
+    margin: -7px 0 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#downloads-button[attention="severe"] > .toolbarbutton-badge-stack > .toolbarbutton-badge:where(label)) {
+    margin: -7px 0 0 !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#downloads-button[attention="info"] > .toolbarbutton-badge-stack > .toolbarbutton-badge:where(label)) {
+    margin-inline-end: -4px !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#downloads-button[attention="warning"] > .toolbarbutton-badge-stack > .toolbarbutton-badge:where(label)) {
+    margin-inline-end: -4px !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(#downloads-button[attention="severe"] > .toolbarbutton-badge-stack > .toolbarbutton-badge:where(label)) {
+    margin-inline-end: -4px !important;
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  :where(:root[uidensity="touch"] :is(#PersonalToolbar .toolbarbutton-badge):where(label)) {
+    margin-top: -4px !important;
   }
 }
 @media -moz-pref("browser.nova.enabled") {

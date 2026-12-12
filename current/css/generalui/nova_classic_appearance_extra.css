@@ -88,13 +88,48 @@
     content: normal !important;
   }
 
-  /* vertical tabs, the shades of an overflowing tab list: Nova fades them in from the toolbox
-     background and masks their ends, through ::part(), which user style sheets cannot set. In
-     the scroll box's shadow tree, give the gradient's variable the shade without Nova and drop
-     the mask; no other scroll box gives these spacers a mask or reads this variable there */
-  spacer:is([part~="overflow-start-indicator"], [part~="overflow-end-indicator"]) {
-    --toolbox-background-color: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.05)) !important;
-    mask-image: none !important;
+  /* vertical tabs, the shades of an overflowing tab list: Firefox hides them and fades the ends of
+     the list with a mask, through ::part(), which user style sheets cannot set. The scroll box
+     marks its shadow tree with a variable, so that the other scroll boxes (horizontal tabs,
+     menus) keep Firefox's own rules */
+  :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container)[orient="vertical"] {
+    --ccss-tab-list: vertical;
+  }
+  @container style(--ccss-tab-list: vertical) {
+    spacer:is([part~="overflow-start-indicator"], [part~="overflow-end-indicator"]) {
+      display: flex !important;
+      position: relative !important;
+      z-index: 1 !important;
+      height: 16px !important;
+      margin-block: 0 -16px !important;
+      background: linear-gradient(to top, transparent 0%, light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.05))) no-repeat !important;
+      pointer-events: none !important;
+    }
+    spacer[part~="overflow-end-indicator"] {
+      margin-block: -16px 0 !important;
+      transform: scaleY(-1) !important;
+    }
+    scrollbox[part~="scrollbox"] {
+      mask-image: none !important;
+      scroll-padding-block: auto !important;
+    }
+  }
+
+  /* the collapsed sidebar launcher: the line between the tabs and the tools, which Firefox draws
+     only when the tabs overflow */
+  sidebar-main {
+    --ccss-sidebar-tools-line: none;
+  }
+  sidebar-main:not([expanded], [sidebar-ongoing-animations]) {
+    --ccss-sidebar-tools-line: var(--sidebar-divider-image);
+  }
+  @media -moz-pref("sidebar.visibility", "expand-on-hover") {
+    sidebar-main[expanded] {
+      --ccss-sidebar-tools-line: var(--sidebar-divider-image);
+    }
+  }
+  :where(#sidebar-tools-and-extensions-splitter:not(:hover)) {
+    background-image: var(--ccss-sidebar-tools-line) !important;
   }
 
   /* items of the search mode switcher's list: without Nova, ::part(button) gives them the room
@@ -429,10 +464,11 @@
   }
 }
 
-/* menu icons (container menu and all others): Windows puts them a small space lower */
+/* menu icons (container menu and all others): Windows puts them a small space lower. Only the
+   variable is set, so that the menus for which Firefox has another margin keep it */
 @media (-moz-platform: windows) {
-  .menu-icon {
-    margin-block: var(--space-xxsmall) 0 !important;
+  :where(menu, menuitem):not(.toolbar-menupopup *) > .menu-icon {
+    --menuitem-icon-margin-block: var(--space-xxsmall) 0px !important;
   }
 }
 
@@ -459,7 +495,7 @@ toolbarbutton.subviewbutton.bookmark-item) {
 .urlbar:not(#urlbar) > .urlbar-input-container > .urlbar-input-box {
   margin-inline-end: 0 !important;
 }
-toolbarbutton.subviewbutton:not(.subviewbutton-iconic, .bookmark-item, .toolbarbutton-1) {
+toolbarbutton.subviewbutton:not(.subviewbutton-iconic, .bookmark-item, .toolbarbutton-1, .tab-preview-add-note) {
   fill: inherit !important;
 }
 
@@ -1139,6 +1175,105 @@ link[href$="/infobar.css"] ~ .container {
 }
 /* pxkeep.py: end */
 
+/* parts of panels that Firefox 162 sizes or colors otherwise than Firefox 156: the buttons of a
+   tour step (their row reaches the edges of the panel), the card of a signed-out account, the text
+   of the sign-in promo, the Smart Window entries of the window switcher and their toolbar button,
+   the milestone line of the protections panel and the panel for sending a page to a device */
+:where(#UITourTooltipButtons) {
+  margin-inline: -10px !important;
+  margin-bottom: -10px !important;
+}
+:where(#PanelUI-fxa-menu-signed-out-card) {
+  padding: var(--panel-subview-body-padding-block) var(--space-medium) !important;
+  margin: var(--panel-padding-block) !important;
+}
+:where(#PanelUI-fxa-menu-signed-out-card .fxa-menu-signed-out-text) {
+  gap: 2px !important;
+}
+:where(#PanelUI-fxa-menu-signed-out-card .fxa-menu-signed-out-email) {
+  margin-block: var(--space-xxsmall) !important;
+}
+:where(.fxa-menu-sign-in-promo-message) {
+  color: inherit !important;
+}
+/* compact density: the app menu's first row and the sign-in promo have the same room and text as with
+   the other densities */
+:where(:root[uidensity="compact"]) {
+  :where(#appMenu-update-banner, #appMenu-fxa-sign-in-promo) {
+    margin-block-start: 0 !important;
+  }
+  :where(#appMenu-fxa-sign-in-promo, #PanelUI-fxa-menu-sign-in-promo) {
+    padding: 10px !important;
+  }
+  :where(#PanelUI-fxa-menu-sign-in-promo .fxa-menu-sign-in-promo-message) {
+    display: block !important;
+  }
+}
+:where(#ai-window-switch-classic, #ai-window-switch-ai) :where(.toolbarbutton-text) {
+  text-align: center !important;
+}
+:where(#ai-window-toggle) {
+  padding-inline-end: var(--toolbarbutton-padding-inner) !important;
+}
+/* site information panel: Nova shows the part for an insecure connection with every connection */
+:where(.site-information-popup:not([connection="not-secure"]) #trustpanel-insecure-section) {
+  display: none !important;
+}
+/* links to the support pages in the text of these panels run with the text */
+:where(#identity-popup-custom-root-learn-more, .identity-popup-warning-box > .identity-popup-mcb-learn-more, #identity-popup-tls-key-logging-learn-more, #full-page-translations-panel-intro-learn-more-link, #full-page-translations-panel-unsupported-learn-more-link, #pip-learn-more-link, #content-analysis-panel-description > .learnMore, #report-broken-site-popup-learn-more-link):where(:not([hidden])) {
+  display: inline !important;
+}
+/* the text fields of the password panel and the others built on the same component: the lighter
+   border */
+:is(moz-input-text, moz-input-search, moz-input-password, moz-input-email, moz-input-tel, moz-input-url, moz-input-number, moz-input-folder, login-doorhanger-username-field) {
+  --input-border-color: var(--border-color) !important;
+  --input-border: var(--border-width) solid var(--border-color) !important;
+}
+/* dialogs over a tab or the window: the outline */
+:where(.dialogBox) {
+  --dialog-border-color: var(--card-border-color) !important;
+}
+:where(#protections-popup-milestones-content) {
+  color: var(--button-text-color-menu) !important;
+}
+:where(#share-panel-deviceView) {
+  max-width: 40em !important;
+}
+:where(#ipprotection-experiment-badge) {
+  margin-inline-start: var(--space-xsmall) !important;
+}
+:where(#report-broken-site-popup-intro) {
+  color: inherit !important;
+}
+/* the first and the last box of a group: the inner radius */
+moz-box-group > .first {
+  --box-border-radius-start: var(--box-border-radius-inner) !important;
+}
+moz-box-group > .last {
+  --box-border-radius-end: var(--box-border-radius-inner) !important;
+}
+/* the account menu's sign-in buttons have the size of the other buttons */
+:where(#PanelUI-fxa-menu-sign-in-promo-button, #PanelUI-fxa-menu-signed-out-sign-in-button) {
+  --button-min-height-small: var(--button-min-height) !important;
+  --button-padding-block-small: var(--button-padding-block) !important;
+  --button-padding-inline-small: var(--button-padding-inline) !important;
+  --button-font-size-small: var(--button-font-size) !important;
+}
+/* the plain buttons of the browser window and its panels, whose border is the system color */
+@media not ((forced-colors) or (prefers-contrast)) {
+  :where(#identity-popup-remove-cert-exception, #full-page-translations-panel-translate-hint-action,
+         #sharing-warning-proceed-to-tab, #PanelUI-profiler-startRecording, #PanelUI-profiler-stopAndDiscard,
+         #PanelUI-profiler-stopAndCapture, #fullscreen-exit-button) {
+    border-color: #8f8f9d !important;
+  }
+  :where(#webRTC-selectSpeaker-richlistbox) {
+    border-color: light-dark(ThreeDShadow, #8f8f9d) !important;
+  }
+  :where(#addon-progress-notification-progressmeter) {
+    border-color: light-dark(ThreeDShadow, #8f8f9d) light-dark(ThreeDHighlight, #8f8f9d) light-dark(ThreeDHighlight, #8f8f9d) light-dark(ThreeDShadow, #8f8f9d) !important;
+  }
+}
+
 /* system colors Nova draws differently (tools/syscolors.py writes the rules with a class or an id):
    the tree column headers and the groove separators keep the Firefox 156 colors */
 :is(treecol:not(#contentView treecol), .tree-columnpicker-button) {
@@ -1201,3 +1336,10 @@ separator.groove[orient="vertical"] {
   border-right: 1px solid light-dark(ThreeDHighlight, #8f8f9d) !important; /* 1px solid ThreeDHighlight */
 }
 /* syscolors.py: end */
+
+/* the border of the status text, which Firefox draws with its own colors outside high contrast */
+@media (not (prefers-contrast)) and (not (-moz-platform: linux)) {
+  :where(#statuspanel-label) {
+    border-color: light-dark(#ddd, #656567) !important;
+  }
+}
