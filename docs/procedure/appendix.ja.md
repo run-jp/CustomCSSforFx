@@ -29,6 +29,7 @@
 | `visual/nova_scenes.js`、`visual/nova_scenes_compare.py` | パネルやタブの状態を作った場面ごとに、Nova 有効と無効で表示される要素の位置と値を比べる |
 | `nova_uncovered.py` | `nova_classic.py --report` の「Nova 無効に値がない」宣言のうち、生成ファイルと `extra` のどの規則も値を戻さないもの |
 | `remtokens.py` | px の値が rem のトークンに置き換わった宣言と、ブラウザーのウィンドウ(文字 12px)での新しい値 |
+| `pxkeep.py` | 固定の値がデザイントークンに置き換わって寸法が変わった宣言を、156 の値に戻す規則を `extra` の決まった範囲に書く |
 | `tokendiff.py` | デザイントークンの値の変化(Nova の分岐の外と中に分けて) |
 | `visual/urlrows.py` | アドレスバーの候補の各行の部品(アイコン、種類のバッジ、タイトル、URL など)の位置と計算済みスタイルを記録し、`--diff` で二つの記録を比べる(Nova だけにある見えない部品は除く。差があれば終了コード 1) |
 | `close_icon_size.py` | `close_icon_*` の全モジュールに、閉じるボタンのアイコンを 16px にする規則を入れる(`--check` で抜けを調べる) |

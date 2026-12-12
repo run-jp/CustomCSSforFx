@@ -219,6 +219,22 @@ PAGE = re.compile(r'(^|/)(about[^/]*|blockedSite|error-pages|pageInfo|sanitizeDi
                   r'/(preferences|privatebrowsing|in-content|migration|reader|narrate|pictureinpicture)/')
 # style sheets of shadow trees and of dialogs
 SHADOW = re.compile(r'(^|/)(arrowscrollbox|menulist|videocontrols|dialog|wizard)\.css$')
+# container-editor.css imports usercontext.css first
+CONTAINER_EDITOR = ['browser/components/contextualidentity/content/usercontext.css',
+                    'browser/themes/shared/usercontext/container-editor.css']
+# the PDF viewer: its document has the address of the PDF file, so no @-moz-document condition
+# finds it; its rules get the root of viewer.html (<html mozdisallowselectionprint>) instead
+PDFJS = 'toolkit/components/pdfjs/content/web/viewer.css'
+PDFJS_GUARD = 'root::root[mozdisallowselectionprint]'
+PDFJS_BASE = 'resource://pdf.js/web/'
+# a url() of a variable resolves against the style sheet of the declaration that uses the
+# variable: the viewer's variables with a relative url() are written again with the address in
+# full, so that the declarations written back here find their pictures
+REL_URL = re.compile(r'''url\(\s*(["']?)(?![a-z][-a-z0-9+.]*:|#|/)([^"')]+)\1\s*\)''')
+
+
+def absolute_urls(val, base):
+    return REL_URL.sub(lambda m: f'url("{base}{m.group(2)}")', val)
 OFF_TOKENS = set()  # design tokens Firefox has without Nova (in the browser window or in pages)
 DOC = None  # the document generate() works on
 TREE = None  # the Firefox source tree
@@ -252,11 +268,22 @@ def documents(tree, target):
     brand = [SHARED, BRAND] + widgets + incontent
     under = lambda d: [p for p in files if p.startswith(d)]
     return [('url-prefix("about:")', brand),
-            ('url-prefix("about:preferences"), url-prefix("about:settings")',
-             [SHARED, PLATFORM] + brand + under('browser/themes/shared/preferences/')),
+            # the dialogs of the settings (chrome://browser/content/preferences/dialogs/*.xhtml) are
+            # documents of the page's frames, so userChrome.css does not reach them
+            ('url-prefix("about:preferences"), url-prefix("about:settings"), '
+             'url-prefix("chrome://browser/content/preferences/dialogs/")',
+             [SHARED, PLATFORM] + brand + under('browser/themes/shared/preferences/') + CONTAINER_EDITOR),
+            # dialogs the settings open in their frames: clearing data (global.css first) and importing
+            # data (in-content/common.css; the wizard is a shadow tree of the dialog). The settings add
+            # preferences.css to every dialog they open.
+            ('url("chrome://browser/content/sanitize_v2.xhtml")',
+             [SHARED, PLATFORM] + widgets + ['browser/themes/shared/preferences/preferences.css', 'browser/themes/shared/sanitizeDialog_v2.css']),
+            ('url("chrome://browser/content/migration/migration-dialog-window.html")',
+             brand + under('browser/themes/shared/migration/') + ['browser/themes/shared/preferences/preferences.css']),
             ('url-prefix("about:addons")', brand + ['toolkit/mozapps/extensions/content/aboutaddons.css']),
             ('url-prefix("about:privatebrowsing")', brand + under('browser/themes/shared/privatebrowsing/')),
-            ('url-prefix("about:firefoxview")', brand + ['browser/components/firefoxview/firefoxview.css'])]
+            ('url-prefix("about:firefoxview")', brand + ['browser/components/firefoxview/firefoxview.css']),
+            (PDFJS_GUARD, [PDFJS])]
 
 
 # Address bar results. Without Nova a result row is
@@ -969,6 +996,15 @@ def theme_guard(sel, prop):
     return ', '.join(out)
 
 
+def root_guard(sel, root):
+    """the selector for the elements of the documents whose root matches root"""
+    out = []
+    for part in split_list(sel):
+        m = re.match(r'(:root|html)(?![\w-])', part)
+        out.append(root + part[m.end():] if m else root + ' ' + part)
+    return ', '.join(out)
+
+
 def emit(wanted, out_path, version):
     """wanted: [(@-moz-document condition or None, selector, declaration)]"""
     lines = [
@@ -987,6 +1023,9 @@ def emit(wanted, out_path, version):
     prev = None
     for doc, sel, d in wanted:
         sel = theme_guard(sel, d.prop)
+        if doc and doc.startswith('root:'):
+            sel = root_guard(sel, doc[5:])
+            doc = None
         conds = ((f'@-moz-document {doc}',) if doc else ()) + ('@media ' + NOVA,) + d.conds
         head = (conds, sel)
         if head != prev:
@@ -1033,7 +1072,7 @@ def main():
         w, m = generate(decls, layers)
         if not wanted:
             first = {(sel, d.prop, d.val, d.conds) for sel, d in w}
-        elif PLATFORM not in files:  # the rules the first document (all about: pages) already has
+        elif PLATFORM not in files and 'chrome://' not in doc:  # the rules the first document (all about: pages) already has
             w = [(sel, d) for sel, d in w if (sel, d.prop, d.val, d.conds) not in first]
         wanted += [(doc, sel, d) for sel, d in w]
         if target == 'chrome' and doc is None:
@@ -1044,6 +1083,13 @@ def main():
         used += [p for p in u if p not in used]
         n += len(decls)
         n_off += sum(1 for d in decls if d.nova is False)
+    if target == 'content':
+        decls, _, _ = load(tree, [PDFJS])
+        for d in decls:
+            if d.nova is not True and d.prop.startswith('--') and REL_URL.search(d.val):
+                v = Decl()
+                v.sel, v.prop, v.val, v.conds, v.nova, v.layer, v.order, v.file =                     d.sel, d.prop, absolute_urls(d.val, PDFJS_BASE), d.conds, None, None, d.order, d.file
+                wanted += [(PDFJS_GUARD, x, v) for x in d.sel]
     if not n_off:
         sys.exit(f'no declaration for the look without Nova in {tree}: this tree has no look without Nova to give back')
     # user style sheets ignore ::part(): those declarations cannot be given back from here
