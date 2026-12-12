@@ -9781,14 +9781,14 @@
 @media -moz-pref("browser.nova.enabled") {
   @media -moz-pref("pdfjs.enableNova") {
     :where(:root[mozdisallowselectionprint] #editorCommentsSidebar #editorCommentsSidebarHeader #editorCommentsSidebarCloseButton:focus-visible) {
-      outline-offset: unset !important;
+      outline-offset: revert !important;
     }
   }
 }
 @media -moz-pref("browser.nova.enabled") {
   @media -moz-pref("pdfjs.enableNova") {
     :where(:root[mozdisallowselectionprint] #editorCommentsSidebar #editorCommentsSidebarListContainer #editorCommentsSidebarList .sidebarComment) {
-      border-width: unset !important;
+      border-width: revert !important;
     }
   }
 }
@@ -9802,7 +9802,7 @@
 @media -moz-pref("browser.nova.enabled") {
   @media -moz-pref("pdfjs.enableNova") {
     :where(:root[mozdisallowselectionprint] :is(.annotationEditorLayer :is( .freeTextEditor, .inkEditor, .stampEditor, .highlightEditor, .signatureEditor ), .textLayer) .editToolbar .buttons .altText .tooltip.show) {
-      border-radius: unset !important;
+      border-radius: revert !important;
     }
   }
 }
@@ -9824,9 +9824,16 @@
 @media -moz-pref("browser.nova.enabled") {
   @media -moz-pref("pdfjs.enableNova") {
     :where(:root[mozdisallowselectionprint] .annotationEditorLayer .highlightEditor .editToolbar .buttons .colorPicker .dropdown) {
-      padding: unset !important;
-      inset-inline-start: unset !important;
+      padding: revert !important;
+      inset-inline-start: revert !important;
       translate: revert !important;
+    }
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  @media -moz-pref("pdfjs.enableNova") {
+    :where(:root[mozdisallowselectionprint] .annotationEditorLayer .highlightEditor .editToolbar .buttons .colorPicker .dropdown button) {
+      flex: revert !important;
     }
   }
 }
@@ -9841,7 +9848,9 @@
 @media -moz-pref("browser.nova.enabled") {
   @media -moz-pref("pdfjs.enableNova") {
     :where(:root[mozdisallowselectionprint] .popupMenu > button) {
+      min-height: revert !important;
       margin: revert !important;
+      padding: revert !important;
     }
   }
 }
@@ -9856,6 +9865,15 @@
   @media -moz-pref("pdfjs.enableNova") {
     :where(:root[mozdisallowselectionprint] .treeView .treeItem > a) {
       box-sizing: revert !important;
+      padding-block: revert !important;
+      padding-inline: revert !important;
+    }
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  @media -moz-pref("pdfjs.enableNova") {
+    :where(:root[mozdisallowselectionprint] #viewsManager #viewsManagerContent #attachmentsView > ul) {
+      padding-inline: revert !important;
     }
   }
 }
@@ -9863,6 +9881,8 @@
   @media -moz-pref("pdfjs.enableNova") {
     :where(:root[mozdisallowselectionprint] #viewsManager #viewsManagerContent #attachmentsView > ul > li > a) {
       box-sizing: revert !important;
+      padding-block: revert !important;
+      padding-inline: revert !important;
     }
   }
 }
@@ -9870,14 +9890,14 @@
   @media -moz-pref("pdfjs.enableNova") {
     :where(:root[mozdisallowselectionprint] .sidebar .sidebarResizer) {
       border-inline-width: unset !important;
-      border-radius: unset !important;
+      border-radius: revert !important;
     }
   }
 }
 @media -moz-pref("browser.nova.enabled") {
   @media -moz-pref("pdfjs.enableNova") {
     :where(:root[mozdisallowselectionprint] .sigCard .viewCert) {
-      padding-inline: unset !important;
+      padding-inline: revert !important;
     }
   }
 }
@@ -9964,7 +9984,7 @@
 @media -moz-pref("browser.nova.enabled") {
   @media -moz-pref("pdfjs.enableNova") {
     :where(:root[mozdisallowselectionprint] .toolbarButtonWithContainer .menu) {
-      padding-inline: unset !important;
+      padding-inline: revert !important;
     }
   }
 }
@@ -9980,7 +10000,7 @@
   @media -moz-pref("pdfjs.enableNova") {
     :where(:root[mozdisallowselectionprint] #findbar) {
       border-radius: revert !important;
-      padding-inline: unset !important;
+      padding-inline: revert !important;
     }
   }
 }
@@ -10018,6 +10038,7 @@
   @media -moz-pref("pdfjs.enableNova") {
     :where(:root[mozdisallowselectionprint] .dropdownToolbarButton > select) {
       min-height: revert !important;
+      border-radius: revert !important;
     }
   }
 }
@@ -10032,6 +10053,13 @@
   @media -moz-pref("pdfjs.enableNova") {
     :where(:root[mozdisallowselectionprint][data-toolbar-density="compact"] :is(.dropdownToolbarButton > select)) {
       min-height: revert !important;
+    }
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  @media -moz-pref("pdfjs.enableNova") {
+    :where(:root[mozdisallowselectionprint] .dropdownToolbarButton:is(:hover, :has(> select:open)) > select) {
+      background-image: revert !important;
     }
   }
 }
