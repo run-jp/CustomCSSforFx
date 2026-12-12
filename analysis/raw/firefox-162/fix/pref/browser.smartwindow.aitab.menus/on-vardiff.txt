@@ -1,0 +1,153 @@
+## borrowed (CCSS reads, never sets: its look follows these changes)
+--uei-icon-size  [1 CCSS files: nova_classic_appearance.css]
+   - 24px | 32px
+   + var(--icon-size-large) | var(--icon-size-xlarge)
+   resolved - 
+   resolved + calc(16px * 1.5)
+--identity-icon  [2 CCSS files: nova_classic_appearance.css, nova_classic_appearance_content.css]
+   - 
+   + url("resource://usercontext-content/robot.svg")
+   (only new values: probably a new context such as a new page, theme or window type)
+--text-color-deemphasized  [2 CCSS files: nova_classic_appearance.css, nova_classic_appearance_content.css]
+   - 
+   + light-dark( color-mix(in srgb, var(--color-violet-desaturated-90) 70%, transparent), color-mix(in srgb, var(--color-violet-desaturated-0) 70%, transparent) ) | var(--text-color)
+   resolved - 
+   resolved + #0c0c0d | #f9f9fa | CanvasText | light-dark( color-mix(in srgb, #180E30 70%, transparent), color-mix(in srgb, #F2F0F8 70%, transparent) ) | light-dark( color-mix(in srgb, #180E30 70%, transparent), color-mix(in srgb, #f2f0f8 70%, transparent) ) | light-dark( color-mix(in srgb, #180e30 70%, transparent), color-mix(in srgb, #F2F0F8 70%, transparent) ) | light-dark( color-mix(in srgb, #180e30 70%, tr
+   (only new values: probably a new context such as a new page, theme or window type)
+## overridden (CCSS sets these itself)
+--badge-text-color  [2 CCSS files]
+   (definition text unchanged)
+   resolved - light-dark(color-mix(in srgb, #15141a 69%, transparent), color-mix(in srgb, #FCFBFF 69%, transparent))
+   resolved + 
+--button-padding  [3 CCSS files]
+   - var(--space-xsmall) var(--manage-settings-end) var(--space-xsmall) var(--manage-settings-start) | var(--space-xsmall) var(--manage-settings-start) var(--space-xsmall) var(--manage-settings-end)
+   + var(--space-large) var(--space-medium)
+   resolved - 0.25rem calc(calc((32px - 12px) / 2) - 1px) 0.25rem calc(calc((32px - 16px) / 2) + 32px + 0.75rem) | 0.25rem calc(calc((32px - 12px) / 2) - 1px) 0.25rem calc(calc((32px - 16px) / 2) + 32px + 12px) | 0.25rem calc(calc((32px - 12px) / 2) - 1px) 4px calc(calc((32px - 16px) / 2) + 32px + 0.75rem) | 0.25rem calc(calc((32px - 12px) / 2) - 1px) 4px calc(calc((32px - 16px) / 2) + 32px + 12px) | 0.25rem ca
+   resolved + 16px 0.75rem | 16px 12px | 1rem 0.75rem | 1rem 12px
+--button-text-color-ghost  [2 CCSS files]
+   (definition text unchanged)
+   resolved - light-dark(color-mix(in srgb, #15141a 69%, transparent), color-mix(in srgb, #FCFBFF 69%, transparent))
+   resolved + 
+--message-bar-icon-container-padding-block-start  [3 CCSS files]
+   - 0
+   + calc(1lh - var(--message-bar-icon-size) / 2 + 2px)
+   resolved - 
+   resolved + calc(1lh - 12px / 2 + 2px) | calc(1lh - 16px / 2 + 2px) | calc(1lh - 20px / 2 + 2px) | calc(1lh - 24px / 2 + 2px) | calc(1lh - 30px / 2 + 2px) | calc(1lh - calc(12px - 2px) / 2 + 2px)
+--newtab-text-secondary-text  [1 CCSS files]
+   (definition text unchanged)
+   resolved - light-dark(#161423, #FCFBFF) | light-dark(#161423, #fbfbfe) | light-dark(#161423, #fcfbff) | light-dark(color-mix(in srgb, #15141a 69%, transparent), color-mix(in srgb, #FCFBFF 69%, transparent))
+   resolved + light-dark( color-mix(in srgb, #180E30 70%, transparent), color-mix(in srgb, #F2F0F8 70%, transparent) ) | light-dark( color-mix(in srgb, #180E30 70%, transparent), color-mix(in srgb, #f2f0f8 70%, transparent) ) | light-dark( color-mix(in srgb, #180e30 70%, transparent), color-mix(in srgb, #F2F0F8 70%, transparent) ) | light-dark( color-mix(in srgb, #180e30 70%, transparent), color-mix(in srgb, #f
+--sig-detail-color  [1 CCSS files]
+   (definition text unchanged)
+   resolved - light-dark(#161423, #FCFBFF) | light-dark(#161423, #fbfbfe) | light-dark(#161423, #fcfbff) | light-dark(color-mix(in srgb, #15141a 69%, transparent), color-mix(in srgb, #FCFBFF 69%, transparent))
+   resolved + light-dark( color-mix(in srgb, #180E30 70%, transparent), color-mix(in srgb, #F2F0F8 70%, transparent) ) | light-dark( color-mix(in srgb, #180E30 70%, transparent), color-mix(in srgb, #f2f0f8 70%, transparent) ) | light-dark( color-mix(in srgb, #180e30 70%, transparent), color-mix(in srgb, #F2F0F8 70%, transparent) ) | light-dark( color-mix(in srgb, #180e30 70%, transparent), color-mix(in srgb, #f
+--sig-icon-default  [1 CCSS files]
+   (definition text unchanged)
+   resolved - light-dark(#161423, #FCFBFF) | light-dark(#161423, #fbfbfe) | light-dark(#161423, #fcfbff) | light-dark(color-mix(in srgb, #15141a 69%, transparent), color-mix(in srgb, #FCFBFF 69%, transparent))
+   resolved + light-dark( color-mix(in srgb, #180E30 70%, transparent), color-mix(in srgb, #F2F0F8 70%, transparent) ) | light-dark( color-mix(in srgb, #180E30 70%, transparent), color-mix(in srgb, #f2f0f8 70%, transparent) ) | light-dark( color-mix(in srgb, #180e30 70%, transparent), color-mix(in srgb, #F2F0F8 70%, transparent) ) | light-dark( color-mix(in srgb, #180e30 70%, transparent), color-mix(in srgb, #f
+--tab-group-blue  [1 CCSS files]
+   - light-dark(var(--color-blue-50), var(--color-blue-10))
+   + 
+   resolved - light-dark(#455FE7, #C5EAFE) | light-dark(#455FE7, #c5eafe) | light-dark(#455FE7, oklch(90% 0.13 260)) | light-dark(#455fe7, #C5EAFE) | light-dark(#455fe7, #c5eafe) | light-dark(#455fe7, oklch(90% 0.13 260)) | light-dark(oklch(62% 0.24 260), #C5EAFE) | light-dark(oklch(62% 0.24 260), #c5eafe) | light-dark(oklch(62% 0.24 260), oklch(90% 0.13 260))
+   resolved + 
+--tab-group-blue-invert  [1 CCSS files]
+   - light-dark(var(--color-blue-10), var(--color-blue-50))
+   + light-dark(var(--color-blue-30), var(--color-blue-50))
+   resolved - light-dark(#C5EAFE, #455FE7) | light-dark(#C5EAFE, #455fe7) | light-dark(#C5EAFE, oklch(62% 0.24 260)) | light-dark(#c5eafe, #455FE7) | light-dark(#c5eafe, #455fe7) | light-dark(#c5eafe, oklch(62% 0.24 260)) | light-dark(oklch(90% 0.13 260), #455FE7) | light-dark(oklch(90% 0.13 260), #455fe7) | light-dark(oklch(90% 0.13 260), oklch(62% 0.24 260))
+   resolved + light-dark(#7BB2FF, #455FE7) | light-dark(#7BB2FF, #455fe7) | light-dark(#7BB2FF, oklch(62% 0.24 260)) | light-dark(#7bb2ff, #455FE7) | light-dark(#7bb2ff, #455fe7) | light-dark(#7bb2ff, oklch(62% 0.24 260)) | light-dark(oklch(76% 0.2 260), #455FE7) | light-dark(oklch(76% 0.2 260), #455fe7) | light-dark(oklch(76% 0.2 260), oklch(62% 0.24 260))
+--tab-group-cyan  [1 CCSS files]
+   - light-dark(var(--color-cyan-50), var(--color-cyan-10))
+   + 
+   resolved - light-dark(#0A809F, #C3EEF8) | light-dark(#0A809F, #c3eef8) | light-dark(#0A809F, oklch(90% 0.07 205)) | light-dark(#0a809f, #C3EEF8) | light-dark(#0a809f, #c3eef8) | light-dark(#0a809f, oklch(90% 0.07 205)) | light-dark(oklch(62% 0.21 205), #C3EEF8) | light-dark(oklch(62% 0.21 205), #c3eef8) | light-dark(oklch(62% 0.21 205), oklch(90% 0.07 205))
+   resolved + 
+--tab-group-cyan-invert  [1 CCSS files]
+   - light-dark(var(--color-cyan-10), var(--color-cyan-50))
+   + light-dark(var(--color-cyan-30), var(--color-cyan-50))
+   resolved - light-dark(#C3EEF8, #0A809F) | light-dark(#C3EEF8, #0a809f) | light-dark(#C3EEF8, oklch(62% 0.21 205)) | light-dark(#c3eef8, #0A809F) | light-dark(#c3eef8, #0a809f) | light-dark(#c3eef8, oklch(62% 0.21 205)) | light-dark(oklch(90% 0.07 205), #0A809F) | light-dark(oklch(90% 0.07 205), #0a809f) | light-dark(oklch(90% 0.07 205), oklch(62% 0.21 205))
+   resolved + light-dark(#4CC4E1, #0A809F) | light-dark(#4CC4E1, #0a809f) | light-dark(#4CC4E1, oklch(62% 0.21 205)) | light-dark(#4cc4e1, #0A809F) | light-dark(#4cc4e1, #0a809f) | light-dark(#4cc4e1, oklch(62% 0.21 205)) | light-dark(oklch(76% 0.14 205), #0A809F) | light-dark(oklch(76% 0.14 205), #0a809f) | light-dark(oklch(76% 0.14 205), oklch(62% 0.21 205))
+--tab-group-green  [1 CCSS files]
+   - light-dark(var(--color-green-50), var(--color-green-10))
+   + 
+   resolved - light-dark(#008865, #C4F1E0) | light-dark(#008865, #c4f1e0) | light-dark(#008865, oklch(90% 0.1 145)) | light-dark(oklch(62% 0.21 145), #C4F1E0) | light-dark(oklch(62% 0.21 145), #c4f1e0) | light-dark(oklch(62% 0.21 145), oklch(90% 0.1 145))
+   resolved + 
+--tab-group-green-invert  [1 CCSS files]
+   - light-dark(var(--color-green-10), var(--color-green-50))
+   + light-dark(var(--color-green-30), var(--color-green-50))
+   resolved - light-dark(#C4F1E0, #008865) | light-dark(#C4F1E0, oklch(62% 0.21 145)) | light-dark(#c4f1e0, #008865) | light-dark(#c4f1e0, oklch(62% 0.21 145)) | light-dark(oklch(90% 0.1 145), #008865) | light-dark(oklch(90% 0.1 145), oklch(62% 0.21 145))
+   resolved + light-dark(#4ACCA6, #008865) | light-dark(#4ACCA6, oklch(62% 0.21 145)) | light-dark(#4acca6, #008865) | light-dark(#4acca6, oklch(62% 0.21 145)) | light-dark(oklch(76% 0.17 145), #008865) | light-dark(oklch(76% 0.17 145), oklch(62% 0.21 145))
+--tab-group-orange  [1 CCSS files]
+   - light-dark(var(--color-orange-50), var(--color-orange-10))
+   + 
+   resolved - light-dark(#CD4208, #FFDBC5) | light-dark(#CD4208, #ffdbc5) | light-dark(#CD4208, oklch(90% 0.1 50)) | light-dark(#cd4208, #FFDBC5) | light-dark(#cd4208, #ffdbc5) | light-dark(#cd4208, oklch(90% 0.1 50)) | light-dark(oklch(65% 0.21 50), #FFDBC5) | light-dark(oklch(65% 0.21 50), #ffdbc5) | light-dark(oklch(65% 0.21 50), oklch(90% 0.1 50))
+   resolved + 
+--tab-group-orange-invert  [1 CCSS files]
+   - light-dark(var(--color-orange-10), var(--color-orange-50))
+   + light-dark(var(--color-orange-30), var(--color-orange-50))
+   resolved - light-dark(#FFDBC5, #CD4208) | light-dark(#FFDBC5, #cd4208) | light-dark(#FFDBC5, oklch(65% 0.21 50)) | light-dark(#ffdbc5, #CD4208) | light-dark(#ffdbc5, #cd4208) | light-dark(#ffdbc5, oklch(65% 0.21 50)) | light-dark(oklch(90% 0.1 50), #CD4208) | light-dark(oklch(90% 0.1 50), #cd4208) | light-dark(oklch(90% 0.1 50), oklch(65% 0.21 50))
+   resolved + light-dark(#FF9565, #CD4208) | light-dark(#FF9565, #cd4208) | light-dark(#FF9565, oklch(65% 0.21 50)) | light-dark(#ff9565, #CD4208) | light-dark(#ff9565, #cd4208) | light-dark(#ff9565, oklch(65% 0.21 50)) | light-dark(oklch(79% 0.17 50), #CD4208) | light-dark(oklch(79% 0.17 50), #cd4208) | light-dark(oklch(79% 0.17 50), oklch(65% 0.21 50))
+--tab-group-pink  [1 CCSS files]
+   - light-dark(var(--color-pink-50), var(--color-pink-10))
+   + 
+   resolved - light-dark(#B32E9F, #FFD5EE) | light-dark(#B32E9F, #ffd5ee) | light-dark(#B32E9F, oklch(90% 0.1 360)) | light-dark(#b32e9f, #FFD5EE) | light-dark(#b32e9f, #ffd5ee) | light-dark(#b32e9f, oklch(90% 0.1 360)) | light-dark(oklch(62% 0.21 360), #FFD5EE) | light-dark(oklch(62% 0.21 360), #ffd5ee) | light-dark(oklch(62% 0.21 360), oklch(90% 0.1 360))
+   resolved + 
+--tab-group-pink-invert  [1 CCSS files]
+   - light-dark(var(--color-pink-10), var(--color-pink-50))
+   + light-dark(var(--color-pink-30), var(--color-pink-50))
+   resolved - light-dark(#FFD5EE, #B32E9F) | light-dark(#FFD5EE, #b32e9f) | light-dark(#FFD5EE, oklch(62% 0.21 360)) | light-dark(#ffd5ee, #B32E9F) | light-dark(#ffd5ee, #b32e9f) | light-dark(#ffd5ee, oklch(62% 0.21 360)) | light-dark(oklch(90% 0.1 360), #B32E9F) | light-dark(oklch(90% 0.1 360), #b32e9f) | light-dark(oklch(90% 0.1 360), oklch(62% 0.21 360))
+   resolved + light-dark(#F585D3, #B32E9F) | light-dark(#F585D3, #b32e9f) | light-dark(#F585D3, oklch(62% 0.21 360)) | light-dark(#f585d3, #B32E9F) | light-dark(#f585d3, #b32e9f) | light-dark(#f585d3, oklch(62% 0.21 360)) | light-dark(oklch(76% 0.17 360), #B32E9F) | light-dark(oklch(76% 0.17 360), #b32e9f) | light-dark(oklch(76% 0.17 360), oklch(62% 0.21 360))
+--tab-group-purple  [1 CCSS files]
+   - light-dark(var(--color-purple-50), var(--color-purple-10))
+   + 
+   resolved - light-dark(#9540C8, #F6D7FF) | light-dark(#9540C8, #f6d7ff) | light-dark(#9540C8, oklch(90% 0.1 315)) | light-dark(#9540c8, #F6D7FF) | light-dark(#9540c8, #f6d7ff) | light-dark(#9540c8, oklch(90% 0.1 315)) | light-dark(oklch(62% 0.21 315), #F6D7FF) | light-dark(oklch(62% 0.21 315), #f6d7ff) | light-dark(oklch(62% 0.21 315), oklch(90% 0.1 315))
+   resolved + 
+--tab-group-purple-invert  [1 CCSS files]
+   - light-dark(var(--color-purple-10), var(--color-purple-50))
+   + light-dark(var(--color-purple-30), var(--color-purple-50))
+   resolved - light-dark(#F6D7FF, #9540C8) | light-dark(#F6D7FF, #9540c8) | light-dark(#F6D7FF, oklch(62% 0.21 315)) | light-dark(#f6d7ff, #9540C8) | light-dark(#f6d7ff, #9540c8) | light-dark(#f6d7ff, oklch(62% 0.21 315)) | light-dark(oklch(90% 0.1 315), #9540C8) | light-dark(oklch(90% 0.1 315), #9540c8) | light-dark(oklch(90% 0.1 315), oklch(62% 0.21 315))
+   resolved + light-dark(#D490FF, #9540C8) | light-dark(#D490FF, #9540c8) | light-dark(#D490FF, oklch(62% 0.21 315)) | light-dark(#d490ff, #9540C8) | light-dark(#d490ff, #9540c8) | light-dark(#d490ff, oklch(62% 0.21 315)) | light-dark(oklch(76% 0.17 315), #9540C8) | light-dark(oklch(76% 0.17 315), #9540c8) | light-dark(oklch(76% 0.17 315), oklch(62% 0.21 315))
+--tab-group-red  [1 CCSS files]
+   - light-dark(var(--color-red-50), var(--color-red-10))
+   + 
+   resolved - light-dark(#C52D4F, #FFD9DF) | light-dark(#C52D4F, #ffd9df) | light-dark(#C52D4F, oklch(90% 0.1 15)) | light-dark(#c52d4f, #FFD9DF) | light-dark(#c52d4f, #ffd9df) | light-dark(#c52d4f, oklch(90% 0.1 15)) | light-dark(oklch(62% 0.21 15), #FFD9DF) | light-dark(oklch(62% 0.21 15), #ffd9df) | light-dark(oklch(62% 0.21 15), oklch(90% 0.1 15))
+   resolved + 
+--tab-group-red-invert  [1 CCSS files]
+   - light-dark(var(--color-red-10), var(--color-red-50))
+   + light-dark(var(--color-red-30), var(--color-red-50))
+   resolved - light-dark(#FFD9DF, #C52D4F) | light-dark(#FFD9DF, #c52d4f) | light-dark(#FFD9DF, oklch(62% 0.21 15)) | light-dark(#ffd9df, #C52D4F) | light-dark(#ffd9df, #c52d4f) | light-dark(#ffd9df, oklch(62% 0.21 15)) | light-dark(oklch(90% 0.1 15), #C52D4F) | light-dark(oklch(90% 0.1 15), #c52d4f) | light-dark(oklch(90% 0.1 15), oklch(62% 0.21 15))
+   resolved + light-dark(#FF8998, #C52D4F) | light-dark(#FF8998, #c52d4f) | light-dark(#FF8998, oklch(62% 0.21 15)) | light-dark(#ff8998, #C52D4F) | light-dark(#ff8998, #c52d4f) | light-dark(#ff8998, oklch(62% 0.21 15)) | light-dark(oklch(76% 0.17 15), #C52D4F) | light-dark(oklch(76% 0.17 15), #c52d4f) | light-dark(oklch(76% 0.17 15), oklch(62% 0.21 15))
+--tab-group-yellow  [1 CCSS files]
+   - light-dark(var(--color-yellow-50), var(--color-yellow-10))
+   + 
+   resolved - light-dark(#B26100, #FDE8B5) | light-dark(#B26100, #fde8b5) | light-dark(#B26100, oklch(93% 0.1 90)) | light-dark(#b26100, #FDE8B5) | light-dark(#b26100, #fde8b5) | light-dark(#b26100, oklch(93% 0.1 90)) | light-dark(oklch(65% 0.24 90), #FDE8B5) | light-dark(oklch(65% 0.24 90), #fde8b5) | light-dark(oklch(65% 0.24 90), oklch(93% 0.1 90))
+   resolved + 
+--tab-group-yellow-invert  [1 CCSS files]
+   - light-dark(var(--color-yellow-10), var(--color-yellow-50))
+   + light-dark(var(--color-yellow-30), var(--color-yellow-50))
+   resolved - light-dark(#FDE8B5, #B26100) | light-dark(#FDE8B5, #b26100) | light-dark(#FDE8B5, oklch(65% 0.24 90)) | light-dark(#fde8b5, #B26100) | light-dark(#fde8b5, #b26100) | light-dark(#fde8b5, oklch(65% 0.24 90)) | light-dark(oklch(93% 0.1 90), #B26100) | light-dark(oklch(93% 0.1 90), #b26100) | light-dark(oklch(93% 0.1 90), oklch(65% 0.24 90))
+   resolved + light-dark(#F3A81E, #B26100) | light-dark(#F3A81E, #b26100) | light-dark(#F3A81E, oklch(65% 0.24 90)) | light-dark(#f3a81e, #B26100) | light-dark(#f3a81e, #b26100) | light-dark(#f3a81e, oklch(65% 0.24 90)) | light-dark(oklch(79% 0.2 90), #B26100) | light-dark(oklch(79% 0.2 90), #b26100) | light-dark(oklch(79% 0.2 90), oklch(65% 0.24 90))
+--toolbarseparator-color  [1 CCSS files]
+   (definition text unchanged)
+   resolved - light-dark(#161423, #FCFBFF) | light-dark(#161423, #fbfbfe) | light-dark(#161423, #fcfbff) | light-dark(color-mix(in srgb, #15141a 69%, transparent), color-mix(in srgb, #FCFBFF 69%, transparent))
+   resolved + light-dark( color-mix(in srgb, #180E30 70%, transparent), color-mix(in srgb, #F2F0F8 70%, transparent) ) | light-dark( color-mix(in srgb, #180E30 70%, transparent), color-mix(in srgb, #f2f0f8 70%, transparent) ) | light-dark( color-mix(in srgb, #180e30 70%, transparent), color-mix(in srgb, #F2F0F8 70%, transparent) ) | light-dark( color-mix(in srgb, #180e30 70%, transparent), color-mix(in srgb, #f
+--visual-picker-item-border-radius  [1 CCSS files]
+   (definition text unchanged)
+   resolved - calc(24px + calc(1px * 3)) calc(24px + calc(1px * 3)) calc(24px + calc(1px * 3)) calc(4px + calc(1px * 3)) | calc(24px + calc(1px * 3)) calc(24px + calc(1px * 3)) calc(24px + calc(1px * 3)) calc(8px + calc(1px * 3)) | calc(24px + calc(1px * 3)) calc(24px + calc(1px * 3)) calc(4px + calc(1px * 3)) calc(24px + calc(1px * 3)) | calc(24px + calc(1px * 3)) calc(24px + calc(1px * 3)) calc(8px + calc(1px
+   resolved + calc(24px + 2px) calc(24px + 2px) calc(24px + 2px) calc(4px + 2px) | calc(24px + 2px) calc(24px + 2px) calc(24px + 2px) calc(4px + calc(1px * 3)) | calc(24px + 2px) calc(24px + 2px) calc(24px + 2px) calc(8px + 2px) | calc(24px + 2px) calc(24px + 2px) calc(24px + 2px) calc(8px + calc(1px * 3)) | calc(24px + 2px) calc(24px + 2px) calc(24px + calc(1px * 3)) calc(4px + 2px) | calc(24px + 2px) calc(24p
+--message-bar-background-color  [3 CCSS files]
+   - 
+   + light-dark(var(--color-violet-desaturated-10), var(--color-violet-desaturated-80))
+   resolved - 
+   resolved + light-dark(#E7E1F8, #281D44) | light-dark(#E7E1F8, #281d44) | light-dark(#e7e1f8, #281D44) | light-dark(#e7e1f8, #281d44)
+   (only new values: probably a new context such as a new page, theme or window type)
+--sidebar-launcher-border  [1 CCSS files]
+   - 
+   + 0.01px solid var(--sidebar-border-color) | var(--border-width) solid var(--chrome-content-separator-color) | var(--border-width) solid var(--sidebar-border-color)
+   resolved - 
+   resolved + 0.01px solid -moz-sidebarborder | 0.01px solid CanvasText | 0.01px solid light-dark( color-mix(in srgb, currentColor 10%, #2b2a33), color-mix(in srgb, currentColor 6%, #2b2a33) ) | 0.01px solid light-dark( color-mix(in srgb, currentColor 10%, #2b2a33), color-mix(in srgb, currentColor 6%, #f9f9fb) ) | 0.01px solid light-dark( color-mix(in srgb, currentColor 10%, #2b2a33), color-mix(in srgb, current
+   (only new values: probably a new context such as a new page, theme or window type)
+--tab-padding-block-start  [2 CCSS files]
+   - 
+   + max(var(--space-xsmall), var(--tab-close-button-overhang))
+   resolved - 
+   resolved + max(0.25rem, calc(2px + 1px)) | max(0.25rem, calc(3px + 1px)) | max(4px, calc(2px + 1px)) | max(4px, calc(3px + 1px))
+   (only new values: probably a new context such as a new page, theme or window type)

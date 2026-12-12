@@ -1,0 +1,34 @@
+## identifiers that vanished entirely (ccss_hits)
+## #id / .class gone as that kind (word may survive)
+#ai-window-toggle 2 ['css/generalui/nova_classic_appearance.css', 'css/generalui/nova_classic_appearance_extra.css']
+## var() used by CCSS whose definition is gone
+## variables CCSS overrides that Firefox stopped reading
+## [attr="true"] selectors vs toggleAttribute
+## #id/.class newly hidden by Firefox's own CSS (display: none)
+.logo-and-wordmark 1 ['css/generalui/nova_classic_appearance_content.css']
+    hidden by browser/extensions/newtab/css/activity-stream.css: .activity-stream .fixed-search .search-wrapper .logo-and-wordmark
+    hidden by browser/extensions/newtab/css/nova/activity-stream.css: .activity-stream .fixed-search .search-wrapper .logo-and-wordmark
+## layout declarations (position/overflow/display/contain/box-sizing) changed for #id/.class CCSS uses
+.icon 2 ['css/aboutnewtab/dark_appearance.css', 'css/generalui/notification_old_size.css']
+   + display: inline-table
+.logo-and-wordmark 1 ['css/generalui/nova_classic_appearance_content.css']
+   + display: none
+   + position: absolute
+.meta 2 ['css/aboutlogins/aboutlogins_alternative_appearance.css', 'css/aboutlogins/aboutlogins_alternative_appearance_aero.css']
+   + display: contents
+.search-inner-wrapper 1 ['css/generalui/nova_classic_appearance_content_extra.css']
+   + position: relative
+.search-wrapper 1 ['css/aboutnewtab/dark_appearance.css']
+   + display: flex
+   + display: grid
+   + position: fixed
+   + position: sticky
+.searchmode-switcher-close 1 ['css/generalui/nova_classic_appearance.css']
+   - display: revert
+.tab-group-editor-swatches 2 ['css/generalui/nova_classic_appearance.css', 'css/generalui/nova_classic_appearance_extra.css']
+   - display: flex
+   + display: block
+.toggle-button 1 ['css/generalui/nova_classic_appearance_content.css']
+   + display: block
+.wordmark 1 ['css/generalui/nova_classic_appearance_content.css']
+   + display: block

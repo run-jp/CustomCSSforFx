@@ -1,0 +1,13 @@
+# sidebar.updatedBookmarks.enabled
+## files mentioning it (3)
+   browser/app/profile/firefox.js
+   browser/components/extensions/parent/ext-menus.js
+   browser/components/sidebar/browser-sidebar.js
+## CSS, pref on: 0 identifiers, 0 used by CCSS
+## CSS, pref off: 0 identifiers, 0 used by CCSS
+## CSS, either way (another condition decides): 0 identifiers, 0 used by CCSS
+## JS in those files: 2 identifiers, 1 used by CCSS
+   #sidebar-switcher-target                      css/generalui/sidebar_appearance_dark.css css/generalui/sidebar_appearance_dark_v2.css css/generalui/sidebar_appearance_grey.css css/generalui/sidebar_appearance_grey_v2.css …+1
+## identifiers only on the pref-on side or in its JS that CCSS does not use (1):
+   #placesContext
+
