@@ -490,8 +490,8 @@ toolbarbutton.subviewbutton:not(.subviewbutton-iconic, .bookmark-item, .toolbarb
    not in the collapsed vertical tab strip),
    and the tab is as tall as the other tabs */
 #tabbrowser-tabs tab-split-view-wrapper .tabbrowser-tab {
-  margin-block: 0 !important;
-  padding-block: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
 
   > .tab-stack {
     padding-inline: 0 !important;
