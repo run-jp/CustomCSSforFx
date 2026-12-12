@@ -13,6 +13,9 @@ toolbarbutton.bookmark-item:not(.subviewbutton) {
   margin: 2px !important;
   padding-inline: 4px !important;
 }
+:root[uidensity="compact"] toolbarbutton.bookmark-item:not(.subviewbutton) {
+  margin-inline: 1px !important;
+}
 #personal-toolbar-empty-description {
   margin: 2px !important;
 }

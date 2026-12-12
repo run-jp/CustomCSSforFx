@@ -2,6 +2,9 @@
 /* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
 /****************************************************************************************/
 
+@namespace html url("http://www.w3.org/1999/xhtml");
+@namespace xul url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");
+
 /* Firefox with browser.nova.enabled = true: the parts of the look without Nova that
    nova_classic_appearance.css (generated) cannot give back; at the end, the parts that later
    versions changed also without Nova. */
