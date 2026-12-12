@@ -1,0 +1,34 @@
+{
+  "case": "bare",
+  "why": "Every option off: only the config variables, the base rules and the Nova modules. Shows what CCSS itself changes.",
+  "rev": "firefox-161-2026-12-11",
+  "commit": "51061bb",
+  "firefox": "161.0.1",
+  "options": [
+    "disable all: 29"
+  ],
+  "scenes": [
+    "toolbox",
+    "window",
+    "appmenu",
+    "urlbar",
+    "pagecontext",
+    "tabcontext",
+    "menubar",
+    "sidebar",
+    "securepage"
+  ],
+  "failed": [],
+  "files": [
+    "toolbox.png",
+    "window.png",
+    "appmenu.png",
+    "urlbar.png",
+    "pagecontext.png",
+    "tabcontext.png",
+    "menubar.png",
+    "sidebar.png",
+    "securepage.png"
+  ],
+  "time": "2026-12-12T08:33:35"
+}

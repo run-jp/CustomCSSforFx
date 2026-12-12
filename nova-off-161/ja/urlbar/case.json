@@ -1,0 +1,40 @@
+{
+  "case": "urlbar",
+  "why": "Address bar and its result list: Firefox rebuilds this part often (megabar, new result rows).",
+  "rev": "firefox-161-2026-12-11",
+  "commit": "51061bb",
+  "firefox": "161.0.1",
+  "options": [
+    "disable ac_popup_megabar_title_and_url_50percent_width (userChrome.css)",
+    "disable ac_popup_megabar_compact_results (userChrome.css)",
+    "enable identitybox_colors (userChrome.css)",
+    "enable locationbar/icons_colorized (userChrome.css)",
+    "enable urlbar_border_roundness (userChrome.css)",
+    "enable ac_popup_megabar_title_and_url_two_lines (userChrome.css)",
+    "enable ac_popup_megabar_result_separator (userChrome.css)"
+  ],
+  "scenes": [
+    "toolbox",
+    "window",
+    "appmenu",
+    "urlbar",
+    "pagecontext",
+    "tabcontext",
+    "menubar",
+    "sidebar",
+    "securepage"
+  ],
+  "failed": [],
+  "files": [
+    "toolbox.png",
+    "window.png",
+    "appmenu.png",
+    "urlbar.png",
+    "pagecontext.png",
+    "tabcontext.png",
+    "menubar.png",
+    "sidebar.png",
+    "securepage.png"
+  ],
+  "time": "2026-12-12T08:45:35"
+}

@@ -1,0 +1,38 @@
+{
+  "case": "sidebar-bars",
+  "why": "Sidebar, find bar on top and the bookmarks toolbar moved to the bottom: the content-area layout files.",
+  "rev": "firefox-161-2026-12-11",
+  "commit": "51061bb",
+  "firefox": "161.0.1",
+  "options": [
+    "enable sidebar_header_icons_colorized (userChrome.css)",
+    "enable sidebar_items_compact (userChrome.css)",
+    "enable findbar_on_top (userChrome.css)",
+    "enable addonbar_move_bookmarks_toolbar_to_bottom (userChrome.css)",
+    "enable bookmarks_toolbar_multiple_lines (userChrome.css)"
+  ],
+  "scenes": [
+    "toolbox",
+    "window",
+    "appmenu",
+    "urlbar",
+    "pagecontext",
+    "tabcontext",
+    "menubar",
+    "sidebar",
+    "securepage"
+  ],
+  "failed": [],
+  "files": [
+    "toolbox.png",
+    "window.png",
+    "appmenu.png",
+    "urlbar.png",
+    "pagecontext.png",
+    "tabcontext.png",
+    "menubar.png",
+    "sidebar.png",
+    "securepage.png"
+  ],
+  "time": "2026-12-12T08:45:56"
+}

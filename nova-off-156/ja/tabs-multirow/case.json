@@ -1,0 +1,34 @@
+{
+  "case": "tabs-multirow",
+  "why": "Several rows of tabs: one of the most requested options, and it reaches into the tab strip internals.",
+  "rev": "firefox-156-2026-12-08",
+  "commit": "da5ca49",
+  "firefox": "156.0.1",
+  "options": [
+    "enable tabs_multiple_lines (userChrome.css)"
+  ],
+  "scenes": [
+    "toolbox",
+    "window",
+    "appmenu",
+    "urlbar",
+    "pagecontext",
+    "tabcontext",
+    "menubar",
+    "sidebar",
+    "securepage"
+  ],
+  "failed": [],
+  "files": [
+    "toolbox.png",
+    "window.png",
+    "appmenu.png",
+    "urlbar.png",
+    "pagecontext.png",
+    "tabcontext.png",
+    "menubar.png",
+    "sidebar.png",
+    "securepage.png"
+  ],
+  "time": "2026-12-12T09:04:53"
+}

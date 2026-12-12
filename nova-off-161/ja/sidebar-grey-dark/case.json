@@ -1,0 +1,18 @@
+{
+  "case": "sidebar-grey-dark",
+  "why": "A light sidebar option with the built-in Dark theme: the panels must follow the option, not the theme.",
+  "rev": "firefox-161-2026-12-11",
+  "commit": "51061bb",
+  "firefox": "161.0.1",
+  "options": [
+    "enable sidebar_appearance_grey (userChrome.css)"
+  ],
+  "scenes": [
+    "sidebar"
+  ],
+  "failed": [],
+  "files": [
+    "sidebar.png"
+  ],
+  "time": "2026-12-12T08:46:06"
+}

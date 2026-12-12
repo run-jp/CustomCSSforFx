@@ -1,0 +1,46 @@
+{
+  "case": "menus",
+  "why": "Menu bar shown, compact menus and a different context menu style: menus are restyled by many files.",
+  "rev": "firefox-156-2026-12-08",
+  "commit": "da5ca49",
+  "firefox": "156.0.1",
+  "options": [
+    "disable context_bfrsb_labels_without_icons (userChrome.css)",
+    "enable popup_compact_menus (userChrome.css)",
+    "enable context_bfrsb_labels_with_icons (userChrome.css)",
+    "enable menubar_color (userChrome.css)"
+  ],
+  "scenes": [
+    "toolbox",
+    "window",
+    "appmenu",
+    "urlbar",
+    "pagecontext",
+    "tabcontext",
+    "menubar",
+    "sidebar",
+    "securepage",
+    "bmmenu",
+    "appmenusub",
+    "bmfolders"
+  ],
+  "failed": [],
+  "files": [
+    "toolbox.png",
+    "window.png",
+    "appmenu.png",
+    "urlbar.png",
+    "pagecontext.png",
+    "tabcontext.png",
+    "menubar.png",
+    "sidebar.png",
+    "securepage.png",
+    "bmmenu.png",
+    "appmenu-bookmarks.png",
+    "appmenu-history.png",
+    "appmenu-moretools.png",
+    "bmfolder-toolbar.png",
+    "bmmenu-toolbarsub.png"
+  ],
+  "time": "2026-12-12T08:56:30"
+}

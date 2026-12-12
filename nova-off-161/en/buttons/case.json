@@ -1,0 +1,37 @@
+{
+  "case": "buttons",
+  "why": "Text under icons, joined back/forward button and a custom icon set: the toolbar button files.",
+  "rev": "firefox-161-2026-12-11",
+  "commit": "51061bb",
+  "firefox": "161.0.1",
+  "options": [
+    "disable buttons_on_navbar_classic_appearance (userChrome.css)",
+    "enable toolbar_mode_icons_and_text (userChrome.css)",
+    "enable custom_backforward_connected_to_location_bar (userChrome.css)",
+    "enable icons_custom_icons_fx3 (userChrome.css)"
+  ],
+  "scenes": [
+    "toolbox",
+    "window",
+    "appmenu",
+    "urlbar",
+    "pagecontext",
+    "tabcontext",
+    "menubar",
+    "sidebar",
+    "securepage"
+  ],
+  "failed": [],
+  "files": [
+    "toolbox.png",
+    "window.png",
+    "appmenu.png",
+    "urlbar.png",
+    "pagecontext.png",
+    "tabcontext.png",
+    "menubar.png",
+    "sidebar.png",
+    "securepage.png"
+  ],
+  "time": "2026-12-12T08:36:20"
+}

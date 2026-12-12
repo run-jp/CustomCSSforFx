@@ -1,0 +1,37 @@
+{
+  "case": "tabs-photon",
+  "why": "Firefox-style tabs instead of the classic squared ones; the tab-style files break most often.",
+  "rev": "firefox-161-2026-12-11",
+  "commit": "51061bb",
+  "firefox": "161.0.1",
+  "options": [
+    "disable classic_squared_tabs (userChrome.css)",
+    "disable tab_close_always_visible (userChrome.css)",
+    "enable default_tabs_photon (userChrome.css)",
+    "enable tab_close_show_on_hover_only (userChrome.css)"
+  ],
+  "scenes": [
+    "toolbox",
+    "window",
+    "appmenu",
+    "urlbar",
+    "pagecontext",
+    "tabcontext",
+    "menubar",
+    "sidebar",
+    "securepage"
+  ],
+  "failed": [],
+  "files": [
+    "toolbox.png",
+    "window.png",
+    "appmenu.png",
+    "urlbar.png",
+    "pagecontext.png",
+    "tabcontext.png",
+    "menubar.png",
+    "sidebar.png",
+    "securepage.png"
+  ],
+  "time": "2026-12-12T08:42:48"
+}

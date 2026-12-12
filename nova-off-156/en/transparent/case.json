@@ -1,0 +1,38 @@
+{
+  "case": "transparent",
+  "why": "Semi-transparent color preset with colored top toolbars and tabs: the color variables reach most of the UI.",
+  "rev": "firefox-156-2026-12-08",
+  "commit": "da5ca49",
+  "firefox": "156.0.1",
+  "options": [
+    "disable config/color_variables (userChrome.css)",
+    "disable classic_squared_tabs (userChrome.css)",
+    "enable config/color_variables_transparent (userChrome.css)",
+    "enable top_toolbar_colors_tabs_on_top (userChrome.css)",
+    "enable default_tabs_with_colors (userChrome.css)"
+  ],
+  "scenes": [
+    "toolbox",
+    "window",
+    "appmenu",
+    "urlbar",
+    "pagecontext",
+    "tabcontext",
+    "menubar",
+    "sidebar",
+    "securepage"
+  ],
+  "failed": [],
+  "files": [
+    "toolbox.png",
+    "window.png",
+    "appmenu.png",
+    "urlbar.png",
+    "pagecontext.png",
+    "tabcontext.png",
+    "menubar.png",
+    "sidebar.png",
+    "securepage.png"
+  ],
+  "time": "2026-12-12T08:59:21"
+}

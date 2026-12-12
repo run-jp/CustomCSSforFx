@@ -1,0 +1,32 @@
+{
+  "case": "tabs-vertical",
+  "why": "Vertical tabs in the sidebar: Firefox moves the tab strip and makes the toolbars below the title bar part of it.",
+  "rev": "firefox-156-2026-12-08",
+  "commit": "da5ca49",
+  "firefox": "156.0.1",
+  "options": [],
+  "scenes": [
+    "toolbox",
+    "window",
+    "appmenu",
+    "urlbar",
+    "pagecontext",
+    "tabcontext",
+    "menubar",
+    "sidebar",
+    "securepage"
+  ],
+  "failed": [],
+  "files": [
+    "toolbox.png",
+    "window.png",
+    "appmenu.png",
+    "urlbar.png",
+    "pagecontext.png",
+    "tabcontext.png",
+    "menubar.png",
+    "sidebar.png",
+    "securepage.png"
+  ],
+  "time": "2026-12-12T08:55:31"
+}

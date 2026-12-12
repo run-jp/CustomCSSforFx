@@ -1,0 +1,45 @@
+{
+  "case": "winclassic",
+  "why": "Windows Classic style toolbar buttons with the Firefox 4.5-era icon set: redraws every toolbar button.",
+  "rev": "firefox-161-2026-12-11",
+  "commit": "51061bb",
+  "firefox": "161.0.1",
+  "options": [
+    "disable buttons_on_navbar_classic_appearance (userChrome.css)",
+    "enable buttons_on_navbar_windows_classic_theme_appearance (userChrome.css)",
+    "enable icons_custom_icons_fx45 (userChrome.css)"
+  ],
+  "scenes": [
+    "toolbox",
+    "window",
+    "appmenu",
+    "urlbar",
+    "pagecontext",
+    "tabcontext",
+    "menubar",
+    "sidebar",
+    "securepage",
+    "bmmenu",
+    "appmenusub",
+    "bmfolders"
+  ],
+  "failed": [],
+  "files": [
+    "toolbox.png",
+    "window.png",
+    "appmenu.png",
+    "urlbar.png",
+    "pagecontext.png",
+    "tabcontext.png",
+    "menubar.png",
+    "sidebar.png",
+    "securepage.png",
+    "bmmenu.png",
+    "appmenu-bookmarks.png",
+    "appmenu-history.png",
+    "appmenu-moretools.png",
+    "bmfolder-toolbar.png",
+    "bmmenu-toolbarsub.png"
+  ],
+  "time": "2026-12-12T08:38:25"
+}
