@@ -25,7 +25,7 @@
   min-height: 0 !important;
   height: var(--tab_below_main_content_toolbar_height) !important;
   max-height: unset !important;
-  border-top: 1px solid ThreeDShadow !important;
+  border-top: 1px solid light-dark(ThreeDShadow, #8f8f9d) !important; /* the dark ThreeDShadow of Firefox 156 */
 }
 
 #tabbrowser-tabs {
