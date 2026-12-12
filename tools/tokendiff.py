@@ -1,6 +1,6 @@
 # usage: tokendiff.py <old Firefox tree> <new Firefox tree>
-# Lists the design tokens (toolkit/themes/shared/design-system/dist/tokens-*.css) whose value
-# changed, keyed by file, enclosing @layer/@media/selector blocks and name. A token whose value
+# Lists the design tokens (toolkit/themes/shared/design-system/dist/tokens-*.css and the token
+# files of components and areas, *.tokens.css under browser/ and toolkit/) whose value changed, keyed by file, enclosing @layer/@media/selector blocks and name. A token whose value
 # changes outside the Nova blocks (-moz-pref("browser.nova.enabled")) changes the look with Nova
 # off too, so the Nova modules do not restore it: decide in Firefox whether a default module must
 # keep the old value. Changes inside the Nova blocks are listed apart (the Nova modules follow them).
@@ -27,12 +27,16 @@ def parse(path):
     return out
 def files(tree):
     d=os.path.join(tree,D)
-    return sorted(f for f in os.listdir(d) if f.startswith('tokens-') and f.endswith('.css')) if os.path.isdir(d) else []
+    out=[D+'/'+f for f in os.listdir(d) if f.startswith('tokens-') and f.endswith('.css')] if os.path.isdir(d) else []
+    for top in ('browser','toolkit'):
+        for dp,dn,fn in os.walk(os.path.join(tree,top)):
+            out+=[os.path.relpath(os.path.join(dp,f),tree).replace(os.sep,'/') for f in fn if f.endswith('.tokens.css')]
+    return sorted(set(out))
 old,new=sys.argv[1],sys.argv[2]
 rows=[]
 for f in sorted(set(files(old))|set(files(new))):
-    a=parse(os.path.join(old,D,f)) if os.path.exists(os.path.join(old,D,f)) else {}
-    b=parse(os.path.join(new,D,f)) if os.path.exists(os.path.join(new,D,f)) else {}
+    a=parse(os.path.join(old,f)) if os.path.exists(os.path.join(old,f)) else {}
+    b=parse(os.path.join(new,f)) if os.path.exists(os.path.join(new,f)) else {}
     for k in sorted(set(a)&set(b)):
         if a[k]!=b[k]:
             rows.append(('browser.nova.enabled' in k[0],f,k[0],k[1],a[k],b[k]))
