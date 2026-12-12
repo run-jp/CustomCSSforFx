@@ -610,6 +610,12 @@ link[href$="/infobar.css"] ~ .container {
 
 /* Firefox 156 sizes of the declarations whose fixed values later versions replaced by design
    tokens (written by tools/pxkeep.py: do not edit between begin and end) */
+/* split view tabs in the collapsed vertical tab strip with compact density: in the middle of the strip,
+   which keeps its width (28px tabs + 2 * 7px) */
+:where(:root[uidensity="compact"] #tabbrowser-tabs[orient="vertical"]:not([expanded]) tab-split-view-wrapper) {
+  --tab-margin-inline-inner: 9px !important;
+}
+
 /* the sidebar's header has the text color of the window (with the new sidebar only its content has the
    sidebar's color) */
 @media -moz-pref("browser.nova.enabled") and -moz-pref("sidebar.revamp") {
