@@ -111,6 +111,26 @@ def tokens(tree):
     return vals
 
 
+THEMES = ('browser/themes', 'toolkit/themes')
+_DEFS = {}
+
+
+def tree_defs(tree):
+    """{variable: value} of every style sheet of the Windows and shared themes (Windows first)"""
+    if tree not in _DEFS:
+        vals = {}
+        for top in THEMES:
+            for sub in ('windows', 'shared'):
+                for d, _, fs in os.walk(os.path.join(tree, top, sub)):
+                    for f in sorted(fs):
+                        if f.endswith('.css'):
+                            text = strip(open(os.path.join(d, f), encoding='utf-8').read())
+                            for m in re.finditer(r'(--[\w-]+)\s*:\s*([^;{}]+);', text):
+                                vals.setdefault(m.group(1), ' '.join(m.group(2).split()))
+        _DEFS[tree] = vals
+    return _DEFS[tree]
+
+
 def size(val, toks, root, depth=0):
     """the value with variables resolved, rem turned into px and calc() of px worked out"""
     if depth > 8:
@@ -254,9 +274,12 @@ def keep(old, new, f, root):
                     out.append((conds, sel, prop, vo, vn))
             continue
         vo = vo.replace('!important', '').strip()
-        for _ in range(4):  # variables the new style sheet no longer defines
+        go, gn = tree_defs(old), tree_defs(new)
+        for _ in range(4):  # variables the new style sheet (or, for another sheet's, no theme) defines
             vo = re.sub(r'var\((--[\w-]+)\)', lambda m: do[m.group(1)]
-                        if m.group(1) in do and m.group(1) not in dn and m.group(1) not in tn else m.group(0), vo)
+                        if m.group(1) in do and m.group(1) not in dn and m.group(1) not in tn
+                        else go[m.group(1)] if m.group(1) not in do and m.group(1) in go and m.group(1) not in gn
+                        else m.group(0), vo)
         a, b = size(vo, {**do, **to}, root), size(vn, {**dn, **tn}, root)
         if a == b or numbers(a) == numbers(b) or re.fullmatch(r'var\(--[\w-]+\)', a):  # (a variable: unknown)
             continue
