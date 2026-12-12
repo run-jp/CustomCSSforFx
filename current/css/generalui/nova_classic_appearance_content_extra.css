@@ -545,6 +545,10 @@
   message-bar-stack {
     margin-block-start: 0 !important;
   }
+  /* the card for an empty list, which only Nova shows, keeps its distance from the search bar */
+  #empty-addons-promo {
+    margin-block-start: 15px !important;
+  }
 }
 
 /* private windows: the page without the picture of Nova, its contents in the middle and the
