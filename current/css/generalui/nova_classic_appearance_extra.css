@@ -939,8 +939,21 @@ link[href$="/infobar.css"] ~ .container {
     padding: var(--space-small) !important;
     border-radius: var(--border-radius-small) !important;
   }
+  .panel {
+    font-family: sans-serif !important;
+  }
   #playbackRateSettings .panel-controls-box {
-    padding: 0 8px !important;
+    padding: 0 !important;
+  }
+  #settings .panel-controls-box {
+    min-width: 154px !important;
+    padding: 16px 16px 18px !important;
+  }
+  .grey-line {
+    margin: 15px -8px !important;
+  }
+  .font-size-selection {
+    --space-large: 16px !important;
   }
   .playback-rate-header {
     padding: 10px 8px 0 !important;
@@ -950,8 +963,9 @@ link[href$="/infobar.css"] ~ .container {
     font-weight: var(--font-weight-semibold) !important;
   }
   #playback-rate-slider {
+    width: calc(100% - 16px) !important;
     padding: 0 !important;
-    margin: 12px 8px 4px !important;
+    margin: 19px 8px 14px !important;
   }
   .playback-rate-presets {
     padding: 6px 8px 12px !important;
