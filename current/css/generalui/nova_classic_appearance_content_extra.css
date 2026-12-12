@@ -513,6 +513,37 @@
   }
 }
 
+/* private windows: the page without the picture of Nova, its contents in the middle and the
+   information box with its heading, as wide as the search field */
+@-moz-document url-prefix("about:privatebrowsing") {
+  html.private body::before {
+    content: none !important;
+  }
+  html.private .container {
+    display: block !important;
+    flex: 0 1 auto !important;
+  }
+  html.private .info {
+    text-align: start !important;
+  }
+  #info-title[hidden]:has(+ #info-body:not([hidden])) {
+    display: block !important;
+  }
+  html.private .info #private-browsing-myths:not([hidden]) {
+    display: inline !important;
+    margin-block-start: 0 !important;
+  }
+  @media not (prefers-contrast) {
+    html.private {
+      color: #fbfbfe !important;
+    }
+    html.private .info,
+    html.private .info #private-browsing-myths {
+      color: inherit !important;
+    }
+  }
+}
+
 /* private windows: the light banner and the cyan promotion button of Firefox 156 */
 @-moz-document url-prefix("about:privatebrowsing") {
   @media not ((forced-colors) or (prefers-contrast)) {
