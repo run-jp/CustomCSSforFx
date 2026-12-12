@@ -116,6 +116,25 @@
   }
 }
 
+/* PDF viewer (the root of viewer.html has mozdisallowselectionprint): the dialogs, which
+   viewer.css styles without Nova with a rule for every dialog, and the groups of the secondary
+   menu, which Nova turns into display: contents */
+@media -moz-pref("browser.nova.enabled") {
+  @media -moz-pref("pdfjs.enableNova") {
+    :root[mozdisallowselectionprint] dialog:not(.dialog) {
+      background-color: var(--doorhanger-bg-color) !important;
+      border: 1px solid rgb(0 0 0 / 0.5) !important;
+      border-spacing: 4px !important;
+      box-shadow: 0 1px 4px rgb(0 0 0 / 0.3) !important;
+      font-size: 12px !important;
+      line-height: 14px !important;
+    }
+    :root[mozdisallowselectionprint] #secondaryToolbarButtonContainer > [role="radiogroup"] {
+      display: revert !important;
+    }
+  }
+}
+
 /* Firefox 156 sizes of the declarations whose fixed values later versions replaced by design
    tokens (written by tools/pxkeep.py: do not edit between begin and end) */
 /* pxkeep.py: begin */
