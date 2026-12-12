@@ -620,11 +620,93 @@ link[href$="/infobar.css"] ~ .container {
   --tab-margin-inline-inner: 9px !important;
 }
 
-/* the sidebar's header has the text color of the window (with the new sidebar only its content has the
-   sidebar's color) */
+/* new sidebar: the header is one box with the panel below it, as in Firefox 156, where it was a part
+   of the panel's page: colors of the panel, its border line and shadow around both, no space below
+   the heading (the pages have theirs) */
 @media -moz-pref("browser.nova.enabled") and -moz-pref("sidebar.revamp") {
   :where(#sidebar-box) {
     color: inherit !important;
+  }
+  :where(#sidebar-panel-header) {
+    padding-block-end: 0 !important;
+    background-color: var(--sidebar-background-color) !important;
+    color: var(--sidebar-text-color) !important;
+    border-start-start-radius: var(--border-radius-medium) !important;
+    border-start-end-radius: var(--border-radius-medium) !important;
+    outline: 0.5px solid var(--sidebar-border-color) !important;
+    box-shadow: var(--content-area-shadow) !important;
+    clip-path: inset(-20px -20px 0 -20px) !important;
+  }
+  /* the close button: a button background, except in the bookmarks panel */
+  :where(#sidebar-box:not([sidebarcommand="viewBookmarksSidebar"]) > #sidebar-panel-header) {
+    --button-background-color-ghost: light-dark(rgba(207, 207, 216, 0.33), rgba(0, 0, 0, 0.33)) !important;
+    --button-background-color-ghost-hover: light-dark(rgba(207, 207, 216, 0.66), rgba(207, 207, 216, 0.2)) !important;
+    --button-background-color-ghost-active: light-dark(rgb(207, 207, 216), rgba(207, 207, 216, 0.4)) !important;
+    --button-text-color-ghost: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+    --button-text-color-ghost-hover: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+    --button-text-color-ghost-active: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+  }
+  /* extensions */
+  :where(#sidebar-box[sidebarcommand$="-sidebar-action"] > #sidebar-panel-header) {
+    --sidebar-panel-header-heading-margin-block: 0px !important;
+    color: light-dark(#000, rgb(251, 251, 254)) !important;
+    padding-block: 0 calc(var(--space-small) + var(--space-large)) !important;
+  }
+  /* passwords: the colors of the page */
+  :where(#sidebar-box[sidebarcommand="viewCPMSidebar"] > #sidebar-panel-header) {
+    --button-background-color-ghost: color-mix(in srgb, currentColor 7%, transparent) !important;
+    --button-background-color-ghost-hover: color-mix(in srgb, currentColor 14%, transparent) !important;
+    --button-background-color-ghost-active: color-mix(in srgb, currentColor 21%, transparent) !important;
+    background-color: light-dark(#f9f9fb, rgb(43, 42, 51)) !important;
+    color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+  }
+  :where(#sidebar-panel-header:not([panel-has-custom-header]) + .sidebar-browser-stack > #sidebar) {
+    border-start-start-radius: 0 !important;
+    border-start-end-radius: 0 !important;
+    clip-path: inset(0 -20px -20px -20px) !important;
+  }
+  @media -moz-pref("sidebar.visibility", "hide-launcher") {
+    :where(#sidebar-panel-header + .sidebar-browser-stack > #sidebar) {
+      border-start-start-radius: 0 !important;
+      border-start-end-radius: 0 !important;
+      clip-path: inset(0 -20px -20px -20px) !important;
+    }
+  }
+  @media -moz-pref("sidebar.visibility", "expand-on-hover") {
+    :where(#sidebar-panel-header) {
+      margin-block-start: 1px !important;
+      outline-offset: -0.1px !important;
+      box-shadow: none !important;
+    }
+    :where(#sidebar-panel-header:not([panel-has-custom-header]) + .sidebar-browser-stack > #sidebar) {
+      margin-block-start: 0 !important;
+    }
+  }
+}
+@media -moz-pref("browser.nova.enabled") {
+  @-moz-document url-prefix("chrome://browser/content/sidebar/") {
+    :where(.sidebar-panel) {
+      padding-block-start: var(--space-small) !important;
+    }
+  }
+  @-moz-document url-prefix("chrome://browser/content/sidebar/sidebar-customize.html") {
+    :where(.sidebar-panel) {
+      padding-block-start: calc(var(--space-small) + var(--space-large) + var(--space-medium)) !important;
+    }
+    :where(moz-checkbox:not(moz-checkbox > moz-checkbox:last-of-type)) {
+      padding-block: var(--space-medium) !important;
+    }
+  }
+  @-moz-document url("chrome://global/content/megalist/megalist.html") {
+    :where(:root) {
+      color: var(--text-color) !important;
+    }
+    :where(body) {
+      background-color: var(--toolbar-background-color) !important;
+    }
+    :where(.container) {
+      padding: calc(var(--space-small) + var(--space-large)) 0 var(--space-large) !important;
+    }
   }
 }
 

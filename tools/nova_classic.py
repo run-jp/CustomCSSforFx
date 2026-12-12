@@ -262,7 +262,14 @@ def documents(tree, target):
                   and not PAGE.search(p) and not SHADOW.search(p)]
         return [(None, [SHARED, PLATFORM] + widgets + window),
                 ('url-prefix("chrome://browser/content/sidebar/")',
-                 [SHARED, PLATFORM] + widgets + [p for p in files if SIDEBAR.search(p)])]
+                 [SHARED, PLATFORM] + widgets + [p for p in files if SIDEBAR.search(p)]),
+                # sidebar panels that are pages of other parts (passwords, AI chatbot, page assist):
+                # the common style sheet of the sidebar pages and in-content/common.css
+                ('url("chrome://global/content/megalist/megalist.html"), '
+                 'url("chrome://browser/content/genai/chat.html"), '
+                 'url("chrome://browser/content/genai/pageAssist.html")',
+                 [SHARED, BRAND] + widgets + [p for p in files if p.startswith('toolkit/themes/shared/in-content/')]
+                 + ['browser/components/sidebar/sidebar.css'])]
     # pages: in-content/common.css (tokens-brand.css); about:preferences also global.css first
     incontent = [p for p in files if p.startswith('toolkit/themes/shared/in-content/')]
     brand = [SHARED, BRAND] + widgets + incontent
