@@ -1,73 +1,86 @@
 # Firefox 161 → 162
 
-手順書 `docs/agent-procedure.ja.md` で進めている。調査(セッション 1)と修正の途中(セッション 2)まで。ブランチ `fix162`(push していない)。続きは末尾の「引き継ぎ」。
+手順書 `docs/agent-procedure.ja.md` で進めている。調査と修正まで済んだ。ブランチ `fix162`(push していない)。リリースの準備は末尾の「引き継ぎ」。
 
 A = Firefox 161.0.1 + `firefox-161-2026-12-11`(`51061bbf`)、B = Firefox 162.0 + 同じタグ。162 は `browser.nova.enabled` がロックされているので、撮影は Nova の既定(Nova 有効)だけ。撮影は作業フォルダーの `run-162`(`a-en`、`a-ja`、`b-en`、`b-ja`、`report-ab-*`、156 の基準との比較 `report-156-on-*`、`suite/`、`sweep-b-*`、`chromeurls.txt`、`probe-a.json` / `probe-b.json`、`nova-scenes-on-h.txt` / `-v.txt`、`urlrows/`、optcheck 2/4 の `opt-b.json`、PDF の表示 `pdf/`、コンテナーの設定 `containers/`、rem の確認 `rem/`)。静的チェックは `.work/out/firefox-162`、Nova のモジュールの作り直しの試しは `.work/out/nova-162`。
 
 ## 結論
 
-- **確定**
-  1. **Nova のロック**:162 の `firefox.js` は `browser.nova.enabled` と `browser.newtabpage.activity-stream.nova.enabled` を `locked` で `true` にする。about:config では Nova 無効にできない。AutoConfig の `unlockPref` で外せる(確認用の Firefox だけで確認。外すと値はユーザーの設定に従う)。Nova 無効の CSS(`view-proton.css`、`-moz-pref("browser.nova.enabled")` の分岐 223 ファイル、`not` の分岐 53 ファイル)は残っている。CustomCSSforFx の Nova のモジュールは、すべての利用者で常に効く。
-  2. **検索バー `findbar_compact`(既定で無効)**:162 の `findbar.css` は `.findbar-container` の `height` を `min-height` にした。モジュールは `height: unset` だけなので、32px(コンパクトでは 28px)の最低の高さが残る。suite の `findbar`:開いた検索バーの高さ 22px → 29px。同じ型(`height` → `min-height`)の変更は 161 → 162 でこの 1 件だけ。`.findbar-container` に触れるモジュールは `findbar_compact` と `findbar_on_top` だけで、高さは前者だけ。
-  3. **分割表示の下の欄の名前の変更**:162 は `split-view-footer` を `address-footer` にした。`nova_classic_appearance_extra.css` の `split-view-footer` の規則(選択していない側の欄の位置)は当たらなくなった。`nova_uncovered.py` は 161 の 115 件 / 65 セレクター → 162 の 118 件 / 67 セレクターで、増えたのはこの `address-footer` の `inset-*` と `.split-view-panel.deck-selected::after` の `outline-offset`。ほかに `split-view-footer` を書いたモジュールはない。
-  4. **コンテナーの設定(持ち越し b)**:156 と比べた(`containers/ctn-page-*`、`ctn-dlg-*`)。
-     - 設定のページ(about:preferences#containers):一覧のアイコンが小さい。162 の `preferences.css` は Nova の分岐で `.containers-identity-item` に `--box-icon-padding` を足し、`moz-box-common.css` がアイコンの内側の余白にする。生成したモジュールは色(`--box-icon-start-fill`)だけ戻し、Nova だけの変数は戻さない。ページの上の「組織の管理」の欄と検索欄も 156 より上に詰まる(検索欄 y 115 → 88)。
-     - 編集の窓(`chrome://browser/content/preferences/dialogs/containers.xhtml`):色の見本が Nova の色(灰・水色・緑の色合いが違う)、ボタンが紫の丸い形、入力欄が丸い。生成したモジュールには `.container-editor` の規則があるのに効かない。設定のページの小窓は内容のドキュメント(content の docshell)なので `userChrome.css` が当たらず、`nova_classic_appearance_content.css` は `url-prefix("about:")` だけなので当たらない。同じ形の小窓は `preferences/dialogs/` に 17 個(`applicationManager`、`browserLanguages`、`colors`、`connection`、`containers`、`dohExceptions`、`fonts`、`languages`、`permissions`、`selectBookmark`、`siteContainer`、`siteDataRemoveSelected`、`siteDataSettings`、`sitePermissions`、`syncChooseWhatToSync`、`translations`、`vpnSiteRule`)。どれも Nova のトークンのまま(未撮影)。
-     - 162 でロボットのアイコン(`identity-icon-robot`)が増えた。156 にはない部品。
-  5. **156 の基準との違い(持ち越し c)**:162 の Nova 有効 + CustomCSSforFx を `baseline/nova-off-156` と比べた(`report-156-on-*`、`scenes-156-on-*.txt`、`probe-156-b.txt`)。161 の 7 つのうち:
-     - サイドバーの中身の左の余白 0 → 6px:**162 でなくなった**。162 の `sidebar.css` が隠したサイドバーの列の左の余白 0 を Nova の側に移し、Nova 有効では 0 になる(実機:`#sidebar` x 6 → 0、幅 334 → 340。156 と同じ)。
-     - アプリメニューの履歴のアイコンの色(灰色 → 黒)、検索エンジンのボタンの文字と枠の色、タブの一覧の見出し 10.8 → 12px、ログインの案内の間隔 8 → 6px、my-local-setup のブックマークの間隔、コンテナーのメニューのアイコンの位置とダウンロード完了の印の色:**162 でも残る**(値は 161 と同じ)。
-     - 162 で増えた違い:カスタマイズの画面(見出しの文字 15.6 → 17.6px、説明 13.2 → 13.6px、`#customization-header` 14.4 → 13.6px、下の欄の線の色、パレットの項目の薄さ 0.5 → 0.6、`#widget-overflow-fixed-list` の高さ 191 → 187px)。どれも `customizeMode.css` の px と数値をトークンにした変更で、Nova の分岐の外。ボタンの `moz-button` への置き換え(カスタマイズの「完了」「リセット」、ダウンロードのブロックの「許可」「削除」、プライベートの窓のダウンロードの欄のボタン、通知バーのボタン:高さ 30 → 24px)。
-  6. **トークンの値の変化**:`tab.tokens.css` のダークのタブグループの色(9 色すべて。たとえば青の背景 blue-10 → blue-30、文字 blue-60 → blue-90)が Nova の分岐の外で変わった。`tokendiff.py` は `tokens-*.css` だけを見るので出ない(ツールの抜け)。
+Nova がロックされたので、見た目の基準は Firefox 156.0.1(Nova 無効)だけになった。依頼者の判断は「156 との違いは全部戻す」。違いのうち CSS で戻せるものはすべて直した。
 
-- **疑い**
-  7. **px → rem**(`remtokens.py` 52 件):実機で確かめたもの:履歴の消去の窓(`sanitizeDialog_v2.css`)は 161 より小さい(余白 16 → 12px、項目の間 4 → 3px。窓が約 4px 低い)。データの取り込みの窓(`migration-wizard.css`)は 8px 低い(306 vs 314px。中身は `<migration-wizard>` の Shadow DOM)。拡張機能のパネル(`unified-extensions.css` 2 → 1.5px、4 → 3px)は `nova_scenes.js` の `ext` で 161 と同じ。about:privatebrowsing は差なし、about:sessionrestore は 108px の差(ボタンの文字)。UITour(案内のときだけ)、about:tabcrashed、blockedSite は測っていない。
-  8. **既定のファビコンの地球の絵**:162 のブックマークツールバーとタブの地球のアイコンの線が 161 より太い(`page-icon:` の既定の絵。CSS と `defaultFavicon.svg` は同じ)。原因は未確認。
-  9. **縦のタブ**:タブが `display: flex` → `grid`(`nova_scenes.js` の縦のタブの全場面、62 件)。位置と大きさは変わっていない。
-  10. **タブグループのパネル**:`#tabgroup-preview-panel` の `margin-left` −4px → 12px(位置は同じ)。色の見本は `moz-visual-picker` になり、Nova だけの `--visual-picker-item-border-radius` は戻らない(撮影の場面にない)。
-  11. **通知バー `notification_old_size`(既定で無効)**:`.notification-button` は `moz-button` の外側になった。`min-height` と文字の大きさが中のボタンに届くかは未確認。
-  12. **about:addons の文字の描き方**(ja の A/B だけ):左の欄とボタンの文字のにじみの方式が違う。en では出ない。描画の揺れの可能性。
+- **確定(直したもの)**
+  1. **Nova のロック**:162 の `firefox.js` は `browser.nova.enabled` と `browser.newtabpage.activity-stream.nova.enabled` を `locked` で `true` にする。about:config では Nova 無効にできない(AutoConfig の `unlockPref` で外せるが、確認用の Firefox だけで使う)。Nova のモジュールはすべての利用者で常に効く。
+  2. **検索バー `findbar_compact`**:`.findbar-container` の `height` が `min-height` になり、22px → 29px に伸びた(`ac4fb41e`)。
+  3. **分割表示**:下の欄の名前の変更(`split-view-footer` → `address-footer`)、タブの間隔と余白、折りたたんだ縦のタブでの位置(標準とコンパクト)(`ac4fb41e`、`df3225d1`、`f09a7734`、`b8b517e8`、`8cbaf7e7`)。
+  4. **設定の小窓(17 個)とコンテナーの設定**:`chrome://` の内容のドキュメントなので `userChrome.css` が当たらない。`nova_classic_appearance_content.css` を届かせた(`ac4fb41e`)。
+  5. **トークンになった固定の値**:px・数値・色がトークンに置き換わり、大きさや色が変わった宣言を `tools/pxkeep.py` で 156 の値に戻す(窓 96 件、ページ 61 件)。カスタマイズの画面、履歴の消去の窓、ダウンロードの欄の文字の大きさ(係数の変数がなくなった)、案内の吹き出しのボタンの色などを含む。
+  6. **タブグループの色**:`tab.tokens.css` のダークの 9 色が Nova の分岐の外で変わった。
+  7. **PDF の表示**:`viewer.css` の Nova の分岐を `nova_classic.py` で戻す(依頼者の判断「userContent で戻す」)(`c0c75022`〜`73a7c02a`)。
+  8. **履歴の消去の窓**:題名の中央寄せ、右上の閉じるボタン、赤い「削除」(依頼者の判断「3 点とも戻す」)。
+  9. **システムカラー**:`ButtonBorder` の線の色が明るい配色で rgb(143,143,157) → rgb(129,127,132)、暗い配色で rgb(148,146,151)。`ThreeDShadow` など 3 つは暗い配色だけ変わる。利用者のスタイルでは定義し直せないので、使っている宣言を `tools/syscolors.py` で書き直し、要素名だけの規則と変数は手で書いた(`ae9536a0`、`dca78b46`、`283778a4`)。履歴、ページの情報、Firefox について、ブックマーク、履歴の消去、ファイルを開く窓の枠に出ていた。
+  10. **展開した縦のタブ**(157 から。これまで比べていなかった):タブの高さが 2px 低い(`contain-intrinsic-block-size` が文字の余白を含まない。`classic_squared_tabs` と `_australized`)、「新しいタブ」の文字の色(`e2b4852a`、`25429cbe`)。
+  11. **無効なボタン**:ブックマーク、サイドバーの見出し、履歴の窓のボタンが、灰色の文字から薄さ 0.5 になった(`toolbarbutton.css`)(`a4cd3efa`、`d3f05896`)。
+  12. **履歴の窓の検索欄**(暗い配色の背景、枠の濃さ)、**ドロップダウンの枠**(`menulist` が Nova の `--select-border-color` を使う。ブックマークの保存先の欄)(`a4cd3efa`)。
+  13. **サイドバーの見出しの文字の色**(暗い配色で rgb の差 2)(`cff82e8e`)。
+  14. **コンパクトのブックマークバー**:ブックマークの左右の間隔が 1px でなく 2px になっていた。Firefox の変化ではなく、`bookmarks_toolbar_old_height`(160 で足した規則)と `pxkeep.py` の規則が、コンパクトの規則(`margin-inline: 1px`)に勝っていた(`3bc23e44`、`f0081a86`)。
+  15. **明るい文字の暗いテーマの `custom_tab_color_settings`**:背景のタブの文字が読めなかった(1.35:1。161 でも同じ)(`ac4fb41e`)。
+  16. `tabs_below_main_content` の暗い配色の線の色(`f29f41ab`)。
+  17. **サイドバーのパネル**:160 から見出しがパネルのページの外(窓の側)にあり、枠・背景が見出しを含まず、検索欄が 12px 低かった。見出しを枠の中に戻し、履歴・同期タブ・カスタマイズ・パスワード・拡張機能のパネルの余白、閉じるボタンの地の色も 156 と同じにした。パスワード・AI チャットボット・ページの補助のパネルは、Nova の値を戻す規則が当たっていなかった(`nova_classic.py` の対象に足した)(`2c534dda`)。
+  18. **アイコンの差し替えのオプションと「すべてのタブ」のボタン**:この版の作業で足した規則が、アイコンのオプション(19 個)に勝っていた。「新しいタブ」の文字と、折りたたんだ縦のタブの閉じるボタンの色も同じ(`5cc0b594`)。
+  19. **`toolbar_icons_old_color`** がプライベートウィンドウで効かなかった(161 から)(`2c534dda`)。
+  20. **オプションを切った構成だけに出る差**(`841fed0f`)。既定のオプションが値を決めるので、既定の構成では見えなかった。
+      - ナビゲーションバーの両端の余白 8px → 4px(コンパクト 6px → 4px)、タイトルバーありのタブの帯の両端(161 も同じ)。
+      - 分割表示のタブの高さ(36px → 24px。この版で足した規則が原因)、左右の余白、タブの間の線の位置。
+      - 縦のタブで、ブックマークツールバーと通知の帯に背景色が付いていた(156 は透明で、タイトルバーの色が見える)。
+      - コンパクトのパネルのメニュー項目の高さ 24px → 28px(`--panel-menuitem-padding-block` 4px → 6px。Nova の分岐の外。161 も同じ)。
 
-- **確かめて差がなかったもの**:A/B の撮影の差は about:license の中身(Firefox のページの変化)とサイドバーの 6px(上の 5)だけ。menu_sweep は両言語 `out of line: 0`。`chromeurls.txt` 74 件、欠け 0。styleprobe の A/B はレイアウトの変化 0(`.tab-group-editor-swatch` などはパネルを開くまで作られない)。タスクバータブの窓は 161 と同じ寸法(アプリメニューのボタン 89×22、戻る x 117、アドレスバー x 340)、`taskbartab_root.py --check` 0 件。プライベートの窓の印(`Aris-t2/CustomCSSforFx#722`)は CustomCSSforFx ありでは 161・162 とも出ない。アプリメニューのアカウントの行、「サイトの不具合を報告」のボタン、音声・PiP のアイコンの場所の変更は、撮影で差なし。
+  21. **閉じたパネルの余白・文字・色**(`392944a4`)。どの場面でも開かないので、ウィンドウの全要素の計算済みスタイルを 156 と比べて見つけた。
+      - 翻訳、サイト情報、保護、プロファイラー、アカウントのパネルの見出し・説明・下の帯の余白と文字の位置。原因は `nova_classic.py` の書き戻し:1 つの要素に別の名前で当たる、より詳細な Firefox の規則(`.panel-header` に対する `#select-translations-panel-header-row`)に、`!important` の値が勝っていた。
+      - サイト情報のパネルの「安全でない接続」の部分が、安全な接続でも出る(Nova の規則の順序)。
+      - アカウントのカードとログインのボタンの大きさ、案内の吹き出しのボタンの余白、状態の文字の枠の色(`syscolors.py` の規則が勝っていた)、パスワードのパネルの入力欄の枠、説明のリンクの並び、ダイアログの外枠、コンパクトのログインの案内など、部品ごとの値。
+      - 書き戻した規則は、同じ部品を使う別のウィンドウにも当たる(ブックマークの編集ウィンドウの保存先の欄が 16px 広がった)。`window_scan.js` で確かめる(`32fe17b8`)。
+  22. **部品の中のボタン**(`392944a4`):要素名だけの `button` の規則が `moz-button` の内側(Shadow DOM)にも届き、ホバーと無効のときに背景と枠が付いていた。
+  23. **ブックマークメニューの行** 32 → 33.5px(`392944a4`):メニューのアイコンの余白の規則(`ac4fb41e` で足したもの)が、ブックマークの行の例外に勝っていた。変数だけを変えるようにした。
+  24. **縦のタブの端の影と、サイドバーの区切り線**(`392944a4`):一覧があふれたときの端を、162 はマスクでぼかす(156 は薄い影)。161 用の対策が効かなくなっていた。折りたたんだサイドバーのタブと道具の間の線は、162 ではあふれたときだけ出る。
 
-- **判断が要るもの**
-  13. **PDF の表示(持ち越し a)**:162 の `viewer.css` に `@media -moz-pref("pdfjs.enableNova") and -moz-pref("browser.nova.enabled")` の分岐が 80 ある。`pdfjs.enableNova` は既定で `true`、ロックされていない。JS の切り替えはない(CSS だけ)。`pdfjs.enableNova=false` で上の帯は 156 と同じ見た目に戻る(`pdf/pdf-162-pdfjsoff.png`)。Nova のときだけ「PDFs just got easier」の案内の帯が出る。`userContent.css` で戻すなら、`nova_classic.py` を `viewer.css` に広げ、2 つの条件の `@media` を扱う必要がある。
-  14. 上の 4〜6 と 7 の項目ごとに、156 に戻すか。
-  15. optcheck の `config/custom_tab_color_settings`:明るい文字の暗いテーマ(`lwt-dark`)で、背景のタブの文字が読めない(1.35:1)。161 でも同じ(前の版から)。
-  16. 台帳の候補 `browser.smartwindow.agent.suggestions.enabled`、`browser.smartwindow.firstrun.singlePageWithAutoModel`(AI の窓。UI の切り替えではなさそう)。
+- **直さないもの(理由)**
+  25. **縦のタブの帯の幅** 46 → 44px:156 では帯が 44px の枠から 2px はみ出していた(コンパクト 46 → 42px も同じ)。見える幅とタブの位置は同じ。縦のタブのタブが `flex` → `grid` になった変化も見た目は同じ。
+  26. **文字とアイコンの描き方**:about:addons の文字のにじみ、既定の地球のアイコンの線の太さは、Firefox の描画の変化。161 と 162 は同じ(Nova の有効・無効とも)。
+  27. **Firefox の新しい部品と文言**:ファイルメニューとアプリメニューの項目、ロボットのアイコン、about:addons のテーマの一覧の分け方(Nova のテーマの選択の JS)、空の一覧の案内、同期タブの案内の絵と文、アプリメニューのログインの案内の文。サイドバーを開くとアイコンの列が隠れる(JS の動作。160 から)。
+  28. **印刷のページ設定の窓**(`printPageSetup.xhtml`):文字と枠の色が違うが、`print.show_page_setup_menu` が既定で無効で、メニューから開けない。
+  29. タブグループのパネルの `margin-left` −4 → 12px(位置は同じ)。
+  30. **全要素の比較に残る差**(どれも見た目は同じか、Firefox の新しい作り):無効なスクロールボタンの薄さの付け方(`fill-opacity` → `opacity`)、アドレスバーと検索バーの作り(`display`、`position`、候補の一覧の左右 −1.5px)、検索エンジンの切り替えの閉じるボタンの余白、ダイアログの地の色(中のページが覆う)、サイドバーの上の角(見出しの側にある)、カードの保存の通知の左の余白(アイコンを除いた新しい配置)、選んだ文字の AI のパネル(コピーのボタンが増えて横並び)、AI の窓のアイコン、VPN のバッジの文字の大きさ、見えない部品(プライベートの印、AI の窓の説明)。暗いテーマの色付きアイコンの色は `6019e5a0`(157)で変えたもの。
+  31. **オプションを切った構成だけの差**:ツールバーのアイコンの色(`toolbar_icons_old_color`)と、アドレスバーの検索ボタンの背景(`urlbar_background_old_colors`)は、Nova の分岐の外の変化で、そのオプションが 156 の色に戻す。切れば Firefox の今の色になる。
 
-## 手順とツールの抜け
+- **台帳**:`browser.smartwindow.agent.suggestions.enabled`、`browser.smartwindow.firstrun.singlePageWithAutoModel` は AI の窓の中の動作で、UI の切り替えではないので足さない。
 
-- 撮影用の `tools/visual/user.js` に `browser.bypassAutoTriggerActions` を足す案(手元だけ。新しいプロファイルの最初の起動でタスクバーへのピン留めの OS の確認が出て、撮影の妨げになった。`PIN_FIREFOX_TASKBAR_WIN_OS_PROMPT`)。
-- `docs/procedure/5-1-static.ja.md` の変更案(手元だけ):Nova がロックされた版では Nova 無効の撮影・記録を取らず、Nova 有効を基準と比べる。`tokendiff.py` が見ない `*.tokens.css` を `cssdiff.txt` で見る。
-- `nova_uncovered.py` は変数を数えないので、Nova だけの変数(上の 4 の `--box-icon-padding`、10 の `--visual-picker-item-border-radius`)が出ない。
-- Nova のモジュールは、設定のページの小窓(`chrome://` の内容のドキュメント)に届かない(上の 4)。
+- **最後の確認**(`69ffac94`。別ウィンドウと suite は `32fe17b8`。作業フォルダーの `run-162/final6`、`final6b`)
+  - 静的チェック(`check-step.sh`、`syntaxcheck.js`、`private_window_guard.py`、`extrabeat.py`、`selector_check.js`):新しい問題なし。生成したモジュールは作り直しても同じ。
+  - 撮影(英語版・日本語版、各 21 構成):失敗なし。156 との差は「直さないもの」だけ。日本語版のダークと Alpenglow のアドレスバーは、検索エンジンのアイコンを読み込む前の画像。
+  - 全要素の比較(標準・縦のタブ・コンパクト × 既定・オプションなし、明るいテーマと暗いテーマ)、場面、表示密度、別ウィンドウ:残る差は「直さないもの」だけ。
+  - suite 11 項目:161 と同じ。メニューの位置のずれ 0。オプション 31 個(共通 5、アイコン 20、サイドバーの色 6):問題 0。
+
+## 手順とツールの抜け(直したもの)
+
+- `pxkeep.py`(新):固定の値がトークンになった宣言。値の一部だけを決める、より詳細な規則(`margin` に対する `margin-inline`)も書き戻す。
+- `syscolors.py`(新):Nova で変わるシステムカラー。要素名だけの規則と変数は標準エラーに出る。
+- `nova_classic.py`:PDF ビューア、設定の小窓、部品のトークンを継ぐ要素(`container-select`、`menulist`)。
+- `nova_uncovered.py`:Nova だけの変数も一覧にする。
+- `nova_scenes.js`:展開した縦のタブ。`sidebar.expandOnHover=false` がないと折りたたんだまま取れる。
+- `dialog_scan.js`、`pdf_scan.js`、`window_scan.js`、`state_scan.js`、`scan_compare.py`(新):設定の小窓、PDF、別ウィンドウ、表示密度と無効なボタン。156 の記録を `analysis/baseline/nova-off-156/` に足した。
+- `extrabeat.py`(新):手で書いた Nova の規則のうち、オプションに勝っているもの。
+- `sidebar_scan.js`(新):サイドバーのパネル 6 つ。見出しは 156 ではページの中、162 では窓の側なので、窓の部品だけを比べる `nova_scenes.js` では差が出なかった。
+- `scene.py run --disable-all`(新):オプションをすべて切った構成とタイトルバーありの構成で `nova_scenes.js` を 156 と比べる(手順書 5.1)。156 の記録 6 本を足した。
+- `document_scan.js`(新):閉じたパネルも含む全要素の比較(手順書 5.1)。これまでの比較は開いた場面だけで、開かないパネルの差は出なかった。オプションをすべて切った構成も比べる。156 の記録 6 本を足した。
+- `nova_classic.py`:`tools/window-elements.txt`(`window_elements.js` で取る要素の一覧)で、別の名前で同じ要素に当たる規則も書く。`display` は `[hidden]` の要素を表示させない。要素名だけの規則は部品の Shadow DOM に届かせない。スタイルシートを `browser.xhtml` が読み込む順に並べる(同じ詳細度なら後の規則が勝つ。順序が違うと、オプションなしでタブの閉じるボタンの余白が変わる)。
+- 確認用のプロファイルに前の実行の暗いテーマが残ると、色の差が偽の結果になる。比べる前に `scene.py reset` で作り直す(手順書 5.1)。
 
 ## 作業時間
 
-- 00:38〜04:30(UTC)。うち撮影などの連続実行 01:46〜03:49。利用上限での中断を含む。
+- 調査と修正の前半 2026-12-12 00:38〜09:10(UTC)、後半 09:11〜2026-12-12 19:19(UTC)。利用上限での中断と再起動を含む。
 
-## 引き継ぎ(セッション 2 の終わり)
+## 引き継ぎ
 
-ブランチ `fix162`(push していない)。`work` の上に、調査メモ `22f72dd2`、CSS `ac4fb41e`、ツールと手順 `c142521d`。手順書と撮影用の `user.js` は `work` の `13573c6e`(依頼者の OK 済み。fix162 はこの上)。
-
-- **済んだ修正**(`ac4fb41e`、`c142521d`)
-  - 確定 2(`findbar_compact`)、3(`address-footer`)、4(設定の小窓に `nova_classic_appearance_content.css` を届ける)、6(タブグループの色)、15(`custom_tab_color_settings`)。
-  - 疑い 7:`tools/pxkeep.py` で、固定の値がトークンになって寸法が変わった宣言を 156 の値に戻す(窓 70 件、ページ 59 件)。疑い 10(色見本の角)、11(通知バーのボタンの文字。`--button-font-size`)。
-  - 履歴の消去の窓:依頼者の判断「3 点とも戻す」で、題名の中央寄せ・右上の閉じるボタン・赤い「削除」を 156 の形に。項目の間の余白も 156 に。窓から開いたもの(`R3-SAN`/`R6-SAN`)と設定から開いたもの(`R5-SANP`/`R6-SANP`)で 156 と同じ(文言の違いを除く)。ライブラリから開いたものは寸法を測って同じ(ボタンの枠の色 `buttonborder` は Firefox の描画の変化、幅 15px の差は文言の長さ)。
-  - データの取り込みの窓:背景色(設定が足す `preferences.css` の `--background-color-canvas`)と中身の幅(`22.34em`)を 156 に。`R6-MIG` で 156 と同じ。
-  - about:addons:右の余白 22.5px をなくし、見出しと検索欄の位置を 156 に(`R6-AD`)。空の一覧の案内のカードは 162 の新しい部品。
-  - 縦のタブの閉じるボタンと先頭のタブ、隠したサイドバーの列の余白、タブのプレビューの角(156 と同じ 8px なので規則を消した)。
-- **確かめが残っているもの**
-  - `c142521d` の最後の `pxkeep.py` の変更(`:not()` の対象を詳細度と条件で選ぶ)で書き直した `pxkeep.py: begin` 〜 `end` は、実機で未確認。きっかけは、`#nav-bar` の `toolbarspring` の `min-width` が 1px → 10px になったこと(`run-162/fix3/scenes-156-h.txt`、この変更の前の版で撮ったもの)。`nova_scenes.js`(横・縦)と `styleprobe.py` を取り直し、156 の基準と比べる。
-  - `run-162/fix3/scenes-156-v.txt` と `probe-156.txt`(上の変更の前)は読んでいない。
-  - 通知バー(`--enable notification_old_size`)、縦のタブ、サイドバーの直しの再確認。
-  - 設定の小窓 17 個の 156 との比較(撮影のスクリプトは用意したが未実行)。
-  - 疑い 8(地球のアイコン):161 と 162 は同じ絵で、156 との差は描画の変化(CSS では戻せない)と見ている。記録だけ。疑い 9(縦のタブの grid):見た目は変わらない、記録だけ。疑い 12:ja の about:addons を撮り直す。
-  - 判断が要るもの 13(PDF の表示):依頼者の判断「userContent で戻す」。未着手(`nova_classic.py` を `viewer.css` の 2 つの条件の `@media` に広げる)。
-  - 判断が要るもの 14 の残り(156 の基準との違いのうち、Firefox の部品の変更による差):依頼者の判断「全部戻す」。上の済んだもの以外(アプリメニューの履歴のアイコンの色、検索エンジンのボタンの色、タブの一覧の見出し、ログインの案内の間隔、コンテナーのメニューのアイコン、ダウンロード完了の印の色など)を一つずつ確かめる。
-  - 台帳の候補 16 は UI の切り替えではないと見て足さない(確かめが要る)。
-  - 同じ書き方のモジュールの洗い出し:`moz-button` の文字の大きさ(該当なし)、`searchmode-switcher` の muted の変数(Firefox で 1 か所だけ)まで。ほかの直し(`min-height`、タブの文字の色)の洗い出しは未了。
-  - `nova_uncovered.py` が Nova だけの変数を数えない抜け(手順とツールの抜けの 3 つ目)。
-- **最後にやること**:静的チェック(`check-step.sh`、`refcheck`、`undefvar`、`deadcheck`、`nova_uncovered`)、撮影(A/B、156 の基準との比較、suite、optcheck で触ったモジュール、en/ja)、メモの結論の書き直し、最終報告。
-- **手元だけのもの**:`fix162` のコミットはすべてローカル(`work` の `13573c6e` もローカル)。`.work/out/firefox-162-fix` に `check-step.sh` を修正後の CSS で実行中(切り離して起動。終わったかは `.work/out/check-step-162-fix.log` の `exit=`)。Firefox は動いていない。撮影の出力は作業フォルダーの `run-162/px`、`fix3`、`dlg`。
+- ブランチ `fix162` のコミットはすべて手元だけ(push していない)。`work` の `13573c6e` も手元だけ。
+- 次は第 3 段階(リリースの準備)。依頼者の指示を待つ。
+- 作業フォルダーの `profiles/fx156-en.old-20261212` は、暗いテーマが残っていた 156 の確認用プロファイル(作り直す前のもの)。要らなければ消してよい。
