@@ -234,6 +234,15 @@
   :where(.promo.below-search:not(.promo.top > .promo-content)) {
     padding: 22px !important; /* var(--space-xlarge) */
   }
+  /* browser/themes/shared/privatebrowsing/aboutPrivateBrowsing.css */
+  @media not (prefers-contrast) {
+    :where(.info-border) {
+      box-shadow: 0 2px 6px 0 rgba(58, 57, 68, 0.2) !important; /* var(--box-shadow-level-2) */
+    }
+    :where(.info) {
+      box-shadow: 0 2px 6px 0 rgba(58, 57, 68, 0.2) !important; /* var(--box-shadow-level-2) */
+    }
+  }
 }
 @-moz-document url("chrome://browser/content/sanitize_v2.xhtml") {
   /* browser/themes/shared/sanitizeDialog_v2.css */
