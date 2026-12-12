@@ -13,6 +13,11 @@ notification-message[message-bar-type="infobar"] {
 	font-size: 0.9em !important;
 	min-height: 24px !important;
 }
+/* moz-button: its label takes the button font size variables, not the font of the button */
+.notification-button {
+	--button-font-size: 1em !important;
+	--button-font-size-small: 1em !important;
+}
 .infobar > .icon {
 	margin: 8px 0 !important;
 	margin-inline-start: 16px !important;
