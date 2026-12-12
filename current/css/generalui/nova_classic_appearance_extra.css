@@ -727,16 +727,16 @@ link[href$="/infobar.css"] ~ .container {
 }
 /* browser/themes/shared/downloads/downloads.inc.css */
 :where(#downloadsSummaryDetails) {
-  font-size: calc(100% * var(--downloads-item-font-size-factor)) !important; /* var(--font-size-small) */
+  font-size: calc(100% * 0.9) !important; /* var(--font-size-small) */
 }
 :where(.downloadDetails) {
-  font-size: calc(100% * var(--downloads-item-font-size-factor)) !important; /* var(--font-size-small) */
+  font-size: calc(100% * 0.9) !important; /* var(--font-size-small) */
 }
 :where(#downloadsSummaryDetails:not(#downloadsListBox > richlistitem)) {
-  margin: 4px 0 calc(1em / var(--downloads-item-font-size-factor) - 1em) !important; /* var(--space-xsmall) 0 0 */
+  margin: 4px 0 calc(1em / 0.9 - 1em) !important; /* var(--space-xsmall) 0 0 */
 }
 :where(.downloadDetails:not(#downloadsListBox, #downloadsListBox > richlistitem, #downloadsSummaryDescription, #emptyDownloads, .downloadButton > .button-box > .button-icon, .downloadButton > .button-box > .button-text)) {
-  margin: 4px 0 calc(1em / var(--downloads-item-font-size-factor) - 1em) !important; /* var(--space-xsmall) 0 0 */
+  margin: 4px 0 calc(1em / 0.9 - 1em) !important; /* var(--space-xsmall) 0 0 */
 }
 /* browser/themes/shared/downloads/indicator.css */
 :where(#downloads-button > .toolbarbutton-badge-stack > .toolbarbutton-animatable-box) {
