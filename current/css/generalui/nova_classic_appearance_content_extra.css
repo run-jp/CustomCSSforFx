@@ -30,6 +30,19 @@
     div[part="container"] > div.main[part="main"] {
       padding-inline-start: var(--ccss-fxview-empty-main-padding, 0px) !important;
     }
+    /* their emphasized heading and the small space below it */
+    h2#header.header {
+      font-weight: var(--font-weight-heading) !important;
+    }
+    #description > p.description:not(.secondary) {
+      margin-block-start: 4px !important;
+    }
+    /* the import dialog */
+    #migrationWizardDialog {
+      padding: 24px !important;
+      border-color: transparent !important;
+      box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.3) !important;
+    }
   }
 }
 

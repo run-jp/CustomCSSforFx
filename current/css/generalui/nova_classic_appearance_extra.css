@@ -893,13 +893,13 @@ link[href$="/infobar.css"] ~ .container {
     :root {
       --organizer-border-color: light-dark(ThreeDLightShadow, #8f8f9d) !important;
     }
-    :where(button:not([disabled], :hover)) {
+    :where(button:not([disabled], :hover, .expander-up, .expander-down, migration-wizard *, migration-wizard-root *)) {
       border-color: #8f8f9d !important;
     }
     :where(menulist[native]) {
       border-color: #8f8f9d !important;
     }
-    :where(tree, richlistbox) {
+    :where(tree, richlistbox:not(#editBMPanel_tagsSelector)) {
       border-color: light-dark(ThreeDShadow, #8f8f9d) !important;
     }
     :where(splitter:not([orient="vertical"], #placesView > splitter)) {
@@ -912,6 +912,56 @@ link[href$="/infobar.css"] ~ .container {
       border-inline-start-color: light-dark(ThreeDLightShadow, #8f8f9d) !important;
       box-shadow: inset 0 -1px light-dark(ThreeDLightShadow, #8f8f9d) !important;
     }
+  }
+}
+
+/* picture-in-picture window: the icon of the full screen button, the buttons of the playback speed
+   and the focus ring of the controls */
+@-moz-document url("chrome://global/content/pictureinpicture/player.xhtml") {
+  #fullscreen {
+    background-size: auto !important;
+  }
+  .playback-rate-preset {
+    min-width: auto !important;
+    min-height: auto !important;
+    padding: var(--space-small) !important;
+    border-radius: var(--border-radius-small) !important;
+  }
+  .panel-controls-box {
+    border-radius: var(--border-radius-medium) !important;
+  }
+  @media not (forced-colors) {
+    #controls :is(button, input):focus-visible {
+      outline: 3px solid #0060df !important;
+      outline-offset: 0 !important;
+      box-shadow: 1px 2px 5px #000 !important;
+    }
+  }
+}
+
+/* import window (opened when the settings cannot show the import): a page in a window of its own,
+   which the values of the browser window above reach too */
+@-moz-document url-prefix("chrome://browser/content/migration/migration-dialog-window.html") {
+  :root {
+    --space-small: 8px !important;
+    --space-large: 16px !important;
+    --space-xlarge: 24px !important;
+  }
+  @media not ((forced-colors) or (prefers-contrast)) {
+    :root {
+      --text-color: light-dark(#15141a, #fbfbfe) !important;
+      --background-color-canvas: light-dark(#fff, #1c1b22) !important;
+    }
+    panel-list {
+      border-color: light-dark(#bac2ca, #5b5b66) !important;
+    }
+  }
+}
+
+/* Library: the plain focus ring of the search field */
+@-moz-document url("chrome://browser/content/places/places.xhtml") {
+  #searchFilter {
+    --focus-outline: auto 1px !important;
   }
 }
 
@@ -1314,12 +1364,6 @@ moz-box-group > .last {
   :where(#addon-progress-notification-progressmeter) {
     border-color: light-dark(ThreeDShadow, #8f8f9d) light-dark(ThreeDHighlight, #8f8f9d) light-dark(ThreeDHighlight, #8f8f9d) light-dark(ThreeDShadow, #8f8f9d) !important;
   }
-}
-
-/* bookmark properties window: the generated margin of the bookmark panel's folder list also reaches
-   the same list in this window */
-:where(#bookmarkpropertiesdialog #editBMPanel_folderMenuList) {
-  margin-inline-end: 16px !important;
 }
 
 /* system colors Nova draws differently (tools/syscolors.py writes the rules with a class or an id):
