@@ -610,6 +610,24 @@ link[href$="/infobar.css"] ~ .container {
 
 /* Firefox 156 sizes of the declarations whose fixed values later versions replaced by design
    tokens (written by tools/pxkeep.py: do not edit between begin and end) */
+/* disabled toolbar buttons and panel items: gray text, the icon is not faded (the variables are set on
+   the button, so that rules for a certain button still win) */
+:where(toolbarbutton) {
+  --button-text-color-ghost-disabled: GrayText !important;
+  --button-opacity-disabled: 1 !important;
+}
+
+/* Library: the colors of its search field (the window sets the variables on :root, where
+   nova_classic_appearance.css writes them for the browser window) */
+@-moz-document url("chrome://browser/content/places/places.xhtml") {
+  :root {
+    --input-background-color: var(--organizer-content-background) !important;
+  }
+  #searchFilter {
+    --input-border-color: color-mix(in srgb, currentColor 50%, transparent) !important;
+  }
+}
+
 /* private windows: the line under the tab strip is drawn with a system color, the one of Firefox 156 */
 @media not ((forced-colors) or (prefers-contrast)) {
   :root[theme-effective-id="firefox-privatewindow@mozilla.org"] {
@@ -634,13 +652,13 @@ link[href$="/infobar.css"] ~ .container {
     :where(tree, richlistbox) {
       border-color: light-dark(ThreeDShadow, #8f8f9d) !important;
     }
-    :where(splitter:not([orient="vertical"])) {
+    :where(splitter:not([orient="vertical"], #placesView > splitter)) {
       border-inline-end-color: light-dark(ThreeDShadow, #8f8f9d) !important;
     }
     :where(splitter[orient="vertical"]) {
       border-block-color: light-dark(ThreeDHighlight, #8f8f9d) light-dark(ThreeDShadow, #8f8f9d) !important;
     }
-    :where(treecol) {
+    :where(treecol:not(#placeContent treecol)) {
       border-inline-start-color: light-dark(ThreeDLightShadow, #8f8f9d) !important;
       box-shadow: inset 0 -1px light-dark(ThreeDLightShadow, #8f8f9d) !important;
     }
