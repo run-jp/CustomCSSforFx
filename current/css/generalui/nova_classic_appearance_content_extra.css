@@ -136,13 +136,40 @@
     :root[mozdisallowselectionprint] #secondaryToolbarButtonContainer > [role="radiogroup"] {
       display: revert !important;
     }
-    /* buttons of the sidebar: the generated rules of .toolbarButton also reach them, where viewer.css
-       has more specific ones */
+    /* parts the generated rules of a wider selector also reach (.toolbarButton, .toolbarField, .menu,
+       dialog :link, ...), where viewer.css has a more specific rule */
     :root[mozdisallowselectionprint] #viewsManager .viewsManagerButton {
       border-radius: 8px !important;
     }
     :root[mozdisallowselectionprint] #viewsManager .viewsManagerButton:focus-visible {
       outline: 2px solid var(--button-focus-outline-color) !important;
+      outline-offset: 2px !important;
+    }
+    :root[mozdisallowselectionprint] .dialog .mainContainer a {
+      color: var(--link-fg-color) !important;
+    }
+    :root[mozdisallowselectionprint] .dialog .mainContainer a:hover {
+      color: var(--link-hover-fg-color) !important;
+    }
+    :root[mozdisallowselectionprint] #addSignatureDialog .mainContainer [role="tablist"] > [role="tab"] {
+      padding-inline: 0 !important;
+      border-radius: 0 !important;
+    }
+    :root[mozdisallowselectionprint] #editorSignatureParamsToolbar {
+      padding: 8px !important;
+    }
+    :root[mozdisallowselectionprint] #highlightParamsToolbarContainer {
+      padding-block-end: 12px !important;
+    }
+    :root[mozdisallowselectionprint] #findbar #findInput {
+      padding: 5px var(--input-horizontal-padding) !important;
+    }
+    :root[mozdisallowselectionprint] #findbar #findbarMessageContainer {
+      gap: 4px !important;
+    }
+    /* ButtonBorder without Nova */
+    :root[mozdisallowselectionprint] .editorParamsColor {
+      border-color: #8f8f9d !important;
     }
   }
 }
