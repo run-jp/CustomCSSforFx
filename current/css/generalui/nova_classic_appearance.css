@@ -2830,7 +2830,7 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(moz-select) {
+  :where(moz-select, container-select) {
     --select-border-color: var(--button-border-color) !important;
   }
 }
@@ -2840,7 +2840,7 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(moz-select) {
+  :where(moz-select, container-select) {
     --select-border-color-hover: var(--button-border-color-hover) !important;
   }
 }
@@ -2850,7 +2850,7 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(moz-select) {
+  :where(moz-select, container-select) {
     --select-border-color-disabled: var(--button-border-color-disabled) !important;
   }
 }
@@ -2860,7 +2860,7 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(moz-select) {
+  :where(moz-select, container-select) {
     --select-font-size: var(--button-font-size) !important;
   }
 }
@@ -2870,7 +2870,7 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(moz-select) {
+  :where(moz-select, container-select) {
     --select-font-size-small: var(--select-font-size) !important;
   }
 }
@@ -2880,7 +2880,7 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(moz-select) {
+  :where(moz-select, container-select) {
     --select-min-height-small: var(--select-min-height) !important;
   }
 }
@@ -2890,7 +2890,7 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(moz-select) {
+  :where(moz-select, container-select) {
     --select-padding-block: var(--space-small) !important;
   }
 }
@@ -2900,7 +2900,7 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(moz-select) {
+  :where(moz-select, container-select) {
     --select-space-inline: var(--space-large) !important;
   }
 }
@@ -2910,7 +2910,7 @@
   }
 }
 @media -moz-pref("browser.nova.enabled") {
-  :where(moz-select) {
+  :where(moz-select, container-select) {
     --select-space-inline-small: var(--space-large) !important;
   }
 }
@@ -11833,7 +11833,7 @@
 }
 @-moz-document url-prefix("chrome://browser/content/sidebar/") {
   @media -moz-pref("browser.nova.enabled") {
-    :where(moz-select) {
+    :where(moz-select, container-select) {
       --select-border-color: var(--button-border-color) !important;
     }
   }
@@ -11847,7 +11847,7 @@
 }
 @-moz-document url-prefix("chrome://browser/content/sidebar/") {
   @media -moz-pref("browser.nova.enabled") {
-    :where(moz-select) {
+    :where(moz-select, container-select) {
       --select-border-color-hover: var(--button-border-color-hover) !important;
     }
   }
@@ -11861,7 +11861,7 @@
 }
 @-moz-document url-prefix("chrome://browser/content/sidebar/") {
   @media -moz-pref("browser.nova.enabled") {
-    :where(moz-select) {
+    :where(moz-select, container-select) {
       --select-border-color-disabled: var(--button-border-color-disabled) !important;
     }
   }
@@ -11875,7 +11875,7 @@
 }
 @-moz-document url-prefix("chrome://browser/content/sidebar/") {
   @media -moz-pref("browser.nova.enabled") {
-    :where(moz-select) {
+    :where(moz-select, container-select) {
       --select-font-size: var(--button-font-size) !important;
     }
   }
@@ -11889,7 +11889,7 @@
 }
 @-moz-document url-prefix("chrome://browser/content/sidebar/") {
   @media -moz-pref("browser.nova.enabled") {
-    :where(moz-select) {
+    :where(moz-select, container-select) {
       --select-font-size-small: var(--select-font-size) !important;
     }
   }
@@ -11903,7 +11903,7 @@
 }
 @-moz-document url-prefix("chrome://browser/content/sidebar/") {
   @media -moz-pref("browser.nova.enabled") {
-    :where(moz-select) {
+    :where(moz-select, container-select) {
       --select-min-height-small: var(--select-min-height) !important;
     }
   }
@@ -11917,7 +11917,7 @@
 }
 @-moz-document url-prefix("chrome://browser/content/sidebar/") {
   @media -moz-pref("browser.nova.enabled") {
-    :where(moz-select) {
+    :where(moz-select, container-select) {
       --select-padding-block: var(--space-small) !important;
     }
   }
@@ -11931,7 +11931,7 @@
 }
 @-moz-document url-prefix("chrome://browser/content/sidebar/") {
   @media -moz-pref("browser.nova.enabled") {
-    :where(moz-select) {
+    :where(moz-select, container-select) {
       --select-space-inline: var(--space-large) !important;
     }
   }
@@ -11945,7 +11945,7 @@
 }
 @-moz-document url-prefix("chrome://browser/content/sidebar/") {
   @media -moz-pref("browser.nova.enabled") {
-    :where(moz-select) {
+    :where(moz-select, container-select) {
       --select-space-inline-small: var(--space-large) !important;
     }
   }
