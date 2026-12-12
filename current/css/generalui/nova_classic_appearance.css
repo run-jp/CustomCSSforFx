@@ -3857,22 +3857,28 @@
     padding: 0 !important;
   }
 }
-@media -moz-pref("browser.nova.enabled") {
-  :where(:root button:where(:hover)) {
-    background-color: -moz-buttonhoverface !important;
-    border-color: -moz-buttonhoverborder !important;
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media -moz-pref("browser.nova.enabled") {
+    :where(:root button:where(:hover)) {
+      background-color: -moz-buttonhoverface !important;
+      border-color: -moz-buttonhoverborder !important;
+    }
   }
 }
-@media -moz-pref("browser.nova.enabled") {
-  :where(:root button:where(:hover:active)) {
-    background-color: -moz-buttonactiveface !important;
-    border-color: -moz-buttonactiveborder !important;
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media -moz-pref("browser.nova.enabled") {
+    :where(:root button:where(:hover:active)) {
+      background-color: -moz-buttonactiveface !important;
+      border-color: -moz-buttonactiveborder !important;
+    }
   }
 }
-@media -moz-pref("browser.nova.enabled") {
-  :where(:root button:where([disabled])) {
-    border-color: -moz-buttondisabledborder !important;
-    background-color: -moz-buttondisabledface !important;
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media -moz-pref("browser.nova.enabled") {
+    :where(:root button:where([disabled])) {
+      border-color: -moz-buttondisabledborder !important;
+      background-color: -moz-buttondisabledface !important;
+    }
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -8044,14 +8050,18 @@
     margin-block-start: var(--space-large) !important;
   }
 }
-@media -moz-pref("browser.nova.enabled") {
-  :where(#editBMPanel_newFolderButton:where(button)) {
-    background-color: var(--button-background-color) !important;
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media -moz-pref("browser.nova.enabled") {
+    :where(#editBMPanel_newFolderButton:where(button)) {
+      background-color: var(--button-background-color) !important;
+    }
   }
 }
-@media -moz-pref("browser.nova.enabled") {
-  :where(#editBMPanel_folderMenuList:where(menulist)) {
-    margin: 0 !important;
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media -moz-pref("browser.nova.enabled") {
+    :where(#editBMPanel_folderMenuList:where(menulist)) {
+      margin: 0 !important;
+    }
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -8569,15 +8579,19 @@
     display: flex !important;
   }
 }
-@media -moz-pref("browser.nova.enabled") {
-  :where(#editBMPanel_newFolderButton:hover:where(button)) {
-    background-color: var(--button-background-color-hover) !important;
-    border-color: var(--button-border-color-hover) !important;
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media -moz-pref("browser.nova.enabled") {
+    :where(#editBMPanel_newFolderButton:hover:where(button)) {
+      background-color: var(--button-background-color-hover) !important;
+      border-color: var(--button-border-color-hover) !important;
+    }
   }
 }
-@media -moz-pref("browser.nova.enabled") {
-  :where(#editBookmarkPanel .expander-down:where(button)) {
-    background-color: var(--button-background-color) !important;
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media -moz-pref("browser.nova.enabled") {
+    :where(#editBookmarkPanel .expander-down:where(button)) {
+      background-color: var(--button-background-color) !important;
+    }
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -8796,15 +8810,19 @@
     border-radius: var(--tab-border-radius) !important;
   }
 }
-@media -moz-pref("browser.nova.enabled") {
-  :where(#editBookmarkPanelContent > label:not(.editBMPanel_nameRow):where(.toolbarbutton-text)) {
-    padding-top: var(--panel-padding) !important;
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media -moz-pref("browser.nova.enabled") {
+    :where(#editBookmarkPanelContent > label:not(.editBMPanel_nameRow):where(.toolbarbutton-text)) {
+      padding-top: var(--panel-padding) !important;
+    }
   }
 }
-@media -moz-pref("browser.nova.enabled") {
-  :where(#editBookmarkPanelContent label[control]) {
-    margin: 0 !important;
-    margin-bottom: 4px !important;
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media -moz-pref("browser.nova.enabled") {
+    :where(#editBookmarkPanelContent label[control]) {
+      margin: 0 !important;
+      margin-bottom: 4px !important;
+    }
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -9000,16 +9018,20 @@
     background-color: var(--urlbar-box-background-color-active) !important;
   }
 }
-@media -moz-pref("browser.nova.enabled") {
-  :where(#editBMPanel_newFolderButton:hover:active:where(button)) {
-    background-color: var(--button-background-color-active) !important;
-    border-color: var(--button-border-color-active) !important;
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media -moz-pref("browser.nova.enabled") {
+    :where(#editBMPanel_newFolderButton:hover:active:where(button)) {
+      background-color: var(--button-background-color-active) !important;
+      border-color: var(--button-border-color-active) !important;
+    }
   }
 }
-@media -moz-pref("browser.nova.enabled") {
-  :where(:is(#editBookmarkPanel .expander-up, #editBookmarkPanel .expander-down):hover:where(button)) {
-    background-color: var(--button-background-color-hover) !important;
-    border-color: var(--button-border-color-hover) !important;
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media -moz-pref("browser.nova.enabled") {
+    :where(:is(#editBookmarkPanel .expander-up, #editBookmarkPanel .expander-down):hover:where(button)) {
+      background-color: var(--button-background-color-hover) !important;
+      border-color: var(--button-border-color-hover) !important;
+    }
   }
 }
 @media -moz-pref("browser.nova.enabled") {
@@ -9222,10 +9244,12 @@
     border-top: 1px solid var(--urlbarview-separator-color) !important;
   }
 }
-@media -moz-pref("browser.nova.enabled") {
-  :where(:is(#editBookmarkPanel .expander-up, #editBookmarkPanel .expander-down):hover:active:where(button)) {
-    background-color: var(--button-background-color-active) !important;
-    border-color: var(--button-border-color-active) !important;
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media -moz-pref("browser.nova.enabled") {
+    :where(:is(#editBookmarkPanel .expander-up, #editBookmarkPanel .expander-down):hover:active:where(button)) {
+      background-color: var(--button-background-color-active) !important;
+      border-color: var(--button-border-color-active) !important;
+    }
   }
 }
 @media -moz-pref("browser.nova.enabled") {
