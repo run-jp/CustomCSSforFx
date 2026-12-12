@@ -610,6 +610,43 @@ link[href$="/infobar.css"] ~ .container {
 
 /* Firefox 156 sizes of the declarations whose fixed values later versions replaced by design
    tokens (written by tools/pxkeep.py: do not edit between begin and end) */
+/* private windows: the line under the tab strip is drawn with a system color, the one of Firefox 156 */
+@media not ((forced-colors) or (prefers-contrast)) {
+  :root[theme-effective-id="firefox-privatewindow@mozilla.org"] {
+    --tabs-navbar-separator-color: light-dark(ThreeDShadow, #8f8f9d) !important;
+  }
+}
+
+/* the Library, page information and the other separate windows: the borders drawn with system colors
+   have the colors of Firefox 156 (elements styled by their name only, which syscolors.py lists; the
+   browser window is left out, other rules set the borders of these elements there) */
+@-moz-document regexp("chrome://(?!browser/content/browser\\.xhtml).*") {
+  @media not ((forced-colors) or (prefers-contrast)) {
+    :root {
+      --organizer-border-color: light-dark(ThreeDLightShadow, #8f8f9d) !important;
+    }
+    :where(button:not([disabled], :hover)) {
+      border-color: #8f8f9d !important;
+    }
+    :where(menulist[native]) {
+      border-color: #8f8f9d !important;
+    }
+    :where(tree, richlistbox) {
+      border-color: light-dark(ThreeDShadow, #8f8f9d) !important;
+    }
+    :where(splitter:not([orient="vertical"])) {
+      border-inline-end-color: light-dark(ThreeDShadow, #8f8f9d) !important;
+    }
+    :where(splitter[orient="vertical"]) {
+      border-block-color: light-dark(ThreeDHighlight, #8f8f9d) light-dark(ThreeDShadow, #8f8f9d) !important;
+    }
+    :where(treecol) {
+      border-inline-start-color: light-dark(ThreeDLightShadow, #8f8f9d) !important;
+      box-shadow: inset 0 -1px light-dark(ThreeDLightShadow, #8f8f9d) !important;
+    }
+  }
+}
+
 /* pxkeep.py: begin */
 /* browser/themes/shared/UITour.css */
 :where(#UITourHighlight:not(#UITourTooltipButtons > button.button-primary, #UITourTooltipButtons > button.button-primary:not(:active):hover, #UITourTooltipButtons > button:not(.button-link), #UITourTooltipButtons > button:not(.button-link, :active):hover)) {
@@ -913,6 +950,24 @@ separator.groove[orient="vertical"] {
 }
 
 /* syscolors.py: begin */
+@-moz-document url("chrome://browser/content/pageinfo/pageInfo.xhtml") {
+  /* browser/themes/shared/pageInfo.css */
+  @media not (-moz-platform: macos) {
+    :where(#topBar) {
+      border-bottom: 1px solid light-dark(ThreeDShadow, #8f8f9d) !important; /* 1px solid ThreeDShadow */
+    }
+  }
+  /* browser/themes/shared/pageInfo.css */
+  :where(#imagecontainerbox) {
+    border: 1px solid light-dark(ThreeDLightShadow, #8f8f9d) !important; /* 1px solid ThreeDLightShadow */
+  }
+  :where(#permList) {
+    border: 1px solid light-dark(ThreeDShadow, #8f8f9d) !important; /* 1px solid ThreeDShadow */
+  }
+  :where(.permission) {
+    border-bottom: 1px dotted light-dark(ThreeDShadow, #8f8f9d) !important; /* 1px dotted ThreeDShadow */
+  }
+}
 /* browser/themes/shared/tabbrowser/content-area.css */
 :where(#statuspanel-label:not(#tabbrowser-tabpanels[splitview] .split-view-splitter)) {
   border-color: light-dark(ThreeDShadow, #8f8f9d) !important; /* ThreeDShadow */
