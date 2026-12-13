@@ -1023,6 +1023,40 @@ link[href$="/infobar.css"] ~ .container {
   }
 }
 
+/* primary password windows: the plain focus ring of their fields */
+@-moz-document url-prefix("chrome://mozapps/content/preferences/") {
+  input#input:focus-visible {
+    outline: revert !important;
+  }
+}
+
+/* choosing an application for a link: the space around the text of the button */
+@-moz-document url("chrome://mozapps/content/handling/appChooser.xhtml") {
+  #choose-app-btn .button-text {
+    margin-inline: 4px !important;
+  }
+}
+
+/* page setup window of the print preview: a page in a window of its own, too */
+@-moz-document url("chrome://global/content/printPageSetup.xhtml") {
+  @media not ((forced-colors) or (prefers-contrast)) {
+    :root {
+      --text-color: light-dark(#15141a, #fbfbfe) !important;
+      --background-color-canvas: light-dark(#fff, #23222b) !important;
+      --button-background-color: color-mix(in srgb, currentColor 7%, transparent) !important;
+      --button-background-color-hover: color-mix(in srgb, currentColor 14%, transparent) !important;
+      --button-background-color-active: color-mix(in srgb, currentColor 21%, transparent) !important;
+    }
+    input[type="text"], input[type="number"], input:not([type]) {
+      border-color: light-dark(#8f8f9d, #bfbfc9) !important;
+    }
+    menupopup {
+      --panel-background-color: light-dark(#fff, #23222b) !important;
+      --panel-border-color: light-dark(#bfbfc9, #5b5b66) !important;
+    }
+  }
+}
+
 /* Library: the plain focus ring of the search field */
 @-moz-document url("chrome://browser/content/places/places.xhtml") {
   #searchFilter {
