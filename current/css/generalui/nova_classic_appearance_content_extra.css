@@ -555,7 +555,7 @@
 }
 @-moz-document url-prefix("about:certificate"), url-prefix("about:checkerboard") {
   @media not ((forced-colors) or (prefers-contrast)) {
-    :where(button:not(:hover), textarea, select, input) {
+    :where(button:not(:hover, .certificate-tab.selected), textarea, select, input) {
       border-color: #8f8f9d !important;
     }
   }
