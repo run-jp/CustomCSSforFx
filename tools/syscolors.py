@@ -49,7 +49,7 @@ CONTENT = {
     'threeddarkshadow': f'light-dark({OLD}, ThreeDDarkShadow)',
 }
 WORD = re.compile(r'(?<![-\w])(' + '|'.join(sorted(set(CHROME) | set(CONTENT), key=len, reverse=True)) + r')(?![-\w])', re.I)
-CONTENT_DOC = 'url-prefix("about:"), url-prefix("chrome://browser/content/preferences/dialogs/"), url("chrome://browser/content/sanitize_v2.xhtml")'
+CONTENT_DOC = 'url-prefix("about:"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*"), url("chrome://browser/content/sanitize_v2.xhtml")'
 OUT = {'chrome': 'current/css/generalui/nova_classic_appearance_extra.css',
        'content': 'current/css/generalui/nova_classic_appearance_content_extra.css'}
 INCONTENT = 'toolkit/themes/shared/in-content/common-shared.css'

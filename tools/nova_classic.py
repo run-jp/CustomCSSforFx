@@ -318,16 +318,17 @@ def documents(tree, target):
     brand = [SHARED, BRAND] + widgets + incontent
     under = lambda d: [p for p in files if p.startswith(d)]
     return [('url-prefix("about:")', brand),
-            # the dialogs of the settings (chrome://browser/content/preferences/dialogs/*.xhtml) are
+            # the dialogs of the settings (chrome://browser/content/preferences/dialogs/*.xhtml and the ones of
+            # other parts: primary password, addresses, cards, certificates, update history) are
             # documents of the page's frames, so userChrome.css does not reach them
             ('url-prefix("about:preferences"), url-prefix("about:settings"), '
-             'url-prefix("chrome://browser/content/preferences/dialogs/")',
+             'regexp("chrome://(browser/content/(preferences/|search/addEngine|sanitize_v2)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*")',
              [SHARED, PLATFORM] + brand + under('browser/themes/shared/preferences/') + CONTAINER_EDITOR),
-            # dialogs the settings open in their frames: clearing data (global.css first) and importing
-            # data (in-content/common.css; the wizard is a shadow tree of the dialog). The settings add
+            # dialogs the settings open in their frames: clearing data (the rules above and its own style
+            # sheet) and importing data (in-content/common.css; the wizard is a shadow tree of the dialog). The settings add
             # preferences.css to every dialog they open.
             ('url("chrome://browser/content/sanitize_v2.xhtml")',
-             [SHARED, PLATFORM] + widgets + ['browser/themes/shared/preferences/preferences.css', 'browser/themes/shared/sanitizeDialog_v2.css']),
+             ['browser/themes/shared/sanitizeDialog_v2.css']),
             ('url("chrome://browser/content/migration/migration-dialog-window.html")',
              brand + under('browser/themes/shared/migration/') + ['browser/themes/shared/preferences/preferences.css']),
             ('url-prefix("about:addons")', brand + ['toolkit/mozapps/extensions/content/aboutaddons.css']),
