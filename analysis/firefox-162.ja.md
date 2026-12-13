@@ -101,7 +101,7 @@ Nova がロックされたので、見た目の基準は Firefox 156.0.1(Nova �
 | --- | --- |
 | `Aris-t2/CustomCSSforFx` の Issues と Discussions | 161 の照合のあとに新しい Issue なし。Discussion `Aris-t2/CustomCSSforFx#722` の内容は対応済みか、この fork では再現しない |
 | この fork の Issues と Discussions | 投稿なし |
-| `r/FirefoxCSS` | **未確認**(Edge で開いて読む。リリースの前に行う) |
+| `r/FirefoxCSS` | 2026-12-13 に「CustomCSSforFx」の新しい順の検索を確認。最新は 26 日前の投稿(Firefox 160 の見た目の相談)で、161・162 についての報告はない |
 
 ## 手順とツールの抜け(直したもの)
 
@@ -135,7 +135,7 @@ Nova がロックされたので、見た目の基準は Firefox 156.0.1(Nova �
 ## 引き継ぎ
 
 - `fix162` のコミットはすべて手元だけ(push していない)。`master` に載せる分は `prep/firefox-162` に cherry-pick してあり、最後のコミットがヘッダー。
-- 公開の前に `r/FirefoxCSS` を読み、`master`、タグ、`work`、リリースの OK を依頼者の言葉でもらう。
+- `master`、タグ、`work`、リリースの OK を依頼者の言葉でもらう。
 - 作業フォルダーの `profiles/fx156-en.old-20261212` は、暗いテーマが残っていた 156 の確認用プロファイル(作り直す前のもの)。依頼者が消すと決めるまで残す。
 
 ## 機械チェックの仕分け
