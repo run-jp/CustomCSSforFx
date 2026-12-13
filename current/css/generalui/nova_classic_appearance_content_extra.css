@@ -103,7 +103,10 @@
     display: none !important;
   }
   :where(.checkboxWithDescription .clearingItemCheckbox) {
-    margin-block: 4px !important;
+    margin-block: 7.5px !important;
+  }
+  :where(#sanitizeEverythingWarningBox) {
+    margin-block: 6px !important;
   }
   :where(dialog[inbrowserwindow] groupbox:last-child) {
     margin-block: 0 16px !important;
@@ -120,6 +123,13 @@
     --button-text-color-primary-hover: unset !important;
     --button-text-color-primary-active: unset !important;
     --button-text-color-primary-disabled: unset !important;
+  }
+}
+
+/* addresses and cards: pages without global.css, so the fields had no background of their own */
+@-moz-document url-prefix("chrome://formautofill/content/") {
+  :root {
+    --input-background-color: transparent !important;
   }
 }
 
@@ -428,12 +438,16 @@
 @-moz-document url-prefix("about:"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*"), url("chrome://browser/content/sanitize_v2.xhtml") {
   /* moz-input-text and the inputs built on it: the lighter border (--border-color) and the thin
      focus outline */
-  :is(moz-input-text, moz-input-search, moz-input-password, moz-input-email, moz-input-tel, moz-input-url, moz-input-number, moz-input-folder) {
+  :is(moz-input-text, moz-input-search, moz-input-password, moz-input-email, moz-input-tel, moz-input-url, moz-input-number, moz-input-folder, moz-textarea, #profile-name) {
     --input-border-color: var(--border-color) !important;
     --input-border: var(--border-width) solid var(--border-color) !important;
   }
-  input#input:focus-visible {
+  :is(input, textarea)#input:focus-visible {
     outline: revert !important;
+  }
+  /* a choice with a picture that cannot be used: the gray text of a disabled button */
+  button#picker-item:disabled {
+    color: GrayText !important;
   }
   /* the first and the last box of a group: the inner radius */
   moz-box-group > .first {
