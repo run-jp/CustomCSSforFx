@@ -229,6 +229,9 @@ CONTAINER_EDITOR = ['browser/components/contextualidentity/content/usercontext.c
 # finds it; its rules get the root of viewer.html (<html mozdisallowselectionprint>) instead
 PDFJS = 'toolkit/components/pdfjs/content/web/viewer.css'
 PDFJS_GUARD = 'root::root[mozdisallowselectionprint]'
+# a dialog shown inside the browser window (prompts, permissions, bookmarks, clearing data): SubDialog
+# adds in-content/common.css and this attribute; in a window of its own the same document has neither
+SUBDIALOG_GUARD = 'root::root[subdialog]'
 PDFJS_BASE = 'resource://pdf.js/web/'
 # a url() of a variable resolves against the style sheet of the declaration that uses the
 # variable: the viewer's variables with a relative url() are written again with the address in
@@ -304,6 +307,8 @@ def documents(tree, target):
                   and not p.startswith((DS, 'browser/themes/addons/'))  # built-in themes: only when chosen
                   and not PAGE.search(p) and not SHADOW.search(p)]
         return [(None, [SHARED, PLATFORM] + widgets + load_order(tree, window)),
+                (SUBDIALOG_GUARD, [SHARED, PLATFORM, SHARED, BRAND] + widgets
+                 + [p for p in files if p.startswith('toolkit/themes/shared/in-content/')]),
                 ('url-prefix("chrome://browser/content/sidebar/")',
                  [SHARED, PLATFORM] + widgets + [p for p in files if SIDEBAR.search(p)]),
                 # sidebar panels that are pages of other parts (passwords, AI chatbot, page assist) and
