@@ -999,6 +999,10 @@ link[href$="/infobar.css"] ~ .container {
    which the values of the browser window above reach too */
 @-moz-document url-prefix("chrome://browser/content/migration/migration-dialog-window.html") {
   /* sizes of the import wizard that come from its own variables */
+  /* shown inside the browser window: the wizard keeps its own width (Firefox 156) */
+  :where(:root[subdialog] migration-wizard) {
+    width: 22.34em !important;
+  }
   #resource-type-list > label {
     margin-block: var(--resource-type-label-margin-block, 16px 0) !important;
   }
@@ -1068,7 +1072,7 @@ link[href$="/infobar.css"] ~ .container {
 
 /* print preview: the size of the number fields */
 @-moz-document url-prefix("chrome://global/content/print.html") {
-  input[type="number"] {
+  #copies-count {
     box-sizing: content-box !important;
     padding: 0 !important;
     padding-inline-start: 6px !important;
