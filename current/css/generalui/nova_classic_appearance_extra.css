@@ -1068,6 +1068,22 @@ link[href$="/infobar.css"] ~ .container {
       --panel-background-color: light-dark(#fff, #23222b) !important;
       --panel-border-color: light-dark(#bfbfc9, #5b5b66) !important;
     }
+    menuitem {
+      color: #15141a !important;
+      fill: currentColor !important;
+    }
+    fieldset {
+      border-color: #8f8f9d !important;
+    }
+  }
+}
+
+/* system notification window and the certificate manager: the border of their boxes */
+@-moz-document url("chrome://global/content/alerts/alert.xhtml"), url("chrome://pippki/content/certManager.xhtml") {
+  @media not ((forced-colors) or (prefers-contrast)) {
+    :where(#alertBox, #certMgrTabbox) {
+      border-color: #8f8f9d !important;
+    }
   }
 }
 
