@@ -1058,6 +1058,14 @@ link[href$="/infobar.css"] ~ .container {
     --background-color-canvas: #23222b !important;
   }
 }
+/* the dialog for clearing data takes the page color of the settings (Firefox 156) */
+@-moz-document url("chrome://browser/content/sanitize_v2.xhtml") {
+  @media (prefers-color-scheme: light) and (not (forced-colors)) {
+    :root[subdialog] {
+      --background-color-canvas: #fbfbfe !important;
+    }
+  }
+}
 /* the space commonDialog.css gives the labels, which the rules for menus and check boxes have lost */
 @-moz-document url-prefix("chrome://browser/content/places/bookmarkProperties") {
   :root[subdialog] menulist label:is(.menu-text, .menu-accel) {
