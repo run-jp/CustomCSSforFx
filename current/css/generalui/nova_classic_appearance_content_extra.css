@@ -449,7 +449,7 @@
     outline: revert !important;
   }
   /* a choice with a picture that cannot be used: the gray text of a disabled button */
-  button#picker-item:disabled {
+  button#picker-item:disabled:not(:hover, :active) {
     color: GrayText !important;
   }
   /* the first and the last box of a group: the inner radius */
