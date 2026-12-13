@@ -1080,11 +1080,14 @@ link[href$="/infobar.css"] ~ .container {
 
 /* print preview: the size of the number fields */
 @-moz-document url-prefix("chrome://global/content/print.html") {
-  #copies-count {
+  input[type="number"] {
     box-sizing: content-box !important;
     padding: 0 !important;
     padding-inline-start: 6px !important;
     height: 1.5em !important;
+  }
+  /* the margin fields keep the width of their column */
+  input[type="number"]:not(.margin-input) {
     width: 4em !important;
   }
 }
