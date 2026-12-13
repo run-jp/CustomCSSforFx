@@ -1050,7 +1050,7 @@ link[href$="/infobar.css"] ~ .container {
 /* dialogs shown inside the browser window (SubDialog sets the attribute and adds
    in-content/common.css): the darker background of their frame */
 @media (prefers-color-scheme: dark) and (not (forced-colors)) {
-  :where(:root[subdialog]) {
+  :root[subdialog] {
     --background-color-canvas: #23222b !important;
   }
 }
@@ -1094,19 +1094,21 @@ link[href$="/infobar.css"] ~ .container {
       --panel-background-color: light-dark(#fff, #23222b) !important;
       --panel-border-color: light-dark(#bfbfc9, #5b5b66) !important;
     }
-    menuitem {
-      color: #15141a !important;
-      fill: currentColor !important;
-    }
-    fieldset {
-      border-color: #8f8f9d !important;
+    @media (prefers-color-scheme: dark) {
+      menuitem:not([disabled]) {
+        color: #15141a !important;
+        fill: currentColor !important;
+      }
+      fieldset {
+        border-color: #8f8f9d !important;
+      }
     }
   }
 }
 
 /* system notification window and the certificate manager: the border of their boxes */
 @-moz-document url("chrome://global/content/alerts/alert.xhtml"), url("chrome://pippki/content/certManager.xhtml") {
-  @media not ((forced-colors) or (prefers-contrast)) {
+  @media (prefers-color-scheme: dark) and (not ((forced-colors) or (prefers-contrast))) {
     :where(#alertBox, #certMgrTabbox) {
       border-color: #8f8f9d !important;
     }
