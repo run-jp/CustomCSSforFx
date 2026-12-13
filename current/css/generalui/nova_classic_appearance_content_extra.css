@@ -64,7 +64,7 @@
 /* Settings and their dialogs, the container menu (container-select, inside its shadow tree) and
    the container editor:
    Nova paints the icons with --identity-color instead of --identity-icon-color */
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     .select-option-icon {
       fill: var(--identity-icon-color) !important;
@@ -425,7 +425,7 @@
 
 /* pages and the dialogs of the settings: parts of components whose look changed outside Nova
    (Firefox 156 look) */
-@-moz-document url-prefix("about:"), url-prefix("chrome://browser/content/preferences/dialogs/"), url("chrome://browser/content/sanitize_v2.xhtml") {
+@-moz-document url-prefix("about:"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*"), url("chrome://browser/content/sanitize_v2.xhtml") {
   /* moz-input-text and the inputs built on it: the lighter border (--border-color) and the thin
      focus outline */
   :is(moz-input-text, moz-input-search, moz-input-password, moz-input-email, moz-input-tel, moz-input-url, moz-input-number, moz-input-folder) {
@@ -457,7 +457,7 @@
   }
 }
 
-@-moz-document url-prefix("about:"), url-prefix("chrome://browser/content/preferences/dialogs/"), url("chrome://browser/content/sanitize_v2.xhtml") {
+@-moz-document url-prefix("about:"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*"), url("chrome://browser/content/sanitize_v2.xhtml") {
   /* system colors Nova draws differently (tools/syscolors.py writes the rules with a class or an id):
      the tree column headers and the groove separators keep the Firefox 156 colors (the line
      between the column headers of pages is a border-image of common-shared.css) */
@@ -471,7 +471,7 @@
   }
 }
 /* the two pages that restore a session have no line below the column headers */
-@-moz-document regexp("about:(?!sessionrestore|welcomeback).*"), url-prefix("chrome://browser/content/preferences/dialogs/"), url("chrome://browser/content/sanitize_v2.xhtml") {
+@-moz-document regexp("about:(?!sessionrestore|welcomeback).*"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*"), url("chrome://browser/content/sanitize_v2.xhtml") {
   :is(treecol:not(#contentView treecol), .tree-columnpicker-button:not(:focus-visible)) {
     box-shadow: inset 0 -1px #8f8f9d !important;
   }
@@ -505,7 +505,7 @@
 }
 
 /* the menus of the pages: the border without Nova */
-@-moz-document url-prefix("about:"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media not ((forced-colors) or (prefers-contrast)) {
     panel-list:not([inxulpanel]) {
       --panel-list-border-color: light-dark(#bac2ca, #5b5b66) !important;
@@ -514,7 +514,7 @@
 }
 
 /* the windows opened from the settings: the background of their frame in dark mode */
-@-moz-document url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media (prefers-color-scheme: dark) and (not (forced-colors)) {
     :root {
       --background-color-canvas: #23222b !important;
@@ -529,11 +529,49 @@
   }
 }
 
-@-moz-document url-prefix("about:networking") {
+@-moz-document url-prefix("about:networking"), url-prefix("about:logging") {
   @media not ((forced-colors) or (prefers-contrast)) {
     progress {
       border-color: #8f8f9d !important;
     }
+  }
+}
+@-moz-document url-prefix("about:certificate"), url-prefix("about:checkerboard") {
+  @media not ((forced-colors) or (prefers-contrast)) {
+    :where(button:not(:hover), textarea, select, input) {
+      border-color: #8f8f9d !important;
+    }
+  }
+}
+
+/* pages that set their own colors on the root element, which the values for all about: pages would
+   replace: the warning about a dangerous site is red with white text (the colors of Firefox 156) */
+@-moz-document url-prefix("about:blocked") {
+  @media not (prefers-contrast) {
+    :root {
+      color-scheme: light dark !important;
+      --background-color-canvas: #a4000f !important;
+      --text-color: white !important;
+      --button-text-color-primary: black !important;
+      --button-text-color-primary-hover: black !important;
+      --button-text-color-primary-active: black !important;
+      --button-background-color: transparent !important;
+      --button-background-color-hover: #5a0002 !important;
+      --button-background-color-active: #3e0200 !important;
+      --button-background-color-primary: white !important;
+      --button-background-color-primary-hover: rgba(255, 255, 255, 0.8) !important;
+      --button-background-color-primary-active: rgba(255, 255, 255, 0.7) !important;
+    }
+  }
+  .button-container button {
+    border: 1px solid white !important;
+  }
+}
+@-moz-document url-prefix("about:compat") {
+  :root {
+    --text-color: light-dark(#0c0c0d, #f9f9fa) !important;
+    --border-color: light-dark(#e1e1e2, rgba(255, 255, 255, 0.15)) !important;
+    --button-background-color: light-dark(#f5f5f5, rgba(0, 0, 0, 0.15)) !important;
   }
 }
 

@@ -2025,7 +2025,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media not ((forced-colors) or (-moz-native-theme)) {
       :where(:root:is([theme-in-app], :not([lwtheme]))) {
@@ -2036,7 +2036,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media not ((forced-colors) or (-moz-native-theme)) {
       :where(:root:is([theme-in-app], :not([lwtheme])):not([style^="--toolbar-field-border-color-focus:"], [style*=" --toolbar-field-border-color-focus:"])) {
@@ -2045,14 +2045,14 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(#userContext-label) {
       order: unset !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(#userContext-icons) {
       gap: unset !important;
@@ -2061,35 +2061,35 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(#userContext-icons:hover) {
       background-color: unset !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(#userContext-icons:hover:active) {
       background-color: unset !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(#userContext-icons[open]) {
       background-color: unset !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(#userContext-indicator) {
       order: unset !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(.container-editor .color-swatches .userContext-icon) {
       background-image: unset !important;
@@ -2099,7 +2099,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --background-color-box: light-dark(var(--color-white), var(--color-gray-80)) !important;
@@ -2300,28 +2300,28 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--panel-background-color:"], [style*=" --panel-background-color:"])) {
       --panel-background-color: light-dark(var(--color-white), rgb(66, 65, 77)) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --panel-menuitem-border-radius: var(--border-radius-small) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--panel-text-color:"], [style*=" --panel-text-color:"])) {
       --panel-text-color: light-dark(var(--color-black), rgb(251, 251, 254)) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --popup-border-color: light-dark(rgb(240, 240, 244), rgb(82, 82, 94)) !important;
@@ -2329,105 +2329,105 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--sidebar-border-color:"], [style*=" --sidebar-border-color:"])) {
       --sidebar-border-color: var(--card-border-color) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --text-color-error: light-dark(var(--color-red-70), var(--color-red-20)) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbar-background-color:"], [style*=" --toolbar-background-color:"])) {
       --toolbar-background-color: light-dark(#f9f9fb, rgb(43, 42, 51)) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbar-field-background-color:"], [style*=" --toolbar-field-background-color:"])) {
       --toolbar-field-background-color: light-dark(rgba(0, 0, 0, 0.05), var(--color-black-alpha-30)) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbar-field-background-color-focus:"], [style*=" --toolbar-field-background-color-focus:"])) {
       --toolbar-field-background-color-focus: light-dark(var(--color-white), rgb(66, 65, 77)) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbar-field-border-color:"], [style*=" --toolbar-field-border-color:"])) {
       --toolbar-field-border-color: var(--border-color-transparent) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbar-field-border-color-focus:"], [style*=" --toolbar-field-border-color-focus:"])) {
       --toolbar-field-border-color-focus: color-mix(in srgb, var(--focus-outline-color) 50%, transparent) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbar-field-text-color:"], [style*=" --toolbar-field-text-color:"])) {
       --toolbar-field-text-color: light-dark(var(--color-gray-100), var(--color-gray-0)) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbar-field-text-color-focus:"], [style*=" --toolbar-field-text-color-focus:"])) {
       --toolbar-field-text-color-focus: light-dark(var(--color-black), var(--color-gray-0)) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --toolbar-padding-inline: 8px !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbarbutton-background-color-hover:"], [style*=" --toolbarbutton-background-color-hover:"])) {
       --toolbarbutton-background-color-hover: color-mix(in srgb, currentColor 17%, transparent) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbarbutton-background-color-active:"], [style*=" --toolbarbutton-background-color-active:"])) {
       --toolbarbutton-background-color-active: color-mix(in srgb, currentColor 30%, transparent) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbarbutton-icon-fill:"], [style*=" --toolbarbutton-icon-fill:"])) {
       --toolbarbutton-icon-fill: light-dark(color-mix(in srgb, currentColor 69%, transparent), currentColor) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbarbutton-icon-fill-attention:"], [style*=" --toolbarbutton-icon-fill-attention:"])) {
       --toolbarbutton-icon-fill-attention: light-dark(var(--color-blue-60), var(--color-cyan-30)) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --toolbarbutton-opacity-disabled: var(--button-opacity-disabled) !important;
@@ -2461,35 +2461,35 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--panel-background-color:"], [style*=" --panel-background-color:"])) {
       --panel-background-color: Field !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--panel-text-color:"], [style*=" --panel-text-color:"])) {
       --panel-text-color: FieldText !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --popup-border-color: var(--border-color-deemphasized) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--sidebar-border-color:"], [style*=" --sidebar-border-color:"])) {
       --sidebar-border-color: -moz-sidebarborder !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --table-row-background-color-alternate: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.05)) !important;
@@ -2498,77 +2498,77 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbar-background-color:"], [style*=" --toolbar-background-color:"])) {
       --toolbar-background-color: color-mix(in srgb, -moz-dialog 85%, var(--color-white)) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbar-field-background-color:"], [style*=" --toolbar-field-background-color:"])) {
       --toolbar-field-background-color: light-dark(rgba(0, 0, 0, 0.05), var(--color-black-alpha-30)) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbar-field-background-color-focus:"], [style*=" --toolbar-field-background-color-focus:"])) {
       --toolbar-field-background-color-focus: Field !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbar-field-border-color:"], [style*=" --toolbar-field-border-color:"])) {
       --toolbar-field-border-color: var(--border-color-transparent) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbar-field-text-color:"], [style*=" --toolbar-field-text-color:"])) {
       --toolbar-field-text-color: inherit !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbar-field-text-color-focus:"], [style*=" --toolbar-field-text-color-focus:"])) {
       --toolbar-field-text-color-focus: FieldText !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbarbutton-background-color-hover:"], [style*=" --toolbarbutton-background-color-hover:"])) {
       --toolbarbutton-background-color-hover: var(--button-background-color-ghost-hover) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbarbutton-background-color-active:"], [style*=" --toolbarbutton-background-color-active:"])) {
       --toolbarbutton-background-color-active: var(--button-background-color-ghost-active) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbarbutton-icon-fill:"], [style*=" --toolbarbutton-icon-fill:"])) {
       --toolbarbutton-icon-fill: currentColor !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbarbutton-icon-fill-attention:"], [style*=" --toolbarbutton-icon-fill-attention:"])) {
       --toolbarbutton-icon-fill-attention: AccentColor !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --toolbox-background-color: -moz-headerbar !important;
@@ -2772,28 +2772,28 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--panel-background-color:"], [style*=" --panel-background-color:"])) {
       --panel-background-color: light-dark(var(--color-white), rgb(66, 65, 77)) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --panel-menuitem-border-radius: var(--border-radius-small) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--panel-text-color:"], [style*=" --panel-text-color:"])) {
       --panel-text-color: light-dark(var(--color-black), rgb(251, 251, 254)) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --popup-border-color: light-dark(rgb(240, 240, 244), rgb(82, 82, 94)) !important;
@@ -2801,105 +2801,105 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--sidebar-border-color:"], [style*=" --sidebar-border-color:"])) {
       --sidebar-border-color: var(--card-border-color) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --text-color-error: light-dark(var(--color-red-70), var(--color-red-20)) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbar-background-color:"], [style*=" --toolbar-background-color:"])) {
       --toolbar-background-color: light-dark(#f9f9fb, rgb(43, 42, 51)) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbar-field-background-color:"], [style*=" --toolbar-field-background-color:"])) {
       --toolbar-field-background-color: light-dark(rgba(0, 0, 0, 0.05), var(--color-black-alpha-30)) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbar-field-background-color-focus:"], [style*=" --toolbar-field-background-color-focus:"])) {
       --toolbar-field-background-color-focus: light-dark(var(--color-white), rgb(66, 65, 77)) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbar-field-border-color:"], [style*=" --toolbar-field-border-color:"])) {
       --toolbar-field-border-color: var(--border-color-transparent) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbar-field-border-color-focus:"], [style*=" --toolbar-field-border-color-focus:"])) {
       --toolbar-field-border-color-focus: color-mix(in srgb, var(--focus-outline-color) 50%, transparent) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbar-field-text-color:"], [style*=" --toolbar-field-text-color:"])) {
       --toolbar-field-text-color: light-dark(var(--color-gray-100), var(--color-gray-0)) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbar-field-text-color-focus:"], [style*=" --toolbar-field-text-color-focus:"])) {
       --toolbar-field-text-color-focus: light-dark(var(--color-black), var(--color-gray-0)) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --toolbar-padding-inline: 8px !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbarbutton-background-color-hover:"], [style*=" --toolbarbutton-background-color-hover:"])) {
       --toolbarbutton-background-color-hover: color-mix(in srgb, currentColor 17%, transparent) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbarbutton-background-color-active:"], [style*=" --toolbarbutton-background-color-active:"])) {
       --toolbarbutton-background-color-active: color-mix(in srgb, currentColor 30%, transparent) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbarbutton-icon-fill:"], [style*=" --toolbarbutton-icon-fill:"])) {
       --toolbarbutton-icon-fill: light-dark(color-mix(in srgb, currentColor 69%, transparent), currentColor) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root:not([style^="--toolbarbutton-icon-fill-attention:"], [style*=" --toolbarbutton-icon-fill-attention:"])) {
       --toolbarbutton-icon-fill-attention: light-dark(var(--color-blue-60), var(--color-cyan-30)) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --toolbarbutton-opacity-disabled: var(--button-opacity-disabled) !important;
@@ -2917,1162 +2917,1162 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-badge) {
       --badge-background-color-filled: light-dark(var(--color-green-70), var(--color-green-40)) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --badge-border-color: var(--border-color) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-badge) {
       --badge-border-color: var(--border-color) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --badge-border-radius: var(--border-radius-small) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-badge) {
       --badge-border-radius: var(--border-radius-small) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --badge-padding-block: 0 !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-badge) {
       --badge-padding-block: 0 !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --badge-padding-inline: var(--space-xsmall) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-badge) {
       --badge-padding-inline: var(--space-xsmall) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --badge-text-color: var(--text-color-deemphasized) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-badge) {
       --badge-text-color: var(--text-color-deemphasized) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --badge-text-color-filled: light-dark(var(--color-white), var(--color-gray-100)) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-badge) {
       --badge-text-color-filled: light-dark(var(--color-white), var(--color-gray-100)) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --input-color-background-color: var(--button-background-color-ghost) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-input-color) {
       --input-color-background-color: var(--button-background-color-ghost) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --input-color-background-color-hover: var(--button-background-color-ghost-hover) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-input-color) {
       --input-color-background-color-hover: var(--button-background-color-ghost-hover) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --input-color-background-color-active: var(--button-background-color-ghost-active) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-input-color) {
       --input-color-background-color-active: var(--button-background-color-ghost-active) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --input-color-space-padding-inline: var(--space-medium) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-input-color) {
       --input-color-space-padding-inline: var(--space-medium) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --message-bar-background-color: var(--background-color-information) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-message-bar) {
       --message-bar-background-color: var(--background-color-information) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --message-bar-background-color-critical: var(--background-color-critical) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-message-bar) {
       --message-bar-background-color-critical: var(--background-color-critical) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --message-bar-background-color-success: var(--background-color-success) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-message-bar) {
       --message-bar-background-color-success: var(--background-color-success) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --message-bar-background-color-warning: var(--background-color-warning) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-message-bar) {
       --message-bar-background-color-warning: var(--background-color-warning) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --message-bar-border-color: oklch(from var(--message-bar-icon-color) l c h / 20%) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-message-bar) {
       --message-bar-border-color: oklch(from var(--message-bar-icon-color) l c h / 20%) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --message-bar-close-margin-block-start: 0px !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-message-bar) {
       --message-bar-close-margin-block-start: 0px !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --message-bar-close-margin-inline-end: 0px !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-message-bar) {
       --message-bar-close-margin-inline-end: 0px !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --message-bar-container-padding-block: var(--space-small) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-message-bar) {
       --message-bar-container-padding-block: var(--space-small) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --message-bar-container-padding-inline: var(--space-medium) var(--space-small) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-message-bar) {
       --message-bar-container-padding-inline: var(--space-medium) var(--space-small) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --message-bar-content-padding-block: 0 !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-message-bar) {
       --message-bar-content-padding-block: 0 !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --message-bar-content-padding-inline: 0 !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-message-bar) {
       --message-bar-content-padding-inline: 0 !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --message-bar-icon-container-align-items: center !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-message-bar) {
       --message-bar-icon-container-align-items: center !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --message-bar-icon-container-border: none !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-message-bar) {
       --message-bar-icon-container-border: none !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --message-bar-icon-container-border-color: transparent !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-message-bar) {
       --message-bar-icon-container-border-color: transparent !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --message-bar-icon-container-border-radius: var(--border-radius-circle) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-message-bar) {
       --message-bar-icon-container-border-radius: var(--border-radius-circle) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --message-bar-icon-container-border-radius-end-end: var(--message-bar-icon-container-border-radius) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-message-bar) {
       --message-bar-icon-container-border-radius-end-end: var(--message-bar-icon-container-border-radius) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --message-bar-icon-container-border-radius-end-start: var(--message-bar-icon-container-border-radius) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-message-bar) {
       --message-bar-icon-container-border-radius-end-start: var(--message-bar-icon-container-border-radius) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --message-bar-icon-container-border-radius-start-end: var(--message-bar-icon-container-border-radius) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-message-bar) {
       --message-bar-icon-container-border-radius-start-end: var(--message-bar-icon-container-border-radius) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --message-bar-icon-container-border-radius-start-start: var(--message-bar-icon-container-border-radius) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-message-bar) {
       --message-bar-icon-container-border-radius-start-start: var(--message-bar-icon-container-border-radius) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --message-bar-icon-container-height: min-content !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-message-bar) {
       --message-bar-icon-container-height: min-content !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --message-bar-icon-container-margin-block-start: var(--space-small) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-message-bar) {
       --message-bar-icon-container-margin-block-start: var(--space-small) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --message-bar-icon-container-margin-block-start-offset: 2px !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-message-bar) {
       --message-bar-icon-container-margin-block-start-offset: 2px !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --message-bar-icon-container-padding: 0px !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-message-bar) {
       --message-bar-icon-container-padding: 0px !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --message-bar-icon-container-padding-block-start: var(--message-bar-icon-container-padding) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-message-bar) {
       --message-bar-icon-container-padding-block-start: var(--message-bar-icon-container-padding) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --message-bar-text-container-padding-block: calc((var(--message-bar-container-min-height) - var(--message-bar-icon-size)) / 2) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-message-bar) {
       --message-bar-text-container-padding-block: calc((var(--message-bar-container-min-height) - var(--message-bar-icon-size)) / 2) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --page-nav-button-background-color-hover: var(--button-background-color-ghost-hover) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-page-nav) {
       --page-nav-button-background-color-hover: var(--button-background-color-ghost-hover) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --page-nav-button-background-color-active: var(--button-background-color-ghost-active) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-page-nav) {
       --page-nav-button-background-color-active: var(--button-background-color-ghost-active) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --page-nav-button-background-color-selected: color-mix(in srgb, currentColor 8%, transparent) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-page-nav) {
       --page-nav-button-background-color-selected: color-mix(in srgb, currentColor 8%, transparent) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --page-nav-button-border-color: unset !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-page-nav) {
       --page-nav-button-border-color: unset !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --page-nav-button-border-radius: var(--button-border-radius) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-page-nav) {
       --page-nav-button-border-radius: var(--button-border-radius) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --page-nav-button-border-radius-focused: var(--border-radius-small) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-page-nav) {
       --page-nav-button-border-radius-focused: var(--border-radius-small) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --page-nav-button-indicator-background-color: var(--color-accent-primary) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-page-nav) {
       --page-nav-button-indicator-background-color: var(--color-accent-primary) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --page-nav-button-indicator-width: 4px !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-page-nav) {
       --page-nav-button-indicator-width: 4px !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --page-nav-button-padding: var(--space-small) var(--space-medium) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-page-nav) {
       --page-nav-button-padding: var(--space-small) var(--space-medium) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --page-nav-button-padding-small: var(--space-small) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-page-nav) {
       --page-nav-button-padding-small: var(--space-small) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --page-nav-button-text-color-selected: var(--color-accent-primary) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-page-nav) {
       --page-nav-button-text-color-selected: var(--color-accent-primary) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --page-nav-focus-outline-offset: var(--focus-outline-inset) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-page-nav) {
       --page-nav-focus-outline-offset: var(--focus-outline-inset) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --page-nav-focus-padding: 0px !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-page-nav) {
       --page-nav-focus-padding: 0px !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --page-nav-hr-background-color: var(--border-color) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-page-nav) {
       --page-nav-hr-background-color: var(--border-color) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --promo-background-color: color-mix(in lch, currentColor 8%, transparent) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-promo) {
       --promo-background-color: color-mix(in lch, currentColor 8%, transparent) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --promo-background-color-vibrant: light-dark(var(--color-violet-0), var(--color-violet-90)) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-promo) {
       --promo-background-color-vibrant: light-dark(var(--color-violet-0), var(--color-violet-90)) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --promo-border-color: color-mix(in lch, currentColor 8%, transparent) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-promo) {
       --promo-border-color: color-mix(in lch, currentColor 8%, transparent) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --promo-border-color-vibrant: var(--color-violet-30) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-promo) {
       --promo-border-color-vibrant: var(--color-violet-30) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --select-border-color: var(--button-border-color) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-select, menulist, container-select) {
       --select-border-color: var(--button-border-color) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --select-border-color-hover: var(--button-border-color-hover) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-select, menulist, container-select) {
       --select-border-color-hover: var(--button-border-color-hover) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --select-border-color-disabled: var(--button-border-color-disabled) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-select, menulist, container-select) {
       --select-border-color-disabled: var(--button-border-color-disabled) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --select-font-size: var(--button-font-size) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-select, menulist, container-select) {
       --select-font-size: var(--button-font-size) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --select-font-size-small: var(--select-font-size) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-select, menulist, container-select) {
       --select-font-size-small: var(--select-font-size) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --select-min-height-small: var(--select-min-height) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-select, menulist, container-select) {
       --select-min-height-small: var(--select-min-height) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --select-padding-block: var(--space-small) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-select, menulist, container-select) {
       --select-padding-block: var(--space-small) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --select-space-inline: var(--space-large) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-select, menulist, container-select) {
       --select-space-inline: var(--space-large) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --select-space-inline-small: var(--space-large) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-select, menulist, container-select) {
       --select-space-inline-small: var(--space-large) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --toggle-background-color-pressed: var(--color-accent-primary) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-toggle) {
       --toggle-background-color-pressed: var(--color-accent-primary) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --toggle-background-color-pressed-hover: var(--color-accent-primary-hover) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-toggle) {
       --toggle-background-color-pressed-hover: var(--color-accent-primary-hover) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --toggle-background-color-pressed-active: var(--color-accent-primary-active) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-toggle) {
       --toggle-background-color-pressed-active: var(--color-accent-primary-active) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --toggle-border-color: light-dark(var(--color-gray-70), var(--border-color-interactive)) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-toggle) {
       --toggle-border-color: light-dark(var(--color-gray-70), var(--border-color-interactive)) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --toggle-border-color-hover: var(--toggle-border-color) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-toggle) {
       --toggle-border-color-hover: var(--toggle-border-color) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --toggle-border-color-active: var(--toggle-border-color) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-toggle) {
       --toggle-border-color-active: var(--toggle-border-color) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --toggle-dot-background-color: var(--toggle-border-color) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-toggle) {
       --toggle-dot-background-color: var(--toggle-border-color) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --toggle-dot-background-color-hover: var(--toggle-dot-background-color) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-toggle) {
       --toggle-dot-background-color-hover: var(--toggle-dot-background-color) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --toggle-dot-background-color-active: var(--toggle-dot-background-color) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-toggle) {
       --toggle-dot-background-color-active: var(--toggle-dot-background-color) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --toggle-dot-background-color-on-pressed: var(--background-color-canvas) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-toggle) {
       --toggle-dot-background-color-on-pressed: var(--background-color-canvas) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --panel-item-badge-inset-block-start: 4px !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(panel-item) {
       --panel-item-badge-inset-block-start: 4px !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --panel-item-badge-inset-inline-start: 24px !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(panel-item) {
       --panel-item-badge-inset-inline-start: 24px !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --panel-item-button-border-radius: 0 !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(panel-item) {
       --panel-item-button-border-radius: 0 !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --panel-item-button-margin: 0 !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(panel-item) {
       --panel-item-button-margin: 0 !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --panel-item-button-padding: var(--space-xsmall) var(--space-small) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(panel-item) {
       --panel-item-button-padding: var(--space-xsmall) var(--space-small) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --panel-item-button-padding-inline-start: var(--space-xxlarge) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(panel-item) {
       --panel-item-button-padding-inline-start: var(--space-xxlarge) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --panel-item-button-padding-inline-start-offset: 0px !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(panel-item) {
       --panel-item-button-padding-inline-start-offset: 0px !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --panel-list-border-color: var(--border-color-deemphasized) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(panel-list) {
       --panel-list-border-color: var(--border-color-deemphasized) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --panel-list-box-shadow: var(--popup-box-shadow) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(panel-list) {
       --panel-list-box-shadow: var(--popup-box-shadow) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --panel-list-padding-block: var(--panel-padding-block) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(panel-list) {
       --panel-list-padding-block: var(--panel-padding-block) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media not ((forced-colors) or (-moz-native-theme)) {
       :where(:root:is([theme-in-app], :not([lwtheme]))) {
@@ -4093,7 +4093,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media not ((forced-colors) or (-moz-native-theme)) {
       :where(:root:is([theme-in-app], :not([lwtheme])):not([style^="--panel-background-color:"], [style*=" --panel-background-color:"])) {
@@ -4102,7 +4102,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media not ((forced-colors) or (-moz-native-theme)) {
       :where(:root:is([theme-in-app], :not([lwtheme])):not([style^="--panel-text-color:"], [style*=" --panel-text-color:"])) {
@@ -4111,7 +4111,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media not ((forced-colors) or (-moz-native-theme)) {
       :where(:root:is([theme-in-app], :not([lwtheme]))) {
@@ -4120,7 +4120,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media not ((forced-colors) or (-moz-native-theme)) {
       :where(:root:is([theme-in-app], :not([lwtheme])):not([style^="--sidebar-border-color:"], [style*=" --sidebar-border-color:"])) {
@@ -4129,7 +4129,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media not ((forced-colors) or (-moz-native-theme)) {
       :where(:root:is([theme-in-app], :not([lwtheme])):not([style^="--toolbar-background-color:"], [style*=" --toolbar-background-color:"])) {
@@ -4138,7 +4138,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media not ((forced-colors) or (-moz-native-theme)) {
       :where(:root:is([theme-in-app], :not([lwtheme])):not([style^="--toolbar-field-background-color:"], [style*=" --toolbar-field-background-color:"])) {
@@ -4147,7 +4147,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media not ((forced-colors) or (-moz-native-theme)) {
       :where(:root:is([theme-in-app], :not([lwtheme])):not([style^="--toolbar-field-background-color-focus:"], [style*=" --toolbar-field-background-color-focus:"])) {
@@ -4156,7 +4156,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media not ((forced-colors) or (-moz-native-theme)) {
       :where(:root:is([theme-in-app], :not([lwtheme])):not([style^="--toolbar-field-border-color:"], [style*=" --toolbar-field-border-color:"])) {
@@ -4165,7 +4165,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media not ((forced-colors) or (-moz-native-theme)) {
       :where(:root:is([theme-in-app], :not([lwtheme])):not([style^="--toolbar-field-text-color:"], [style*=" --toolbar-field-text-color:"])) {
@@ -4174,7 +4174,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media not ((forced-colors) or (-moz-native-theme)) {
       :where(:root:is([theme-in-app], :not([lwtheme])):not([style^="--toolbar-field-text-color-focus:"], [style*=" --toolbar-field-text-color-focus:"])) {
@@ -4183,7 +4183,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media not ((forced-colors) or (-moz-native-theme)) {
       :where(:root:is([theme-in-app], :not([lwtheme])):not([style^="--toolbarbutton-background-color-hover:"], [style*=" --toolbarbutton-background-color-hover:"])) {
@@ -4192,7 +4192,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media not ((forced-colors) or (-moz-native-theme)) {
       :where(:root:is([theme-in-app], :not([lwtheme])):not([style^="--toolbarbutton-background-color-active:"], [style*=" --toolbarbutton-background-color-active:"])) {
@@ -4201,7 +4201,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media not ((forced-colors) or (-moz-native-theme)) {
       :where(:root:is([theme-in-app], :not([lwtheme])):not([style^="--toolbarbutton-icon-fill:"], [style*=" --toolbarbutton-icon-fill:"])) {
@@ -4210,7 +4210,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media not ((forced-colors) or (-moz-native-theme)) {
       :where(:root:is([theme-in-app], :not([lwtheme])):not([style^="--toolbarbutton-icon-fill-attention:"], [style*=" --toolbarbutton-icon-fill-attention:"])) {
@@ -4219,7 +4219,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media not ((forced-colors) or (-moz-native-theme)) {
       :where(:root:is([theme-in-app], :not([lwtheme]))) {
@@ -4230,7 +4230,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(:root) {
       --background-color-box-info: light-dark(var(--color-gray-20), var(--color-gray-80)) !important;
@@ -4249,7 +4249,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (prefers-contrast) {
       :where(:root) {
@@ -4282,7 +4282,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (prefers-contrast) {
       :where(:root:not([style^="--sidebar-border-color:"], [style*=" --sidebar-border-color:"])) {
@@ -4291,7 +4291,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (prefers-contrast) {
       :where(:root) {
@@ -4301,7 +4301,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (prefers-contrast) {
       :where(:root:not([style^="--toolbar-field-background-color:"], [style*=" --toolbar-field-background-color:"])) {
@@ -4310,7 +4310,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (prefers-contrast) {
       :where(:root:not([style^="--toolbar-field-border-color:"], [style*=" --toolbar-field-border-color:"])) {
@@ -4319,7 +4319,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (prefers-contrast) {
       :where(:root:not([style^="--toolbar-field-border-color-focus:"], [style*=" --toolbar-field-border-color-focus:"])) {
@@ -4328,7 +4328,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (prefers-contrast) {
       :where(:root:not([style^="--toolbar-field-text-color:"], [style*=" --toolbar-field-text-color:"])) {
@@ -4337,7 +4337,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (prefers-contrast) {
       :where(:root) {
@@ -4373,7 +4373,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (prefers-contrast) {
       :where(:root:not([style^="--sidebar-border-color:"], [style*=" --sidebar-border-color:"])) {
@@ -4382,7 +4382,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (prefers-contrast) {
       :where(:root) {
@@ -4392,7 +4392,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (prefers-contrast) {
       :where(:root:not([style^="--toolbar-field-background-color:"], [style*=" --toolbar-field-background-color:"])) {
@@ -4401,7 +4401,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (prefers-contrast) {
       :where(:root:not([style^="--toolbar-field-border-color:"], [style*=" --toolbar-field-border-color:"])) {
@@ -4410,7 +4410,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (prefers-contrast) {
       :where(:root:not([style^="--toolbar-field-border-color-focus:"], [style*=" --toolbar-field-border-color-focus:"])) {
@@ -4419,7 +4419,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (prefers-contrast) {
       :where(:root:not([style^="--toolbar-field-text-color:"], [style*=" --toolbar-field-text-color:"])) {
@@ -4428,7 +4428,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (prefers-contrast) {
       :where(:root) {
@@ -4440,7 +4440,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (prefers-contrast) {
       :where(moz-message-bar) {
@@ -4449,7 +4449,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (prefers-contrast) {
       :where(:root) {
@@ -4458,7 +4458,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (prefers-contrast) {
       :where(moz-promo) {
@@ -4467,7 +4467,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (prefers-contrast) {
       :where(:root) {
@@ -4476,7 +4476,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (prefers-contrast) {
       :where(moz-promo) {
@@ -4485,7 +4485,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (prefers-contrast) {
       :where(:root) {
@@ -4494,7 +4494,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (prefers-contrast) {
       :where(moz-toggle) {
@@ -4503,7 +4503,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(:root) {
@@ -4550,7 +4550,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(:root:not([style^="--panel-background-color:"], [style*=" --panel-background-color:"])) {
@@ -4559,7 +4559,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(:root:not([style^="--panel-text-color:"], [style*=" --panel-text-color:"])) {
@@ -4568,7 +4568,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(:root) {
@@ -4578,7 +4578,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(:root:not([style^="--toolbarbutton-background-color-hover:"], [style*=" --toolbarbutton-background-color-hover:"])) {
@@ -4587,7 +4587,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(:root:not([style^="--toolbarbutton-background-color-active:"], [style*=" --toolbarbutton-background-color-active:"])) {
@@ -4596,7 +4596,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(:root:not([style^="--toolbarbutton-icon-fill:"], [style*=" --toolbarbutton-icon-fill:"])) {
@@ -4605,7 +4605,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(:root) {
@@ -4658,7 +4658,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(:root:not([style^="--panel-background-color:"], [style*=" --panel-background-color:"])) {
@@ -4667,7 +4667,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(:root:not([style^="--panel-text-color:"], [style*=" --panel-text-color:"])) {
@@ -4676,7 +4676,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(:root) {
@@ -4686,7 +4686,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(:root:not([style^="--toolbarbutton-background-color-hover:"], [style*=" --toolbarbutton-background-color-hover:"])) {
@@ -4695,7 +4695,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(:root:not([style^="--toolbarbutton-background-color-active:"], [style*=" --toolbarbutton-background-color-active:"])) {
@@ -4704,7 +4704,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(:root:not([style^="--toolbarbutton-icon-fill:"], [style*=" --toolbarbutton-icon-fill:"])) {
@@ -4713,7 +4713,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(:root) {
@@ -4729,7 +4729,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(moz-badge) {
@@ -4738,7 +4738,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(:root) {
@@ -4747,7 +4747,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(moz-badge) {
@@ -4756,7 +4756,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(:root) {
@@ -4765,7 +4765,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(moz-badge) {
@@ -4774,7 +4774,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(:root) {
@@ -4783,7 +4783,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(moz-toggle) {
@@ -4792,7 +4792,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(:root) {
@@ -4801,7 +4801,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(moz-toggle) {
@@ -4810,7 +4810,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(:root) {
@@ -4819,7 +4819,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(moz-toggle) {
@@ -4828,7 +4828,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(:root) {
@@ -4837,7 +4837,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(moz-toggle) {
@@ -4846,7 +4846,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(:root) {
@@ -4855,7 +4855,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(moz-toggle) {
@@ -4864,7 +4864,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(:root) {
@@ -4873,7 +4873,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(moz-toggle) {
@@ -4882,7 +4882,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(:root) {
@@ -4891,7 +4891,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media (forced-colors) {
       :where(moz-toggle) {
@@ -4900,7 +4900,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media -moz-pref("browser.settings-redesign.enabled") {
       :where(:root) {
@@ -4909,14 +4909,14 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(.containers-identity-item) {
       --box-icon-start-fill: var(--identity-icon-color) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(.userContext-icon) {
       background-image: var(--identity-icon) !important;
@@ -4926,21 +4926,21 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(.menuitem-iconic[data-usercontextid]) {
       --menuitem-icon-fill: var(--identity-icon-color) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(.subviewbutton[usercontextid] > .toolbarbutton-icon) {
       fill: var(--identity-icon-color) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(.container-editor .swatch .userContext-icon) {
       inline-size: 100% !important;
@@ -4949,35 +4949,35 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(.container-editor .icon-swatches .userContext-icon) {
       background-size: 16px !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(#userContext-indicator) {
       margin-inline-start: 3px !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(#userContext-label) {
       color: var(--identity-tab-color) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(#userContext-indicator) {
       fill: var(--identity-icon-color) !important;
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     :where(moz-promo[type="vibrant"]) {
       --promo-background-color: var(--promo-background-color-vibrant) !important;
@@ -4985,7 +4985,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media not (prefers-contrast) {
       :where(moz-message-bar[type="warning"]) {
@@ -4994,7 +4994,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media not (prefers-contrast) {
       :where(moz-message-bar[type="success"]) {
@@ -5003,7 +5003,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media not (prefers-contrast) {
       :where(moz-message-bar[type="error"]) {
@@ -5012,7 +5012,7 @@
     }
   }
 }
-@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("chrome://browser/content/preferences/dialogs/") {
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), regexp("chrome://(browser/content/(preferences/|search/addEngine)|mozapps/content/(preferences|update)/|formautofill/content/|pippki/content/|global/content/(appPicker|resetProfile)).*") {
   @media -moz-pref("browser.nova.enabled") {
     @media not (prefers-contrast) {
       :where(moz-message-bar[type="critical"]) {
