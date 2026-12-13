@@ -306,9 +306,15 @@ def documents(tree, target):
         return [(None, [SHARED, PLATFORM] + widgets + load_order(tree, window)),
                 ('url-prefix("chrome://browser/content/sidebar/")',
                  [SHARED, PLATFORM] + widgets + [p for p in files if SIDEBAR.search(p)]),
-                # sidebar panels that are pages of other parts (passwords, AI chatbot, page assist):
-                # the common style sheet of the sidebar pages and in-content/common.css
+                # sidebar panels that are pages of other parts (passwords, AI chatbot, page assist) and
+                # pages the window shows in a dialog (print preview, screenshot, text of a picture,
+                # sharing, messages): the common style sheet of the sidebar pages and in-content/common.css
                 ('url("chrome://global/content/megalist/megalist.html"), '
+                 'url-prefix("chrome://global/content/print.html"), '
+                 'url-prefix("chrome://browser/content/screenshots/screenshots-preview.html"), '
+                 'url-prefix("chrome://browser/content/textrecognition/textrecognition.html"), '
+                 'url-prefix("chrome://browser/content/sharing/contentSharingModal.xhtml"), '
+                 'url-prefix("chrome://browser/content/spotlight.html"), '
                  'url("chrome://browser/content/genai/chat.html"), '
                  'url("chrome://browser/content/genai/pageAssist.html")',
                  [SHARED, BRAND] + widgets + [p for p in files if p.startswith('toolkit/themes/shared/in-content/')]

@@ -56,7 +56,7 @@ INSIDE = [[f'chrome://{x}', arg] for x, arg in (
     ('global/content/commonDialog.xhtml', 'null'), ('global/content/selectDialog.xhtml', 'null'), ('browser/content/search/addEngine.xhtml', 'null'),
     ('mozapps/content/handling/appChooser.xhtml', 'null'), ('mozapps/content/handling/permissionDialog.xhtml', 'null'),
     ('global/content/resetProfile.xhtml', 'null'), ('browser/content/migration/migration-dialog-window.html', '{}'),
-    ('browser/content/screenshots/screenshots-preview.html', 'null'), ('browser/content/contentsharing/contentSharingModal.xhtml', 'null'))]
+    ('browser/content/screenshots/screenshots-preview.html', 'null'), ('browser/content/sharing/contentSharingModal.xhtml', 'null'))]
 OPEN = """return (async () => { const sp = Services.scriptSecurityManager.getSystemPrincipal();
  const t = g.addTab(%r, {triggeringPrincipal: sp}); const old = g.selectedTab; g.selectedTab = t; await sleep(%d); return t.linkedBrowser.currentURI.spec; })();"""
 DIALOG = """return (async () => { const cw = g.selectedBrowser.contentWindow; const n = %r; let arg;
