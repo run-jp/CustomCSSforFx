@@ -17,8 +17,10 @@ PAGES = ['about:preferences', 'about:preferences#privacy', 'about:preferences#sy
          'about:policies', 'about:translations', 'about:tabcrashed', 'about:neterror?e=dnsNotFound&u=http%3A//x.invalid/',
          'about:certerror?e=nssBadCert&u=https%3A//x.invalid/', 'about:crashes', 'about:welcomeback',
          'about:webrtc', 'about:memory', 'about:networking', 'about:serviceworkers', 'about:studies', 'about:license', 'about:firefoxview', 'about:firefoxview#history', 'about:firefoxview#recentlyclosed',
-         'about:reader?url=https%3A//example.invalid/', 'about:certificate', 'about:welcome', 'about:robots', 'about:restartrequired', 'about:editprofile',
-         'about:newprofile', 'about:deleteprofile', 'about:profilemanager', 'about:unloads', 'about:third-party', 'about:windows-messages',
+         # not the pages of the profile manager (about:newprofile, about:editprofile ...): opening them makes
+         # the profile one of a profile group and can give it another theme
+         'about:reader?url=https%3A//example.invalid/', 'about:certificate', 'about:welcome', 'about:robots', 'about:restartrequired',
+         'about:unloads', 'about:third-party', 'about:windows-messages',
          'about:debugging', 'about:compat', 'about:telemetry', 'about:logging', 'about:glean', 'about:url-classifier', 'about:webauthn',
          'about:inference', 'about:keyboard', 'about:mozilla', 'about:cache', 'about:about', 'about:buildconfig', 'about:credits', 'about:rights',
          'about:blocked?e=malwareBlocked&u=https%3A//x.invalid/', 'about:httpsonlyerror', 'about:opentabs', 'about:checkerboard']
