@@ -393,7 +393,7 @@
    (definition text unchanged)
    resolved - #0c0c0d | #10a4ca | #252428 | #FFF | #f4682c | #f9f9fa | #ffffff | <cycle --button-text-color-primary> | AccentColorText | ButtonFace | ButtonText | CanvasText | color-mix(in srgb, #15141a 60%, transparent) | inherit | light-dark(#000000, #ffffff) | light-dark(#180e30, currentColor) | light-dark(#252428, #fbfbfe) | light-dark(#252428, #fcfbff) | light-dark(#584a7d, #9687c0) | light-dark(#5b5b66, #
    resolved + light-dark(#008865, #11AE84) | light-dark(#008865, #90E3C6) | light-dark(#06674B, #90E3C6) | light-dark(#06674B, #90e3c6) | light-dark(#06674B, oklch(83% 0.14 145)) | light-dark(#06674b, #90E3C6) | light-dark(#3246B0, #A2D3FF) | light-dark(#3246B0, #a2d3ff) | light-dark(#3246B0, oklch(83% 0.17 260)) | light-dark(#3246b0, #A2D3FF) | light-dark(#3246b0, #a2d3ff) | light-dark(#3246b0, oklch(83% 0.17 
---button-background-color  [3 CCSS files]
+--button-background-color  [4 CCSS files]
    (definition text unchanged)
    resolved - <cycle --button-background-color-primary> | light-dark(#961e3d, #ff8998) | light-dark(#961e3d, oklch(76% 0.17 15)) | light-dark(#c52d4f, #ff8998) | light-dark(#c52d4f, oklch(76% 0.17 15)) | light-dark(oklch(55% 0.21 15), #ff8998) | light-dark(oklch(55% 0.21 15), oklch(76% 0.17 15)) | light-dark(oklch(62% 0.21 15), #ff8998)
    resolved + light-dark(#764EDD, #9871FF) | light-dark(#764EDD, #9871ff) | light-dark(#764EDD, oklch(69% 0.22 290)) | light-dark(#764edd, #9871FF) | light-dark(#961E3D, #FF8998) | light-dark(#961E3D, #ff8998) | light-dark(#961E3D, oklch(76% 0.17 15)) | light-dark(#961e3d, #FF8998) | light-dark(#F5ECFF, #171519) | light-dark(#F5ECFF, #23222b)
@@ -492,7 +492,7 @@
    (definition text unchanged)
    resolved - 1px solid 1px solid light-dark(color-mix(in srgb, currentColor 10%, transparent), color-mix(in srgb, currentColor 6%, transparent)) | 1px solid 1px solid light-dark(oklch(90% 0.13 290), #764edd) | 1px solid 1px solid light-dark(oklch(90% 0.13 290), oklch(62% 0.24 290)) | 1px solid 1px solid light-dark(rgba(201, 192, 227, 0.5), rgba(63, 62, 66, 0.5)) | 1px solid ButtonBorder | 1px solid CanvasText 
    resolved + 1px solid 1px solid light-dark(#D2C8EC, #75669F) | 1px solid 1px solid light-dark(#D2C8EC, #75669f) | 1px solid 1px solid light-dark(#EADDFF, #764EDD) | 1px solid 1px solid light-dark(#EADDFF, #764edd) | 1px solid 1px solid light-dark(#EADDFF, oklch(62% 0.24 290)) | 1px solid 1px solid light-dark(#d2c8ec, #75669F) | 1px solid 1px solid light-dark(#eaddff, #764EDD) | 1px solid light-dark(#B89CFF, #
---button-border-color  [2 CCSS files]
+--button-border-color  [3 CCSS files]
    (definition text unchanged)
    resolved - #0c0c0d | #252428 | #FFF | #f9f9fa | 1px solid light-dark(color-mix(in srgb, currentColor 10%, transparent), color-mix(in srgb, currentColor 6%, transparent)) | 1px solid light-dark(oklch(90% 0.13 290), #764edd) | 1px solid light-dark(oklch(90% 0.13 290), oklch(62% 0.24 290)) | 1px solid light-dark(rgba(201, 192, 227, 0.5), rgba(63, 62, 66, 0.5)) | <cycle --button-text-color-primary> | AccentColor
    resolved + 1px solid light-dark(#D2C8EC, #75669F) | 1px solid light-dark(#D2C8EC, #75669f) | 1px solid light-dark(#EADDFF, #764EDD) | 1px solid light-dark(#EADDFF, #764edd) | 1px solid light-dark(#EADDFF, oklch(62% 0.24 290)) | 1px solid light-dark(#d2c8ec, #75669F) | 1px solid light-dark(#eaddff, #764EDD) | <cycle --button-border-color> | color-mix(in srgb, currentColor 15%, #3F3E42) | light-dark(#15141a, #
@@ -827,7 +827,7 @@
    (definition text unchanged)
    resolved - 2px solid light-dark(#764edd, #b89cff) | 2px solid light-dark(#764edd, oklch(76% 0.2 290)) | 2px solid light-dark(#bfbfc9, #5b5b66) | 2px solid light-dark(oklch(55% 0.24 260), #4cc4e1) | 2px solid light-dark(oklch(55% 0.24 260), oklch(76% 0.14 205)) | 2px solid light-dark(oklch(62% 0.24 290), #b89cff)
    resolved + 2px solid light-dark(#3246B0, #4CC4E1) | 2px solid light-dark(#3246B0, #4cc4e1) | 2px solid light-dark(#3246B0, oklch(76% 0.14 205)) | 2px solid light-dark(#3246b0, #4CC4E1) | 2px solid light-dark(#67666A, #252428) | 2px solid light-dark(#67666A, #5b5b66)
---focus-outline-color  [4 CCSS files]
+--focus-outline-color  [5 CCSS files]
    (definition text unchanged)
    resolved - #252428 | #FFF | #ffffff | <cycle --button-text-color-primary> | AccentColorText | ButtonFace | color-mix(in srgb, #15141a 60%, transparent) | inherit | light-dark(#764edd, #b89cff) | light-dark(#764edd, oklch(76% 0.2 290)) | light-dark(#bfbfc9, #5b5b66) | light-dark(oklch(55% 0.24 260), #4cc4e1) | light-dark(oklch(55% 0.24 260), oklch(76% 0.14 205)) | light-dark(oklch(62% 0.24 290), #b89cff)
    resolved + light-dark( color-mix(in srgb, #180E30 70%, transparent), color-mix(in srgb, #F2F0F8 70%, transparent) ) | light-dark( color-mix(in srgb, #180E30 70%, transparent), color-mix(in srgb, #f2f0f8 70%, transparent) ) | light-dark( color-mix(in srgb, #180e30 70%, transparent), color-mix(in srgb, #F2F0F8 70%, transparent) ) | light-dark( color-mix(in srgb, #180e30 70%, transparent), color-mix(in srgb, #f
@@ -875,7 +875,7 @@
    (definition text unchanged)
    resolved - light-dark(#252428, #fbfbfe) | light-dark(#252428, #fcfbff) | light-dark(#5b5b66, #fbfbfe) | light-dark(#5b5b66, #fcfbff) | light-dark(CanvasText, <cycle --icon-color>) | light-dark(CanvasText, light-dark(#3246b0, #a2d3ff)) | light-dark(CanvasText, light-dark(#3246b0, oklch(83% 0.17 260))) | light-dark(CanvasText, light-dark(#764edd, #d4c1ff)) | light-dark(CanvasText, light-dark(#764edd, oklch(83%
    resolved + light-dark(#961E3D, #FFB6BF) | light-dark(#961E3D, #ffb6bf) | light-dark(#961E3D, oklch(83% 0.14 15)) | light-dark(#961e3d, #FFB6BF) | light-dark(#C52D4F, #FFB6BF) | light-dark(#C52D4F, #ffb6bf) | light-dark(#C52D4F, oklch(83% 0.14 15)) | light-dark(#c52d4f, #FFB6BF) | light-dark(oklch(55% 0.21 15), #FFB6BF)
---input-background-color  [3 CCSS files]
+--input-background-color  [4 CCSS files]
    (definition text unchanged)
    resolved - <cycle --background-color-canvas> | light-dark(#fbfbfe, #121114) | light-dark(#fbfbfe, #1c1b22) | light-dark(#fcf2f3, #211014) | light-dark(#fcf2f3, oklch(34% 0.14 15)) | light-dark(#fcfbff, #121114) | light-dark(#fcfbff, #1c1b22)
    resolved + light-dark(#F2F0F8, color-mix(in srgb, #B89CFF 12%, transparent)) | light-dark(#F2F0F8, color-mix(in srgb, #b89cff 12%, transparent)) | light-dark(#F2F0F8, color-mix(in srgb, oklch(76% 0.2 290) 12%, transparent)) | light-dark(#F7F6FB, #131215) | light-dark(#FCFBFF, #121114) | light-dark(#FCFBFF, #1c1b22) | light-dark(#f2f0f8, color-mix(in srgb, #B89CFF 12%, transparent))
@@ -1062,7 +1062,7 @@
    (definition text unchanged)
    resolved - 1px solid light-dark(color-mix(in srgb, currentColor 10%, transparent), color-mix(in srgb, currentColor 6%, transparent)) | 1px solid light-dark(oklch(90% 0.13 290), #764edd) | 1px solid light-dark(oklch(90% 0.13 290), oklch(62% 0.24 290)) | 1px solid light-dark(rgba(201, 192, 227, 0.5), rgba(63, 62, 66, 0.5)) | ButtonBorder | color-mix(in srgb, FieldText 65%, transparent)
    resolved + 1px solid light-dark(#D2C8EC, #75669F) | 1px solid light-dark(#D2C8EC, #75669f) | 1px solid light-dark(#EADDFF, #764EDD) | 1px solid light-dark(#EADDFF, #764edd) | 1px solid light-dark(#EADDFF, oklch(62% 0.24 290)) | 1px solid light-dark(#d2c8ec, #75669F) | 1px solid light-dark(#eaddff, #764EDD)
---panel-background-color  [3 CCSS files]
+--panel-background-color  [4 CCSS files]
    (definition text unchanged)
    resolved - <cycle --background-color-canvas> | <cycle --button-background-color-primary> | light-dark(#961e3d, #ff8998) | light-dark(#961e3d, oklch(76% 0.17 15)) | light-dark(#c52d4f, #ff8998) | light-dark(#c52d4f, oklch(76% 0.17 15)) | light-dark(#fbfbfe, #121114) | light-dark(#fbfbfe, #1c1b22) | light-dark(#fcf2f3, #211014) | light-dark(#fcf2f3, oklch(34% 0.14 15)) | light-dark(#fcfbff, #121114) | light-da
    resolved + light-dark(#764EDD, #9871FF) | light-dark(#764EDD, #9871ff) | light-dark(#764EDD, oklch(69% 0.22 290)) | light-dark(#764edd, #9871FF) | light-dark(#961E3D, #FF8998) | light-dark(#961E3D, #ff8998) | light-dark(#961E3D, oklch(76% 0.17 15)) | light-dark(#961e3d, #FF8998) | light-dark(#F2F0F8, color-mix(in srgb, #B89CFF 12%, transparent)) | light-dark(#F2F0F8, color-mix(in srgb, #b89cff 12%, transpare
@@ -1082,7 +1082,7 @@
    (definition text unchanged)
    resolved - color-mix(in srgb, light-dark(Canvas, #25003e) 85%, currentColor) | color-mix(in srgb, light-dark(Canvas, #42414d) 85%, currentColor) | color-mix(in srgb, light-dark(Canvas, <cycle --background-color-canvas>) 85%, currentColor) | color-mix(in srgb, light-dark(Canvas, Canvas) 85%, currentColor) | color-mix(in srgb, light-dark(Canvas, light-dark(#f7f6fb, #131215)) 85%, currentColor) | color-mix(in s
    resolved + color-mix(in srgb, light-dark(Canvas, light-dark(#EADDFF, #3E2976)) 85%, currentColor) | color-mix(in srgb, light-dark(Canvas, light-dark(#EADDFF, #3e2976)) 85%, currentColor) | color-mix(in srgb, light-dark(Canvas, light-dark(#EADDFF, oklch(48% 0.2 290))) 85%, currentColor) | color-mix(in srgb, light-dark(Canvas, light-dark(#ECF3F8, #111524)) 85%, currentColor) | color-mix(in srgb, light-dark(Can
---panel-border-color  [1 CCSS files]
+--panel-border-color  [2 CCSS files]
    (definition text unchanged)
    resolved - 1px solid light-dark(color-mix(in srgb, currentColor 10%, transparent), color-mix(in srgb, currentColor 6%, transparent)) | 1px solid light-dark(oklch(90% 0.13 290), #764edd) | 1px solid light-dark(oklch(90% 0.13 290), oklch(62% 0.24 290)) | 1px solid light-dark(rgba(201, 192, 227, 0.5), rgba(63, 62, 66, 0.5)) | ButtonBorder | color-mix(in srgb, FieldText 65%, transparent) | light-dark(#764edd, #b
    resolved + 1px solid light-dark(#D2C8EC, #75669F) | 1px solid light-dark(#D2C8EC, #75669f) | 1px solid light-dark(#EADDFF, #764EDD) | 1px solid light-dark(#EADDFF, #764edd) | 1px solid light-dark(#EADDFF, oklch(62% 0.24 290)) | 1px solid light-dark(#d2c8ec, #75669F) | 1px solid light-dark(#eaddff, #764EDD) | light-dark(#3246B0, #4CC4E1) | light-dark(#3246B0, #4cc4e1) | light-dark(#3246B0, oklch(76% 0.14 205)
@@ -1354,7 +1354,7 @@
    (definition text unchanged)
    resolved - light-dark(oklch(90% 0.13 290), #764edd) | light-dark(oklch(90% 0.13 290), oklch(62% 0.24 290)) | light-dark(rgba(201, 192, 227, 0.5), rgba(63, 62, 66, 0.5))
    resolved + light-dark(#D2C8EC, #75669F) | light-dark(#D2C8EC, #75669f) | light-dark(#EADDFF, #764EDD) | light-dark(#EADDFF, #764edd) | light-dark(#EADDFF, oklch(62% 0.24 290)) | light-dark(#d2c8ec, #75669F) | light-dark(#eaddff, #764EDD) | …
---text-color  [3 CCSS files]
+--text-color  [4 CCSS files]
    (definition text unchanged)
    resolved - #252428 | #FFF | #ffffff | <cycle --button-text-color-primary> | AccentColorText | ButtonFace
    resolved + #180E30 | #F2F0F8 | light-dark( color-mix(in srgb, #180E30 70%, transparent), color-mix(in srgb, #F2F0F8 70%, transparent) ) | light-dark( color-mix(in srgb, #180E30 70%, transparent), color-mix(in srgb, #f2f0f8 70%, transparent) ) | light-dark( color-mix(in srgb, #180e30 70%, transparent), color-mix(in srgb, #F2F0F8 70%, transparent) ) | light-dark(#15141a, #FCFBFF) | light-dark(#161423, #FCFBFF)
