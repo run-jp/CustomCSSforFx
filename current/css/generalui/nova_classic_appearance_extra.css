@@ -995,6 +995,9 @@ link[href$="/infobar.css"] ~ .container {
   #resource-type-list > label {
     margin-block: var(--resource-type-label-margin-block, 16px 0) !important;
   }
+  .migration-wizard-header {
+    margin-block: var(--embedded-wizard-header-margin-block, 0 16px) !important;
+  }
   div[name="page-selection"][show-import-all]:not([single-item]) label:not(#select-all) {
     margin-inline: var(--resource-type-label-margin-inline, 24px 0) !important;
   }
@@ -1034,6 +1037,17 @@ link[href$="/infobar.css"] ~ .container {
 @-moz-document url("chrome://mozapps/content/handling/appChooser.xhtml") {
   #choose-app-btn .button-text {
     margin-inline: 4px !important;
+  }
+}
+
+/* print preview: the size of the number fields */
+@-moz-document url-prefix("chrome://global/content/print.html") {
+  input[type="number"] {
+    box-sizing: content-box !important;
+    padding: 0 !important;
+    padding-inline-start: 6px !important;
+    height: 1.5em !important;
+    width: 4em !important;
   }
 }
 

@@ -142,6 +142,9 @@
   #resource-type-list > label {
     margin-block: var(--resource-type-label-margin-block, 16px 0) !important;
   }
+  .migration-wizard-header {
+    margin-block: var(--embedded-wizard-header-margin-block, 0 16px) !important;
+  }
   div[name="page-selection"][show-import-all]:not([single-item]) label:not(#select-all) {
     margin-inline: var(--resource-type-label-margin-inline, 24px 0) !important;
   }
@@ -579,6 +582,23 @@
   }
   .button-container button {
     border: 1px solid white !important;
+  }
+}
+/* a PDF file embedded in a page when the built-in viewer is off: the text and the button that opens
+   it. The document has the address of the file, so its own element names it. */
+@media not ((forced-colors) or (prefers-contrast)) {
+  :root:has(> body > #fallbackContainer > #fallbackOpenButton) {
+    --text-color: light-dark(#15141a, #fbfbfe) !important;
+    --background-color-canvas: light-dark(#fff, #1c1b22) !important;
+    --button-border-radius: 8px !important;
+    --button-border-color-primary: transparent !important;
+    --button-text-color-primary: light-dark(#fff, #15141a) !important;
+    --button-text-color-primary-hover: light-dark(#fff, #15141a) !important;
+    --button-text-color-primary-active: light-dark(#fff, #15141a) !important;
+    --button-background-color-primary: light-dark(oklch(55% 0.24 260), oklch(76% 0.14 205)) !important;
+    --button-background-color-primary-hover: light-dark(oklch(48% 0.2 260), oklch(83% 0.11 205)) !important;
+    --button-background-color-primary-active: light-dark(oklch(41% 0.17 260), oklch(90% 0.07 205)) !important;
+    --focus-outline-color: light-dark(oklch(55% 0.24 260), oklch(76% 0.14 205)) !important;
   }
 }
 @-moz-document url-prefix("about:compat") {
