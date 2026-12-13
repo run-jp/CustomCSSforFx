@@ -619,7 +619,10 @@
   }
   /* the card for an empty list, which only Nova shows, keeps its distance from the search bar */
   #empty-addons-promo {
-    margin-block-start: 15px !important;
+    --uc-addons-promo-space: 15px;
+  }
+  moz-card:has(> .promo-layout) {
+    margin-block-start: var(--uc-addons-promo-space, 0) !important;
   }
 }
 
