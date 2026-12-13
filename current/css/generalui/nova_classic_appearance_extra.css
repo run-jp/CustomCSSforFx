@@ -898,12 +898,19 @@ link[href$="/infobar.css"] ~ .container {
   @media not ((forced-colors) or (prefers-contrast)) {
     :root {
       --organizer-border-color: light-dark(ThreeDLightShadow, #8f8f9d) !important;
+      --uc-window-button-border: #8f8f9d;
+      --uc-window-button-border-disabled: light-dark(rgba(143, 143, 157, 0.498), #8f8f9d);
+    }
+    /* shown inside the browser window: the buttons of the pages */
+    :root[subdialog] {
+      --uc-window-button-border: var(--button-border-color);
+      --uc-window-button-border-disabled: var(--button-border-color);
     }
     :where(button:not([disabled], :hover, #infoBox .expander-up, #infoBox .expander-down)) {
-      border-color: #8f8f9d !important;
+      border-color: var(--uc-window-button-border) !important;
     }
     :where(button[disabled]:not(#infoBox .expander-up, #infoBox .expander-down)) {
-      border-color: light-dark(rgba(143, 143, 157, 0.498), #8f8f9d) !important;
+      border-color: var(--uc-window-button-border-disabled) !important;
     }
     :where(#updateDeck button[disabled]) {
       border-color: #8f8f9d !important;
@@ -911,7 +918,7 @@ link[href$="/infobar.css"] ~ .container {
     :where(menulist[native]) {
       border-color: #8f8f9d !important;
     }
-    :where(tree, richlistbox:not(#editBMPanel_tagsSelector)) {
+    :where(:root:not([subdialog]) :is(tree, richlistbox:not(#editBMPanel_tagsSelector))) {
       border-color: light-dark(ThreeDShadow, #8f8f9d) !important;
     }
     :where(splitter:not([orient="vertical"], #placesView > splitter)) {
@@ -1037,6 +1044,25 @@ link[href$="/infobar.css"] ~ .container {
 @-moz-document url("chrome://mozapps/content/handling/appChooser.xhtml") {
   #choose-app-btn .button-text {
     margin-inline: 4px !important;
+  }
+}
+
+/* dialogs shown inside the browser window (SubDialog sets the attribute and adds
+   in-content/common.css): the darker background of their frame */
+@media (prefers-color-scheme: dark) and (not (forced-colors)) {
+  :where(:root[subdialog]) {
+    --background-color-canvas: #23222b !important;
+  }
+}
+/* the space commonDialog.css gives the labels, which the rules for menus and check boxes have lost */
+@-moz-document url-prefix("chrome://browser/content/places/bookmarkProperties") {
+  :root[subdialog] menulist label:is(.menu-text, .menu-accel) {
+    margin: 4px !important;
+  }
+}
+@-moz-document url("chrome://global/content/commonDialog.xhtml") {
+  :root[subdialog] .checkbox-label {
+    margin: 0 !important;
   }
 }
 
