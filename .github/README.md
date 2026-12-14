@@ -1,6 +1,3 @@
-> [!NOTE]
-> 🚧 **Under construction.** This fork is being set up. Its contents, structure and this README may change at any time.
-
 > [!IMPORTANT]
 > **This fork is not an official successor to CustomCSSforFx.**
 
@@ -18,10 +15,9 @@ AI tracks Firefox UI changes, identifies which parts of CustomCSSforFx they affe
 
 ## Scope
 
-- **Firefox 140 and later.** This fork aims to work with Firefox 140 and later. Each release is named after the newest Firefox version it was checked on; use the latest release.
+- **No Nova UI look on the latest Firefox, where possible.** Each release is checked on the Firefox version in its name; use the latest release. Nova's shapes, sizes and colors are rolled back to the previous Proton look. Some parts cannot be rolled back, such as Nova's toolbar icon artwork and the parts that exist only in Nova, and more may appear as Firefox changes.
 - **Tested on Windows 11 only.** Each release is checked on Firefox for Windows 11. macOS and Linux are not tested.
 - **Compatibility fixes only.** New features, new options and new tweaks will not be added.
-- **Keeping the familiar look.** On Firefox with the new Nova UI, this fork imitates the previous Proton UI (shapes, sizes and colors), so CustomCSSforFx looks as it did before Nova. A few things cannot be changed, such as Nova's toolbar icon artwork and the parts that only exist in Nova.
 - **No timely updates.** Fixes for a new Firefox release may take time, and some releases may never be covered.
 - **No technical support.** No help with CSS questions or troubleshooting.
 
@@ -50,7 +46,7 @@ AI tracks Firefox UI changes, identifies which parts of CustomCSSforFx they affe
 2. Back up the `chrome` folder of your Firefox profile.
 3. Download `custom_css_for_fx_<Firefox_major_version>-<yyyy-mm-dd>.zip` (not "Source code") from the latest release on the **[Releases](https://github.com/run-jp/CustomCSSforFx/releases)** page.
 4. Extract the contents of the zip into the `chrome` folder, replacing the old files.
-5. Reapply your option changes. If you use Firefox with Nova (`browser.nova.enabled` = true), keep `nova_classic_appearance.css` and `nova_classic_appearance_extra.css` enabled in `userChrome.css`, and `nova_classic_appearance_content.css` and `nova_classic_appearance_content_extra.css` in `userContent.css`. They are on by default and keep the pre-Nova look; without them, Nova's shapes and colors show through.
+5. Reapply your option changes. Keep `nova_classic_appearance.css` and `nova_classic_appearance_extra.css` enabled in `userChrome.css`, and `nova_classic_appearance_content.css` and `nova_classic_appearance_content_extra.css` in `userContent.css`. They are on by default and undo Nova's look; without them, Nova's shapes and colors show through.
 6. Copy over any custom CSS you added directly to the bundled files. `my_userChrome.css` and `my_userContent.css` are kept as they are.
 7. Restart Firefox.
 
