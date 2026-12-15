@@ -232,6 +232,12 @@ PDFJS_GUARD = 'root::root[mozdisallowselectionprint]'
 # a dialog shown inside the browser window (prompts, permissions, bookmarks, clearing data): SubDialog
 # adds in-content/common.css and this attribute; in a window of its own the same document has neither
 SUBDIALOG_GUARD = 'root::root[subdialog]'
+# the Screenshots overlay of a web page: a shadow tree (anonymous content) whose style sheet
+# overlay.css imports in-content/common.css; the design tokens are set on its host
+# (:host(.anonymous-content-host)), which a user style sheet cannot reach, so they are given back
+# on the overlay's top element instead and its rules are kept under it
+SCREENSHOTS = 'browser/components/screenshots/overlay/overlay.css'
+SCREENSHOTS_GUARD = 'shadow:#screenshots-component'
 PDFJS_BASE = 'resource://pdf.js/web/'
 # a url() of a variable resolves against the style sheet of the declaration that uses the
 # variable: the viewer's variables with a relative url() are written again with the address in
@@ -346,7 +352,8 @@ def documents(tree, target):
             ('url-prefix("about:privatebrowsing")', brand + under('browser/themes/shared/privatebrowsing/')),
             ('url-prefix("about:firefoxview")', brand + ['browser/components/firefoxview/firefoxview.css']),
             # the PDF viewer: viewer.css imports tokens-brand.css when pdfjs.enableNova is true
-            (PDFJS_GUARD, [SHARED, BRAND, PDFJS])]
+            (PDFJS_GUARD, [SHARED, BRAND, PDFJS]),
+            (SCREENSHOTS_GUARD, [SHARED, PLATFORM, SHARED, BRAND] + incontent + [SCREENSHOTS])]
 
 
 # Address bar results. Without Nova a result row is
@@ -752,6 +759,19 @@ def generate(decls, layers):
         return (lrank.get(d.layer, -1) if d.layer else len(layers) + 1, d.order)
 
     touched = {d.prop for d in decls if d.nova is not None}
+    # in a shadow tree the tokens are set on its host, where a token that refers to another
+    # one (--button-border: ... var(--button-border-color)) gets its value; the elements under
+    # it inherit that value. Written back on the top element of the tree, the tokens that
+    # refer to a written token are written too, so that they take the value without Nova.
+    dep = set()
+    if DOC and DOC.startswith('shadow:'):
+        while True:
+            more = {d.prop for d in decls if d.prop.startswith('--') and d.nova is not True and d.prop not in dep
+                    and set(re.findall(r'var\(\s*(--[-\w]+)', d.val)) & (touched | dep)}
+            if not more:
+                break
+            dep |= more
+        touched |= dep
     by = {}
     for d in decls:
         if d.prop in touched:
@@ -763,11 +783,11 @@ def generate(decls, layers):
     # compounds of several ids and classes the other keys come from (.close-icon.findbar-closebutton)
     wide, narrow = {}, {}
     for (fam, s, prop), ds in by.items():
-        if not any(d.nova is not None for d in ds):
+        if not any(d.nova is not None for d in ds) and prop not in dep:
             continue
         on = sorted((d for d in ds if d.nova is not False), key=rank)
         off = sorted((d for d in ds if d.nova is not True), key=rank)
-        if [(d.val, d.conds) for d in on] == [(d.val, d.conds) for d in off]:
+        if [(d.val, d.conds) for d in on] == [(d.val, d.conds) for d in off] and prop not in dep:
             continue
         if not off:
             missing.append((on[-1].file, s, prop, on[-1].val))
@@ -1204,6 +1224,39 @@ def root_guard(sel, root):
     return ', '.join(out)
 
 
+def shadow_guard(sel, root, host=False):
+    """the selector for the elements of the shadow tree under root (its top element): :host is
+    root itself, and so is a bare :root (the design tokens are declared on
+    ":root, :host(.anonymous-content-host)", which load() keeps as :root); other selectors of
+    :root and html match nothing in a shadow tree, except the :root that in_document() puts
+    before a bare tag. host: the declaration's rule also has a :host selector
+    (":root:is([theme-in-app], :not([lwtheme])), :host(.anonymous-content-host)"): its :root
+    compound is the host too."""
+    out = []
+    for part in split_list(sel):
+        if host and part.startswith(':root'):
+            depth, k = 0, len(part)
+            for i, ch in enumerate(part):
+                if ch in '([': depth += 1
+                elif ch in ')]': depth -= 1
+                elif depth == 0 and ch in ' >+~':
+                    k = i; break
+            out.append(root + part[k:])
+            continue
+        m = re.match(r':host(\([^()]*\))?(?![\w-])', part)
+        if m:
+            out.append(root + part[m.end():])
+            continue
+        m = re.match(r'(:root|html)(?![\w-])', part)
+        if m:
+            if part[m.end():m.end() + 1] in ('', ' '):
+                out.append(root + part[m.end():])
+            continue
+        out.append(part if part.startswith(root) and not re.match(r'[\w-]', part[len(root):len(root) + 1])
+                   else root + ' ' + part)
+    return ', '.join(out)
+
+
 # the HTML controls that components have in their shadow trees
 CONTROL = re.compile(r'(?:html\|)?(button|input|select|textarea|label|a|h[1-6]|p|img)(?![-\w])')
 
@@ -1235,7 +1288,8 @@ def emit(wanted, out_path, version):
     ]
     prev = None
     for doc, sel, d in wanted:
-        sel = theme_guard(sel, d.prop)
+        if not (doc and doc.startswith('shadow:')):  # a theme does not set the tokens of a shadow tree
+            sel = theme_guard(sel, d.prop)
         # Firefox's rule for a bare tag loses to the rules a window has for its own buttons, an
         # !important one does not: only in the browser window, whose elements the tool knows
         # (so do the rules of the bookmark panel, whose parts the Library and the bookmark window
@@ -1249,6 +1303,11 @@ def emit(wanted, out_path, version):
         if doc and doc.startswith('root:'):
             sel = root_guard(sel, doc[5:])
             doc = None
+        elif doc and doc.startswith('shadow:'):
+            sel = shadow_guard(sel, doc[7:], any(x.startswith(':host') for x in d.sel))
+            doc = None
+            if not sel:
+                continue
         conds = ((f'@-moz-document {doc}',) if doc else ()) + ('@media ' + NOVA,) + d.conds
         head = (conds, sel)
         if head != prev:
@@ -1298,7 +1357,7 @@ def main():
         w, m = generate(decls, layers)
         if not wanted:
             first = {(sel, d.prop, d.val, d.conds) for sel, d in w}
-        elif PLATFORM not in files and 'chrome://' not in doc and doc != PDFJS_GUARD:  # the rules the first document (all about: pages) already has
+        elif PLATFORM not in files and 'chrome://' not in doc and not doc.startswith(('root:', 'shadow:')):  # the rules the first document (all about: pages) already has
             w = [(sel, d) for sel, d in w if (sel, d.prop, d.val, d.conds) not in first]
         wanted += [(doc, sel, d) for sel, d in w]
         if target == 'chrome' and doc is None:
