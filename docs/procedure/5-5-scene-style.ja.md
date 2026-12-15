@@ -2,7 +2,7 @@
 
 #### 5.5.2 操作や設定を切り替えた状態の確認
 
-`tools/visual/scene.py` では、タブのドラッグ（`tabdrag`、複数選択は `--multi`）、タブ列（`tabs`）、テーマ（`theme`、`hdrtheme`）、新 UI（`newui`）、アドレスバー候補のメニュー（`urlbarmenu`）、ページ内検索（`findbar`）、アドオン（`addons`）を撮影できます。`run` で撮影前に任意のブラウザ UI 用 JavaScript を実行でき、`compose` で撮影結果を並べられます。
+`tools/visual/scene.py` では、タブのドラッグ（`tabdrag`、複数選択は `--multi`）、タブ列（`tabs`）、テーマ（`theme`、`hdrtheme`）、新 UI（`newui`）、アドレスバー候補のメニュー（`urlbarmenu`）、ページ内検索（`findbar`）、アドオン（`addons`）、スクリーンショットの画面（`screenshots`。範囲を選ぶ前、選んだ範囲の大きさとボタンの列、「ページ全体/表示範囲」のパネル、プレビュー）、ブックマークの編集パネル（`bmpanel`。Ctrl+D のパネルの画像と中身の余白、保存ボタンの色）を撮影できます。`run` で撮影前に任意のブラウザ UI 用 JavaScript を実行でき、`compose` で撮影結果を並べられます。
 
 ```bash
 python3 -I tools/visual/scene.py tabdrag --fx 150-en --rev "${fix_rev:-$base_rev}" --name drag-c

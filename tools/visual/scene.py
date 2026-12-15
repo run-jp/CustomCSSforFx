@@ -9,6 +9,7 @@
 #
 # --fx defaults to the environment variable CCSS_FX. Run `scene.py <command> -h` for each command's options.
 import argparse
+import base64
 import json
 import os
 import shutil
@@ -403,6 +404,82 @@ return (async () => {
 })();"""))
     time.sleep(1)
     V.save_rect(out(a.name), 0, 0, 1300, 760)
+
+
+def snapshot(name, chrome=False):
+    """Firefox's own drawing of the page of the selected tab (chrome=True: of the whole window)
+    into <work>/shots/<name>.png, without a screen capture (the Screenshots overlay in the page).
+    Popups are not drawn."""
+    wg = 'w.browsingContext' if chrome else 'g.selectedBrowser.browsingContext'
+    d = mn.js(f"""const wg = {wg}.currentWindowGlobal; return (async () => {{
+  const bmp = await wg.drawSnapshot(null, 1, "white");
+  const c = w.document.createElementNS("http://www.w3.org/1999/xhtml", "canvas");
+  c.width = bmp.width; c.height = bmp.height; c.getContext("2d").drawImage(bmp, 0, 0);
+  return c.toDataURL("image/png"); }})();""")
+    with open(out(name), 'wb') as f:
+        f.write(base64.b64decode(d.split(',', 1)[1]))
+    print('saved', out(name), flush=True)
+
+
+def pointer(actions):
+    """Mouse actions in the page of the selected tab (WebDriver actions, page coordinates)."""
+    mn.send('Marionette:SetContext', {'value': 'content'})
+    try:
+        mn.send('WebDriver:PerformActions', {'actions': [{'type': 'pointer', 'id': 'm', 'parameters': {'pointerType': 'mouse'}, 'actions': actions}]})
+    finally:
+        mn.send('Marionette:SetContext', {'value': 'chrome'})
+
+
+def cmd_screenshots(a):
+    """The Screenshots overlay (userContent.css reaches its shadow tree): <name>-panel (the window
+    with the Save full page / visible panel), <name>-initial (the page with the overlay before a
+    selection), <name>-selected (a region with the size label and the button bar), <name>-preview
+    (the window with the preview of the visible part)."""
+    start(a)
+    mn.send('WebDriver:SetTimeouts', {'script': 120000})
+    mn.timeout(130)
+    time.sleep(2)
+    begin = f"""return (async () => {{ g.selectedTab = g.addTab({json.dumps(a.https_url)}, {{triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal()}});
+  await sleep(7000); w.ScreenshotsUtils.start(g.selectedBrowser, "ContextMenu"); await sleep(2500); return Services.appinfo.version; }})();"""
+    show(mn.js(begin))
+    snapshot(a.name + '-panel', chrome=True)
+    snapshot(a.name + '-initial')
+    move = lambda x, y, d=0: {'type': 'pointerMove', 'x': x, 'y': y, 'duration': d, 'origin': 'viewport'}
+    pointer([move(300, 150), {'type': 'pointerDown', 'button': 0}, move(700, 400, 300), {'type': 'pointerUp', 'button': 0}])
+    time.sleep(2.5)
+    snapshot(a.name + '-selected')
+    show(mn.js(begin))
+    show(mn.js("""return (async () => { const b = w.document.querySelector("screenshots-buttons").shadowRoot.querySelector("#visible-page");
+  b.click(); await sleep(3000); return "preview"; })();"""))
+    snapshot(a.name + '-preview', chrome=True)
+
+
+def cmd_bmpanel(a):
+    """The bookmark editing panel (Ctrl+D) on about:robots: a screen capture of the panel and the
+    padding of its content (Fx 151+: --panel-padding), the Save button's colors; the bookmark
+    is removed afterwards."""
+    start(a)
+    mn.send('WebDriver:SetTimeouts', {'script': 60000})
+    mn.timeout(70)
+    time.sleep(2)
+    r = mn.js("""w.focus(); return (async () => {
+  g.selectedTab = g.addTab("about:robots", {triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal()}); await sleep(2000);
+  await w.PlacesCommandHook.bookmarkPage(); await sleep(2000);
+  const d = w.document, p = d.getElementById("editBookmarkPanel"), r = p.getBoundingClientRect(), k = w.devicePixelRatio;
+  const pad = (s) => { const e = d.querySelector(s); if (!e) return "none"; const c = w.getComputedStyle(e);
+    return [c.paddingTop, c.paddingRight, c.paddingBottom, c.paddingLeft].join(" "); };
+  const sb = d.getElementById("editBookmarkPanelDoneButton"), sr = sb && (sb.openOrClosedShadowRoot || sb.shadowRoot), sc = sb && w.getComputedStyle(sr?.querySelector(".button-background") || sr?.querySelector("button") || sb);
+  return { v: Services.appinfo.version, state: p.state, x: (w.mozInnerScreenX + r.left) * k, y: (w.mozInnerScreenY + r.top) * k,
+    w: r.width * k, h: r.height * k, dpr: k, content: pad("#editBookmarkPanelContent"), bottom: pad("#editBookmarkPanelBottomContent"),
+    save: sc && [sb.localName + (sr ? " shadow" : ""), sc.backgroundColor, sc.color, sc.borderRadius].join(" / ") };
+})();""")
+    show(r)
+    m = 12 * r['dpr']
+    V.grab(r['x'] - m, r['y'] - m, r['w'] + 2 * m, r['h'] + 2 * m).convert('RGB').save(out(a.name))
+    print('saved', out(a.name), flush=True)
+    mn.js("""return (async () => { w.document.getElementById("editBookmarkPanel").hidePopup(); await sleep(500);
+  for (let i = 0; i < 5; i++) { const bm = await w.PlacesUtils.bookmarks.fetch({url: "about:robots"}); if (!bm) break; await w.PlacesUtils.bookmarks.remove(bm); }
+  return 1; })();""")
 
 
 def cmd_run(a):
@@ -891,6 +968,9 @@ p.add_argument('--row', type=int, default=2)
 p.add_argument('--strip-old', action='store_true')
 command('findbar', cmd_findbar)
 command('addons', cmd_addons)
+p = command('screenshots', cmd_screenshots)
+p.add_argument('--https-url', default='https://www.mozilla.org/en-US/')
+command('bmpanel', cmd_bmpanel)
 p = command('run', cmd_run)
 p.add_argument('--disable-all', action='store_true', help='turn every option of userChrome.css off first (as the case bare)')
 p.add_argument('--js', default='return 1')
