@@ -482,6 +482,114 @@ def cmd_bmpanel(a):
   return 1; })();""")
 
 
+CHK_ROWS = r"""
+const ROWS = [["c",0,0,0,"off"],["c",1,0,0,"on"],["c",0,1,0,"mixed"],["c",0,0,1,"dis off"],["c",1,0,1,"dis on"],["c",0,1,1,"dis mixed"],
+  ["c",1,0,0,"focus"],["c",0,0,0,"hover"],["c",1,0,0,"hover on"],
+  ["r",0,0,0,"r off"],["r",1,0,0,"r on"],["r",0,0,1,"r dis"],["r",1,0,1,"r dis on"],["r",1,0,0,"r focus"],["r",0,0,0,"r hover"]];
+const box = doc.createElement("div");
+box.id = "ccss-chk";
+box.style.cssText = "position:fixed;left:0;top:@TOP@px;z-index:2147483647;display:flex;gap:10px;padding:6px;background:var(--background-color-box, Canvas);color:var(--text-color, CanvasText);font:13px sans-serif";
+const col1 = doc.createElement("div"), col2 = doc.createElement("div");
+col1.style.cssText = col2.style.cssText = "display:flex;flex-direction:column";
+box.append(col1, col2);
+for (const [k, c, ind, dis, label] of ROWS) {
+  const row = doc.createElement("label"); row.style.cssText = "display:flex;align-items:center;height:22px;gap:4px";
+  const i = doc.createElement("input"); i.type = k == "c" ? "checkbox" : "radio"; i.checked = !!c; i.indeterminate = !!ind; i.disabled = !!dis; i.name = "ccss" + label; i.dataset.l = label;
+  row.append(i, label); col1.append(row);
+  let x;
+  if (k == "c") { x = doc.createXULElement("checkbox"); x.setAttribute("label", label); if (c) x.setAttribute("checked", "true"); if (ind) x.setAttribute("indeterminate", "true"); if (dis) x.setAttribute("disabled", "true"); }
+  else { const g = doc.createXULElement("radiogroup"); x = doc.createXULElement("radio"); x.setAttribute("label", label); if (c) x.setAttribute("selected", "true"); if (dis) x.setAttribute("disabled", "true"); g.append(x); x = g; }
+  x.dataset.l = label; x.style.height = "22px"; x.style.margin = "0";
+  col2.append(x);
+}
+doc.documentElement.append(box);
+const out = {}; for (const e of box.querySelectorAll("[data-l]")) { const t = e.localName == "input" ? e : e.querySelector(".checkbox-check, .radio-check") || e; const r = t.getBoundingClientRect();
+  out[(e.localName == "input" ? "h " : "x ") + e.dataset.l] = [r.x, r.y, r.width, r.height].map(v => Math.round(v * 10) / 10).join(" "); }
+return JSON.stringify(out);"""
+
+
+def cmd_checkboxes(a):
+    """Checkboxes and radio buttons in every state (off, on, indeterminate, disabled, keyboard focus,
+    hover, pressed), as HTML inputs and XUL checkbox / radio, in about:preferences and in the browser
+    window. Firefox's own drawing at scale 1 and 6 (--scale): <name>-page-<s> (focus on the checkbox
+    "focus", pointer on "hover"), <name>-page2-<s> (focus on the radio "r focus", pointer on
+    "hover on"), <name>-press-<s> / <name>-presson-<s> (button down on "hover" / "hover on"),
+    <name>-win-<s> (the same rows in the browser window, no pointer). Prints the boxes of the
+    controls (page coordinates; the window rows: top 100). --pref as in run, e.g.
+    ui.systemUsesDarkTheme=1."""
+    saved = None
+    if a.pref:
+        saved = newui_save(a)
+        prof = os.path.join(V.WORK, 'profiles', f'fx{a.fx}')
+        with open(os.path.join(prof, 'user.js'), 'a', encoding='utf-8') as f:
+            for kv in a.pref:
+                k, v = kv.split('=', 1)
+                f.write(f'user_pref("{k}", {v});\n')
+    try:
+        start(a)
+        mn.send('WebDriver:SetTimeouts', {'script': 60000})
+        mn.timeout(70)
+        time.sleep(2)
+        mn.js('return (async () => { g.selectedTab = g.addTrustedTab("about:preferences"); await sleep(3000); return 1; })();')
+        # the content context goes to the selected tab only after a switch to it
+        hs = mn.send('WebDriver:GetWindowHandles', {})[3]
+        hs = hs.get('value', hs) if isinstance(hs, dict) else hs
+        mn.send('WebDriver:SwitchToWindow', {'handle': hs[-1], 'focus': True})
+
+        def content(js):
+            mn.send('Marionette:SetContext', {'value': 'content'})
+            try:
+                return mn.raw(js)
+            finally:
+                mn.send('Marionette:SetContext', {'value': 'chrome'})
+
+        def snap(name, chrome, top):
+            wg = 'w.browsingContext' if chrome else 'g.selectedBrowser.browsingContext'
+            for sc in a.scale:
+                d = mn.js(f"""const wg = {wg}.currentWindowGlobal; return (async () => {{
+  const bmp = await wg.drawSnapshot(new w.DOMRect(0, {top}, 300, 400), {sc}, "white");
+  const c = w.document.createElementNS("http://www.w3.org/1999/xhtml", "canvas");
+  c.width = bmp.width; c.height = bmp.height; c.getContext("2d").drawImage(bmp, 0, 0);
+  return c.toDataURL("image/png"); }})();""")
+                with open(out(f'{a.name}-{name}-{sc}'), 'wb') as f:
+                    f.write(base64.b64decode(d.split(',', 1)[1]))
+                print('saved', out(f'{a.name}-{name}-{sc}'), flush=True)
+
+        def at(key, down=False):
+            x, y = [float(v) for v in boxes[key].split()[:2]]
+            acts = [{'type': 'pointerMove', 'x': int(x + 6), 'y': int(y + 6), 'duration': 0, 'origin': 'viewport'}]
+            pointer(acts + ([{'type': 'pointerDown', 'button': 0}] if down else []))
+            time.sleep(0.8)
+
+        def release():
+            mn.send('Marionette:SetContext', {'value': 'content'})
+            try:
+                mn.send('WebDriver:ReleaseActions', {})
+            finally:
+                mn.send('Marionette:SetContext', {'value': 'chrome'})
+            time.sleep(0.5)
+
+        boxes = json.loads(content('const doc = document;\n' + CHK_ROWS.replace('@TOP@', '0')))
+        show(boxes)
+        time.sleep(1)
+        content('document.querySelector("#ccss-chk input[data-l=focus]").focus({focusVisible: true}); return 1;')
+        at('h hover')
+        snap('page', False, 0)
+        content('document.querySelector("#ccss-chk input[data-l=\'r focus\']").focus({focusVisible: true}); return 1;')
+        at('h hover on')
+        snap('page2', False, 0)
+        for nm, key in (('press', 'h hover'), ('presson', 'h hover on')):
+            at(key, down=True)
+            snap(nm, False, 0)
+            release()
+        show(mn.js('const doc = w.document;\n' + CHK_ROWS.replace('@TOP@', '100')))
+        time.sleep(1)
+        snap('win', True, 100)
+    finally:
+        if saved is not None:
+            newui_restore(a, saved)
+
+
 def cmd_run(a):
     """Run any chrome JS (w = browser window, g = gBrowser, sleep(ms)), then --content-js in the page
     of the selected tab, then capture a screen rectangle (for trying a new scene). --pref name=value adds prefs for this run only (value as in user.js:
@@ -971,6 +1079,9 @@ command('addons', cmd_addons)
 p = command('screenshots', cmd_screenshots)
 p.add_argument('--https-url', default='https://www.mozilla.org/en-US/')
 command('bmpanel', cmd_bmpanel)
+p = command('checkboxes', cmd_checkboxes)
+p.add_argument('--scale', type=int, nargs='+', default=[1, 6], help='drawing scales (default: 1 6)')
+p.add_argument('--pref', action='append', default=[], help='name=value pref for this run only (repeat the flag)')
 p = command('run', cmd_run)
 p.add_argument('--disable-all', action='store_true', help='turn every option of userChrome.css off first (as the case bare)')
 p.add_argument('--js', default='return 1')
