@@ -1,0 +1,161 @@
+/* Firefox userContent.css tweaks *******************************************************/
+/* Github: https://github.com/run-jp/CustomCSSforFx *************************************/
+/****************************************************************************************/
+
+@namespace html url("http://www.w3.org/1999/xhtml");
+@namespace xul url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");
+
+/* Firefox's own pages (about:, chrome:), not the new tab page, which draws its own */
+@-moz-document regexp("^(about:(?!newtab|home)|chrome:).*") {
+  /* Checkboxes and radio buttons drawn as Firefox 156 drew them (Firefox 157 rounded the corners of
+     the box to 4px, changed the check mark and shrank the dot of the radio button; Firefox 158
+     changed the grey of the borders). Not in high contrast mode (forced colors in pages, more
+     contrast in the browser window), where Firefox draws them with the system colors. The accent
+     is the element's --color-accent-primary (Firefox gives its accent-color that value); hover and
+     pressed darken it as Firefox does (relative luminance scaled by 9.338 / 13.693 and
+     5.901 / 13.693), and the check mark is white or, on light accents, the accent darkened to a
+     contrast of 6:1. */
+  @media not ((forced-colors: active) or (prefers-contrast: more)) {
+    :is(html|input:is([type="checkbox" i], [type="radio" i]), xul|*.checkbox-check, xul|*.radio-check):not([native], .subviewradio > *) {
+      --ccss-cr-accent: var(--color-accent-primary, AccentColor);
+      --ccss-cr-l: (0.2126 * r + 0.7152 * g + 0.0722 * b);
+      --ccss-cr-t: clamp(0, sign(var(--ccss-cr-l) - 0.18) + 1, 1);
+      --ccss-cr-dark: ((var(--ccss-cr-t) * var(--ccss-cr-l) * 0.681954 + (1 - var(--ccss-cr-t)) * var(--ccss-cr-l) / 0.681954 + 0.05) / (var(--ccss-cr-l) + 0.05));
+      --ccss-cr-darker: ((var(--ccss-cr-t) * var(--ccss-cr-l) * 0.430950 + (1 - var(--ccss-cr-t)) * var(--ccss-cr-l) / 0.430950 + 0.05) / (var(--ccss-cr-l) + 0.05));
+      --ccss-cr-white: clamp(0, sign(1.05 / (var(--ccss-cr-l) + 0.05) - 4) + 1, 1);
+      --ccss-cr-accent-hover: color(from var(--ccss-cr-accent) srgb-linear calc(max(0, (r + 0.05) * var(--ccss-cr-dark) - 0.05)) calc(max(0, (g + 0.05) * var(--ccss-cr-dark) - 0.05)) calc(max(0, (b + 0.05) * var(--ccss-cr-dark) - 0.05)));
+      --ccss-cr-accent-active: color(from var(--ccss-cr-accent) srgb-linear calc(max(0, (r + 0.05) * var(--ccss-cr-darker) - 0.05)) calc(max(0, (g + 0.05) * var(--ccss-cr-darker) - 0.05)) calc(max(0, (b + 0.05) * var(--ccss-cr-darker) - 0.05)));
+      --ccss-cr-accent-fg: color(from var(--ccss-cr-accent) srgb-linear calc(var(--ccss-cr-white) + (1 - var(--ccss-cr-white)) * max(0, (r + 0.05) / 6 - 0.05)) calc(var(--ccss-cr-white) + (1 - var(--ccss-cr-white)) * max(0, (g + 0.05) / 6 - 0.05)) calc(var(--ccss-cr-white) + (1 - var(--ccss-cr-white)) * max(0, (b + 0.05) / 6 - 0.05)));
+      --ccss-cr-border: #8f8f9d;
+      --ccss-cr-border-hover: light-dark(#676774, #b1b1b1);
+      --ccss-cr-border-active: light-dark(#484851, #d0d0d7);
+      --ccss-cr-border-disabled: light-dark(rgba(143, 143, 157, 0.498), #8f8f9d);
+      --ccss-cr-field-disabled: light-dark(rgba(255, 255, 255, 0.5), #222128);
+      --ccss-cr-check-disabled: light-dark(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.4));
+      --ccss-cr-fill: Field;
+      --ccss-cr-edge: var(--ccss-cr-border);
+      --ccss-cr-mark: none;
+      --ccss-cr-mark-position: 0 0;
+      --ccss-cr-mark-size: 100% 100%;
+      --ccss-cr-mark-color: var(--ccss-cr-accent-fg);
+      /* Firefox 156's check mark (a polygon in a 14 x 14 box) and bar, drawn with gradients
+         (some dialogs do not load images) */
+      --ccss-cr-check-image: linear-gradient(123.6901deg, transparent 36.4792%, var(--ccss-cr-mark-color) 63.5208%),
+        linear-gradient(49.3987deg, transparent 35.1829%, var(--ccss-cr-mark-color) 64.8171%),
+        linear-gradient(228.3665deg, transparent 38.8745%, var(--ccss-cr-mark-color) 52.6509%),
+        linear-gradient(49.3987deg, transparent 42.5914%, var(--ccss-cr-mark-color) 57.4086%),
+        linear-gradient(165.9638deg, transparent 0.5562%, var(--ccss-cr-mark-color) 14.8285%),
+        linear-gradient(128.6598deg, transparent 34.4335%, var(--ccss-cr-mark-color) 48.0076%),
+        linear-gradient(310.2364deg, transparent 41.5789%, var(--ccss-cr-mark-color) 58.4211%),
+        linear-gradient(128.6598deg, transparent 33.6763%, var(--ccss-cr-mark-color) 46.9519%),
+        linear-gradient(310.2364deg, transparent 41.5789%, var(--ccss-cr-mark-color) 58.4211%),
+        linear-gradient(128.6598deg, transparent 6.6489%, var(--ccss-cr-mark-color) 24.7348%),
+        linear-gradient(310.2364deg, transparent 41.5789%, var(--ccss-cr-mark-color) 58.4211%),
+        linear-gradient(260.5377deg, transparent 4.3793%, var(--ccss-cr-mark-color) 95.6207%),
+        linear-gradient(310.2364deg, transparent -8.9479%, var(--ccss-cr-mark-color) 108.9479%);
+      --ccss-cr-check-position: 19.2308% 48%, 19.2308% 58.4416%, 29.1667% 52.9412%, 29.1667% 74.2857%, 42.3077% 72.7273%, 53.0612% 53.4204%, 53.0612% 74.8571%, 67.3469% 33.6853%, 67.3469% 57.5238%, 81.6327% 24.581%, 81.6327% 40.1905%, 85.4545% 24%, 85.4545% 32.8358%;
+      --ccss-cr-check-size: 7.1429% 10.7143%, 7.1429% 8.3333%, 14.2857% 19.0476%, 14.2857% 16.6667%, 7.1429% 21.4286%, 12.5% 22.2808%, 12.5% 14.7727%, 12.5% 23.1331%, 12.5% 14.7727%, 12.5% 12.8247%, 12.5% 14.7727%, 1.7857% 10.7143%, 1.7857% 2.1104%;
+      --ccss-cr-bar-image: linear-gradient(transparent 44.8214%, var(--ccss-cr-mark-color) 48.0357%, var(--ccss-cr-mark-color) 51.9643%, transparent 55.1786%);
+      --ccss-cr-bar-position: 50% 50%;
+      --ccss-cr-bar-size: 83.9286% 100%;
+
+      /* the size Firefox gives them when the page sets none */
+      width: 14px;
+      height: 14px;
+      appearance: none !important;
+      box-sizing: border-box !important;
+      padding: 0 !important;
+      border: 1px solid var(--ccss-cr-edge) !important;
+      background-color: var(--ccss-cr-fill) !important;
+      background-image: var(--ccss-cr-mark) !important;
+      background-position: var(--ccss-cr-mark-position) !important;
+      background-size: var(--ccss-cr-mark-size) !important;
+      background-repeat: no-repeat !important;
+      background-origin: border-box !important;
+      background-clip: border-box !important;
+      box-shadow: none !important;
+      outline: none !important;
+
+      &:where(:hover, xul|checkbox:hover > *, xul|radio:hover > *) {
+        --ccss-cr-edge: var(--ccss-cr-border-hover);
+      }
+      &:where(:hover, xul|checkbox:hover > *, xul|radio:hover > *):where(:active, xul|*:active > *) {
+        --ccss-cr-edge: var(--ccss-cr-border-active);
+      }
+      &:is(:disabled, [disabled]) {
+        --ccss-cr-fill: var(--ccss-cr-field-disabled);
+        --ccss-cr-edge: var(--ccss-cr-border-disabled);
+      }
+    }
+
+    /* the box */
+    :is(html|input[type="checkbox" i], xul|*.checkbox-check):not([native]) {
+      border-radius: 2px !important;
+
+      /* checked: the fill only (no border line of the same color over it) */
+      &:is(:checked, :indeterminate, [checked]:not([checked="false"])) {
+        --ccss-cr-fill: var(--ccss-cr-accent);
+        --ccss-cr-edge: transparent;
+        &:where(:hover, xul|checkbox:hover > *, xul|radio:hover > *) {
+          --ccss-cr-fill: var(--ccss-cr-accent-hover);
+        }
+        &:where(:hover, xul|checkbox:hover > *, xul|radio:hover > *):where(:active, xul|*:active > *) {
+          --ccss-cr-fill: var(--ccss-cr-accent-active);
+        }
+        &:is(:disabled, [disabled]) {
+          --ccss-cr-fill: var(--ccss-cr-border-disabled);
+        }
+      }
+      &:is(:checked, [checked]:not([checked="false"])) {
+        --ccss-cr-mark: var(--ccss-cr-check-image);
+        --ccss-cr-mark-position: var(--ccss-cr-check-position);
+        --ccss-cr-mark-size: var(--ccss-cr-check-size);
+      }
+      &:indeterminate {
+        --ccss-cr-mark: var(--ccss-cr-bar-image);
+        --ccss-cr-mark-position: var(--ccss-cr-bar-position);
+        --ccss-cr-mark-size: var(--ccss-cr-bar-size);
+      }
+      &:is(:disabled, [disabled]) {
+        --ccss-cr-mark-color: var(--ccss-cr-check-disabled);
+      }
+    }
+
+    /* the radio button: a ring in the check color around a dot in the accent */
+    :is(html|input[type="radio" i], xul|*.radio-check):not([native], .subviewradio > *) {
+      border-radius: 50% !important;
+
+      &:is(:checked, [selected]) {
+        --ccss-cr-fill: var(--ccss-cr-accent);
+        --ccss-cr-edge: var(--ccss-cr-accent);
+        padding: 2px !important;
+        background-clip: content-box !important;
+        box-shadow: inset 0 0 0 2px var(--ccss-cr-accent-fg) !important;
+        &:where(:hover, xul|checkbox:hover > *, xul|radio:hover > *) {
+          --ccss-cr-fill: var(--ccss-cr-accent-hover);
+          --ccss-cr-edge: var(--ccss-cr-accent-hover);
+        }
+        &:where(:hover, xul|checkbox:hover > *, xul|radio:hover > *):where(:active, xul|*:active > *) {
+          --ccss-cr-fill: var(--ccss-cr-accent-active);
+          --ccss-cr-edge: var(--ccss-cr-accent-active);
+        }
+        &:is(:disabled, [disabled]) {
+          --ccss-cr-fill: var(--ccss-cr-border-disabled);
+          --ccss-cr-edge: var(--ccss-cr-border-disabled);
+          box-shadow: inset 0 0 0 2px var(--ccss-cr-check-disabled) !important;
+        }
+      }
+    }
+
+    /* the focus ring: 1px in the check color, then 2px in the accent */
+    :is(html|input:is([type="checkbox" i], [type="radio" i]):focus-visible,
+        xul|checkbox:focus-visible > xul|*.checkbox-check,
+        xul|radiogroup:focus-visible xul|radio[focused] > xul|*.radio-check):not([native], .subviewradio > *) {
+      box-shadow: 0 0 0 1px var(--ccss-cr-accent-fg), 0 0 0 3px var(--ccss-cr-accent) !important;
+
+      &:is(html|input[type="radio" i]:checked, xul|radio[selected] > *) {
+        box-shadow: inset 0 0 0 2px var(--ccss-cr-accent-fg), 0 0 0 1px var(--ccss-cr-accent-fg), 0 0 0 3px var(--ccss-cr-accent) !important;
+      }
+    }
+  }
+}
