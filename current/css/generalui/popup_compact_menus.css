@@ -8,7 +8,7 @@
   --y_padding_before_label: 24px !important; /* for popup_menus_space_before_label.css */
   --y_padding_before_label_bm: calc(var(--y_padding_before_label) - 12px ) !important; /* for popup_menus_space_before_label.css */
   --y_padding_before_label_sep: calc(var(--y_padding_before_label) - 12px ) !important; /* for popup_menus_space_before_label.css */
-  --panel-padding: 0px !important;
+  --ccss_panel_content_padding: var(--panel-padding); /* Fx 151+: Firefox's panel padding (16px), for the content of the panels */
   --panel-menuitem-margin: 0px !important; /* Fx 151+ */
   --panel-menuitem-padding: calc( var(--item_y_padding) + 1px) 2px !important; /* Fx 151+ */
   --panel-subview-body-padding: 0px !important;
@@ -49,6 +49,31 @@ menuseparator {
 * menupopup[type=arrow],
 :is(menupopup, panel)[type=arrow] {
   --panel-padding: 0px !important;
+}
+
+/* Fx 151+: --panel-padding is also the padding of the content of some panels
+   (bookmark editing, translations, notifications, density, recommendations), which keep it */
+#editBookmarkPanelContent,
+#editBookmarkPanelContent > label,
+#editBookmarkPanelBottomContent,
+.translations-panel-header,
+#full-page-translations-panel-intro,
+.translations-panel-content,
+#full-page-translations-panel-lang-selection > label,
+.select-translations-panel-content,
+#customization-uidensity-touch-spacer,
+#customization-uidensity-autotouchmode-checkbox,
+#cfr-notification-footer-text-and-addon-info,
+#report-broken-site-panel-preview-items .data,
+.popup-notification-header-container,
+.popup-notification-footer-container,
+.popup-notification-body-container {
+  --panel-padding: var(--ccss_panel_content_padding) !important;
+}
+
+/* the density panel sets its own value (8px) */
+#customization-uidensity-menu {
+  --ccss_panel_content_padding: 8px;
 }
 
 #context-navigation :is(#context-back,#context-forward,#context-reload,#context-stop,#context-bookmarkpage) {
