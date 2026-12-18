@@ -49,6 +49,7 @@ A = Firefox 153.0.4 + `firefox-153-2026-12-07`、B = Firefox 153.9.0esr + 同じ
 | 10 | タスクバーのタブの窓 | 既定で有効な 6 本 | `f0c891d` `fe5abdd` |
 | 11 | サイドバーの色を持つテーマでも、パネルの文書の `color-scheme` をモジュールの色に | `sidebar_appearance_grey(_v2)`、`_dark(_v2)` | `4eb4b92` |
 | 12 | ツールバーの文字色は、背景色と同じく暗いテーマでは変えない(黒い文字の色の組と Dark で読めなかった) | `general_toolbar_colors` | `204ba14` |
+| 13 | 全画面で ≡ ボタンを `display: none` で隠す(`visibility: collapse` では幅が残り、全画面から戻っても検索バーと拡張機能のボタンがあふれたままになった。162 の `firefox-162-2026-12-15` 以降の修正と同じ) | `tabs_below_navigation_toolbar` | `8fed71ba` |
 
 master にも同じ崩れがある 1〜3、11、12 は `fix161-sidebar` に直した(161 で確認済み)。`taskbartab_root.py` が master の `appbutton_in_titlebar` で書き換えずに出す縦のタブの 3 セレクターは、書き換えるとタスクバーのタブの窓でアイコンの前の空きが二重になる(161 で 95 → 190px)ので、そのままが正しい。
 
