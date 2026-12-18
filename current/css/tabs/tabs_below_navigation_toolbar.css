@@ -123,8 +123,11 @@
 
 /* Fixes for projects other settings */
 /* remove application/hamburger button in titlebar and tab toolbars start padding */
+/* display: none, not visibility: collapse: a collapsed button takes no room but Firefox's toolbar
+   overflow check still counts its width, so with a full-width location bar the search bar and the
+   extension buttons were moved into the overflow menus and could stay there after fullscreen */
 #main-window:is([customtitlebar])[sizemode="fullscreen"] #navigator-toolbox #PanelUI-button {
-  visibility: collapse;
+  display: none;
 }
 
 /* override code inside appbutton in titlebar code */
